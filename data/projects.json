@@ -4,22 +4,22 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-29T11:48:32.713Z",
+  "generatedAt": "2026-11-29T12:03:19.552Z",
   "counts": {
-    "total": 3891,
-    "main": 3215,
+    "total": 3892,
+    "main": 3216,
     "programmer": 481,
     "game": 195,
-    "custom": 8
+    "custom": 9
   },
   "categoryCounts": {
     "效率工具": 534,
     "开发工具": 788,
-    "免费工具": 964,
+    "免费工具": 965,
     "浏览器扩展": 454,
     "AI 工具": 1336,
     "图片工具": 754,
-    "文档办公": 394,
+    "文档办公": 395,
     "音视频": 709,
     "生活服务": 129,
     "社交社区": 140,
@@ -576,6 +576,24 @@
       "extraLinks": [],
       "categories": [
         "生活服务",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261129-8",
+      "edition": "main",
+      "addedAt": "2026-11-29",
+      "maker": "ClearPDF 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "ClearPDF",
+      "url": "https://www.openclawhirehuman.com/",
+      "status": "online",
+      "description": "免费的 PDF 网页工具集：选两份含中文文字的 PDF（旧版在前、新版在后）即可逐页查看文本差异，并下载 TXT 差异报告；适合核对合同、说明书或报告的两个版本，不做 OCR、不比较视觉排版，文件本地处理不上传",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
         "免费工具"
       ],
       "source": "custom"
