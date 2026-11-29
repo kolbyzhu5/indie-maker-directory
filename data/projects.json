@@ -4,29 +4,109 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-29T13:31:04.526Z",
+  "generatedAt": "2026-11-29T14:57:28.684Z",
   "counts": {
-    "total": 3892,
-    "main": 3216,
-    "programmer": 481,
+    "total": 3900,
+    "main": 3222,
+    "programmer": 483,
     "game": 195,
-    "custom": 9
+    "custom": 10
   },
   "categoryCounts": {
+    "AI 工具": 1338,
+    "图片工具": 756,
+    "开发工具": 792,
+    "浏览器扩展": 457,
+    "生活服务": 131,
+    "音视频": 710,
+    "免费工具": 970,
     "效率工具": 534,
-    "开发工具": 788,
-    "免费工具": 965,
-    "浏览器扩展": 454,
-    "AI 工具": 1336,
-    "图片工具": 754,
-    "文档办公": 395,
-    "音视频": 709,
-    "生活服务": 129,
-    "社交社区": 140,
-    "游戏娱乐": 219,
-    "教育学习": 216
+    "文档办公": 396,
+    "游戏娱乐": 220,
+    "教育学习": 217,
+    "社交社区": 140
   },
   "projects": [
+    {
+      "id": "main-20261129-tokeny-ai-tokenytab",
+      "edition": "main",
+      "addedAt": "2026-11-29",
+      "maker": "tokeny-ai",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tokeny-ai"
+        }
+      ],
+      "name": "TokenyTab",
+      "url": "https://github.com/tokeny-ai/TokenyTab",
+      "status": "online",
+      "description": "AI 原生 Chrome/Edge 新标签页与侧边栏扩展，内置 58 个免额外 API Key 的网站工具，直接复用浏览器登录态搜索资讯，或驱动 Photopea 修图、iLoveIMG 去背景，跑通陌生网站后还能沉淀为可复用工具；支持卡片网格、实时天气动态壁纸、一句话生成小组件、本地知识库与文件夹挂载，纯本地运行、自带模型 Key，MIT 开源免费",
+      "extraLinks": [
+        {
+          "label": "安装包下载",
+          "url": "https://github.com/tokeny-ai/TokenyTab/releases/latest"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "开发工具",
+        "浏览器扩展",
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261129-z4none-vivida",
+      "edition": "main",
+      "addedAt": "2026-11-29",
+      "maker": "z4none",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/z4none"
+        }
+      ],
+      "name": "Vivida",
+      "url": "https://vivida.fynxlab.com/",
+      "status": "online",
+      "description": "面向普通用户的 Windows 图片浏览器，支持文件夹缩略图浏览、多格式预览和照片地图",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "开发工具",
+        "浏览器扩展",
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261129-leise-团队-leise",
+      "edition": "main",
+      "addedAt": "2026-11-29",
+      "maker": "Leise 团队",
+      "city": "柏林",
+      "makerLinks": [
+        {
+          "label": "网站",
+          "url": "https://leiseapp.com/zh/"
+        }
+      ],
+      "name": "Leise",
+      "url": "https://leiseapp.com/zh/",
+      "status": "online",
+      "description": "Mac 语音输入，按右 Option 键开口说（点一下开始、再点一下结束，或按住说、松手停），字边说边写进光标处，任何 App 都能用；识别在 Mac 本机完成，录音不出 Mac，装好后断网也能用；中文夹英文直接说，不用切换；支持 10 种语言，界面有简体中文；目前个人使用免费，工作场合使用需要商业授权，无需注册；不开源（Apple 芯片，macOS 14.4 及以上）",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261129-awes0mee-全局软件计时器",
       "edition": "main",
@@ -194,6 +274,51 @@
       "url": "https://stylefuse.top/rent-guard/",
       "status": "online",
       "description": "面向租客与应届生，签字打款前粘贴租房合同文本（无需填真实姓名身份证，不存储合同隐私），20ms 自动标红 15 类高频霸王条款（押金不退、提前退租高额违约金、水电违规加价、二房东无书面授权、甲醛免责、租金贷等），逐条给出《民法典》法条依据与可直接复制发给房东的修改话术；免登录免费查出高危红线并展示前 3 条完整法条与谈判话术，¥9.90 解锁全部 15 项完整报告与退房防扣押金留证清单",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261129-tomsabay-裁员赔偿精算-laborguard",
+      "edition": "main",
+      "addedAt": "2026-11-29",
+      "maker": "Tomsabay",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Tomsabay"
+        }
+      ],
+      "name": "裁员赔偿精算 LaborGuard",
+      "url": "https://stylefuse.top/labor-guard/",
+      "status": "online",
+      "description": "签字前避坑工具，输入月均薪、司龄、离职情形、未休年假与公司报价，按《劳动合同法》算清 N/N+1/2N 应拿总额和公司少算的差额，支持当地 3 倍社平封顶换算；可直接上传 Word、PDF 协议或粘贴文本，在本地内存标红 15 类陷阱并附法条依据与 HR 沟通话术。赔偿精算与前 3 条陷阱免费，完整报告 ¥9.90 解锁",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261129-tomsabay-消费维权-refundshield",
+      "edition": "main",
+      "addedAt": "2026-11-29",
+      "maker": "Tomsabay",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Tomsabay"
+        }
+      ],
+      "name": "消费维权 RefundShield",
+      "url": "https://stylefuse.top/refund-shield/",
+      "status": "online",
+      "description": "消费维权文书工具，按《食安法》《消法》算清退一赔三、退一赔十的法定赔付，覆盖外卖异物、网购假货、预付卡拒退、快递丢件等 7 类纠纷，并按消费渠道定位对应市场监管局与 12315 / 12326 / 12305 通道；赔付测算、监管路由与第 1 轮话术前 3 步取证要点免费，完整投诉举报书与第 2、3 轮话术 ¥9.90 解锁",
       "extraLinks": [],
       "categories": [
         "免费工具"
@@ -383,6 +508,53 @@
       "categories": [
         "效率工具",
         "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261129-zzray-windows-cmake-缓存检查工具包",
+      "edition": "programmer",
+      "addedAt": "2026-11-29",
+      "maker": "ZZray",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ZZray"
+        }
+      ],
+      "name": "Windows CMake 缓存检查工具包",
+      "url": "https://github.com/ZZray/windows-cmake-cache-toolkit",
+      "status": "online",
+      "description": "本地检查 CMake 缓存里的源码目录、生成器和目标平台，用于排查移动源码或切换工具链后复用旧构建目录的报错。PowerShell 版 ¥49 一次购买，输出 JSON，不修改工程文件；另有免费的单文件 HTML 检查源码目录",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261129-anagnoraxis-会话凭据转换器",
+      "edition": "programmer",
+      "addedAt": "2026-11-29",
+      "maker": "Anagnoraxis",
+      "city": "",
+      "makerLinks": [],
+      "name": "会话凭据转换器",
+      "url": "https://anagnoraxis.com/tools/session-cookie/",
+      "status": "online",
+      "description": "浏览器会话格式整理工具，把本人已授权且有效的 ChatGPT 会话 JSON 整理为 Cookie-Editor 可导入格式；按项目说明在本地处理，无需额外注册，不会恢复失效会话，跨设备、跨网络登录未验证",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://anagnoraxis.com/builds/session-cookie-converter/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
         "免费工具"
       ],
       "source": "upstream"
@@ -595,6 +767,24 @@
       "categories": [
         "文档办公",
         "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261129-9",
+      "edition": "main",
+      "addedAt": "2026-11-29",
+      "maker": "Cheng Dajun",
+      "city": "",
+      "makerLinks": [],
+      "name": "Moon Juego",
+      "url": "https://moonjuego.org/",
+      "status": "online",
+      "description": "西班牙文化主题的免费网页问答游戏：每天一组 7 道开放题，答案越稀有火箭飞得越高（预设稀有等级 10/30/60/85/100 米，登顶 700 米），答后可看答案与来源；共 30 组题库 210 道原题，可重玩，支持简中/西语等六种语言，无需注册，进度存在本地浏览器",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
+        "教育学习"
       ],
       "source": "custom"
     },
@@ -48112,6 +48302,131 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260115-jvxiao-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-01-15",
+      "maker": "jvxiao",
+      "city": "Shenzhen",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jvxiao"
+        },
+        {
+          "label": "博客",
+          "url": "https://jvxiao.cn"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260115-jvxiao-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-01-15",
+      "maker": "jvxiao",
+      "city": "Shenzhen",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jvxiao"
+        },
+        {
+          "label": "博客",
+          "url": "https://jvxiao.cn"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260115-jvxiao-独立星球",
+      "edition": "main",
+      "addedAt": "2026-01-15",
+      "maker": "jvxiao",
+      "city": "Shenzhen",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jvxiao"
+        },
+        {
+          "label": "博客",
+          "url": "https://jvxiao.cn"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260115-jvxiao-独立观察",
+      "edition": "main",
+      "addedAt": "2026-01-15",
+      "maker": "jvxiao",
+      "city": "Shenzhen",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jvxiao"
+        },
+        {
+          "label": "博客",
+          "url": "https://jvxiao.cn"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260114-caomeiyouren-墨梅博客",
       "edition": "programmer",
       "addedAt": "2026-01-14",
@@ -48388,115 +48703,6 @@
       "extraLinks": [],
       "categories": [
         "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260109-wo-zx-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-01-09",
-      "maker": "wo-zx",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/wo-zx"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260109-wo-zx-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-01-09",
-      "maker": "wo-zx",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/wo-zx"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260109-wo-zx-独立星球",
-      "edition": "main",
-      "addedAt": "2026-01-09",
-      "maker": "wo-zx",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/wo-zx"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260109-wo-zx-独立观察",
-      "edition": "main",
-      "addedAt": "2026-01-09",
-      "maker": "wo-zx",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/wo-zx"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
