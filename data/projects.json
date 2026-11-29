@@ -4,24 +4,24 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-29T11:41:03.225Z",
+  "generatedAt": "2026-11-29T11:48:32.713Z",
   "counts": {
-    "total": 3890,
-    "main": 3214,
+    "total": 3891,
+    "main": 3215,
     "programmer": 481,
     "game": 195,
-    "custom": 7
+    "custom": 8
   },
   "categoryCounts": {
     "效率工具": 534,
     "开发工具": 788,
-    "免费工具": 963,
+    "免费工具": 964,
     "浏览器扩展": 454,
     "AI 工具": 1336,
     "图片工具": 754,
     "文档办公": 394,
     "音视频": 709,
-    "生活服务": 128,
+    "生活服务": 129,
     "社交社区": 140,
     "游戏娱乐": 219,
     "教育学习": 216
@@ -555,6 +555,24 @@
       "url": "https://pageforus.com/",
       "status": "online",
       "description": "用照片、日期和一段留言制作个性化生日或纪念日礼物网页，无需注册即可免费编辑预览，私密发布仍在测试；网页编辑工具，不提供 AI 功能",
+      "extraLinks": [],
+      "categories": [
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261129-7",
+      "edition": "main",
+      "addedAt": "2026-11-29",
+      "maker": "Alex Rezvov",
+      "city": "",
+      "makerLinks": [],
+      "name": "VGift",
+      "url": "https://vgift.us/",
+      "status": "online",
+      "description": "一张可以拆开的网页贺卡：写祝福、加照片，生成链接发给亲友，对方点开红包信封即可读信，还能从信里做一张自己的贺卡；免费，无需注册",
       "extraLinks": [],
       "categories": [
         "生活服务",
