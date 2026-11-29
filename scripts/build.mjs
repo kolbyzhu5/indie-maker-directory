@@ -2514,6 +2514,15 @@ ${botGroups(CN_BOTS)}`;
     "main-20261018-linky-aiinlink-children-s-chore",        // Children's Chore
   ];
   const byIdForFeatured = new Map(projects.map((p) => [p.id, p]));
+  // [GEO] 英文名/英文描述映射：这两个文件上面（英文页段）才加载，此处就近读一次，失败则降级用中文名
+  let nameEnForLlms = {};
+  let descEnForLlms = {};
+  try {
+    nameEnForLlms = JSON.parse(await readFile(path.join(ROOT, "data", "names-en.json"), "utf8"));
+  } catch {}
+  try {
+    descEnForLlms = JSON.parse(await readFile(path.join(ROOT, "data", "descriptions-en.json"), "utf8"));
+  } catch {}
   const featuredLines = FEATURED_PRODUCT_IDS
     .map((id) => {
       const p = byIdForFeatured.get(id);
@@ -2522,7 +2531,11 @@ ${botGroups(CN_BOTS)}`;
       if (!slug) return null;
       const cats = (p.categories || []).slice(0, 2).join(" / ");
       const desc = (p.description || "").replace(/\s+/g, " ").slice(0, 60);
-      return `- [${p.name}](${SITE_URL}/p/${slug}.html)：${desc}（${cats}）`;
+      // [GEO] 中英双行：英文 AI（占已验证 AI 落点的大多数）此前在 llms.txt 里拿不到任何 /en/p/ 真链接，
+      // 只能落 /en/ 首页后凭站内入口多跳。这里给每个精选产品补一条英文直达，AI 可直接引用英文详情页。
+      const enName = ((nameEnForLlms[id] && nameEnForLlms[id].nameEn) || p.name || "").trim();
+      const enDesc = (((descEnForLlms[id] && descEnForLlms[id].descEn) || p.description || "") + "").replace(/\s+/g, " ").slice(0, 60);
+      return `- [${p.name}](${SITE_URL}/p/${slug}.html)：${desc}（${cats}）\n  - [${enName}](${SITE_URL}/en/p/${slug}.html)：${enDesc}`;
     })
     .filter(Boolean)
     .join("\n");
