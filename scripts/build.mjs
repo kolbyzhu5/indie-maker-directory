@@ -899,6 +899,13 @@ function renderAboutPage() {
       </div>
       <p class="support-contact">想支持，或只是想反馈？欢迎邮件联系：<a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a></p>
     </section>
+    <section class="friends-note" id="friends" aria-labelledby="friendsTitle">
+      <h2 id="friendsTitle">友好链接</h2>
+      <p>同为独立开发者维护的站点，互相推荐，让认真做出来的东西被更多人看见。交换友链欢迎邮件联系。</p>
+      <ul class="friend-list">
+        <li><a class="friend-link" href="https://zm94.com/" target="_blank" rel="noopener"><span class="friend-name">造梦橱窗</span><span class="friend-desc">独立开发者作品收录榜 · 免费投稿</span></a></li>
+      </ul>
+    </section>
     <section class="faq-list">
       <h2 class="faq-title" data-i18n="faqTitle">常见问题</h2>
       ${faqHTML}

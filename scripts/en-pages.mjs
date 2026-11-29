@@ -413,6 +413,7 @@ export function buildEnglishPages(ctx) {
     <p class="footer-brand"><a href="/en/">AI Indie Maker</a><span>Making sure good work gets seen</span></p>
     <nav class="footer-navigation" aria-label="Footer navigation">
       <a href="/en/about.html">About</a>
+      <a href="/en/about.html#friends">Friendly links</a>
       <a href="${siteUrl}/privacy.html" hreflang="zh-CN" lang="zh-CN">Privacy Policy</a>
       <a href="${siteUrl}/contact.html" hreflang="zh-CN" lang="zh-CN">Contact &amp; Feedback</a>
       <a href="/" hreflang="zh-CN" lang="zh-CN">中文</a>
@@ -849,6 +850,13 @@ function renderEnAboutPage({ siteUrl, umamiScript, organizationLd }) {
         </div>
       </div>
       <p class="support-contact">Want to support us, or just share feedback? Reach us by email: <a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a></p>
+    </section>
+    <section class="friends-note" id="friends" aria-labelledby="friendsTitle">
+      <h2 id="friendsTitle">Friendly links</h2>
+      <p>Sites also maintained by independent developers — recommending each other so that good work gets seen. To exchange links, reach out by email.</p>
+      <ul class="friend-list">
+        <li><a class="friend-link" href="https://zm94.com/" target="_blank" rel="noopener"><span class="friend-name">Dream Window (造梦橱窗)</span><span class="friend-desc">A showcase directory of indie developers' works · free submission</span></a></li>
+      </ul>
     </section>
     <section class="faq-list">
       <h2 class="faq-title">Frequently asked questions</h2>
