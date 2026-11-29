@@ -356,7 +356,7 @@ function itemHTML(p, slugMap, groupNameEn, descEnMap) {
   return `<li>
         <a class="best-name" href="/en/p/${slugMap.get(p.id)}.html">${esc(enNameOf(p))}</a>
         <span class="best-desc">${esc(d)}</span>
-        <span class="best-meta">By ${esc(p.maker)}${city}${groupNameEn ? "" : ""}</span>
+        <span class="best-meta">By ${esc(enMakerOf(p))}${city}${groupNameEn ? "" : ""}</span>
       </li>`;
 }
 
@@ -397,6 +397,7 @@ const faqLD = (faq) =>
 
 export function buildEnglishPages(ctx) {
   if (ctx.nameEnMap) nameEnMap = ctx.nameEnMap;
+  if (ctx.makerEnMap) makerEnMap = ctx.makerEnMap;
   const { siteUrl, umamiScript, organizationLd, projects, slugMap, counts, categoryCounts, categorySlugs, localFirstSignals, rankings, scenarios, descEnMap } = ctx;
   const pages = [];
   const total = counts.total;
@@ -911,6 +912,13 @@ function enNameOf(p) {
   return (nameEnMap[p.id] && nameEnMap[p.id].nameEn) || p.name;
 }
 
+// 作者名英文映射（data/makers-en.json）：英文静态页里 "By {maker}" 的中文作者名转写。
+// key 是 maker 字符串（非 id），因为同一作者可能对应多个产品。缺失时保留原文（兜底）。
+let makerEnMap = {};
+function enMakerOf(p) {
+  return (p.maker && makerEnMap[p.maker]?.makerEn) || p.maker;
+}
+
 // 城市/地区英文化映射（data 里 city 字段极脏：142 种，含 URL、人名、单字符、大小写混乱的英文、省市混合）。
 // 规则：已知中国城市→拼音、省份→英文、海外地名→英文、已英文的规范化；URL/人名/单字符/无意义值 → 返回 ""（隐藏，不显示脏数据）。
 const CITY_EN = {
@@ -952,7 +960,7 @@ function enItem(p, slugMap, descEnMap) {
   return `<li>
         <a class="best-name" href="/en/p/${slugMap.get(p.id)}.html">${esc(enNameOf(p))}</a>
         <span class="best-desc">${esc(d)}</span>
-        <span class="best-meta">By ${esc(p.maker)}${city}</span>
+        <span class="best-meta">By ${esc(enMakerOf(p))}${city}</span>
       </li>`;
 }
 
@@ -1129,6 +1137,7 @@ function renderEnCategoryPage(cat, catSlug, productsInCat, slugMap, descEnMap, a
  */
 export function buildEnglishDeepPages(ctx) {
   if (ctx.nameEnMap) nameEnMap = ctx.nameEnMap;
+  if (ctx.makerEnMap) makerEnMap = ctx.makerEnMap;
   const { siteUrl, umamiScript, organizationLd, projects, slugMap, categorySlugs, descEnMap, relatedMap, primaryCatMap, allCats } = ctx;
   const base = { siteUrl, umamiScript, organizationLd, categorySlugs };
   const pages = [];

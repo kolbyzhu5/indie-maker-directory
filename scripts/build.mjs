@@ -2701,6 +2701,17 @@ ${sections}
   } catch {
     console.log("[build][warn] data/names-en.json 不存在 → 英文页产品名保留中文（先跑 node scripts/translate-names.mjs）");
   }
+  // 作者名英文映射（data/makers-en.json）：英文静态页 "By {maker}" 的中文作者名转写。
+  let makerEnMap = {};
+  try {
+    makerEnMap = JSON.parse(await readFile(path.join(ROOT, "data", "makers-en.json"), "utf8"));
+    for (const k of Object.keys(makerEnMap)) {
+      if (makerEnMap[k]?.makerEn) makerEnMap[k].makerEn = cleanText(makerEnMap[k].makerEn);
+    }
+    console.log(`[build] 英文作者名映射：${Object.keys(makerEnMap).length} 条（已清洗）`);
+  } catch {
+    console.log("[build][warn] data/makers-en.json 不存在 → 英文页作者名保留中文（先跑 node scripts/translate-makers.mjs）");
+  }
   // 英文深层页上下文：同分类推荐（与中文详情页同一套计算）+ 主分类归组 + 分类计数
   const relatedMap = new Map();
   const primaryCatMap = new Map();
@@ -2733,7 +2744,8 @@ ${sections}
     })),
     scenarios: SCENARIOS.map((cfg) => ({ slug: cfg.slug, groups: bucketScenario(cfg, sorted).groups })),
     descEnMap,
-    nameEnMap
+    nameEnMap,
+    makerEnMap
   });
   console.log(`[build] 已生成 ${enTargets.length} 个英文版页面（/en/*）`);
 
@@ -2747,6 +2759,7 @@ ${sections}
     categorySlugs: CATEGORY_SLUGS,
     descEnMap,
     nameEnMap,
+    makerEnMap,
     relatedMap,
     primaryCatMap,
     allCats: enAllCats
