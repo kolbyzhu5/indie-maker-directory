@@ -154,9 +154,10 @@
       <div class="search-wrap">
         <label class="sr-only" for="searchInput" data-i18n="a11ySearch">搜索产品、开发者或介绍</label>
         <span class="search-mark">⌕</span>
-        <input id="searchInput" type="search" data-i18n-attr="placeholder" data-i18n="searchPlaceholder" placeholder="搜产品、功能、开发者，例如：AI、PDF、macOS…" autocomplete="off">
+        <input id="searchInput" type="search" data-i18n-attr="placeholder" data-i18n="searchPlaceholder" placeholder="搜产品、功能、开发者，例如：AI、PDF、macOS…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="smartPanel" aria-expanded="false">
         <kbd>/</kbd>
         <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="清空搜索" data-i18n-text="searchClear">清空</button>
+        <div id="smartPanel" class="smart-panel" role="listbox" hidden></div>
       </div>
       <div class="quick-tags" id="quickTags" data-i18n-attr="aria-label" data-i18n="a11yQuickTags" aria-label="热门分类"><!--SSG_QUICKTAGS_START-->
 <button type="button" data-category="AI 工具">AI 工具 <small>1338</small></button><button type="button" data-category="免费工具">免费工具 <small>970</small></button><button type="button" data-category="开发工具">开发工具 <small>792</small></button><button type="button" data-category="图片工具">图片工具 <small>756</small></button><button type="button" data-category="音视频">音视频 <small>710</small></button><button type="button" data-category="效率工具">效率工具 <small>534</small></button><button type="button" data-category="浏览器扩展">浏览器扩展 <small>457</small></button><button type="button" data-category="文档办公">文档办公 <small>396</small></button><button type="button" data-category="游戏娱乐">游戏娱乐 <small>220</small></button>

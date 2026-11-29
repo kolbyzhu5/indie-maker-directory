@@ -1,4 +1,5 @@
 import { LOCALES, t, setLocale, getCurrentLocale, getSavedLocale, browserLocale, detectLocaleByIP, categoryName } from "./i18n.js";
+import { expandQuery, matchesGroups, suggest, HOT_SCENES } from "./semantic-search.js";
 
 const state = {
   data: null,
@@ -11,7 +12,9 @@ const state = {
   statuses: new Set(["online", "developing"]),
   category: "",
   sort: "newest",
-  limit: 48
+  limit: 48,
+  smartOpen: false,  // 智能下拉是否展开
+  smartIndex: -1     // 键盘选中的下拉项
 };
 
 const elements = {
@@ -24,7 +27,8 @@ const elements = {
   activeFilter: document.querySelector("#activeFilter"),
   loadMore: document.querySelector("#loadMore"),
   sort: document.querySelector("#sortSelect"),
-  langToggle: document.querySelector("#langToggle")
+  langToggle: document.querySelector("#langToggle"),
+  smartPanel: document.querySelector("#smartPanel")
 };
 
 const editionKeyMap = { main: "editionMain", programmer: "editionProgrammer", game: "editionGame" };
@@ -111,14 +115,17 @@ function reportFilterUse(kind) {
 }
 
 function filteredProjects() {
-  const words = normalize(state.query).split(/\s+/).filter(Boolean);
+  // 智能语义匹配：把「抠图」「去背景」「把视频转文字」这类大白话/场景词
+  // 扩展成同义词组，组内 OR、组间 AND。纯前端词典，不依赖后端与 LLM。
+  // 兼容英文界面：expandQuery 对中英触发词都做了映射。
+  const groups = expandQuery(state.query, getCurrentLocale());
   const list = state.data.projects.filter((project) => {
     if (state.edition !== "all" && project.edition !== state.edition) return false;
     if (!state.statuses.has(project.status)) return false;
     if (state.category && !project.categories.includes(state.category)) return false;
-    if (!words.length) return true;
+    if (!groups.length) return true;
     const haystack = normalize([project.name, displayName(project), project.description, project.maker, project.city, ...project.categories].join(" "));
-    return words.every((word) => haystack.includes(word));
+    return matchesGroups(groups, haystack, normalize(state.query));
   });
   return list.sort((a, b) => {
     if (state.sort === "name") return displayName(a).localeCompare(displayName(b), getCurrentLocale() === "zh" ? "zh-CN" : "en");
@@ -215,6 +222,69 @@ function reset() {
   render();
 }
 
+// ── 智能搜索下拉（零后端）──────────────────────────────────────────
+// 两种状态：
+//   ① 空输入 + 聚焦 → 展示「热门场景词」（点一下就按场景搜，教用户会搜）
+//   ② 有输入 → 展示联想词（产品名/分类前缀匹配）+ 一行「用大白话回车搜索」
+// 下拉是纯粹的辅助，最终筛选仍走 filteredProjects 的语义匹配。
+function panelItems() {
+  const q = normalize(elements.search.value);
+  if (!q) {
+    return (HOT_SCENES[getCurrentLocale()] || HOT_SCENES.zh).map((s) => ({ kind: "scene", label: s.label, value: s.q }));
+  }
+  const hits = suggest(elements.search.value, state.data?.projects || [], 6);
+  return hits.map((name) => ({ kind: "suggest", label: name, value: name }));
+}
+
+function renderSmartPanel() {
+  const panel = elements.smartPanel;
+  if (!panel) return;
+  if (!state.smartOpen || !state.data) { panel.hidden = true; return; }
+  const items = panelItems();
+  const q = normalize(elements.search.value);
+  // 有输入但联想为空（例如输入的是场景词）：给一行「回车智能搜索」提示，
+  // 避免下拉凭空消失让用户以为没反应。搜索本身仍走 filteredProjects 的语义匹配。
+  if (!items.length) {
+    if (!q) { panel.hidden = true; return; }
+    panel.innerHTML = `<div class="smart-panel-head">${escapeHTML(t("smartPlainHint"))}</div>`;
+    panel.hidden = false;
+    return;
+  }
+  const head = q ? t("smartSuggestTitle") : t("smartSceneTitle");
+  const rows = items.map((item, i) =>
+    `<button type="button" class="smart-item${i === state.smartIndex ? " is-active" : ""}" data-smart-index="${i}" data-smart-value="${escapeHTML(item.value)}">` +
+      `<span class="smart-item-kind ${item.kind}">${item.kind === "scene" ? escapeHTML(t("smartSceneBadge")) : escapeHTML(t("smartSuggestBadge"))}</span>` +
+      `<span class="smart-item-label">${escapeHTML(item.label)}</span>` +
+      `<span class="smart-item-go" aria-hidden="true">↗</span>` +
+    `</button>`
+  ).join("");
+  panel.innerHTML = `<div class="smart-panel-head">${escapeHTML(head)}</div><div class="smart-panel-list">${rows}</div>`;
+  panel.hidden = false;
+}
+
+function openSmartPanel() {
+  state.smartOpen = true;
+  state.smartIndex = -1;
+  elements.search.setAttribute("aria-expanded", "true");
+  renderSmartPanel();
+}
+
+function closeSmartPanel() {
+  state.smartOpen = false;
+  state.smartIndex = -1;
+  elements.search.setAttribute("aria-expanded", "false");
+  if (elements.smartPanel) elements.smartPanel.hidden = true;
+}
+
+function applySmartValue(value) {
+  elements.search.value = value;
+  state.query = value.trim();
+  state.limit = 48;
+  closeSmartPanel();
+  render();
+  reportFilterUse("search");
+}
+
 // 注入 ItemList 结构化数据（帮助 Google 展示富结果）
 // ⚠️ item 的 url 必须指向【本站在该产品上的详情页】，而不是产品官网。
 // 目录站的「条目」就是本站的收录页；指向外站既不符合语义，也把权重让了出去。
@@ -307,6 +377,7 @@ function renderLocaleDependent() {
   if (syncEl) syncEl.textContent = t("syncTime", new Date(state.data.generatedAt));
   const categories = Object.entries(state.data.categoryCounts).sort((a, b) => b[1] - a[1]).slice(0, 9);
   elements.quickTags.innerHTML = categories.map(([name, count]) => `<button type="button" data-category="${escapeHTML(name)}">${escapeHTML(categoryName(name))} <small>${count}</small></button>`).join("");
+  if (state.smartOpen) renderSmartPanel(); // 下拉标题/场景词随语言切换
   render();
 }
 
@@ -354,9 +425,47 @@ function bindEvents() {
   let timer;
   elements.search.addEventListener("input", () => {
     clearTimeout(timer);
+    openSmartPanel();
     timer = setTimeout(() => { state.query = elements.search.value.trim(); state.limit = 48; render(); reportFilterUse("search"); }, 120);
   });
-  elements.clear.addEventListener("click", () => { state.query = ""; elements.search.value = ""; elements.search.focus(); render(); });
+  elements.search.addEventListener("focus", openSmartPanel);
+  // 键盘：上下选、回车确认、Esc 关闭。下拉用 mousedown 命中（避免 blur 先触发关闭）。
+  elements.search.addEventListener("keydown", (event) => {
+    if (!state.smartOpen || elements.smartPanel?.hidden) return;
+    const items = panelItems();
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!items.length) return;
+      event.preventDefault();
+      state.smartIndex = event.key === "ArrowDown"
+        ? (state.smartIndex + 1) % items.length
+        : (state.smartIndex - 1 + items.length) % items.length;
+      renderSmartPanel();
+    } else if (event.key === "Enter") {
+      if (state.smartIndex >= 0 && items[state.smartIndex]) {
+        event.preventDefault();
+        applySmartValue(items[state.smartIndex].value);
+      } else {
+        closeSmartPanel();
+      }
+    } else if (event.key === "Escape") {
+      closeSmartPanel();
+    }
+  });
+  if (elements.smartPanel) {
+    elements.smartPanel.addEventListener("mousedown", (event) => {
+      const item = event.target.closest("[data-smart-value]");
+      if (!item) return;
+      event.preventDefault(); // 阻止 input 失焦，让点击走完
+      applySmartValue(item.getAttribute("data-smart-value"));
+    });
+  }
+  // 点搜索框外面关闭下拉
+  document.addEventListener("mousedown", (event) => {
+    if (!state.smartOpen) return;
+    if (event.target.closest(".search-wrap") || event.target.closest("#smartPanel")) return;
+    closeSmartPanel();
+  });
+  elements.clear.addEventListener("click", () => { state.query = ""; elements.search.value = ""; closeSmartPanel(); elements.search.focus(); render(); });
   document.querySelectorAll('input[name="edition"]').forEach((input) => input.addEventListener("change", () => { state.edition = input.value; state.limit = 48; render(); reportFilterUse("edition"); }));
   document.querySelectorAll('input[name="status"]').forEach((input) => input.addEventListener("change", () => { input.checked ? state.statuses.add(input.value) : state.statuses.delete(input.value); state.limit = 48; render(); reportFilterUse("status"); }));
   elements.sort.addEventListener("change", () => { state.sort = elements.sort.value; render(); reportFilterUse("sort"); });

@@ -2934,7 +2934,7 @@ ${sections}
     await copyDir(path.join(ROOT, "assets"), path.join(dist, "assets")).catch(() => console.log("[build][warn] assets/ 不存在 → 未同步到 dist"));
     // 运行时静态资源（页面直接引用的 JS/CSS/图标，必须与根目录保持一致）
     // mps-beian.png = 公安备案官方徽标，全站页脚都引用，漏同步会让每个页脚都掉图
-    for (const asset of ["app.js", "i18n.js", "styles.css", "favicon.svg", "mps-beian.png"]) {
+    for (const asset of ["app.js", "i18n.js", "semantic-search.js", "styles.css", "favicon.svg", "mps-beian.png"]) {
       await copyFile(path.join(ROOT, asset), path.join(dist, asset));
     }
     // IndexNow key 验证文件（Bing 站点所有权验证，必须部署到站点根目录）
