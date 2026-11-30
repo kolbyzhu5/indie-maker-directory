@@ -13,8 +13,11 @@ on:
       - "docs/**"
       - "README.md"
       - "*.zip"
+  # 北京时间每天 01:13（UTC 17:13）。选冷门非整点避开 GitHub 排队高峰。
+  # ⚠️ GitHub scheduled 在高峰期会延迟数小时（实测最近 5 次延迟到 UTC 03:00–06:00 才跑），
+  # 故把计划时间提前约 5 小时留出缓冲：即使延迟，落地也在清晨而非中午之后。
   schedule:
-    - cron: "20 22 * * *"
+    - cron: "13 17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +27,11 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # 2026-11-30：由 true 改为 false。
+  # true 时「后触发的 push」会取消「正在跑的定时任务」，导致当天定时同步被静默挤掉
+  # （11/30 实例：09:58 的 push 取消了 scheduled run，首页时间卡在 11/29）。
+  # 改 false 后两者排队执行，最多多跑一次部署，产物一致、无害。
+  cancel-in-progress: false
 
 jobs:
   update:
