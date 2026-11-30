@@ -1,0 +1,6 @@
+{
+  "comment": "上游条目「访问官网」链接覆盖表。key = 上游原始 URL（比较时忽略大小写），value = 本站实际使用的 URL。用途：作者要求加 utm 统计参数等，只改外链、不动名称/介绍/id（id 不变，slug 与英文翻译缓存不受影响）。sync-data 在上游解析后、URL 去重前应用；上游若改了原始 URL，覆盖自动失效（不会误伤）。",
+  "overrides": {
+    "https://hy.ithinkai.cn/": "https://hy.ithinkai.cn/?utm_source=indiemaker.cn&utm_medium=ai_directory"
+  }
+}
