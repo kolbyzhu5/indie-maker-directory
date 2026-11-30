@@ -248,9 +248,16 @@ function buildSlugMap(projects) {
     baseCount.set(base, (baseCount.get(base) || 0) + 1);
   }
   const map = new Map();
+  const used = new Set();
   for (const p of projects) {
     const base = asciiSlug(p.name) || "project";
-    map.set(p.id, baseCount.get(base) === 1 ? base : `${base}-${hash8(p.id).slice(0, 6)}`);
+    let slug = baseCount.get(base) === 1 ? base : `${base}-${hash8(p.id).slice(0, 6)}`;
+    // 二次碰撞兜底：djb2 高 24 位对「只差末位」的相邻 id（如 custom-20261130-10/-14）会撞车，
+    // 先到者保留原 slug（URL 不变），后到者改用完整 8 位 hash，再不行加序号
+    if (used.has(slug)) slug = `${base}-${hash8(p.id)}`;
+    for (let n = 2; used.has(slug); n++) slug = `${base}-${hash8(p.id)}-${n}`;
+    used.add(slug);
+    map.set(p.id, slug);
   }
   return map;
 }

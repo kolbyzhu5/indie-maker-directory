@@ -1,10 +1,10 @@
-# AI 独立制造所 · 全部产品清单（3916）
+# AI 独立制造所 · 全部产品清单（3917）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-11-30（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3236）
+## 大众产品（3237）
 
 - **[轻录 QingLu](https://github.com/jiusi1-cpu/QingLu/releases/tag/v1.1.0)** — 开发者 jiusi1-cpu · 未分类 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/qinglu.html)
   约 271 KiB 的离线安卓录屏工具，用硬件编码录制手机或平板画面，悬浮胶囊可查看时长和两步确认停录，录像保存在本机
@@ -47,6 +47,9 @@
 
 - **[58 / 80 mm 热敏小票试打](https://receipt-print-preview.pages.dev/)** — 开发者 Receipt Print Check · 文档办公 / 效率工具 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/58-80-mm.html)
   热敏小票机试打工具：用一张虚构订单免费试打 58 mm 或 80 mm 小票，核对左右边线是否被截边、长商品名换行、金额和测试二维码；无需登录，打印在使用者自己的浏览器与打印设备上完成，适合 Windows 门店收银系统实施和售后；另有 ¥99 团队验收包、¥149 单台人工验收等可选付费服务，试打本身免费
+
+- **[增长样本库](https://growth-case-lab.fuzzy-moss-4969.chatgpt.site/?ref=indiemaker)** — 开发者 增长样本库团队 · 效率工具 / 免费工具 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/project-b44ffbee.html)
+  独立产品获客案例库：按赛道、获客渠道和收入证据筛选公开案例，每条都能追溯原始出处，并区分「做了什么 / 看到什么 / 不能归因什么」；当前手工核对 8 个案例，不是实时营收榜、不预测收益。内置实验台，可把案例改成自己的获客实验并保存在本地浏览器，可免费下载实验模板；无需登录。站内另有约 ¥49 的定制拆解，目前仅登记意向、不收款
 
 - **[TokenyTab](https://github.com/tokeny-ai/TokenyTab)** — 开发者 tokeny-ai · AI 工具 / 图片工具 / 开发工具 / 浏览器扩展 / 生活服务 · 已上线 · 收录 2026-11-29 · [详情页](https://indiemaker.cn/p/tokenytab.html)
   AI 原生 Chrome/Edge 新标签页与侧边栏扩展，内置 58 个免额外 API Key 的网站工具，直接复用浏览器登录态搜索资讯，或驱动 Photopea 修图、iLoveIMG 去背景，跑通陌生网站后还能沉淀为可复用工具；支持卡片网格、实时天气动态壁纸、一句话生成小组件、本地知识库与文件夹挂载，纯本地运行、自带模型 Key，MIT 开源免费

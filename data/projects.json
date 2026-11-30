@@ -4,13 +4,13 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-30T14:47:14.894Z",
+  "generatedAt": "2026-11-30T14:50:24.905Z",
   "counts": {
-    "total": 3916,
-    "main": 3236,
+    "total": 3917,
+    "main": 3237,
     "programmer": 485,
     "game": 195,
-    "custom": 14
+    "custom": 15
   },
   "categoryCounts": {
     "图片工具": 759,
@@ -19,10 +19,10 @@
     "文档办公": 399,
     "浏览器扩展": 458,
     "音视频": 713,
-    "免费工具": 975,
+    "免费工具": 976,
     "开发工具": 794,
     "AI 工具": 1342,
-    "效率工具": 536,
+    "效率工具": 537,
     "游戏娱乐": 220,
     "社交社区": 140
   },
@@ -374,6 +374,24 @@
       "categories": [
         "文档办公",
         "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261130-14",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "增长样本库团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "增长样本库",
+      "url": "https://growth-case-lab.fuzzy-moss-4969.chatgpt.site/?ref=indiemaker",
+      "status": "online",
+      "description": "独立产品获客案例库：按赛道、获客渠道和收入证据筛选公开案例，每条都能追溯原始出处，并区分「做了什么 / 看到什么 / 不能归因什么」；当前手工核对 8 个案例，不是实时营收榜、不预测收益。内置实验台，可把案例改成自己的获客实验并保存在本地浏览器，可免费下载实验模板；无需登录。站内另有约 ¥49 的定制拆解，目前仅登记意向、不收款",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "免费工具"
       ],
       "source": "custom"
     },
