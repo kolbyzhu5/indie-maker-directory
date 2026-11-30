@@ -4,29 +4,113 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-30T08:51:56.876Z",
+  "generatedAt": "2026-11-30T14:33:59.447Z",
   "counts": {
-    "total": 3910,
-    "main": 3231,
-    "programmer": 484,
+    "total": 3916,
+    "main": 3236,
+    "programmer": 485,
     "game": 195,
-    "custom": 13
+    "custom": 14
   },
   "categoryCounts": {
-    "文档办公": 398,
-    "浏览器扩展": 459,
-    "图片工具": 757,
-    "音视频": 712,
-    "免费工具": 974,
-    "AI 工具": 1341,
+    "图片工具": 759,
+    "教育学习": 218,
+    "生活服务": 132,
+    "文档办公": 399,
+    "浏览器扩展": 458,
+    "音视频": 713,
+    "免费工具": 975,
     "开发工具": 794,
-    "效率工具": 535,
-    "生活服务": 131,
+    "AI 工具": 1342,
+    "效率工具": 536,
     "游戏娱乐": 220,
-    "教育学习": 217,
     "社交社区": 140
   },
   "projects": [
+    {
+      "id": "main-20261130-jiusi1-cpu-轻录-qinglu",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "jiusi1-cpu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jiusi1-cpu"
+        }
+      ],
+      "name": "轻录 QingLu",
+      "url": "https://github.com/jiusi1-cpu/QingLu/releases/tag/v1.1.0",
+      "status": "online",
+      "description": "约 271 KiB 的离线安卓录屏工具，用硬件编码录制手机或平板画面，悬浮胶囊可查看时长和两步确认停录，录像保存在本机",
+      "extraLinks": [
+        {
+          "label": "源码（MIT）",
+          "url": "https://github.com/jiusi1-cpu/QingLu"
+        }
+      ],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261130-yingyeung575-common-room-預約平台",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "Common Room 团队",
+      "city": "香港",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yingyeung575"
+        }
+      ],
+      "name": "Common Room 預約平台",
+      "url": "https://www.common-room.hk",
+      "status": "online",
+      "description": "在香港搜索派对房、活动场地、酒店、游船和私人餐饮空间，可在线预订支持即时确认的酒店或联系场地经营者",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261130-yinevg-lifebadges",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "Yinevg",
+      "city": "广州",
+      "makerLinks": [],
+      "name": "LifeBadges",
+      "url": "https://www.lifebadges.online/",
+      "status": "online",
+      "description": "人生成就收藏网站，把旅行、学习、关系与成长中的重要时刻，变成专属勋章。浏览人生图鉴、收藏成就，生成并分享专属海报",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "教育学习",
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261130-jjsaihub-find-remote-jobs",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "JJ",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JJsAIhub"
+        }
+      ],
+      "name": "Find Remote Jobs",
+      "url": "https://findremote.online/",
+      "status": "online",
+      "description": "全球纯远程职位聚合与降噪平台。整合国内外数十个招聘渠道与数百家企业官网信源，前置剔除伪远程、中介代招及限制海外属地的无效职位，提供英文职位中文精译与重点速览，免注册直达雇主官方投递入口",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
     {
       "id": "main-20261130-zenoven-pdf-fan",
       "edition": "main",
@@ -166,6 +250,33 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261130-latentide-微澜-latentide",
+      "edition": "programmer",
+      "addedAt": "2026-11-30",
+      "maker": "微澜 Latentide 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/latentide"
+        }
+      ],
+      "name": "微澜 Latentide",
+      "url": "https://latentide.com/?utm_source=gh-cn-indie&utm_medium=directory&utm_campaign=presence-2026-12",
+      "status": "online",
+      "description": "多模型 API 网关，一个 Key 同时兼容 OpenAI Chat Completions、Responses 与 Anthropic Messages 协议，按量付费无月费，价目公开、每次调用可逐笔对账",
+      "extraLinks": [
+        {
+          "label": "公开横评",
+          "url": "https://github.com/latentide/claude-api-relay-compare"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261130-cuihuan-llm-gateway-bench",
       "edition": "programmer",
       "addedAt": "2026-11-30",
@@ -245,6 +356,24 @@
       "categories": [
         "开发工具",
         "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261130-13",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "Receipt Print Check",
+      "city": "",
+      "makerLinks": [],
+      "name": "58 / 80 mm 热敏小票试打",
+      "url": "https://receipt-print-preview.pages.dev/",
+      "status": "online",
+      "description": "热敏小票机试打工具：用一张虚构订单免费试打 58 mm 或 80 mm 小票，核对左右边线是否被截边、长商品名换行、金额和测试二维码；无需登录，打印在使用者自己的浏览器与打印设备上完成，适合 Windows 门店收银系统实施和售后；另有 ¥99 团队验收包、¥149 单台人工验收等可选付费服务，试打本身免费",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "效率工具"
       ],
       "source": "custom"
     },
@@ -11972,7 +12101,7 @@
       "name": "Pixsolo",
       "url": "https://www.pixsolo.com/",
       "status": "online",
-      "description": "为 iOS / Android 开发者设计应用商店上架截图的网页工具，打开浏览器即用、无需安装",
+      "description": "在线图片设计平台，核心工具是四步做出 App Store / Google Play 上架截图的 App截图套装（150+ 款设备外壳，目前免费导出）；另有 AI 抠图、AI 消除、AI 替换等 8 个 AI 图片工具，以及图片工具箱、设备样机、视频转GIF 等免费的基础工具，需登录",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -11980,8 +12109,10 @@
         }
       ],
       "categories": [
-        "开发工具",
-        "浏览器扩展"
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -48172,6 +48303,95 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260120-monsoonw-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-01-20",
+      "maker": "monsoonw",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260120-monsoonw-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-01-20",
+      "maker": "monsoonw",
+      "city": "",
+      "makerLinks": [],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260120-monsoonw-独立星球",
+      "edition": "main",
+      "addedAt": "2026-01-20",
+      "maker": "monsoonw",
+      "city": "",
+      "makerLinks": [],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260120-monsoonw-独立观察",
+      "edition": "main",
+      "addedAt": "2026-01-20",
+      "maker": "monsoonw",
+      "city": "",
+      "makerLinks": [],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260119-peekaboo-音频转文字",
       "edition": "main",
       "addedAt": "2026-01-19",
@@ -48348,115 +48568,6 @@
         "AI 工具",
         "图片工具",
         "效率工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260117-hugh-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-01-17",
-      "maker": "Hugh",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "博客",
-          "url": "https://pixsprout.com/posts"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260117-hugh-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-01-17",
-      "maker": "Hugh",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "博客",
-          "url": "https://pixsprout.com/posts"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260117-hugh-独立星球",
-      "edition": "main",
-      "addedAt": "2026-01-17",
-      "maker": "Hugh",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "博客",
-          "url": "https://pixsprout.com/posts"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260117-hugh-独立观察",
-      "edition": "main",
-      "addedAt": "2026-01-17",
-      "maker": "Hugh",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "博客",
-          "url": "https://pixsprout.com/posts"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
