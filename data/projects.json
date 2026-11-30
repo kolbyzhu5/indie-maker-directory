@@ -4,22 +4,22 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-29T15:57:58.674Z",
+  "generatedAt": "2026-11-30T01:58:52.683Z",
   "counts": {
-    "total": 3900,
-    "main": 3222,
+    "total": 3901,
+    "main": 3223,
     "programmer": 483,
     "game": 195,
     "custom": 10
   },
   "categoryCounts": {
+    "免费工具": 971,
     "AI 工具": 1338,
     "图片工具": 756,
     "开发工具": 792,
     "浏览器扩展": 457,
     "生活服务": 131,
     "音视频": 710,
-    "免费工具": 970,
     "效率工具": 534,
     "文档办公": 396,
     "游戏娱乐": 220,
@@ -27,6 +27,28 @@
     "社交社区": 140
   },
   "projects": [
+    {
+      "id": "main-20261130-yunming021-bot-内在星球",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "内在星球项目组",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yunming021-bot"
+        }
+      ],
+      "name": "内在星球",
+      "url": "https://innerplanet.top/?from=creator&utm_source=indie_list&utm_campaign=first50",
+      "status": "online",
+      "description": "中文趣味性格测试，做 24 个情境选择，生成自己的星球和星格卡；朋友之间可以交换星号、互访和留言。答题与生成免费，星球临时保留一小时，长期保存和收藏内容可选付费（19.9 元）",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261129-tokeny-ai-tokenytab",
       "edition": "main",
