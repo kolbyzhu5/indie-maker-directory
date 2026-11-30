@@ -4,21 +4,21 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-30T08:21:06.265Z",
+  "generatedAt": "2026-11-30T08:25:50.716Z",
   "counts": {
-    "total": 3908,
-    "main": 3229,
+    "total": 3909,
+    "main": 3230,
     "programmer": 484,
     "game": 195,
-    "custom": 11
+    "custom": 12
   },
   "categoryCounts": {
     "文档办公": 398,
     "浏览器扩展": 459,
     "图片工具": 757,
-    "音视频": 711,
+    "音视频": 712,
     "免费工具": 974,
-    "AI 工具": 1339,
+    "AI 工具": 1340,
     "开发工具": 793,
     "效率工具": 535,
     "生活服务": 131,
@@ -209,6 +209,24 @@
       "categories": [
         "效率工具",
         "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261130-11",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "北京符动科技有限公司",
+      "city": "",
+      "makerLinks": [],
+      "name": "爆赞 AI",
+      "url": "https://baozan.cgref.cn/s/9we2p8xngo",
+      "status": "online",
+      "description": "一站式 AI 视频创作平台：用无限画布串联创意、剧本、分镜、图片生成、视频生成、配音字幕与成片导出；聚合 Seedance 2.5/2.0、Wan 3.0、GPT-Image、Nano Banana 等模型，内置电商、短剧等爆款模板，适合商家和创作者低成本批量生成短视频",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "AI 工具"
       ],
       "source": "custom"
     },
