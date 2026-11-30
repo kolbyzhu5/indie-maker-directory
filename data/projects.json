@@ -4,13 +4,13 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-30T08:35:31.946Z",
+  "generatedAt": "2026-11-30T08:42:34.031Z",
   "counts": {
-    "total": 3909,
-    "main": 3230,
+    "total": 3910,
+    "main": 3231,
     "programmer": 484,
     "game": 195,
-    "custom": 12
+    "custom": 13
   },
   "categoryCounts": {
     "文档办公": 398,
@@ -18,8 +18,8 @@
     "图片工具": 757,
     "音视频": 712,
     "免费工具": 974,
-    "AI 工具": 1340,
-    "开发工具": 793,
+    "AI 工具": 1341,
+    "开发工具": 794,
     "效率工具": 535,
     "生活服务": 131,
     "游戏娱乐": 220,
@@ -226,6 +226,24 @@
       "extraLinks": [],
       "categories": [
         "音视频",
+        "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261130-12",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "函子Zion 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "函子Zion",
+      "url": "https://functorz.cgref.cn/s/20epw0qkw1",
+      "status": "online",
+      "description": "全栈 Vibe No-Coding AI 应用开发工具：用自然语言对话生成看得懂、改得动的全栈应用，覆盖 UI、数据库、业务逻辑、权限、AI Agent 与支付，支持可视化持续修改，一键发布网页、H5、微信小程序；自带大模型接入与数据预处理，可视化编辑数据模型并自动生成管理后台，内置微信/支付宝支付与 SEO 配置，适合无代码快速搭建 SaaS 与消费级应用",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
         "AI 工具"
       ],
       "source": "custom"
