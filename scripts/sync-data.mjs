@@ -222,18 +222,30 @@ async function loadCustomProjects() {
   }
 }
 
-// 读取上游条目 URL 覆盖表（作者要求加 utm 等，只改外链、不动其它字段）
+// 读取上游条目覆盖表：
+//   overrides: { 上游原URL: 展示URL }          —— 作者要求加 utm 等，只改外链
+//   fields:    { 上游原URL: {description,categories,maker,city} } —— 作者补全介绍/分类（白名单字段）
+// 两者 key 均按「上游原始 URL 小写」匹配；id/name/addedAt 永不被覆盖 → slug 与英文翻译缓存稳定
+const FIELD_OVERRIDE_WHITELIST = ["description", "categories", "maker", "city"];
 async function loadUrlOverrides() {
+  const empty = { urls: new Map(), fields: new Map() };
   try {
     const raw = await readFile(path.join(ROOT, "data/url-overrides.json"), "utf8");
     const data = JSON.parse(raw);
-    const map = new Map();
+    const urls = new Map();
     for (const [from, to] of Object.entries(data?.overrides || {})) {
-      if (from && to) map.set(String(from).trim().toLowerCase(), String(to).trim());
+      if (from && to) urls.set(String(from).trim().toLowerCase(), String(to).trim());
     }
-    return map;
+    const fields = new Map();
+    for (const [from, patch] of Object.entries(data?.fields || {})) {
+      if (!from || !patch || typeof patch !== "object") continue;
+      const clean = {};
+      for (const k of FIELD_OVERRIDE_WHITELIST) if (patch[k] !== undefined) clean[k] = patch[k];
+      if (Object.keys(clean).length) fields.set(String(from).trim().toLowerCase(), clean);
+    }
+    return { urls, fields };
   } catch {
-    return new Map();
+    return empty;
   }
 }
 
@@ -274,13 +286,18 @@ export async function syncData(skipUpload = false) {
   }
 
   // 应用 URL 覆盖（仅对上游条目；在去重前，保证去重 key 与最终展示一致）
-  const urlOverrides = await loadUrlOverrides();
-  let overridden = 0;
+  const { urls: urlOverrides, fields: fieldOverrides } = await loadUrlOverrides();
+  let overridden = 0, patched = 0;
   for (const project of batches) {
+    // 字段覆盖先于 URL 覆盖：key 是上游原始 URL，此时 project.url 还没被改
+    const patch = fieldOverrides.get(project.url.toLowerCase());
+    if (patch) { Object.assign(project, patch); patched++; }
     const to = urlOverrides.get(project.url.toLowerCase());
     if (to) { project.url = to; overridden++; }
   }
-  if (urlOverrides.size) console.log(`[override] 覆盖表 ${urlOverrides.size} 条，本次命中 ${overridden} 条`);
+  if (urlOverrides.size || fieldOverrides.size) {
+    console.log(`[override] URL 覆盖 ${urlOverrides.size} 条/命中 ${overridden}；字段覆盖 ${fieldOverrides.size} 条/命中 ${patched}`);
+  }
 
   // 合并人工收录源（独立文件，读不覆盖）
   const customItems = await loadCustomProjects();

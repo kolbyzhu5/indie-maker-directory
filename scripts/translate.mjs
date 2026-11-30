@@ -165,7 +165,7 @@ async function main() {
         for (const p of batch.items) {
           try {
             const en = fixTerms(await translateOne(p.description));
-            if (looksUntranslated(p.description, en)) throw new Error("疑似未翻译（输出仍含中文）");
+            if (!en.trim() || looksUntranslated(p.description, en)) throw new Error("空结果或疑似未翻译");
             cache[p.id] = { descEn: en, at: new Date().toISOString().slice(0, 10) };
             consecFail = 0;
           } catch (e) {

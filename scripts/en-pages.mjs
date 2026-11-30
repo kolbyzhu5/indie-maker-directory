@@ -997,7 +997,7 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
       <div class="card-top"><span class="edition-badge">${EN_EDITION[x.edition] || "Indie product"}</span><time class="card-date">${x.addedAt}</time></div>
       <h2><a href="/en/p/${xs}.html">${esc(enNameOf(x))}</a></h2>
       <p>${xd}</p>
-      <div class="card-footer"><span class="maker">${esc(x.maker)}</span><a class="visit" href="/en/p/${xs}.html">Details ↗</a></div>
+      <div class="card-footer"><span class="maker">${esc(enMakerOf(x))}</span><a class="visit" href="/en/p/${xs}.html">Details ↗</a></div>
     </article>`;
     })
     .join("");
@@ -1006,12 +1006,12 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: enNameOf(p),
-    description: hasEn ? descEn : `${enNameOf(p)} — a tool by ${p.maker}${enCityOf(p.city) ? `, based in ${enCityOf(p.city)}` : ""}. English translation pending.`,
+    description: hasEn ? descEn : `${enNameOf(p)} — a tool by ${enMakerOf(p)}${enCityOf(p.city) ? `, based in ${enCityOf(p.city)}` : ""}. English translation pending.`,
     url: p.url,
     applicationCategory: catEn,
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
-    author: { "@type": "Person", name: p.maker },
+    author: { "@type": "Person", name: enMakerOf(p) },
     datePublished: p.addedAt,
     inLanguage: "en"
   });
@@ -1037,7 +1037,7 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
   const title = `${enNameOf(p)} — ${catEn} by indie developers | Indie Maker`;
   const metaDesc = hasEn
     ? (descEn.length > 300 ? descEn.slice(0, 297) + "..." : descEn)
-    : `${enNameOf(p)} — a ${catEn.toLowerCase()} tool by ${p.maker}. English translation pending.`;
+    : `${enNameOf(p)} — a ${catEn.toLowerCase()} tool by ${enMakerOf(p)}. English translation pending.`;
 
   return shell({
     siteUrl,
@@ -1055,7 +1055,7 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
       <p class="detail-desc">${shownDescE}</p>
       ${mtNote}
       <div class="detail-meta">
-        <span><b>Developer</b>${esc(p.maker)}${enCityOf(p.city) ? ` · ${esc(enCityOf(p.city))}` : ""}</span>
+        <span><b>Developer</b>${esc(enMakerOf(p))}${enCityOf(p.city) ? ` · ${esc(enCityOf(p.city))}` : ""}</span>
         <span><b>Status</b>${enStatusChip(p)}</span>
         <span><b>Added</b><time>${p.addedAt}</time></span>
         <span><b>Tags</b>${tagLinks}</span>
