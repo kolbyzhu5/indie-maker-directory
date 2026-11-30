@@ -14,7 +14,8 @@ const state = {
   sort: "newest",
   limit: 48,
   smartOpen: false,  // 智能下拉是否展开
-  smartIndex: -1     // 键盘选中的下拉项
+  smartIndex: -1,    // 键盘选中的下拉项
+  lastResultCount: 0 // 最近一次筛选的结果数（搜索埋点判零结果用）
 };
 
 const elements = {
@@ -104,8 +105,59 @@ function syncURL() {
   }
 }
 
-// 筛选/搜索不再产生 pageview 后，使用行为改用自定义事件上报，保留信号又不稀释浏览数。
-// 去重：连续输入/连点只算一次（800ms 静默窗）。
+// ── 搜索行为结构化埋点 ────────────────────────────────────────────────
+// 约束：Umami 免费版 /events 接口【不返回自定义事件的 data 字段】（2026-11-30 实测：
+// site-filter 的 kind、lang-switch 的 to 全部丢失）。所以搜索词必须编进【事件名】本身，
+// 否则拉不回来看不到。URL 的 ?q= 作为第二信源（syncURL 已写入，日报可交叉验证）。
+//
+// 事件名规范（search-log 解析器依赖此格式，改动必须同步 umami-report.mjs）：
+//   search|<词>         用户提交了一次搜索（source=input/scene/suggest 放 URL 无法带，见下）
+//   search0|<词>        搜索结果数为 0（最有价值：暴露选品缺口 / 词典缺失）
+//   scene|<词>          点击了智能下拉里的「热门场景词」（<词>是场景标签，如"抠图去背景"）
+//   suggest|<词>        点击了智能下拉里的「联想词」（<词>是产品名/分类名）
+//   src-scene|<词>      通过场景词触发的搜索（把来源与搜索词绑在同一事件里）
+//   src-suggest|<词>    通过联想词触发的搜索
+//   conv|detail|<词>    搜索后点进了详情页
+//   conv|outbound|<词>  搜索后点了外链出站
+// 词用 encodeURIComponent 编码（避免 | 分隔冲突 + 中文正常入库），日报侧 decode。
+// 所有事件都不改 URL、不产生 pageview（syncURL 已绕开 Umami 挂钩）。
+
+const SEARCH_EVENT = "search";
+const encTerm = (s) => encodeURIComponent(String(s ?? "").slice(0, 80));
+function trackEvent(name) {
+  try { window.umami?.track?.(name); } catch { /* 埋点失败不影响功能 */ }
+}
+
+// 一次「完整搜索」= 用户停止输入后的最终 query。去掉旧的 800ms 防抖去重（会丢记录），
+// 改为：每次 render 里若 query 非空且与上次上报不同，就上报一次。同一 query 反复 render
+// （改排序/翻页）不重复上报；清空再输入同一词算新的一次（lastLoggedQuery 被清空）。
+let lastLoggedQuery = null;
+function logSearch(query, resultCount, source) {
+  const q = String(query || "").trim();
+  if (!q) { lastLoggedQuery = null; return; }
+  if (q === lastLoggedQuery) return;
+  lastLoggedQuery = q;
+  const term = encTerm(q);
+  trackEvent(`${SEARCH_EVENT}|${term}`);
+  if (resultCount === 0) trackEvent(`search0|${term}`);
+  if (source === "scene") trackEvent(`src-scene|${term}`);
+  else if (source === "suggest") trackEvent(`src-suggest|${term}`);
+}
+
+// 场景词/联想词点击：与 logSearch 的 source 事件区分开——这里记录「下拉本身被用了」，
+// 即使点击后用户没等搜索完成也能留下信号。
+function logPanelClick(kind, label) {
+  trackEvent(`${kind}|${encTerm(label)}`);
+}
+
+// 搜索后的转化：点详情/点出站。词取当前 state.query（用户此刻正处于搜索结果里）。
+function logConversion(type) {
+  const q = String(state.query || "").trim();
+  if (!q) return; // 没在搜索态，不算搜索转化
+  trackEvent(`conv|${type}|${encTerm(q)}`);
+}
+
+// 其余筛选（edition/status/sort/category）沿用 site-filter，保留 800ms 去重即可。
 let filterReportTimer;
 function reportFilterUse(kind) {
   clearTimeout(filterReportTimer);
@@ -193,6 +245,11 @@ function cardTemplate(project, index) {
 function render() {
   if (!state.data) return;
   const projects = filteredProjects();
+  state.lastResultCount = projects.length;
+  // 每次有 query 的渲染都尝试上报；logSearch 内部去重（同词只记一次）。
+  // 搜索词编码进事件名，结果数决定 search0 事件——零结果是最有价值的信号。
+  logSearch(state.query, projects.length, state.lastSearchSource);
+  state.lastSearchSource = null; // 来源只绑第一次，避免后续 render 重复打 source 事件
   elements.resultCount.textContent = t("resultsCount", projects.length);
   const filters = [
     state.query && `“${state.query}”`,
@@ -252,7 +309,7 @@ function renderSmartPanel() {
   }
   const head = q ? t("smartSuggestTitle") : t("smartSceneTitle");
   const rows = items.map((item, i) =>
-    `<button type="button" class="smart-item${i === state.smartIndex ? " is-active" : ""}" data-smart-index="${i}" data-smart-value="${escapeHTML(item.value)}">` +
+    `<button type="button" class="smart-item${i === state.smartIndex ? " is-active" : ""}" data-smart-index="${i}" data-smart-value="${escapeHTML(item.value)}" data-smart-label="${escapeHTML(item.label)}">` +
       `<span class="smart-item-kind ${item.kind}">${item.kind === "scene" ? escapeHTML(t("smartSceneBadge")) : escapeHTML(t("smartSuggestBadge"))}</span>` +
       `<span class="smart-item-label">${escapeHTML(item.label)}</span>` +
       `<span class="smart-item-go" aria-hidden="true">↗</span>` +
@@ -276,13 +333,16 @@ function closeSmartPanel() {
   if (elements.smartPanel) elements.smartPanel.hidden = true;
 }
 
-function applySmartValue(value) {
+function applySmartValue(value, source, label) {
   elements.search.value = value;
   state.query = value.trim();
   state.limit = 48;
+  // 来源传给 render 里的 logSearch，绑定到 search 事件（scene/suggest 来源事件）
+  state.lastSearchSource = source || null;
+  // 下拉项被点击本身就是信号：记录用户看到的 label（场景词"抠图去背景"比 value"抠图"更有意义）
+  if (source === "scene" || source === "suggest") logPanelClick(source, label || value);
   closeSmartPanel();
   render();
-  reportFilterUse("search");
 }
 
 // 注入 ItemList 结构化数据（帮助 Google 展示富结果）
@@ -443,7 +503,8 @@ function bindEvents() {
     } else if (event.key === "Enter") {
       if (state.smartIndex >= 0 && items[state.smartIndex]) {
         event.preventDefault();
-        applySmartValue(items[state.smartIndex].value);
+        const picked = items[state.smartIndex];
+        applySmartValue(picked.value, picked.kind, picked.label);
       } else {
         closeSmartPanel();
       }
@@ -456,7 +517,10 @@ function bindEvents() {
       const item = event.target.closest("[data-smart-value]");
       if (!item) return;
       event.preventDefault(); // 阻止 input 失焦，让点击走完
-      applySmartValue(item.getAttribute("data-smart-value"));
+      const value = item.getAttribute("data-smart-value");
+      const label = item.getAttribute("data-smart-label") || value;
+      const kind = item.querySelector(".smart-item-kind")?.classList.contains("scene") ? "scene" : "suggest";
+      applySmartValue(value, kind, label);
     });
   }
   // 点搜索框外面关闭下拉
@@ -471,6 +535,13 @@ function bindEvents() {
   elements.sort.addEventListener("change", () => { state.sort = elements.sort.value; render(); reportFilterUse("sort"); });
   elements.quickTags.addEventListener("click", (event) => { const button = event.target.closest("button"); if (!button) return; state.category = state.category === button.dataset.category ? "" : button.dataset.category; state.limit = 48; render(); reportFilterUse("category"); });
   elements.loadMore.addEventListener("click", () => { state.limit += 48; render(); });
+  // 搜索转化：在搜索态（state.query 非空）点详情/点外链，记录 conv|detail|词 / conv|outbound|词。
+  // 事件委托，动态卡片同样有效；.visit 的 outbound 声明式埋点照常触发，本事件是额外的搜索口径。
+  elements.grid.addEventListener("click", (event) => {
+    if (!state.query) return;
+    if (event.target.closest("a.visit")) logConversion("outbound");
+    else if (event.target.closest("a.detail") || event.target.closest("h2 a[href*='/p/']") || event.target.closest("h2 a[href*='/en/p/']")) logConversion("detail");
+  });
   document.querySelector("#resetFilters").addEventListener("click", reset);
   document.querySelector("#emptyReset").addEventListener("click", reset);
   elements.langToggle.addEventListener("click", toggleLocale);

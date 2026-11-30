@@ -647,6 +647,71 @@ function analyze(p) {
     paths: [...new Set(utmRows.map((e) => `${e.urlPath}?${e.urlQuery}`))].slice(0, 8)
   };
 
+  // ── 搜索行为解析（2026-11-30）─────────────────────────────────────
+  // 埋点把搜索词编进事件名（Umami 免费版 /events 不返回 data 字段），格式见 app.js 注释。
+  // 事件名里的词是 encodeURIComponent 编码的，这里 decode 还原。
+  // 兼容：新埋点上线前，搜索词只在 URL ?q= 里（site-filter 事件），一并纳入搜索词频次。
+  const decodeTerm = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+  const pickEv = (re) => evList.filter((e) => re.test(e.eventName || ""));
+  const searchEv = pickEv(/^search\|/);
+  const zeroEv = pickEv(/^search0\|/);
+  const sceneEv = pickEv(/^scene\|/);
+  const suggestEv = pickEv(/^suggest\|/);
+  const srcSceneEv = pickEv(/^src-scene\|/);
+  const srcSuggestEv = pickEv(/^src-suggest\|/);
+  const convDetailEv = pickEv(/^conv\|detail\|/);
+  const convOutEv = pickEv(/^conv\|outbound\|/);
+
+  const tallyTerms = (rows, prefixRe) => {
+    const m = new Map();
+    for (const e of rows) {
+      const raw = (e.eventName || "").replace(prefixRe, "");
+      const term = decodeTerm(raw) || "(空)";
+      const prev = m.get(term) || { term, n: 0, sessions: new Set() };
+      prev.n += 1;
+      if (e.sessionId) prev.sessions.add(e.sessionId);
+      m.set(term, prev);
+    }
+    return [...m.values()]
+      .map((x) => ({ term: x.term, n: x.n, sessions: x.sessions.size }))
+      .sort((a, b) => b.n - a.n || a.term.localeCompare(b.term));
+  };
+
+  // URL ?q= 兼容口径：只取 type=2 的 site-filter（type=1 的 pageview 是搜索框停顿误记的，
+  // 见记忆里的坑，不算搜索行为），避免重复。
+  const qUrlEv = evList.filter((e) => String(e.eventType) === "2" && /(?:^|&)q=([^&]*)/.test(e.urlQuery || ""));
+  const tallyQUrl = (() => {
+    const m = new Map();
+    for (const e of qUrlEv) {
+      const raw = decodeURIComponent((e.urlQuery.match(/(?:^|&)q=([^&]*)/) || [])[1] || "");
+      const term = raw || "(空)";
+      const prev = m.get(term) || { term, n: 0, sessions: new Set() };
+      prev.n += 1;
+      if (e.sessionId) prev.sessions.add(e.sessionId);
+      m.set(term, prev);
+    }
+    return [...m.values()].map((x) => ({ term: x.term, n: x.n, sessions: x.sessions.size })).sort((a, b) => b.n - a.n);
+  })();
+
+  const searchLog = {
+    available: searchEv.length > 0 || qUrlEv.length > 0,
+    searches: searchEv.length,          // 结构化 search| 事件数
+    zeroResults: zeroEv.length,
+    zeroTerms: tallyTerms(zeroEv, /^search0\|/).slice(0, 12),
+    sceneClicks: sceneEv.length,
+    sceneTerms: tallyTerms(sceneEv, /^scene\|/).slice(0, 12),
+    suggestClicks: suggestEv.length,
+    suggestTerms: tallyTerms(suggestEv, /^suggest\|/).slice(0, 12),
+    viaScene: srcSceneEv.length,        // 经场景词触发的搜索数
+    viaSuggest: srcSuggestEv.length,    // 经联想词触发的搜索数
+    convDetail: convDetailEv.length,    // 搜索后点详情
+    convOutbound: convOutEv.length,     // 搜索后点外链
+    // 搜索词频次：优先结构化事件；为空时回退 URL ?q= 口径（旧埋点兼容）
+    topTerms: searchEv.length ? tallyTerms(searchEv, /^search\|/).slice(0, 12) : tallyQUrl.slice(0, 12),
+    topTermsSource: searchEv.length ? "结构化事件 search|词" : "URL ?q=（旧埋点兼容）",
+    urlQCount: qUrlEv.length
+  };
+
   const events = {
     available: evList.length > 0,
     truncated: p.eventLimit ? evList.length >= p.eventLimit : false,
@@ -793,6 +858,7 @@ function analyze(p) {
     channels: { direct, referral, organic, llm },
     referrers: { bing, google, top: ref.slice(0, 8) },
     events,
+    searchLog,
     overseas: { visitors: overseas, share: total ? +((overseas / total) * 100).toFixed(0) : 0 },
     hourly: (p.pageviews?.pageviews || []).map((r) => ({ t: r.x, v: r.y })),
     top: { paths: realPaths.slice(0, 15), entry: m("entry").slice(0, 8), exit: m("exit").slice(0, 8), country: country.slice(0, 12), browser: m("browser").slice(0, 8), device: m("device"), os: m("os").slice(0, 8) },
@@ -984,6 +1050,38 @@ function buildEventsSection(a) {
     }
   } else {
     lines.push("- 本窗口没有 outbound 事件");
+  }
+
+  // ── 搜索行为（2026-11-30）─────────────────────────────────────────
+  const sl = a.searchLog;
+  if (sl && sl.available) {
+    lines.push("");
+    lines.push("### 搜索行为");
+    lines.push("");
+    lines.push(
+      `- 搜索 **${sl.searches}** 次（口径：${sl.topTermsSource}）；经场景词触发 **${sl.viaScene}**、经联想词触发 **${sl.viaSuggest}**；` +
+        `下拉点击：场景词 **${sl.sceneClicks}**、联想词 **${sl.suggestClicks}**`
+    );
+    lines.push(
+      `- 搜索后转化：点详情 **${sl.convDetail}**、点外链 **${sl.convOutbound}**` +
+        (sl.searches > 0 ? `（转化率 ≈ **${(((sl.convDetail + sl.convOutbound) / sl.searches) * 100).toFixed(0)}%**，样本小仅作参考）` : "")
+    );
+    if (sl.zeroResults > 0) {
+      lines.push(`- ⚠️ **零结果搜索 ${sl.zeroResults} 次** —— 用户想要但站内没有，直接暴露选品缺口 / 词典缺失：`);
+      for (const x of sl.zeroTerms) lines.push(`  - 「${x.term}」×${x.n}（${x.sessions} 会话）`);
+    } else {
+      lines.push("- 零结果搜索：**0**（所有搜索都命中了内容）");
+    }
+    if (sl.topTerms.length) {
+      lines.push("- 搜索词 TOP：");
+      for (const x of sl.topTerms) lines.push(`  - 「${x.term}」×${x.n}（${x.sessions} 会话）`);
+    }
+    if (sl.sceneTerms.length) {
+      lines.push(`- 场景词点击 TOP：${sl.sceneTerms.slice(0, 8).map((x) => `「${x.term}」×${x.n}`).join("、")}`);
+    }
+    if (sl.suggestTerms.length) {
+      lines.push(`- 联想词点击 TOP：${sl.suggestTerms.slice(0, 8).map((x) => `「${x.term}」×${x.n}`).join("、")}`);
+    }
   }
   if (e.dominated && e.dominated.share >= 30) {
     lines.push("");
@@ -1250,6 +1348,16 @@ if (a.events?.available) {
   const li = a.events.lowInteraction;
   if (li && li.sessions > 0) {
     console.log(`低互动会话（≤1 浏览 + 0 自定义事件）：${li.sessions} 个（占访客 ${li.share}%）／浏览 ${li.views} 次（占 ${li.viewsShare}%）`);
+  }
+  if (a.searchLog && a.searchLog.available) {
+    const sl = a.searchLog;
+    console.log(
+      `搜索行为：${sl.searches} 次搜索（场景词触发 ${sl.viaScene} / 联想词触发 ${sl.viaSuggest}）` +
+        `、零结果 ${sl.zeroResults}、下拉点击 场景${sl.sceneClicks}/联想${sl.suggestClicks}` +
+        `、搜索后转化 详情${sl.convDetail}/出站${sl.convOutbound}`
+    );
+    if (sl.topTerms.length) console.log(`  搜索词 TOP：${sl.topTerms.slice(0, 8).map((x) => `${x.term}×${x.n}`).join("、")}`);
+    if (sl.zeroTerms.length) console.log(`  ⚠️ 零结果词：${sl.zeroTerms.map((x) => `${x.term}×${x.n}`).join("、")}`);
   }
   const fc = a.events.fpCluster;
   if (fc && fc.triggered) {
