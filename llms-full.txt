@@ -1,13 +1,31 @@
-# AI 独立制造所 · 全部产品清单（3901）
+# AI 独立制造所 · 全部产品清单（3908）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-11-30（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3223）
+## 大众产品（3229）
+
+- **[PDF Fan](https://pdf.fan/)** — 开发者 zenoven（杭州） · 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/pdf-fan.html)
+  免注册在线 PDF 工具箱，可合并、拆分、压缩 PDF，也能预览缩略图，在指定位置插入漏扫的页面，再检查页序后下载；插页和排序在浏览器处理原 PDF
+
+- **[轻点工具箱](https://qdcto.com/?utm_source=indie_list&utm_medium=referral&utm_campaign=tool_directory)** — 开发者 zzcode（北京） · 图片工具 / 浏览器扩展 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/project-f5d1a0.html)
+  在浏览器里把报名照片压到指定 KB、转换图片格式或制作二维码；压图时可以先对照原图，核对字节数和像素尺寸，再下载
+
+- **[命书](https://mingshu.billpwchan.art/?ref=1c7)** — 开发者 Bill Chan（香港） · 未分类 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/project-0ec18b.html)
+  八字命理网站。填生日先出一张命帖：一幅公有领域的古画、四句判词、每多少人里有一个和你同一页、哪些名人和你同一幅画；再说几件你过去某一年的事，对不对由你自己点。可以把链接发到群里「开一桌」，每人填生辰入席，看谁是这一桌的贵人、谁和谁最较劲；还有 2027 年签和两个人的合盘
+
+- **[公益影像档案馆](https://psa-archive.pages.dev/?utm_source=indie_list)** — 开发者 wqe1212（杭州） · 音视频 / 免费工具 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/project-b7d722.html)
+  纯公益中外经典公益广告在线存档库，收录 1986–2026 年 175 部（中国 55 / 世界 120）短片与 124 部中文字幕，提供 12·2 交通安全日和中小学全官方班会片单及映后讨论题，免费、免注册、无广告
+
+- **[Dere Quiz](https://dere-quiz.com)** — 开发者 Wujie Li · 免费工具 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/dere-quiz.html)
+  动漫 dere 类型测试（免费），16 个情境选择两分钟出结果，给出 10 种 dere 类型的透明百分比、可保存分享的 PNG 卡片，以及每种类型的动漫指南
 
 - **[内在星球](https://innerplanet.top/?from=creator&utm_source=indie_list&utm_campaign=first50)** — 开发者 内在星球项目组 · 免费工具 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/project-8d6cf1.html)
   中文趣味性格测试，做 24 个情境选择，生成自己的星球和星格卡；朋友之间可以交换星号、互访和留言。答题与生成免费，星球临时保留一小时，长期保存和收藏内容可选付费（19.9 元）
+
+- **[熊猫简历](https://pandaresume.cgcr.cn/s/zdkgp8k1r)** — 开发者 自品 · 效率工具 / 文档办公 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/project-b44ffb.html)
+  AI 求职助手：免费在线制作简历，19000+ 岗位范文与模板；AI 生成/改写简历、按目标岗位做匹配度诊断、ATS 机筛自检、AI 模拟面试与投递管理，学生和职场人求职刚需；全站模板免费，PDF 下载与更多 AI 次数需会员
 
 - **[TokenyTab](https://github.com/tokeny-ai/TokenyTab)** — 开发者 tokeny-ai · AI 工具 / 图片工具 / 开发工具 / 浏览器扩展 / 生活服务 · 已上线 · 收录 2026-11-29 · [详情页](https://indiemaker.cn/p/tokenytab.html)
   AI 原生 Chrome/Edge 新标签页与侧边栏扩展，内置 58 个免额外 API Key 的网站工具，直接复用浏览器登录态搜索资讯，或驱动 Photopea 修图、iLoveIMG 去背景，跑通陌生网站后还能沉淀为可复用工具；支持卡片网格、实时天气动态壁纸、一句话生成小组件、本地知识库与文件夹挂载，纯本地运行、自带模型 Key，MIT 开源免费
@@ -1042,7 +1060,7 @@
   macOS 视频处理工具，批量转 MP4、截取片段、裁切画面、旋转和合并；免费、MIT 开源，macOS 13+，需另装 FFmpeg 和 ffprobe
 
 - **[LumaView](https://ixiehao.github.io/LumaView/)** — 开发者 ixiehao · 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-11-02 · [详情页](https://indiemaker.cn/p/lumaview.html)
-  macOS 轻量看图工具，直接浏览文件夹、缩放旋转、查看 EXIF 和多页 PDF；免费、MIT 开源，macOS 12+，通用版 DMG 约 2.5 MB
+  macOS 轻量看图工具，直接浏览文件夹、缩放旋转、查看 EXIF 和多页 PDF；免费、MIT 开源，macOS 12+，提供 Apple 芯片和 Intel 两种 DMG
 
 - **[Nihongo to Japan](https://www.nihongotojapan.com/zh-cn)** — 开发者 Hsiao-Yi Yang · 文档办公 / 教育学习 / 免费工具 · 已上线 · 收录 2026-11-02 · [详情页](https://indiemaker.cn/p/nihongo-to-japan.html)
   日语自学网站，从五十音到 JLPT N1，650+ 篇文法解说、191 课自学教材、程度测验与动词变化表，支持简体中文等 9 种界面；核心内容免费无需注册，另有可选支持方案（额外练习与 PDF），网站含广告
@@ -4695,6 +4713,18 @@
 - **[pixsprout.com](https://pixsprout.com/text-to-stamp)** — 开发者 Hugh · AI 工具 / 图片工具 / 效率工具 · 已上线 · 收录 2026-01-17 · [详情页](https://indiemaker.cn/p/pixsprout-com.html)
   专注于生成复古橡皮印章效果的 AI 工具，支持文字生成印章、图片转印章及自动去底
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Hugh · AI 工具 · 已上线 · 收录 2026-01-17 · [详情页](https://indiemaker.cn/p/ai-d31bce.html)
+  本列表的可搜索、可筛选、每日自动同步的可视化版本
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Hugh · 开发工具 / 免费工具 · 已上线 · 收录 2026-01-17 · [详情页](https://indiemaker.cn/p/project-b01afd.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Hugh · 开发工具 · 已上线 · 收录 2026-01-17 · [详情页](https://indiemaker.cn/p/project-5265df.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Hugh · 浏览器扩展 · 已上线 · 收录 2026-01-17 · [详情页](https://indiemaker.cn/p/project-526a5e.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[MaxVideoAI](https://maxvideoai.com/)** — 开发者 Adrien Millot · AI 工具 / 音视频 · 已上线 · 收录 2026-01-16 · [详情页](https://indiemaker.cn/p/maxvideoai.html)
   多模型 AI 视频生成平台（文生视频 / 图生视频），提供公开的模型页面、提示词参考和示例，用于探索不同的视频生成模型。
 
@@ -4715,18 +4745,6 @@
 
 - **[图片工具箱](https://tools.jvxiao.cn)** — 开发者 jvxiao（Shenzhen） · AI 工具 / 图片工具 · 已上线 · 收录 2026-01-15 · [详情页](https://indiemaker.cn/p/project-f99d8a.html)
   全平台支持的在线图片处理工具集，涵盖压缩、裁剪、AI 抠图、背景替换、格式转换与水印功能
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 jvxiao（Shenzhen） · AI 工具 · 已上线 · 收录 2026-01-15 · [详情页](https://indiemaker.cn/p/ai-4648fe.html)
-  本列表的可搜索、可筛选、每日自动同步的可视化版本
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 jvxiao（Shenzhen） · 开发工具 / 免费工具 · 已上线 · 收录 2026-01-15 · [详情页](https://indiemaker.cn/p/project-3ae273.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 jvxiao（Shenzhen） · 开发工具 · 已上线 · 收录 2026-01-15 · [详情页](https://indiemaker.cn/p/project-8b63a5.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 jvxiao（Shenzhen） · 浏览器扩展 · 已上线 · 收录 2026-01-15 · [详情页](https://indiemaker.cn/p/project-8b6825.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[BMM](https://bmm.lccl.cc)** — 开发者 Y80 · AI 工具 / 效率工具 / 开发工具 · 已上线 · 收录 2026-01-13 · [详情页](https://indiemaker.cn/p/bmm.html)
   你的专属书签管家，含管理员系统、用户系统，支持 AI 自动整理书签、标签，可自行部署
@@ -9675,7 +9693,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（483）
+## 程序员版（484）
+
+- **[llm-gateway-bench](https://github.com/cuihuan/llm-gateway-bench)** — 开发者 cuihuan · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-11-30 · [详情页](https://indiemaker.cn/p/llm-gateway-bench.html)
+  OpenAI 兼容 LLM 网关的黑盒评测命令行工具，测首字延迟、吞吐、成功率和相对官方价的价格倍数，并探测假流式、用量虚报、上下文截断，Node.js 实现、零依赖，MIT 开源
 
 - **[Windows CMake 缓存检查工具包](https://github.com/ZZray/windows-cmake-cache-toolkit)** — 开发者 ZZray · 开发工具 / 免费工具 · 已上线 · 收录 2026-11-29 · [详情页](https://indiemaker.cn/p/windows-cmake.html)
   本地检查 CMake 缓存里的源码目录、生成器和目标平台，用于排查移动源码或切换工具链后复用旧构建目录的报错。PowerShell 版 ¥49 一次购买，输出 JSON，不修改工程文件；另有免费的单文件 HTML 检查源码目录

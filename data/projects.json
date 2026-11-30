@@ -4,29 +4,145 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-30T02:18:00.771Z",
+  "generatedAt": "2026-11-30T07:59:37.296Z",
   "counts": {
-    "total": 3901,
-    "main": 3223,
-    "programmer": 483,
+    "total": 3908,
+    "main": 3229,
+    "programmer": 484,
     "game": 195,
-    "custom": 10
+    "custom": 11
   },
   "categoryCounts": {
-    "免费工具": 971,
-    "AI 工具": 1338,
-    "图片工具": 756,
-    "开发工具": 792,
-    "浏览器扩展": 457,
+    "文档办公": 398,
+    "浏览器扩展": 459,
+    "图片工具": 757,
+    "音视频": 711,
+    "免费工具": 974,
+    "AI 工具": 1339,
+    "开发工具": 793,
+    "效率工具": 535,
     "生活服务": 131,
-    "音视频": 710,
-    "效率工具": 534,
-    "文档办公": 396,
     "游戏娱乐": 220,
     "教育学习": 217,
     "社交社区": 140
   },
   "projects": [
+    {
+      "id": "main-20261130-zenoven-pdf-fan",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "zenoven",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zenoven"
+        }
+      ],
+      "name": "PDF Fan",
+      "url": "https://pdf.fan/",
+      "status": "online",
+      "description": "免注册在线 PDF 工具箱，可合并、拆分、压缩 PDF，也能预览缩略图，在指定位置插入漏扫的页面，再检查页序后下载；插页和排序在浏览器处理原 PDF",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261130-zzcode-轻点工具箱",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "zzcode",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zzcode"
+        }
+      ],
+      "name": "轻点工具箱",
+      "url": "https://qdcto.com/?utm_source=indie_list&utm_medium=referral&utm_campaign=tool_directory",
+      "status": "online",
+      "description": "在浏览器里把报名照片压到指定 KB、转换图片格式或制作二维码；压图时可以先对照原图，核对字节数和像素尺寸，再下载",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261130-billpwchan-命书",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "Bill Chan",
+      "city": "香港",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/billpwchan"
+        }
+      ],
+      "name": "命书",
+      "url": "https://mingshu.billpwchan.art/?ref=1c7",
+      "status": "online",
+      "description": "八字命理网站。填生日先出一张命帖：一幅公有领域的古画、四句判词、每多少人里有一个和你同一页、哪些名人和你同一幅画；再说几件你过去某一年的事，对不对由你自己点。可以把链接发到群里「开一桌」，每人填生辰入席，看谁是这一桌的贵人、谁和谁最较劲；还有 2027 年签和两个人的合盘",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261130-wqe1212-公益影像档案馆",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "wqe1212",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wqe1212"
+        }
+      ],
+      "name": "公益影像档案馆",
+      "url": "https://psa-archive.pages.dev/?utm_source=indie_list",
+      "status": "online",
+      "description": "纯公益中外经典公益广告在线存档库，收录 1986–2026 年 175 部（中国 55 / 世界 120）短片与 124 部中文字幕，提供 12·2 交通安全日和中小学全官方班会片单及映后讨论题，免费、免注册、无广告",
+      "extraLinks": [
+        {
+          "label": "12·2 交通安全专题",
+          "url": "https://psa-archive.pages.dev/topics/jiaotong-anquan?utm_source=indie_list"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261130-wujieli0207-dere-quiz",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "Wujie Li",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wujieli0207"
+        }
+      ],
+      "name": "Dere Quiz",
+      "url": "https://dere-quiz.com",
+      "status": "online",
+      "description": "动漫 dere 类型测试（免费），16 个情境选择两分钟出结果，给出 10 种 dere 类型的透明百分比、可保存分享的 PNG 卡片，以及每种类型的动漫指南",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261130-yunming021-bot-内在星球",
       "edition": "main",
@@ -48,6 +164,53 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "programmer-20261130-cuihuan-llm-gateway-bench",
+      "edition": "programmer",
+      "addedAt": "2026-11-30",
+      "maker": "cuihuan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cuihuan"
+        }
+      ],
+      "name": "llm-gateway-bench",
+      "url": "https://github.com/cuihuan/llm-gateway-bench",
+      "status": "online",
+      "description": "OpenAI 兼容 LLM 网关的黑盒评测命令行工具，测首字延迟、吞吐、成功率和相对官方价的价格倍数，并探测假流式、用量虚报、上下文截断，Node.js 实现、零依赖，MIT 开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://cuihuan.github.io/llm-gateway-bench/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "custom-20261130-10",
+      "edition": "main",
+      "addedAt": "2026-11-30",
+      "maker": "自品",
+      "city": "",
+      "makerLinks": [],
+      "name": "熊猫简历",
+      "url": "https://pandaresume.cgcr.cn/s/zdkgp8k1r",
+      "status": "online",
+      "description": "AI 求职助手：免费在线制作简历，19000+ 岗位范文与模板；AI 生成/改写简历、按目标岗位做匹配度诊断、ATS 机筛自检、AI 模拟面试与投递管理，学生和职场人求职刚需；全站模板免费，PDF 下载与更多 AI 次数需会员",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261129-tokeny-ai-tokenytab",
@@ -10840,7 +11003,7 @@
       "name": "LumaView",
       "url": "https://ixiehao.github.io/LumaView/",
       "status": "online",
-      "description": "macOS 轻量看图工具，直接浏览文件夹、缩放旋转、查看 EXIF 和多页 PDF；免费、MIT 开源，macOS 12+，通用版 DMG 约 2.5 MB",
+      "description": "macOS 轻量看图工具，直接浏览文件夹、缩放旋转、查看 EXIF 和多页 PDF；免费、MIT 开源，macOS 12+，提供 Apple 芯片和 Intel 两种 DMG",
       "extraLinks": [
         {
           "label": "源码与下载",
@@ -48153,6 +48316,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260117-hugh-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-01-17",
+      "maker": "Hugh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "博客",
+          "url": "https://pixsprout.com/posts"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260117-hugh-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-01-17",
+      "maker": "Hugh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "博客",
+          "url": "https://pixsprout.com/posts"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260117-hugh-独立星球",
+      "edition": "main",
+      "addedAt": "2026-01-17",
+      "maker": "Hugh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "博客",
+          "url": "https://pixsprout.com/posts"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260117-hugh-独立观察",
+      "edition": "main",
+      "addedAt": "2026-01-17",
+      "maker": "Hugh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "博客",
+          "url": "https://pixsprout.com/posts"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260116-camgraphe-maxvideoai",
       "edition": "main",
       "addedAt": "2026-01-16",
@@ -48320,131 +48592,6 @@
       "categories": [
         "AI 工具",
         "图片工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260115-jvxiao-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-01-15",
-      "maker": "jvxiao",
-      "city": "Shenzhen",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/jvxiao"
-        },
-        {
-          "label": "博客",
-          "url": "https://jvxiao.cn"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260115-jvxiao-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-01-15",
-      "maker": "jvxiao",
-      "city": "Shenzhen",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/jvxiao"
-        },
-        {
-          "label": "博客",
-          "url": "https://jvxiao.cn"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260115-jvxiao-独立星球",
-      "edition": "main",
-      "addedAt": "2026-01-15",
-      "maker": "jvxiao",
-      "city": "Shenzhen",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/jvxiao"
-        },
-        {
-          "label": "博客",
-          "url": "https://jvxiao.cn"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260115-jvxiao-独立观察",
-      "edition": "main",
-      "addedAt": "2026-01-15",
-      "maker": "jvxiao",
-      "city": "Shenzhen",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/jvxiao"
-        },
-        {
-          "label": "博客",
-          "url": "https://jvxiao.cn"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
