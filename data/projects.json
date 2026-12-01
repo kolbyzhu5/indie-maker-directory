@@ -4,29 +4,383 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-11-30T16:12:41.316Z",
+  "generatedAt": "2026-12-01T03:24:55.457Z",
   "counts": {
-    "total": 3917,
-    "main": 3237,
-    "programmer": 485,
+    "total": 3932,
+    "main": 3251,
+    "programmer": 486,
     "game": 195,
     "custom": 15
   },
   "categoryCounts": {
-    "图片工具": 759,
-    "教育学习": 218,
-    "生活服务": 132,
+    "生活服务": 133,
+    "AI 工具": 1350,
+    "免费工具": 986,
+    "游戏娱乐": 222,
+    "音视频": 717,
+    "教育学习": 219,
+    "开发工具": 799,
+    "图片工具": 765,
+    "浏览器扩展": 460,
+    "效率工具": 538,
     "文档办公": 399,
-    "浏览器扩展": 458,
-    "音视频": 713,
-    "免费工具": 976,
-    "开发工具": 795,
-    "AI 工具": 1342,
-    "效率工具": 537,
-    "游戏娱乐": 220,
     "社交社区": 140
   },
   "projects": [
+    {
+      "id": "main-20261201-idealistyu-城市制霸",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "Yu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/IdealistYu"
+        }
+      ],
+      "name": "城市制霸",
+      "url": "https://china.loveyou.moe",
+      "status": "online",
+      "description": "中国城市足迹地图，标记去过的 370 座城市，生成可分享的「制霸图」和链接",
+      "extraLinks": [
+        {
+          "label": "源码（MIT）",
+          "url": "https://github.com/IdealistYu/china-ex-city"
+        }
+      ],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-gtsdragon-doodle-to-art",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "gtsdragon",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gtsdragon"
+        }
+      ],
+      "name": "Doodle to Art",
+      "url": "https://doodletoart.site/zh",
+      "status": "online",
+      "description": "AI 草图转插画工具，登录后每个账号可免费成功生成并下载一张无额外水印的原图。在网页上画好线稿、选画风就能生成，失败保留免费次数，之后按张使用预付积分",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-gtsdragon-tarotpause",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "gtsdragon",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gtsdragon"
+        }
+      ],
+      "name": "TarotPause",
+      "url": "https://tarotpause.shop/zh",
+      "status": "online",
+      "description": "可免费体验的互动塔罗，访客可解读一次，登录后每天最多三次。自己选三张或六张牌，围绕提问逐张查看解读，供娱乐和个人反思",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-1驾考开发团队-1驾考-科目三模拟灯光",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "1驾考开发团队",
+      "city": "广州",
+      "makerLinks": [],
+      "name": "1驾考 · 科目三模拟灯光",
+      "url": "https://www.1jiakao.cn/dengguang/",
+      "status": "online",
+      "description": "准备科目三的学员可先在网页上试按灯光控件，再用随机语音指令练习远近光、转向灯等操作。页面可按地区查找考场对应的灯光题库，也提供常见指令和操作对照表。查看资料和试灯可直接打开，开始语音模拟需微信扫码登录",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-小码-结算后退款对账",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "小码",
+      "city": "",
+      "makerLinks": [],
+      "name": "结算后退款对账",
+      "url": "https://xmbu.net/shop/resource/2127413874070708226",
+      "status": "online",
+      "description": "给电商小店用的 Windows 离线工具。把同一期间的结算与退款导出整理成两份 CSV，解压后双击运行。逐笔核对结算后退款、重复事件与异常，并在结果里保留原表行号",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-ayithub-imov-dev",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "周伟源",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ayithub"
+        }
+      ],
+      "name": "imov.dev",
+      "url": "https://imov.dev/",
+      "status": "online",
+      "description": "AI 创作平台，几秒内生成视频、图片和音乐，支持文生图、图生图、文生视频、图生视频和 AI 音乐，提供商用授权，按量付费无需月订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-ayithub-vynyo-com",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "周伟源",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ayithub"
+        }
+      ],
+      "name": "vynyo.com",
+      "url": "https://vynyo.com/",
+      "status": "online",
+      "description": "浏览器端 AI 创意工作台，支持虚拟发型与发色预览、AI 人像、图像生成与编辑、商品摄影、图片翻译，以及文生视频和图生视频；注册可获免费试用积分，另有付费积分包与月付/年付订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-sinmirror-sinmirror",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "SinMirror",
+      "city": "",
+      "makerLinks": [],
+      "name": "SinMirror",
+      "url": "https://sinmirror.com/",
+      "status": "online",
+      "description": "免费网页情境测验，在 14 或 21 道日常两难题中作出选择，用得分最高的两项倾向生成一张可保存的角色卡。共 42 种组合，支持中文，无需注册",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-vicmini-image-to-image-ai-pictcraft",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "vicmini",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vicmini"
+        }
+      ],
+      "name": "Image to Image AI - PictCraft",
+      "url": "https://pictcraft.com",
+      "status": "online",
+      "description": "AI 图生图工具，上传一张照片、用一句话说要改哪里，只改这一处、人物和构图保持原样；能换背景、换衣服、换画风、修老照片，最多 5 张图一起参考，输出 1K/2K/4K，图片无水印",
+      "extraLinks": [
+        {
+          "label": "图生图 Prompt 合集",
+          "url": "https://github.com/vicmini/awesome-image-to-image-prompts"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-firn-绘影-huiying",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "Firn",
+      "city": "",
+      "makerLinks": [],
+      "name": "绘影 HuiYing",
+      "url": "https://screen-annotato.sooolink.cn/",
+      "status": "online",
+      "description": "Windows 和 macOS 录屏与截图工具，录教程时能直接画箭头、加文字和序号，标记随画面录进成片。支持滚动长截图、本地 OCR 和截图翻译，基础功能免费且无需注册",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-jimmysenior-lobbyclip",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "jimmysenior",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jimmysenior"
+        }
+      ],
+      "name": "LobbyClip",
+      "url": "https://www.lobbyclip.com/",
+      "status": "online",
+      "description": "双人 AI 短视频工具，上传两张照片生成 Hotel Lobby 主题视频；每日开放时段内提供终身一次的 3 秒 480p 免费预览，付费积分包 4.99 美元起，无需订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-jimmysenior-freeai-go",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "jimmysenior",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jimmysenior"
+        }
+      ],
+      "name": "FreeAI Go",
+      "url": "https://www.freeaigo.com/",
+      "status": "online",
+      "description": "免费 AI 工具导航与比较网站，按任务和免费使用方式筛选 30 款工具，覆盖 10 类任务；最多同时比较 3 款并下载候选清单，基础浏览和比较无需注册",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-yongzhang525433-searchvitals",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "yongzhang525433",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yongzhang525433"
+        }
+      ],
+      "name": "SearchVitals",
+      "url": "https://searchvitals.com/",
+      "status": "online",
+      "description": "面向站长与独立开发者的免费网站性能与技术 SEO 诊断工具箱，免登录一键检测 Core Web Vitals (INP/LCP/CLS)、验证 robots.txt 对 AI 爬虫的拦截规则并生成 llms.txt 标准文件",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261201-yining365-face-rating-test",
+      "edition": "main",
+      "addedAt": "2026-12-01",
+      "maker": "Face Rating Test Team",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yining365"
+        }
+      ],
+      "name": "Face Rating Test",
+      "url": "https://faceratingtest.com/",
+      "status": "online",
+      "description": "AI 颜值测试网页（英文界面），传一张正脸自拍，免费看满分 100 的总分和对称、三庭、五眼、比例、眼部五项分数，测量线直接画在照片上；按离参考脸常见范围的远近打分，不套黄金比例；免费测试在浏览器本地计算，照片不上传、无需注册；完整文字报告一次性 $14.99，不订阅",
+      "extraLinks": [
+        {
+          "label": "打分方法",
+          "url": "https://faceratingtest.com/methodology/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261201-hanzili-ca-cra-gst34-hst-qst-quick-method-cli",
+      "edition": "programmer",
+      "addedAt": "2026-12-01",
+      "maker": "hanzili",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hanzili"
+        }
+      ],
+      "name": "ca-cra-gst34-hst-qst-quick-method-cli",
+      "url": "https://github.com/hanzili/ca-cra-gst34-hst-qst-quick-method-cli",
+      "status": "online",
+      "description": "加拿大 CRA GST34 / HST（含新斯科舍省 14%）与魁北克 QST FPZ-500-V 命令行计算与核对工具，支持 50% 餐饮及 $37K 乘用车 ITC 上限、RC4058 Quick Method 对比、$30K 小供应商阈值监控、BN Luhn 校验与 $0.00 借贷平衡总账分录；Node.js 零依赖、43 项自动化测试、MIT 开源",
+      "extraLinks": [
+        {
+          "label": "在线工作台",
+          "url": "https://canadagst.hanzilla.co"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261130-jiusi1-cpu-轻录-qinglu",
       "edition": "main",
@@ -47941,6 +48295,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260202-wangerblog-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-02-02",
+      "maker": "wangerblog",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wangerblog"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260202-wangerblog-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-02-02",
+      "maker": "wangerblog",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wangerblog"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260202-wangerblog-独立星球",
+      "edition": "main",
+      "addedAt": "2026-02-02",
+      "maker": "wangerblog",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wangerblog"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260202-wangerblog-独立观察",
+      "edition": "main",
+      "addedAt": "2026-02-02",
+      "maker": "wangerblog",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wangerblog"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260130-ivanvolt-us-address-generator",
       "edition": "main",
       "addedAt": "2026-01-30",
@@ -48318,95 +48781,6 @@
       "extraLinks": [],
       "categories": [
         "音视频"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260120-monsoonw-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-01-20",
-      "maker": "monsoonw",
-      "city": "",
-      "makerLinks": [],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260120-monsoonw-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-01-20",
-      "maker": "monsoonw",
-      "city": "",
-      "makerLinks": [],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260120-monsoonw-独立星球",
-      "edition": "main",
-      "addedAt": "2026-01-20",
-      "maker": "monsoonw",
-      "city": "",
-      "makerLinks": [],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260120-monsoonw-独立观察",
-      "edition": "main",
-      "addedAt": "2026-01-20",
-      "maker": "monsoonw",
-      "city": "",
-      "makerLinks": [],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
