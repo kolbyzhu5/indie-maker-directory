@@ -13,9 +13,9 @@ on:
       - "docs/**"
       - "README.md"
       - "*.zip"
-  # 北京时间每天 01:13（UTC 17:13）。选冷门非整点避开 GitHub 排队高峰。
-  # ⚠️ GitHub scheduled 在高峰期会延迟数小时（实测最近 5 次延迟到 UTC 03:00–06:00 才跑），
-  # 故把计划时间提前约 5 小时留出缓冲：即使延迟，落地也在清晨而非中午之后。
+  # ⚠️ schedule 保留但不可靠：2026-11-30 改 cron 后 GitHub 连续多日完全不触发 schedule run。
+  # 真正的每日触发由 WorkBuddy automation「indiemaker.cn 每日数据自愈同步」调用
+  # workflow_dispatch 兜底；流水线内部还有自愈门（见下方 Self-heal gate step）。
   schedule:
     - cron: "13 17 * * *"
   workflow_dispatch:
@@ -43,7 +43,16 @@ jobs:
           node-version: 20
       - name: Test parser
         run: npm test
+      # 自愈门：北京时间当天是否已同步过。任何触发（push/schedule/dispatch）都先过这道门。
+      # 已同步 → 跳过 sync，但仍走 build/deploy（手工收录当天可只部署不重复拉数据）。
+      # 未同步 → 正常 sync+翻译+部署，实现「当天没同步就自己跑」。
+      - name: Self-heal gate - check today's sync
+        id: gate
+        run: |
+          NEEDS=$(node scripts/check-sync-needed.mjs)
+          echo "needs_sync=$NEEDS" >> "$GITHUB_OUTPUT"
       - name: Sync upstream directory (no COS upload yet)
+        if: steps.gate.outputs.needs_sync == 'true'
         run: node scripts/sync-data.mjs --no-upload
       # 每日同步上游后，为新增产品补英文翻译（产品名 + 描述）。
       # 翻译写独立映射文件 data/{names,descriptions}-en.json（不改 projects.json）。
