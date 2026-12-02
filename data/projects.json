@@ -4,12 +4,13 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-02T03:34:28.354Z",
+  "generatedAt": "2026-12-02T04:07:23.483Z",
+  "upstreamHash": "c1221166ff317739371a1ed2dd2b9b4e5d48ef35210d2eff41d450c89650c8cc",
   "counts": {
-    "total": 3961,
+    "total": 3960,
     "main": 3271,
     "programmer": 490,
-    "game": 200,
+    "game": 199,
     "custom": 15
   },
   "categoryCounts": {
@@ -19,10 +20,10 @@
     "AI 工具": 1360,
     "音视频": 724,
     "文档办公": 408,
-    "图片工具": 772,
+    "图片工具": 771,
     "浏览器扩展": 470,
     "开发工具": 805,
-    "游戏娱乐": 225,
+    "游戏娱乐": 224,
     "生活服务": 133,
     "社交社区": 140
   },
@@ -615,29 +616,6 @@
         "浏览器扩展",
         "游戏娱乐",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "game-20261202-proproteapot-遗迹深处",
-      "edition": "game",
-      "addedAt": "2026-12-02",
-      "maker": "泡泡茶壶",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/proproteapot"
-        }
-      ],
-      "name": "遗迹深处",
-      "url": "https://craft.qq.com/game?id=zxwm579xzg",
-      "status": "online",
-      "description": "像素地牢肉鸽游戏，手机和电脑双端互通，支持双人联机",
-      "extraLinks": [],
-      "categories": [
-        "图片工具",
-        "游戏娱乐"
       ],
       "source": "upstream"
     },
@@ -7295,7 +7273,7 @@
       "name": "资料星球",
       "url": "https://resources.packscena.com/",
       "status": "online",
-      "description": "中文学习与创作资料导航，按语言学习、AI、内容创作等主题查找资料，先看目录预览，再跳转夸克网盘免费领取，浏览无需注册",
+      "description": "中文学习与创作资料导航，按语言学习、AI、内容创作等主题查找资料，先看目录预览，再跳转对应网盘免费领取，浏览无需注册",
       "extraLinks": [],
       "categories": [
         "AI 工具",
@@ -7974,7 +7952,7 @@
         }
       ],
       "name": "灵犀 Lyncis",
-      "url": "https://lyncis.app",
+      "url": "https://lyncis.app/?g=ming&s=gh",
       "status": "online",
       "description": "国学版 MBTI，输入生日，测出你在《周易》64 卦里的本命卦、身份名和本命神，还能拉朋友合一卦，看你们是什么组合；不算命、不断吉凶，每一句都有古籍出处，支持中英文，网页直接用",
       "extraLinks": [],

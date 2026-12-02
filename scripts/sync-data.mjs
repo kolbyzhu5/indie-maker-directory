@@ -211,6 +211,18 @@ async function fetchText(url, localFallback) {
   }
 }
 
+// 上游内容指纹：4 个 README 的 sha256 拼合。存进 projects.json 供自愈门判断
+// 「上游是否变了」——比按日期判断可靠：上游更新时间横跨北京 1–22 时，单点定时必漏。
+// 网络失败时抛错，调用方保守判定「需要同步」。
+export async function upstreamFingerprint() {
+  const hashes = [];
+  for (const source of SOURCES) {
+    const markdown = await fetchText(source.url, null);
+    hashes.push(createHash("sha256").update(markdown).digest("hex"));
+  }
+  return createHash("sha256").update(hashes.join(":")).digest("hex");
+}
+
 // 读取人工收录源（custom-projects.json，独立于上游，永不被覆盖）
 async function loadCustomProjects() {
   try {
@@ -355,6 +367,7 @@ export async function syncData(skipUpload = false) {
     source: "https://github.com/1c7/chinese-independent-developer",
     sources: ["upstream", ...(customProjects.length ? ["custom"] : [])],
     generatedAt: new Date().toISOString(),
+    upstreamHash: await upstreamFingerprint(),
     counts: {
       total: projects.length,
       ...editionCounts,
