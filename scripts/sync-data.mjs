@@ -2,10 +2,22 @@ import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import { createHmac, createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // 站点主 URL：正式域名已备案（2026-08-29 通过），sitemap/robots 指向 indiemaker.cn
 const SITE_URL = "https://indiemaker.cn";
+
+// ── COS 上传的超时/体积配置 ───────────────────────────────────────────────
+// 2026-12-02 实测：GitHub 托管 runner（境外）→ ap-guangzhou COS 跨境链路约 14KB/s，
+// 2.86MB 的 projects.json 单次 PUT 约 3m20s；COS 判定客户端过慢，返回
+// HTTP 400 UserNetworkTooSlow。旧实现：无 AbortSignal、无单对象重试、workflow 无
+// timeout-minutes，3 次整脚本重试白耗 15 分钟，还拖慢 EdgeOne 部署。
+// 对策：gzip（2.86MB → 约 0.55MB）+ 单次 90s 硬超时 + 单对象 2 次重试 +
+// workflow 步骤 8 分钟上限。全部用 Node 内置模块，不引入依赖。
+const COS_UPLOAD_TIMEOUT_MS = Number(process.env.COS_UPLOAD_TIMEOUT_MS || 90_000);
+const COS_UPLOAD_ATTEMPTS = Math.max(1, Number(process.env.COS_UPLOAD_ATTEMPTS || 2));
+const COS_GZIP_THRESHOLD = 64 * 1024;
 const SOURCES = [
   { edition: "main", url: "https://raw.githubusercontent.com/1c7/chinese-independent-developer/master/README.md" },
   // 2026-09-10 上游整理：2018-2023 旧项目抽到 .github/pages/README-Archive.md（GitHub README 512KB 渲染限制）
@@ -45,35 +57,75 @@ function signCOSPut(bucket, region, key, secretId, secretKey) {
   return { host, authorization };
 }
 
+// 大对象用 gzip 传输：COS 保存 Content-Encoding 并在 GET 时原样返回，
+// 浏览器 fetch 与 Node 20 内置 fetch 都会自动解压，消费方无需改动。
+// 小对象保持明文 JSON，避免影响可能存在的外部读取方。
+export function compressForCOS(content) {
+  const raw = typeof content === "string" ? Buffer.from(content) : Buffer.from(content);
+  if (raw.length < COS_GZIP_THRESHOLD) return { body: raw, headers: {}, compressed: false };
+  const body = gzipSync(raw, { level: 9 });
+  return { body, headers: { "Content-Encoding": "gzip" }, compressed: true };
+}
+
+// 只有网络类/限流类错误值得重试；403 签名错误、404 之类重试没有意义。
+export function isRetryableCOSError(err) {
+  if (!err) return false;
+  if (err.name === "TimeoutError" || err.name === "AbortError") return true;
+  return /UserNetworkTooSlow|RequestTimeout|fetch failed|ECONNRESET|ETIMEDOUT|socket hang up|HTTP 5\d\d|HTTP 429/.test(String(err.message));
+}
+
 export async function uploadToCOS(content, cosKey = "data/projects.json") {
   const { COS_SECRET_ID: secretId, COS_SECRET_KEY: secretKey, COS_BUCKET: bucket, COS_REGION: region } = process.env;
   if (!secretId || !secretKey || !bucket || !region) {
     console.log("[COS] 未配置 COS 环境变量，跳过上传");
     return { uploaded: false, reason: "not-configured" };
   }
-  const body = typeof content === "string" ? Buffer.from(content) : content;
-  const { host, authorization } = signCOSPut(bucket, region, cosKey, secretId, secretKey);
-  const url = `https://${host}/${cosKey}`;
-  const response = await fetch(url, {
-    method: "PUT",
-    headers: {
-      Authorization: authorization,
-      "Content-Type": "application/json; charset=utf-8"
-    },
-    body
-  });
-  if (!response.ok) throw new Error(`COS 上传失败 HTTP ${response.status}: ${await response.text()}`);
-  console.log(`[COS] 已上传 ${cosKey} → ${bucket} (${region})`);
-  return { uploaded: true, url };
+  const { host } = signCOSPut(bucket, region, cosKey, secretId, secretKey);
+  // COS_UPLOAD_BASE_URL 只用于本地单测指向 mock server，生产不设置。
+  const url = new URL(`/${cosKey}`, process.env.COS_UPLOAD_BASE_URL || `https://${host}`).toString();
+  const { body, headers: encodingHeaders, compressed } = compressForCOS(content);
+  let lastError;
+  for (let attempt = 1; attempt <= COS_UPLOAD_ATTEMPTS; attempt++) {
+    try {
+      // 每次重试重算签名，避免长耗时上传后签名过期。
+      const { authorization } = signCOSPut(bucket, region, cosKey, secretId, secretKey);
+      const response = await fetch(url, {
+        method: "PUT",
+        headers: {
+          Authorization: authorization,
+          "Content-Type": "application/json; charset=utf-8",
+          ...encodingHeaders
+        },
+        body,
+        signal: AbortSignal.timeout(COS_UPLOAD_TIMEOUT_MS)
+      });
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(`COS 上传失败 HTTP ${response.status}: ${detail}`);
+      }
+      const readableSize = body.length < 1024 ? `${body.length}B` : `${Math.round(body.length / 1024)}KB`;
+      const size = ` [${compressed ? "gzip " : ""}${readableSize}]`;
+      console.log(`[COS] 已上传 ${cosKey} → ${bucket} (${region})${size}`);
+      return { uploaded: true, url };
+    } catch (err) {
+      lastError = err;
+      if (!isRetryableCOSError(err) || attempt === COS_UPLOAD_ATTEMPTS) break;
+      const waitMs = 2000 * attempt;
+      console.warn(`[COS] ${cosKey} 第 ${attempt} 次失败（${err.message}），${waitMs / 1000}s 后重试`);
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+    }
+  }
+  throw lastError;
 }
 
 // 从 COS 读取文件（桶为公有读，无需签名）；失败返回 null
+// gzip 对象由 fetch 自动解压，response.json() 拿到的是原始 JSON。
 export async function fetchFromCOS(cosKey) {
   const { COS_BUCKET: bucket, COS_REGION: region } = process.env;
   if (!bucket || !region) return null;
   try {
     const url = `https://${bucket}.cos.${region}.myqcloud.com/${cosKey}`;
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
     if (!response.ok) return null;
     return await response.json();
   } catch {
