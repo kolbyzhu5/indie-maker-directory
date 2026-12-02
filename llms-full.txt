@@ -1,4 +1,4 @@
-# AI 独立制造所 · 全部产品清单（3967）
+# AI 独立制造所 · 全部产品清单（3968）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-02（北京时间）
@@ -9834,7 +9834,7 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（492）
+## 程序员版（493）
 
 - **[Wiretap](https://github.com/aixisstudio/Wiretap)** — 开发者 aiXis · 免费工具 · 已上线 · 收录 2026-12-02 · [详情页](https://indiemaker.cn/p/wiretap.html)
   开源跨平台防火墙与实时网络监控工具，独特之处是将出站流量与你是否在电脑前关联：你在打字时上传 5MB 是 IDE 行为，你离开 6 小时后同样的 5MB 就是别的东西在以你的名义行动。含进程流量 DNA 漂移检测、GeoIP 全离线、零遥测，界面支持简体中文
@@ -9844,6 +9844,9 @@
 
 - **[How to Train Your GPT 中文版](https://github.com/l0K1ngg/how-to-train-your-gpt-zh)** — 开发者 l0K1ngg · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-02 · [详情页](https://indiemaker.cn/p/how-to-train-your-gpt.html)
   大模型入门教程，用 PyTorch 从零手写并训练一个 GPT，每行代码都有中文注释，含 LoRA/QLoRA/DPO 微调
+
+- **[no-more-ai](https://github.com/l0K1ngg/no-more-ai)** — 开发者 l0K1ngg · AI 工具 · 已上线 · 收录 2026-12-02 · [详情页](https://indiemaker.cn/p/no-more-ai.html)
+  给 Claude Code 和 Codex 用的中文界面去 AI 味技能，先修中文排版（字重、字距、中英混排、全角标点），再改「赋能」「开启新时代」这类文案、紫色渐变和 emoji 图标，附一个不靠 AI 的检测脚本给页面打分
 
 - **[XTikAPI](https://xtikapi.com)** — 开发者 XTikAPI 团队 · AI 工具 / 音视频 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-02 · [详情页](https://indiemaker.cn/p/xtikapi.html)
   面向开发者与 AI Agent 的只读社媒公开数据 API 与托管 MCP 服务，一个 API Key 统一接入抖音、小红书、TikTok、B 站、微博、快手、微信公众号/视频号、YouTube、X、Instagram、Reddit 等 19 个平台共 229 个标准化接口，免 Cookie、免自建风控，按次计费无月费、失败不扣费；配套开源 CLI、TypeScript/Python SDK、MCP Server、n8n 节点、Dify 插件与 Agent Skill（MIT）

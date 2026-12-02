@@ -4,17 +4,17 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-02T10:01:09.684Z",
-  "upstreamHash": "459f891e44eced6010e0087d3205ba96a6cc6a5482c7f736384d6daae375bf6d",
+  "generatedAt": "2026-12-02T14:25:20.487Z",
+  "upstreamHash": "e5bfc3e18345cd5ba6d1e1e064bb886ae0b60e879c79311a5d8969378a15b6d9",
   "counts": {
-    "total": 3967,
+    "total": 3968,
     "main": 3276,
-    "programmer": 492,
+    "programmer": 493,
     "game": 199,
     "custom": 15
   },
   "categoryCounts": {
-    "AI 工具": 1362,
+    "AI 工具": 1363,
     "音视频": 727,
     "文档办公": 409,
     "浏览器扩展": 471,
@@ -668,6 +668,33 @@
       "categories": [
         "AI 工具",
         "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261202-l0k1ngg-no-more-ai",
+      "edition": "programmer",
+      "addedAt": "2026-12-02",
+      "maker": "l0K1ngg",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/l0K1ngg"
+        }
+      ],
+      "name": "no-more-ai",
+      "url": "https://github.com/l0K1ngg/no-more-ai",
+      "status": "online",
+      "description": "给 Claude Code 和 Codex 用的中文界面去 AI 味技能，先修中文排版（字重、字距、中英混排、全角标点），再改「赋能」「开启新时代」这类文案、紫色渐变和 emoji 图标，附一个不靠 AI 的检测脚本给页面打分",
+      "extraLinks": [
+        {
+          "label": "在线演示",
+          "url": "https://l0k1ngg.github.io/no-more-ai/"
+        }
+      ],
+      "categories": [
+        "AI 工具"
       ],
       "source": "upstream"
     },
