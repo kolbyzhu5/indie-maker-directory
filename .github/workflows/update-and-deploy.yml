@@ -71,7 +71,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/projects.json data/names-en.json data/descriptions-en.json data/cities-en.json data/makers-en.json index.html sitemap.xml robots.txt llms.txt llms-full.txt
+          # 用 add -A 把 build.mjs 重写的所有 tracked 生成物一起提交（about.html / best-*.html /
+          # en/*.html / topic/*.html / weekly.html 等约 28 个文件）。旧写法只 add 8 个文件，
+          # commit 后工作区仍脏 → 下一行 git pull --rebase 必然报 "You have unstaged changes"，
+          # 被 || true 吞掉；一旦远端有并发 push，git push 就会 non-fast-forward 失败 →
+          # 当天 EdgeOne 部署 / IndexNow / 百度推送全部被跳过（2026-12-02 实测）。
+          # .gitignore 已显式排除 .workbuddy/、临时截图（i18n-*.png / readme-check.png /
+          # preview*.png）、output/、dist/、p/、c/、en/p/、en/c/、/weekly/，不会误伤站点资源。
+          git add -A
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
