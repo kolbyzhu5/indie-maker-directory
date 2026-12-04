@@ -1,10 +1,28 @@
-# AI 独立制造所 · 全部产品清单（3998）
+# AI 独立制造所 · 全部产品清单（4012）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-04（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3290）
+## 大众产品（3296）
+
+- **[StepCast](https://stepcast.meloza.app)** — 开发者 zhanghucheng · 文档办公 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/stepcast.html)
+  交互式操作教程与问题复现步骤录制工具，点击操作 15 秒自动生成带 2 倍局部放大镜的交互指南、1280px 步骤长图与矢量 PDF，支持敏感信息本机打码，数据不上传云端；提供 macOS、Windows 客户端及 Chrome / Firefox 扩展，基础版免费免注册，Pro 版 $9/月或 $69/年
+
+- **[Knovum](https://github.com/madebyzan/knovum)** — 开发者 Zane · AI 工具 / 音视频 / 文档办公 / 效率工具 / 开发工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/knovum.html)
+  以本地数据为核心的 AI 知识工作空间桌面 App，把笔记、网页、文档、视频和录音收进一个视觉空间，AI 回答注明来自第几页、哪一段或哪个时间点，资料改动后引用会标为失效，免费开源无需注册，支持 macOS 和 Windows，暂不支持 Linux
+
+- **[Personalized Songs](https://personalizedsongs.app/)** — 开发者 Aster110 · 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/personalized-songs.html)
+  写下对方名字和你们的故事，生成一首原创定制歌曲当礼物；歌词免费可改、不填邮箱，90 秒试听通常免费，满意再一次性 $5.99 下载两版完整歌曲
+
+- **[Santa Call](https://santacall.app/)** — 开发者 Aster110 · 音视频 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/santa-call.html)
+  给孩子做一段会叫出名字的圣诞老人语音祝福，免注册约 20 秒出免费试听，满意再一次性 $5.99 起下载 WAV；不打电话、不装 App，支持英语和西班牙语
+
+- **[ChatExhibit](https://chatexhibit.app/)** — 开发者 Aster110 · 音视频 / 文档办公 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/chatexhibit.html)
+  把 WhatsApp、iMessage、Telegram、Instagram、Messenger 导出的聊天记录转成带编号的 PDF，语音消息原位转写，附附件索引和原文件 SHA-256，方便交给律师、房东或 HR；预览和前 3 条语音免费，完整导出每个聊天 $4.99
+
+- **[GPT Watermark Remover](https://gptwatermarkremover.app/)** — 开发者 Aster110 · AI 工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/gpt-watermark-remover.html)
+  在浏览器里找出并删除 AI 文本里的隐形 Unicode 字符（零宽空格、窄不换行空格等），逐个列出删了什么、标出原位置，不改写正文；单次 3,000 字符内免费
 
 - **[青龙知序](https://guanjiradar.cn/)** — 开发者 yasuperstar8 · AI 工具 · 已上线 · 收录 2026-12-03 · [详情页](https://indiemaker.cn/p/project-e7e13d.html)
   中文访谈观点库，从长访谈里提炼有出处的观点、原因与未来判断，可按人物、专题和访谈检索，嘉宾观点与 AI 分析分开标注
@@ -4680,6 +4698,18 @@
 - **[ShopAI](https://vipvan.cc/shop-ai)** — 开发者 ZhuccIvan · 未分类 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/shopai.html)
   生成电商详情图，简化商家操作复杂度
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 ZhuccIvan · AI 工具 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/ai-c6b336.html)
+  本列表的可搜索、可筛选、每日自动同步的可视化版本
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 ZhuccIvan · 开发工具 / 免费工具 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/project-8087cc.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 ZhuccIvan · 开发工具 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/project-e0df69.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 ZhuccIvan · 浏览器扩展 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/project-e0e3e9.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[Seedance 2 Pro](https://seedance2pro.pro/)** — 开发者 azt1112 · AI 工具 / 图片工具 / 音视频 / 社交社区 · 已上线 · 收录 2026-02-28 · [详情页](https://indiemaker.cn/p/seedance-2-pro.html)
   多模态 AI 视频生成平台。支持文本+多张图片+视频+音频参考同时输入，实现角色一致性、多镜头叙事、音频同步动作、精准镜头控制。几分钟生成商业级短视频，适合营销、电商、社交媒体、品牌故事、预可视化等高频内容创作需求。比传统文生视频更可控、更接近导演级表达
 
@@ -4694,18 +4724,6 @@
 
 - **[MemoTune](https://memotune.com)** — 开发者 AlvyVV · AI 工具 / 音视频 / 教育学习 / 免费工具 · 已上线 · 收录 2026-02-27 · [详情页](https://indiemaker.cn/p/memotune.html)
   AI 音乐生成工具，支持文字转歌曲、歌词转歌曲，并提供 AI 人声生成、声音模型训练、AI Cover 等功能。 用 AI 把你的文字或歌词变成完整的歌曲，免费开始，无需信用卡。支持 10+ 音乐风格（流行、说唱、R&B、民谣、摇滚、电子等）。支持中文、英文、日语、韩语等 10+ 语言。可训练专属 AI 声音模型。
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 sonicker（上海） · AI 工具 · 已上线 · 收录 2026-02-27 · [详情页](https://indiemaker.cn/p/ai-108363.html)
-  本列表的可搜索、可筛选、每日自动同步的可视化版本
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 sonicker（上海） · 开发工具 / 免费工具 · 已上线 · 收录 2026-02-27 · [详情页](https://indiemaker.cn/p/project-a34ea6.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 sonicker（上海） · 开发工具 · 已上线 · 收录 2026-02-27 · [详情页](https://indiemaker.cn/p/project-d62c37.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 sonicker（上海） · 浏览器扩展 · 已上线 · 收录 2026-02-27 · [详情页](https://indiemaker.cn/p/project-d630b7.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[UN招聘网](https://unzhaopin.com/)** — 开发者 Cyan（北京） · AI 工具 · 已上线 · 收录 2026-02-26 · [详情页](https://indiemaker.cn/p/un.html)
   🇺🇳 联合国招聘信息聚合网站，给大家出海多提供一条路径。我改进了官方的 UI 、做了岗位职称等翻译、嵌入了 AI 驱动的 JD 详情页、支持中英双语，方便中文母语者申请联合国相关的工作
@@ -9876,7 +9894,22 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（497）
+## 程序员版（502）
+
+- **[Multigravity](https://multigravity.app/zh.html)** — 开发者 GHSaiMo · 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/multigravity.html)
+  Google Antigravity 开源原生移动伴侣，电脑端运行单文件 Go 网关 mgy 经本地 ConnectRPC 直连与零知识端到端加密中继，手机端支持 iOS 灵动岛一键审批、APNs 推送、Swarm 蜂群拓扑与 5h/每周配额看板，内置免配对离线演示模式（iOS 仅海外区 App Store，另有 TestFlight 与 Android Releases APK）
+
+- **[FactPack](https://github.com/Horace-Maxwell/factpack)** — 开发者 Horace Maxwell · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/factpack.html)
+  自托管的每日新闻简报 Agent，每晚读约 400 个信息来源，由大模型筛选并写成一份短简报，发送前用 Python 代码逐条核对数字和引语、删掉没有依据的内容；可推送到飞书、企业微信、钉钉、Telegram、Discord，也能用 GitHub Actions 免服务器每天运行，Apache-2.0 开源
+
+- **[dutis](https://github.com/tsonglew/dutis)** — 开发者 Tsonglew（杭州） · 效率工具 / 开发工具 / 浏览器扩展 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/dutis.html)
+  macOS 默认打开方式管理器，在终端里扫描已装应用，按扩展名 / UTI / URL Scheme 批量修改默认应用，支持计划-应用-校验、快照回滚和只读 MCP 服务
+
+- **[adhd-md](https://github.com/tsonglew/adhd-md)** — 开发者 Tsonglew（杭州） · AI 工具 / 文档办公 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/adhd-md.html)
+  Markdown 可读性改造工具，把长文档重排成结论前置、段落切碎的 ADHD 友好版式，只重排信息不删内容，自带审计打分与原文校验，Claude Code / Codex / Cursor 等 agent 通用
+
+- **[git-repo-chronicle](https://github.com/tsonglew/git-repo-chronicle)** — 开发者 Tsonglew（杭州） · AI 工具 / 开发工具 / 社交社区 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/git-repo-chronicle.html)
+  把 Git 提交历史写成《项目开发编年史》的 Agent 技能，结合 release、issue、论坛讨论和时代背景按年成书，每条提交可溯源，可导出 EPUB 或网页版书
 
 - **[API.CC 短信超时记录工具](https://lixiaoyao8088.github.io/api-cc-sms-examples/)** — 开发者 lixiaoyao8088 · 效率工具 / 开发工具 / 浏览器扩展 · 已上线 · 收录 2026-12-03 · [详情页](https://indiemaker.cn/p/api-cc.html)
   在浏览器里记录短信到达延迟，输入等待上限和首次观察到短信的时间，区分按时到达、等待超时和迟到秒数，不上传号码或短信
@@ -11369,7 +11402,16 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（211）
+## 独立游戏（214）
+
+- **[Minellion](https://minellion.co/)** — 开发者 Jiguang · 浏览器扩展 / 游戏娱乐 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/minellion.html)
+  每日七道 Minecraft 知识问答题，每题 30 秒，答出越冷门的答案挖得越深，浏览器打开就玩，无需下载和注册
+
+- **[Unkrillion](https://unkrillion.online/)** — 开发者 Jiguang · 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/unkrillion.html)
+  答案已写在盘面上，你要为每个答案反写一条只贴合它的提示词，60 秒内作答、按贴合度与稀有度评分，每日一组免费玩，无需注册
+
+- **[楚河漢界 · 3D 中国象棋](https://tsonglew.github.io/chess-cn/)** — 开发者 Tsonglew（杭州） · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/3d-f7f116.html)
+  Three.js 做的 3D 中国象棋，拟人化棋子各有专属攻击演出，完整实现蹩马腿、塞象眼、飞将等规则，浏览器打开就能对弈，免费无需注册
 
 - **[Krillion Rares](https://krillionrares.com/)** — 开发者 Jiguang · 教育学习 / 免费工具 · 已上线 · 收录 2026-12-03 · [详情页](https://indiemaker.cn/p/krillion-rares.html)
   Krillion 稀有答案问答的免费练习版，七道题各 25 秒、可无限重玩，用自建的 18 题题库和五档稀有度即时评分，无需注册

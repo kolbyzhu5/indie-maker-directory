@@ -17066,5 +17066,77 @@
  "game-20261203-xiaohou31549-bible-buzzer": {
   "descEn": "Bible question and answer game, open and play, each question comes with the scripture source and original text, contains 560+ questions, supports filtering by difficulty/topic, daily challenges and question sheet printing; supports English and Simplified and Traditional Chinese, free and no registration required",
   "at": "2026-12-03"
+ },
+ "main-20260301-zhuccivan-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2026-12-04"
+ },
+ "main-20260301-zhuccivan-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2026-12-04"
+ },
+ "main-20260301-zhuccivan-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2026-12-04"
+ },
+ "main-20261204-zhanghucheng-stepcast": {
+  "descEn": "Interactive operation tutorial and problem reproduction step recording tool, click and operate for 15 seconds to automatically generate an interactive guide with 2x local magnifying glass, 1280px step-by-step diagram and vector PDF, supports local coding of sensitive information, and data is not uploaded to the cloud; provides macOS, Windows clients and Chrome / Firefox extensions, the basic version is free and requires no registration, and the Pro version is $9/month or $69/year",
+  "at": "2026-12-04"
+ },
+ "main-20261204-madebyzan-knovum": {
+  "descEn": "An AI knowledge workspace desktop app with local data as the core. It collects notes, web pages, documents, videos and recordings into one visual space. AI answers indicate which page, paragraph or point in time they come from. References will be marked as invalid after the data is modified. It is free and open source and does not require registration. It supports macOS and Windows. It does not support Linux yet.",
+  "at": "2026-12-04"
+ },
+ "main-20261204-aster110-personalized-songs": {
+  "descEn": "Write down the other person's name and your story, and generate an original customized song as a gift; the lyrics can be changed for free, no email is required, a 90-second trial is usually free, and if you are satisfied, you can download two versions of the full song for $5.99",
+  "at": "2026-12-04"
+ },
+ "main-20261204-aster110-santa-call": {
+  "descEn": "Make a voice blessing from Santa Claus that calls out your child's name. You can try it out for free in about 20 seconds without registration. If you are satisfied, you can download the WAV for only $5.99 at a time. No phone calls or app installation required. English and Spanish are supported.",
+  "at": "2026-12-04"
+ },
+ "main-20261204-aster110-chatexhibit": {
+  "descEn": "Convert chat records exported from WhatsApp, iMessage, Telegram, Instagram, and Messenger into numbered PDFs. Voice messages are transcribed in-situ, with attachment index and original file SHA-256 attached, making it easy to hand over to lawyers, landlords, or HR; preview and first 3 voices are free, and complete export is $4.99 per chat.",
+  "at": "2026-12-04"
+ },
+ "main-20261204-aster110-gpt-watermark-remover": {
+  "descEn": "Find and delete invisible Unicode characters (zero-width spaces, narrow non-breaking spaces, etc.) in AI text in the browser, list what has been deleted one by one, mark the original position, and do not rewrite the text; free within 3,000 characters at a time",
+  "at": "2026-12-04"
+ },
+ "programmer-20261204-ghsaimo-multigravity": {
+  "descEn": "Google Antigravity is an open source native mobile companion. The computer runs the single-file Go gateway `mgy` via local ConnectRPC direct connection and zero-knowledge end-to-end encrypted relay. The mobile phone supports iOS smart island one-click approval, APNs push, Swarm swarm topology and 5h/weekly quota board. It has a built-in pairing-free offline demonstration mode (iOS only overseas App Store, there are also TestFlight and Android Releases APK)",
+  "at": "2026-12-04"
+ },
+ "programmer-20261204-horace-maxwell-factpack": {
+  "descEn": "The self-hosted daily news briefing Agent reads about 400 information sources every night, and is screened by a large model and written into a short briefing. Before sending, it uses Python code to check numbers and quotes one by one, and delete unfounded content; it can be pushed to Feishu, WeChat Enterprise, DingTalk, Telegram, Discord, and can also be run every day using GitHub Actions without server. Apache-2.0 open source",
+  "at": "2026-12-04"
+ },
+ "programmer-20261204-tsonglew-dutis": {
+  "descEn": "macOS default opening method manager, scan installed applications in the terminal, batch modify default applications according to extension/UTI/URL Scheme, support plan-application-verification, snapshot rollback and read-only MCP service",
+  "at": "2026-12-04"
+ },
+ "programmer-20261204-tsonglew-adhd-md": {
+  "descEn": "Markdown readability transformation tool, which rearranges long documents into an ADHD-friendly format with conclusions in front and paragraphs shredded. It only rearranges information without deleting content. It comes with audit scoring and original text verification, and is universal for agents such as Claude Code / Codex / Cursor.",
+  "at": "2026-12-04"
+ },
+ "programmer-20261204-tsonglew-git-repo-chronicle": {
+  "descEn": "Agent skills that write Git submission history into a \"Project Development Chronicle\". It combines releases, issues, forum discussions and historical backgrounds to form a book by year. Each submission is traceable and can be exported to EPUB or web version.",
+  "at": "2026-12-04"
+ },
+ "game-20261204-indielucas-minellion": {
+  "descEn": "Seven Minecraft trivia questions every day, each question takes 30 seconds. The more unpopular the answer, the deeper you dig. Play as soon as you open the browser, no need to download or register.",
+  "at": "2026-12-04"
+ },
+ "game-20261204-indielucas-unkrillion": {
+  "descEn": "The answers have been written on the board. For each answer, you have to write back a prompt word that only fits it. Answer within 60 seconds and score according to the degree of fit and rarity. You can play for one group every day for free, no registration required.",
+  "at": "2026-12-04"
+ },
+ "game-20261204-tsonglew-楚河漢界-3d-中国象棋": {
+  "descEn": "3D Chinese chess made with Three.js. Each of the anthropomorphic chess pieces has its own exclusive attack performance. It fully implements the rules of lame leg, elephant eye, flying general, etc. You can play the game by opening the browser. It is free and no registration is required.",
+  "at": "2026-12-04"
+ },
+ "main-20260301-zhuccivan-ai-独立制造所": {
+  "descEn": "A searchable, filterable, daily, automatically synced visual version of this list",
+  "at": "2026-12-04"
  }
 }

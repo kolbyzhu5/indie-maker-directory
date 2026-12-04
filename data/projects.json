@@ -4,30 +4,391 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-03T18:47:01.767Z",
-  "upstreamHash": "e738a98bbc512e118201070310fe89abf0543794b9ef025ddcb4200d2a68cbc7",
+  "generatedAt": "2026-12-04T04:35:49.430Z",
+  "upstreamHash": "d88d07e982cb402a4bb2f9f69115e09dd82439bd1d1eb43fee3c919b3a06226d",
   "counts": {
-    "total": 3998,
-    "main": 3290,
-    "programmer": 497,
-    "game": 211,
+    "total": 4012,
+    "main": 3296,
+    "programmer": 502,
+    "game": 214,
     "custom": 15
   },
   "categoryCounts": {
-    "AI 工具": 1368,
-    "文档办公": 414,
-    "教育学习": 225,
-    "免费工具": 1015,
-    "音视频": 729,
-    "效率工具": 545,
-    "浏览器扩展": 478,
+    "文档办公": 418,
+    "开发工具": 820,
+    "浏览器扩展": 483,
+    "免费工具": 1024,
+    "AI 工具": 1373,
+    "音视频": 732,
+    "效率工具": 547,
+    "教育学习": 226,
+    "社交社区": 142,
+    "游戏娱乐": 232,
     "生活服务": 136,
-    "图片工具": 774,
-    "开发工具": 815,
-    "游戏娱乐": 231,
-    "社交社区": 140
+    "图片工具": 774
   },
   "projects": [
+    {
+      "id": "main-20261204-zhanghucheng-stepcast",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "zhanghucheng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zhanghucheng"
+        }
+      ],
+      "name": "StepCast",
+      "url": "https://stepcast.meloza.app",
+      "status": "online",
+      "description": "交互式操作教程与问题复现步骤录制工具，点击操作 15 秒自动生成带 2 倍局部放大镜的交互指南、1280px 步骤长图与矢量 PDF，支持敏感信息本机打码，数据不上传云端；提供 macOS、Windows 客户端及 Chrome / Firefox 扩展，基础版免费免注册，Pro 版 $9/月或 $69/年",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/zhanghucheng/stepcast"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-madebyzan-knovum",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "Zane",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/madebyzan"
+        }
+      ],
+      "name": "Knovum",
+      "url": "https://github.com/madebyzan/knovum",
+      "status": "online",
+      "description": "以本地数据为核心的 AI 知识工作空间桌面 App，把笔记、网页、文档、视频和录音收进一个视觉空间，AI 回答注明来自第几页、哪一段或哪个时间点，资料改动后引用会标为失效，免费开源无需注册，支持 macOS 和 Windows，暂不支持 Linux",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "文档办公",
+        "效率工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-aster110-personalized-songs",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "Aster110",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Aster110"
+        }
+      ],
+      "name": "Personalized Songs",
+      "url": "https://personalizedsongs.app/",
+      "status": "online",
+      "description": "写下对方名字和你们的故事，生成一首原创定制歌曲当礼物；歌词免费可改、不填邮箱，90 秒试听通常免费，满意再一次性 $5.99 下载两版完整歌曲",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-aster110-santa-call",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "Aster110",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Aster110"
+        }
+      ],
+      "name": "Santa Call",
+      "url": "https://santacall.app/",
+      "status": "online",
+      "description": "给孩子做一段会叫出名字的圣诞老人语音祝福，免注册约 20 秒出免费试听，满意再一次性 $5.99 起下载 WAV；不打电话、不装 App，支持英语和西班牙语",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-aster110-chatexhibit",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "Aster110",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Aster110"
+        }
+      ],
+      "name": "ChatExhibit",
+      "url": "https://chatexhibit.app/",
+      "status": "online",
+      "description": "把 WhatsApp、iMessage、Telegram、Instagram、Messenger 导出的聊天记录转成带编号的 PDF，语音消息原位转写，附附件索引和原文件 SHA-256，方便交给律师、房东或 HR；预览和前 3 条语音免费，完整导出每个聊天 $4.99",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "文档办公",
+        "社交社区",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-aster110-gpt-watermark-remover",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "Aster110",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Aster110"
+        }
+      ],
+      "name": "GPT Watermark Remover",
+      "url": "https://gptwatermarkremover.app/",
+      "status": "online",
+      "description": "在浏览器里找出并删除 AI 文本里的隐形 Unicode 字符（零宽空格、窄不换行空格等），逐个列出删了什么、标出原位置，不改写正文；单次 3,000 字符内免费",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261204-ghsaimo-multigravity",
+      "edition": "programmer",
+      "addedAt": "2026-12-04",
+      "maker": "GHSaiMo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/GHSaiMo"
+        }
+      ],
+      "name": "Multigravity",
+      "url": "https://multigravity.app/zh.html",
+      "status": "online",
+      "description": "Google Antigravity 开源原生移动伴侣，电脑端运行单文件 Go 网关 `mgy` 经本地 ConnectRPC 直连与零知识端到端加密中继，手机端支持 iOS 灵动岛一键审批、APNs 推送、Swarm 蜂群拓扑与 5h/每周配额看板，内置免配对离线演示模式（iOS 仅海外区 App Store，另有 TestFlight 与 Android Releases APK）",
+      "extraLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/GHSaiMo/antigravity-mobile"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261204-horace-maxwell-factpack",
+      "edition": "programmer",
+      "addedAt": "2026-12-04",
+      "maker": "Horace Maxwell",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Horace-Maxwell"
+        }
+      ],
+      "name": "FactPack",
+      "url": "https://github.com/Horace-Maxwell/factpack",
+      "status": "online",
+      "description": "自托管的每日新闻简报 Agent，每晚读约 400 个信息来源，由大模型筛选并写成一份短简报，发送前用 Python 代码逐条核对数字和引语、删掉没有依据的内容；可推送到飞书、企业微信、钉钉、Telegram、Discord，也能用 GitHub Actions 免服务器每天运行，Apache-2.0 开源",
+      "extraLinks": [
+        {
+          "label": "在线演示",
+          "url": "https://horace-maxwell.github.io/factpack/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261204-tsonglew-dutis",
+      "edition": "programmer",
+      "addedAt": "2026-12-04",
+      "maker": "Tsonglew",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tsonglew"
+        }
+      ],
+      "name": "dutis",
+      "url": "https://github.com/tsonglew/dutis",
+      "status": "online",
+      "description": "macOS 默认打开方式管理器，在终端里扫描已装应用，按扩展名 / UTI / URL Scheme 批量修改默认应用，支持计划-应用-校验、快照回滚和只读 MCP 服务",
+      "extraLinks": [
+        {
+          "label": "官网",
+          "url": "https://tsonglew.github.io/dutis/zh-cn/"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "开发工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261204-tsonglew-adhd-md",
+      "edition": "programmer",
+      "addedAt": "2026-12-04",
+      "maker": "Tsonglew",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tsonglew"
+        }
+      ],
+      "name": "adhd-md",
+      "url": "https://github.com/tsonglew/adhd-md",
+      "status": "online",
+      "description": "Markdown 可读性改造工具，把长文档重排成结论前置、段落切碎的 ADHD 友好版式，只重排信息不删内容，自带审计打分与原文校验，Claude Code / Codex / Cursor 等 agent 通用",
+      "extraLinks": [
+        {
+          "label": "官网",
+          "url": "https://tsonglew.github.io/adhd-md/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261204-tsonglew-git-repo-chronicle",
+      "edition": "programmer",
+      "addedAt": "2026-12-04",
+      "maker": "Tsonglew",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tsonglew"
+        }
+      ],
+      "name": "git-repo-chronicle",
+      "url": "https://github.com/tsonglew/git-repo-chronicle",
+      "status": "online",
+      "description": "把 Git 提交历史写成《项目开发编年史》的 Agent 技能，结合 release、issue、论坛讨论和时代背景按年成书，每条提交可溯源，可导出 EPUB 或网页版书",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "社交社区"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261204-indielucas-minellion",
+      "edition": "game",
+      "addedAt": "2026-12-04",
+      "maker": "Jiguang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/indielucas"
+        }
+      ],
+      "name": "Minellion",
+      "url": "https://minellion.co/",
+      "status": "online",
+      "description": "每日七道 Minecraft 知识问答题，每题 30 秒，答出越冷门的答案挖得越深，浏览器打开就玩，无需下载和注册",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261204-indielucas-unkrillion",
+      "edition": "game",
+      "addedAt": "2026-12-04",
+      "maker": "Jiguang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/indielucas"
+        }
+      ],
+      "name": "Unkrillion",
+      "url": "https://unkrillion.online/",
+      "status": "online",
+      "description": "答案已写在盘面上，你要为每个答案反写一条只贴合它的提示词，60 秒内作答、按贴合度与稀有度评分，每日一组免费玩，无需注册",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261204-tsonglew-楚河漢界-3d-中国象棋",
+      "edition": "game",
+      "addedAt": "2026-12-04",
+      "maker": "Tsonglew",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tsonglew"
+        }
+      ],
+      "name": "楚河漢界 · 3D 中国象棋",
+      "url": "https://tsonglew.github.io/chess-cn/",
+      "status": "online",
+      "description": "Three.js 做的 3D 中国象棋，拟人化棋子各有专属攻击演出，完整实现蹩马腿、塞象眼、飞将等规则，浏览器打开就能对弈，免费无需注册",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/tsonglew/chess-cn"
+        }
+      ],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261203-yasuperstar8-青龙知序",
       "edition": "main",
@@ -48796,6 +49157,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260301-zhuccivan-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-03-01",
+      "maker": "ZhuccIvan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ZhuccIvan"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260301-zhuccivan-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-03-01",
+      "maker": "ZhuccIvan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ZhuccIvan"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260301-zhuccivan-独立星球",
+      "edition": "main",
+      "addedAt": "2026-03-01",
+      "maker": "ZhuccIvan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ZhuccIvan"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260301-zhuccivan-独立观察",
+      "edition": "main",
+      "addedAt": "2026-03-01",
+      "maker": "ZhuccIvan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ZhuccIvan"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260301-leodenglovescode-pm2-webmanager",
       "edition": "programmer",
       "addedAt": "2026-03-01",
@@ -48940,115 +49410,6 @@
         "音视频",
         "教育学习",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260227-cursorzephyr002-lgtm-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-02-27",
-      "maker": "sonicker",
-      "city": "上海",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/cursorzephyr002-lgtm"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260227-cursorzephyr002-lgtm-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-02-27",
-      "maker": "sonicker",
-      "city": "上海",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/cursorzephyr002-lgtm"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260227-cursorzephyr002-lgtm-独立星球",
-      "edition": "main",
-      "addedAt": "2026-02-27",
-      "maker": "sonicker",
-      "city": "上海",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/cursorzephyr002-lgtm"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260227-cursorzephyr002-lgtm-独立观察",
-      "edition": "main",
-      "addedAt": "2026-02-27",
-      "maker": "sonicker",
-      "city": "上海",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/cursorzephyr002-lgtm"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
