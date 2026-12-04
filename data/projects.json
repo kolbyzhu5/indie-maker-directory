@@ -4,30 +4,159 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-04T04:35:49.430Z",
-  "upstreamHash": "d88d07e982cb402a4bb2f9f69115e09dd82439bd1d1eb43fee3c919b3a06226d",
+  "generatedAt": "2026-12-04T13:01:10.528Z",
+  "upstreamHash": "ef89d3dddbd281ccd62326f55cab2cca5ee818c8b0f39a5c873eaa138780a198",
   "counts": {
-    "total": 4012,
-    "main": 3296,
+    "total": 4017,
+    "main": 3301,
     "programmer": 502,
     "game": 214,
     "custom": 15
   },
   "categoryCounts": {
-    "文档办公": 418,
-    "开发工具": 820,
-    "浏览器扩展": 483,
-    "免费工具": 1024,
-    "AI 工具": 1373,
-    "音视频": 732,
+    "AI 工具": 1376,
+    "开发工具": 822,
+    "教育学习": 228,
+    "免费工具": 1028,
+    "图片工具": 776,
+    "游戏娱乐": 233,
+    "音视频": 734,
+    "文档办公": 419,
+    "浏览器扩展": 485,
     "效率工具": 547,
-    "教育学习": 226,
     "社交社区": 142,
-    "游戏娱乐": 232,
-    "生活服务": 136,
-    "图片工具": 774
+    "生活服务": 136
   },
   "projects": [
+    {
+      "id": "main-20261204-fxxqq-袋码刷题",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "frank",
+      "city": "上海",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fxxqq"
+        }
+      ],
+      "name": "袋码刷题",
+      "url": "https://v5pc.com",
+      "status": "online",
+      "description": "程序员面试刷题工具，覆盖前端、后端，leetcode等面试知识点，支持顺序/随机/专项练习、个人题库收录真题、AI 解析讲解与码豆打卡激励，网页打开即用，免费无需注册",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-2017303100-帧灵-framesprite",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "willump-",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/2017303100"
+        }
+      ],
+      "name": "帧灵 FrameSprite",
+      "url": "https://cn.framesprite.com/",
+      "status": "online",
+      "description": "面向 2D 独立游戏开发者与美术的 AI 序列帧动画与透明精灵图生成器，上传单张角色图即可生成走/跑/攻击等 14 种动作序列并自动色键抠图，导出 Unity/Godot/Cocos 可用的透明 PNG 序列、GIF 与 Sprite Sheet（注册送 30 免费积分，内置免费切图与 2D Tilemap 工具）",
+      "extraLinks": [
+        {
+          "label": "国际站",
+          "url": "https://www.framesprite.com/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "开发工具",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-hehehai-jlpt-read",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "hehehai",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/hehehai"
+        }
+      ],
+      "name": "JLPT Read",
+      "url": "https://jlptread.com/zh",
+      "status": "online",
+      "description": "日语 JLPT N5–N1 分级阅读网站与移动 App，每篇故事提供两个难度级别、可选振假名、朗读音频、多语译文与点词查义，附免费假名/汉字笔顺动画、振假名转换器和 PDF 练习纸生成器；每日免费读 5 篇，Pro 可选订阅",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "文档办公",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-nanshanelectrician-marktruth",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "ryan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Nanshanelectrician"
+        }
+      ],
+      "name": "MarkTruth",
+      "url": "https://marktruth.com/",
+      "status": "online",
+      "description": "在浏览器里清除自己图片的 SynthID 隐形水印，七阶段 GPU 重绘，约一分钟一张，保留九成以上画质，可用 Google 官方工具自行验证",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261204-zqfgyshj1992-web-eardub",
+      "edition": "main",
+      "addedAt": "2026-12-04",
+      "maker": "Chris",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/zqfgyshj1992-web"
+        }
+      ],
+      "name": "EarDub",
+      "url": "https://www.eardub.com/zh",
+      "status": "online",
+      "description": "YouTube 配音插件，把外语视频实时配成中文等 75+ 种语言，300+ 种自然 AI 声音跟着原说话人同步；也支持 Udemy、Coursera、B 站等大多数视频网站，Chrome / Edge / Firefox 可用，安卓可通过 Firefox 或 Edge 使用，有免费版",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261204-zhanghucheng-stepcast",
       "edition": "main",
@@ -49025,6 +49154,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260303-alengyuan-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-03-03",
+      "maker": "袁慠棱",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/alengYuan"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260303-alengyuan-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-03-03",
+      "maker": "袁慠棱",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/alengYuan"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260303-alengyuan-独立星球",
+      "edition": "main",
+      "addedAt": "2026-03-03",
+      "maker": "袁慠棱",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/alengYuan"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260303-alengyuan-独立观察",
+      "edition": "main",
+      "addedAt": "2026-03-03",
+      "maker": "袁慠棱",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/alengYuan"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260302-iamouyang21-nano-banana-2",
       "edition": "main",
       "addedAt": "2026-03-02",
@@ -49154,115 +49392,6 @@
       "description": "生成电商详情图，简化商家操作复杂度",
       "extraLinks": [],
       "categories": [],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260301-zhuccivan-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-03-01",
-      "maker": "ZhuccIvan",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ZhuccIvan"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260301-zhuccivan-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-03-01",
-      "maker": "ZhuccIvan",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ZhuccIvan"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260301-zhuccivan-独立星球",
-      "edition": "main",
-      "addedAt": "2026-03-01",
-      "maker": "ZhuccIvan",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ZhuccIvan"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260301-zhuccivan-独立观察",
-      "edition": "main",
-      "addedAt": "2026-03-01",
-      "maker": "ZhuccIvan",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ZhuccIvan"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
-      ],
       "source": "upstream"
     },
     {

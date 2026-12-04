@@ -1,10 +1,25 @@
-# AI 独立制造所 · 全部产品清单（4012）
+# AI 独立制造所 · 全部产品清单（4017）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-04（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3296）
+## 大众产品（3301）
+
+- **[袋码刷题](https://v5pc.com)** — 开发者 frank（上海） · AI 工具 / 开发工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/project-e00352.html)
+  程序员面试刷题工具，覆盖前端、后端，leetcode等面试知识点，支持顺序/随机/专项练习、个人题库收录真题、AI 解析讲解与码豆打卡激励，网页打开即用，免费无需注册
+
+- **[帧灵 FrameSprite](https://cn.framesprite.com/)** — 开发者 willump- · AI 工具 / 图片工具 / 开发工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/framesprite.html)
+  面向 2D 独立游戏开发者与美术的 AI 序列帧动画与透明精灵图生成器，上传单张角色图即可生成走/跑/攻击等 14 种动作序列并自动色键抠图，导出 Unity/Godot/Cocos 可用的透明 PNG 序列、GIF 与 Sprite Sheet（注册送 30 免费积分，内置免费切图与 2D Tilemap 工具）
+
+- **[JLPT Read](https://jlptread.com/zh)** — 开发者 hehehai · 音视频 / 文档办公 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/jlpt-read.html)
+  日语 JLPT N5–N1 分级阅读网站与移动 App，每篇故事提供两个难度级别、可选振假名、朗读音频、多语译文与点词查义，附免费假名/汉字笔顺动画、振假名转换器和 PDF 练习纸生成器；每日免费读 5 篇，Pro 可选订阅
+
+- **[MarkTruth](https://marktruth.com/)** — 开发者 ryan · 图片工具 / 浏览器扩展 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/marktruth.html)
+  在浏览器里清除自己图片的 SynthID 隐形水印，七阶段 GPU 重绘，约一分钟一张，保留九成以上画质，可用 Google 官方工具自行验证
+
+- **[EarDub](https://www.eardub.com/zh)** — 开发者 Chris · AI 工具 / 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/eardub.html)
+  YouTube 配音插件，把外语视频实时配成中文等 75+ 种语言，300+ 种自然 AI 声音跟着原说话人同步；也支持 Udemy、Coursera、B 站等大多数视频网站，Chrome / Edge / Firefox 可用，安卓可通过 Firefox 或 Edge 使用，有免费版
 
 - **[StepCast](https://stepcast.meloza.app)** — 开发者 zhanghucheng · 文档办公 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/stepcast.html)
   交互式操作教程与问题复现步骤录制工具，点击操作 15 秒自动生成带 2 倍局部放大镜的交互指南、1280px 步骤长图与矢量 PDF，支持敏感信息本机打码，数据不上传云端；提供 macOS、Windows 客户端及 Chrome / Firefox 扩展，基础版免费免注册，Pro 版 $9/月或 $69/年
@@ -4680,6 +4695,18 @@
 - **[Rhythm (聆声)](https://aleng-yuan.itch.io/slothindie-rhythm)** — 开发者 袁慠棱 · 音视频 / 开发工具 · 已上线 · 收录 2026-03-03 · [详情页](https://indiemaker.cn/p/rhythm.html)
   适合在 Windows 上进行后台播放的简易本地音乐播放器
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 袁慠棱 · AI 工具 · 已上线 · 收录 2026-03-03 · [详情页](https://indiemaker.cn/p/ai-5cfd40.html)
+  本列表的可搜索、可筛选、每日自动同步的可视化版本
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 袁慠棱 · 开发工具 / 免费工具 · 已上线 · 收录 2026-03-03 · [详情页](https://indiemaker.cn/p/project-d4996d.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 袁慠棱 · 开发工具 · 已上线 · 收录 2026-03-03 · [详情页](https://indiemaker.cn/p/project-84f5ae.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 袁慠棱 · 浏览器扩展 · 已上线 · 收录 2026-03-03 · [详情页](https://indiemaker.cn/p/project-84fa2e.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[Nano Banana 2](https://nanobanana-2.xyz)** — 开发者 我是欧阳 · AI 工具 / 图片工具 / 效率工具 / 浏览器扩展 · 已上线 · 收录 2026-03-02 · [详情页](https://indiemaker.cn/p/nano-banana-2-0e8d35.html)
   AI 生图工具，Nano Banana 2 是面向设计师、运营和内容创作者的在线 AI 生图工具，支持「预设工坊 + 自由创作」双模式，内置多种风格模板与 50+ 涂鸦字体，输入文字即可快速生成高质量图片；同时支持多语言文字渲染、参数可调、浏览器即开即用。最新上线的批量生图功能可一次生成多张或多版本图片，适合海报、电商素材和社媒内容的规模化生产，显著提升出图效率
 
@@ -4697,18 +4724,6 @@
 
 - **[ShopAI](https://vipvan.cc/shop-ai)** — 开发者 ZhuccIvan · 未分类 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/shopai.html)
   生成电商详情图，简化商家操作复杂度
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 ZhuccIvan · AI 工具 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/ai-c6b336.html)
-  本列表的可搜索、可筛选、每日自动同步的可视化版本
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 ZhuccIvan · 开发工具 / 免费工具 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/project-8087cc.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 ZhuccIvan · 开发工具 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/project-e0df69.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 ZhuccIvan · 浏览器扩展 · 已上线 · 收录 2026-03-01 · [详情页](https://indiemaker.cn/p/project-e0e3e9.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[Seedance 2 Pro](https://seedance2pro.pro/)** — 开发者 azt1112 · AI 工具 / 图片工具 / 音视频 / 社交社区 · 已上线 · 收录 2026-02-28 · [详情页](https://indiemaker.cn/p/seedance-2-pro.html)
   多模态 AI 视频生成平台。支持文本+多张图片+视频+音频参考同时输入，实现角色一致性、多镜头叙事、音频同步动作、精准镜头控制。几分钟生成商业级短视频，适合营销、电商、社交媒体、品牌故事、预可视化等高频内容创作需求。比传统文生视频更可控、更接近导演级表达
