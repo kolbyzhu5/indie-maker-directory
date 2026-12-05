@@ -4,8 +4,8 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-05T15:59:40.683Z",
-  "upstreamHash": "7d8433e27d57ee6b180d66bc83ec7efaf3967498bbd24471e0be1bf545a4035c",
+  "generatedAt": "2026-12-05T16:04:30.471Z",
+  "upstreamHash": "8671f8eeaed23690e21fb97476bd42e2addd96391b0171e18246113af416e647",
   "counts": {
     "total": 4055,
     "main": 3329,
@@ -18,10 +18,10 @@
     "图片工具": 781,
     "浏览器扩展": 494,
     "免费工具": 1052,
-    "开发工具": 833,
+    "开发工具": 834,
     "音视频": 741,
     "教育学习": 230,
-    "文档办公": 423,
+    "文档办公": 422,
     "生活服务": 139,
     "效率工具": 552,
     "社交社区": 143,
@@ -10756,21 +10756,26 @@
       "source": "upstream"
     },
     {
-      "id": "main-20261113-autoresearch-autoresearch",
+      "id": "main-20261113-hakuitachi-autoresearch",
       "edition": "main",
       "addedAt": "2026-11-13",
-      "maker": "AutoResearch",
+      "maker": "hakuitachi",
       "city": "",
-      "makerLinks": [],
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hakuitachi"
+        }
+      ],
       "name": "AutoResearch",
       "url": "https://autoresearch.me/zh/",
       "status": "online",
-      "description": "浏览器端 AI 科研系统，将文献探索、科研想法、模型实现、GPU 实验与论文写作连在同一流程。完整系统目前为内测：需在官网提交申请，经管理员审核通过后，按邮件引导设置密码并登录；获批成员获赠 5,000 初始 credits。官方说明内测期间免费，但这是有限额度，不是无限免费；后续方案已在价格页预览，具体价格尚未公布",
+      "description": "浏览器端 AI 科研系统，把文献调研、代码、实验与论文初稿连成同一流程，自动检索文献、编写代码、运行实验，再把证据写成论文，覆盖 10+ 个预置研究方向、40+ 个细分领域与 50+ 个精选基准数据集。目前为内测：需在官网提交申请，经管理员审核通过后按邮件引导设置密码并登录；获批成员获赠 5,000 初始 credits（有限额度）。官方说明内测期间免费，但这是有限额度，不是无限免费；后续方案已在价格页预览，具体价格尚未公布",
       "extraLinks": [],
       "categories": [
         "AI 工具",
-        "文档办公",
         "效率工具",
+        "开发工具",
         "浏览器扩展",
         "免费工具"
       ],
