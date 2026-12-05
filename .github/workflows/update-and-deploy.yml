@@ -13,13 +13,14 @@ on:
       - "docs/**"
       - "README.md"
       - "*.zip"
-  # 服务端兜底触发：8 条 cron 每 3 小时（UTC 0/3/6/9/12/15/18/21:13
-  # = 北京 8/11/14/17/20/23/2/5:13），避开整点高峰。
-  # 为什么不用单条：GitHub 单条 schedule 实测会延迟数小时甚至整天不触发
-  # （12/1–12/5 实际触发时间飘到 23:51、18:46、14:25、07:41 UTC），
-  # 而本地 WorkBuddy automation 每 3 小时 dispatch 依赖本机开机，周末/夜间断档
-  # （12/5 北京白天 12 小时零触发，导致当天上游新增 28 个产品到 23:38 才同步）。
-  # 多条 cron + 指纹门去重：上游没变时自愈门跳过 sync，重复触发不会重复拉数据。
+  # ── 纯 GitHub 侧数据更新闭环（不依赖任何本机/外部定时器）──────────────────
+  # 触发：8 条 cron 每 3 小时（UTC 0/3/6/9/12/15/18/21:13
+  #       = 北京 8/11/14/17/20/23/2/5:13），避开整点高峰。
+  #       GitHub 单条 schedule 实测会延迟数小时甚至整天不触发（12/1–12/5 触发时间
+  #       飘到 23:51、18:46、14:25、07:41 UTC），故用多条 + 末尾 Catch-up 自追赶兜底。
+  # 去重：指纹门比对上游内容指纹，上游没变就跳过 sync 与全部重步骤（成本 ~10 秒）。
+  # 自愈：run 末尾 Catch-up 再次比对指纹，上游在本次运行期间又变了或本次有步骤失败
+  #       → 用 GitHub API 触发下一次 run，形成服务端自循环，直到追平上游。
   schedule:
     - cron: "13 0 * * *"
     - cron: "13 3 * * *"
@@ -30,11 +31,17 @@ on:
     - cron: "13 18 * * *"
     - cron: "13 21 * * *"
   workflow_dispatch:
+    inputs:
+      catchupDepth:
+        description: "Catch-up 链深度（内部使用，防无限循环）"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
@@ -183,3 +190,36 @@ jobs:
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         continue-on-error: true
         id: deployment
+
+      # ── Catch-up：服务端自追赶，闭环收尾 ──────────────────────────────────
+      # 本次 run 结束时再查一次上游指纹：若上游在运行期间又更新了（或本次任一
+      # 步骤失败导致没追平），用 GitHub REST API 触发下一次 workflow_dispatch，
+      # 由下一轮的指纹门决定要不要真同步。这样 GitHub schedule 无论怎么延迟，
+      # 只要有一条 run 被触发，就能一路追平上游，不需要本机 WorkBuddy 参与。
+      # catchupDepth 上限 5，防止上游持续变动 / 持续失败时无限触发。
+      - name: Catch-up - recheck upstream and trigger next run if needed
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CATCHUP_DEPTH: ${{ github.event.inputs.catchupDepth || '0' }}
+        run: |
+          DEPTH=${CATCHUP_DEPTH:-0}
+          if [ "$DEPTH" -ge 5 ]; then
+            echo "::warning::Catch-up 链已达上限 $DEPTH，停止自触发（等下一轮 cron）"
+            exit 0
+          fi
+          NEEDS=$(node scripts/check-sync-needed.mjs)
+          echo "catchup_needs_sync=$NEEDS"
+          # 上游没变 且 本次 job 无失败步骤 → 已追平，不触发
+          if [ "$NEEDS" = "false" ] && [ "${{ job.status }}" = "success" ]; then
+            echo "已追平上游，闭环结束"
+            exit 0
+          fi
+          NEXT=$((DEPTH + 1))
+          echo "上游仍有更新或本次 job 状态=${{ job.status }} → 触发第 $NEXT 轮追赶"
+          curl -sS -f -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update-and-deploy.yml/dispatches" \
+            -d "{\"ref\":\"main\",\"inputs\":{\"catchupDepth\":\"$NEXT\"}}" \
+            || echo "::warning::Catch-up 触发失败（不影响本次结果），等下一轮 cron"
