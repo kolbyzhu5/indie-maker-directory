@@ -4,8 +4,8 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-05T15:38:51.314Z",
-  "upstreamHash": "6b5f091a4c0cd165a6065daf56c43fddb9fb7f75bc6793e1bb260968e8ad26d2",
+  "generatedAt": "2026-12-05T15:59:40.683Z",
+  "upstreamHash": "7d8433e27d57ee6b180d66bc83ec7efaf3967498bbd24471e0be1bf545a4035c",
   "counts": {
     "total": 4055,
     "main": 3329,
@@ -13902,13 +13902,13 @@
         }
       ],
       "name": "KinetMemory",
-      "url": "https://apps.apple.com/cn/app/id6815923723",
+      "url": "https://apps.apple.com/us/app/id6815923723",
       "status": "online",
-      "description": "间隔复习 App，按遗忘曲线安排复习，该忘的才忘",
+      "description": "间隔复习 App，按遗忘曲线安排复习，该忘的才忘（仅美区/港区/台区上架）",
       "extraLinks": [
         {
           "label": "更多介绍",
-          "url": "https://apps.apple.com/cn/app/id6815923723"
+          "url": "https://apps.apple.com/us/app/id6815923723"
         }
       ],
       "categories": [],
@@ -13979,13 +13979,13 @@
         }
       ],
       "name": "Clasp Focus",
-      "url": "https://apps.apple.com/cn/app/id6820942179",
+      "url": "https://apps.apple.com/us/app/id6820942179",
       "status": "online",
-      "description": "专注锁机 App，合上盖子就开始专注",
+      "description": "专注锁机 App，合上盖子就开始专注（仅美区/港区/台区上架）",
       "extraLinks": [
         {
           "label": "更多介绍",
-          "url": "https://apps.apple.com/cn/app/id6820942179"
+          "url": "https://apps.apple.com/us/app/id6820942179"
         }
       ],
       "categories": [
@@ -14140,7 +14140,7 @@
       "name": "KinetTask",
       "url": "https://apps.apple.com/us/app/kinettask-private-ai-tasks/id6780944289",
       "status": "online",
-      "description": "端侧 AI 任务管理器，数据全程本地 SQLite，不上云不建账号",
+      "description": "端侧 AI 任务管理器，数据全程本地 SQLite，不上云不建账号（仅美区/港区/台区上架）",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -14168,7 +14168,7 @@
       "name": "Promptside",
       "url": "https://apps.apple.com/us/app/promptside/id6820624868",
       "status": "online",
-      "description": "AI 短片创作台，一个人就是整个剧组",
+      "description": "AI 短片创作台，一个人就是整个剧组（仅美区/港区/台区上架）",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -14195,7 +14195,7 @@
       "name": "FurChart",
       "url": "https://apps.apple.com/us/app/furchart-pet-health-records/id6817339084",
       "status": "online",
-      "description": "宠物健康记录，毛孩子病历不翻抽屉",
+      "description": "宠物健康记录，毛孩子病历不翻抽屉（仅美区/港区/台区上架）",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -14220,13 +14220,13 @@
         }
       ],
       "name": "DuoFolio",
-      "url": "https://apps.apple.com/cn/app/id6823855712",
+      "url": "https://apps.apple.com/us/app/id6823855712",
       "status": "online",
-      "description": "为折叠屏而生的书",
+      "description": "为折叠屏而生的书（仅美区/港区/台区上架）",
       "extraLinks": [
         {
           "label": "更多介绍",
-          "url": "https://apps.apple.com/cn/app/id6823855712"
+          "url": "https://apps.apple.com/us/app/id6823855712"
         }
       ],
       "categories": [],
@@ -29521,12 +29521,7 @@
       "url": "https://github.com/zhiqingchen/RunWhale",
       "status": "online",
       "description": "基于 DeepSeek Harness 的开源手机 AI 编程工具，描述需求后生成或修改 Web / Expo 项目，并在同一部手机上预览；支持导入 Git 仓库",
-      "extraLinks": [
-        {
-          "label": "iOS 下载",
-          "url": "https://apps.apple.com/app/id6807644595"
-        }
-      ],
+      "extraLinks": [],
       "categories": [
         "AI 工具",
         "开发工具",
@@ -42525,7 +42520,7 @@
       "name": "Sync Anything",
       "url": "https://apps.apple.com/us/app/sync-anything/id6776331289",
       "status": "online",
-      "description": "在 iPhone 上实现的 Syncthing 客户端，兼容官方 Syncthing 协议",
+      "description": "在 iPhone 上实现的 Syncthing 客户端，兼容官方 Syncthing 协议（仅美区/台区上架）",
       "extraLinks": [],
       "categories": [],
       "source": "upstream"
@@ -45706,7 +45701,7 @@
       "name": "Rushi 如是",
       "url": "https://apps.apple.com/us/app/rushi-sutra-mala-meditation/id6766074713",
       "status": "online",
-      "description": "免费、无广告、全离线的 iOS 佛教工具，金刚经·心经·佛珠·抄经四合一，经文文本以 CC0 开源，独立开发者用 Codex AI 写的第一款 iOS App",
+      "description": "免费、无广告、全离线的 iOS 佛教工具，金刚经·心经·佛珠·抄经四合一，经文文本以 CC0 开源，独立开发者用 Codex AI 写的第一款 iOS App（仅美区/港区/台区上架）",
       "extraLinks": [
         {
           "label": "开源地址",
@@ -48824,7 +48819,7 @@
       "name": "iSnapture",
       "url": "https://apps.apple.com/app/isnapture/id6760424418",
       "status": "online",
-      "description": "macOS 截图与标注工具，支持长截图、录屏、马赛克等标注",
+      "description": "macOS 截图与标注工具，支持长截图、录屏、马赛克等标注（仅美区/台区上架）",
       "extraLinks": [],
       "categories": [
         "开发工具"
@@ -56196,7 +56191,7 @@
       "name": "RegEx+",
       "url": "https://apps.apple.com/app/regex/id1511763524",
       "status": "online",
-      "description": "调试正则表达试的 app。",
+      "description": "调试正则表达试的 app（仅美区/港区/台区上架）。",
       "extraLinks": [],
       "categories": [],
       "source": "upstream"
@@ -60274,8 +60269,8 @@
       ],
       "name": "Neetoo",
       "url": "https://apps.apple.com/cn/app/neetoo/id6743790550?mt=12",
-      "status": "online",
-      "description": "上班摸鱼小说阅读器，可以在工作之余尽情的阅读小说，不用担心被发现（macOS，可隐藏）",
+      "status": "inactive",
+      "description": "上班摸鱼小说阅读器，可以在工作之余尽情的阅读小说，不用担心被发现（macOS，可隐藏）（已下架）",
       "extraLinks": [],
       "categories": [
         "开发工具",
@@ -64756,7 +64751,7 @@
       "name": "CFA Essentials",
       "url": "https://apps.apple.com/us/app/cfa-essentials-l1-3-exam-prep/id6745157137",
       "status": "online",
-      "description": "高效复习 CFA 考试的手机 App，可以随时随地学习的笔记内容",
+      "description": "高效复习 CFA 考试的手机 App，可以随时随地学习的笔记内容（仅美区/港区/台区上架）",
       "extraLinks": [],
       "categories": [
         "文档办公",
@@ -65197,8 +65192,8 @@
       ],
       "name": "动猫相机",
       "url": "https://apps.apple.com/cn/app/%E5%8A%A8%E7%8C%AB%E7%9B%B8%E6%9C%BA/id6449184105",
-      "status": "online",
-      "description": "一键拍猫表情包的相机 APP",
+      "status": "inactive",
+      "description": "一键拍猫表情包的相机 APP（已下架）",
       "extraLinks": [],
       "categories": [],
       "source": "upstream"
@@ -65443,8 +65438,8 @@
       ],
       "name": "小贴",
       "url": "https://apps.apple.com/cn/app/%E5%B0%8F%E8%B4%B4-%E6%99%BA%E8%83%BD%E8%AE%BE%E8%AE%A1%E6%A8%A1%E6%9D%BF%E5%8D%A1%E7%89%87%E7%94%9F%E6%88%90%E5%B7%A5%E5%85%B7/id6741154916",
-      "status": "online",
-      "description": "智能设计模板卡片生成工具 (iOS App)",
+      "status": "inactive",
+      "description": "智能设计模板卡片生成工具 (iOS App)（已下架）",
       "extraLinks": [],
       "categories": [],
       "source": "upstream"
@@ -66162,7 +66157,7 @@
       "name": "涂色乐园",
       "url": "https://apps.apple.com/us/app/coloringland/id6742505878?platform=ipad",
       "status": "online",
-      "description": "通过 AI 生成涂画的涂色应用",
+      "description": "通过 AI 生成涂画的涂色应用（仅美区/港区/台区上架）",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -66764,8 +66759,8 @@
       ],
       "name": "小帖",
       "url": "https://apps.apple.com/us/app/xiaotie-batch-image-generator/id6741154916",
-      "status": "online",
-      "description": "iOS 端的模板批量生成图片的工具，支持表格文件和飞书多维表格同步",
+      "status": "inactive",
+      "description": "iOS 端的模板批量生成图片的工具，支持表格文件和飞书多维表格同步（已下架）",
       "extraLinks": [],
       "categories": [
         "图片工具",
@@ -79360,8 +79355,8 @@
       "makerLinks": [],
       "name": "口袋四级",
       "url": "https://apps.apple.com/cn/app/id1673721668",
-      "status": "online",
-      "description": "四级必背高频单词",
+      "status": "inactive",
+      "description": "四级必背高频单词（已下架）",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -81998,8 +81993,8 @@
       ],
       "name": "梦见账本",
       "url": "https://apps.apple.com/cn/app/id1498426607",
-      "status": "online",
-      "description": "百变外观，独创智能梦见模式的记账软件",
+      "status": "inactive",
+      "description": "百变外观，独创智能梦见模式的记账软件（已下架）",
       "extraLinks": [],
       "categories": [
         "生活服务"
@@ -82023,9 +82018,9 @@
         }
       ],
       "name": "隐私访问记录",
-      "url": "https://apps.apple.com/cn/app/id1590992377",
+      "url": "https://apps.apple.com/us/app/id1590992377",
       "status": "online",
-      "description": "系统性分析隐私访问记录，让隐私小偷无处可藏",
+      "description": "系统性分析隐私访问记录，让隐私小偷无处可藏（仅美区/港区/台区上架）",
       "extraLinks": [],
       "categories": [],
       "source": "upstream"
