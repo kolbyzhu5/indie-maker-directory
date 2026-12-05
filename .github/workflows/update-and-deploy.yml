@@ -13,11 +13,22 @@ on:
       - "docs/**"
       - "README.md"
       - "*.zip"
-  # ⚠️ schedule 保留但不可靠：2026-11-30 改 cron 后 GitHub 连续多日完全不触发 schedule run。
-  # 真正的每日触发由 WorkBuddy automation「indiemaker.cn 每日数据自愈同步」调用
-  # workflow_dispatch 兜底；流水线内部还有自愈门（见下方 Self-heal gate step）。
+  # 服务端兜底触发：8 条 cron 每 3 小时（UTC 0/3/6/9/12/15/18/21:13
+  # = 北京 8/11/14/17/20/23/2/5:13），避开整点高峰。
+  # 为什么不用单条：GitHub 单条 schedule 实测会延迟数小时甚至整天不触发
+  # （12/1–12/5 实际触发时间飘到 23:51、18:46、14:25、07:41 UTC），
+  # 而本地 WorkBuddy automation 每 3 小时 dispatch 依赖本机开机，周末/夜间断档
+  # （12/5 北京白天 12 小时零触发，导致当天上游新增 28 个产品到 23:38 才同步）。
+  # 多条 cron + 指纹门去重：上游没变时自愈门跳过 sync，重复触发不会重复拉数据。
   schedule:
-    - cron: "13 17 * * *"
+    - cron: "13 0 * * *"
+    - cron: "13 3 * * *"
+    - cron: "13 6 * * *"
+    - cron: "13 9 * * *"
+    - cron: "13 12 * * *"
+    - cron: "13 15 * * *"
+    - cron: "13 18 * * *"
+    - cron: "13 21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -43,9 +54,11 @@ jobs:
           node-version: 20
       - name: Test parser
         run: npm test
-      # 自愈门：北京时间当天是否已同步过。任何触发（push/schedule/dispatch）都先过这道门。
-      # 已同步 → 跳过 sync，但仍走 build/deploy（手工收录当天可只部署不重复拉数据）。
-      # 未同步 → 正常 sync+翻译+部署，实现「当天没同步就自己跑」。
+      # 自愈门：比对上游内容指纹，任何触发（push/schedule/dispatch）都先过这道门。
+      # 指纹一致 → 跳过 sync 及后续全部重步骤（8 条 cron + 本机 automation 每天可能触发 16 次，
+      #             若每次都跑 6 分钟 build+EdgeOne 部署会撑爆 Actions 免费额度）。
+      # 指纹不同 → 正常 sync+翻译+构建+部署，实现「上游一变就同步」。
+      # push 事件始终放行重步骤：手工收录/改代码即使上游没变也要部署。
       - name: Self-heal gate - check today's sync
         id: gate
         run: |
@@ -60,14 +73,17 @@ jobs:
       # 翻译失败不能阻断部署——未翻译的新产品英文页会 fallback 中文，下次 CI 再补。
       # 脚本有断点续传（已缓存的 id 跳过），只翻新增的，耗时很短。
       - name: Translate new products (names + descriptions + makers)
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         continue-on-error: true
         run: |
           node scripts/translate.mjs || echo "::warning::描述翻译部分失败，未翻译产品英文页 fallback 中文，下次 CI 会补"
           node scripts/translate-names.mjs || echo "::warning::产品名翻译部分失败，下次 CI 会补"
           node scripts/translate-makers.mjs || echo "::warning::作者名翻译部分失败，下次 CI 会补"
       - name: Build static site (SSG)
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         run: node scripts/build.mjs --sync-dist
       - name: Commit updated data and site
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -95,6 +111,7 @@ jobs:
       # 现在：sync-data.mjs 里 gzip 压缩（2.86MB → 约 0.55MB）、单次 90s 超时、
       # 单对象 2 次重试；这里再给步骤 8 分钟硬上限 + 2 次整脚本重试，最坏 8 分钟必放行。
       - name: Upload snapshot to COS (after build, keeps COS in sync with site)
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         continue-on-error: true
         timeout-minutes: 8
         run: |
@@ -123,6 +140,7 @@ jobs:
       #   `set -o pipefail` 是必需的：否则 sed 的成功退出码会盖掉部署失败的退出码，
       #   出现「部署失败但 CI 显示绿灯」的假成功。
       - name: Deploy to EdgeOne Makers (main domain indiemaker.cn)
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         run: |
           set -o pipefail
           npm install -g edgeone@latest
@@ -135,17 +153,20 @@ jobs:
       # Google 不参与 IndexNow，靠 sitemap + 爬虫自然发现；百度需在站长平台单独配置推送。
       # 放在部署之后，确保引擎来抓时页面已就绪；失败不阻塞发布流程。
       - name: Notify search engines via IndexNow
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         run: node scripts/indexnow.mjs
         continue-on-error: true
       # 百度主动推送（ziyuan.baidu.com 链接提交 API）。
       # 未配置 BAIDU_PUSH_TOKEN 时脚本自动跳过（exit 0），不影响发布。
       # token 获取：站长平台验证 indiemaker.cn 后，在「搜索服务 → 链接提交 → API 推送」页复制。
       - name: Push URLs to Baidu
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         run: node scripts/baidu-push.mjs
         continue-on-error: true
         env:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - uses: actions/configure-pages@v5
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
       # ⚠️ path 必须是 dist/ 而不是 . —— 2026-09-21 实测：上传整仓库会把与站点无关的
       # 东西一起发布成公开网页，实测以下地址全部 200：
       #   /docs/现状与待办-2026-09-21.md、/docs/umami/2026-09-21.md（内部流量分析）、
@@ -153,7 +174,9 @@ jobs:
       # dist/ 正是 EdgeOne 的部署源，改成它之后 GitHub Pages 仍是站点的完整镜像
       # （含 p/ c/ en/ data/ 与运行时资源），只是不再夹带仓库内部文件。
       - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         with:
           path: dist
       - uses: actions/deploy-pages@v4
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
         id: deployment
