@@ -4,30 +4,130 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-06T03:11:50.582Z",
-  "upstreamHash": "5de52d4505ebb2ad68f099494bf3f9df8d72e2c5c2644ef791078bbd093f649d",
+  "generatedAt": "2026-12-06T07:22:43.016Z",
+  "upstreamHash": "127e99e3ecd8faea21ac9ccbe0e7b977883fa074cc5e22d78d420fd036df41d7",
   "counts": {
-    "total": 4065,
-    "main": 3337,
+    "total": 4069,
+    "main": 3341,
     "programmer": 511,
     "game": 217,
     "custom": 15
   },
   "categoryCounts": {
-    "AI 工具": 1390,
-    "文档办公": 426,
-    "开发工具": 839,
-    "免费工具": 1056,
+    "AI 工具": 1391,
+    "教育学习": 233,
+    "免费工具": 1060,
+    "效率工具": 554,
+    "社交社区": 145,
+    "开发工具": 841,
+    "文档办公": 425,
     "生活服务": 140,
     "浏览器扩展": 495,
-    "图片工具": 783,
-    "音视频": 744,
-    "社交社区": 144,
-    "教育学习": 230,
-    "效率工具": 552,
+    "图片工具": 782,
+    "音视频": 743,
     "游戏娱乐": 234
   },
   "projects": [
+    {
+      "id": "main-20261206-yet1111-指尖剧场-obsidian-theater",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "yet1111",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/yet1111"
+        }
+      ],
+      "name": "指尖剧场 Obsidian Theater",
+      "url": "https://github.com/yet1111/obsidian-theater/releases/latest",
+      "status": "online",
+      "description": "纯原生 Android 暗黑液态玻璃 AI 互动小说与角色卡阅读器，免折腾 Termux 或网页套壳，支持导入 SillyTavern V2/V3 角色卡与原生本地世界书，内置 OpenAI/Anthropic/Gemini 三协议 BYOK 预设，全本地离线 Room 存储 + Keystore 加密金库，无账号零追踪、GPL-3.0 开源免费（Android 10+，约 10.7 MB）",
+      "extraLinks": [
+        {
+          "label": "源码与介绍",
+          "url": "https://github.com/yet1111/obsidian-theater"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261206-zyyao-中医药知识库-zyyao-人体经络穴位数字化图谱",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "zyyao｜中医药知识库",
+      "city": "",
+      "makerLinks": [],
+      "name": "zyyao 人体经络穴位数字化图谱",
+      "url": "https://www.zyyao.cn/acupoint-map/",
+      "status": "online",
+      "description": "人体经络穴位在线学习工具，支持按穴位名、拼音、国际编码或经络名称搜索，可在正面、背面、侧面和局部视图间切换并进入穴位详情页",
+      "extraLinks": [],
+      "categories": [
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261206-xtylerai2026-oss-千灯专注",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "Tyler",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/xtylerai2026-oss"
+        }
+      ],
+      "name": "千灯专注",
+      "url": "https://zhuanlan.zhihu.com/p/2111909510910682318",
+      "status": "online",
+      "description": "不开摄像头、不能聊天的 3D 线上阅览室（微信小程序，微信里搜「千灯专注」）。坐下选 25/50/100 分钟就亮一盏灯，每盏灯都是一个此刻真实在学习的人；手机立在桌上 20 秒不碰变成时钟，可设考研/四六级/期末倒计时；免费、无广告、不用登录",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "教育学习",
+        "社交社区",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261206-命格宇宙团队-命格宇宙",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "命格宇宙团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "主页",
+          "url": "https://mingge.org"
+        }
+      ],
+      "name": "命格宇宙",
+      "url": "https://mingge.org",
+      "status": "online",
+      "description": "命理排盘网站，八字、紫微斗数、七政四余排盘免费免注册，看大运流年与两人合盘，可起六爻、梅花、奇门、大六壬等课，命理百科逐条引用古籍原文，中英日韩四语；会员与命书付费，另有给 AI 助手用的 MCP 服务器",
+      "extraLinks": [
+        {
+          "label": "English",
+          "url": "https://mingge.org/en"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261206-zidliu11-ops-脱敏盾-pii-shield",
       "edition": "main",
@@ -8028,15 +8128,19 @@
         }
       ],
       "name": "Refto",
-      "url": "https://refto.one",
+      "url": "https://refto.one/",
       "status": "online",
-      "description": "Mac 上的素材库，图片、视频、PDF、网页收进一个库，按画面里的文字、录音里的话和相似图片找回来；AI 在本机运行，不上传",
-      "extraLinks": [],
+      "description": "面向设计师的原生 macOS 视觉灵感与参考图本地管理工具，支持离线按颜色/画面内容检索素材，并配套免费开放的网页设计灵感库 [Refto Explore](https://refto.one/explore)（一次买断，无订阅）",
+      "extraLinks": [
+        {
+          "label": "Refto Explore",
+          "url": "https://refto.one/explore"
+        }
+      ],
       "categories": [
-        "AI 工具",
-        "图片工具",
-        "音视频",
-        "文档办公"
+        "效率工具",
+        "开发工具",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -48839,6 +48943,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260331-daipeng-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-03-31",
+      "maker": "daipeng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/daipeng"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260331-daipeng-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-03-31",
+      "maker": "daipeng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/daipeng"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260331-daipeng-独立星球",
+      "edition": "main",
+      "addedAt": "2026-03-31",
+      "maker": "daipeng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/daipeng"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260331-daipeng-独立观察",
+      "edition": "main",
+      "addedAt": "2026-03-31",
+      "maker": "daipeng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/daipeng"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260330-jeffreys-cat-dory",
       "edition": "main",
       "addedAt": "2026-03-30",
@@ -49165,115 +49378,6 @@
         "AI 工具",
         "图片工具",
         "社交社区"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260327-asazhou923-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-03-27",
-      "maker": "Xavier Zhou",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/AsaZhou923"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260327-asazhou923-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-03-27",
-      "maker": "Xavier Zhou",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/AsaZhou923"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260327-asazhou923-独立星球",
-      "edition": "main",
-      "addedAt": "2026-03-27",
-      "maker": "Xavier Zhou",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/AsaZhou923"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260327-asazhou923-独立观察",
-      "edition": "main",
-      "addedAt": "2026-03-27",
-      "maker": "Xavier Zhou",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/AsaZhou923"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },

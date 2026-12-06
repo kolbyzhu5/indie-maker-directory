@@ -1,10 +1,22 @@
-# AI 独立制造所 · 全部产品清单（4065）
+# AI 独立制造所 · 全部产品清单（4069）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-06（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3337）
+## 大众产品（3341）
+
+- **[指尖剧场 Obsidian Theater](https://github.com/yet1111/obsidian-theater/releases/latest)** — 开发者 yet1111 · AI 工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-06 · [详情页](https://indiemaker.cn/p/obsidian-theater.html)
+  纯原生 Android 暗黑液态玻璃 AI 互动小说与角色卡阅读器，免折腾 Termux 或网页套壳，支持导入 SillyTavern V2/V3 角色卡与原生本地世界书，内置 OpenAI/Anthropic/Gemini 三协议 BYOK 预设，全本地离线 Room 存储 + Keystore 加密金库，无账号零追踪、GPL-3.0 开源免费（Android 10+，约 10.7 MB）
+
+- **[zyyao 人体经络穴位数字化图谱](https://www.zyyao.cn/acupoint-map/)** — 开发者 zyyao｜中医药知识库 · 教育学习 · 已上线 · 收录 2026-12-06 · [详情页](https://indiemaker.cn/p/zyyao.html)
+  人体经络穴位在线学习工具，支持按穴位名、拼音、国际编码或经络名称搜索，可在正面、背面、侧面和局部视图间切换并进入穴位详情页
+
+- **[千灯专注](https://zhuanlan.zhihu.com/p/2111909510910682318)** — 开发者 Tyler · 效率工具 / 教育学习 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-06 · [详情页](https://indiemaker.cn/p/project-311cea.html)
+  不开摄像头、不能聊天的 3D 线上阅览室（微信小程序，微信里搜「千灯专注」）。坐下选 25/50/100 分钟就亮一盏灯，每盏灯都是一个此刻真实在学习的人；手机立在桌上 20 秒不碰变成时钟，可设考研/四六级/期末倒计时；免费、无广告、不用登录
+
+- **[命格宇宙](https://mingge.org)** — 开发者 命格宇宙团队 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-06 · [详情页](https://indiemaker.cn/p/project-b816a8.html)
+  命理排盘网站，八字、紫微斗数、七政四余排盘免费免注册，看大运流年与两人合盘，可起六爻、梅花、奇门、大六壬等课，命理百科逐条引用古籍原文，中英日韩四语；会员与命书付费，另有给 AI 助手用的 MCP 服务器
 
 - **[脱敏盾 PII Shield](https://zidliu11-ops.github.io/pii-shield/)** — 开发者 林深 · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-06 · [详情页](https://indiemaker.cn/p/pii-shield.html)
   AI 对话与文档纯本地脱敏还原工具，纯单文件零联网运行（Network = 0），发给 DeepSeek/ChatGPT/Claude 前一键替换身份证（ISO 7064 校验）、银行卡（Luhn 校验）、手机号、企业税号与 API 密钥，AI 回复后一键还原真实信息，支持自定义词库与 .txt/.md/.csv/.json/.log 拖拽处理，MIT 开源免费免登录
@@ -711,8 +723,8 @@
 - **[Douzy](https://godouzy.com/)** — 开发者 jiji262 · 开发工具 / 免费工具 · 已上线 · 收录 2026-11-22 · [详情页](https://indiemaker.cn/p/douzy.html)
   多平台桌面下载工具，粘贴抖音、TikTok、YouTube、Telegram、X 的链接，自动认出作品、图集、主页或合集，在后台排队下载，存进本机的作品档案；标准版免费，多链接队列、主页批量、关注同步和订阅自动下载需要激活码，支持 macOS（Apple 芯片与 Intel）和 Windows
 
-- **[Refto](https://refto.one)** — 开发者 hehehai · AI 工具 / 图片工具 / 音视频 / 文档办公 · 已上线 · 收录 2026-11-21 · [详情页](https://indiemaker.cn/p/refto.html)
-  Mac 上的素材库，图片、视频、PDF、网页收进一个库，按画面里的文字、录音里的话和相似图片找回来；AI 在本机运行，不上传
+- **[Refto](https://refto.one/)** — 开发者 hehehai · 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-11-21 · [详情页](https://indiemaker.cn/p/refto.html)
+  面向设计师的原生 macOS 视觉灵感与参考图本地管理工具，支持离线按颜色/画面内容检索素材，并配套免费开放的网页设计灵感库 Refto Explore（一次买断，无订阅）
 
 - **[Dicta](https://actnow.dev/zh/dicta)** — 开发者 hehehai · 音视频 / 免费工具 · 已上线 · 收录 2026-11-21 · [详情页](https://indiemaker.cn/p/dicta.html)
   Mac 会议记录，不拉机器人进会，Zoom、腾讯会议、飞书开会时自动录音，本机分说话人转写并写总结；15 天免费试用，之后一次买断
@@ -4611,6 +4623,18 @@
 - **[MarkdownConverter.pro](https://markdownconverter.pro)** — 开发者 daipeng · 文档办公 / 开发工具 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/markdownconverter-pro.html)
   双向 Markdown 文档格式转换工具，支持 Markdown 与 PDF/Word/HTML 互转，内置 LaTeX 渲染和代码高亮，支持批量处理和 API 调用
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 daipeng · AI 工具 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/ai-5b2496.html)
+  本列表的可搜索、可筛选、每日自动同步的可视化版本
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 daipeng · 开发工具 / 免费工具 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/project-778fde.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 daipeng · 开发工具 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/project-113e51.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 daipeng · 浏览器扩展 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/project-1142d1.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[Dory](https://github.com/dorylab/dory)** — 开发者 jeffreys-cat · AI 工具 · 已上线 · 收录 2026-03-30 · [详情页](https://indiemaker.cn/p/dory.html)
   现代化、AI 原生的数据工作台，支持 MySQL、Postgres、SQLite、Clickhouse 等，Dbeaver / Navicat 替换
 
@@ -4652,18 +4676,6 @@
 
 - **[PicSpeak](https://www.picspeak.art)** — 开发者 Xavier Zhou · AI 工具 / 图片工具 / 社交社区 · 已上线 · 收录 2026-03-27 · [详情页](https://indiemaker.cn/p/picspeak.html)
   基于 AI 的摄影点评 Web 应用，上传一张照片，几秒钟内即可获得对构图、光线与色彩的专业分析，同时可以向社区展示你的优秀作品。
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Xavier Zhou · AI 工具 · 已上线 · 收录 2026-03-27 · [详情页](https://indiemaker.cn/p/ai-4fa708.html)
-  本列表的可搜索、可筛选、每日自动同步的可视化版本
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Xavier Zhou · 开发工具 / 免费工具 · 已上线 · 收录 2026-03-27 · [详情页](https://indiemaker.cn/p/project-78d8e1.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Xavier Zhou · 开发工具 · 已上线 · 收录 2026-03-27 · [详情页](https://indiemaker.cn/p/project-4d8b81.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Xavier Zhou · 浏览器扩展 · 已上线 · 收录 2026-03-27 · [详情页](https://indiemaker.cn/p/project-4d9001.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[Movart.ai](https://movart.ai/)** — 开发者 DieselNiu · AI 工具 / 图片工具 / 音视频 / 浏览器扩展 / 社交社区 · 已上线 · 收录 2026-03-25 · [详情页](https://indiemaker.cn/p/movart-ai.html)
   AI 驱动的视频生成与动态艺术创作平台。支持将静态图片、文本提示转化为高质量动态视频。内置多种艺术风格模板，提供运动控制和帧级调整功能。在浏览器内完成视觉叙事，适用于社交媒体营销、动画制作及个人艺术创作
