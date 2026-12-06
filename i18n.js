@@ -243,8 +243,13 @@ export const LOCALES = {
 // 动态函数：依赖当前 locale
 const DYNAMIC = {
   syncTime: (date) => {
-    if (currentLocale === "zh") return `更新于 ${date.toLocaleDateString("zh-CN")}`;
-    return `Updated ${date.toLocaleDateString("en")}`;
+    // 统一按北京时间显示且带时分：不带 timeZone 会用浏览器本地时区，海外用户可能差一天
+    const opt = {
+      timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    };
+    if (currentLocale === "zh") return `更新于 ${date.toLocaleString("zh-CN", opt)}`;
+    return `Updated ${date.toLocaleString("en", opt)}`;
   },
   resultsCount: (n) => {
     if (currentLocale === "zh") return `找到 ${n.toLocaleString("zh-CN")} 件作品`;

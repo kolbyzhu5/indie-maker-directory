@@ -2352,7 +2352,12 @@ async function main() {
 
   const total = projects.length;
   const topCategories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]).slice(0, QUICK_TAGS);
-  const generatedDate = new Date(data.generatedAt || Date.now()).toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai" });
+  // 带时分：只到「天」会把凌晨刚过零点同步的旧数据显示成"今天"，
+  // 用户早上看到「更新于今天」却只有昨天的产品（2026-12-06 实例，00:04 同步）
+  const generatedDate = new Date(data.generatedAt || Date.now()).toLocaleString("zh-CN", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  });
 
   // [P1] slug 映射 + 按主分类分组（用于详情页「同分类推荐」）
   const slugMap = buildSlugMap(projects);
