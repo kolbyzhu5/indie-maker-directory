@@ -4,30 +4,234 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-05T16:04:30.471Z",
-  "upstreamHash": "8671f8eeaed23690e21fb97476bd42e2addd96391b0171e18246113af416e647",
+  "generatedAt": "2026-12-06T03:11:50.582Z",
+  "upstreamHash": "5de52d4505ebb2ad68f099494bf3f9df8d72e2c5c2644ef791078bbd093f649d",
   "counts": {
-    "total": 4055,
-    "main": 3329,
-    "programmer": 509,
+    "total": 4065,
+    "main": 3337,
+    "programmer": 511,
     "game": 217,
     "custom": 15
   },
   "categoryCounts": {
-    "AI 工具": 1386,
-    "图片工具": 781,
-    "浏览器扩展": 494,
-    "免费工具": 1052,
-    "开发工具": 834,
-    "音视频": 741,
+    "AI 工具": 1390,
+    "文档办公": 426,
+    "开发工具": 839,
+    "免费工具": 1056,
+    "生活服务": 140,
+    "浏览器扩展": 495,
+    "图片工具": 783,
+    "音视频": 744,
+    "社交社区": 144,
     "教育学习": 230,
-    "文档办公": 422,
-    "生活服务": 139,
     "效率工具": 552,
-    "社交社区": 143,
     "游戏娱乐": 234
   },
   "projects": [
+    {
+      "id": "main-20261206-zidliu11-ops-脱敏盾-pii-shield",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "林深",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zidliu11-ops"
+        },
+        {
+          "label": "主页",
+          "url": "https://zidliu11-ops.github.io/"
+        }
+      ],
+      "name": "脱敏盾 PII Shield",
+      "url": "https://zidliu11-ops.github.io/pii-shield/",
+      "status": "online",
+      "description": "AI 对话与文档纯本地脱敏还原工具，纯单文件零联网运行（Network = 0），发给 DeepSeek/ChatGPT/Claude 前一键替换身份证（ISO 7064 校验）、银行卡（Luhn 校验）、手机号、企业税号与 API 密钥，AI 回复后一键还原真实信息，支持自定义词库与 `.txt/.md/.csv/.json/.log` 拖拽处理，MIT 开源免费免登录",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/zidliu11-ops/zidliu11-ops.github.io/tree/main/pii-shield"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261206-zidliu11-ops-2026-年终奖避坑-裁员-n-1-精算台",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "林深",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zidliu11-ops"
+        },
+        {
+          "label": "主页",
+          "url": "https://zidliu11-ops.github.io/"
+        }
+      ],
+      "name": "2026 年终奖避坑 & 裁员 N+1 精算台",
+      "url": "https://zidliu11-ops.github.io/bonus2026/",
+      "status": "online",
+      "description": "财税与劳动法纯本地精算工具，对比 2026 年终奖单独计税与合并计税、预警 6 大跳档盲区并给出数学最优拆分，同时支持裁员 N+1/2N 赔偿、社平三倍免税额与未休年假折算，可导出 1080×1440 脱敏对比长图 PNG，纯单文件零上传、MIT 开源免费",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/zidliu11-ops/zidliu11-ops.github.io/tree/main/bonus2026"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261206-zidliu11-ops-纯离线企业报表自动填充器-reportautofill",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "林深",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zidliu11-ops"
+        },
+        {
+          "label": "主页",
+          "url": "https://zidliu11-ops.github.io/"
+        }
+      ],
+      "name": "纯离线企业报表自动填充器 ReportAutoFill",
+      "url": "https://zidliu11-ops.github.io/report-autofill/",
+      "status": "online",
+      "description": "面向企业内网的多部门报告自动填充工具，纯单文件零外部依赖可下载 `file://` 离线运行，支持 `{{field}}` 与 `[字段]` 双语法占位符及 Excel TSV/CSV/JSON 批量导入，内置周报/月报/财务/复盘 4 套模板，一键导出批量 Markdown 或打印 PDF，MIT 开源免费",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/zidliu11-ops/zidliu11-ops.github.io/tree/main/report-autofill"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261206-linky-aiinlink-digiflowery",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "Linky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Linky-AIinlink"
+        }
+      ],
+      "name": "Digiflowery",
+      "url": "https://digiflowery.com/",
+      "status": "online",
+      "description": "数字鲜花赠送平台（免费），自定义花束、附祝福卡片并生成分享链接，收件人打开后看鲜花逐朵绽放的动画、读完卡片可回赠一朵，链接一直有效",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261206-ka-ggg-table-cleaner-表格清洗小工具",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "happy",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ka-ggg"
+        }
+      ],
+      "name": "table-cleaner 表格清洗小工具",
+      "url": "https://table-cleaner.streamlit.app/",
+      "status": "online",
+      "description": "给小商家和办公人员洗表格的在线工具——上传 CSV / XLSX，自动检查空值、重复行和可疑格式，勾选即可删行、改列、算新列，支持多文件批量处理和规则模板；导出带公式注入防护，长编号不会被转数字改值；纯内存处理不落盘、免注册，手机浏览器也能用",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/ka-ggg/table-cleaner"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261206-cooldk-kunavo",
+      "edition": "programmer",
+      "addedAt": "2026-12-06",
+      "maker": "cooldk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cooldk"
+        }
+      ],
+      "name": "Kunavo",
+      "url": "https://kunavo.com",
+      "status": "online",
+      "description": "独立 AI API 网关，用同一账户调用文本、图片、视频和音乐接口；可按 API key 查询费用、导出 CSV，并为 key 分组设置月限额，所有分组共用账户预付余额，按使用量计费",
+      "extraLinks": [
+        {
+          "label": "用量文档",
+          "url": "https://kunavo.com/docs/usage"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261206-feedmcp-feedmcp",
+      "edition": "programmer",
+      "addedAt": "2026-12-06",
+      "maker": "FeedMCP 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/FeedMCP"
+        }
+      ],
+      "name": "FeedMCP",
+      "url": "https://feedmcp.com/zh/?utm_source=chinese-indie",
+      "status": "online",
+      "description": "面向 AI Agent 和开发者的社交与内容公开数据 MCP Server 与统一 REST API，一套 Key 覆盖小红书（含蒲公英）、抖音（含星图与巨量算数）、微信公众号/视频号/搜一搜、微博、B站、知乎、快手及 TikTok、YouTube、X、Instagram、Reddit 等 21 个平台 193 个接口，提供 Python / Node SDK、CLI 与开源文档镜像，按次付费（失败不扣费），注册即送 $0.10 试用额度",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "文档办公",
+        "开发工具",
+        "社交社区"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261205-titanicccc-emotemaker",
       "edition": "main",
@@ -500,6 +704,91 @@
       "description": "家庭聚会电视氛围背景网页，约 20 个爵士壁炉、雨夜咖啡馆、水族馆、Lofi 场景，全屏播放或投屏到电视",
       "extraLinks": [],
       "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-359392475-blue-sky-蓝鲸录音",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "蓝天 BlueSky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/359392475-blue-sky"
+        },
+        {
+          "label": "作品集",
+          "url": "https://lowpower.me/"
+        }
+      ],
+      "name": "蓝鲸录音",
+      "url": "https://lowpower.me/projects/lossless-recorder/",
+      "status": "online",
+      "description": "Mac 应用，只录电脑正在播放的系统声音，不录麦克风、不录屏幕，停止后导出 ALAC 无损 MP4，音频留在本机（macOS 14.2+，Apple 芯片与 Intel，当前 v3.0.1）；不是江苏广电「大蓝鲸」，也不是小蓝鲸录音机",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/359392475-blue-sky/lossless-system-audio-recorder"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-359392475-blue-sky-浩宇",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "蓝天 BlueSky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/359392475-blue-sky"
+        },
+        {
+          "label": "作品集",
+          "url": "https://lowpower.me/"
+        }
+      ],
+      "name": "浩宇",
+      "url": "https://haoyu.lowpower.me/",
+      "status": "online",
+      "description": "Mac 应用，把屏幕操作、口述和重点整理成工作包再交给 AI 接着做（macOS 15+，推荐 Apple 芯片；与静态网站生成器 Hugo 无关）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-359392475-blue-sky-会议价值计算器",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "蓝天 BlueSky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/359392475-blue-sky"
+        },
+        {
+          "label": "作品集",
+          "url": "https://lowpower.me/"
+        }
+      ],
+      "name": "会议价值计算器",
+      "url": "https://kaihui.lowpower.me/",
+      "status": "online",
+      "description": "在线工具，按人数、月薪和时长估算会议人力成本，并可生成一张会议账单图片",
+      "extraLinks": [],
+      "categories": [
+        "图片工具"
+      ],
       "source": "upstream"
     },
     {
@@ -48880,6 +49169,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260327-asazhou923-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-03-27",
+      "maker": "Xavier Zhou",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/AsaZhou923"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260327-asazhou923-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-03-27",
+      "maker": "Xavier Zhou",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/AsaZhou923"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260327-asazhou923-独立星球",
+      "edition": "main",
+      "addedAt": "2026-03-27",
+      "maker": "Xavier Zhou",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/AsaZhou923"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260327-asazhou923-独立观察",
+      "edition": "main",
+      "addedAt": "2026-03-27",
+      "maker": "Xavier Zhou",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/AsaZhou923"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260325-dieselniu-movart-ai",
       "edition": "main",
       "addedAt": "2026-03-25",
@@ -49087,115 +49485,6 @@
         "图片工具",
         "生活服务",
         "社交社区"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260324-simple-jian-tw-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-03-24",
-      "maker": "simple-Jian-tw",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/simple-Jian-tw"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260324-simple-jian-tw-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-03-24",
-      "maker": "simple-Jian-tw",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/simple-Jian-tw"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260324-simple-jian-tw-独立星球",
-      "edition": "main",
-      "addedAt": "2026-03-24",
-      "maker": "simple-Jian-tw",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/simple-Jian-tw"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260324-simple-jian-tw-独立观察",
-      "edition": "main",
-      "addedAt": "2026-03-24",
-      "maker": "simple-Jian-tw",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/simple-Jian-tw"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },

@@ -17346,5 +17346,61 @@
  "main-20261113-hakuitachi-autoresearch": {
   "descEn": "The browser-side AI scientific research system connects literature research, coding, experiments and first drafts of papers into the same process, automatically retrieving literature, writing code, running experiments, and then writing evidence into papers, covering 10+ preset research directions, 40+ subdivisions, and 50+ selected benchmark data sets. It is currently in internal testing: you need to submit an application on the official website, and after approval by the administrator, follow the email guidance to set a password and log in; approved members will receive 5,000 initial credits (limited limit). The official statement states that it is free during the internal testing period, but this is limited, not unlimited free; subsequent plans have been previewed on the price page, and the specific price has not yet been announced.",
   "at": "2026-12-05"
+ },
+ "main-20261206-zidliu11-ops-脱敏盾-pii-shield": {
+  "descEn": "AI dialogue and document pure local desensitization restoration tool, pure single file zero network operation (Network = 0), one-click replacement of ID card (ISO 7064 verification), bank card (Luhn verification), mobile phone number, corporate tax number and API key before sending to DeepSeek/ChatGPT/Claude, one-click restoration of the real information after AI reply, supports custom vocabulary and `.txt/.md/.csv/.json/.log` drag and drop processing, MIT open source, free and no login required",
+  "at": "2026-12-06"
+ },
+ "main-20261206-zidliu11-ops-2026-年终奖避坑-裁员-n-1-精算台": {
+  "descEn": "Pure local actuarial tool for finance, taxation and labor law, compares the separate taxation and combined taxation of the 2026 year-end bonus, warns of 6 major blind spots and gives the mathematical optimal split. It also supports N+1/2N compensation for layoffs, three times the social tax exemption and the conversion of untaken annual leave. It can export 1080×1440 desensitized comparison long image PNG, single file zero upload, MIT open source and free",
+  "at": "2026-12-06"
+ },
+ "main-20261206-zidliu11-ops-纯离线企业报表自动填充器-reportautofill": {
+  "descEn": "Multi-department report automatic filling tool for corporate intranets, a single file with zero external dependencies can be downloaded `file://` runs offline, supports `{{field}}` and `[field]` dual syntax placeholders and Excel TSV/CSV/JSON batch import, built-in 4 sets of weekly/monthly report/financial/review templates, one-click export of batch Markdown or print PDF, MIT open source and free",
+  "at": "2026-12-06"
+ },
+ "main-20261206-linky-aiinlink-digiflowery": {
+  "descEn": "Digital flower gifting platform (free), customize a bouquet, attach a blessing card and generate a sharing link. After the recipient opens it, they can see the animation of the flowers blooming one by one. After reading the card, they can give one in return. The link is always valid.",
+  "at": "2026-12-06"
+ },
+ "main-20261206-ka-ggg-table-cleaner-表格清洗小工具": {
+  "descEn": "An online tool for small businesses and office workers to clean tables - upload CSV /",
+  "at": "2026-12-06"
+ },
+ "programmer-20261206-cooldk-kunavo": {
+  "descEn": "Independent AI API gateway, use the same account to call text, image, video and music interfaces; you can query fees by API key, export CSV, and set monthly limits for key groups. All groups share the account prepaid balance and are billed according to usage.",
+  "at": "2026-12-06"
+ },
+ "programmer-20261206-feedmcp-feedmcp": {
+  "descEn": "Social and content public data MCP Server and unified REST API for AI Agents and developers. A set of keys covers 193 interfaces on 21 platforms including Xiaohongshu (including Dandelion), Douyin (including star charts and huge arithmetic), WeChat public account/video account/Souyisou, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, X, Instagram, Reddit, etc., and provides Python/Node SDK, CLI Mirror with open source documents, pay per view (no deduction for failure), register and get $0.10 trial credit",
+  "at": "2026-12-06"
+ },
+ "main-20261205-359392475-blue-sky-蓝鲸录音": {
+  "descEn": "Mac application, only records the system sound being played by the computer, does not record the microphone, does not record the screen, exports ALAC lossless MP4 after stopping, and the audio remains on the local machine (macOS 14.2+, Apple chip and Intel, currently v3.0.1); it is not the \"Big Blue Whale\" of Jiangsu Radio and Television, nor the Little Blue Whale Recorder",
+  "at": "2026-12-06"
+ },
+ "main-20261205-359392475-blue-sky-浩宇": {
+  "descEn": "Mac application, organize screen operations, dictation and key points into work packages and then hand them over to AI for further processing (macOS 15+, Apple chip recommended; has nothing to do with static website generator Hugo)",
+  "at": "2026-12-06"
+ },
+ "main-20261205-359392475-blue-sky-会议价值计算器": {
+  "descEn": "An online tool that estimates meeting labor costs based on number of people, monthly salary and duration, and can generate a picture of the meeting bill",
+  "at": "2026-12-06"
+ },
+ "main-20260327-asazhou923-ai-独立制造所": {
+  "descEn": "A searchable, filterable, daily, automatically synced visual version of this list",
+  "at": "2026-12-06"
+ },
+ "main-20260327-asazhou923-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2026-12-06"
+ },
+ "main-20260327-asazhou923-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2026-12-06"
+ },
+ "main-20260327-asazhou923-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2026-12-06"
  }
 }
