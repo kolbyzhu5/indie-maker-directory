@@ -243,13 +243,10 @@ export const LOCALES = {
 // 动态函数：依赖当前 locale
 const DYNAMIC = {
   syncTime: (date) => {
-    // 统一按北京时间显示且带时分：不带 timeZone 会用浏览器本地时区，海外用户可能差一天
-    const opt = {
-      timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", hour12: false
-    };
-    if (currentLocale === "zh") return `更新于 ${date.toLocaleString("zh-CN", opt)}`;
-    return `Updated ${date.toLocaleString("en", opt)}`;
+    // 界面只到天；统一北京时间避免海外用户差一天。后台 generatedAt 仍保留完整时分秒。
+    const opt = { timeZone: "Asia/Shanghai" };
+    if (currentLocale === "zh") return `更新于 ${date.toLocaleDateString("zh-CN", opt)}`;
+    return `Updated ${date.toLocaleDateString("en", opt)}`;
   },
   resultsCount: (n) => {
     if (currentLocale === "zh") return `找到 ${n.toLocaleString("zh-CN")} 件作品`;
