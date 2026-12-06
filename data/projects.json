@@ -4,30 +4,89 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-06T07:22:43.016Z",
-  "upstreamHash": "127e99e3ecd8faea21ac9ccbe0e7b977883fa074cc5e22d78d420fd036df41d7",
+  "generatedAt": "2026-12-06T12:04:37.523Z",
+  "upstreamHash": "576d12e2c6ef4fc7c7237b51500e3390e1c10c9e0fd4d1343e2dc264eee78f64",
   "counts": {
-    "total": 4069,
-    "main": 3341,
+    "total": 4071,
+    "main": 3343,
     "programmer": 511,
     "game": 217,
     "custom": 15
   },
   "categoryCounts": {
-    "AI 工具": 1391,
+    "AI 工具": 1393,
+    "图片工具": 783,
+    "浏览器扩展": 497,
+    "免费工具": 1062,
     "教育学习": 233,
-    "免费工具": 1060,
     "效率工具": 554,
     "社交社区": 145,
     "开发工具": 841,
     "文档办公": 425,
     "生活服务": 140,
-    "浏览器扩展": 495,
-    "图片工具": 782,
     "音视频": 743,
     "游戏娱乐": 234
   },
   "projects": [
+    {
+      "id": "main-20261206-tanggee-xyutil-在线工具箱",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "TangGee",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TangGee"
+        }
+      ],
+      "name": "XYUtil 在线工具箱",
+      "url": "https://www.xyutil.com/zh/",
+      "status": "online",
+      "description": "550+ 纯浏览器本地运行的免费实用工具网站，涵盖图片裁剪压缩与格式转换、大屏倒计时、个税与金融计算、人民币大写、二维码识别、文本排版与 AI Prompt 辅助等 14 大分类，免注册、零数据上传、打开即用",
+      "extraLinks": [
+        {
+          "label": "English",
+          "url": "https://www.xyutil.com/en/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261206-tanggee-ai-agent-图解指南",
+      "edition": "main",
+      "addedAt": "2026-12-06",
+      "maker": "TangGee",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TangGee"
+        }
+      ],
+      "name": "AI Agent 图解指南",
+      "url": "https://www.xyutil.com/ai-agent-guide/zh/",
+      "status": "online",
+      "description": "免费免登录的交互式 AI Agent 入门可视化教程，10 个图解章节 + 2 个扩展专题，内置可动手点击的上下文窗口压缩与 Agent 执行循环演示，通俗拆解提示缓存、Tool Calling、MCP、Skills 与多 Agent 协作机制",
+      "extraLinks": [
+        {
+          "label": "English",
+          "url": "https://www.xyutil.com/ai-agent-guide/en/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261206-yet1111-指尖剧场-obsidian-theater",
       "edition": "main",
