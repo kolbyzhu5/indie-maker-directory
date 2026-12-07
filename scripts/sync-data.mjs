@@ -288,9 +288,9 @@ async function loadCustomProjects() {
 
 // 读取上游条目覆盖表：
 //   overrides: { 上游原URL: 展示URL }          —— 作者要求加 utm 等，只改外链
-//   fields:    { 上游原URL: {description,categories,maker,city} } —— 作者补全介绍/分类（白名单字段）
+//   fields:    { 上游原URL: {description,categories,maker,city,makerLinks} } —— 作者补全介绍/分类/署名（白名单字段；makerLinks 传 [] 可清掉上游挂错的作者链接）
 // 两者 key 均按「上游原始 URL 小写」匹配；id/name/addedAt 永不被覆盖 → slug 与英文翻译缓存稳定
-const FIELD_OVERRIDE_WHITELIST = ["description", "categories", "maker", "city"];
+const FIELD_OVERRIDE_WHITELIST = ["description", "categories", "maker", "city", "makerLinks"];
 async function loadUrlOverrides() {
   const empty = { urls: new Map(), fields: new Map() };
   try {

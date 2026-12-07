@@ -4,7 +4,7 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-07T09:05:21.756Z",
+  "generatedAt": "2026-12-07T09:25:21.496Z",
   "upstreamHash": "2c0d8bd8324c03c8ab89dfd14380e7bc07b29dd3204797c6ec161bcfe7cb9f29",
   "counts": {
     "total": 4086,
@@ -44637,14 +44637,9 @@
       "id": "main-20260604-imsg-ai-raphael",
       "edition": "main",
       "addedAt": "2026-06-04",
-      "maker": "imsg",
+      "maker": "刘小排",
       "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/imsg"
-        }
-      ],
+      "makerLinks": [],
       "name": "AI Raphael",
       "url": "https://raphael.app",
       "status": "online",
