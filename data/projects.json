@@ -4,30 +4,204 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-06T12:04:37.523Z",
-  "upstreamHash": "576d12e2c6ef4fc7c7237b51500e3390e1c10c9e0fd4d1343e2dc264eee78f64",
+  "generatedAt": "2026-12-07T03:29:42.572Z",
+  "upstreamHash": "a5a4b16e828713ed03deb6c5f2a967cb0b5b3639e7dd7104114977c0466c7cd2",
   "counts": {
-    "total": 4071,
-    "main": 3343,
-    "programmer": 511,
-    "game": 217,
+    "total": 4078,
+    "main": 3347,
+    "programmer": 512,
+    "game": 219,
     "custom": 15
   },
   "categoryCounts": {
-    "AI 工具": 1393,
-    "图片工具": 783,
-    "浏览器扩展": 497,
-    "免费工具": 1062,
-    "教育学习": 233,
+    "AI 工具": 1396,
+    "文档办公": 427,
+    "开发工具": 843,
+    "免费工具": 1067,
+    "图片工具": 785,
+    "音视频": 745,
+    "浏览器扩展": 499,
+    "生活服务": 141,
+    "教育学习": 234,
+    "游戏娱乐": 236,
     "效率工具": 554,
-    "社交社区": 145,
-    "开发工具": 841,
-    "文档办公": 425,
-    "生活服务": 140,
-    "音视频": 743,
-    "游戏娱乐": 234
+    "社交社区": 145
   },
   "projects": [
+    {
+      "id": "main-20261207-yang-yty123-lidless",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "Yang-YTY123",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Yang-YTY123"
+        }
+      ],
+      "name": "Lidless",
+      "url": "https://yang-yty123.github.io/screen-off-keep-awake/",
+      "status": "online",
+      "description": "Windows 笔记本熄屏挂机小工具，真正关掉内屏背光（不是把亮度调到 0），电脑仍全速运行，整夜跑 AI 推理、编译、渲染不中断；按任意键秒亮且不锁屏，MIT 开源免费",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/Yang-YTY123/screen-off-keep-awake"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-bytevirts-everygen-ai",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "bytevirts",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/bytevirts"
+        }
+      ],
+      "name": "EveryGen AI",
+      "url": "https://everygen-ai.com",
+      "status": "online",
+      "description": "AI 视频、图像与音频创作平台，聚合 Seedance 2.5、Veo 3.1、Kling 4.0、Wan 3、Nano Banana 2、GPT Image 2.6 等模型，内置对话式多镜头工作室、可一键导出 300 DPI 亚马逊 KDP 印刷 PDF 的 AI 涂色书工作室与儿童绘本动画工作室，另提供十余款免注册本地运行的音视频小工具与开源官方 MCP Server，注册即送 12 体验积分",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-shiyi9297-civika",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "Jalor Shang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/shiyi9297"
+        }
+      ],
+      "name": "Civika",
+      "url": "https://civika.io/",
+      "status": "online",
+      "description": "面向奇幻小说作者与跑团 DM 的免费在线矢量奇幻地图生成器，按地形与气候雨影规则生成大陆，支持直接点击编辑地名、18 种地图印章、DM/玩家双视图，以及真矢量 SVG 与高分辨率 PNG/JPG 导出，纯浏览器运行免注册",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-alexreed6868-audio-studio-ai",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "Alex Reed",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/alexreed6868"
+        }
+      ],
+      "name": "Audio Studio AI",
+      "url": "https://audiostudioai.com/",
+      "status": "online",
+      "description": "网页音频工具，可保留原声为英语或中文视频配成 28 种语言并导出双语字幕，也能分离背景音乐、更换人声、为无声视频配音效或从文字生成音频。新账号赠送 25 积分，后续可一次性购买积分，无需订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261207-m8500321-token-用量口径核对台",
+      "edition": "programmer",
+      "addedAt": "2026-12-07",
+      "maker": "m8500321",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/m8500321"
+        }
+      ],
+      "name": "Token 用量口径核对台",
+      "url": "https://claudeu.com/tools/usage-normalizer/?from=indie-programmer",
+      "status": "online",
+      "description": "在浏览器里把 OpenAI Responses、Chat Completions 与 Anthropic Messages 的原生用量 JSON 拆成普通输入、缓存读、缓存写和输出四项，提示缺字段并导出统一 JSON；免登录、不用提供 API Key，另有断网可用的离线包与合成样例，MIT 开源",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261207-titanicccc-flanktactics",
+      "edition": "game",
+      "addedAt": "2026-12-07",
+      "maker": "Titanicccc",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Titanicccc"
+        }
+      ],
+      "name": "FlankTactics",
+      "url": "https://flanktactics.com/",
+      "status": "online",
+      "description": "免费免安装网页版 Stratego 暗棋对战与单人 Signal Run 战术小游戏（含双人好友房、规则与开局布阵指南）",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261207-jeffshancha-catplay-摸摸自家猫",
+      "edition": "game",
+      "addedAt": "2026-12-07",
+      "maker": "shancha",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JeffShanCha"
+        }
+      ],
+      "name": "Catplay · 摸摸自家猫",
+      "url": "https://catplay.games/",
+      "status": "online",
+      "description": "网页摸猫小游戏，选一张自家猫的照片，标出它最喜欢被挠的位置，用手指或鼠标轻抚就会冒出爱心，还可以打开呼噜声。照片只留在当前标签页",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261206-tanggee-xyutil-在线工具箱",
       "edition": "main",
