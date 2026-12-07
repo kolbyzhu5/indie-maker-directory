@@ -288,9 +288,10 @@ async function loadCustomProjects() {
 
 // 读取上游条目覆盖表：
 //   overrides: { 上游原URL: 展示URL }          —— 作者要求加 utm 等，只改外链
-//   fields:    { 上游原URL: {description,categories,maker,city,makerLinks} } —— 作者补全介绍/分类/署名（白名单字段；makerLinks 传 [] 可清掉上游挂错的作者链接）
-// 两者 key 均按「上游原始 URL 小写」匹配；id/name/addedAt 永不被覆盖 → slug 与英文翻译缓存稳定
-const FIELD_OVERRIDE_WHITELIST = ["description", "categories", "maker", "city", "makerLinks"];
+//   fields:    { 上游原URL: {description,categories,maker,city,makerLinks,name} } —— 作者补全介绍/分类/署名/正式名（白名单字段；makerLinks 传 [] 可清掉上游挂错的作者链接）
+// 两者 key 均按「上游原始 URL 小写」匹配；id/addedAt 永不被覆盖 → 英文翻译缓存稳定。
+// ⚠️ name 覆盖会改变 slug（buildSlugMap 按 name 算），必须在 data/slug-history.json 与 edgeone.json 补 301，否则旧详情页 URL 阵亡。
+const FIELD_OVERRIDE_WHITELIST = ["description", "categories", "maker", "city", "makerLinks", "name"];
 async function loadUrlOverrides() {
   const empty = { urls: new Map(), fields: new Map() };
   try {

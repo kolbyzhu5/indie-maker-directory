@@ -1,11 +1,12 @@
 {
-  "comment": "上游条目覆盖表。key = 上游原始 URL（比较时忽略大小写）。overrides：只改展示外链（如作者要求加 utm）。fields：作者补全介绍/分类/作者/城市/作者链接（白名单 description/categories/maker/city/makerLinks）。id、name、addedAt 永不被覆盖，所以 slug 不变；但改了 description 后要删 data/descriptions-en.json 里该 id 的缓存，英文才会重翻。上游若改了原始 URL，覆盖自动失效（不会误伤）。2026-12-07 airaphael.org → raphael.app：作者刘小排来函纠错，RDAP 核实 raphael.app 2025-01-10 注册、airaphael.org 2025-09-11 注册（晚 8 个月）且已无法访问，上游 README 仍挂山寨域名。同条 maker 由 imsg 更正为刘小排（Xiaopai Liu），并清空 github.com/imsg 这条挂错的作者链接（该账号为老 iOS 开发者，与 Raphael AI 无关）。",
+  "comment": "上游条目覆盖表。key = 上游原始 URL（比较时忽略大小写）。overrides：只改展示外链（如作者要求加 utm）。fields：作者补全介绍/分类/作者/城市/作者链接/正式名（白名单 description/categories/maker/city/makerLinks/name）。id、addedAt 永不被覆盖；覆盖 name 会改 slug，必须同步补 301；但改了 description 后要删 data/descriptions-en.json 里该 id 的缓存，英文才会重翻。上游若改了原始 URL，覆盖自动失效（不会误伤）。2026-12-07 airaphael.org → raphael.app：作者刘小排来函纠错，RDAP 核实 raphael.app 2025-01-10 注册、airaphael.org 2025-09-11 注册（晚 8 个月）且已无法访问，上游 README 仍挂山寨域名。同条 maker 由 imsg 更正为刘小排（Xiaopai Liu），并清空 github.com/imsg 这条挂错的作者链接（该账号为老 iOS 开发者，与 Raphael AI 无关）。正式产品名由 AI Raphael 更正为 Raphael AI（官网标题一致），slug 随之 ai-raphael → raphael-ai，已在 slug-history.json 与 edgeone.json 补中英各 1 条 301。",
   "overrides": {
     "https://hy.ithinkai.cn/": "https://hy.ithinkai.cn/?utm_source=indiemaker.cn&utm_medium=ai_directory",
     "https://airaphael.org": "https://raphael.app"
   },
   "fields": {
     "https://airaphael.org": {
+      "name": "Raphael AI",
       "maker": "刘小排",
       "makerLinks": []
     },
