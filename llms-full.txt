@@ -1,10 +1,28 @@
-# AI 独立制造所 · 全部产品清单（4086）
+# AI 独立制造所 · 全部产品清单（4094）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-07（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3354）
+## 大众产品（3361）
+
+- **[改版清单核对](https://afdian.com/item/cc792144f22d11f1b82452540083324c)** — 开发者 智核工坊 · 文档办公 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/project-2acac7.html)
+  把 Excel 或 WPS 里的新旧装配清单粘进离线网页，按装配位置找出改了版号的零件、增减的用量和换掉的料号，导出带原表行号的 Excel；每版最多 2,000 行，标准版一次购买 9.90 元
+
+- **[My Advent With Friend](https://myadventwithfriend.com/)** — 开发者 git-benson · 效率工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/my-advent-with-friend.html)
+  给朋友一起填的线上圣诞倒数日历，手机浏览器可用；创建者分享邀请链接，朋友从 24 扇门里选一天留一条回忆或一个见面计划，可署名也可匿名让收件人猜，经典版免费、免注册
+
+- **[Blinna](https://blinna-windows-demo.deed.page/zh-hant.html)** — 开发者 EyeBlink · 效率工具 / 开发工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/blinna.html)
+  Windows 眨眼提醒工具，读长文时用屏幕四角的柔光提示眨眼；相机可用时在本机检测闭眼并淡出，相机不可用时继续定时提醒，网页可直接比较两种提示效果
+
+- **[眠迹 NightLedger](https://github.com/lxshwyan/NightLedger)** — 开发者 lxshwyan · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/nightledger.html)
+  早上打开 MacBook，就能看到昨晚合盖期间掉了多少电、后台唤醒了几次；能给每晚标记蓝牙开关状态，还能对比几晚的平均每小时掉电量，报告保存在本机，MIT 开源，适用于 Apple 芯片的 MacBook、需 macOS 14 或更高版本
+
+- **[Nabfox](https://nabfox.com/)** — 开发者 Fugang Cui · 图片工具 / 音视频 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/nabfox.html)
+  网页工具，从公开的 TikTok、X（Twitter）、Pinterest、Instagram 和 Facebook 链接保存视频、音频、图片和 GIF；免注册、免安装、免费
+
+- **[ABC创业公司](https://abcaiatlasglobal.com/)** — 开发者 ABC 科创咨询团队 · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/abc.html)
+  美国 AI 创业公司双语档案，可搜索 504 家已完成 A 轮或后续融资、独立未上市的公司，按技术方向和轮次筛查，先看产品解决的问题、购买方和融资出处，免费档案摘要可直接浏览
 
 - **[SnowAir](https://github.com/CM-idea/SnowAir)** — 开发者 CM-idea · 图片工具 / 效率工具 / 开发工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/snowair.html)
   仅 5M 级轻量化 Windows 效率工具，涵盖截图、录屏、演示、贴图、识别、翻译、剪贴板、图片编辑、晾衣架等功能，纯 C++ 打造，UI 设计简洁现代，可自定义工具栏，支持离线 OCR 和离线翻译，常驻内存 5M 以内（含晾衣架 10M 左右），单文件无需安装
@@ -38,6 +56,9 @@
 
 - **[Audio Studio AI](https://audiostudioai.com/)** — 开发者 Alex Reed · AI 工具 / 音视频 / 教育学习 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/audio-studio-ai.html)
   网页音频工具，可保留原声为英语或中文视频配成 28 种语言并导出双语字幕，也能分离背景音乐、更换人声、为无声视频配音效或从文字生成音频。新账号赠送 25 积分，后续可一次性购买积分，无需订阅
+
+- **[Excel 双表核对](https://htmlpad.org/noone-excel-compare/)** — 开发者 Noone Studio · 文档办公 / 效率工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/excel-b672b1.html)
+  给小店核对订单导出表与平台结算 CSV 的双表比对工具：粘贴含表头的两张表，选同一类编号列和金额列，按原字符匹配并保留前导零，标出缺项、重复编号与金额差，结果保留原表行号并可导出差异 CSV；每表最多 500 行，打开页面可直接加载合成样例，也提供离线 HTML 版。数据在本机浏览器处理、不上传，工具免费免登录；页面另有可选的 49 元双表代办，交付可编辑 XLSX，开工前邮件确认范围。作品使用 Codex 协助开发与测试
 
 - **[XYUtil 在线工具箱](https://www.xyutil.com/zh/)** — 开发者 TangGee · AI 工具 / 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-06 · [详情页](https://indiemaker.cn/p/xyutil.html)
   550+ 纯浏览器本地运行的免费实用工具网站，涵盖图片裁剪压缩与格式转换、大屏倒计时、个税与金融计算、人民币大写、二维码识别、文本排版与 AI Prompt 辅助等 14 大分类，免注册、零数据上传、打开即用
@@ -2664,7 +2685,7 @@
 - **[小麦 Mika](https://mktskill.com/)** — 开发者 fffffrost · AI 工具 · 已上线 · 收录 2026-09-14 · [详情页](https://indiemaker.cn/p/mika.html)
   AI 营销工作台，提交目标和材料，生成竞品研究、内容文稿或执行方案，支持查看进度、修订和导出
 
-- **[Excel 表格工具](http://43.156.229.191:3001/)** — 开发者 wuzhaohui · 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-09-14 · [详情页](https://indiemaker.cn/p/excel.html)
+- **[Excel 表格工具](http://43.156.229.191:3001/)** — 开发者 wuzhaohui · 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-09-14 · [详情页](https://indiemaker.cn/p/excel-fbf8c6.html)
   浏览器端 Excel/PDF 数据处理工具，上传多个来源后配置字段匹配、预览组合结果并导出新的工作簿
 
 - **[TideLink](https://tidelink.xyz)** — 开发者 tidelink88 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-09-14 · [详情页](https://indiemaker.cn/p/tidelink.html)
@@ -4581,6 +4602,18 @@
 - **[Octopus](https://github.com/Rvelamen/Octopus)** — 开发者 Rvelamen · AI 工具 · 已上线 · 收录 2026-04-07 · [详情页](https://indiemaker.cn/p/octopus.html)
   AI Agent 桌面框架 · 多触手高效协作
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Rvelamen · AI 工具 · 已上线 · 收录 2026-04-07 · [详情页](https://indiemaker.cn/p/ai-c99b89.html)
+  本列表的可搜索、可筛选、每日自动同步的可视化版本
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Rvelamen · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-07 · [详情页](https://indiemaker.cn/p/project-3b6d36.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Rvelamen · 开发工具 · 已上线 · 收录 2026-04-07 · [详情页](https://indiemaker.cn/p/project-cf8ed1.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Rvelamen · 浏览器扩展 · 已上线 · 收录 2026-04-07 · [详情页](https://indiemaker.cn/p/project-cf9351.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[seedance2](https://seedances2.org/)** — 开发者 rain（深圳） · AI 工具 / 音视频 · 已上线 · 收录 2026-04-06 · [详情页](https://indiemaker.cn/p/seedance2.html)
   AI 视频生成平台，体验视频生成模型 Seedance
 
@@ -4619,18 +4652,6 @@
 
 - **[AI Onekit](https://aionekit.com)** — 开发者 Shawn（北京） · AI 工具 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/ai-onekit.html)
   AI 聚合模型创作平台
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Shawn（北京） · AI 工具 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/ai-5de69b.html)
-  本列表的可搜索、可筛选、每日自动同步的可视化版本
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Shawn（北京） · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/project-36a0b9.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Shawn（北京） · 开发工具 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/project-bee714.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Shawn（北京） · 浏览器扩展 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/project-beeb94.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[Gemini Watermark remover](https://gemini-watermark-remover.net/)** — 开发者 syakadou · AI 工具 / 图片工具 · 已上线 · 收录 2026-04-03 · [详情页](https://indiemaker.cn/p/gemini-watermark-remover-7bba16.html)
   去除 Gemini App 生成的 AI 图片水印
@@ -10068,7 +10089,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（513）
+## 程序员版（514）
+
+- **[TopxAI](https://api.topxai.xyz)** — 开发者 TopxAI 团队 · AI 工具 / 图片工具 / 音视频 / 开发工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/topxai.html)
+  用一个 API Key 调用 TopxAI 的文本、图片、视频和决策模型（文本有 topx-pip、topx-arc、topx-orb）；文本模型兼容 OpenAI Chat Completions 和 Anthropic Messages 两种格式，Claude Code、Codex CLI、Cursor 等工具改 base URL 和 key 即可使用；每个模型一个固定美元价格，从预付余额或月度套餐扣费，不保存请求和回复内容
 
 - **[CN-Notice-Radar](https://github.com/lyrics0097/cn-notice-radar)** — 开发者 lyrics0097 · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/cn-notice-radar.html)
   中文生态双轨公告穿透雷达引擎，自动穿透官网列表/RSS → GBK/UTF-8 详情页 → 公开微信公众号推文 → 3× 放大纯图榜单 OCR，内置首跑基线静默防轰炸、飞书/钉钉/企微/SMTP 推送与零外网离线行为质检门禁，MIT 开源

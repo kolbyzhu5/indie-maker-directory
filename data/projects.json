@@ -4,30 +4,184 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-07T10:41:42.912Z",
-  "upstreamHash": "2c0d8bd8324c03c8ab89dfd14380e7bc07b29dd3204797c6ec161bcfe7cb9f29",
+  "generatedAt": "2026-12-07T14:06:59.769Z",
+  "upstreamHash": "9b6584e241a260183a675519e13b480ba27f69330300ad169c62f71ae97a99d2",
   "counts": {
-    "total": 4086,
-    "main": 3354,
-    "programmer": 513,
+    "total": 4094,
+    "main": 3361,
+    "programmer": 514,
     "game": 219,
-    "custom": 15
+    "custom": 16
   },
   "categoryCounts": {
-    "图片工具": 787,
-    "效率工具": 554,
-    "开发工具": 845,
-    "AI 工具": 1400,
-    "浏览器扩展": 500,
-    "音视频": 746,
+    "文档办公": 430,
+    "效率工具": 557,
+    "浏览器扩展": 502,
+    "免费工具": 1074,
+    "开发工具": 848,
+    "图片工具": 789,
+    "音视频": 748,
+    "AI 工具": 1402,
     "游戏娱乐": 236,
-    "免费工具": 1070,
-    "文档办公": 428,
     "生活服务": 141,
     "教育学习": 234,
     "社交社区": 145
   },
   "projects": [
+    {
+      "id": "main-20261207-superbigtomato-改版清单核对",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "智核工坊",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/superbigtomato"
+        }
+      ],
+      "name": "改版清单核对",
+      "url": "https://afdian.com/item/cc792144f22d11f1b82452540083324c",
+      "status": "online",
+      "description": "把 Excel 或 WPS 里的新旧装配清单粘进离线网页，按装配位置找出改了版号的零件、增减的用量和换掉的料号，导出带原表行号的 Excel；每版最多 2,000 行，标准版一次购买 9.90 元",
+      "extraLinks": [
+        {
+          "label": "免费输入样例和核对结果",
+          "url": "https://gist.github.com/superbigtomato/0cadd1aab7ad299f41dc888f40279d10"
+        }
+      ],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-git-benson-my-advent-with-friend",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "git-benson",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/git-benson"
+        }
+      ],
+      "name": "My Advent With Friend",
+      "url": "https://myadventwithfriend.com/",
+      "status": "online",
+      "description": "给朋友一起填的线上圣诞倒数日历，手机浏览器可用；创建者分享邀请链接，朋友从 24 扇门里选一天留一条回忆或一个见面计划，可署名也可匿名让收件人猜，经典版免费、免注册",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-eyeblink-blinna",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "EyeBlink",
+      "city": "",
+      "makerLinks": [],
+      "name": "Blinna",
+      "url": "https://blinna-windows-demo.deed.page/zh-hant.html",
+      "status": "online",
+      "description": "Windows 眨眼提醒工具，读长文时用屏幕四角的柔光提示眨眼；相机可用时在本机检测闭眼并淡出，相机不可用时继续定时提醒，网页可直接比较两种提示效果",
+      "extraLinks": [
+        {
+          "label": "Microsoft Store",
+          "url": "https://apps.microsoft.com/detail/9pbq57xr6m73"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-lxshwyan-眠迹-nightledger",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "lxshwyan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lxshwyan"
+        }
+      ],
+      "name": "眠迹 NightLedger",
+      "url": "https://github.com/lxshwyan/NightLedger",
+      "status": "online",
+      "description": "早上打开 MacBook，就能看到昨晚合盖期间掉了多少电、后台唤醒了几次；能给每晚标记蓝牙开关状态，还能对比几晚的平均每小时掉电量，报告保存在本机，MIT 开源，适用于 Apple 芯片的 MacBook、需 macOS 14 或更高版本",
+      "extraLinks": [
+        {
+          "label": "下载 macOS 测试版",
+          "url": "https://github.com/lxshwyan/NightLedger/releases/tag/v1.6.0"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-fugangcui-nabfox",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "Fugang Cui",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fugangcui"
+        },
+        {
+          "label": "banktorows",
+          "url": "https://github.com/banktorows"
+        }
+      ],
+      "name": "Nabfox",
+      "url": "https://nabfox.com/",
+      "status": "online",
+      "description": "网页工具，从公开的 TikTok、X（Twitter）、Pinterest、Instagram 和 Facebook 链接保存视频、音频、图片和 GIF；免注册、免安装、免费",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://nabfox.com/zh-cn/"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-abc-科创咨询团队-abc创业公司",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "ABC 科创咨询团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "ABC创业公司",
+      "url": "https://abcaiatlasglobal.com/",
+      "status": "online",
+      "description": "美国 AI 创业公司双语档案，可搜索 504 家已完成 A 轮或后续融资、独立未上市的公司，按技术方向和轮次筛查，先看产品解决的问题、购买方和融资出处，免费档案摘要可直接浏览",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261207-snowair-snowair",
       "edition": "main",
@@ -306,6 +460,36 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261207-unbelievablet-topxai",
+      "edition": "programmer",
+      "addedAt": "2026-12-07",
+      "maker": "TopxAI 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/UnbelievableT"
+        }
+      ],
+      "name": "TopxAI",
+      "url": "https://api.topxai.xyz",
+      "status": "online",
+      "description": "用一个 API Key 调用 TopxAI 的文本、图片、视频和决策模型（文本有 topx-pip、topx-arc、topx-orb）；文本模型兼容 OpenAI Chat Completions 和 Anthropic Messages 两种格式，Claude Code、Codex CLI、Cursor 等工具改 base URL 和 key 即可使用；每个模型一个固定美元价格，从预付余额或月度套餐扣费，不保存请求和回复内容",
+      "extraLinks": [
+        {
+          "label": "价格与模型",
+          "url": "https://api.topxai.xyz/pricing"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261207-lyrics0097-cn-notice-radar",
       "edition": "programmer",
       "addedAt": "2026-12-07",
@@ -397,6 +581,24 @@
         "游戏娱乐"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261207-15",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "Noone Studio",
+      "city": "",
+      "makerLinks": [],
+      "name": "Excel 双表核对",
+      "url": "https://htmlpad.org/noone-excel-compare/",
+      "status": "online",
+      "description": "给小店核对订单导出表与平台结算 CSV 的双表比对工具：粘贴含表头的两张表，选同一类编号列和金额列，按原字符匹配并保留前导零，标出缺项、重复编号与金额差，结果保留原表行号并可导出差异 CSV；每表最多 500 行，打开页面可直接加载合成样例，也提供离线 HTML 版。数据在本机浏览器处理、不上传，工具免费免登录；页面另有可选的 49 元双表代办，交付可编辑 XLSX，开工前邮件确认范围。作品使用 Codex 协助开发与测试",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "效率工具"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261206-tanggee-xyutil-在线工具箱",
@@ -48761,6 +48963,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260407-rvelamen-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-04-07",
+      "maker": "Rvelamen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Rvelamen"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260407-rvelamen-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-04-07",
+      "maker": "Rvelamen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Rvelamen"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260407-rvelamen-独立星球",
+      "edition": "main",
+      "addedAt": "2026-04-07",
+      "maker": "Rvelamen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Rvelamen"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260407-rvelamen-独立观察",
+      "edition": "main",
+      "addedAt": "2026-04-07",
+      "maker": "Rvelamen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Rvelamen"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260406-wang1309-seedance2",
       "edition": "main",
       "addedAt": "2026-04-06",
@@ -49053,115 +49364,6 @@
       ],
       "categories": [
         "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260405-shawnhacks-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-04-05",
-      "maker": "Shawn",
-      "city": "北京",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ShawnHacks"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260405-shawnhacks-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-04-05",
-      "maker": "Shawn",
-      "city": "北京",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ShawnHacks"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260405-shawnhacks-独立星球",
-      "edition": "main",
-      "addedAt": "2026-04-05",
-      "maker": "Shawn",
-      "city": "北京",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ShawnHacks"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260405-shawnhacks-独立观察",
-      "edition": "main",
-      "addedAt": "2026-04-05",
-      "maker": "Shawn",
-      "city": "北京",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ShawnHacks"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
