@@ -1,7 +1,8 @@
 {
-  "comment": "上游条目覆盖表。key = 上游原始 URL（比较时忽略大小写）。overrides：只改展示外链（如作者要求加 utm）。fields：作者补全介绍/分类/作者/城市（白名单 description/categories/maker/city）。id、name、addedAt 永不被覆盖，所以 slug 不变；但改了 description 后要删 data/descriptions-en.json 里该 id 的缓存，英文才会重翻。上游若改了原始 URL，覆盖自动失效（不会误伤）。",
+  "comment": "上游条目覆盖表。key = 上游原始 URL（比较时忽略大小写）。overrides：只改展示外链（如作者要求加 utm）。fields：作者补全介绍/分类/作者/城市（白名单 description/categories/maker/city）。id、name、addedAt 永不被覆盖，所以 slug 不变；但改了 description 后要删 data/descriptions-en.json 里该 id 的缓存，英文才会重翻。上游若改了原始 URL，覆盖自动失效（不会误伤）。2026-12-07 airaphael.org → raphael.app：作者刘小排来函纠错，RDAP 核实 raphael.app 2025-01-10 注册、airaphael.org 2025-09-11 注册（晚 8 个月）且已无法访问，上游 README 仍挂山寨域名。",
   "overrides": {
-    "https://hy.ithinkai.cn/": "https://hy.ithinkai.cn/?utm_source=indiemaker.cn&utm_medium=ai_directory"
+    "https://hy.ithinkai.cn/": "https://hy.ithinkai.cn/?utm_source=indiemaker.cn&utm_medium=ai_directory",
+    "https://airaphael.org": "https://raphael.app"
   },
   "fields": {
     "https://xicoclean.com/": {

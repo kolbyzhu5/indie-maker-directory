@@ -4,30 +4,203 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-07T03:29:42.572Z",
-  "upstreamHash": "a5a4b16e828713ed03deb6c5f2a967cb0b5b3639e7dd7104114977c0466c7cd2",
+  "generatedAt": "2026-12-07T09:05:21.756Z",
+  "upstreamHash": "2c0d8bd8324c03c8ab89dfd14380e7bc07b29dd3204797c6ec161bcfe7cb9f29",
   "counts": {
-    "total": 4078,
-    "main": 3347,
-    "programmer": 512,
+    "total": 4086,
+    "main": 3354,
+    "programmer": 513,
     "game": 219,
     "custom": 15
   },
   "categoryCounts": {
-    "AI 工具": 1396,
+    "图片工具": 787,
+    "效率工具": 554,
+    "开发工具": 846,
+    "AI 工具": 1400,
+    "浏览器扩展": 500,
+    "音视频": 746,
+    "游戏娱乐": 237,
+    "免费工具": 1070,
     "文档办公": 427,
-    "开发工具": 843,
-    "免费工具": 1067,
-    "图片工具": 785,
-    "音视频": 745,
-    "浏览器扩展": 499,
     "生活服务": 141,
     "教育学习": 234,
-    "游戏娱乐": 236,
-    "效率工具": 554,
     "社交社区": 145
   },
   "projects": [
+    {
+      "id": "main-20261207-snowair-snowair",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "CM-idea",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/CM-idea/SnowAir"
+        }
+      ],
+      "name": "SnowAir",
+      "url": "https://github.com/CM-idea/SnowAir",
+      "status": "online",
+      "description": "仅 5M 级轻量化 Windows 效率工具，涵盖截图、录屏、演示、贴图、识别、翻译、剪贴板、图片编辑、晾衣架等功能，纯 C++ 打造，UI 设计简洁现代，可自定义工具栏，支持离线 OCR 和离线翻译，常驻内存 5M 以内（含晾衣架 10M 左右），单文件无需安装",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "效率工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-booboosui-andee",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "booboosui",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/booboosui"
+        }
+      ],
+      "name": "Andee",
+      "url": "https://heyandee.com",
+      "status": "online",
+      "description": "住进手机的 AI——自己看屏幕、自己点 App，不装插件、不 Root，能替你把手机上的活干完；记忆和密码存在本机不上传",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kuafuai/andee"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-removetext-video-团队-removetext-video",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "RemoveText.video 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "RemoveText.video",
+      "url": "https://removetext.video/",
+      "status": "online",
+      "description": "网页视频剪辑工具，框选成片里的硬字幕或标签，预览修复结果后下载，适合需要复用旧素材但已经没有原始工程的编辑者",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-foreveryoung1010-vps-站",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "Foreveryoung1010",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Foreveryoung1010"
+        }
+      ],
+      "name": "VPS 站",
+      "url": "https://vpszhan.com/",
+      "status": "online",
+      "description": "买 VPS 前先查官网价——搬瓦工、CloudCone、Hostinger 等热门套餐价格逐条核对并标注核对日期与出处，不跑分不吹捧，每款写明不适合谁",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-15564412316-blip-citepeel",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "Yuchuan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/15564412316-blip"
+        }
+      ],
+      "name": "CitePeel",
+      "url": "https://citepeel.com/?utm_source=github&utm_medium=1c7_indie&utm_campaign=citepeel_v3",
+      "status": "online",
+      "description": "AI 搜索可见性体检与 50 站实测拆解库，粘贴网址 2 秒检测无 JS 价格盲区、10 类 AI 爬虫权限、`/llms.txt` 规范与 AI-404 死链，免登录开放 PostHog 与 Peec AI 完整 6 维图表拆解报告，另提供免配第三方 API Key 的远程 MCP",
+      "extraLinks": [
+        {
+          "label": "2026 实测基准报告",
+          "url": "https://citepeel.com/research/ai-citation-benchmark-2026/?utm_source=github&utm_medium=1c7_indie&utm_campaign=citepeel_v3"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-easoninb402-根策-censeroot-出海算账工具箱",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "easoninb402",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/easoninb402"
+        }
+      ],
+      "name": "根策 CenseRoot 出海算账工具箱",
+      "url": "https://censeroot.com/zh/tools/",
+      "status": "online",
+      "description": "为一人公司与独立开发者打造的 6 个免登录纯前端跨境算账工具，可测算美国 Wyoming/Delaware LLC 三年成本、Stripe/Paddle/Wise 实收净利（含 Lemon Squeezy 2027 停服提示）、Steam/App Store 抽成与 W-8BEN 预扣税、美元回流汇损及海外 AI 付款排查，支持 URL 参数回填与一键导出 1200×675 PNG 算账卡片，核心零依赖 ESM 计算引擎 MIT 开源免费 - [English](https://censeroot.com/tools/)",
+      "extraLinks": [
+        {
+          "label": "English",
+          "url": "https://censeroot.com/tools/"
+        },
+        {
+          "label": "源码",
+          "url": "https://github.com/easoninb402/cross-border-fee-math"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261207-wujieli0207-editimagetext",
+      "edition": "main",
+      "addedAt": "2026-12-07",
+      "maker": "Wujie Li",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wujieli0207"
+        }
+      ],
+      "name": "EditImageText",
+      "url": "https://editimagetext.org",
+      "status": "online",
+      "description": "在线改掉截图、海报、菜单、商品图里的文字，保留原字体、光影与宽高比；Google 登录送 2 个免费积分，之后按需购买一次性积分包，无订阅",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261207-yang-yty123-lidless",
       "edition": "main",
@@ -129,6 +302,29 @@
         "AI 工具",
         "音视频",
         "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261207-lyrics0097-cn-notice-radar",
+      "edition": "programmer",
+      "addedAt": "2026-12-07",
+      "maker": "lyrics0097",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lyrics0097"
+        }
+      ],
+      "name": "CN-Notice-Radar",
+      "url": "https://github.com/lyrics0097/cn-notice-radar",
+      "status": "online",
+      "description": "中文生态双轨公告穿透雷达引擎，自动穿透官网列表/RSS → GBK/UTF-8 详情页 → 公开微信公众号推文 → 3× 放大纯图榜单 OCR，内置首跑基线静默防轰炸、飞书/钉钉/企微/SMTP 推送与零外网离线行为质检门禁，MIT 开源",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -6565,12 +6761,12 @@
         }
       ],
       "name": "锦囊匣（Jnbox）",
-      "url": "https://liangyouyiji.com/product/workbench?utm_source=github_indiecn",
+      "url": "https://liangyouyiji.com/help/workflow-formal-run?utm_source=github_indiecn#order-review-run",
       "status": "online",
-      "description": "给运营、销售和客服用的网页自动化工作台。收到表单后可按条件分派，交负责人确认，再写入台账并查看运行结果",
+      "description": "让 AI Agent 通过 jnbox 写入钉钉、CRM 等企业系统，团队在工作台确认关键变更并回查结果",
       "extraLinks": [],
       "categories": [
-        "效率工具"
+        "AI 工具"
       ],
       "source": "upstream"
     },
@@ -44450,7 +44646,7 @@
         }
       ],
       "name": "AI Raphael",
-      "url": "https://airaphael.org",
+      "url": "https://raphael.app",
       "status": "online",
       "description": "支持 Nano Banana Pro 和 GPT Image 2 图像模型的 AI 图像生成与编辑工作台",
       "extraLinks": [],
@@ -48867,6 +49063,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260405-shawnhacks-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-04-05",
+      "maker": "Shawn",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ShawnHacks"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260405-shawnhacks-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-04-05",
+      "maker": "Shawn",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ShawnHacks"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260405-shawnhacks-独立星球",
+      "edition": "main",
+      "addedAt": "2026-04-05",
+      "maker": "Shawn",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ShawnHacks"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260405-shawnhacks-独立观察",
+      "edition": "main",
+      "addedAt": "2026-04-05",
+      "maker": "Shawn",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ShawnHacks"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260403-syakadou-gemini-watermark-remover",
       "edition": "main",
       "addedAt": "2026-04-03",
@@ -49172,115 +49477,6 @@
       "categories": [
         "文档办公",
         "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260331-daipeng-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-03-31",
-      "maker": "daipeng",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/daipeng"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260331-daipeng-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-03-31",
-      "maker": "daipeng",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/daipeng"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260331-daipeng-独立星球",
-      "edition": "main",
-      "addedAt": "2026-03-31",
-      "maker": "daipeng",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/daipeng"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260331-daipeng-独立观察",
-      "edition": "main",
-      "addedAt": "2026-03-31",
-      "maker": "daipeng",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/daipeng"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },

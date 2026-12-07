@@ -1,10 +1,31 @@
-# AI 独立制造所 · 全部产品清单（4078）
+# AI 独立制造所 · 全部产品清单（4086）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-07（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3347）
+## 大众产品（3354）
+
+- **[SnowAir](https://github.com/CM-idea/SnowAir)** — 开发者 CM-idea · 图片工具 / 效率工具 / 开发工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/snowair.html)
+  仅 5M 级轻量化 Windows 效率工具，涵盖截图、录屏、演示、贴图、识别、翻译、剪贴板、图片编辑、晾衣架等功能，纯 C++ 打造，UI 设计简洁现代，可自定义工具栏，支持离线 OCR 和离线翻译，常驻内存 5M 以内（含晾衣架 10M 左右），单文件无需安装
+
+- **[Andee](https://heyandee.com)** — 开发者 booboosui（北京） · AI 工具 / 浏览器扩展 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/andee.html)
+  住进手机的 AI——自己看屏幕、自己点 App，不装插件、不 Root，能替你把手机上的活干完；记忆和密码存在本机不上传
+
+- **[RemoveText.video](https://removetext.video/)** — 开发者 RemoveText.video 团队 · 音视频 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/removetext-video.html)
+  网页视频剪辑工具，框选成片里的硬字幕或标签，预览修复结果后下载，适合需要复用旧素材但已经没有原始工程的编辑者
+
+- **[VPS 站](https://vpszhan.com/)** — 开发者 Foreveryoung1010 · 未分类 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/vps.html)
+  买 VPS 前先查官网价——搬瓦工、CloudCone、Hostinger 等热门套餐价格逐条核对并标注核对日期与出处，不跑分不吹捧，每款写明不适合谁
+
+- **[CitePeel](https://citepeel.com/?utm_source=github&utm_medium=1c7_indie&utm_campaign=citepeel_v3)** — 开发者 Yuchuan · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/citepeel.html)
+  AI 搜索可见性体检与 50 站实测拆解库，粘贴网址 2 秒检测无 JS 价格盲区、10 类 AI 爬虫权限、/llms.txt 规范与 AI-404 死链，免登录开放 PostHog 与 Peec AI 完整 6 维图表拆解报告，另提供免配第三方 API Key 的远程 MCP
+
+- **[根策 CenseRoot 出海算账工具箱](https://censeroot.com/zh/tools/)** — 开发者 easoninb402 · AI 工具 / 开发工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/censeroot.html)
+  为一人公司与独立开发者打造的 6 个免登录纯前端跨境算账工具，可测算美国 Wyoming/Delaware LLC 三年成本、Stripe/Paddle/Wise 实收净利（含 Lemon Squeezy 2027 停服提示）、Steam/App Store 抽成与 W-8BEN 预扣税、美元回流汇损及海外 AI 付款排查，支持 URL 参数回填与一键导出 1200×675 PNG 算账卡片，核心零依赖 ESM 计算引擎 MIT 开源免费 - English
+
+- **[EditImageText](https://editimagetext.org)** — 开发者 Wujie Li · 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/editimagetext.html)
+  在线改掉截图、海报、菜单、商品图里的文字，保留原字体、光影与宽高比；Google 登录送 2 个免费积分，之后按需购买一次性积分包，无订阅
 
 - **[Lidless](https://yang-yty123.github.io/screen-off-keep-awake/)** — 开发者 Yang-YTY123 · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/lidless.html)
   Windows 笔记本熄屏挂机小工具，真正关掉内屏背光（不是把亮度调到 0），电脑仍全速运行，整夜跑 AI 推理、编译、渲染不中断；按任意键秒亮且不锁屏，MIT 开源免费
@@ -597,8 +618,8 @@
 - **[AutoMD](https://automd.macnie.com)** — 开发者 东林先生（侯哥） · 文档办公 / 开发工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-11-26 · [详情页](https://indiemaker.cn/p/automd.html)
   本地 Markdown 阅读器与轻量编辑器，免费、无广告，把文件夹收成工作区做知识库，支持静读、Git 提交与推送，可导出 PDF、Word、HTML、长图和 TXT — Windows
 
-- **[锦囊匣（Jnbox）](https://liangyouyiji.com/product/workbench?utm_source=github_indiecn)** — 开发者 锦囊匣团队 · 效率工具 · 已上线 · 收录 2026-11-26 · [详情页](https://indiemaker.cn/p/jnbox.html)
-  给运营、销售和客服用的网页自动化工作台。收到表单后可按条件分派，交负责人确认，再写入台账并查看运行结果
+- **[锦囊匣（Jnbox）](https://liangyouyiji.com/help/workflow-formal-run?utm_source=github_indiecn#order-review-run)** — 开发者 锦囊匣团队 · AI 工具 · 已上线 · 收录 2026-11-26 · [详情页](https://indiemaker.cn/p/jnbox.html)
+  让 AI Agent 通过 jnbox 写入钉钉、CRM 等企业系统，团队在工作台确认关键变更并回查结果
 
 - **[ImageToPrompts](https://imagetoprompts.io/)** — 开发者 zty5678 · AI 工具 / 图片工具 / 免费工具 · 已上线 · 收录 2026-11-26 · [详情页](https://indiemaker.cn/p/imagetoprompts.html)
   AI 图片转提示词工具，上传图片或输入公开图片 URL，即可生成可编辑的绘图提示词；支持 Midjourney、FLUX、JSON 等格式，每天无需登录可免费生成 3 条
@@ -4035,7 +4056,7 @@
 - **[AIGPTImage](https://aigptimage.org)** — 开发者 imsg · AI 工具 / 图片工具 · 已上线 · 收录 2026-06-04 · [详情页](https://indiemaker.cn/p/aigptimage.html)
   基于 GPT Image 2 的私有、生产级 AI 图像工作室
 
-- **[AI Raphael](https://airaphael.org)** — 开发者 imsg · AI 工具 / 图片工具 · 已上线 · 收录 2026-06-04 · [详情页](https://indiemaker.cn/p/ai-raphael.html)
+- **[AI Raphael](https://raphael.app)** — 开发者 imsg · AI 工具 / 图片工具 · 已上线 · 收录 2026-06-04 · [详情页](https://indiemaker.cn/p/ai-raphael.html)
   支持 Nano Banana Pro 和 GPT Image 2 图像模型的 AI 图像生成与编辑工作台
 
 - **[ScrollShot](https://apps.apple.com/cn/app/scrollshot-%E6%BB%9A%E5%8A%A8%E6%88%AA%E5%9B%BE-%E6%8B%BC%E6%8E%A5%E9%95%BF%E5%9B%BE/id6760192003)** — 开发者 willard-yuan · 图片工具 · 已上线 · 收录 2026-06-04 · [详情页](https://indiemaker.cn/p/scrollshot.html)
@@ -4599,6 +4620,18 @@
 - **[AI Onekit](https://aionekit.com)** — 开发者 Shawn（北京） · AI 工具 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/ai-onekit.html)
   AI 聚合模型创作平台
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Shawn（北京） · AI 工具 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/ai-5de69b.html)
+  本列表的可搜索、可筛选、每日自动同步的可视化版本
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Shawn（北京） · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/project-36a0b9.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Shawn（北京） · 开发工具 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/project-bee714.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Shawn（北京） · 浏览器扩展 · 已上线 · 收录 2026-04-05 · [详情页](https://indiemaker.cn/p/project-beeb94.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[Gemini Watermark remover](https://gemini-watermark-remover.net/)** — 开发者 syakadou · AI 工具 / 图片工具 · 已上线 · 收录 2026-04-03 · [详情页](https://indiemaker.cn/p/gemini-watermark-remover-7bba16.html)
   去除 Gemini App 生成的 AI 图片水印
 
@@ -4640,18 +4673,6 @@
 
 - **[MarkdownConverter.pro](https://markdownconverter.pro)** — 开发者 daipeng · 文档办公 / 开发工具 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/markdownconverter-pro.html)
   双向 Markdown 文档格式转换工具，支持 Markdown 与 PDF/Word/HTML 互转，内置 LaTeX 渲染和代码高亮，支持批量处理和 API 调用
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 daipeng · AI 工具 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/ai-5b2496.html)
-  本列表的可搜索、可筛选、每日自动同步的可视化版本
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 daipeng · 开发工具 / 免费工具 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/project-778fde.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 daipeng · 开发工具 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/project-113e51.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 daipeng · 浏览器扩展 · 已上线 · 收录 2026-03-31 · [详情页](https://indiemaker.cn/p/project-1142d1.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[Dory](https://github.com/dorylab/dory)** — 开发者 jeffreys-cat · AI 工具 · 已上线 · 收录 2026-03-30 · [详情页](https://indiemaker.cn/p/dory.html)
   现代化、AI 原生的数据工作台，支持 MySQL、Postgres、SQLite、Clickhouse 等，Dbeaver / Navicat 替换
@@ -10047,7 +10068,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（512）
+## 程序员版（513）
+
+- **[CN-Notice-Radar](https://github.com/lyrics0097/cn-notice-radar)** — 开发者 lyrics0097 · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/cn-notice-radar.html)
+  中文生态双轨公告穿透雷达引擎，自动穿透官网列表/RSS → GBK/UTF-8 详情页 → 公开微信公众号推文 → 3× 放大纯图榜单 OCR，内置首跑基线静默防轰炸、飞书/钉钉/企微/SMTP 推送与零外网离线行为质检门禁，MIT 开源
 
 - **[Token 用量口径核对台](https://claudeu.com/tools/usage-normalizer/?from=indie-programmer)** — 开发者 m8500321 · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/token.html)
   在浏览器里把 OpenAI Responses、Chat Completions 与 Anthropic Messages 的原生用量 JSON 拆成普通输入、缓存读、缓存写和输出四项，提示缺字段并导出统一 JSON；免登录、不用提供 API Key，另有断网可用的离线包与合成样例，MIT 开源
