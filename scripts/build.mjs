@@ -2606,7 +2606,7 @@ ${sitemapUrls.join("\n")}
   const AI_BOTS = ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot", "Bytespider"];
   const CN_BOTS = ["Baiduspider", "Sogou web spider", "360Spider", "YisouSpider"];
   const botGroups = (list) => list
-    .map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /indie-maker-directory-\n`)
+    .map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /indie-maker-directory-\nDisallow: /admin.html\n`)
     .join("\n");
 
   const robots = `# 屏蔽 EdgeOne 每次部署生成的预览路径（形如 /indie-maker-directory-<hash>/…）：
@@ -2616,6 +2616,7 @@ ${sitemapUrls.join("\n")}
 User-agent: *
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 Sitemap: ${SITE_URL}/sitemap.xml
 
