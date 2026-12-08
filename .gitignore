@@ -21,6 +21,8 @@ node_modules/
 # 部署与构建产物（均由 build.mjs 生成，CI 全新检出会重建，无需入库）
 .edgeone/
 dist/
+# GitHub Pages 项目子路径镜像（由 scripts/pages-mirror.mjs 从 dist/ 生成，不入库）
+dist-pages/
 p/
 c/
 # 周报归档：每周新增 1 页，长期无限增长（首轮 330 页）。内容全部由 data/projects.json

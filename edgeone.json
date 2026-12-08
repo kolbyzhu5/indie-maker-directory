@@ -194,6 +194,46 @@
       "source": "/en/p/ai-raphael.html",
       "destination": "/en/p/raphael-ai.html",
       "statusCode": 301
+    },
+    {
+      "source": "/p/:slug/",
+      "destination": "/p/:slug.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/c/:slug/",
+      "destination": "/c/:slug.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/topic/:slug/",
+      "destination": "/topic/:slug.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/p/:slug/",
+      "destination": "/en/p/:slug.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/c/:slug/",
+      "destination": "/en/c/:slug.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/topic/:slug/",
+      "destination": "/en/topic/:slug.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/best/:slug",
+      "destination": "/best-:slug.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/github/repo/",
+      "destination": "/github/",
+      "statusCode": 301
     }
   ]
 }

@@ -199,6 +199,8 @@ jobs:
           }
           console.log(`已校验 ${entries.length} 条封面索引与部署文件`);
           NODE
+          # QA P3 门禁：尾斜杠规则、双语 404、关键入口、品牌唯一性（纯离线，不依赖网络）。
+          npm run check:smoke
       - name: Commit updated data and site
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         run: |
@@ -315,16 +317,22 @@ jobs:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - uses: actions/configure-pages@v5
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
-      # ⚠️ path 必须是 dist/ 而不是 . —— 2026-09-21 实测：上传整仓库会把与站点无关的
+      # GitHub Pages 是项目站点（/indie-maker-directory/），而站点产物全站用根绝对路径
+      # 引用 CSS/JS/站内链接，直接上传会让镜像的样式与导航全部落到 github.io 根。
+      # 上传前复制一份并统一加项目前缀；主域 EdgeOne 的部署包仍是原样 dist/。
+      - name: Build GitHub Pages project-path mirror
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        run: node scripts/pages-mirror.mjs
+      # ⚠️ path 必须是 dist-pages/ 而不是 . —— 2026-09-21 实测：上传整仓库会把与站点无关的
       # 东西一起发布成公开网页，实测以下地址全部 200：
       #   /docs/现状与待办-2026-09-21.md、/docs/umami/2026-09-21.md（内部流量分析）、
       #   /README.md、/scripts/*、/tests/*、以及散落在根目录的截图。
-      # dist/ 正是 EdgeOne 的部署源，改成它之后 GitHub Pages 仍是站点的完整镜像
-      # （含 p/ c/ en/ data/ 与运行时资源），只是不再夹带仓库内部文件。
+      # dist-pages/ 是 dist/ 的镜像（仅根绝对路径加了项目前缀），仍是站点的完整镜像
+      # （含 p/ c/ en/ data/ 与运行时资源），且不会夹带仓库内部文件。
       - uses: actions/upload-pages-artifact@v3
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         with:
-          path: dist
+          path: dist-pages
       # GitHub Pages 只是站点镜像，主站是 EdgeOne。artifact 服务偶发 "Found 0 artifact(s)"
       # （2026-12-05 实例，upload 步骤 success 但 deploy 取不到），不该把整条 run 标红。
       - uses: actions/deploy-pages@v4
