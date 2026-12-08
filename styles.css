@@ -73,7 +73,9 @@ button { cursor: pointer; }.lang-toggle { background: transparent; border: 0; pa
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .site-header { max-width: 1360px; margin: 0 auto; height: 92px; padding: 18px 34px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+/* 历史模板的 brand-seal 已下线；全站统一用 scripts/brand.mjs 的 brand-mark SVG。 */
 .brand-seal { width: 50px; height: 50px; display: grid; place-items: center; color: #fff9ec; background: var(--red); border-radius: 5px 5px 8px 4px; font-family: var(--display); font-size: 19px; transform: rotate(-2deg); box-shadow: inset 0 0 0 3px rgba(255,255,255,.14); }
+.brand-mark { width: 34px; height: 34px; flex: none; display: block; }
 .brand strong { display: block; font-size: 20px; letter-spacing: .16em; }
 .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; letter-spacing: .24em; }
 .top-nav { display: flex; gap: 28px; font-size: 13px; }

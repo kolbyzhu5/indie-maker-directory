@@ -94,7 +94,7 @@ if (locale === "en") {
   const brand = document.querySelector(".site-header .brand");
   if (brand) {
     brand.setAttribute("aria-label", "Indie Maker home");
-    brand.querySelector(".brand-seal").textContent = "IM";
+    // LOGO 已统一为共享 SVG，图形不随界面语言变化（去掉旧的 .brand-seal 文本替换）。
     brand.querySelector("strong").textContent = "Indie Maker";
     brand.querySelector("small").textContent = "Independent maker · AI tool directory";
   }

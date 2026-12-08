@@ -45,11 +45,33 @@
   // 页面级英文跳转：body[data-en-redirect="/en/..."] 存在且当前为英文时整页跳转
   //（目前仅 about 页使用 → /en/about.html；英文版是英文原创内容，比 JS 逐段替换更完整）
   const enRedirect = document.body ? document.body.dataset.enRedirect : null;
-  if (getCurrentLocale() === "en" && enRedirect) { location.replace(enRedirect); }
+  const redirectEnglish = () => {
+    if (getCurrentLocale() !== "en") return;
+    const altEn = document.querySelector('link[rel="alternate"][hreflang="en"]');
+    if (altEn) {
+      const target = new URL(altEn.getAttribute("href"), location.href);
+      // 英文页自身的 hreflang="en" 是自引用，必须排除，否则会无限重载。
+      if (target.pathname !== location.pathname) { location.replace(target.pathname + target.search + location.hash); return; }
+    }
+    if (enRedirect) location.replace(enRedirect);
+  };
+  redirectEnglish();
+  // 手动点语言胶囊 = 明确选择，写进 localStorage，压过下一页的自动英文跳转，
+  // 否则「英文页 → 点中文 → 中文页又自动弹回英文」会来回打转。
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest?.("a.detail-lang");
+    if (!a) return;
+    try { localStorage.setItem("imd.locale", a.getAttribute("hreflang") === "zh-CN" ? "zh" : "en"); } catch {}
+  });
   const applyInnerI18n = () => {
     const zh = getCurrentLocale() === "zh";
     document.documentElement.lang = zh ? "zh-CN" : "en";
     if (zh) return;
+    const EN_HREFS = { "/c/": "/en/c/", "/best/": "/en/best/", "/topic/pdf.html": "/en/topic/pdf.html", "/weekly.html": "/en/weekly.html", "/submit.html": "/submit.html?lang=en" };
+    document.querySelectorAll(".site-header a[href]").forEach((a) => {
+      const u = a.getAttribute("href").split("?")[0];
+      if (EN_HREFS[u]) a.setAttribute("href", EN_HREFS[u]);
+    });
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const argAttr = el.getAttribute("data-i18n-arg");
@@ -63,7 +85,7 @@
   applyInnerI18n();
   if (!saved) {
     detectLocaleByIP().then((loc) => {
-      if (loc && loc !== getCurrentLocale()) { setLocale(loc); applyInnerI18n(); }
+      if (loc && loc !== getCurrentLocale()) { setLocale(loc); applyInnerI18n(); redirectEnglish(); }
     }).catch(() => {});
   }
 </script>
@@ -72,11 +94,11 @@
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103832"/><path d="M18 4.2 C18.9 12 24 17.1 31.8 18 C24 18.9 18.9 24 18 31.8 C17.1 24 12 18.9 4.2 18 C12 17.1 17.1 12 18 4.2 Z" fill="#dbf0ab"/><circle cx="22.2" cy="13.8" r="1.08" fill="#103832"/><circle cx="22.2" cy="22.2" r="1.08" fill="#103832"/><circle cx="13.8" cy="22.2" r="1.08" fill="#103832"/><circle cx="13.8" cy="13.8" r="1.08" fill="#103832"/><circle cx="18" cy="18" r="3.6" fill="#103832"/><circle cx="18" cy="18" r="1.35" fill="#dbf0ab"/></svg>
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     <nav class="top-nav" aria-label="主要导航"><a href="/c/" data-i18n="navCategories">分类</a><a href="/best/" data-i18n="navRankings">榜单</a><a href="/topic/pdf.html" data-i18n="navTopics">专题</a><a href="/weekly.html" data-i18n="navWeekly" aria-current="page">周报</a><a href="/github/" data-i18n="navGithub">开源</a></nav>
-    <div class="utility"><a class="nav-cta" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a><a class="detail-lang" href="/en/" hreflang="en" lang="en">EN</a></div>
+    <div class="utility"><a class="nav-cta" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a><a class="detail-lang" href="/en/" hreflang="en" lang="en">EN</a><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.detail-lang");if(!a)return;try{localStorage.setItem("imd.locale",a.getAttribute("hreflang")==="zh-CN"?"zh":"en")}catch(_){}});</script></div>
   <nav class="nav-strip" aria-label="栏目导航"><a href="/c/" data-i18n="navCategories">分类</a><a href="/best/" data-i18n="navRankings">榜单</a><a href="/topic/pdf.html" data-i18n="navTopics">专题</a><a href="/weekly.html" data-i18n="navWeekly" aria-current="page">周报</a><a href="/github/" data-i18n="navGithub">开源</a><a class="nav-cta nav-cta-strip" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a></nav>
   </header>
   <main class="detail-main">

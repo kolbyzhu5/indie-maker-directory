@@ -14,7 +14,8 @@
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderHeaderNav } from "./nav-items.mjs";
+import { renderHeaderNav, normalizeLangHref } from "./nav-items.mjs";
+import { renderBrand } from "./brand.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://indiemaker.cn";
@@ -38,11 +39,12 @@ const countOf = async (f) => {
   return Number((s.match(/（(\d+) 个）/) || [])[1] || 0);
 };
 
-function page({ lang, title, desc, canonical, altHref, altLang, crumb, path: navPath, langHref, h1, lead, cards, collectionName, summary = null }) {
+function page({ lang, title, desc, canonical, altHref, altLang, crumb, path: navPath, h1, lead, cards, collectionName, summary = null }) {
   const en = lang === "en";
-  const brand = en
-    ? `<a class="brand" href="/en/" aria-label="Indie Maker home"><span class="brand-seal">AI</span><span><strong>Indie Maker</strong><small>Indie developer &amp; OPC directory</small></span></a>`
-    : `<a class="brand" href="/" aria-label="AI 独立制造所首页"><span class="brand-seal">独立</span><span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span></a>`;
+  const brand = renderBrand(lang);
+  // 语言胶囊直接用页面自己的 alternate；中文总览页此前传 null → 一律跳 /en/ 首页，
+  // 现在 /c/ → /en/c/、/best/ → /en/best/，保持上下文。
+  const langHref = normalizeLangHref(lang, altHref);
   const home = en ? "/en/" : "/";
   const homeLabel = en ? "Home" : "首页";
   const ld = JSON.stringify({
@@ -129,7 +131,7 @@ async function main() {
     zhCats.push(card(`/c/${f}`, name, `${n.toLocaleString("zh-CN")} 件作品`));
   }
   await write("c/index.html", page({
-    lang: "zh", path: "/c/", langHref: null, altLang: "en", altHref: `${SITE}/en/c/`,
+    lang: "zh", path: "/c/", altLang: "en", altHref: `${SITE}/en/c/`,
     title: "全部分类 - 独立开发者 AI 工具目录 | AI 独立制造所",
     desc: "按用途浏览 4,071 件独立开发者作品：AI 工具、图片工具、浏览器扩展、开发工具、效率工具等 13 个分类，全站免费、无竞价排名。",
     canonical: `${SITE}/c/`, crumb: "分类", h1: "全部分类",
@@ -141,7 +143,7 @@ async function main() {
   const enCats = [];
   for (const f of enCatFiles) enCats.push(card(`/en/c/${f}`, (await h1Of(`en/c/${f}`)).replace(/&amp;/g, "&"), "Browse category"));
   await write("en/c/index.html", page({
-    lang: "en", path: "/en/c/", langHref: "/c/", altLang: "zh-CN", altHref: `${SITE}/c/`,
+    lang: "en", path: "/en/c/", altLang: "zh-CN", altHref: `${SITE}/c/`,
     title: "All categories - Indie maker product directory | Indie Maker",
     desc: "Browse 4,071 indie-made products by category: AI tools, image tools, browser extensions, dev tools, productivity and more. Free, no paid rankings.",
     canonical: `${SITE}/en/c/`, crumb: "Categories", h1: "All categories",
@@ -161,7 +163,7 @@ async function main() {
     enRanks.push(card(`/en/${slug}.html`, en, `${n} picks`));
   }
   await write("best/index.html", page({
-    lang: "zh", path: "/best/", langHref: null, altLang: "en", altHref: `${SITE}/en/best/`,
+    lang: "zh", path: "/best/", altLang: "en", altHref: `${SITE}/en/best/`,
     title: "全部精选榜 - 好用的免费工具与独立游戏 | AI 独立制造所",
     desc: "6 份人工整理的精选榜：AI 工具、浏览器扩展、开发者工具、免费工具、独立游戏、效率工具。每份榜单按用途筛选，无竞价排名。",
     canonical: `${SITE}/best/`, crumb: "榜单", h1: "全部精选榜",
@@ -170,7 +172,7 @@ async function main() {
     summary: [["精选榜", String(RANKINGS.length)], ["入选作品", String(totalPicks)], ["筛选自", "4,071 件"]]
   }));
   await write("en/best/index.html", page({
-    lang: "en", path: "/en/best/", langHref: "/best/", altLang: "zh-CN", altHref: `${SITE}/best/`,
+    lang: "en", path: "/en/best/", altLang: "zh-CN", altHref: `${SITE}/best/`,
     title: "All rankings - best free indie tools & games | Indie Maker",
     desc: "Six curated rankings of indie-made AI tools, browser extensions, dev tools, free tools, indie games and productivity apps. No paid placements.",
     canonical: `${SITE}/en/best/`, crumb: "Rankings", h1: "All rankings",
@@ -183,7 +185,7 @@ async function main() {
   const weeks = weekFiles.map((f) => card(`/weekly/${f}`, f.replace(".html", ""), "Chinese weekly digest"));
   weeks.push(card("/weekly/", "Full archive", "All weekly digests"));
   await write("en/weekly.html", page({
-    lang: "en", path: "/en/weekly.html", langHref: "/weekly.html", altLang: "zh-CN", altHref: `${SITE}/weekly.html`,
+    lang: "en", path: "/en/weekly.html", altLang: "zh-CN", altHref: `${SITE}/weekly.html`,
     title: "Weekly digest - new indie products | Indie Maker",
     desc: "Weekly digest of newly listed indie-made tools, apps and games. The digest archive is currently published in Chinese.",
     canonical: `${SITE}/en/weekly.html`, crumb: "Weekly", h1: "Weekly digest",

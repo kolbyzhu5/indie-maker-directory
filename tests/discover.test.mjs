@@ -5,7 +5,8 @@ import { FIRST_PAGE, NEXT_PAGE, HOME_CATEGORIES, homeCategoryLinks, shotUrl } fr
 import { localeText, setLocale, t } from "../i18n.js";
 import { validateAffiliates, renderAffiliates } from "../scripts/affiliates.mjs";
 import { inspectNavHtml, REQUIRED_NAV_ROUTES } from "../scripts/check-nav.mjs";
-import { renderHeaderNav } from "../scripts/nav-items.mjs";
+import { renderHeaderNav, renderDetailUtility, langHrefFromHtml, normalizeLangHref } from "../scripts/nav-items.mjs";
+import { BRAND_MARK } from "../scripts/brand.mjs";
 
 const item = { id: "sample", enabled: true, locale: "zh", name: "A <strong>", category: "工具", description: "效率 & 办公", officialUrl: "https://example.test/", affiliateUrl: null };
 
@@ -65,6 +66,26 @@ test("load-more labels show the actual batch size in both languages", () => {
   }
 });
 
+test("language switch keeps the current page in both directions", () => {
+  const zh = `<link rel="alternate" hreflang="en" href="https://indiemaker.cn/en/p/kubedesk.html"></head>`;
+  const en = `<link rel="alternate" hreflang="zh-CN" href="https://indiemaker.cn/p/kubedesk.html"></head>`;
+  assert.equal(langHrefFromHtml(zh, "zh"), "/en/p/kubedesk.html");
+  assert.equal(langHrefFromHtml(en, "en"), "/p/kubedesk.html");
+  assert.equal(normalizeLangHref("zh", null), "/en/");
+  assert.equal(normalizeLangHref("en", null), "/");
+  assert.match(renderDetailUtility("zh", "/p/kubedesk.html", "/en/p/kubedesk.html"), /class="detail-lang" href="\/en\/p\/kubedesk\.html"/);
+  assert.match(renderDetailUtility("en", "/en/p/kubedesk.html", "/p/kubedesk.html"), /class="detail-lang" href="\/p\/kubedesk\.html"/);
+});
+
+test("brand mark is shared by homepage and secondary pages", () => {
+  for (const file of ["index.html", "en/index.html"]) {
+    assert.ok(readFileSync(new URL(`../${file}`, import.meta.url), "utf8").includes(BRAND_MARK));
+  }
+  assert.match(BRAND_MARK, /class="brand-mark"/);
+  assert.match(BRAND_MARK, /#103832/);
+  assert.match(BRAND_MARK, /#dbf0ab/);
+});
+
 test("product covers resolve against the site's own origin and mirror path", () => {
   assert.equal(shotUrl("shots/xyutil.webp"), "/shots/xyutil.webp");
   assert.equal(shotUrl("shots/xyutil.webp", "https://indiemaker.cn/app.js"), "https://indiemaker.cn/shots/xyutil.webp");
@@ -88,7 +109,7 @@ test("archive routes reject homepage copies and enforce one active item in both 
     const file = `${route.slice(1)}index.html`;
     const header = renderHeaderNav("zh", route);
     const canonical = `<link rel="canonical" href="https://indiemaker.cn${route}">`;
-    const html = `${canonical}${header}`;
+    const html = `${canonical}${BRAND_MARK}${header}`;
     assert.deepEqual(inspectNavHtml(html, file), []);
     assert.match(inspectNavHtml(html.replace(canonical, '<link rel="canonical" href="https://indiemaker.cn/">'), file).join("\n"), /canonical/);
     assert.match(inspectNavHtml(html.replace(' aria-current="page"', ""), file).join("\n"), /桌面顶栏 aria-current/);

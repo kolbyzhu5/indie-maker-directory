@@ -5,7 +5,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { NAV_HREFS_ZH, NAV_HREFS_EN, NAV_ITEMS, navLocale, currentNavId, renderHeaderNav, renderNavStrip } from "./nav-items.mjs";
+import { NAV_HREFS_ZH, NAV_HREFS_EN, NAV_ITEMS, navLocale, currentNavId, renderHeaderNav, renderNavStrip, langHrefFromHtml } from "./nav-items.mjs";
+import { BRAND_MARK, BRAND_SEAL_RE } from "./brand.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_DIRS = new Set(["p", "c", "best", "en", "topic", "weekly", "github"]);
@@ -15,7 +16,8 @@ const HOME_NAV = /<nav class="mainnav discover-nav"[^>]*>[\s\S]*?<\/nav>/g;
 const MOBILE_NAV = /<nav class="nav-strip"[^>]*>[\s\S]*?<\/nav>/g;
 const NO_NAV = /^\/(?:404\.html|baidu_verify[^/]*\.html)$/;
 const CANONICAL = /<link\s+rel="canonical"\s+href="([^"]+)"/;
-const hrefsOf = (block) => [...block.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]);
+// 只认真正的 href 属性：首页链接带 data-en-href，贪婪的 \bhref= 会误抓到它。
+const hrefsOf = (block) => [...block.matchAll(/<a\b[^>]*?\shref="([^"]+)"[^>]*>/g)].map((m) => m[1]);
 const fileFor = (url) => url.endsWith("/") ? `${url.slice(1)}index.html` : url.slice(1);
 
 // Include archive/subsection paths that are linked one click past the top bar.
@@ -51,7 +53,7 @@ function checkBlock(block, expected, wantCurrent, label, issues) {
   }
 }
 
-export function inspectNavHtml(html, relFile) {
+export function inspectNavHtml(html, relFile, { hasFile = () => true } = {}) {
   const rel = `/${relFile}`.replace(/\/index\.html$/, "/");
   const locale = navLocale(rel);
   const isHome = rel === "/" || rel === "/en/";
@@ -59,6 +61,13 @@ export function inspectNavHtml(html, relFile) {
   const route = REQUIRED.get(relFile);
   if (route && html.match(CANONICAL)?.[1] !== `https://indiemaker.cn${route}`) {
     issues.push(`入口 canonical 不匹配 ${route}，可能是其他页面副本`);
+  }
+
+  // LOGO 唯一性：全站（含 404）都必须是首页同款图形，不能残留 brand-seal。
+  // 百度验证页是纯文本，不参与品牌检查。
+  if (!/^\/baidu_verify[^/]*\.html$/.test(rel)) {
+    if (BRAND_SEAL_RE.test(html)) issues.push("仍残留旧 brand-seal LOGO");
+    if (!html.includes(BRAND_MARK)) issues.push("缺少统一 brand-mark LOGO");
   }
 
   if (NO_NAV.test(rel)) return issues;
@@ -72,8 +81,18 @@ export function inspectNavHtml(html, relFile) {
   else checkBlock(mobile[0][0], hrefsOf(renderNavStrip(locale, rel)), current, "窄屏栏目条", issues);
 
   if (!isHome && main.length === 1) {
-    const fresh = renderHeaderNav(locale, rel, html.match(/href="([^"]+)"[^>]*hreflang="zh-CN"[^>]*>中文<\/a>/)?.[1] ?? null);
+    const expectedLang = langHrefFromHtml(html, locale);
+    const fresh = renderHeaderNav(locale, rel, expectedLang);
     if (!html.includes(fresh)) issues.push("顶栏三段结构与 nav-items.mjs 不一致");
+    // 语言切换必须保持当前页上下文，且目标页真实存在（不能一律跳 /en/ 或造死链）。
+    const lang = html.match(/<a class="detail-lang" href="([^"]+)"[^>]*hreflang="([^"]+)"/);
+    const wantLang = locale === "en" ? "zh-CN" : "en";
+    if (!lang) issues.push("缺少语言切换胶囊");
+    else {
+      if (lang[2] !== wantLang) issues.push(`语言切换 hreflang=${lang[2]} ≠ ${wantLang}`);
+      if (lang[1] !== expectedLang) issues.push(`语言切换 href ${lang[1]} ≠ ${expectedLang}`);
+      if (!hasFile(lang[1])) issues.push(`语言切换目标不存在：${lang[1]}`);
+    }
   }
   return issues;
 }
@@ -92,7 +111,7 @@ export async function auditNavigation(dir, { source = false } = {}) {
       let s;
       try { s = await readFile(path.join(dir, file), "utf8"); }
       catch (err) { throw new Error(`无法读取导航页面 /${file}: ${err.message}`, { cause: err }); }
-      for (const issue of inspectNavHtml(s, file)) problems.push(`/${file}: ${issue}`);
+      for (const issue of inspectNavHtml(s, file, { hasFile: (href) => seen.has(fileFor(href.split(/[?#]/)[0])) })) problems.push(`/${file}: ${issue}`);
     }
   });
   await Promise.all(workers);

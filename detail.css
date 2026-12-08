@@ -40,14 +40,9 @@ h1 em { font-family: var(--display); font-weight: 700; color: var(--red); font-s
   position: relative; z-index: 2;
 }
 .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
-.brand-seal {
-  width: 30px; height: 30px; flex: none;
-  color: transparent; font-size: 0; line-height: 0; overflow: hidden;
-  background-color: var(--red-dark);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4c.56 4.48 3.52 7.44 8 8-4.48.56-7.44 3.52-8 8-.56-4.48-3.52-7.44-8-8 4.48-.56 7.44-3.52 8-8Z' fill='%23dbf0ab'/%3E%3C/svg%3E");
-  background-size: 17px 17px; background-position: center; background-repeat: no-repeat;
-  border-radius: 9px; transform: none; box-shadow: none;
-}
+/* LOGO 与首页共用 scripts/brand.mjs 的 SVG：深绿圆角底 + 四角星 + 4 个小圆点 + 中心环。
+   尺寸对齐首页 discover 体系（桌面 34px、≤480px 30px），不再有第二套背景 SVG。 */
+.site-header .brand .brand-mark { width: 34px; height: 34px; flex: none; display: block; }
 .brand strong { display: block; font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--ink); }
 .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; letter-spacing: .02em; }
 .top-nav { display: flex; gap: 24px; font-size: 14px; }
@@ -621,6 +616,7 @@ h1 em { font-family: var(--display); font-weight: 700; color: var(--red); font-s
 }
 
 /* 480px 以下：横滑条里的收录按钮切短文案，给四个栏目让出可视宽度 */
+@media (max-width: 480px) { .site-header .brand .brand-mark { width: 30px; height: 30px; } }
 @media (max-width: 480px) {
   .nav-strip .nav-cta-full { display: none; }
   .nav-strip .nav-cta-short { display: inline; }
