@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { FIRST_PAGE, NEXT_PAGE, HOME_CATEGORIES, homeCategoryLinks, shotUrl } from "../discover-ui.js";
-import { localeText } from "../i18n.js";
+import { localeText, setLocale, t } from "../i18n.js";
 import { validateAffiliates, renderAffiliates } from "../scripts/affiliates.mjs";
 import { inspectNavHtml, REQUIRED_NAV_ROUTES } from "../scripts/check-nav.mjs";
 import { renderHeaderNav } from "../scripts/nav-items.mjs";
@@ -50,6 +50,19 @@ test("official categories have local URLs, counts and translations", () => {
   assert.equal(localeText("zh", "discoverSearch"), "搜索");
   assert.equal(FIRST_PAGE, 9);
   assert.equal(NEXT_PAGE, 12);
+});
+
+test("load-more labels show the actual batch size in both languages", () => {
+  try {
+    setLocale("zh", false);
+    assert.equal(t("resultsLoadMoreCount", NEXT_PAGE), "加载更多 · 12 个产品");
+    assert.equal(t("resultsLoadMoreCount", 3), "加载更多 · 3 个产品");
+    setLocale("en", false);
+    assert.equal(t("resultsLoadMoreCount", NEXT_PAGE), "Load more · 12 products");
+    assert.equal(t("resultsLoadMoreCount", 1), "Load more · 1 product");
+  } finally {
+    setLocale("zh", false);
+  }
 });
 
 test("product covers resolve against the site's own origin and mirror path", () => {
