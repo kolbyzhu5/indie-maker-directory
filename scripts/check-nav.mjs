@@ -14,7 +14,9 @@ const CONCURRENCY = 32;
 const MAIN_NAV = /<nav class="top-nav"[^>]*>[\s\S]*?<\/nav>/g;
 const HOME_NAV = /<nav class="mainnav discover-nav"[^>]*>[\s\S]*?<\/nav>/g;
 const MOBILE_NAV = /<nav class="nav-strip"[^>]*>[\s\S]*?<\/nav>/g;
-const NO_NAV = /^\/(?:404\.html|baidu_verify[^/]*\.html)$/;
+// admin.html 是内部审核后台：没有站内导航、语言胶囊与统一 LOGO，刻意不参与导航门禁。
+const NO_NAV = /^\/(?:404\.html|admin\.html|baidu_verify[^/]*\.html)$/;
+const NO_BRAND = /^\/(?:admin|baidu_verify[^/]*)\.html$/;
 const CANONICAL = /<link\s+rel="canonical"\s+href="([^"]+)"/;
 // 只认真正的 href 属性：首页链接带 data-en-href，贪婪的 \bhref= 会误抓到它。
 const hrefsOf = (block) => [...block.matchAll(/<a\b[^>]*?\shref="([^"]+)"[^>]*>/g)].map((m) => m[1]);
@@ -65,7 +67,7 @@ export function inspectNavHtml(html, relFile, { hasFile = () => true } = {}) {
 
   // LOGO 唯一性：全站（含 404）都必须是首页同款图形，不能残留 brand-seal。
   // 百度验证页是纯文本，不参与品牌检查。
-  if (!/^\/baidu_verify[^/]*\.html$/.test(rel)) {
+  if (!NO_BRAND.test(rel)) {
     if (BRAND_SEAL_RE.test(html)) issues.push("仍残留旧 brand-seal LOGO");
     if (!html.includes(BRAND_MARK)) issues.push("缺少统一 brand-mark LOGO");
   }

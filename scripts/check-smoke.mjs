@@ -45,6 +45,16 @@ try {
   assert.ok(!source404.includes("brand-seal") && !read("dist/index.html").includes("brand-seal"), "仍残留旧 LOGO");
   assert.ok(source404.includes('class="brand-mark"'), "404 页缺少统一 LOGO");
   pass("品牌图形唯一");
+
+  // 5. 审核后台：部署包必须有入口、不得被抓取，且前端绝不能带 PAT / 会话密钥。
+  const admin = read("dist/admin.html");
+  assert.equal(admin, read("admin.html"), "dist/admin.html 与源 admin.html 不一致，请跑 sync:dist");
+  assert.ok(admin.includes('name="robots" content="noindex, nofollow"'), "审核后台缺少 noindex");
+  assert.ok(read("dist/robots.txt").includes("Disallow: /admin.html"), "robots.txt 未屏蔽审核后台");
+  for (const secret of ["GITHUB_SUBMIT_TOKEN", "ADMIN_SESSION_SECRET", "github_pat_", "ghp_"]) {
+    assert.ok(!admin.includes(secret), `审核后台前端泄露了 ${secret}`);
+  }
+  pass("审核后台入口在部署包内，未被索引且不含凭据");
   console.log("[check:smoke] 全部通过");
 } catch (error) {
   console.error(`::error::[check:smoke] ${error.message}`);

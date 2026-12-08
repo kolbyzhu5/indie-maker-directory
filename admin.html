@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>收录审核 · AI 独立制造所</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <!-- 管理页刻意不装 Umami：审核行为不需要进站点统计，也避免口令页被当普通访客记录。 -->
+  <style>
+    :root { --ink: #103832; --paper: #f5f0e6; --lime: #dbf0ab; --muted: #69756f; --line: #ded6c4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0; letter-spacing: .02em; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    button, input { font: inherit; }
+    button { cursor: pointer; border: 1px solid var(--ink); background: #fff; color: var(--ink); border-radius: 8px; padding: 8px 14px; }
+    button:hover:not(:disabled) { background: var(--lime); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.primary { background: var(--ink); color: #fff; }
+    button.primary:hover:not(:disabled) { background: #1c5249; }
+    button.danger { border-color: #a33; color: #a33; }
+    button.danger:hover:not(:disabled) { background: #fbe9e7; }
+    .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .bar button.active { background: var(--ink); color: #fff; }
+    .count { color: var(--muted); font-size: 13px; margin-left: auto; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+    .card.done { opacity: .72; }
+    .card h2 { font-size: 18px; margin: 0 0 6px; }
+    .meta { color: var(--muted); font-size: 13px; margin: 2px 0; }
+    .desc { margin: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+    .chip { background: var(--lime); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+    .badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; border: 1px solid var(--line); }
+    .badge.approved { background: #e7f2ff; border-color: #9dc2f0; }
+    .badge.rejected { background: #fbe9e7; border-color: #e6b3ac; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    a { color: var(--ink); }
+    .msg { padding: 10px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); margin-bottom: 16px; font-size: 14px; }
+    .msg.err { border-color: #e6b3ac; background: #fbe9e7; }
+    .login { max-width: 360px; margin: 12vh auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+    .login input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; }
+    .login button { width: 100%; }
+    [hidden] { display: none !important; }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+    .overlay { position: fixed; inset: 0; background: rgba(16, 56, 50, .42); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 20; }
+    .dialog { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; width: 100%; max-width: 420px; box-shadow: 0 18px 50px rgba(16, 56, 50, .22); }
+    .dialog h3 { margin: 0 0 8px; font-size: 17px; }
+    .dialog p { color: var(--muted); font-size: 14px; margin: 0 0 18px; white-space: pre-wrap; }
+    .dialog-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    @media (max-width: 520px) { .wrap { padding: 18px 12px 48px; } .card { padding: 14px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="hostWarn" class="msg err" hidden></div>
+
+    <section id="login" class="login" hidden>
+      <h1>收录审核</h1>
+      <p class="sub">输入管理员口令后查看待审队列。</p>
+      <form id="loginForm">
+        <input id="passcode" type="password" name="passcode" autocomplete="current-password" placeholder="管理员口令" required>
+        <button class="primary" type="submit">进入后台</button>
+      </form>
+      <div id="loginMsg" class="msg err" hidden></div>
+      <p class="hint">口令只在登录请求里发送一次，不写入本地存储。</p>
+    </section>
+
+    <section id="console" hidden>
+      <header>
+        <div><h1>收录审核</h1><div class="sub">通过 / 驳回会触发既有审核工作流，自动上架或回复并关单。</div></div>
+        <div class="bar" style="margin:0"><button id="refresh" type="button">刷新</button><button id="logout" type="button">退出</button></div>
+      </header>
+      <div class="bar">
+        <button id="filterOpen" class="active" type="button">待审</button>
+        <button id="filterAll" type="button">全部</button>
+        <span id="count" class="count"></span>
+      </div>
+      <div id="msg" class="msg" hidden></div>
+      <div id="list"></div>
+    </section>
+  </div>
+
+  <!-- 页面内确认弹层：不用原生 confirm()，避免阻塞主线程，也让审核动作可回溯、可取消。 -->
+  <div id="confirm" class="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">确认审核操作</h3>
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button id="confirmCancel" type="button">取消</button>
+        <button id="confirmOk" class="primary" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var API = "/api/admin";
+    var $ = function (id) { return document.getElementById(id); };
+    var filter = "open";
+    var flash = "";
+    var pendingOk = null;
+    var host = location.hostname;
+    var mainHost = "https://indiemaker.cn/admin.html";
+
+    // GitHub Pages 是纯静态镜像，没有 Edge Functions；在这里点审核只会拿到 404。
+    if (host !== "indiemaker.cn" && host !== "127.0.0.1" && host !== "localhost") {
+      var warn = $("hostWarn");
+      warn.hidden = false;
+      warn.textContent = "当前是境外静态镜像，没有后台接口。请到主域审核：";
+      var link = document.createElement("a");
+      link.href = mainHost; link.textContent = mainHost;
+      warn.appendChild(document.createTextNode(" ")); warn.appendChild(link);
+      return;
+    }
+
+    function show(view) {
+      $("login").hidden = view !== "login";
+      $("console").hidden = view !== "console";
+    }
+    function el(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+    function message(text, isError) {
+      var box = $("msg");
+      box.hidden = !text;
+      box.textContent = text || "";
+      box.className = isError ? "msg err" : "msg";
+    }
+    function askConfirm(text, onOk) {
+      $("confirmText").textContent = text;
+      pendingOk = onOk;
+      $("confirm").hidden = false;
+      $("confirmOk").focus();
+    }
+    function closeConfirm() {
+      $("confirm").hidden = true;
+      pendingOk = null;
+    }
+    function call(action, payload) {
+      // 统一 POST：同源 GET 不带 Origin 头，后端无法做同源校验。
+      var body = Object.assign({ action: action }, payload || {});
+      if (action === "submissions") body.state = filter;
+      return fetch(API, {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) { return { status: res.status, data: data }; });
+      });
+    }
+    function fmt(iso) {
+      if (!iso) return "";
+      try { return new Date(iso).toLocaleString("zh-CN", { hour12: false }); } catch (_) { return ""; }
+    }
+
+    function card(item) {
+      var box = el("div", "card" + (item.approved || item.rejected || item.state === "closed" ? " done" : ""));
+      var title = el("h2");
+      title.appendChild(el("span", "", item.data ? item.data.name : item.title || ("#" + item.number)));
+      if (item.approved) title.appendChild(el("span", "badge approved", " 已通过"));
+      if (item.rejected) title.appendChild(el("span", "badge rejected", " 已驳回"));
+      box.appendChild(title);
+      box.appendChild(el("p", "meta", "#" + item.number + " · " + fmt(item.createdAt) + (item.state === "closed" ? " · 已关闭" : "")));
+      if (item.data) {
+        box.appendChild(el("p", "meta", "开发者：" + item.data.maker));
+        var chips = el("div", "chips");
+        (item.data.categories || []).forEach(function (c) { chips.appendChild(el("span", "chip", c)); });
+        box.appendChild(chips);
+        box.appendChild(el("p", "desc", item.data.description));
+        var site = el("a", "", "打开官网 ↗");
+        site.href = item.data.url; site.target = "_blank"; site.rel = "noopener noreferrer";
+        var siteP = el("p"); siteP.appendChild(site); box.appendChild(siteP);
+      } else {
+        box.appendChild(el("p", "msg err", "Issue 正文无法解析（" + (item.parseError || "parse") + "），请到 GitHub 手动处理，这里不提供审核按钮。"));
+      }
+      var issue = el("a", "", "查看 Issue ↗");
+      if (item.url) { issue.href = item.url; issue.target = "_blank"; issue.rel = "noopener noreferrer"; }
+      var actions = el("div", "actions");
+      if (item.data && !item.approved && !item.rejected && item.state === "open") {
+        ["approved", "rejected"].forEach(function (decision) {
+          var btn = el("button", decision === "approved" ? "primary" : "danger", decision === "approved" ? "通过" : "驳回");
+          btn.type = "button";
+          btn.addEventListener("click", function () {
+            var label = item.data ? item.data.name : ("#" + item.number);
+            askConfirm("确认" + (decision === "approved" ? "通过" : "驳回") + " #" + item.number + " " + label + "？\n打标签后会自动触发审核工作流。", function () {
+              btn.disabled = true;
+              call("review", { number: item.number, decision: decision }).then(function (r) {
+                if (r.status === 200 && r.data.ok) {
+                  flash = "#" + item.number + " 已" + (decision === "approved" ? "通过" : "驳回") + (r.data.dryRun ? "（本地演练，未打真实标签）" : "，工作流已触发");
+                  load();
+                } else {
+                  btn.disabled = false;
+                  message("操作失败（HTTP " + r.status + " " + (r.data.error || "") + "）", true);
+                }
+              }).catch(function () { btn.disabled = false; message("网络异常，请重试", true); });
+            });
+          });
+          actions.appendChild(btn);
+        });
+      }
+      var issueP = el("span"); issueP.appendChild(issue); actions.appendChild(issueP);
+      box.appendChild(actions);
+      return box;
+    }
+
+    function render(items) {
+      var list = $("list");
+      list.textContent = "";
+      if (!items.length) { list.appendChild(el("p", "msg", "队列里没有申请。")); }
+      items.forEach(function (item) { list.appendChild(card(item)); });
+      $("count").textContent = "共 " + items.length + " 条 · " + (filter === "open" ? "待审" : "全部");
+    }
+
+    function load() {
+      return call("submissions").then(function (r) {
+        if (r.status === 401) { flash = ""; show("login"); return; }
+        show("console");
+        if (r.status !== 200 || !r.data.ok) { flash = ""; message("加载失败（HTTP " + r.status + " " + (r.data.error || "") + "）", true); return; }
+        message(flash || (r.data.dryRun ? "本地演练模式：不会读取或改动真实审核队列。" : ""), false);
+        flash = "";
+        render(r.data.items || []);
+      }).catch(function () { show("console"); message("无法连接后台接口，请确认已在主域打开。", true); });
+    }
+
+    $("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var box = $("loginMsg"); box.hidden = true;
+      call("login", { passcode: $("passcode").value }).then(function (r) {
+        if (r.status === 200 && r.data.ok) { $("passcode").value = ""; load(); }
+        else { box.hidden = false; box.textContent = r.status === 401 ? "口令不正确" : "登录失败（HTTP " + r.status + "）"; }
+      }).catch(function () { box.hidden = false; box.textContent = "网络异常，请重试"; });
+    });
+    $("refresh").addEventListener("click", load);
+    $("logout").addEventListener("click", function () {
+      call("logout").then(function () { flash = ""; show("login"); });
+    });
+    $("confirmCancel").addEventListener("click", closeConfirm);
+    $("confirmOk").addEventListener("click", function () { var fn = pendingOk; closeConfirm(); if (fn) fn(); });
+    $("confirm").addEventListener("click", function (e) { if (e.target === $("confirm")) closeConfirm(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("confirm").hidden) closeConfirm(); });
+    $("filterOpen").addEventListener("click", function () { filter = "open"; $("filterOpen").classList.add("active"); $("filterAll").classList.remove("active"); load(); });
+    $("filterAll").addEventListener("click", function () { filter = "all"; $("filterAll").classList.add("active"); $("filterOpen").classList.remove("active"); load(); });
+
+    load();
+  })();
+  </script>
+</body>
+</html>

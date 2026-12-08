@@ -3126,6 +3126,8 @@ ${sections}
     }
     // submit.html 是手写静态页（不在 targets 里），必须显式同步，否则线上 /submit.html 404
     await copyFile(path.join(ROOT, "submit.html"), path.join(dist, "submit.html"));
+    // admin.html 同样是手写静态页（审核后台入口），漏同步会让 /admin.html 在生产部署包里 404
+    await copyFile(path.join(ROOT, "admin.html"), path.join(dist, "admin.html"));
     // IndexNow key 验证文件（Bing 站点所有权验证，必须部署到站点根目录）
     await copyFile(path.join(ROOT, "9082f4b3a3a9450894ffdb0861c74a65.txt"), path.join(dist, "9082f4b3a3a9450894ffdb0861c74a65.txt"));
     // 百度站长平台站点所有权验证文件（内容为校验哈希，验证通过后不可删除，否则所有权失效）

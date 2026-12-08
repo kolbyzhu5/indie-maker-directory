@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { onRequestPost } from "../edge-functions/api/submit.js";
 import { onRequestPost as taskSearchPost } from "../edge-functions/api/task-search.js";
+import { onRequest as adminHandler } from "../edge-functions/api/admin.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.DEV_PORT || 4174);
@@ -42,6 +43,17 @@ const ROUTES = {
       ZHIPU_EFFORT: process.env.ZHIPU_EFFORT || "low",
       AI_SEARCH_ORIGIN: ORIGIN
     }
+  },
+  // 审核后台本地走 dry-run：不发外联、不动真实 Issue，口令只用于本地端到端验收。
+  "/api/admin": {
+    handler: adminHandler,
+    env: {
+      ADMIN_ENABLED: "true",
+      ADMIN_DRY_RUN: "true",
+      ADMIN_PASSCODE: process.env.ADMIN_PASSCODE || "dev-only-passcode",
+      ADMIN_SESSION_SECRET: process.env.ADMIN_SESSION_SECRET || "dev-only-session-secret",
+      ADMIN_ORIGIN: ORIGIN
+    }
   }
 };
 
@@ -56,6 +68,8 @@ const server = createServer(async (req, res) => {
       headers: {
         "Content-Type": req.headers["content-type"] || "",
         Origin: req.headers.origin || "",
+        Cookie: req.headers.cookie || "",
+        "Sec-Fetch-Site": req.headers["sec-fetch-site"] || "same-origin",
         "Content-Length": String(Buffer.concat(chunks).byteLength)
       },
       body: req.method === "POST" ? Buffer.concat(chunks) : undefined
@@ -86,4 +100,5 @@ server.listen(PORT, "127.0.0.1", () => {
   const ai = ROUTES["/api/task-search"].env.AI_SEARCH_ENABLED === "true" && ROUTES["/api/task-search"].env.ZHIPU_API_KEY;
   console.log(`[dev] ${ORIGIN}/  ·  首页 / 详情页 / 分类页 / 收录页 / 英文页`);
   console.log(`[dev] /api/submit 走 dry-run（不发外部请求）；/api/task-search ${ai ? "已接真实 glm-4-flash" : "未开，前端自动回退站内匹配"}`);
+  console.log(`[dev] 审核后台 http://127.0.0.1:${PORT}/admin.html 走 dry-run，口令 ${ROUTES["/api/admin"].env.ADMIN_PASSCODE}`);
 });
