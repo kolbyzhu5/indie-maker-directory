@@ -113,6 +113,46 @@ jobs:
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # 冷启动兜底：github/ 被 .gitignore 排除，全新 runner 上该目录为空；
+      # 而 pipeline --mode=auto 是增量语义，当 data/github-trending.json 已是最新
+      # （今天的日榜已抓过）时不会重渲染任何页面。两者相撞的结果是：产物里 github/
+      # 整个目录缺失 → 部署后 /github/、/github/weekly/、/github/skills/ 全部 404。
+      # 2026-12-08 实测：线上 /github/ 404，而 Pages artifact 里 github/ 条目数为 0。
+      # 这里只补"目录不存在"这一种情况；目录在就交给 pipeline 的增量逻辑。
+      - name: Ensure GitHub hub pages exist (cold-start fallback)
+        continue-on-error: true
+        run: |
+          if [ ! -f github/index.html ]; then
+            echo "::warning::github/ 产物缺失（增量模式跳过了渲染），执行整目录渲染兜底"
+            node scripts/github-hub/render.mjs
+          else
+            echo "github/ 产物已存在，跳过渲染兜底"
+          fi
+      # ── 新产品封面图：增量抓取 ─────────────────────────────────────────
+      # 此前完全缺失这一步：sync 拿到新产品后，build 读 data/shots.json 找不到对应 slug，
+      # 卡片就永久退回首字母色块，直到有人手动跑脚本。日均新增 23.5 个（峰值 42）。
+      #
+      # 只抓 og:image（纯 HTTP，不开浏览器）：实测新产品命中率约 97%，
+      # 老站才低到 12%（死站或压根没有 og 标签）。
+      # Playwright 截屏兜底【不】放进 CI —— 4071 个站要跑 3 小时且需要 Chrome。
+      #
+      # limit=200 = 按收录时间倒序取最新 200 个，再跳过已有图的；
+      # 恰好覆盖约 8 天积压。即使某轮失败，下轮窗口滚动也会自愈。
+      #
+      # 必须放在 Build 之前：build 要读更新后的 data/shots.json 才能把图写进页面。
+      #
+      # 两步都挂 continue-on-error：抓图是增强层，绝不能因为依赖装不上或某个站超时，
+      # 就把当天的数据同步和部署一起拖垮（站点用旧索引继续跑，只是新卡片暂时是色块）。
+      - name: Install deps for shot fetching
+        if: steps.gate.outputs.needs_sync == 'true'
+        continue-on-error: true
+        run: npm ci --omit=dev
+
+      - name: Fetch cover shots for newly added products
+        if: steps.gate.outputs.needs_sync == 'true'
+        continue-on-error: true
+        run: node scripts/fetch-shots.mjs --limit=200 --concurrency=12
+
       - name: Build static site (SSG)
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         run: |
@@ -130,6 +170,15 @@ jobs:
           test "$(find c -name '*.html' | wc -l)" = "$(find dist/c -name '*.html' | wc -l)"
           test "$(find best -name '*.html' | wc -l)" = "$(find dist/best -name '*.html' | wc -l)"
           test "$(find github -name '*.html' | wc -l)" = "$(find dist/github -name '*.html' | wc -l)"
+          # 栏目总览页存在性门禁 —— 上面四条只验证"根目录与 dist 数量相等"，
+          # 一旦 nav:pages 整段没跑，根目录和 dist 都没有 index.html，数量依旧相等 →
+          # 门禁全绿但上线就 404。2026-12-08 事故：main 的 build 步骤实际只执行了
+          # `build.mjs --sync-dist` 一条（nav:pages/align/check:nav/sync:dist 都不在），
+          # 结果 /c/ /best/ /en/c/ /en/best/ /github/ 五个栏目页 5xx 上线为 404。
+          # 数量相等不代表内容齐全，这里逐个点名。
+          for f in c/index.html best/index.html en/c/index.html en/best/index.html github/index.html; do
+            test -f "dist/$f" || { echo "::error::dist/$f 缺失，部署将产生 404"; exit 1; }
+          done
       - name: Commit updated data and site
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         run: |

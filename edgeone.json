@@ -1,14 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/c/", "destination": "/c/index.html" },
-    { "source": "/best/", "destination": "/best/index.html" },
-    { "source": "/weekly/", "destination": "/weekly/index.html" },
-    { "source": "/github/", "destination": "/github/index.html" },
-    { "source": "/github/weekly/", "destination": "/github/weekly/index.html" },
-    { "source": "/github/skills/", "destination": "/github/skills/index.html" },
-    { "source": "/en/c/", "destination": "/en/c/index.html" },
-    { "source": "/en/best/", "destination": "/en/best/index.html" }
-  ],
   "redirects": [
     {
       "source": "$wwwhost",
