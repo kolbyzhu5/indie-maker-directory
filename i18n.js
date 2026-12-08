@@ -115,7 +115,7 @@ export const LOCALES = {
     resultsEmptyTitle: "没找到相符的作品",
     resultsEmptyDesc: "换个关键词，或者减少筛选条件试试。",
     resultsEmptyAction: "查看全部作品",
-    resultsLoadMore: "再翻一页",
+    resultsLoadMore: "加载更多",
     // footer
     footerSlogan: "AI 独立制造所 · 让认真做出来的东西被看见",
     footerBrand: "AI 独立制造所",
@@ -237,7 +237,7 @@ export const LOCALES = {
     resultsEmptyTitle: "No matches found",
     resultsEmptyDesc: "Try different keywords or relax your filters.",
     resultsEmptyAction: "View all",
-    resultsLoadMore: "Show more",
+    resultsLoadMore: "Load more",
     footerSlogan: "AI Indie Maker · Making sure good work gets seen",
     footerBrand: "AI Indie Maker",
     footerTagline: "Making sure good work gets seen",
@@ -323,8 +323,8 @@ const DYNAMIC = {
     return `${n.toLocaleString("en")} works found`;
   },
   resultsLoadMoreCount: (n) => {
-    if (currentLocale === "zh") return `再看 ${n} 件`;
-    return `Show ${n} more`;
+    if (currentLocale === "zh") return `加载更多 · ${n} 个产品`;
+    return `Load more · ${n} ${n === 1 ? "product" : "products"}`;
   },
   errorBody: (msg) => {
     if (currentLocale === "zh") return `${msg}，请稍后刷新。`;

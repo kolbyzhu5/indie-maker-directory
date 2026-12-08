@@ -424,7 +424,7 @@ function render() {
   elements.empty.hidden = projects.length !== 0;
   elements.loadMore.hidden = projects.length <= state.limit;
   const remaining = Math.min(NEXT_PAGE, projects.length - state.limit);
-  if (!elements.loadMore.hidden) elements.loadMore.textContent = `${t("resultsLoadMoreCount", remaining)} ↓`;
+  if (!elements.loadMore.hidden) elements.loadMore.textContent = t("resultsLoadMoreCount", remaining);
   elements.quickTags.querySelectorAll("[data-category]").forEach((link) => {
     link.setAttribute("aria-current", String(link.dataset.category === state.category));
   });
