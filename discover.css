@@ -853,6 +853,9 @@ html[lang="en"] .discover-home h1 .h1-main {
   .discover-home .route .route-ico { display: none; }
   .discover-home .section-heading h2 { font-size: 25px; }
   .discover-home .section-heading { align-items: start; flex-direction: column; }
+  /* 纵向 flex 下 align-items 管的是水平对齐；目录原有 align-items:center
+     特异性更高，会把标题整块居中到 x≈82。这里显式左对齐，与其它区块保持一致。 */
+  .discover-home .directory .section-heading { align-items: start; }
   .discover-home .section-heading .text-btn { justify-content: start; }
   .discover-home .category {
     min-height: 62px; grid-template-columns: 31px minmax(0, 1fr) 11px; gap: 7px; padding: 7px 8px;
