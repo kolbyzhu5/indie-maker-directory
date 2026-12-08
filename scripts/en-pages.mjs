@@ -33,7 +33,7 @@ import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, cardMediaMarkup } fro
 import { hash8 } from "./slug-map.mjs";
 import { localeText } from "../i18n.js";
 import { renderAffiliates } from "./affiliates.mjs";
-import { renderHeaderNav } from "./nav-items.mjs";
+import { NAV_ITEMS, renderHeaderNav } from "./nav-items.mjs";
 
 // ── 分类名中 → 英（与 i18n.js 的 CATEGORY_I18N 保持一致）──
 export const EN_CATEGORY = {
@@ -428,6 +428,11 @@ function renderDiscoverEnglish(ctx, footer) {
     .replace('class="discover-brand" href="/"', 'class="discover-brand" href="/en/"')
     .replace('action="/#directory"', 'action="/en/#directory"')
     .replace(/\s*<script src="i18n\.js" type="module"><\/script>/, "")
+    .replace(/<a\b[^>]*>/g, (tag) => {
+      const item = NAV_ITEMS.find(({ i18n }) => tag.includes(`data-i18n="${i18n}"`));
+      return item ? tag.replace(/\bhref="[^"]*"/, `href="${item.enUrl}"`) : tag;
+    })
+    .replace(/href="\/submit\.html"/g, 'href="/submit.html?lang=en"')
     .replace('<script src="app.js"', '<script src="/app.js"')
     .replace(/<a [^>]*data-zh-only[^>]*>[\s\S]*?<\/a>/g, "")
     .replace(/href="[^"]*" data-en-href="([^"]*)"/g, 'href="$1" data-en-href="$1"')
