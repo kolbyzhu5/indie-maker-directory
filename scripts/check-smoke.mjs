@@ -50,7 +50,14 @@ try {
   const admin = read("dist/admin.html");
   assert.equal(admin, read("admin.html"), "dist/admin.html 与源 admin.html 不一致，请跑 sync:dist");
   assert.ok(admin.includes('name="robots" content="noindex, nofollow"'), "审核后台缺少 noindex");
-  assert.ok(read("dist/robots.txt").includes("Disallow: /admin.html"), "robots.txt 未屏蔽审核后台");
+  const sourceRobots = read("robots.txt");
+  const distRobots = read("dist/robots.txt");
+  assert.equal(distRobots, sourceRobots, "dist/robots.txt 与源不一致，请跑 sync:dist");
+  // robots.txt 由 build.mjs 程序化生成，只手改产物会在 CI 重建时被覆盖；生成器也必须带屏蔽规则。
+  assert.ok(read("scripts/build.mjs").includes("Disallow: /admin.html"), "robots.txt 生成器未屏蔽审核后台，CI 重建会覆盖规则");
+  const groups = (sourceRobots.match(/^User-agent:/gm) || []).length;
+  assert.equal((sourceRobots.match(/^Disallow: \/admin\.html$/gm) || []).length, groups,
+    "robots.txt 分组独立，必须每组都屏蔽 /admin.html");
   for (const secret of ["GITHUB_SUBMIT_TOKEN", "ADMIN_SESSION_SECRET", "github_pat_", "ghp_"]) {
     assert.ok(!admin.includes(secret), `审核后台前端泄露了 ${secret}`);
   }
