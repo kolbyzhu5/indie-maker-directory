@@ -4,19 +4,19 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-08T02:57:13.688Z",
-  "upstreamHash": "185d5ae24da14a4870ff773f868aca57aac01c8c6f471825a5654afb176d500a",
+  "generatedAt": "2026-12-08T05:00:32.413Z",
+  "upstreamHash": "177819824f31e62c93c3485df9d407390d75a87ab74707b7899e6b65d870439d",
   "counts": {
-    "total": 4111,
-    "main": 3371,
-    "programmer": 518,
+    "total": 4113,
+    "main": 3372,
+    "programmer": 519,
     "game": 222,
     "custom": 16
   },
   "categoryCounts": {
-    "文档办公": 436,
+    "AI 工具": 1415,
+    "文档办公": 437,
     "免费工具": 1084,
-    "AI 工具": 1413,
     "音视频": 750,
     "图片工具": 792,
     "浏览器扩展": 508,
@@ -28,6 +28,23 @@
     "社交社区": 146
   },
   "projects": [
+    {
+      "id": "main-20261208-晴梢项目方-晴梢",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "晴梢项目方",
+      "city": "",
+      "makerLinks": [],
+      "name": "晴梢",
+      "url": "https://solo.xin/product/1961",
+      "status": "developing",
+      "description": "面向吃喝玩乐的 AI 应用，目前从餐饮做起，可以用店名或关键词找餐馆、筛选候选并查看店铺详情；产品形态为微信小程序，链接是微信扫码访问引导页",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261208-x3251991094-eng-阅册",
       "edition": "main",
@@ -246,6 +263,29 @@
       "categories": [
         "图片工具",
         "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261208-maggiesun-26-中文自然表达与改写",
+      "edition": "programmer",
+      "addedAt": "2026-12-08",
+      "maker": "MaggieSun-26",
+      "city": "",
+      "makerLinks": [],
+      "name": "中文自然表达与改写",
+      "url": "https://skillpay.alipay.com/shelf/product?productId=P0806000216858832&merchantId=2088102730560879",
+      "status": "online",
+      "description": "给 Claude Code、Codex、WorkBuddy 等工具用的中文写作 Skill，把口述整理成周报时会保留原话里的数字、负责人和条件，把已经做完的事和接下来的打算写清楚；9.9 元／30 天，到期不自动续费",
+      "extraLinks": [
+        {
+          "label": "口述原话与周报对照",
+          "url": "https://chinese-writing-demo.shaygessford782.chatgpt.site/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公"
       ],
       "source": "upstream"
     },
@@ -3949,7 +3989,7 @@
         }
       ],
       "name": "arc-next",
-      "url": "https://talkwithkeyboard.github.io/arc-next/",
+      "url": "https://arcnext.cc/",
       "status": "online",
       "description": "Arc 要停运了，装上这个 Chrome 扩展，就能在 Chrome 原生垂直标签页上继续用 Favorites、Spaces 和 ⌘T 命令栏，还能导入 Arc 侧边栏，免费无需注册",
       "extraLinks": [
