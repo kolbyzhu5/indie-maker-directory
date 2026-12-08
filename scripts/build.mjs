@@ -912,7 +912,7 @@ function renderAboutPage() {
     </section>
     <section class="support-note" id="support" aria-labelledby="supportTitle">
       <h2 id="supportTitle">支持本站</h2>
-      <p>AI 独立制造所免费开放，无会员、无竞价排名。首页好物推荐与目录收录和搜索排序分开；如果某个推荐使用联盟链接，我们会在入口旁标明，符合条件的购买可能为本站带来佣金。</p>
+      <p>AI 独立制造所免费开放，无会员、无竞价排名。首页精选专题与目录收录和搜索排序分开；如果某个推荐使用联盟链接，我们会在入口旁标明，符合条件的购买可能为本站带来佣金。</p>
       <p>服务器、域名和日常维护都有成本。如果这个站帮到了你，欢迎自愿赞助。是否赞助不影响任何功能。</p>
       <div class="support-cards">
         <div class="support-card support-card--primary">
@@ -2455,7 +2455,7 @@ async function main() {
   // 2) 热门分类标签
   html = replaceBlock(html, "<!--SSG_QUICKTAGS_START-->", "<!--SSG_QUICKTAGS_END-->", quickTags);
   html = replaceBlock(html, "<!--SSG_AFFILIATES_START-->", "<!--SSG_AFFILIATES_END-->", renderAffiliates(affiliates, "zh"));
-  // 没有启用中的中文推广条目时，导航里的「好物推荐」锚点会变成死链
+  // 没有启用中的中文推广条目时，导航里的「精选专题」锚点会变成死链
   if (!html.includes('id="recommendations"')) {
     html = html.replace(/\s*<a href="#recommendations"[^>]*>[^<]*<\/a>/, "");
   }

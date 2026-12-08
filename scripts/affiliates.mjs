@@ -25,6 +25,7 @@ export function validateAffiliates(entries) {
     if (entry.tasks != null && (!Array.isArray(entry.tasks) || new Set(entry.tasks).size !== entry.tasks.length || entry.tasks.some((task) => task === "other" || !TASK_INTENTS.includes(task)))) throw new Error(`Affiliate ${entry.id}: invalid tasks`);
     httpsUrl(entry.officialUrl, "officialUrl", entry.id);
     if (entry.affiliateUrl != null) httpsUrl(entry.affiliateUrl, "affiliateUrl", entry.id);
+    if (entry.coverUrl != null) httpsUrl(entry.coverUrl, "coverUrl", entry.id);
   }
   return entries;
 }
@@ -40,12 +41,17 @@ export function renderAffiliates(entries, locale) {
   const hasAffiliate = picks.some((p) => p.affiliateUrl);
   const badge = en ? (hasAffiliate ? "Advertisement" : "Promoted picks") : (hasAffiliate ? "广告" : "推广专区");
 
+  const tones = ["tone-mint", "tone-blue", "tone-sand", "tone-rose", "tone-violet"];
   const card = (p) => {
     const url = p.affiliateUrl ? httpsUrl(p.affiliateUrl, "affiliateUrl", p.id) : httpsUrl(p.officialUrl, "officialUrl", p.id);
     const label = en ? (p.affiliateUrl ? "Affiliate link" : "Visit site") : (p.affiliateUrl ? "联盟链接" : "访问官网");
+    // 与 .project 同构：16/9 图位 + 首字母色块兜底 + 文字主体。
+    // 联盟没给封面 / 图挂了时色块仍在，网格不会参差；图片一律懒加载。
+    const tone = tones[[...p.id].reduce((n, c) => n + c.charCodeAt(0), 0) % tones.length];
+    const shot = `<span class="sponsor-shot ${tone}" aria-hidden="true"><span class="shot-fallback">${esc([...p.name].slice(0, 2).join(""))}</span>${p.coverUrl ? `<img src="${esc(httpsUrl(p.coverUrl, "coverUrl", p.id))}" alt="" loading="lazy" decoding="async">` : ""}</span>`;
     return `<article class="sponsorlink" data-tasks="${(p.tasks || []).join(" ")}" data-commission="${Boolean(p.affiliateUrl)}">
-        <span class="promotion-category">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
-        <a href="${esc(url)}" target="_blank" rel="${p.affiliateUrl ? "sponsored " : ""}noopener" aria-describedby="recommendationsTitle" data-umami-event="recommendation-click|${p.id}|${p.affiliateUrl ? "affiliate" : "official"}">${label} <span aria-hidden="true">↗</span></a>
+        ${shot}<div class="sponsor-body"><span class="promotion-category">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
+        <a href="${esc(url)}" target="_blank" rel="${p.affiliateUrl ? "sponsored " : ""}noopener" aria-describedby="recommendationsTitle" data-umami-event="recommendation-click|${p.id}|${p.affiliateUrl ? "affiliate" : "official"}">${label} <span aria-hidden="true">↗</span></a></div>
       </article>`;
   };
   const grid = (list, cls = "sponsorlinks") => `<div class="${cls}">${list.map(card).join("")}</div>`;
@@ -56,7 +62,7 @@ export function renderAffiliates(entries, locale) {
     </details>` : "";
 
   return `<section class="sponsor" id="recommendations" lang="${en ? "en" : "zh-CN"}" data-affiliate-locale="${locale}" aria-labelledby="recommendationsTitle">
-    <div class="section-heading"><div><h2 id="recommendationsTitle">${en ? "Tool picks" : "好物推荐"}</h2></div><span class="ad-badge">${badge}</span></div>
+    <div class="section-heading"><div><h2 id="recommendationsTitle">${en ? "Featured picks" : "精选专题"}</h2></div><span class="ad-badge">${badge}</span></div>
     ${grid(picks.slice(0, VISIBLE_PICKS))}
     ${more}
   </section>`;

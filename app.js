@@ -5,6 +5,16 @@ import { buildPanel, detectIntent, relatedScenes } from "./intent.js";
 import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup, shotUrl } from "./discover-ui.js";
 import { localTask, taskLabel, taskTerms, validTaskResult, mayTrackKeyword } from "./task-search.js";
 
+// 封面图挂了就移除 img，露出下面的首字母色块；否则浏览器会在左上角画破图图标。
+// 用捕获阶段监听（图片 error 不冒泡），并补一次已失败图片的扫描，覆盖脚本晚于图片加载的情况。
+document.addEventListener("error", (event) => {
+  const img = event.target;
+  if (img instanceof HTMLImageElement && img.closest(".sponsor-shot, .project-shot")) img.remove();
+}, true);
+for (const img of document.querySelectorAll(".sponsor-shot img, .project-shot img")) {
+  if (img.complete && img.naturalWidth === 0) img.remove();
+}
+
 const englishHome = /\/en\/(?:index\.html)?$/.test(location.pathname);
 // 用户在首页手动切过语言时，把选择写进 ?lang=，让当前英文界面可复制分享、刷新不回退。
 let explicitLang = null;

@@ -52,6 +52,17 @@ test("affiliate config rejects duplicates and unsafe link schemes", () => {
   assert.throws(() => validateAffiliates([item, item]), /unique/);
   assert.throws(() => validateAffiliates([{ ...item, affiliateUrl: "javascript:alert(1)" }]), /HTTPS/);
   assert.throws(() => validateAffiliates([{ ...item, officialUrl: "https://user:pass@example.test" }]), /credentials/);
+  assert.throws(() => validateAffiliates([{ ...item, coverUrl: "javascript:alert(1)" }]), /HTTPS/);
+});
+
+test("featured picks reuse the directory image slot with a letter fallback", () => {
+  const bare = renderAffiliates(validateAffiliates([item]), "zh");
+  assert.match(bare, /精选专题/);
+  assert.match(bare, /class="sponsor-shot tone-/);
+  assert.match(bare, /class="shot-fallback"/);
+  assert.doesNotMatch(bare, /<img/);
+  const withCover = renderAffiliates(validateAffiliates([{ ...item, coverUrl: "https://oss.cakegrowth.cn/public/a.webp" }]), "zh");
+  assert.match(withCover, /<img src="https:\/\/oss\.cakegrowth\.cn\/public\/a\.webp" alt="" loading="lazy"/);
 });
 
 test("official categories have local URLs, counts and translations", () => {

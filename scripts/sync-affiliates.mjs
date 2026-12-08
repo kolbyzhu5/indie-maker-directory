@@ -6,7 +6,7 @@
  *       POST /project/join/list 分页拿「我已合作的项目」（每个项目自带 linkList 推广短链）→
  *       合并写回 data/affiliates.json。
  * CI 的 cron 每 3 小时跑一次（.github/workflows/update-and-deploy.yml），不需要本机开机；
- * 首页「好物推荐」由 build.mjs 从 affiliates.json 渲染，有 affiliateUrl 的条目自动标「联盟链接」。
+ * 首页「精选专题」由 build.mjs 从 affiliates.json 渲染，有 affiliateUrl 的条目自动标「联盟链接」。
  *
  * 凭据优先级：
  *   CAKEGROWTH_TOKEN          accessToken（可选；避免 CI 境外 IP 登录触发验证码）
@@ -23,6 +23,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://api.cakegrowth.cn/v1';
+const OSS = 'https://oss.cakegrowth.cn/';
 const DATA = path.join(ROOT, 'data/affiliates.json');
 const OVERRIDES = path.join(ROOT, 'data/affiliate-overrides.json');
 const MAX_DESC = 58;
@@ -117,6 +118,10 @@ function normalize(p) {
   const name = String(prod.name || p.name || p.id || '').trim();
   const category = String(prod.categoryInfo?.[0]?.name || 'AI 工具').trim();
   const active = p.status === 1 && p.projectStatus === 1 && p.displayStatus === 'normal' && Boolean(affiliateUrl);
+  // 联盟 productInfo.cover 是 16:9 大图（实测 2732×1534 / 1671×941），
+  // 正好沿用首页 .project-shot 的 16/9 图位；缺图时由首字母色块兜底。
+  const coverPath = String(prod.cover || '').trim().replace(/^\/+/, '');
+  const coverUrl = coverPath ? httpsOnly(OSS + coverPath) : null;
   return {
     cakeId: String(p.id || ''),
     name,
@@ -124,6 +129,7 @@ function normalize(p) {
     description: clip(prod.summary) || `${name}的官方入口。`,
     officialUrl,
     affiliateUrl,
+    coverUrl,
     enabled: active,
   };
 }
@@ -180,6 +186,7 @@ async function main() {
         description: item.description,
         officialUrl: item.officialUrl,
         affiliateUrl: null,
+        coverUrl: item.coverUrl,
       };
       current.push(entry);
       byCakeId.set(item.cakeId, entry);
@@ -188,6 +195,7 @@ async function main() {
     for (const [k, v] of Object.entries(manual)) entry[k] = v;
     if (entry.affiliateUrl !== item.affiliateUrl) { entry.affiliateUrl = item.affiliateUrl; updated++; }
     if (!manual.officialUrl && entry.officialUrl !== item.officialUrl) { entry.officialUrl = item.officialUrl; updated++; }
+    if (!manual.coverUrl && (item.coverUrl || entry.coverUrl) && entry.coverUrl !== item.coverUrl) { entry.coverUrl = item.coverUrl; updated++; }
     const shouldEnable = manual.enabled ?? item.enabled;
     if (entry.enabled !== shouldEnable) { entry.enabled = shouldEnable; updated++; }
   }
