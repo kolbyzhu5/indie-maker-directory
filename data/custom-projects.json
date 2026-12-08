@@ -150,6 +150,16 @@
       "status": "online",
       "categories": ["效率工具", "免费工具"],
       "addedAt": "2026-11-30"
+    },
+    {
+      "name": "Excel 双表核对",
+      "url": "https://htmlpad.org/noone-excel-compare/",
+      "description": "给小店核对订单导出表与平台结算 CSV 的双表比对工具：粘贴含表头的两张表，选同一类编号列和金额列，按原字符匹配并保留前导零，标出缺项、重复编号与金额差，结果保留原表行号并可导出差异 CSV；每表最多 500 行，打开页面可直接加载合成样例，也提供离线 HTML 版。数据在本机浏览器处理、不上传，工具免费免登录；页面另有可选的 49 元双表代办，交付可编辑 XLSX，开工前邮件确认范围。作品使用 Codex 协助开发与测试",
+      "maker": "Noone Studio",
+      "city": "",
+      "status": "online",
+      "categories": ["文档办公", "效率工具"],
+      "addedAt": "2026-12-07"
     }
   ]
 }
