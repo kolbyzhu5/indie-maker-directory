@@ -26,6 +26,8 @@ import { renderAffiliates, validateAffiliates } from "./affiliates.mjs";
 import { renderHeaderNav } from "./nav-items.mjs";
 // slug 算法已抽到 scripts/slug-map.mjs 单一实现（抓图脚本也要用同一套）
 import { asciiSlug, hash8, buildSlugMap } from "./slug-map.mjs";
+// 封面图对外地址（默认走 jsDelivr 回源 GitHub，图片不进部署包）
+import { shotUrl } from "./shot-url.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = "https://indiemaker.cn";
@@ -284,7 +286,7 @@ function cardTemplate(project, slugMap, index = 0) {
     outbound: outboundAttrs("card", slug),
     catAttr: "data-i18n-cat",
     seed: index,
-    shot: slug && SHOTS[slug]?.f ? `/${SHOTS[slug].f}` : ""
+    shot: slug && SHOTS[slug]?.f ? shotUrl(SHOTS[slug].f) : ""
   });
 }
 
@@ -292,7 +294,7 @@ function cardTemplate(project, slugMap, index = 0) {
 // seed 用 id 的 hash 而不是下标 —— 同一个产品在分类第 1 页和第 3 页必须同色，
 // 否则翻页时字母块颜色会跳。
 function listCardMedia(project, slug) {
-  const shot = slug && SHOTS[slug]?.f ? `/${SHOTS[slug].f}` : "";
+  const shot = slug && SHOTS[slug]?.f ? shotUrl(SHOTS[slug].f) : "";
   return cardMediaMarkup(project.name, shot, parseInt(hash8(project.id).slice(-4), 16));
 }
 
@@ -443,7 +445,7 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
   const url = escapeHTML(project.url);
   // 详情页主图：有封面图就在主卡底部铺一张（卡内满宽、贴圆角），
   // 没有就整块不渲染 —— 不留空框，详情页版面不因缺图而塌一块。
-  const shot = slug && SHOTS[slug]?.f ? `/${SHOTS[slug].f}` : "";
+  const shot = slug && SHOTS[slug]?.f ? shotUrl(SHOTS[slug].f) : "";
   const categories = project.categories || [];
   const primaryCategory = categories[0] || "未分类";
   const catSlug = CATEGORY_SLUGS[primaryCategory] || "uncategorized";
@@ -3037,8 +3039,8 @@ ${sections}
     const dist = path.join(ROOT, "dist");
     await mkdir(dist, { recursive: true });
     // 先清英文深层页旧产物（targets 循环会重新写入；不清则产品移除后旧 slug 残留）
-    await rm(path.join(dist, "en", "p"), { recursive: true, force: true });
-    await rm(path.join(dist, "en", "c"), { recursive: true, force: true });
+    if (!KEEP_OLD) await rm(path.join(dist, "en", "p"), { recursive: true, force: true });
+    if (!KEEP_OLD) await rm(path.join(dist, "en", "c"), { recursive: true, force: true });
     // ⚠️ 必须复用同一个 postProcess，否则 dist/（EdgeOne 实际部署源）会与根目录产物不一致
     for (const [file, content] of targets) {
       const distFile = path.join(dist, file);
@@ -3061,7 +3063,7 @@ ${sections}
     await copyFile(path.join(ROOT, "detail.css"), path.join(dist, "detail.css"));
     // assets/ 目录（页面直接引用的图片，如微信赞赏码 wechat-reward.jpg）
     // 先清掉 dist/assets 里可能残留的旧文件（如已下线的 sponsor/ 占位 svg），再做全量同步
-    await rm(path.join(dist, "assets"), { recursive: true, force: true });
+    if (!KEEP_OLD) await rm(path.join(dist, "assets"), { recursive: true, force: true });
     await copyDir(path.join(ROOT, "assets"), path.join(dist, "assets")).catch(() => console.log("[build][warn] assets/ 不存在 → 未同步到 dist"));
     // 运行时静态资源（页面直接引用的 JS/CSS/图标，必须与根目录保持一致）
     // mps-beian.png = 公安备案官方徽标，全站页脚都引用，漏同步会让每个页脚都掉图
@@ -3079,8 +3081,8 @@ ${sections}
     await copyFile(path.join(ROOT, "edgeone.json"), path.join(dist, "edgeone.json")).catch(() => console.log("[build] edgeone.json 不存在，跳过"));
     // 详情页 / 分类页目录
     // 先清掉 dist 里的旧详情页/分类页，否则 copyDir 只做合并，陈旧孤儿页会一直留在部署目录
-    await rm(path.join(dist, "p"), { recursive: true, force: true });
-    await rm(path.join(dist, "c"), { recursive: true, force: true });
+    if (!KEEP_OLD) await rm(path.join(dist, "p"), { recursive: true, force: true });
+    if (!KEEP_OLD) await rm(path.join(dist, "c"), { recursive: true, force: true });
     await copyDir(path.join(ROOT, "p"), path.join(dist, "p"));
     await copyDir(path.join(ROOT, "c"), path.join(dist, "c"));
     // 场景长尾页目录（/topic/pdf.html 等）

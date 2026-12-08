@@ -31,6 +31,8 @@
 import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, cardMediaMarkup } from "../discover-ui.js";
 // hash8 与中文 build.mjs / app.js 同源，保证「同一产品在中英文页的色块 seed 完全相同」。
 import { hash8 } from "./slug-map.mjs";
+// 与中文站同源：封面图地址走 jsDelivr（图片不进部署包），保证中英文引用同一张图
+import { shotUrl } from "./shot-url.mjs";
 import { localeText } from "../i18n.js";
 import { renderAffiliates } from "./affiliates.mjs";
 import { NAV_ITEMS, renderHeaderNav } from "./nav-items.mjs";
@@ -951,7 +953,7 @@ function enCityOf(raw) {
 let SHOTS = {};
 
 function shotOf(slug) {
-  return slug && SHOTS[slug]?.f ? `/${SHOTS[slug].f}` : "";
+  return slug && SHOTS[slug]?.f ? shotUrl(SHOTS[slug].f) : "";
 }
 
 // seed 取 id 的 hash 末 4 位（不是数组下标）——与 build.mjs 的 listCardMedia 同一算法。
