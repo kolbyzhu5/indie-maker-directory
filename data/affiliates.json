@@ -1,19 +1,5 @@
 [
   {
-    "id": "pavo",
-    "enabled": true,
-    "locale": "zh",
-    "name": "Pavo",
-    "category": "影像创作",
-    "tasks": [
-      "image-edit",
-      "image-generate"
-    ],
-    "description": "生成、编辑图片和视频，适合需要制作视觉素材时使用。",
-    "officialUrl": "https://app.pavo-ai.cn/",
-    "affiliateUrl": null
-  },
-  {
     "id": "panda-resume",
     "enabled": true,
     "locale": "zh",
