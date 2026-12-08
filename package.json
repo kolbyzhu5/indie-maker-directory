@@ -20,7 +20,9 @@
     "github:weekly": "node scripts/github-hub/pipeline.mjs --mode=weekly --full-check",
     "github:fetch": "node scripts/github-hub/fetch.mjs",
     "github:render": "node scripts/github-hub/render.mjs",
-    "github:publish": "node scripts/github-hub/publish.mjs"
+    "github:publish": "node scripts/github-hub/publish.mjs",
+    "pages:mirror": "node scripts/pages-mirror.mjs",
+    "check:smoke": "node scripts/check-smoke.mjs"
   },
   "engines": {
     "node": ">=20"

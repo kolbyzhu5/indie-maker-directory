@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+// QA P3：把这次体检发现的「静默退化」变成离线门禁，跑在部署前的 Build 步骤末尾。
+// 只检查产物与配置，不依赖网络，因此不会因第三方抖动把整条发布标红。
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (file) => readFileSync(path.join(ROOT, file), "utf8");
+const pass = (msg) => console.log(`  ✓ ${msg}`);
+
+try {
+  // 1. 尾斜杠规范化规则：防止 edgeone.json 被误删或被 SPA fallback 通配替换。
+  const config = JSON.parse(read("edgeone.json"));
+  const redirects = config.redirects || [];
+  assert.ok(redirects.length <= 100, `redirects ${redirects.length} 条超过平台上限 100`);
+  const bySource = new Map(redirects.map((r) => [r.source, r.destination]));
+  for (const [source, destination] of [
+    ["/p/:slug/", "/p/:slug.html"], ["/c/:slug/", "/c/:slug.html"],
+    ["/topic/:slug/", "/topic/:slug.html"], ["/en/p/:slug/", "/en/p/:slug.html"],
+    ["/en/c/:slug/", "/en/c/:slug.html"], ["/en/topic/:slug/", "/en/topic/:slug.html"]
+  ]) assert.equal(bySource.get(source), destination, `缺少尾斜杠规则 ${source}`);
+  assert.ok(!(config.rewrites || []).some((r) => r.source === "/*"), "出现 SPA fallback 通配重写");
+  pass(`${redirects.length} 条重定向规则，6 条尾斜杠规范化齐全`);
+
+  // 2. 双语 404：源与部署产物都要带英文路径适配，且内容一致（build 生成物不能落后）。
+  const source404 = read("404.html");
+  const dist404 = read("dist/404.html");
+  assert.ok(source404.includes("const en404") && dist404.includes("const en404"), "404 缺少英文路径适配");
+  assert.equal(dist404, source404, "dist/404.html 与源 404.html 不一致，请跑 sync:dist");
+  pass("404 页英文路径适配在源码与产物中一致");
+
+  // 3. 关键入口与双语首页导航前缀。
+  for (const file of ["dist/index.html", "dist/en/index.html", "dist/404.html", "dist/i18n.js", "dist/app.js", "dist/styles.css"]) {
+    assert.ok(existsSync(path.join(ROOT, file)), `部署包缺少 ${file}`);
+  }
+  const enHome = read("dist/en/index.html");
+  for (const href of ['href="/c/"', 'href="/best/"', 'href="/topic/pdf.html"']) {
+    assert.ok(!enHome.includes(href), `英文首页出现中文导航 ${href}`);
+  }
+  pass("6 个关键入口存在，英文首页无中文导航");
+
+  // 4. 全站品牌图形唯一（check-nav 做全量逐页校验，这里守住入口）。
+  assert.ok(!source404.includes("brand-seal") && !read("dist/index.html").includes("brand-seal"), "仍残留旧 LOGO");
+  assert.ok(source404.includes('class="brand-mark"'), "404 页缺少统一 LOGO");
+  pass("品牌图形唯一");
+  console.log("[check:smoke] 全部通过");
+} catch (error) {
+  console.error(`::error::[check:smoke] ${error.message}`);
+  process.exit(1);
+}
