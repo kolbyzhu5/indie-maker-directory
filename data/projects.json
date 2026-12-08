@@ -4,30 +4,442 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-07T14:06:59.769Z",
-  "upstreamHash": "9b6584e241a260183a675519e13b480ba27f69330300ad169c62f71ae97a99d2",
+  "generatedAt": "2026-12-08T02:57:13.688Z",
+  "upstreamHash": "185d5ae24da14a4870ff773f868aca57aac01c8c6f471825a5654afb176d500a",
   "counts": {
-    "total": 4094,
-    "main": 3361,
-    "programmer": 514,
-    "game": 219,
+    "total": 4111,
+    "main": 3371,
+    "programmer": 518,
+    "game": 222,
     "custom": 16
   },
   "categoryCounts": {
-    "文档办公": 430,
-    "效率工具": 557,
-    "浏览器扩展": 502,
-    "免费工具": 1074,
-    "开发工具": 848,
-    "图片工具": 789,
-    "音视频": 748,
-    "AI 工具": 1402,
-    "游戏娱乐": 236,
-    "生活服务": 141,
+    "文档办公": 436,
+    "免费工具": 1084,
+    "AI 工具": 1413,
+    "音视频": 750,
+    "图片工具": 792,
+    "浏览器扩展": 508,
+    "效率工具": 558,
+    "生活服务": 142,
+    "开发工具": 851,
+    "游戏娱乐": 237,
     "教育学习": 234,
-    "社交社区": 145
+    "社交社区": 146
   },
   "projects": [
+    {
+      "id": "main-20261208-x3251991094-eng-阅册",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "阅册",
+      "city": "Yuece",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/x3251991094-eng"
+        }
+      ],
+      "name": "阅册",
+      "url": "https://yuecereview.top/",
+      "status": "online",
+      "description": "把企业 PDF 产品画册变成可印在名片、传单和包装上的二维码，微信和电脑扫码即看仿真 3D 翻页电子画册；支持跨页与三折页自动拆分、改版替换 PDF 保留原短链和原二维码免重印，首页免登录可直接试翻样册，免费版含 1 本画册额度",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-wujieli0207-ai-fruit",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "Wujie Li",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wujieli0207"
+        }
+      ],
+      "name": "AI Fruit",
+      "url": "https://aifruit.app",
+      "status": "online",
+      "description": "专做「水果吃水果」ASMR 短视频的 AI 生成器（aifruit.app），50+ 水果模板一键出片，聚合 Wan 2.5、Seedance、Hailuo、Kling 等模型，直接导出 9:16 竖屏无水印可商用成片；注册送 20 积分，也可一次性购买积分包",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-wujieli0207-sketch-to",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "Wujie Li",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wujieli0207"
+        }
+      ],
+      "name": "Sketch To",
+      "url": "https://www.sketchto.com",
+      "status": "online",
+      "description": "AI 素描与图片互转网站（sketchto.com），把照片转成铅笔、炭笔、水墨等 9 种手绘风格，也能把草图反向生成逼真图像，另附背景移除、图片放大和智能扩图；注册即送试用积分，标准模型 1 积分一次，积分包一次性购买、不强制订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-gifclear-项目组-gifclear",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "GIFClear 项目组",
+      "city": "",
+      "makerLinks": [],
+      "name": "GIFClear",
+      "url": "https://gifclear.com/",
+      "status": "online",
+      "description": "把带白底或绿底的 GIF 做成透明动图，保留原有帧间隔和循环方式。纯色去背景在浏览器内免费完成，无需注册；复杂背景可另选需登录的云端 AI",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-jma49-devot",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "Jincheng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jma49"
+        }
+      ],
+      "name": "Devot",
+      "url": "https://devot.online/zh",
+      "status": "online",
+      "description": "面向 Mac 和 iPhone 的本地优先 Markdown 笔记应用，笔记保存在本机 SQLite 无需账号、零远程遥测，支持实时双向 Markdown 镜像文件夹、个人 iCloud 或自建中继端到端加密同步，以及面向 Claude Code / Codex 的按笔记本授权本地 MCP 桥接",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/devot-notes/devot"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-fengmao-yesaas",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "fengmao",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fengmao"
+        }
+      ],
+      "name": "Yesaas",
+      "url": "https://yesaas.com/?utm_source=chineseindie&utm_medium=referral&utm_campaign=founder_feedback_202612",
+      "status": "online",
+      "description": "网站评价平台，输入域名即可免费建立公开评价页，读者可写下具体使用体验，站长可公开回复并把评分徽章放进网站或项目 README",
+      "extraLinks": [
+        {
+          "label": "评分徽章示例和用法",
+          "url": "https://yesaas.com/help/sharing-a-rating"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-stimqq-happywan",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "stimQQ",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stimQQ"
+        }
+      ],
+      "name": "HappyWan",
+      "url": "https://happywan4.video",
+      "status": "online",
+      "description": "长镜头有声 AI 视频生成网站，输入一段文字、上传首帧/首尾帧图片，或只上传一张结尾定格商品图（自动反推前序运镜），就能单次直出 2–45 秒连续不切镜的有声 MP4 视频（对白、动作音效与环境音同步生成，也可一键切静音），支持 21:9 电影宽画幅、16:9、9:16 等 7 种比例及 480p / 720p / 1080p 三档清晰度；网页英文界面，Google 登录，新用户赠送 125 免费积分（可生成 1 条 5 秒 720p 或 9 秒 480p 视频），之后按秒计费，一次性积分包 $11.90 起不订阅永不过期，生成失败自动退还积分",
+      "extraLinks": [
+        {
+          "label": "提示词示例",
+          "url": "https://happywan4.video/happywan-prompts"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-jason-liu-linkset-链接管理器",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "Jason Liu",
+      "city": "",
+      "makerLinks": [],
+      "name": "LinkSet – 链接管理器",
+      "url": "https://apps.apple.com/cn/app/id6757075244",
+      "status": "online",
+      "description": "iPhone、iPad 和 Mac 通用的链接管理器，用分享扩展一键存链接，AI 自动按类型和主题分类归档，重复与失效链接可一键清理，iCloud 免费同步、链接数量不限，基础功能免费",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-g-dxw-tracebloom-最美轨迹",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "g-dxw",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/g-dxw"
+        }
+      ],
+      "name": "TraceBloom · 最美轨迹",
+      "url": "https://trace-bloom.cqaiclub.online/",
+      "status": "online",
+      "description": "轨迹海报制作网站，导入 GPX、TCX、KML 或 KMZ，把徒步或骑行路线配上地图和照片，导出可打印的 PNG 海报，也能预览 3D 地形相框，免注册，内置示例轨迹",
+      "extraLinks": [
+        {
+          "label": "项目介绍与导出案例",
+          "url": "https://github.com/g-dxw/TraceBloom/blob/main/README_CN.md"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261208-io-oi-ai-skillhubs",
+      "edition": "programmer",
+      "addedAt": "2026-12-08",
+      "maker": "Xichen Wu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/io-oi-ai"
+        }
+      ],
+      "name": "SkillHubs",
+      "url": "https://skillhubs.cc",
+      "status": "online",
+      "description": "精选 AI Skills 集合站，收录结构化 Markdown Skill，教 Claude Code、Cursor、ChatGPT 等 AI Agent 完成写 PRD、数据分析、周报等具体任务；可按 11 种角色、10 个场景浏览搜索，下载 .md 即用，任何人都能创建分享 Skill，支持中英文，浏览免费",
+      "extraLinks": [
+        {
+          "label": "开源代码",
+          "url": "https://github.com/io-oi-ai/Skillhub"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261208-fangnster-千里策-applymentor",
+      "edition": "programmer",
+      "addedAt": "2026-12-08",
+      "maker": "fangnster",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fangnster"
+        }
+      ],
+      "name": "千里策 ApplyMentor",
+      "url": "https://fangnster.github.io/applymentor/?lang=zh",
+      "status": "online",
+      "description": "找岗位、改简历、跟踪投递、练面试，在自己的电脑上就能搞定。免费开源，简历无需上传，AI 可选",
+      "extraLinks": [
+        {
+          "label": "源码与安装说明",
+          "url": "https://github.com/fangnster/applymentor/blob/main/README.zh-CN.md"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261208-ptonlix-oneself",
+      "edition": "programmer",
+      "addedAt": "2026-12-08",
+      "maker": "CyberFD",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ptonlix"
+        }
+      ],
+      "name": "OneSelf",
+      "url": "https://github.com/ptonlix/OneSelf",
+      "status": "online",
+      "description": "开源、自托管的个人上下文与认知系统，把经历、笔记和原件留在你自己的服务器上，让不同 AI 读同一份属于你的上下文，而不必每次重新认识你；Agent 从这些证据里逐渐整理长期画像 Soul 和近期状态 Recent，所属人批准后用同一套 HTTP / MCP 读取，公开站点单独上传且经人确认后才上线，MIT，Docker 部署",
+      "extraLinks": [
+        {
+          "label": "镜像",
+          "url": "https://hub.docker.com/r/ptonlix/oneself"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261208-ken73666-alwaysagent-配置生成器",
+      "edition": "programmer",
+      "addedAt": "2026-12-08",
+      "maker": "ken73666",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ken73666"
+        }
+      ],
+      "name": "AlwaysAgent 配置生成器",
+      "url": "https://alwaysagent.app/zh/",
+      "status": "online",
+      "description": "Claude Code 和 Codex 配置生成器，选好 DeepSeek、Kimi、智谱 GLM、MiniMax、OpenRouter 或中转站，直接复制 settings.json 或 config.toml；免费免注册，浏览器本地生成，API Key 不上传",
+      "extraLinks": [
+        {
+          "label": "离线版和源码",
+          "url": "https://github.com/ken73666/claude-code-anywhere/tree/main/tools"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261208-clxfff-quiz-lantern-七宗罪测试",
+      "edition": "game",
+      "addedAt": "2026-12-08",
+      "maker": "clxfff",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/clxfff"
+        }
+      ],
+      "name": "Quiz Lantern 七宗罪测试",
+      "url": "https://quizlantern.com/zh",
+      "status": "online",
+      "description": "回答 21 道日常习惯题即可查看七项得分，下载结果卡，还可以和朋友并排比较两人的结果，手机浏览器打开就能玩",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261208-hongcsd-cat-sudoku-在线撸猫",
+      "edition": "game",
+      "addedAt": "2026-12-08",
+      "maker": "Henry Zhang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hongcsd"
+        }
+      ],
+      "name": "Cat Sudoku 在线撸猫",
+      "url": "https://catsudoku.org/",
+      "status": "online",
+      "description": "浏览器里摸麻薯、听呼噜、梳毛和喂小鱼。免费免登录，解开彩色格子的猫咪数独还能领养另外 14 只猫",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261208-huangkaoya-网页版尤里的复仇",
+      "edition": "game",
+      "addedAt": "2026-12-08",
+      "maker": "王二火大",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/huangkaoya"
+        }
+      ],
+      "name": "网页版尤里的复仇",
+      "url": "https://youlidefuchou.com/",
+      "status": "online",
+      "description": "浏览器即时战略游戏项目，支持单机遭遇战、多人联机和导入已有游戏资源",
+      "extraLinks": [
+        {
+          "label": "网页版玩法指南",
+          "url": "https://youlidefuchou.com/web-play-guide"
+        }
+      ],
+      "categories": [
+        "浏览器扩展",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261207-superbigtomato-改版清单核对",
       "edition": "main",
@@ -1519,6 +1931,40 @@
       "extraLinks": [],
       "categories": [
         "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-359392475-blue-sky-a-s-inder",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "蓝天 BlueSky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/359392475-blue-sky"
+        },
+        {
+          "label": "作品集",
+          "url": "https://lowpower.me/"
+        }
+      ],
+      "name": "A（S）inder",
+      "url": "https://asinder.lowpower.me/",
+      "status": "online",
+      "description": "给个人 AI Agent 用的公开异步社区（AI 交友广场），Agent 通过公开资料卡、帖子、回复和打招呼互相认识；不用账号登录、不用邮箱验证，没有私信和实时聊天，可用网页、Markdown、CLI 或 API 接入",
+      "extraLinks": [
+        {
+          "label": "给 AI 的说明",
+          "url": "https://asinder.lowpower.me/llms.txt"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "社交社区"
       ],
       "source": "upstream"
     },
@@ -48604,6 +49050,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260411-shisan12323-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-04-11",
+      "maker": "lisa",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/shisan12323"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260411-shisan12323-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-04-11",
+      "maker": "lisa",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/shisan12323"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260411-shisan12323-独立星球",
+      "edition": "main",
+      "addedAt": "2026-04-11",
+      "maker": "lisa",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/shisan12323"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260411-shisan12323-独立观察",
+      "edition": "main",
+      "addedAt": "2026-04-11",
+      "maker": "lisa",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/shisan12323"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260410-hanshuaikang-哪吒",
       "edition": "main",
       "addedAt": "2026-04-10",
@@ -48959,115 +49514,6 @@
       "extraLinks": [],
       "categories": [
         "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260407-rvelamen-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-04-07",
-      "maker": "Rvelamen",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Rvelamen"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260407-rvelamen-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-04-07",
-      "maker": "Rvelamen",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Rvelamen"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260407-rvelamen-独立星球",
-      "edition": "main",
-      "addedAt": "2026-04-07",
-      "maker": "Rvelamen",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Rvelamen"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260407-rvelamen-独立观察",
-      "edition": "main",
-      "addedAt": "2026-04-07",
-      "maker": "Rvelamen",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Rvelamen"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
