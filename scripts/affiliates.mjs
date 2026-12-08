@@ -30,40 +30,37 @@ export function validateAffiliates(entries) {
   return entries;
 }
 
-// 首屏只放一行（3 列），其余收进原生 details，不用轮播，也不需要 JS。
-// 小屏单列时 3 张卡约占 0.7 屏，不会把「最近收录」推到两屏之外。
-const VISIBLE_PICKS = 3;
-
 export function renderAffiliates(entries, locale) {
   const picks = entries.filter((entry) => entry.enabled && entry.locale === locale);
   if (!picks.length) return "";
   const en = locale === "en";
-  const hasAffiliate = picks.some((p) => p.affiliateUrl);
-  const badge = en ? (hasAffiliate ? "Advertisement" : "Promoted picks") : (hasAffiliate ? "广告" : "推广专区");
+  const tx = en
+    ? { title: "Featured picks", go: "Visit", prev: "Previous", next: "Next", pause: "Pause auto-scroll", play: "Start auto-scroll", slide: "of" }
+    : { title: "精选专题", go: "去看看", prev: "上一组", next: "下一组", pause: "暂停自动轮播", play: "开始自动轮播", slide: "/" };
 
   const tones = ["tone-mint", "tone-blue", "tone-sand", "tone-rose", "tone-violet"];
-  const card = (p) => {
+  const card = (p, i) => {
     const url = p.affiliateUrl ? httpsUrl(p.affiliateUrl, "affiliateUrl", p.id) : httpsUrl(p.officialUrl, "officialUrl", p.id);
-    const label = en ? (p.affiliateUrl ? "Affiliate link" : "Visit site") : (p.affiliateUrl ? "联盟链接" : "访问官网");
-    // 与 .project 同构：16/9 图位 + 首字母色块兜底 + 文字主体。
-    // 联盟没给封面 / 图挂了时色块仍在，网格不会参差；图片一律懒加载。
+    // 与 .project 同构：16/9 图位 + 首字母色块兜底 + 文字主体；入口文案与目录卡「去看看 ↗」一致。
+    // rel="sponsored" 保留：对用户不可见，只告诉搜索引擎这是推广链接，不传递权重。
     const tone = tones[[...p.id].reduce((n, c) => n + c.charCodeAt(0), 0) % tones.length];
     const shot = `<span class="sponsor-shot ${tone}" aria-hidden="true"><span class="shot-fallback">${esc([...p.name].slice(0, 2).join(""))}</span>${p.coverUrl ? `<img src="${esc(httpsUrl(p.coverUrl, "coverUrl", p.id))}" alt="" loading="lazy" decoding="async">` : ""}</span>`;
-    return `<article class="sponsorlink" data-tasks="${(p.tasks || []).join(" ")}" data-commission="${Boolean(p.affiliateUrl)}">
+    return `<article class="sponsorlink" aria-roledescription="slide" aria-label="${i + 1} ${tx.slide} ${picks.length}" data-tasks="${(p.tasks || []).join(" ")}" data-commission="${Boolean(p.affiliateUrl)}">
         ${shot}<div class="sponsor-body"><span class="promotion-category">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
-        <a href="${esc(url)}" target="_blank" rel="${p.affiliateUrl ? "sponsored " : ""}noopener" aria-describedby="recommendationsTitle" data-umami-event="recommendation-click|${p.id}|${p.affiliateUrl ? "affiliate" : "official"}">${label} <span aria-hidden="true">↗</span></a></div>
+        <a href="${esc(url)}" target="_blank" rel="${p.affiliateUrl ? "sponsored " : ""}noopener" aria-describedby="recommendationsTitle" data-umami-event="recommendation-click|${p.id}|${p.affiliateUrl ? "affiliate" : "official"}">${tx.go} <span aria-hidden="true">↗</span></a></div>
       </article>`;
   };
-  const grid = (list, cls = "sponsorlinks") => `<div class="${cls}">${list.map(card).join("")}</div>`;
-  // 原生 details：键盘可达、无 JS、无自动动效；展开是读者主动行为，不算广告打扰。
-  const more = picks.length > VISIBLE_PICKS ? `<details class="sponsor-more">
-      <summary><span class="more-label">${en ? `Show all ${picks.length} picks` : `查看全部 ${picks.length} 个推荐`}</span><span class="less-label">${en ? "Show fewer" : "收起推荐"}</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      ${grid(picks.slice(VISIBLE_PICKS), "sponsorlinks sponsorlinks-rest")}
-    </details>` : "";
+  const icon = (d) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  // 控件默认 hidden：没有 JS 时轨道仍可横向滑动 / 键盘 Tab 逐张到达，不会出现点了没反应的按钮。
+  const controls = picks.length > 1 ? `<div class="featured-controls" hidden>
+      <span class="featured-count" aria-hidden="true"></span>
+      <button type="button" class="featured-btn featured-toggle" aria-label="${tx.pause}" data-pause-label="${tx.pause}" data-play-label="${tx.play}">${icon("M9 6v12M15 6v12")}${icon("M8 5.5v13l10.5-6.5z")}</button>
+      <button type="button" class="featured-btn featured-prev" aria-label="${tx.prev}" aria-controls="featuredTrack">${icon("m15 6-6 6 6 6")}</button>
+      <button type="button" class="featured-btn featured-next" aria-label="${tx.next}" aria-controls="featuredTrack">${icon("m9 6 6 6-6 6")}</button>
+    </div>` : "";
 
-  return `<section class="sponsor" id="recommendations" lang="${en ? "en" : "zh-CN"}" data-affiliate-locale="${locale}" aria-labelledby="recommendationsTitle">
-    <div class="section-heading"><div><h2 id="recommendationsTitle">${en ? "Featured picks" : "精选专题"}</h2></div><span class="ad-badge">${badge}</span></div>
-    ${grid(picks.slice(0, VISIBLE_PICKS))}
-    ${more}
+  return `<section class="sponsor featured" id="recommendations" lang="${en ? "en" : "zh-CN"}" data-affiliate-locale="${locale}" aria-roledescription="carousel" aria-labelledby="recommendationsTitle">
+    <div class="section-heading"><div><h2 id="recommendationsTitle">${tx.title}</h2></div>${controls}</div>
+    <div class="featured-track" id="featuredTrack" aria-live="off">${picks.map(card).join("")}</div>
   </section>`;
 }

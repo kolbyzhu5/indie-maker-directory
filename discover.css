@@ -591,17 +591,38 @@ html[lang="en"] .discover-home h1 .h1-main {
 }
 .discover-home .more:hover { background: var(--pale); }
 
-/* ── 推广专区（精选专题）─────────────────────────────────────────────
-   与 .project 用同一套白卡 / 细线 / 14px 圆角 / 3 列栅格，
-   不再用独立绿底大容器；默认 6 条，其余收进原生 details。
-   视觉重点：让「最近收录」回到首屏附近，推广不抢目录的阅读节奏。 */
+/* ── 推广专区（精选专题）· 轮播 ──────────────────────────────────────
+   卡片与 .project 同构（白卡 / 1px 线 / 圆角 14 / 16:9 封面）。
+   轨道是原生横向 scroll-snap：无 JS 也能滑、能 Tab；JS 只负责自动翻页、
+   左右按钮、暂停与随机起点。悬停 / 聚焦 / 标签页不可见 / 减少动态效果时不自动翻。 */
 .discover-home .sponsor { background: none; border: 0; border-radius: 0; padding: 0; margin-bottom: 38px; }
 .discover-home .sponsor .section-heading { align-items: center; margin-bottom: 14px; }
-.discover-home .ad-badge {
-  align-self: center; color: var(--muted); border: 1px solid var(--line); border-radius: 6px;
-  padding: 3px 9px; font-size: 11.5px; font-weight: 700; background: #fff; white-space: nowrap;
+.discover-home .featured-controls { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.discover-home .featured-controls[hidden] { display: none; }
+.discover-home .featured-count {
+  min-width: 64px; margin-right: 4px; text-align: right; color: var(--muted);
+  font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .02em;
 }
-.discover-home .sponsorlinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.discover-home .featured-btn {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid #bacec0; border-radius: 10px; background: #fff; color: var(--action); cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.discover-home .featured-btn:hover { background: var(--pale); border-color: #9db9a9; }
+.discover-home .featured-btn:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.discover-home .featured-btn .icon { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.discover-home .featured-toggle .icon:last-child { display: none; fill: currentColor; stroke: none; }
+.discover-home .featured.is-paused .featured-toggle .icon:first-child { display: none; }
+.discover-home .featured.is-paused .featured-toggle .icon:last-child { display: block; }
+.discover-home .featured-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 3); gap: 12px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  /* 给卡片 hover 上浮 2px 和焦点框留位置，避免被滚动容器裁掉 */
+  padding: 4px 2px 6px; margin: -4px -2px -6px; scrollbar-width: none;
+}
+.discover-home .featured-track::-webkit-scrollbar { display: none; }
+.discover-home .featured-track:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.discover-home .featured-track > .sponsorlink { scroll-snap-align: start; }
 .discover-home .sponsorlink {
   min-width: 0; display: flex; flex-direction: column;
   background: #fff; border: 1px solid var(--line); border-radius: 14px;
@@ -617,7 +638,7 @@ html[lang="en"] .discover-home h1 .h1-main {
   font-size: 16px; line-height: 1.3; letter-spacing: -.025em; overflow-wrap: anywhere; color: var(--ink);
 }
 .discover-home .sponsorlink p {
-  font-size: 13px; line-height: 1.55; color: #40564d;
+  font-size: 13px; line-height: 1.55; color: #40564d; min-height: 40px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden; overflow-wrap: anywhere;
 }
@@ -629,22 +650,6 @@ html[lang="en"] .discover-home h1 .h1-main {
 .discover-home .sponsorlink a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .discover-home .sponsorlink a:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 
-/* 折叠入口：真实 summary 控件，键盘与读屏可用，不依赖 JS、不自动轮播 */
-.discover-home .sponsor-more { margin-top: 12px; }
-.discover-home .sponsor-more summary {
-  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
-  min-height: 42px; padding: 0 15px; border: 1px solid #bacec0; background: #fff;
-  border-radius: 9px; font-weight: 700; color: var(--action); font-size: 13px;
-}
-.discover-home .sponsor-more summary::-webkit-details-marker { display: none; }
-.discover-home .sponsor-more summary:hover { background: var(--pale); }
-.discover-home .sponsor-more summary:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-.discover-home .sponsor-more summary .icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .18s ease; }
-.discover-home .sponsor-more[open] summary .icon { transform: rotate(180deg); }
-.discover-home .sponsor-more .less-label { display: none; }
-.discover-home .sponsor-more[open] .less-label { display: inline; }
-.discover-home .sponsor-more[open] .more-label { display: none; }
-.discover-home .sponsorlinks-rest { margin-top: 12px; }
 /* 任务搜索结果里注入的窄栏推广卡：保持文字卡节奏，不放大图 */
 .discover-home .task-cards .sponsor-shot { display: none; }
 .discover-home .task-cards .sponsor-body { gap: 6px; padding: 11px 13px; }
@@ -749,7 +754,7 @@ html[lang="en"] .discover-home h1 .h1-main {
 
 @media (max-width: 900px) {
   .discover-home .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .discover-home .sponsorlinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .discover-home .featured-track { grid-auto-columns: calc((100% - 12px) / 2); }
   .discover-home .task-promotion { grid-template-columns: minmax(0, 1fr); }
   /* 760～900 之间两栏会把搜索框挤到放不下，提前改为上下堆叠 */
   .discover-home .hero { grid-template-columns: minmax(0, 1fr); gap: 23px; padding: 34px 0 30px; }
@@ -817,7 +822,9 @@ html[lang="en"] .discover-home h1 .h1-main {
 
 @media (max-width: 560px) {
   .discover-home .projects { grid-template-columns: 1fr; }
-  .discover-home .sponsorlinks { grid-template-columns: 1fr; }
+  .discover-home .featured-track { grid-auto-columns: 84%; }
+  .discover-home .sponsor .section-heading { flex-direction: row; align-items: center; }
+  .discover-home .featured-count { display: none; }
   .discover-home .search-kbd { display: none; }
 }
 

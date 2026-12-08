@@ -15,6 +15,79 @@ for (const img of document.querySelectorAll(".sponsor-shot img, .project-shot im
   if (img.complete && img.naturalWidth === 0) img.remove();
 }
 
+// ── 精选专题轮播 ────────────────────────────────────────────────────────
+// 渐进增强：服务端渲染的是可横滑的 scroll-snap 轨道；这里只加自动翻页、左右按钮、
+// 暂停键和随机起点（让每次访问看到的不总是前三张）。
+// 自动翻页在这些情况下停：悬停、键盘焦点在区内、标签页不可见、区块不在视口、
+// 系统开启「减少动态效果」、用户按了暂停。手动操作后重新计时，不和用户抢。
+function initFeaturedCarousel() {
+  const root = document.querySelector("#recommendations.featured");
+  const track = root?.querySelector(".featured-track");
+  const cards = track ? [...track.children] : [];
+  if (!root || cards.length < 2) return;
+  const controls = root.querySelector(".featured-controls");
+  const toggle = root.querySelector(".featured-toggle");
+  const count = root.querySelector(".featured-count");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const INTERVAL = 5000;
+  let timer = 0;
+  let userPaused = reduce.matches;
+  let hovering = false;
+  let focused = false;
+  let visible = false;
+
+  const step = () => (cards[1].offsetLeft - cards[0].offsetLeft) || cards[0].offsetWidth || 1;
+  const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+  const maxIndex = () => Math.max(0, cards.length - perView());
+  const current = () => Math.min(maxIndex(), Math.round(track.scrollLeft / step()));
+  const goTo = (index, smooth = true) => {
+    track.scrollTo({ left: index * step(), behavior: smooth && !reduce.matches ? "smooth" : "auto" });
+  };
+  const next = () => { const i = current(); goTo(i >= maxIndex() ? 0 : Math.min(i + perView(), maxIndex())); };
+  const prev = () => { const i = current(); goTo(i <= 0 ? maxIndex() : Math.max(i - perView(), 0)); };
+
+  const render = () => {
+    const i = current();
+    const last = Math.min(i + perView(), cards.length);
+    count.textContent = perView() > 1 ? `${i + 1}–${last} / ${cards.length}` : `${i + 1} / ${cards.length}`;
+    const paused = userPaused;
+    root.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-label", paused ? toggle.dataset.playLabel : toggle.dataset.pauseLabel);
+    // 自动轮播时不播报，避免读屏器每 5 秒被打断；停下来后翻页才播报。
+    track.setAttribute("aria-live", running() ? "off" : "polite");
+  };
+  const running = () => !userPaused && !hovering && !focused && visible && !document.hidden;
+  const schedule = () => {
+    clearTimeout(timer);
+    if (running()) timer = setTimeout(() => { next(); schedule(); }, INTERVAL);
+    render();
+  };
+
+  controls.hidden = false;
+  root.querySelector(".featured-next").addEventListener("click", () => { next(); schedule(); });
+  root.querySelector(".featured-prev").addEventListener("click", () => { prev(); schedule(); });
+  toggle.addEventListener("click", () => { userPaused = !userPaused; schedule(); });
+  root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; schedule(); } });
+  root.addEventListener("pointerleave", () => { hovering = false; schedule(); });
+  // 只有键盘焦点才暂停（:focus-visible）；鼠标点完箭头按钮不该让轮播永久停住。
+  root.addEventListener("focusin", (e) => { focused = e.target.matches(":focus-visible"); schedule(); });
+  root.addEventListener("focusout", (e) => { if (!root.contains(e.relatedTarget)) { focused = false; schedule(); } });
+  // 触摸 / 触控板横滑也算手动操作：重新计时，不在手指刚松开时就被拽走。
+  ["pointerdown", "wheel", "touchstart"].forEach((type) => track.addEventListener(type, schedule, { passive: true }));
+  let raf = 0;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }, { passive: true });
+  document.addEventListener("visibilitychange", schedule);
+  reduce.addEventListener?.("change", () => { if (reduce.matches) userPaused = true; schedule(); });
+  window.addEventListener("resize", schedule);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.35 }).observe(track);
+
+  // 随机起点：按整组对齐，每次访问看到不同的一组；只滚动轨道本身，不影响页面滚动位置。
+  const groups = Math.floor(maxIndex() / perView()) + 1;
+  goTo(Math.min(maxIndex(), Math.floor(Math.random() * groups) * perView()), false);
+  schedule();
+}
+initFeaturedCarousel();
+
 const englishHome = /\/en\/(?:index\.html)?$/.test(location.pathname);
 // 用户在首页手动切过语言时，把选择写进 ?lang=，让当前英文界面可复制分享、刷新不回退。
 let explicitLang = null;

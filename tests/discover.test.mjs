@@ -26,26 +26,30 @@ test("recommendations distinguish official and commissioned links and escape tex
   assert.match(official, /recommendation-click\|sample\|official/);
   assert.doesNotMatch(official, /\bsponsored\b/);
   const commissioned = renderAffiliates(validateAffiliates([{ ...item, affiliateUrl: "https://example.test/?id=abc&market=zh" }]), "zh");
-  assert.match(commissioned, /class="ad-badge">广告/);
+  assert.doesNotMatch(commissioned, /ad-badge|广告|联盟链接/);
+  assert.match(commissioned, />去看看 <span aria-hidden="true">↗/);
   assert.doesNotMatch(commissioned, /佣金/);
   assert.match(commissioned, /id=abc&amp;market=zh/);
   assert.match(commissioned, /rel="sponsored noopener"/);
   assert.match(commissioned, /recommendation-click\|sample\|affiliate/);
   assert.equal(renderAffiliates([{ ...item, enabled: false }], "zh"), "");
-  assert.match(renderAffiliates([{ ...item, locale: "en", affiliateUrl: "https://example.test/" }], "en"), /Advertisement/);
+  assert.doesNotMatch(renderAffiliates([{ ...item, locale: "en", affiliateUrl: "https://example.test/" }], "en"), /Advertisement|Affiliate link/);
 });
 
-test("long recommendation lists collapse but stay reachable", () => {
+test("featured picks render every card in one carousel track with progressive controls", () => {
   const many = Array.from({ length: 8 }, (_, i) => ({ ...item, id: `sample-${i}` }));
   const html = renderAffiliates(validateAffiliates(many), "zh");
   assert.equal((html.match(/class="sponsorlink"/g) || []).length, 8);
-  assert.equal((html.match(/class="sponsorlinks"/g) || []).length, 1);
-  assert.equal(html.split("sponsorlinks-rest")[0].match(/class="sponsorlink"/g).length, 3);
-  assert.match(html, /<details class="sponsor-more">/);
-  assert.match(html, /class="sponsorlinks sponsorlinks-rest"/);
-  assert.match(html, /查看全部 8 个推荐/);
-  const short = renderAffiliates(validateAffiliates(many.slice(0, 3)), "zh");
-  assert.doesNotMatch(short, /sponsor-more/);
+  assert.equal((html.match(/class="featured-track"/g) || []).length, 1);
+  assert.match(html, /aria-roledescription="carousel"/);
+  assert.match(html, /aria-roledescription="slide" aria-label="1 \/ 8"/);
+  // 控件默认隐藏，由脚本启用；暂停 / 上一组 / 下一组都是真实按钮
+  assert.match(html, /class="featured-controls" hidden/);
+  assert.match(html, /<button type="button" class="featured-btn featured-toggle" aria-label="暂停自动轮播"/);
+  assert.match(html, /aria-label="上一组" aria-controls="featuredTrack"/);
+  assert.match(html, /aria-label="下一组" aria-controls="featuredTrack"/);
+  assert.doesNotMatch(html, /<details|sponsor-more/);
+  assert.doesNotMatch(renderAffiliates(validateAffiliates(many.slice(0, 1)), "zh"), /featured-controls/);
 });
 
 test("affiliate config rejects duplicates and unsafe link schemes", () => {
