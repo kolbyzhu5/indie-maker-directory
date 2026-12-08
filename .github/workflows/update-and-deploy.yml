@@ -113,6 +113,31 @@ jobs:
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # ── 新产品封面图：增量抓取 ─────────────────────────────────────────
+      # 此前完全缺失这一步：sync 拿到新产品后，build 读 data/shots.json 找不到对应 slug，
+      # 卡片就永久退回首字母色块，直到有人手动跑脚本。日均新增 23.5 个（峰值 42）。
+      #
+      # 只抓 og:image（纯 HTTP，不开浏览器）：实测新产品命中率约 97%，
+      # 老站才低到 12%（死站或压根没有 og 标签）。
+      # Playwright 截屏兜底【不】放进 CI —— 4071 个站要跑 3 小时且需要 Chrome。
+      #
+      # limit=200 = 按收录时间倒序取最新 200 个，再跳过已有图的；
+      # 恰好覆盖约 8 天积压。即使某轮失败，下轮窗口滚动也会自愈。
+      #
+      # 必须放在 Build 之前：build 要读更新后的 data/shots.json 才能把图写进页面。
+      #
+      # 两步都挂 continue-on-error：抓图是增强层，绝不能因为依赖装不上或某个站超时，
+      # 就把当天的数据同步和部署一起拖垮（站点用旧索引继续跑，只是新卡片暂时是色块）。
+      - name: Install deps for shot fetching
+        if: steps.gate.outputs.needs_sync == 'true'
+        continue-on-error: true
+        run: npm ci --omit=dev
+
+      - name: Fetch cover shots for newly added products
+        if: steps.gate.outputs.needs_sync == 'true'
+        continue-on-error: true
+        run: node scripts/fetch-shots.mjs --limit=200 --concurrency=12
+
       - name: Build static site (SSG)
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         run: |
