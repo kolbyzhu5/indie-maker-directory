@@ -244,26 +244,38 @@ jobs:
           EDGE_PACKAGE="$(mktemp -d "$RUNNER_TEMP/indiemaker-edge.XXXXXX")"
           cp -R dist/. "$EDGE_PACKAGE/"
           cp -R edge-functions "$EDGE_PACKAGE/"
-          cp package.json "$EDGE_PACKAGE/"
+          # ⚠️ 不要直接 `cp package.json`。
+          # 仓库的 package.json 带 `dependencies: { "sharp": "^0.35.6" }`（抓封面图用），
+          # 平台看到 dependencies 就会去安装，sharp 是原生模块、跨平台预编译包装不上，
+          # 于是 CreatePagesDeployment 在 Processing 阶段直接 `Deployment failed`。
+          #
+          # 实测（同一个项目、同一个 CLI、同一个 dist）：
+          #   dist + edge-functions + 完整 package.json → 失败（preview 也失败）
+          #   dist + edge-functions（无 package.json）  → 成功
+          #   dist + edge-functions + 精简 package.json → 成功（见下方）
+          # 2026-12-08 事故的真因就是这一行，不是部署包体积：那次包只有 195M 也照样失败。
+          #
+          # 但也不能完全没有 package.json：edge-functions 是 ESM（用 import），
+          # 需要 "type": "module" 才能被正确解析。所以只带元信息。
+          node -e 'const p=require("./package.json");require("fs").writeFileSync(process.argv[1],JSON.stringify({name:p.name,version:p.version,private:true,type:p.type},null,2))' "$EDGE_PACKAGE/package.json"
           test -f "$EDGE_PACKAGE/edge-functions/api/task-search.js"
           test -f "$EDGE_PACKAGE/task-search.js"
           # ── 部署包体积门禁 ─────────────────────────────────────────────
-          # EdgeOne Pages 生产环境对部署包体积有实际上限：实测 195M 稳定成功，
-          # 244M 连续 3 次 `Deployment failed with status: Failed`（同一个 244M 包
-          # 发到 preview 环境却能成功，所以不是包内容问题）。官方配额页只写了
-          # 单文件 25MB / 单项目 20000 文件 / 总存储 5GB，没有这一条，只能靠实测。
-          # 2026-12-08 事故：PR #3 把 2555 张封面图（49M）放进部署包，包从 195M
-          # 顶到 244M，构建全绿、部署全红，线上 5 个栏目页 404 一直没修上。
-          # 现在图片走 jsDelivr 不进包；这条门禁负责在包再长回去时提前叫停，
-          # 免得白跑几分钟才在最后一步失败。
+          # 注意：体积【不是】2026-12-08 那次部署失败的真因（真因是上面那行
+          # `cp package.json`，那次包只有 195M 也照样失败）。这条门禁是独立的
+          # 成本/风险护栏：包越大，上传与 Processing 越慢，越容易踩平台的隐性上限。
+          # 官方配额页只写了单文件 25MB / 单项目 20000 文件 / 总存储 5GB，
+          # 没有单次部署体积这一条；244M 的包在 preview 曾成功过，所以这里
+          # 按 200MB 卡的是一个保守的工程阈值，不是平台明文限制。
+          # 主站现在不含封面图（走 jsDelivr，见 scripts/shot-url.mjs），约 194M。
           if [ -d "$EDGE_PACKAGE/shots" ]; then
             echo "::error::部署包里出现了 shots/（封面图不应随站点部署，见 scripts/shot-url.mjs）"
             exit 1
           fi
           PKG_MB=$(du -sm "$EDGE_PACKAGE" | cut -f1)
-          echo "部署包体积：${PKG_MB} MB（上限按 200 MB 卡，实测 195M 过、244M 失败）"
+          echo "部署包体积：${PKG_MB} MB（保守阈值 200 MB）"
           if [ "$PKG_MB" -ge 200 ]; then
-            echo "::error::部署包 ${PKG_MB} MB 已接近/超过 EdgeOne 生产环境可接受上限，部署必然失败"
+            echo "::error::部署包 ${PKG_MB} MB 已超过保守阈值 200 MB，请先排查是什么变大了"
             exit 1
           fi
           edgeone makers deploy "$EDGE_PACKAGE" -n indie-maker-directory --json 2>&1 \
