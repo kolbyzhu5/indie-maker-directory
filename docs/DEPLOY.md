@@ -113,6 +113,29 @@ dig +short www.indiemaker.cn A
 > # 然后用 edgeone-pages deploy_folder 重新部署
 > ```
 
+### 5.1 目录型 URL（尾斜杠）不需要 rewrites
+
+线上曾经出现 `/c/`、`/best/`、`/github/` 全部 404，一度以为是 EdgeOne 不把
+`/c/` 映射到 `c/index.html`，于是在 `edgeone.json` 里加了 8 条
+`{ "source": "/c/", "destination": "/c/index.html" }` 精确重写。**这个判断是错的，
+而且这 8 条配置会让部署直接失败**（EdgeOne 返回 `Deployment failed with status: Failed`，
+upload 成功但 CreatePagesDeployment 处理阶段报错，CI 里表现为 `exit code 1`）。
+
+两件事分别验证过：
+
+1. **EdgeOne Pages 本来就支持目录索引**。旧版本（`edgeone.json` 里没有任何 rewrites）
+   线上 `/weekly/` 返回 200，且返回的是真正的周报归档页（`<title>全网独立开发者及OPC周报归档</title>`），
+   不是首页副本。所以只要有 `weekly/index.html` 这个文件，`/weekly/` 就能命中。
+2. **404 的真实原因是文件不在产物里**。`c/`、`best/`、`en/c/`、`en/best/` 由
+   `scripts/build-nav-pages.mjs` 生成、`github/` 由 `scripts/github-hub/render.mjs` 生成，
+   这些目录都被 `.gitignore` 排除（纯生成物不入库），一旦 CI 里对应步骤没跑，
+   产物就缺这些 `index.html`，部署上去就是 404。
+
+结论：**不要往 `edgeone.json` 加目录 rewrites**。修复方向永远是让产物里有那个文件。
+CI 的 Build 步骤末尾现在有逐文件的存在性门禁（`c/index.html`、`best/index.html`、
+`en/c/index.html`、`en/best/index.html`、`github/index.html`），缺一个就红，
+不会再出现「数量门禁全绿但上线 404」。
+
 ---
 
 ## 6. 绑定自定义域名
