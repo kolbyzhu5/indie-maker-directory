@@ -23,10 +23,17 @@
  *
  * ── 实现约定 ────────────────────────────────────────────
  * - 复用与中文页完全相同的 CSS 类（styles.css / detail.css），视觉保持一致
- * - 英文页**不加载** app.js / i18n.js（它们是静态英文，避免 JS 把界面切回中文）
+ * - 英文首页复用 Discover 的搜索运行时并固定英文；英文内页保持纯静态。
  * - hreflang 三向声明：en(自指) / zh-CN(中文对应页) / x-default(中文页)
  * - 分组与产品清单由 build.mjs 解析后传入，保证中英两版内容完全一致
  */
+
+import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, cardMediaMarkup } from "../discover-ui.js";
+// hash8 与中文 build.mjs / app.js 同源，保证「同一产品在中英文页的色块 seed 完全相同」。
+import { hash8 } from "./slug-map.mjs";
+import { localeText } from "../i18n.js";
+import { renderAffiliates } from "./affiliates.mjs";
+import { renderHeaderNav } from "./nav-items.mjs";
 
 // ── 分类名中 → 英（与 i18n.js 的 CATEGORY_I18N 保持一致）──
 export const EN_CATEGORY = {
@@ -286,7 +293,7 @@ export const EN_HOME = {
 // 页面外壳
 // ═══════════════════════════════════════════════════════════
 
-function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, zhUrl, jsonLd = [], body, footer }) {
+function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, zhUrl, jsonLd = [], body, footer, discoverHome = null, mainClass = "detail-main" }) {
   const ldTags = [...jsonLd, organizationLd].map((s) => `<script type="application/ld+json">${s}</script>`).join("\n  ");
   return `<!DOCTYPE html>
 <html lang="en">
@@ -311,15 +318,13 @@ function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, z
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/detail.css">
+  ${discoverHome ? `<link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/discover.css">` : `  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/detail.css">`}
   ${ldTags}
   ${umamiScript}
 </head>
-<body>
+${discoverHome ? discoverHome(footer) : `<body>
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/en/" aria-label="${BRAND_EN_FULL} — English home">
@@ -328,14 +333,9 @@ function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, z
            ——英文品牌名必须短，否则在 390px 下会文本溢出（实测踩过）。 -->
       <span><strong>${BRAND_EN}</strong><small>${BRAND_EN_FULL} · indie developer & OPC directory</small></span>
     </a>
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="/en/">Directory</a>
-      <a href="/en/best-ai-tools.html">AI Tools</a>
-      <a href="/en/local-first.html">Local-first tools</a>
-      <a href="${zhUrl}" hreflang="zh-CN" lang="zh-CN">中文</a>
-    </nav>
+    ${renderHeaderNav("en", "/en/", zhUrl)}
   </header>
-  <main class="detail-main">
+  <main class="${mainClass}">
 ${body}
   </main>
   ${footer ?? `<footer class="detail-footer">
@@ -343,7 +343,7 @@ ${body}
     <p class="footer-support"><a href="/en/about.html#support"><span class="support-heart" aria-hidden="true">♥</span> Support this site</a></p>
     <p class="footer-links"><a href="/en/">Home</a> · <a href="/en/local-first.html">Local-first tools</a> · <a href="/en/indie-report.html">Data report</a> · <a href="/en/about.html">About</a> · <a href="${siteUrl}/privacy.html" hreflang="zh-CN" lang="zh-CN">Privacy Policy</a> · <a href="${siteUrl}/contact.html" hreflang="zh-CN" lang="zh-CN">Contact</a> · <a href="mailto:kolbyzhu5@gmail.com">Feedback</a></p>
   </footer>`}
-</body>
+</body>`}
 </html>
 `;
 }
@@ -391,6 +391,63 @@ const faqLD = (faq) =>
     mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }))
   });
 
+// Reuse the Discover markup for both indexable homes. Keep the English shell,
+// metadata and editorial material independent from the browser's locale decision.
+function renderDiscoverEnglish(ctx, footer) {
+  const { homeTemplate, projects, descEnMap, slugMap, categoryCounts, categorySlugs, generatedAt, affiliates } = ctx;
+  const active = projects.filter((p) => p.status === "online" || p.status === "developing");
+  const homes = active.slice(0, FIRST_PAGE).map((p, i) => {
+    const slug = slugMap.get(p.id);
+    const label = { main: "Main edition", programmer: "Programmer edition", game: "Indie games" }[p.edition] || "Main edition";
+    const desc = descEnMap?.[p.id]?.descEn || p.description;
+    return projectCardMarkup({
+      href: `/en/p/${slug}.html`,
+      name: enNameOf(p),
+      maker: enMakerOf(p),
+      description: desc,
+      addedAt: p.addedAt,
+      edition: label,
+      statusLabel: p.status === "online" ? "" : (p.status === "inactive" ? "Discontinued" : "In development"),
+      categories: (p.categories || []).map((c) => EN_CATEGORY[c] || c),
+      detailLabel: "Details",
+      visitLabel: "Visit ↗",
+      visitHref: p.url,
+      outbound: ` data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="${esc(slug)}"`,
+      seed: i
+    });
+  }).join("\n");
+  const body = homeTemplate.match(/<body class="discover-home">[\s\S]*<\/body>/)?.[0];
+  if (!body) throw new Error("Discover home markup missing");
+  const block = (html, name, content) => html.replace(new RegExp(`<!--SSG_${name}_START-->[\\s\\S]*?<!--SSG_${name}_END-->`), () => content);
+  let html = block(body, "QUICKTAGS", homeCategoryLinks(categoryCounts, categorySlugs, (c) => EN_CATEGORY[c], "en"));
+  html = block(html, "AFFILIATES", renderAffiliates(affiliates, "en"));
+  html = block(html, "PROJECTS", homes);
+  html = html
+    .replace(/<footer class="imd-footer">[\s\S]*?<\/footer>/, () => footer)
+    .replace(/<button id="langToggle"[^>]*>[^<]*<\/button>/, '<a class="lang-toggle" href="/?lang=zh" hreflang="zh-CN" lang="zh-CN">中文</a>')
+    .replace('class="discover-brand" href="/"', 'class="discover-brand" href="/en/"')
+    .replace('action="/#directory"', 'action="/en/#directory"')
+    .replace(/\s*<script src="i18n\.js" type="module"><\/script>/, "")
+    .replace('<script src="app.js"', '<script src="/app.js"')
+    .replace(/<a [^>]*data-zh-only[^>]*>[\s\S]*?<\/a>/g, "")
+    .replace(/href="[^"]*" data-en-href="([^"]*)"/g, 'href="$1" data-en-href="$1"')
+    .replace(/(<([a-z][\w-]*)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (full, open, _tag, key, _text, close) => open.includes("data-i18n-attr=") ? full : `${open}${esc(localeText("en", key))}${close}`)
+    .replace(/(<[a-z][\w-]*\b[^>]*\bdata-i18n-attr="([\w-]+)"[^>]*\bdata-i18n="([^"]+)"[^>]*>)/g, (tag, _all, attr, key) => tag.replace(new RegExp(`\\b${attr}="[^"]*"`), () => `${attr}="${esc(localeText("en", key))}"`))
+    .replace(/(<span data-i18n-cat="([^"]+)">)[^<]*/g, (_, open, label) => `${open}${esc(EN_CATEGORY[label] || ({ "AI 工具精选": "AI Tools Picks", "独立游戏精选": "Indie Games", "免费工具精选": "Free Tools", "开发者工具精选": "Dev Tools", "效率工具精选": "Productivity", "浏览器扩展精选": "Browser Extensions" })[label] || label)}`)
+    .replace(/(<time id="syncTime"[^>]*>)[^<]*/, `$1Updated ${new Date(generatedAt).toLocaleDateString("en", { timeZone: "Asia/Shanghai" })}`)
+    .replace(/(<span[^>]*\bid="resultCount"[^>]*>)[^<]*/, (_, open) => `${open}${active.length.toLocaleString("en")} works found`);
+  // 当前没有英文推广条目时 renderAffiliates 返回空串，导航里的锚点会变成死链
+  if (!html.includes('id="recommendations"')) {
+    html = html.replace(/\s*<a href="#recommendations"[^>]*>[^<]*<\/a>/, "");
+  }
+  return html.replace(/^[\t ]+$/gm, "").replace('    <section class="discover-friends"', `    <section class="discover-faq" aria-labelledby="homeFaqTitle">
+      <h2>What Indie Maker is</h2>
+      <p>${esc(EN_HOME.lead)}</p>
+      <h2 id="homeFaqTitle">Frequently asked questions</h2>${faqHTML(EN_HOME.faq)}
+      <p>${esc(ORIGINAL_LANG_NOTE)}</p>
+    </section>\n    <section class="discover-friends"`);
+}
+
 // ═══════════════════════════════════════════════════════════
 // 主入口
 // ═══════════════════════════════════════════════════════════
@@ -414,46 +471,15 @@ export function buildEnglishPages(ctx) {
     <p class="footer-brand"><a href="/en/">AI Indie Maker</a><span>Making sure good work gets seen</span></p>
     <nav class="footer-navigation" aria-label="Footer navigation">
       <a href="/en/about.html">About</a>
-      <a href="/en/about.html#friends">Friendly links</a>
+      <a href="#friends">Friends of Indie Maker</a>
       <a href="${siteUrl}/privacy.html" hreflang="zh-CN" lang="zh-CN">Privacy Policy</a>
       <a href="${siteUrl}/contact.html" hreflang="zh-CN" lang="zh-CN">Contact &amp; Feedback</a>
-      <a href="/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="/?lang=zh" hreflang="zh-CN" lang="zh-CN">中文</a>
       <a class="footer-support-link" href="/en/about.html#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Support this site</span></a>
     </nav>
     <nav class="footer-cats" aria-label="Browse by category"><span>Categories</span>${homeCategoryLinks}</nav>
   </footer>`;
   const homeDesc = EN_HOME.desc.replace("{total}", total.toLocaleString("en"));
-  const catRows = Object.entries(categoryCounts)
-    .filter(([c]) => EN_CATEGORY[c])
-    .sort((a, b) => b[1] - a[1])
-    .map(([c, n]) => {
-      const slug = categorySlugs[c] || "uncategorized";
-      // ⚠️ 结构必须与中文版/分类页一致：<a> 直接做 .category-nav 的子元素，数字放进 <a> 内。
-      // 旧写法 <li><a>名称</a> <small>数字</small></li> 有三个错：
-      //   ① <li> 无 <ul>/<ol> 父元素（无效 HTML）
-      //   ② <li> 作为 flex item 会被收缩，宽度小于内容宽度后，<small> 溢出到相邻 chip 下被覆盖
-      //      → 实测「934」显示成「93」，只有每行最后一个 chip 完整（没人压它）
-      //   ③ <li> 的 ::marker 泄漏成左侧小圆点（list-style: disc）
-      return `<a href="/en/c/${slug}.html"><span class="best-name" style="border:0">${esc(EN_CATEGORY[c])}</span> <small>${n}</small></a>`;
-    })
-    .join("");
-
-  // 「Start here」入口列表：必须覆盖全部 6 个英文榜单 + 2 个独家页 + 2 个场景页，
-  // 否则没被列到的英文页在站内就成了孤岛（只靠 sitemap 被发现）。
-  const highlights = [
-    ["/en/best-ai-tools.html", "Best free AI tools"],
-    ["/en/best-free-tools.html", "Free tools"],
-    ["/en/best-dev-tools.html", "Developer tools"],
-    ["/en/best-productivity-tools.html", "Productivity tools"],
-    ["/en/best-browser-extensions.html", "Browser extensions"],
-    ["/en/best-indie-games.html", "Indie games"],
-    ["/en/local-first.html", "Tools that never upload your files"],
-    ["/en/indie-report.html", "Survival data report"],
-    ["/en/topic/pdf.html", "PDF tools"],
-    ["/en/topic/translate.html", "Translation tools"]
-  ]
-    .map(([href, label]) => `<li><a class="best-name" style="display:inline" href="${href}">${label}</a></li>`)
-    .join("");
 
   pages.push([
     "en/index.html",
@@ -465,45 +491,7 @@ export function buildEnglishPages(ctx) {
       zhUrl: `${siteUrl}/`,
       footer: homeFooter,
       jsonLd: [faqLD(EN_HOME.faq)],
-      body: `    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="${siteUrl}/" hreflang="zh-CN" lang="zh-CN">中文版</a><span class="sep">›</span><span class="current">English</span></nav>
-    <div class="category-head">
-      <h1>indie developer & OPC directory</h1>
-      <p class="category-count">A directory of <b>${total.toLocaleString("en")}</b> products · updated ${today}</p>
-    </div>
-
-    <section class="site-def">
-      <h2>What this site is</h2>
-      <p class="site-def-lead">${esc(EN_HOME.lead)}</p>
-      <p class="site-def-meta">
-        <span><b>Entirely free</b> — no membership, no paid features</span>
-        <span><b>No paid ranking</b> — sorted by date added or name</span>
-        <span><b>We don't build or host</b> any product listed</span>
-      </p>
-    </section>
-
-    <p class="best-intro">Every day we sync a public open-source repository where indie developers and OPCs worldwide submit their work, then organise it by category and by what you're trying to do. The result is a searchable directory of <b>${total.toLocaleString("en")} products</b> that is genuinely easier to browse than scrolling a README.</p>
-
-    <p class="u-note">${esc(ORIGINAL_LANG_NOTE)}</p>
-
-    <section class="unique-block">
-      <h2>Browse by category</h2>
-      <div class="category-nav">${catRows}</div>
-    </section>
-
-    <section class="unique-block">
-      <h2>Start here</h2>
-      <ol class="best-list">${highlights}</ol>
-    </section>
-
-    <section class="faq-list">
-      <h2 class="faq-title">Frequently asked questions</h2>
-      ${faqHTML(EN_HOME.faq)}
-    </section>
-
-    <section class="unique-block">
-      <h2>About the data</h2>
-      <p>Product names, descriptions, developer names and status all come from the open-source repository <a href="https://github.com/1c7/chinese-independent-developer" target="_blank" rel="noreferrer">chinese-independent-developer</a>. We sync it daily and don't rewrite what developers wrote. Any pricing, membership or paid tier mentioned in a product description belongs to that product, not to this directory.</p>
-    </section>`
+      discoverHome: (footer) => renderDiscoverEnglish(ctx, footer)
     })
   ]);
 
@@ -824,7 +812,8 @@ function renderEnAboutPage({ siteUrl, umamiScript, organizationLd }) {
     </section>
     <section class="support-note" id="support" aria-labelledby="supportTitle">
       <h2 id="supportTitle">Support this site</h2>
-      <p>AI Indie Maker is free and open — no ads, no membership, no paid ranking. It brings in no revenue, but it still costs money to keep running: servers, domain, site improvements and day-to-day maintenance all add up. If this site has helped you, an optional sponsorship helps keep it going for the long term. Sponsorship is entirely voluntary and never affects your access to any feature.</p>
+      <p>AI Indie Maker is free to browse, with no membership or paid ranking. Any affiliate recommendations are separate from the directory and do not affect search rankings. We mark affiliate links and may earn a commission from qualifying purchases.</p>
+      <p>Hosting, domains, and maintenance cost money. If the site helps you, you can support it with an optional contribution. This never affects access to any feature.</p>
       <div class="support-cards">
         <div class="support-card support-card--primary">
           <div class="support-card-head">
@@ -853,11 +842,8 @@ function renderEnAboutPage({ siteUrl, umamiScript, organizationLd }) {
       <p class="support-contact">Want to support us, or just share feedback? Reach us by email: <a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a></p>
     </section>
     <section class="friends-note" id="friends" aria-labelledby="friendsTitle">
-      <h2 id="friendsTitle">Friendly links</h2>
-      <p>Sites also maintained by independent developers — recommending each other so that good work gets seen. To exchange links, reach out by email.</p>
-      <ul class="friend-list">
-        <li><a class="friend-link" href="https://zm94.com/" target="_blank" rel="noopener"><span class="friend-name">Dream Window (造梦橱窗)</span><span class="friend-desc">A showcase directory of indie developers' works · free submission</span></a></li>
-      </ul>
+      <h2 id="friendsTitle">Friends of Indie Maker</h2>
+      <p>Our links have moved to the home page. <a href="/en/#friends">Browse friends of Indie Maker</a>.</p>
     </section>
     <section class="faq-list">
       <h2 class="faq-title">Frequently asked questions</h2>
@@ -954,14 +940,41 @@ function enCityOf(raw) {
   return "";
 }
 
-function enItem(p, slugMap, descEnMap) {
+// ── 封面图（与中文站完全同源）────────────────────────────────────────
+// 中文 p/ 和英文 en/p/ 共用同一个 slug（如 xyutil），所以 SHOTS 直接按 slug 命中，
+// 不需要第二份图片索引。buildEnglishDeepPages() 从 ctx.shots 注入。
+let SHOTS = {};
+
+function shotOf(slug) {
+  return slug && SHOTS[slug]?.f ? `/${SHOTS[slug].f}` : "";
+}
+
+// seed 取 id 的 hash 末 4 位（不是数组下标）——与 build.mjs 的 listCardMedia 同一算法。
+// 必须一致：否则同一产品在 /c/ 第 1 页是蓝块、在 /en/c/ 第 3 页变成粉块，
+// 中英文两个站看起来像两个不同的产品。首字母取各自语言的名字（中「小工」/ 英「XY」）。
+function listCardMediaEn(p, slug) {
+  return cardMediaMarkup(enNameOf(p), shotOf(slug), parseInt(hash8(p.id).slice(-4), 16));
+}
+
+function enItem(p, slugMap, descEnMap, categorySlugs = {}) {
   const city = enCityOf(p.city) ? ` · ${esc(enCityOf(p.city))}` : "";
   const d = descEnMap[p.id]?.descEn || p.description;
-  return `<li>
-        <a class="best-name" href="/en/p/${slugMap.get(p.id)}.html">${esc(enNameOf(p))}</a>
-        <span class="best-desc">${esc(d)}</span>
-        <span class="best-meta">By ${esc(enMakerOf(p))}${city}</span>
-      </li>`;
+  const slug = slugMap.get(p.id);
+  // 标签与中文分类页同构（.card-tags），指向英文分类页
+  const tags = (p.categories || [])
+    .slice(0, 3)
+    .map((t) => `<a href="/en/c/${categorySlugs[t] || "uncategorized"}.html">${esc(EN_CATEGORY[t] || t)}</a>`)
+    .join("");
+  return `<article class="project-card">
+      ${listCardMediaEn(p, slug)}
+      <div class="card-body">
+      <div class="card-top"><span class="edition-badge">${EN_EDITION[p.edition] || "Indie product"}</span><time class="card-date">${p.addedAt}</time></div>
+      <h2><a href="/en/p/${slug}.html">${esc(enNameOf(p))}</a></h2>
+      <p>${esc(d)}</p>
+      <div class="card-tags">${tags}</div>
+      <div class="card-footer"><span class="maker">${esc(enMakerOf(p))}${city}</span><span class="card-links"><a class="detail" href="/en/p/${slug}.html">Details</a><a class="visit" href="${esc(p.url)}" target="_blank" rel="noreferrer">Visit ↗</a></span></div>
+      </div>
+    </article>`;
 }
 
 function enStatusChip(p) {
@@ -971,6 +984,9 @@ function enStatusChip(p) {
 function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
   const { siteUrl, umamiScript, organizationLd, categorySlugs } = ctx;
   const name = esc(enNameOf(p));
+  // 出血主图：与中文详情页同一位置（卡片最后一个子元素）、同一 CSS 类，
+  // 无图时整块不渲染（不留空框）。
+  const shot = shotOf(slug);
   const descEn = descEnMap[p.id]?.descEn || "";
   const hasEn = Boolean(descEn);
   const shownDesc = hasEn ? descEn : p.description;
@@ -994,10 +1010,13 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
       const xs = slugMap.get(x.id);
       const xd = esc(descEnMap[x.id]?.descEn || x.description);
       return `<article class="project-card">
+      ${listCardMediaEn(x, xs)}
+      <div class="card-body">
       <div class="card-top"><span class="edition-badge">${EN_EDITION[x.edition] || "Indie product"}</span><time class="card-date">${x.addedAt}</time></div>
       <h2><a href="/en/p/${xs}.html">${esc(enNameOf(x))}</a></h2>
       <p>${xd}</p>
-      <div class="card-footer"><span class="maker">${esc(enMakerOf(x))}</span><a class="visit" href="/en/p/${xs}.html">Details ↗</a></div>
+      <div class="card-footer"><span class="maker">${esc(enMakerOf(x))}</span><span class="card-links"><a class="visit" href="/en/p/${xs}.html">Details ↗</a></span></div>
+      </div>
     </article>`;
     })
     .join("");
@@ -1061,9 +1080,10 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
         <span><b>Tags</b>${tagLinks}</span>
       </div>
       <p class="detail-actions"><a class="btn-primary" href="${esc(p.url)}" target="_blank" rel="noreferrer"${outbound}>Visit official site ↗</a>${extraLinks}</p>
+      ${shot ? `<figure class="detail-shot"><img src="${shot}" alt="${name} — official site preview" loading="lazy" decoding="async"></figure>` : ""}
     </article>
     ${originalBlock}
-    ${relatedCards ? `<section class="related" id="related"><h2>Related products</h2><div class="related-grid">${relatedCards}</div></section>` : ""}
+    ${relatedCards ? `<section class="related" id="related"><h2>Related products</h2><div class="related-grid has-media">${relatedCards}</div></section>` : ""}
     <section class="unique-block">
       <h2>About this listing</h2>
       <p>This page is part of <a href="/en/">Indie Maker</a>, a directory of works by indie developers and OPCs worldwide. We sync daily from the open-source repository <a href="https://github.com/1c7/chinese-independent-developer" target="_blank" rel="noreferrer">chinese-independent-developer</a>; this product was added on <b>${p.addedAt}</b>.</p>
@@ -1086,18 +1106,30 @@ function renderEnCategoryPage(cat, catSlug, productsInCat, slugMap, descEnMap, a
     .map(([c, n]) => `<a href="/en/c/${categorySlugs[c] || "uncategorized"}.html"><span class="best-name" style="display:inline;border:0">${esc(EN_CATEGORY[c] || c)}</span> <small>${n}</small></a>`)
     .join("");
 
-  // 分页导航
+  // 分页导航：与中文分类页同一套 class（page-nums / page-num / page-gap），
+  // 首末页 + 当前页 ±2 + 省略号，避免 24 个数字全列出来挤成一行。
   const pageLink = (n) => (n === 1 ? "/en/c/" + catSlug + ".html" : `/en/c/${catSlug}/${n}.html`);
   let pagination = "";
   if (totalPages > 1) {
-    const nums = [];
-    for (let n = 1; n <= totalPages; n++) {
-      nums.push(n === page ? `<b class="pg-cur">${n}</b>` : `<a href="${pageLink(n)}">${n}</a>`);
-    }
-    pagination = `<nav class="pagination" aria-label="Pages">${page > 1 ? `<a href="${pageLink(page - 1)}">‹ Prev</a>` : ""}${nums.join(" · ")}${page < totalPages ? `<a href="${pageLink(page + 1)}">Next ›</a>` : ""}</nav>`;
+    const picked = totalPages <= 7
+      ? Array.from({ length: totalPages }, (_, i) => i + 1)
+      : (() => {
+          const set = new Set([1, totalPages]);
+          for (let i = Math.max(2, page - 2); i <= Math.min(totalPages - 1, page + 2); i++) set.add(i);
+          return [...set].sort((a, b) => a - b);
+        })();
+    const nums = picked.map((n, i) => {
+      const gap = i > 0 && n - picked[i - 1] > 1 ? '<span class="page-gap" aria-hidden="true">…</span>' : "";
+      return n === page
+        ? `${gap}<span class="page-num is-current" aria-current="page">${n}</span>`
+        : `${gap}<a class="page-num" href="${pageLink(n)}">${n}</a>`;
+    }).join("");
+    pagination = `<nav class="pagination" aria-label="Pages">${page > 1 ? `<a class="page-btn" href="${pageLink(page - 1)}" rel="prev">‹ Prev</a>` : `<span class="page-btn is-disabled">‹ Prev</span>`}<span class="page-nums">${nums}</span>${page < totalPages ? `<a class="page-btn" href="${pageLink(page + 1)}" rel="next">Next ›</a>` : `<span class="page-btn is-disabled">Next ›</span>`}<span class="page-info">Page <b>${page}</b> / ${totalPages}</span></nav>`;
   }
 
-  const items = slice.map((p) => enItem(p, slugMap, descEnMap)).join("");
+  // 卡片网格：与中文分类页同一套标记（project-card + card-body + 图位），
+  // 不再是竖排 best-list —— 否则同一分类页中英文观感完全不同。
+  const cards = slice.map((p) => enItem(p, slugMap, descEnMap, categorySlugs)).join("");
   const listLD = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -1115,6 +1147,9 @@ function renderEnCategoryPage(cat, catSlug, productsInCat, slugMap, descEnMap, a
     canonical,
     zhUrl,
     jsonLd: [listLD],
+    // 分类页是「列表页」不是「阅读页」：需要 1160px 才排得下 4 列，
+    // 沿用 detail-main 的 880px 会退回 3 列、页高翻倍（与中文分类页同一处理）。
+    mainClass: "detail-main category-main",
     body: `    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Directory</a><span class="sep">›</span><span class="current">${esc(catEn)}</span></nav>
     <div class="category-head">
       <h1>${esc(catEn)}</h1>
@@ -1122,7 +1157,7 @@ function renderEnCategoryPage(cat, catSlug, productsInCat, slugMap, descEnMap, a
       <nav class="category-nav" aria-label="Categories">${catNav}</nav>
     </div>
     ${page === 1 && EN_CATEGORY_INTROS[cat] ? `<p class="category-intro">${esc(EN_CATEGORY_INTROS[cat].replace("{n}", productsInCat.length))}</p>` : ""}
-    <div class="category-grid"><ol class="best-list">${items}</ol></div>
+    <div class="category-grid has-media">${cards}</div>
     ${pagination}`
   });
 }
@@ -1138,6 +1173,8 @@ function renderEnCategoryPage(cat, catSlug, productsInCat, slugMap, descEnMap, a
 export function buildEnglishDeepPages(ctx) {
   if (ctx.nameEnMap) nameEnMap = ctx.nameEnMap;
   if (ctx.makerEnMap) makerEnMap = ctx.makerEnMap;
+  // 封面图索引由 build.mjs 传入（它已经读过一次 data/shots.json，不重复读盘）
+  SHOTS = ctx.shots || {};
   const { siteUrl, umamiScript, organizationLd, projects, slugMap, categorySlugs, descEnMap, relatedMap, primaryCatMap, allCats } = ctx;
   const base = { siteUrl, umamiScript, organizationLd, categorySlugs };
   const pages = [];

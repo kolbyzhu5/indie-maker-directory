@@ -30,3 +30,14 @@ c/
 # 英文深层页（en/p/ 3040 + en/c/ 分页）：与中文 p/ c/ 同策略，生成物不入库，CI 重建
 en/p/
 en/c/
+# 跨页导航总览页：与 p/ c/ 同策略，纯生成物、CI 由 build-nav-pages.mjs 重建
+best/
+en/best/
+
+# GitHub 开源热门专区：页面由 scripts/github-hub/render.mjs 重建，日更会产生大量写入，
+# 不入库避免仓库膨胀；CI 全新检出后由 pipeline.mjs --mode=daily 自动生成并 sync:dist 镜像。
+# 冷启动数据 data/github-trending.json 保持跟踪。
+/github/
+data/github-raw/
+data/github-hub-state.json
+data/github-hub-push-urls.txt

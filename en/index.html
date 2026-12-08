@@ -22,11 +22,8 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/detail.css">
+  <link rel="stylesheet" href="/discover.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is this site?","acceptedAnswer":{"@type":"Answer","text":"AI Indie Maker is a directory of works by indie developers and OPCs worldwide — AI tools, websites, apps and games. We sync from an open-source repository every day, organise everything by category and use case, and make it searchable. We don't build, host or resell any of the products listed; every listing links to the product's own site."}},{"@type":"Question","name":"Is it free? Is there a membership?","acceptedAnswer":{"@type":"Answer","text":"Completely free. There is no membership, no subscription, no paid feature, and no paid ranking. Sorting is by date added or name, and nothing on the site can be bought."}},{"@type":"Question","name":"Why is the site in Chinese if it's for a global audience?","acceptedAnswer":{"@type":"Answer","text":"The products are made by Chinese-speaking developers and the upstream data source is Chinese. Product descriptions are machine-translated into English for browsing (the original Chinese stays untouched on each product's Chinese page), and product names are kept as the developers wrote them. The interface, categories and all editorial pages are available in English."}},{"@type":"Question","name":"I saw a product description mention a membership or a paid plan — is that yours?","acceptedAnswer":{"@type":"Answer","text":"No. Any pricing, membership or paid tier mentioned in a product's description belongs to that product itself. This directory is entirely free and has no membership of any kind."}},{"@type":"Question","name":"How do I get my product listed?","acceptedAnswer":{"@type":"Answer","text":"Submit a pull request to the open-source repository chinese-independent-developer. The directory syncs from it daily, so once your entry is merged it appears here automatically."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AI Indie Maker","alternateName":"AI 独立制造所 · Indie Maker","url":"https://indiemaker.cn/en/","logo":"https://indiemaker.cn/favicon.svg","description":"A directory of AI tools, websites, apps and games built by indie developers and OPCs worldwide. Synced daily from an open-source repository, organised by category and use case. We don't build, host or resell any of the products listed — entirely free, no paid ranking.","sameAs":["https://github.com/kolbyzhu5/indie-maker-directory","https://github.com/1c7/chinese-independent-developer"]}</script>
   <script>
@@ -44,74 +41,276 @@
 })();
 </script>
 </head>
-<body>
-  <div class="paper-noise" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="/en/" aria-label="AI Indie Maker — English home">
-      <span class="brand-seal">AI</span>
-      <!-- strong 是移动端唯一显示的（.brand small 在窄屏隐藏），且 .brand strong 为 nowrap
-           ——英文品牌名必须短，否则在 390px 下会文本溢出（实测踩过）。 -->
-      <span><strong>Indie Maker</strong><small>AI Indie Maker · indie developer & OPC directory</small></span>
-    </a>
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="/en/">Directory</a>
-      <a href="/en/best-ai-tools.html">AI Tools</a>
-      <a href="/en/local-first.html">Local-first tools</a>
-      <a href="https://indiemaker.cn/" hreflang="zh-CN" lang="zh-CN">中文</a>
+<body class="discover-home">
+  <a class="discover-skip" href="#main" data-i18n="discoverSkip">Skip to content</a>
+
+  <header class="sitehead">
+    <div class="shell mast">
+      <a class="discover-brand" href="/en/" data-i18n-attr="aria-label" data-i18n="a11yHome" aria-label="Indie Maker home"><svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103832"/><path d="M18 4.2 C18.9 12 24 17.1 31.8 18 C24 18.9 18.9 24 18 31.8 C17.1 24 12 18.9 4.2 18 C12 17.1 17.1 12 18 4.2 Z" fill="#dbf0ab"/><circle cx="22.2" cy="13.8" r="1.08" fill="#103832"/><circle cx="22.2" cy="22.2" r="1.08" fill="#103832"/><circle cx="13.8" cy="22.2" r="1.08" fill="#103832"/><circle cx="13.8" cy="13.8" r="1.08" fill="#103832"/><circle cx="18" cy="18" r="3.6" fill="#103832"/><circle cx="18" cy="18" r="1.35" fill="#dbf0ab"/></svg><span data-i18n="brandTitle">Indie Maker</span></a>
+      <nav class="mainnav discover-nav" aria-label="Main navigation" data-i18n-attr="aria-label" data-i18n="discoverNav">
+        <a href="/en/c/" data-i18n="navCategories">Categories</a>
+        <a href="/en/best/" data-i18n="navRankings">Rankings</a>
+        <a href="/en/topic/pdf.html" data-i18n="navTopics">Topics</a>
+        <a href="/en/weekly.html" data-i18n="navWeekly">Weekly</a>
+        <a href="/github/" data-i18n="navGithub">Open source</a>
+      </nav>
+      <div class="utility">
+        <a class="nav-cta" href="/submit.html?lang=en" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="Submit your product for free"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">Get listed</span><span class="nav-cta-short" data-i18n="navSubmitShort">Submit</span></a>
+        <a class="lang-toggle" href="/?lang=zh" hreflang="zh-CN" lang="zh-CN">中文</a>
+      </div>
+    </div>
+    <nav class="nav-strip" aria-label="Section navigation" data-i18n-attr="aria-label" data-i18n="navStrip">
+      <a href="/en/c/" data-i18n="navCategories">Categories</a>
+      <a href="/en/best/" data-i18n="navRankings">Rankings</a>
+      <a href="/en/topic/pdf.html" data-i18n="navTopics">Topics</a>
+      <a href="/en/weekly.html" data-i18n="navWeekly">Weekly</a>
+      <a href="/github/" data-i18n="navGithub">Open source</a>
+      <a class="nav-cta nav-cta-strip" href="/submit.html?lang=en" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="Submit your product for free"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">Get listed</span><span class="nav-cta-short" data-i18n="navSubmitShort">Submit</span></a>
     </nav>
   </header>
-  <main class="detail-main">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://indiemaker.cn/" hreflang="zh-CN" lang="zh-CN">中文版</a><span class="sep">›</span><span class="current">English</span></nav>
-    <div class="category-head">
-      <h1>indie developer & OPC directory</h1>
-      <p class="category-count">A directory of <b>4,071</b> products · updated 2026-12-06</p>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><i class="signal" aria-hidden="true"></i><strong id="heroTotal">4,071</strong><span data-i18n="discoverCount">indie products</span><span class="eyebrow-sep" aria-hidden="true">/</span><time id="syncTime" data-i18n="heroLoading">Updated 12/6/2026</time></p>
+        <h1 id="heroTitle"><span class="h1-lead" data-i18n="discoverHeadline">Start with the task at hand</span><span class="h1-main" data-i18n="discoverHeadlineEnd">find the right product.</span></h1>
+        <p class="deck" data-i18n="discoverDeck">4,071 indie products. Search by name or by what you need to get done.</p>
+
+        <form id="discoverSearch" class="searchbox search-wrap" role="search" action="/en/#directory">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4 4"/></svg>
+          <label class="sr-only" for="searchInput" data-i18n="a11ySearch">Search products, makers or descriptions</label>
+          <input id="searchInput" name="q" type="search" maxlength="160" data-i18n-attr="placeholder" data-i18n="discoverPlaceholder" placeholder="Name a product, or say what you need" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="smartPanel" aria-expanded="false">
+          <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="Clear search" data-i18n-text="searchClear" hidden>清空</button>
+          <button id="keywordOverride" class="keyword-override" type="button" data-i18n="discoverKeywordOnly" hidden>Keyword only</button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button id="mainSearch" class="primary" type="submit" aria-describedby="aiSearchNote" data-i18n="discoverSearch">Search</button>
+          <div id="smartPanel" class="smart-panel" role="listbox" hidden></div>
+        </form>
+
+        <div id="explainBar" class="explain-bar" hidden>
+          <span id="explainText" class="explain-text"></span>
+          <button id="explainEdit" type="button" data-i18n="discoverExplainEdit">Edit</button>
+        </div>
+        <p id="intentLive" class="sr-only" role="status" aria-live="polite"></p>
+
+        <div class="quick discover-examples" hidden>
+          <span data-i18n="discoverTryTask">Try a task with AI</span>
+          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskPptExample">I want to make a slide deck</button>
+          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskImageExample">I need to edit a photo</button>
+          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskResumeExample">Help me write a résumé</button>
+        </div>
+        <p class="ai-note" id="aiSearchNote" hidden><span data-i18n="discoverAiPrivacy">AI search sends your task to Zhipu AI. Do not enter sensitive information.</span> <a href="/privacy.html#ai-search" data-i18n="privacyLink">Privacy</a></p>
+      </div>
+
+      <aside class="route" aria-labelledby="routeTitle">
+        <svg class="route-art" viewBox="0 0 213 155" fill="none" aria-hidden="true"><g stroke="#74a784" opacity=".38"><path d="M99 -24C56 4 48 30 72 48C107 74 146 33 153 67C160 98 186 125 233 96"/><path d="M112 -24C70 4 58 30 81 43C111 63 151 24 163 62C172 92 191 110 233 87"/><path d="M126 -24C81 3 71 25 92 36C115 49 155 15 172 55C181 78 199 97 233 77"/><path d="M144 -24C92 3 85 21 103 28C125 36 159 8 178 48C192 76 204 80 233 66"/><path d="M169 -27C103 1 104 21 121 19C150 16 170 7 185 40C192 57 207 66 233 55"/><path d="M80 -24C41 5 34 33 63 56C103 88 141 45 142 74C143 102 180 139 233 106"/><path d="M61 -20C30 5 26 43 56 63C106 103 129 55 133 82C139 122 181 151 235 117"/></g><path d="M169 23v14m-7-7h14" stroke="#dbf0ab" stroke-width="1.5"/><circle cx="168.9" cy="30.2" r="12.5" stroke="#dbf0ab" opacity=".4"/></svg>
+        <h2 id="routeTitle" data-i18n="discoverRouteTitle">What are you here to do?</h2>
+        <p data-i18n="discoverRouteDesc">Start with a task.</p>
+        <ol>
+          <li><a href="/en/topic/pdf.html" data-en-href="/en/topic/pdf.html"><span class="route-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span><span data-i18n="discoverTaskPdf">Work with PDFs</span><svg class="icon route-end" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/en/best-browser-extensions.html" data-en-href="/en/best-browser-extensions.html"><span class="route-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 9h16M7 7h.1m3 0h.1"/></svg></span><span data-i18n="discoverTaskBrowser">Extend your browser</span><svg class="icon route-end" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/en/local-first.html" data-en-href="/en/local-first.html"><span class="route-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-4 8-8 10-4-2-8-5-8-10V6zM8.5 12l2.3 2.3 4.7-4.7"/></svg></span><span data-i18n="discoverTaskLocal">Keep files on your device</span><svg class="icon route-end" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/en/best-indie-games.html" data-en-href="/en/best-indie-games.html"><span class="route-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 8h10c2.1 0 3 2.5 3.5 5l.5 2.3c.4 2-1.7 3-3 1.8l-2.6-2.6H8.6L6 17.1c-1.3 1.2-3.4.2-3-1.8l.5-2.3C4 10.5 4.9 8 7 8Z"/><path d="M7 10.5v4m-2-2h4"/></svg></span><span data-i18n="discoverTaskGames">Play an indie game</span><svg class="icon route-end" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="section" id="categories" aria-labelledby="categoryTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="categoryTitle" data-i18n="discoverCategories">Browse by category</h2>
+          <p data-i18n="discoverCategoriesDesc">Go straight to the tools you need.</p>
+        </div>
+        <button class="text-btn" id="toggleCats" type="button" aria-controls="quickTags" aria-expanded="false" hidden><span id="toggleCatsLabel" data-i18n="discoverMoreCats">Show all categories</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <nav class="categories quick-tags" id="quickTags" aria-label="Browse by category" data-i18n-attr="aria-label" data-i18n="discoverCategories"><a class="category" href="/en/c/ai-tools.html" data-category="AI 工具"><span class="iconbox tone-mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3Z"/></svg></span><span><span class="catname discover-category-label">AI Tools</span><small class="catcount">1,393</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/dev-tools.html" data-category="开发工具"><span class="iconbox tone-blue" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><span><span class="catname discover-category-label">Dev Tools</span><small class="catcount">841</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/docs-office.html" data-category="文档办公"><span class="iconbox tone-sand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span><span><span class="catname discover-category-label">Docs &amp; Office</span><small class="catcount">425</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/image-tools.html" data-category="图片工具"><span class="iconbox tone-rose" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.2"/><path d="m4 17 5-4 3 2 3-4 5 5"/></svg></span><span><span class="catname discover-category-label">Image Tools</span><small class="catcount">783</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/audio-video.html" data-category="音视频"><span class="iconbox tone-violet" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span><span class="catname discover-category-label">Audio &amp; Video</span><small class="catcount">743</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/browser-extensions.html" data-category="浏览器扩展"><span class="iconbox tone-mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M7 7h1m2 0h1"/></svg></span><span><span class="catname discover-category-label">Browser Extensions</span><small class="catcount">497</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/productivity.html" data-category="效率工具"><span class="iconbox tone-mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m13 3-8 11h6l-1 7 9-11h-6z"/></svg></span><span><span class="catname discover-category-label">Productivity</span><small class="catcount">554</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/games.html" data-category="游戏娱乐"><span class="iconbox tone-violet" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5m-2.5-2.5h5m5-.5h1m2 2h1"/></svg></span><span><span class="catname discover-category-label">Games</span><small class="catcount">234</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/free-tools.html" data-category="免费工具"><span class="iconbox tone-mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9h16v4H4zm2 4v7h12v-7M12 9v11m0-11c-6 0-6-5-3-5 2 0 3 5 3 5Zm0 0c6 0 6-5 3-5-2 0-3 5-3 5Z"/></svg></span><span><span class="catname discover-category-label">Free Tools</span><small class="catcount">1,062</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/education.html" data-category="教育学习"><span class="iconbox tone-blue" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 3v5c4 2 8 2 12 0v-5"/></svg></span><span><span class="catname discover-category-label">Education</span><small class="catcount">233</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/social.html" data-category="社交社区"><span class="iconbox tone-rose" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-5 4v-4H4zM8 9h8m-8 3h5"/></svg></span><span><span class="catname discover-category-label">Social</span><small class="catcount">145</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/en/c/lifestyle.html" data-category="生活服务"><span class="iconbox tone-sand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 18C3 7 13 5 20 4c-1 9-4 16-14 14Zm0 0L16 9"/></svg></span><span><span class="catname discover-category-label">Lifestyle</span><small class="catcount">140</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></nav>
+    </section>
+
+
+
+    <section class="directory" id="directory" aria-labelledby="directoryTitle" tabindex="-1">
+      <div class="section-heading">
+        <div>
+          <h2 id="directoryTitle" data-i18n="discoverLatest">Recently added</h2>
+          <p data-i18n="discoverDirectoryDesc">Filter by product type, category, or project status.</p>
+        </div>
+      </div>
+      <div class="result-tools">
+        <div class="editions" id="editions" role="group" aria-label="Edition" data-i18n-attr="aria-label" data-i18n="editionLegend">
+          <button type="button" class="edition" data-edition="all" aria-pressed="true"><span data-i18n="editionAll">All</span><b id="countAll">4071</b></button>
+          <button type="button" class="edition" data-edition="main" aria-pressed="false"><span data-i18n="editionMain">Main</span><b id="countMain">3343</b></button>
+          <button type="button" class="edition" data-edition="programmer" aria-pressed="false"><span data-i18n="editionProgrammer">Programmer</span><b id="countProgrammer">511</b></button>
+          <button type="button" class="edition" data-edition="game" aria-pressed="false"><span data-i18n="editionGame">Games</span><b id="countGame">217</b></button>
+        </div>
+        <div class="result-tools-right">
+          <label class="sr-only" for="categorySelect" data-i18n="discoverCategoriesShort">Categories</label>
+          <select id="categorySelect"><option value="" data-i18n="categoryAll">All categories</option></select>
+          <label class="sr-only" for="sortSelect" data-i18n="sortLabel">Sort</label>
+          <select id="sortSelect">
+            <option value="newest" data-i18n="sortNewest">Recently added</option>
+            <option value="name" data-i18n="sortName">Name A–Z</option>
+            <option value="maker" data-i18n="sortMaker">Maker</option>
+          </select>
+          <label class="include"><input id="includeInactive" type="checkbox"><span data-i18n="statusInactive">Discontinued</span></label>
+        </div>
+      </div>
+      <div class="results-info">
+        <span class="result-status" id="resultCount" role="status" aria-live="polite" data-i18n="resultsLoading">3,660 works found</span>
+        <small class="result-filter-tag" id="activeFilter"></small>
+        <button type="button" class="remove" id="resetFilters" data-i18n="filterReset" hidden>Reset</button>
+      </div>
+      <p id="taskStatus" class="task-state" role="status" hidden></p>
+      <section class="task-promotion" id="taskPromotion" aria-labelledby="taskPromotionTitle" hidden>
+        <div><span id="taskPromotionBadge" class="promotion-label"></span><h3 id="taskPromotionTitle" data-i18n="discoverAiPicks">Related picks</h3><small class="task-disclosure" id="taskPromotionNote"></small></div>
+        <div class="task-cards" id="taskCards"></div>
+      </section>
+      <div id="projectGrid" class="projects" aria-live="polite" data-i18n-attr="aria-label" data-i18n="a11yResults" aria-label="Product list"><article class="project">
+    <span class="project-shot tone-mint" aria-hidden="true"><span class="shot-fallback">XY</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/xyutil.html">XYUtil online toolbox</a></h3><p class="byline">TangGee</p></div></div>
+      <p class="desc">550+ free utility websites running purely on the browser, covering 14 major categories such as image cropping, compression and format conversion, large-screen countdown, personal tax and financial calculations, RMB capitalization, QR code recognition, text typesetting and AI Prompt assistance, no registration required, zero data upload, and ready-to-use</p>
+      <div class="project-tags"><span class="tag">AI Tools</span><span class="tag">Image Tools</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/xyutil.html">Details</a><a class="visit" href="https://www.xyutil.com/zh/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="xyutil">Visit ↗</a></span></div>
     </div>
-
-    <section class="site-def">
-      <h2>What this site is</h2>
-      <p class="site-def-lead">A directory of AI tools, websites, apps and games created by indie developers and OPCs worldwide. We don&#39;t build, host or resell any product — we only index and navigate. Entirely free, with no paid ranking.</p>
-      <p class="site-def-meta">
-        <span><b>Entirely free</b> — no membership, no paid features</span>
-        <span><b>No paid ranking</b> — sorted by date added or name</span>
-        <span><b>We don't build or host</b> any product listed</span>
-      </p>
+  </article>
+<article class="project">
+    <span class="project-shot tone-blue" aria-hidden="true"><span class="shot-fallback">AI</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/ai-agent.html">AI Agent Illustrated Guide</a></h3><p class="byline">TangGee</p></div></div>
+      <p class="desc">Free login-free interactive AI Agent introductory visual tutorial, 10 illustrated chapters + 2 extended topics, built-in clickable context window compression and Agent execution loop demonstration, simple dismantling of prompt cache, Tool Calling, MCP, Skills and multi-Agent collaboration mechanism</p>
+      <div class="project-tags"><span class="tag">AI Tools</span><span class="tag">Browser Extensions</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/ai-agent.html">Details</a><a class="visit" href="https://www.xyutil.com/ai-agent-guide/zh/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="ai-agent">Visit ↗</a></span></div>
+    </div>
+  </article>
+<article class="project">
+    <span class="project-shot tone-sand" aria-hidden="true"><span class="shot-fallback">FI</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/obsidian-theater.html">Fingertip Theater Obsidian Theater</a></h3><p class="byline">yet1111</p></div></div>
+      <p class="desc">Pure native Android Dark Liquid Glass AI interactive novel and character card reader, no need to bother with Termux or web shell, supports importing SillyTavern V2/V3 character cards and native local world books, built-in OpenAI/Anthropic/Gemini three-protocol BYOK preset, fully local offline Room storage + Keystore encrypted vault, no account zero tracking, GPL-3.0 open source and free (Android 10+, about 10.7 MB)</p>
+      <div class="project-tags"><span class="tag">AI Tools</span><span class="tag">Education</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/obsidian-theater.html">Details</a><a class="visit" href="https://github.com/yet1111/obsidian-theater/releases/latest" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="obsidian-theater">Visit ↗</a></span></div>
+    </div>
+  </article>
+<article class="project">
+    <span class="project-shot tone-rose" aria-hidden="true"><span class="shot-fallback">ZY</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/zyyao.html">zyyao digital map of human body meridians and acupuncture points</a></h3><p class="byline">zyyao｜TCM Knowledge Base</p></div></div>
+      <p class="desc">An online learning tool for human body meridians and acupuncture points that supports searching by acupoint name, pinyin, international code or meridian name. You can switch between front, back, side and partial views and enter the acupoint details page.</p>
+      <div class="project-tags"><span class="tag">Education</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/zyyao.html">Details</a><a class="visit" href="https://www.zyyao.cn/acupoint-map/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="zyyao">Visit ↗</a></span></div>
+    </div>
+  </article>
+<article class="project">
+    <span class="project-shot tone-violet" aria-hidden="true"><span class="shot-fallback">TH</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/project-311cea.html">Thousands of lights focus</a></h3><p class="byline">Tyler</p></div></div>
+      <p class="desc">A 3D online reading room without turning on the camera or chatting (WeChat Mini Program, search &quot;Qiandeng Focus&quot; on WeChat). Sit down and choose 25/50/100 minutes to turn on a light. Each light is a person who is really studying at the moment. The phone will turn into a clock if it is not touched for 20 seconds when it is left standing on the table. You can set a countdown for postgraduate entrance examination/level 4/6/end of term; free, no ads, no need to log in.</p>
+      <div class="project-tags"><span class="tag">Productivity</span><span class="tag">Education</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/project-311cea.html">Details</a><a class="visit" href="https://zhuanlan.zhihu.com/p/2111909510910682318" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-311cea">Visit ↗</a></span></div>
+    </div>
+  </article>
+<article class="project">
+    <span class="project-shot tone-sea" aria-hidden="true"><span class="shot-fallback">DE</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/project-b816a8.html">destiny universe</a></h3><p class="byline">Fate Universe Team</p></div></div>
+      <p class="desc">Numerology ranking website, free of charge and no need to register for Bazi, Ziwei Dou Shu, Qi Zheng Si Yu ranking, watch the Universiade and the combination of two people, you can take lessons on Liu Yao, Plum Blossom, Qi Men, Da Liu Ren, etc. The Numerology Encyclopedia quotes the original ancient books one by one, in four languages: Chinese, English, Japanese and Korean; members and fortune books are paid, and there is also an MCP server for AI assistants</p>
+      <div class="project-tags"><span class="tag">AI Tools</span><span class="tag">Dev Tools</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/project-b816a8.html">Details</a><a class="visit" href="https://mingge.org" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-b816a8">Visit ↗</a></span></div>
+    </div>
+  </article>
+<article class="project">
+    <span class="project-shot tone-mint" aria-hidden="true"><span class="shot-fallback">DE</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/pii-shield.html">Desensitization Shield PII Shield</a></h3><p class="byline">Lin Shen</p></div></div>
+      <p class="desc">AI dialogue and document pure local desensitization restoration tool, pure single file zero network operation (Network = 0), one-click replacement of ID card (ISO 7064 verification), bank card (Luhn verification), mobile phone number, corporate tax number and API key before sending to DeepSeek/ChatGPT/Claude, one-click restoration of the real information after AI reply, supports custom vocabulary and .txt/.md/.csv/.json/.log drag and drop processing, MIT open source, free and no login required</p>
+      <div class="project-tags"><span class="tag">AI Tools</span><span class="tag">Docs &amp; Office</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/pii-shield.html">Details</a><a class="visit" href="https://zidliu11-ops.github.io/pii-shield/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="pii-shield">Visit ↗</a></span></div>
+    </div>
+  </article>
+<article class="project">
+    <span class="project-shot tone-blue" aria-hidden="true"><span class="shot-fallback">20</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/2026-n-1.html">2026 Year-end Bonus Avoidance Pitfalls &amp; Layoffs N+1 Actuarial Desk</a></h3><p class="byline">Lin Shen</p></div></div>
+      <p class="desc">Pure local actuarial tool for finance, taxation and labor law, compares the separate taxation and combined taxation of the 2026 year-end bonus, warns of 6 major blind spots and gives the mathematical optimal split. It also supports N+1/2N compensation for layoffs, three times the social tax exemption and the conversion of untaken annual leave. It can export 1080×1440 desensitized comparison long image PNG, single file zero upload, MIT open source and free</p>
+      <div class="project-tags"><span class="tag">Free Tools</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/2026-n-1.html">Details</a><a class="visit" href="https://zidliu11-ops.github.io/bonus2026/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="2026-n-1">Visit ↗</a></span></div>
+    </div>
+  </article>
+<article class="project">
+    <span class="project-shot tone-sand" aria-hidden="true"><span class="shot-fallback">PU</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/en/p/reportautofill.html">Pure offline enterprise report autofiller ReportAutoFill</a></h3><p class="byline">Lin Shen</p></div></div>
+      <p class="desc">Multi-department report automatic filling tool for corporate intranets, a single file with zero external dependencies can be downloaded file:// runs offline, supports {{field}} and [field] dual syntax placeholders and Excel TSV/CSV/JSON batch import, built-in 4 sets of weekly/monthly report/financial/review templates, one-click export of batch Markdown or print PDF, MIT open source and free</p>
+      <div class="project-tags"><span class="tag">Docs &amp; Office</span><span class="tag">Lifestyle</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-06">2026-12-06</time><span class="foot-edition">Main edition</span></span><span class="project-links"><a class="detail" href="/en/p/reportautofill.html">Details</a><a class="visit" href="https://zidliu11-ops.github.io/report-autofill/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="reportautofill">Visit ↗</a></span></div>
+    </div>
+  </article></div>
+      <div id="emptyState" class="empty" hidden>
+        <span aria-hidden="true">∅</span>
+        <h3 data-i18n="resultsEmptyTitle">No matches found</h3>
+        <p data-i18n="resultsEmptyDesc">Try different keywords or relax your filters.</p>
+        <button type="button" id="emptyReset" data-i18n="resultsEmptyAction">View all</button>
+        <p id="zeroHint" class="zero-hint" hidden></p>
+      </div>
+      <div class="more-wrap"><button id="loadMore" class="more" type="button" hidden data-i18n="resultsLoadMore">Show more</button></div>
     </section>
 
-    <p class="best-intro">Every day we sync a public open-source repository where indie developers and OPCs worldwide submit their work, then organise it by category and by what you're trying to do. The result is a searchable directory of <b>4,071 products</b> that is genuinely easier to browse than scrolling a README.</p>
-
-    <p class="u-note">Product descriptions are machine-translated from the developers&#39; original Chinese (the original text stays untouched on every product&#39;s Chinese page). Every listing links to our English product page, which in turn links to the product&#39;s official site.</p>
-
-    <section class="unique-block">
-      <h2>Browse by category</h2>
-      <div class="category-nav"><a href="/en/c/ai-tools.html"><span class="best-name" style="border:0">AI Tools</span> <small>1393</small></a><a href="/en/c/free-tools.html"><span class="best-name" style="border:0">Free Tools</span> <small>1062</small></a><a href="/en/c/dev-tools.html"><span class="best-name" style="border:0">Dev Tools</span> <small>841</small></a><a href="/en/c/image-tools.html"><span class="best-name" style="border:0">Image Tools</span> <small>783</small></a><a href="/en/c/audio-video.html"><span class="best-name" style="border:0">Audio &amp; Video</span> <small>743</small></a><a href="/en/c/productivity.html"><span class="best-name" style="border:0">Productivity</span> <small>554</small></a><a href="/en/c/browser-extensions.html"><span class="best-name" style="border:0">Browser Extensions</span> <small>497</small></a><a href="/en/c/docs-office.html"><span class="best-name" style="border:0">Docs &amp; Office</span> <small>425</small></a><a href="/en/c/games.html"><span class="best-name" style="border:0">Games</span> <small>234</small></a><a href="/en/c/education.html"><span class="best-name" style="border:0">Education</span> <small>233</small></a><a href="/en/c/social.html"><span class="best-name" style="border:0">Social</span> <small>145</small></a><a href="/en/c/lifestyle.html"><span class="best-name" style="border:0">Lifestyle</span> <small>140</small></a></div>
+    <section class="section" id="collections" aria-labelledby="collectionTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="collectionTitle" data-i18n="discoverCollections">Collections</h2>
+          <p data-i18n="discoverCollectionDesc">Shortlists for common tasks.</p>
+        </div>
+      </div>
+      <div class="collection-grid">
+        <a class="collection" href="/en/topic/pdf.html" data-en-href="/en/topic/pdf.html">
+          <div><h3 data-i18n="discoverCollectionPdf">PDF tools</h3><p data-i18n="discoverCollectionPdfDesc">Convert, merge, compress or OCR PDFs.</p><span class="collection-meta"><span data-i18n="discoverOpenCollection">View collection</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+          <svg class="collection-art" viewBox="0 0 105 85" fill="none" aria-hidden="true"><rect x="23" y="9" width="49" height="60" rx="7" transform="rotate(-10 23 9)" fill="#d5e6d4" stroke="#729887"/><rect x="37" y="14" width="48" height="60" rx="7" transform="rotate(12 37 14)" fill="#f9fcf6" stroke="#467260"/><path d="M46 37l25 5m-27 4 19 4m-21 4 25 5" stroke="#5d8674" stroke-width="2" stroke-linecap="round"/><path d="M74 11v11m-5-5.5h10" stroke="#366b55" stroke-width="1.7"/></svg>
+        </a>
+        <a class="collection" href="/en/local-first.html" data-en-href="/en/local-first.html">
+          <div><h3 data-i18n="discoverCollectionLocal">Local-first tools</h3><p data-i18n="discoverCollectionLocalDesc">Work on files without uploading them.</p><span class="collection-meta"><span data-i18n="discoverOpenCollection">View collection</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+          <svg class="collection-art" viewBox="0 0 105 85" fill="none" aria-hidden="true"><path d="M17 23h71v43H17z" fill="#d9dfef" stroke="#5d6c9c" stroke-width="1.3"/><path d="M23 29h59v28H23z" fill="#f7f9ff" stroke="#7482a9"/><path d="M12 66h81l-5 6H17z" fill="#aebcda" stroke="#5d6c9c"/><path d="M53 32l9 4v6c0 6-9 10-9 10s-9-4-9-10v-6z" fill="#d1d9ed" stroke="#53658f"/><path d="m49 41 3 3 5-6" stroke="#53658f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="collection" href="/en/best-indie-games.html" data-en-href="/en/best-indie-games.html">
+          <div><h3 data-i18n="discoverTaskGames">Play an indie game</h3><p data-i18n="discoverCollectionGamesDesc">Discover games by independent developers.</p><span class="collection-meta"><span data-i18n="discoverOpenCollection">View collection</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+          <svg class="collection-art" viewBox="0 0 105 85" fill="none" aria-hidden="true"><path d="M25 25h55v8h8v27H77v-8H28v8H17V33h8z" fill="#e7d5b8" stroke="#8b643c" stroke-width="1.5"/><path d="M34 32v15m-7-7h14m27-4h1m7 6h1M56 7v12m-6-6h12M22 13h7m-3-3v7" stroke="#805632" stroke-width="2.5" stroke-linecap="square"/><path d="M47 62h11v11H47z" fill="#ebc98d" stroke="#98773d"/></svg>
+        </a>
+      </div>
+      <details class="hub">
+        <summary data-i18n="discoverMoreCollections">Browse all collections</summary>
+        <div class="hub-groups"><!--SSG_HUB_START-->
+<div class="hub-group">
+        <h3 data-i18n="hubGroupRank">Curated lists</h3>
+        <div class="hub-links" style="--hub-cols:6"><a href="/en/best-ai-tools.html" data-en-href="/en/best-ai-tools.html"><span data-i18n-cat="AI 工具精选">AI Tools Picks</span> <small>33</small></a><a href="/en/best-indie-games.html" data-en-href="/en/best-indie-games.html"><span data-i18n-cat="独立游戏精选">Indie Games</span> <small>27</small></a><a href="/en/best-free-tools.html" data-en-href="/en/best-free-tools.html"><span data-i18n-cat="免费工具精选">Free Tools</span> <small>19</small></a><a href="/en/best-dev-tools.html" data-en-href="/en/best-dev-tools.html"><span data-i18n-cat="开发者工具精选">Dev Tools</span> <small>21</small></a><a href="/en/best-productivity-tools.html" data-en-href="/en/best-productivity-tools.html"><span data-i18n-cat="效率工具精选">Productivity</span> <small>15</small></a><a href="/en/best-browser-extensions.html" data-en-href="/en/best-browser-extensions.html"><span data-i18n-cat="浏览器扩展精选">Browser Extensions</span> <small>17</small></a></div>
+      </div>
+      <div class="hub-group">
+        <h3 data-i18n="hubGroupDeep">Deep dives</h3>
+        <div class="hub-links" style="--hub-cols:5"><a href="/en/local-first.html" data-en-href="/en/local-first.html"><span data-i18n="hubLocalFirst">Tools that never upload your files</span> <small>485</small></a><a href="/en/indie-report.html" data-en-href="/en/indie-report.html"><span data-i18n="hubReport">Survival data report</span></a><a href="/en/topic/pdf.html" data-en-href="/en/topic/pdf.html"><span data-i18n="hubPdf">Online PDF tools</span> <small>145</small></a><a href="/en/topic/translate.html" data-en-href="/en/topic/translate.html"><span data-i18n="hubTranslate">Online translation tools</span> <small>91</small></a></div>
+      </div>
+    <!--SSG_HUB_END--></div>
+      </details>
     </section>
 
-    <section class="unique-block">
-      <h2>Start here</h2>
-      <ol class="best-list"><li><a class="best-name" style="display:inline" href="/en/best-ai-tools.html">Best free AI tools</a></li><li><a class="best-name" style="display:inline" href="/en/best-free-tools.html">Free tools</a></li><li><a class="best-name" style="display:inline" href="/en/best-dev-tools.html">Developer tools</a></li><li><a class="best-name" style="display:inline" href="/en/best-productivity-tools.html">Productivity tools</a></li><li><a class="best-name" style="display:inline" href="/en/best-browser-extensions.html">Browser extensions</a></li><li><a class="best-name" style="display:inline" href="/en/best-indie-games.html">Indie games</a></li><li><a class="best-name" style="display:inline" href="/en/local-first.html">Tools that never upload your files</a></li><li><a class="best-name" style="display:inline" href="/en/indie-report.html">Survival data report</a></li><li><a class="best-name" style="display:inline" href="/en/topic/pdf.html">PDF tools</a></li><li><a class="best-name" style="display:inline" href="/en/topic/translate.html">Translation tools</a></li></ol>
+    <section class="discover-faq" aria-labelledby="homeFaqTitle">
+      <h2>What Indie Maker is</h2>
+      <p>A directory of AI tools, websites, apps and games created by indie developers and OPCs worldwide. We don&#39;t build, host or resell any product — we only index and navigate. Entirely free, with no paid ranking.</p>
+      <h2 id="homeFaqTitle">Frequently asked questions</h2><details class="faq-item"><summary>What is this site?</summary><p>AI Indie Maker is a directory of works by indie developers and OPCs worldwide — AI tools, websites, apps and games. We sync from an open-source repository every day, organise everything by category and use case, and make it searchable. We don&#39;t build, host or resell any of the products listed; every listing links to the product&#39;s own site.</p></details><details class="faq-item"><summary>Is it free? Is there a membership?</summary><p>Completely free. There is no membership, no subscription, no paid feature, and no paid ranking. Sorting is by date added or name, and nothing on the site can be bought.</p></details><details class="faq-item"><summary>Why is the site in Chinese if it&#39;s for a global audience?</summary><p>The products are made by Chinese-speaking developers and the upstream data source is Chinese. Product descriptions are machine-translated into English for browsing (the original Chinese stays untouched on each product&#39;s Chinese page), and product names are kept as the developers wrote them. The interface, categories and all editorial pages are available in English.</p></details><details class="faq-item"><summary>I saw a product description mention a membership or a paid plan — is that yours?</summary><p>No. Any pricing, membership or paid tier mentioned in a product&#39;s description belongs to that product itself. This directory is entirely free and has no membership of any kind.</p></details><details class="faq-item"><summary>How do I get my product listed?</summary><p>Submit a pull request to the open-source repository chinese-independent-developer. The directory syncs from it daily, so once your entry is merged it appears here automatically.</p></details>
+      <p>Product descriptions are machine-translated from the developers&#39; original Chinese (the original text stays untouched on every product&#39;s Chinese page). Every listing links to our English product page, which in turn links to the product&#39;s official site.</p>
     </section>
-
-    <section class="faq-list">
-      <h2 class="faq-title">Frequently asked questions</h2>
-      <details class="faq-item"><summary>What is this site?</summary><p>AI Indie Maker is a directory of works by indie developers and OPCs worldwide — AI tools, websites, apps and games. We sync from an open-source repository every day, organise everything by category and use case, and make it searchable. We don&#39;t build, host or resell any of the products listed; every listing links to the product&#39;s own site.</p></details><details class="faq-item"><summary>Is it free? Is there a membership?</summary><p>Completely free. There is no membership, no subscription, no paid feature, and no paid ranking. Sorting is by date added or name, and nothing on the site can be bought.</p></details><details class="faq-item"><summary>Why is the site in Chinese if it&#39;s for a global audience?</summary><p>The products are made by Chinese-speaking developers and the upstream data source is Chinese. Product descriptions are machine-translated into English for browsing (the original Chinese stays untouched on each product&#39;s Chinese page), and product names are kept as the developers wrote them. The interface, categories and all editorial pages are available in English.</p></details><details class="faq-item"><summary>I saw a product description mention a membership or a paid plan — is that yours?</summary><p>No. Any pricing, membership or paid tier mentioned in a product&#39;s description belongs to that product itself. This directory is entirely free and has no membership of any kind.</p></details><details class="faq-item"><summary>How do I get my product listed?</summary><p>Submit a pull request to the open-source repository chinese-independent-developer. The directory syncs from it daily, so once your entry is merged it appears here automatically.</p></details>
-    </section>
-
-    <section class="unique-block">
-      <h2>About the data</h2>
-      <p>Product names, descriptions, developer names and status all come from the open-source repository <a href="https://github.com/1c7/chinese-independent-developer" target="_blank" rel="noreferrer">chinese-independent-developer</a>. We sync it daily and don't rewrite what developers wrote. Any pricing, membership or paid tier mentioned in a product description belongs to that product, not to this directory.</p>
+    <section class="discover-friends" id="friends" aria-labelledby="friendsTitle">
+      <div class="section-heading">
+        <div><h2 id="friendsTitle" data-i18n="discoverFriends">Friends of Indie Maker</h2><p data-i18n="discoverFriendsDesc">Explore other sites built by indie developers.</p></div>
+      </div>
+      <div class="friends-list">
+        <a class="friend" href="https://zm94.com/" hreflang="zh-CN" target="_blank" rel="noopener"><span class="friend-glyph" aria-hidden="true">◇</span><span class="friend-body"><strong data-i18n="discoverFriendName">Dream Window</strong><small data-i18n="discoverFriendDesc">An indie product showcase with free submissions.</small></span><span class="friend-go" aria-hidden="true">↗</span></a>
+        <a class="friends-apply" href="mailto:kolbyzhu5@gmail.com?subject=Indie%20Maker%20Link%20Exchange" data-i18n="discoverFriendsApply">Request a link exchange</a>
+      </div>
     </section>
   </main>
+
   <footer class="imd-footer">
     <p class="footer-brand"><a href="/en/">AI Indie Maker</a><span>Making sure good work gets seen</span></p>
     <nav class="footer-navigation" aria-label="Footer navigation">
       <a href="/en/about.html">About</a>
-      <a href="/en/about.html#friends">Friendly links</a>
+      <a href="#friends">Friends of Indie Maker</a>
       <a href="https://indiemaker.cn/privacy.html" hreflang="zh-CN" lang="zh-CN">Privacy Policy</a>
       <a href="https://indiemaker.cn/contact.html" hreflang="zh-CN" lang="zh-CN">Contact &amp; Feedback</a>
-      <a href="/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a href="/?lang=zh" hreflang="zh-CN" lang="zh-CN">中文</a>
       <a class="footer-support-link" href="/en/about.html#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Support this site</span></a>
     </nav>
     <nav class="footer-cats" aria-label="Browse by category"><span>Categories</span><a href="/en/c/ai-tools.html">AI Tools</a><a href="/en/c/dev-tools.html">Dev Tools</a><a href="/en/c/image-tools.html">Image Tools</a><a href="/en/c/free-tools.html">Free Tools</a><a href="/en/c/audio-video.html">Audio &amp; Video</a><a href="/en/c/productivity.html">Productivity</a><a href="/en/c/browser-extensions.html">Browser Extensions</a><a href="/en/c/docs-office.html">Docs &amp; Office</a><a href="/en/c/games.html">Games</a><a href="/en/c/education.html">Education</a><a href="/en/c/social.html">Social</a><a href="/en/c/lifestyle.html">Lifestyle</a></nav>
   </footer>
+  <script src="/app.js" type="module"></script>
 </body>
 </html>

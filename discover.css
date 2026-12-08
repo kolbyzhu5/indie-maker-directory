@@ -1,0 +1,875 @@
+/* ============================================================================
+   首页（Discover）样式
+   视觉语言来自 indiemaker-discover.html 原型：冷绿纸底 + 深墨绿 + 薄荷强调色，
+   无衬线、紧字距大字标题、圆角白卡、4 列分类、3 列带插画专题、工具栏式目录。
+   全部规则收敛在 body.discover-home 下，避免与 styles.css（暖纸 + 衬线）互相污染。
+   styles.css 先加载、discover.css 后加载，且加了 body.discover-home 前缀，
+   因此在层叠里稳定胜出。
+   ========================================================================== */
+
+.discover-home {
+  --paper: #f6f8f6;
+  --white: #fff;
+  --ink: #152824;
+  --muted: #52675f;
+  --line: #dce5df;
+  --fir: #103832;
+  --action: #145747;
+  --mint: #dbf0ab;
+  --pale: #e9f2eb;
+  --wrap: 1200px;
+  --display: "Avenir Next", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 var(--body);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* styles.css 的纸质纹理与衬线基底在首页要彻底关掉 */
+.discover-home::before { display: none !important; }
+.discover-home button,
+.discover-home input,
+.discover-home select { font: inherit; color: inherit; }
+.discover-home button { cursor: pointer; }
+.discover-home a { color: inherit; text-decoration: none; }
+.discover-home button:focus-visible,
+.discover-home a:focus-visible,
+.discover-home select:focus-visible,
+.discover-home input:focus-visible,
+.discover-home [tabindex]:focus-visible { outline: 3px solid var(--imd-focus); outline-offset: 3px; }
+.discover-home button[hidden],
+.discover-home [hidden] { display: none !important; }
+.discover-home .icon {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+  flex: none; vertical-align: middle;
+}
+.discover-home h1,
+.discover-home h2,
+.discover-home h3 { margin: 0; font-family: var(--display); }
+.discover-home p { margin: 0; }
+.discover-home .shell { width: min(var(--wrap), calc(100% - 80px)); margin-inline: auto; }
+.discover-home main.shell { max-width: none; padding: 0; margin-inline: auto; }
+.discover-home .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.discover-skip {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.discover-skip:focus {
+  position: fixed; z-index: 20; top: 8px; left: 8px; width: auto; height: auto;
+  padding: 10px 14px; background: #fff; color: var(--action);
+  clip-path: none; border: 1px solid var(--line); border-radius: 8px; font-weight: 700;
+}
+
+/* ── 顶栏 ───────────────────────────────────────────────────────────── */
+.discover-home .sitehead { background: #fff; border-bottom: 1px solid #e5ebe7; position: relative; z-index: 5; }
+.discover-home .mast {
+  height: 72px; display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 24px;
+}
+.discover-home .discover-brand {
+  display: inline-flex; align-items: center; gap: 10px; width: max-content; max-width: 100%;
+  font: 800 22px/1 var(--display); letter-spacing: -.045em; color: var(--ink);
+  font-family: var(--display);
+}
+.discover-home .discover-brand .brand-mark { width: 34px; height: 34px; flex: none; }
+.discover-home .discover-nav { display: flex; align-items: center; gap: 26px; }
+.discover-home .discover-nav a {
+  font-size: 14px; font-weight: 600; color: var(--muted); padding: 24px 0; white-space: nowrap;
+  border: 0;
+}
+.discover-home .discover-nav a:hover { color: var(--action); }
+.discover-home .utility { display: flex; align-items: center; justify-content: end; gap: 8px; }
+.discover-home .utility .lang-toggle {
+  min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 13px; background: transparent; border: 1px solid var(--line); border-radius: 9px;
+  font-size: 13px; font-weight: 700; color: var(--action); letter-spacing: .04em;
+}
+.discover-home .utility .lang-toggle:hover { background: var(--pale); border-color: #b6cdbe; }
+/* 顶部唯一的行动按钮：薄荷实底与灰字锚点分层，避免视觉权重倒挂 */
+.discover-home .utility .nav-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 0 14px; border-radius: 9px; white-space: nowrap;
+  background: var(--mint); border: 1px solid #c5e29a; color: var(--fir);
+  font-size: 13.5px; font-weight: 700;
+}
+.discover-home .utility .nav-cta:hover { background: #cfe99a; border-color: #b6d97f; }
+.discover-home .utility .nav-cta svg {
+  width: 13px; height: 13px; fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round;
+}
+.discover-home .utility .nav-cta-short { display: none; }
+/* 当前栏目：加深字色 + 2px 深绿下划线，不用色块，避免与薄荷按钮抢层级 */
+.discover-home .discover-nav a[aria-current="page"] { color: var(--fir); font-weight: 700; }
+.discover-home .discover-nav a[aria-current="page"]::after {
+  content: ""; display: block; height: 2px; margin-top: -2px; background: var(--action);
+}
+/* 窄屏横滑栏目条：桌面不渲染，760px 以下由 media query 打开 */
+.discover-home .nav-strip { display: none; }
+.discover-home .nav-strip .nav-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 32px; padding: 0 10px; border-radius: 8px; white-space: nowrap;
+  background: var(--mint); border: 1px solid #c5e29a; color: var(--fir);
+  font-size: 12.5px; font-weight: 700;
+}
+.discover-home .nav-strip .nav-cta svg {
+  width: 12px; height: 12px; fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round;
+}
+.discover-home .nav-strip .nav-cta-short { display: none; }
+
+/* ── 首屏 ───────────────────────────────────────────────────────────── */
+.discover-home .hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 426px; align-items: center;
+  gap: 56px; padding: 52px 0 40px; min-height: 0;
+}
+.discover-home .hero-copy { min-width: 0; }
+.discover-home .eyebrow {
+  display: flex; align-items: center; gap: 8px; width: max-content; max-width: 100%;
+  margin: 0 0 15px; padding: 5px 10px; border: 1px solid #d5e3d7; border-radius: 999px;
+  background: #ebf3eb; color: var(--action);
+  font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: normal;
+}
+.discover-home .eyebrow #heroTotal { font-variant-numeric: tabular-nums; }
+.discover-home .eyebrow time { font-variant-numeric: tabular-nums; }
+.discover-home .eyebrow-sep { color: #93a89b; }
+.discover-home .signal { width: 7px; height: 7px; border-radius: 50%; background: #3d8d64; flex: none; }
+.discover-home .hero h1,
+.discover-home h1 {
+  font-weight: 800; color: var(--ink); margin: 0 0 14px; max-width: 760px;
+  font-family: var(--display);
+}
+/* 标题是「短引子 + 长主张」结构：引子降级成小字，主张单行放大，
+   靠字号差承担层级，不靠字数堆权重 */
+html[lang="zh-CN"] .discover-home h1 .h1-lead {
+  display: block; font-size: 22px; line-height: 32px; font-weight: 500;
+  letter-spacing: .01em; color: var(--muted); margin-bottom: 6px; font-family: var(--body);
+}
+html[lang="zh-CN"] .discover-home h1 .h1-main {
+  display: block; font-size: clamp(30px, 4vw, 56px); line-height: 1.2;
+  letter-spacing: -.045em; font-weight: 800;
+}
+html[lang="en"] .discover-home h1 .h1-lead {
+  display: block; font-size: 19px; line-height: 28px; font-weight: 500;
+  letter-spacing: 0; color: var(--muted); margin-bottom: 4px; font-family: var(--body);
+}
+html[lang="en"] .discover-home h1 .h1-main {
+  display: block; font-size: clamp(28px, 3.6vw, 50px); line-height: 1.12;
+  letter-spacing: -.035em; font-weight: 780;
+}
+/* 标题分两段：各自成行，避免自然折行把「工具。」孤零零留到第二行 */
+.discover-home .hero h1 > span { display: block; }
+.discover-home .hero h1 em { font-style: normal; color: inherit; font-family: inherit; }
+.discover-home .deck {
+  color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 540px; margin: 0 0 24px;
+}
+
+/* 搜索框 */
+.discover-home .searchbox {
+  position: relative; display: flex; align-items: center; gap: 9px;
+  background: #fff; border: 1px solid #aebfb4; border-radius: 13px;
+  padding: 6px 6px 6px 14px; min-height: 60px; max-width: 690px;
+  box-shadow: 0 4px 10px #10383208;
+}
+.discover-home .searchbox:focus-within {
+  border-color: #338566; box-shadow: 0 0 0 3px #33856624;
+}
+.discover-home .searchbox .search-ico {
+  width: 21px; height: 21px; flex: none; fill: none; stroke: var(--action);
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.discover-home .searchbox input {
+  min-width: 0; flex: 1; border: 0; background: transparent; outline: none !important;
+  padding: 8px 0; font-size: 16px; color: var(--ink); appearance: none;
+}
+.discover-home .searchbox input::-webkit-search-cancel-button { display: none; }
+.discover-home .searchbox input::placeholder { color: #61756c; opacity: 1; }
+.discover-home .search-kbd {
+  border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px;
+  background: var(--paper); color: var(--muted); white-space: nowrap;
+  font: 12px var(--body); font-family: var(--body);
+}
+.discover-home .clear-search {
+  border: 1px solid var(--line); background: #fff; border-radius: 6px;
+  min-height: 27px; padding: 0 7px; font-size: 12px; color: var(--muted);
+}
+.discover-home .clear-search:hover { background: var(--pale); color: var(--action); }
+.discover-home .primary {
+  border: 0; background: var(--action); color: #fff; font-weight: 700;
+  min-height: 45px; padding: 0 17px; border-radius: 9px; white-space: nowrap; font-size: 14px;
+}
+.discover-home .primary:hover { background: var(--fir); }
+.discover-home .primary:disabled { opacity: .66; cursor: default; }
+.discover-home .primary.is-loading::before {
+  content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px;
+  border: 2px solid #ffffff66; border-top-color: #fff; border-radius: 50%;
+  vertical-align: -1px; animation: imd-spin .8s linear infinite;
+}
+@keyframes imd-spin { to { transform: rotate(360deg); } }
+/* 覆盖入口：不是第二个按钮，只是输入框内一段弱化的文字 */
+.discover-home .keyword-override {
+  border: 0; background: transparent; color: var(--imd-text-3); font-size: 12.5px;
+  padding: 4px 2px; white-space: nowrap; min-height: 27px; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: #cbd9d0;
+}
+.discover-home .keyword-override:hover { color: var(--action); text-decoration-color: var(--action); }
+.discover-home .searchbox:focus-within .search-kbd { display: none; }
+
+/* 原型里的「快速关键词」= 首页的 AI 任务示例 */
+.discover-home .quick {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  margin-top: 12px; color: var(--muted); font-size: 12px;
+}
+.discover-home .quick > span { margin-right: 2px; font-weight: 650; }
+.discover-home .quick button {
+  border: 1px solid #dae5dd; background: #fff; border-radius: 6px; color: #415c51;
+  padding: 4px 8px; font-size: 12px; line-height: 1.4; min-height: 29px;
+}
+.discover-home .quick button:hover { background: var(--pale); color: var(--action); border-color: #a9c6b4; }
+.discover-home .ai-note { margin-top: 9px; color: var(--imd-text-3); font-size: 11.5px; line-height: 1.5; max-width: 560px; }
+.discover-home .ai-note a { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 智能下拉：意图色带 + 分组混合流 */
+.discover-home .smart-panel {
+  position: absolute; z-index: 12; top: calc(100% + 6px); left: 0; right: 0;
+  background: #fff; border: 1px solid #b9cbbf; border-radius: 13px;
+  box-shadow: 0 18px 44px #0f322c1f; overflow: hidden;
+}
+.discover-home .smart-panel::before {
+  content: ""; display: block; height: 4px; background: var(--mint);
+}
+.discover-home .smart-panel[data-intent="task"]::before { background: var(--fir); }
+.discover-home .smart-panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px 7px; color: var(--muted); font-size: 11.5px; font-weight: 700;
+  letter-spacing: .02em; border-bottom: 1px solid #eef2ee;
+}
+.discover-home .smart-panel-head span:last-child { font-weight: 500; color: var(--action); }
+.discover-home .smart-group-head {
+  padding: 10px 14px 4px; color: var(--imd-text-3); font-size: 11px; font-weight: 700; letter-spacing: .03em;
+}
+.discover-home .smart-panel-list { max-height: 408px; overflow-y: auto; }
+.discover-home .smart-item {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  border: 0; background: transparent; padding: 9px 14px; font-size: 13.5px; min-height: 38px;
+}
+.discover-home .smart-item:hover,
+.discover-home .smart-item.is-active { background: #eef5ef; }
+.discover-home .smart-item-kind {
+  flex: none; min-width: 34px; text-align: center; font-size: 10.5px; font-weight: 700;
+  padding: 2px 6px; border-radius: 5px;
+  background: var(--pale); color: var(--action); border: 1px solid #d5e6da;
+}
+.discover-home .smart-item-kind.scene { background: #f5f0dd; color: #7a5f28; border-color: #eaddbd; }
+.discover-home .smart-item-kind.category { background: #eef0f7; color: #4a5483; border-color: #dde1f0; }
+.discover-home .smart-item-label {
+  min-width: 0; flex: 1; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.discover-home .smart-item-hint { flex: none; color: var(--imd-text-3); font-size: 11.5px; max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.discover-home .smart-item-go { flex: none; color: var(--imd-faint); font-size: 12px; }
+/* A 组「理解」：不是可选项，是一句可纠正的解释 */
+.discover-home .smart-understand {
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+  background: #f5fae8; border-bottom: 1px solid #e6efd2;
+}
+.discover-home .smart-understand .smart-understand-label { flex: 1; min-width: 0; color: var(--fir); font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.discover-home .smart-understand button { flex: none; border: 0; background: transparent; color: var(--action); font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+.discover-home .smart-panel-foot { padding: 8px 14px 10px; color: var(--imd-text-3); font-size: 11.5px; border-top: 1px solid #eef2ee; }
+
+/* 解释条（AI 成功后） */
+.discover-home .explain-bar {
+  display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 11px 16px;
+  max-width: 690px; background: var(--mint); border-radius: 11px; color: var(--fir);
+  font-size: 13.5px; line-height: 1.5;
+}
+.discover-home .explain-bar[hidden] { display: none; }
+.discover-home .explain-text { flex: 1; min-width: 0; font-weight: 650; }
+.discover-home .explain-bar button { flex: none; border: 0; background: transparent; color: var(--action); font-weight: 700; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+.discover-home .zero-hint { margin-top: 12px; color: var(--muted); font-size: 13px; }
+.discover-home .zero-hint[hidden] { display: none; }
+.discover-home .zero-hint button { border: 0; background: transparent; padding: 0 3px; color: var(--action); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.discover-home .zero-hint a { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 右侧任务卡 */
+.discover-home .route {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 24px 25px 17px; background: var(--fir); color: #fff;
+  border-radius: 22px; min-width: 0;
+}
+.discover-home .route-art {
+  pointer-events: none; position: absolute; right: 0; top: 0;
+  width: 213px; height: 155px; z-index: -1;
+}
+.discover-home .route h2 {
+  font-size: 30px; line-height: 1.1; letter-spacing: -.042em; margin-bottom: 6px;
+  color: #fff; font-weight: 780;
+}
+.discover-home .route > p { font-size: 13px; color: #d2e5de; margin-bottom: 18px; }
+.discover-home .route ol { padding: 0; margin: 0; list-style: none; }
+.discover-home .route li + li { border-top: 1px solid #41635a; }
+.discover-home .route a {
+  display: flex; align-items: center; gap: 11px; width: 100%;
+  color: #fff; text-align: left; padding: 8px 1px; min-height: 47px;
+  font-size: 14px; font-weight: 630;
+}
+.discover-home .route a:hover { color: var(--mint); }
+.discover-home .route .route-ico {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  background: #2b5146; color: var(--mint); border-radius: 7px; flex: none;
+}
+.discover-home .route .route-ico .icon { width: 16px; height: 16px; }
+.discover-home .route .route-end { margin-left: auto; color: var(--mint); width: 16px; height: 16px; }
+.discover-home .route a:focus-visible { outline-color: var(--mint); outline-offset: -2px; }
+
+/* ── 通用区块标题 ─────────────────────────────────────────────────── */
+.discover-home .section { margin-bottom: 40px; scroll-margin-top: 18px; }
+.discover-home .section-heading {
+  display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 14px;
+}
+.discover-home .section-heading h2,
+.discover-home .directory h2 {
+  font-size: clamp(26px, 3vw, 34px); line-height: 1.13; letter-spacing: -.045em;
+  font-weight: 780; color: var(--ink);
+}
+.discover-home .section-heading p { color: var(--muted); margin-top: 4px; font-size: 13px; }
+.discover-home .text-btn {
+  display: inline-flex; align-items: center; gap: 6px; justify-content: end;
+  padding: 0; min-height: 36px; border: 0; background: transparent;
+  color: var(--action); font-weight: 720; font-size: 13px; white-space: nowrap;
+}
+.discover-home .text-btn .icon { width: 15px; height: 15px; transition: transform .18s ease; }
+.discover-home .text-btn .icon.is-up { transform: rotate(180deg); }
+.discover-home .text-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── 分类 ───────────────────────────────────────────────────────────── */
+.discover-home .categories {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.discover-home .category {
+  min-width: 0; min-height: 70px; background: #fff; border: 1px solid var(--line);
+  border-radius: 12px; display: grid; grid-template-columns: 38px minmax(0, 1fr) 15px;
+  align-items: center; gap: 11px; padding: 9px 12px; text-align: left;
+  transition: background .15s ease, border-color .15s ease;
+}
+.discover-home .category:hover,
+.discover-home .category[aria-current="true"] { background: #ebf4ed; border-color: #99b8a6; }
+.discover-home .category .catname { display: block; font-weight: 720; font-size: 14px; line-height: 1.2; color: var(--ink); }
+.discover-home .category .catcount {
+  color: var(--muted); font-size: 12px; line-height: 1.3;
+  font-variant-numeric: tabular-nums; display: block; margin-top: 4px;
+}
+.discover-home .category > .icon { width: 15px; height: 15px; color: #668176; }
+.discover-home .iconbox {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  color: #185b47; border-radius: 9px; background: #e9f4eb; flex: none;
+}
+.discover-home .iconbox .icon { width: 20px; height: 20px; }
+.discover-home .tone-blue { background: #e8eff9; color: #345687; }
+.discover-home .tone-sand { background: #f5efe1; color: #79552f; }
+.discover-home .tone-rose { background: #f5e9ea; color: #844c60; }
+.discover-home .tone-violet { background: #eeebf8; color: #5a4986; }
+.discover-home .tone-sea { background: #e5f1f1; color: #216369; }
+.discover-home .tone-mint { background: #e9f4eb; color: #185b47; }
+/* 默认只显 8 个分类，展开后显示全部 */
+.discover-home .categories:not(.is-open) .category:nth-child(n + 9) { display: none; }
+
+/* ── 专题合集 ───────────────────────────────────────────────────────── */
+.discover-home .collection-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px;
+}
+.discover-home .collection {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(48px, 7vw, 105px);
+  align-items: center; gap: 12px; min-height: 125px; padding: 16px 16px 16px 18px;
+  border: 1px solid #dbe5dc; border-radius: 14px; background: #edf3ea; min-width: 0;
+}
+.discover-home .collection:nth-child(2) { background: #eef0f8; border-color: #e1e4ee; }
+.discover-home .collection:nth-child(3) { background: #f4efe5; border-color: #e9e1d3; }
+.discover-home .collection:hover { border-color: #88ad98; }
+.discover-home .collection h3 { font-size: 17px; line-height: 1.2; letter-spacing: -.024em; color: var(--ink); }
+.discover-home .collection p { font-size: 12px; line-height: 1.38; color: #486157; margin: 5px 0 7px; }
+.discover-home .collection-meta {
+  font-size: 12px; color: var(--action); font-weight: 700;
+  display: flex; align-items: center; gap: 4px;
+}
+.discover-home .collection-meta .icon { height: 14px; width: 14px; }
+.discover-home .collection-art { width: 100%; height: auto; display: block; }
+
+/* 展开的全部专题（沿用 SSG_HUB 结构，仅换配色） */
+/* styles.css 给 .hub 铺了整块面板底 + 边框，首页这里它只是个折叠开关 */
+.discover-home .hub { margin: 14px 0 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.discover-home .hub > summary {
+  cursor: pointer; color: var(--action); font-size: 13px; font-weight: 720;
+  padding: 8px 0; list-style: none;
+}
+.discover-home .hub > summary::-webkit-details-marker { display: none; }
+.discover-home .hub > summary::before { content: "+ "; }
+.discover-home .hub[open] > summary::before { content: "− "; }
+.discover-home .hub-groups {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px; margin-top: 6px; padding: 16px 18px;
+  border: 1px solid var(--line); border-radius: 14px; background: #fff;
+}
+.discover-home .hub-group h3 { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.discover-home .hub-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.discover-home .hub-links a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px;
+  border: 1px solid #dae5dd; border-radius: 7px; background: #fbfdfb;
+  font-size: 12.5px; color: #35544a;
+}
+.discover-home .hub-links a:hover { background: var(--pale); border-color: #a9c6b4; color: var(--action); }
+.discover-home .hub-links small { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 11px; }
+
+/* ── 目录 ───────────────────────────────────────────────────────────── */
+.discover-home .directory { margin-bottom: 40px; scroll-margin-top: 18px; outline: none; }
+.discover-home .directory:focus { outline: none; }
+.discover-home .directory .section-heading { align-items: center; }
+.discover-home .directory .section-heading p { max-width: 56ch; }
+.discover-home .result-tools {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 18px;
+  flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 8px 0; margin-bottom: 14px;
+}
+.discover-home .editions { display: flex; gap: 4px; flex-wrap: wrap; }
+.discover-home .edition {
+  color: var(--muted); border: 1px solid transparent; background: transparent;
+  border-radius: 8px; min-height: 37px; padding: 0 11px; font-size: 13px; font-weight: 650;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.discover-home .edition:hover { background: var(--pale); }
+.discover-home .edition[aria-pressed="true"] {
+  background: #e5f0e7; color: var(--action); border-color: #d3e5d8;
+}
+.discover-home .edition b {
+  font-size: 11.5px; font-weight: 700; color: var(--imd-text-3);
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+.discover-home .edition[aria-pressed="true"] b { color: var(--action); }
+.discover-home .result-tools-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.discover-home .result-tools select {
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  padding: 5px 7px; min-height: 37px; max-width: 100%; font-size: 13px; color: var(--ink);
+}
+.discover-home .include {
+  min-height: 36px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--muted);
+}
+.discover-home .include input { accent-color: var(--action); width: 15px; height: 15px; }
+.discover-home .results-info {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 13px;
+}
+.discover-home .result-status { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.discover-home .result-filter-tag { font-size: 12px; color: var(--imd-text-3); overflow-wrap: anywhere; }
+.discover-home .remove {
+  background: #fff; border: 1px solid var(--line); border-radius: 6px;
+  color: var(--action); font-size: 12px; font-weight: 700; min-height: 28px; padding: 0 8px;
+}
+.discover-home .remove:hover { background: var(--pale); }
+
+/* GN：AI 任务状态 + 任务相关推广（与自然结果严格分离） */
+.discover-home .task-state {
+  font-size: 12.5px; color: var(--action); background: #eaf3ec;
+  border: 1px solid #d5e6da; border-radius: 8px; padding: 7px 11px; margin-bottom: 12px;
+}
+.discover-home .task-promotion {
+  border: 1px solid #d5e6da; border-radius: 12px; background: #f1f7f2;
+  padding: 13px 15px; margin-bottom: 14px;
+  display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 12px;
+}
+.discover-home .task-promotion > div:first-child { display: flex; flex-direction: column; gap: 4px; }
+.discover-home .promotion-label {
+  align-self: start; display: inline-block; width: max-content;
+  color: #3c5548; border: 1px solid #94ac9b; border-radius: 5px;
+  padding: 2px 8px; font-size: 11.5px; font-weight: 720; background: #fff;
+}
+.discover-home .task-promotion h3 {
+  font-size: 16px; line-height: 1.25; letter-spacing: -.02em; color: var(--ink);
+}
+.discover-home .task-disclosure { color: #6a7f74; font-size: 11.5px; line-height: 1.45; }
+.discover-home .task-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 9px;
+}
+
+/* 产品卡 */
+.discover-home .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.discover-home .project {
+  min-width: 0; display: flex; flex-direction: column;
+  padding: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  transition: border-color .16s ease, transform .16s ease;
+}
+.discover-home .project:hover { border-color: #9db9a9; transform: translateY(-2px); }
+/* 图位：固定 16/9。下面垫首字母色块，抓到封面图就盖上去，
+   于是「有图 / 没图 / 图挂了」占位一致，网格不会参差，也不会出现破图图标。 */
+.discover-home .project-shot {
+  position: relative; display: grid; place-items: center;
+  aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid #edf0ed;
+}
+.discover-home .project-shot .shot-fallback {
+  font: 800 30px/1 var(--display); letter-spacing: -.02em; opacity: .55;
+}
+.discover-home .project-shot img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top; display: block;
+}
+.discover-home .project-body {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 13px 16px 12px; flex: 1 1 auto; min-width: 0;
+}
+.discover-home .project-header {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; align-items: center; min-width: 0;
+}
+.discover-home .lettermark {
+  display: grid; place-items: center; width: 39px; height: 39px; border-radius: 10px;
+  font: 800 16px/1 var(--display); font-family: var(--display); overflow: hidden;
+  letter-spacing: -.02em;
+}
+.discover-home .project h3 {
+  font-size: 16px; line-height: 1.3; letter-spacing: -.025em; overflow-wrap: anywhere; color: var(--ink);
+}
+.discover-home .project h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.discover-home .byline {
+  color: var(--muted); font-size: 11px; line-height: 1.4;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.discover-home .project .desc {
+  font-size: 13px; line-height: 1.55; color: #40564d; min-height: 40px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+.discover-home .project-tags { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.discover-home .tag {
+  border: 1px solid #dae5dd; background: #f4f8f4; border-radius: 6px; color: #415c51;
+  padding: 3px 6px; font-size: 11px; line-height: 1.4;
+}
+.discover-home .stop {
+  background: #faf0df; color: #6a4d23; border: 1px solid #eedbc0;
+  padding: 2px 6px; border-radius: 5px; font-size: 11px;
+}
+.discover-home .projectfoot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: auto; padding-top: 8px; border-top: 1px solid #edf0ed; font-size: 12px;
+}
+.discover-home .projectfoot time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.discover-home .projectfoot a {
+  color: var(--action); font-weight: 750; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 27px;
+}
+.discover-home .projectfoot a:hover { text-decoration: underline; }
+.discover-home .projectfoot .icon { width: 13px; height: 13px; }
+.discover-home .foot-meta { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.discover-home .foot-edition {
+  color: var(--imd-text-3); font-size: 11px; border-left: 1px solid #e3eae4; padding-left: 7px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.discover-home .project-links { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+
+.discover-home .empty {
+  border: 1px dashed #aebfb4; border-radius: 12px; padding: 24px 20px; text-align: left;
+}
+.discover-home .empty > span { font-size: 22px; color: var(--imd-faint); }
+.discover-home .empty h3 { font-size: 17px; margin: 6px 0 4px; color: var(--ink); }
+.discover-home .empty p { color: var(--muted); margin: 5px 0 12px; font-size: 13px; }
+.discover-home .empty button {
+  border: 1px solid #bacec0; background: #fff; border-radius: 8px; min-height: 36px;
+  padding: 0 12px; font-weight: 700; color: var(--action); font-size: 13px;
+}
+.discover-home .more-wrap { display: flex; justify-content: center; margin-top: 17px; }
+.discover-home .more {
+  min-height: 42px; padding: 0 15px; border: 1px solid #bacec0; background: #fff;
+  border-radius: 9px; font-weight: 700; color: var(--action); font-size: 13px;
+}
+.discover-home .more:hover { background: var(--pale); }
+
+/* ── 推广专区（好物推荐）───────────────────────────────────────────── */
+.discover-home .sponsor {
+  background: #edf4ee; padding: 20px 23px; margin-bottom: 42px;
+  border: 1px solid #d8e4da; border-radius: 15px;
+}
+.discover-home .sponsor .section-heading { align-items: start; margin-bottom: 13px; }
+.discover-home .sponsor h2 { font-size: 21px; font-weight: 750; color: var(--ink); }
+.discover-home .sponsor .section-heading p { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.discover-home .ad-badge {
+  align-self: start; color: #3c5548; border: 1px solid #94ac9b; border-radius: 5px;
+  padding: 2px 8px; font-size: 11.5px; font-weight: 720; background: #fff; white-space: nowrap;
+}
+.discover-home .sponsorlinks {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.discover-home .sponsorlink {
+  min-height: 48px; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 13px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: 4px 12px;
+}
+.discover-home .sponsorlink:hover { border-color: #84ad94; }
+.discover-home .sponsorlink .promotion-category {
+  grid-column: 1; color: #6d8577; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+}
+.discover-home .sponsorlink h3 {
+  grid-column: 1; font-size: 15px; font-weight: 720; letter-spacing: -.02em; color: var(--ink);
+}
+.discover-home .sponsorlink p { grid-column: 1; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.discover-home .sponsorlink a {
+  /* 隐式行的 -1 不生效，必须显式 span，否则链接会贴在卡片顶部 */
+  grid-column: 2; grid-row: 1 / span 4; align-self: center;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  color: var(--action); font-size: 12.5px; font-weight: 750;
+}
+.discover-home .sponsorlink a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.discover-home .task-cards .sponsorlink { grid-template-columns: minmax(0, 1fr); }
+.discover-home .task-cards .sponsorlink a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 3px; }
+
+/* ── 友情专区 ───────────────────────────────────────────────────────── */
+.discover-home .discover-friends { margin-bottom: 48px; scroll-margin-top: 18px; }
+.discover-home .friends-list {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: stretch;
+}
+.discover-home .friend {
+  display: flex; align-items: center; gap: 12px; min-width: 0;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px;
+}
+.discover-home .friend:hover { border-color: #9db9a9; background: #fbfdfb; }
+.discover-home .friend-glyph {
+  width: 36px; height: 36px; display: grid; place-items: center; flex: none;
+  border-radius: 9px; background: var(--pale); color: var(--action); font-size: 15px;
+}
+.discover-home .friend-body { min-width: 0; display: block; }
+.discover-home .friend-body strong { display: block; font-size: 14px; font-weight: 720; color: var(--ink); }
+.discover-home .friend-body small {
+  display: block; color: var(--muted); font-size: 12px; margin-top: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.discover-home .friend-go { margin-left: auto; color: var(--imd-faint); font-size: 13px; flex: none; }
+.discover-home .friends-apply {
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 16px;
+  min-height: 44px; border: 1px dashed #a9c6b4; border-radius: 12px; background: #fbfdfb;
+  color: var(--action); font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.discover-home .friends-apply:hover { background: var(--pale); border-style: solid; }
+
+/* 英文首页追加的 FAQ 区块 */
+.discover-home .discover-faq { margin-bottom: 44px; }
+.discover-home .discover-faq h2 {
+  font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.035em; margin-bottom: 8px; color: var(--ink);
+}
+.discover-home .discover-faq h2 + h2,
+.discover-home .discover-faq p + h2 { margin-top: 26px; }
+.discover-home .discover-faq p { color: var(--muted); font-size: 14px; line-height: 1.65; max-width: 76ch; }
+
+/* ── 页脚 ───────────────────────────────────────────────────────────── */
+.discover-home .imd-footer {
+  padding: 26px 0 32px; border-top: 1px solid var(--line); background: #edf3ee;
+  display: block; max-width: none; margin: 0;
+}
+.discover-home .imd-footer .footrow {
+  width: min(var(--wrap), calc(100% - 80px)); margin-inline: auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.discover-home .imd-footer .footer-brand {
+  display: inline-flex; align-items: baseline; gap: 10px; min-width: 0; margin: 0;
+  color: var(--ink); opacity: 1;
+}
+.discover-home .imd-footer .footer-brand a {
+  font: 750 17px/1 var(--display); font-family: var(--display);
+  letter-spacing: -.03em; color: var(--ink);
+}
+.discover-home .imd-footer .footer-brand span { color: var(--muted); font-size: 12px; }
+.discover-home .imd-footer .footer-navigation {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 0;
+  width: auto; border: 0; padding: 0;
+}
+.discover-home .imd-footer .footer-navigation a { color: var(--muted); font-size: 12px; }
+.discover-home .imd-footer .footer-navigation a:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.discover-home .imd-footer .footer-navigation > .footer-support-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 32px; padding: 3px 11px; border: 1px solid #b9cdc1; border-radius: 7px;
+  background: #fff; color: var(--action); font-size: 12px;
+}
+.discover-home .imd-footer .footer-navigation > .footer-support-link:hover {
+  border-color: var(--action); background: var(--pale); color: var(--action);
+}
+.discover-home .imd-footer .footer-support-link svg {
+  width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7;
+}
+.discover-home .imd-footer .footer-cats {
+  width: min(var(--wrap), calc(100% - 80px)); margin: 14px auto 0;
+  padding-top: 12px; border-top: 1px solid #dde6df;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+}
+.discover-home .imd-footer .footer-cats > span { color: var(--imd-text-3); font-size: 11.5px; font-weight: 700; }
+.discover-home .imd-footer .footer-cats a { color: var(--muted); font-size: 12px; }
+.discover-home .imd-footer .footer-cats a:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── 响应式 ─────────────────────────────────────────────────────────── */
+@media (max-width: 1050px) {
+  .discover-home .shell { width: calc(100% - 48px); }
+  .discover-home .hero { grid-template-columns: minmax(0, 1fr) minmax(320px, 36%); gap: 30px; }
+  html[lang="zh-CN"] .discover-home h1 .h1-lead { font-size: 19px; line-height: 28px; }
+  html[lang="zh-CN"] .discover-home h1 .h1-main { font-size: clamp(28px, 4.4vw, 48px); }
+  html[lang="en"] .discover-home h1 .h1-lead { font-size: 17px; line-height: 26px; }
+  html[lang="en"] .discover-home h1 .h1-main { font-size: clamp(26px, 4vw, 44px); }
+  .discover-home .discover-nav { gap: 17px; }
+  .discover-home .mast { gap: 13px; }
+  .discover-home .collection { grid-template-columns: minmax(0, 1fr) 66px; padding: 13px; }
+  .discover-home .projects { gap: 9px; }
+  .discover-home .imd-footer .footrow,
+  .discover-home .imd-footer .footer-cats { width: calc(100% - 48px); }
+}
+
+@media (max-width: 900px) {
+  .discover-home .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .discover-home .task-promotion { grid-template-columns: minmax(0, 1fr); }
+  /* 760～900 之间两栏会把搜索框挤到放不下，提前改为上下堆叠 */
+  .discover-home .hero { grid-template-columns: minmax(0, 1fr); gap: 23px; padding: 34px 0 30px; }
+  .discover-home .searchbox { max-width: none; }
+}
+
+@media (max-width: 760px) {
+  .discover-home .shell { width: calc(100% - 36px); }
+  .discover-home .mast {
+    display: flex; justify-content: space-between; height: 62px; gap: 8px;
+  }
+  .discover-home .discover-nav { display: none; }
+  /* 栏目条接管窄屏导航：横滑、零 JS、命中区 44px，不做汉堡抽屉 */
+  .discover-home .nav-strip {
+    display: flex; align-items: center; gap: 18px; height: 44px;
+    padding: 0 18px; border-top: 1px solid #edf1ee;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .discover-home .nav-strip::-webkit-scrollbar { display: none; }
+  .discover-home .nav-strip a {
+    display: inline-flex; align-items: center; min-height: 44px; flex: none;
+    font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  }
+  .discover-home .nav-strip a[aria-current="page"] { color: var(--fir); font-weight: 700; border-bottom: 2px solid var(--action); }
+  .discover-home .nav-strip .nav-cta { min-height: 44px; margin: 0; border-radius: 0; border: 0; padding: 0 12px; }
+  .discover-home .utility .nav-cta { display: none; }
+  .discover-home .hero {
+    grid-template-columns: minmax(0, 1fr); gap: 23px; padding: 29px 0 27px; min-height: 0;
+  }
+  .discover-home .eyebrow { margin-bottom: 11px; flex-wrap: wrap; }
+  html[lang="zh-CN"] .discover-home h1 .h1-lead { font-size: 16px; line-height: 24px; margin-bottom: 4px; }
+  html[lang="zh-CN"] .discover-home h1 .h1-main { font-size: clamp(25px, 6.6vw, 38px); }
+  html[lang="en"] .discover-home h1 .h1-lead { font-size: 15px; line-height: 23px; margin-bottom: 3px; }
+  html[lang="en"] .discover-home h1 .h1-main { font-size: clamp(23px, 6vw, 34px); }
+  .discover-home h1 { margin-bottom: 10px; }
+  .discover-home .deck { margin-bottom: 16px; font-size: 15px; }
+  .discover-home .route { padding: 17px 16px 11px; border-radius: 16px; }
+  .discover-home .route h2 { font-size: 24px; }
+  .discover-home .route > p { margin-bottom: 7px; }
+  .discover-home .route ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 13px; }
+  .discover-home .route li + li { border: 0; }
+  .discover-home .route li:nth-child(n + 3) { border-top: 1px solid #41635a; }
+  .discover-home .route a { font-size: 13px; gap: 6px; padding-inline: 1px; }
+  .discover-home .route .route-ico { width: 24px; height: 24px; }
+  .discover-home .route .route-end { width: 13px; height: 13px; }
+  .discover-home .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .discover-home .collection-grid { grid-template-columns: 1fr; }
+  .discover-home .collection { grid-template-columns: minmax(0, 1fr) 78px; min-height: 96px; }
+  .discover-home .section { margin-bottom: 31px; }
+  .discover-home .directory { margin-bottom: 32px; }
+  .discover-home .section:has(+ .directory) { margin-bottom: 28px; }
+  .discover-home .projects { gap: 9px; }
+  .discover-home .project { padding: 12px; gap: 8px; }
+  .discover-home .sponsor { padding: 15px 16px; }
+  .discover-home .sponsorlinks { grid-template-columns: 1fr; }
+  .discover-home .friends-list { grid-template-columns: minmax(0, 1fr); }
+  .discover-home .imd-footer .footrow,
+  .discover-home .imd-footer .footer-cats { width: calc(100% - 36px); }
+  .discover-home .imd-footer .footer-navigation { gap: 13px; }
+  .discover-home .search-kbd { display: none; }
+  .discover-home .smart-item { min-height: 44px; padding: 10px 14px; }
+  .discover-home .smart-understand button,
+  .discover-home .explain-bar button { min-height: 36px; }
+}
+
+@media (max-width: 560px) {
+  .discover-home .projects { grid-template-columns: 1fr; }
+  .discover-home .search-kbd { display: none; }
+}
+
+@media (max-width: 480px) {
+  .discover-home .shell { width: calc(100% - 28px); }
+  .discover-home .mast { gap: 5px; }
+  .discover-home .discover-brand { font-size: 19px; gap: 7px; }
+  .discover-home .discover-brand .brand-mark { width: 30px; height: 30px; }
+  .discover-home .utility .lang-toggle { min-height: 38px; padding: 0 10px; }
+  .discover-home .utility .nav-cta { min-height: 38px; padding: 0 10px; gap: 4px; font-size: 12.5px; }
+  .discover-home .utility .nav-cta svg { width: 12px; height: 12px; }
+  .discover-home .utility .nav-cta-full { display: none; }
+  .discover-home .utility .nav-cta-short { display: inline; }
+  .discover-home .nav-strip .nav-cta-full { display: none; }
+  .discover-home .nav-strip .nav-cta-short { display: inline; }
+  .discover-home .searchbox { gap: 6px; padding-left: 10px; min-height: 56px; }
+  .discover-home .searchbox input { font-size: 16px; }
+  .discover-home .searchbox .search-ico { width: 18px; height: 18px; }
+  .discover-home .primary { padding: 0 11px; font-size: 13px; min-height: 40px; }
+  .discover-home .keyword-override { font-size: 11.5px; padding: 4px 0; }
+  .discover-home .clear-search { display: none; }
+  .discover-home .smart-item-hint { display: none; }
+  /* styles.css 的胶囊横滑规则会给 .quick-tags 加负 margin，首页这里是双列栅格，需还原 */
+  .discover-home .quick-tags { margin-right: 0; padding-right: 0; }
+  .discover-home .route a { font-size: 12px; }
+  .discover-home .route .route-ico { display: none; }
+  .discover-home .section-heading h2 { font-size: 25px; }
+  .discover-home .section-heading { align-items: start; flex-direction: column; }
+  .discover-home .section-heading .text-btn { justify-content: start; }
+  .discover-home .category {
+    min-height: 62px; grid-template-columns: 31px minmax(0, 1fr) 11px; gap: 7px; padding: 7px 8px;
+  }
+  .discover-home .category > .icon { width: 11px; height: 11px; }
+  .discover-home .iconbox { width: 31px; height: 31px; border-radius: 7px; }
+  .discover-home .iconbox .icon { width: 17px; height: 17px; }
+  .discover-home .category .catname { font-size: 12px; }
+  .discover-home .category .catcount { font-size: 11px; }
+  .discover-home .result-tools { gap: 7px; }
+  .discover-home .edition { padding: 0 8px; font-size: 12px; }
+  .discover-home .sponsorlink { padding: 10px 11px; }
+  .discover-home .imd-footer .footrow,
+  .discover-home .imd-footer .footer-cats { width: calc(100% - 28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discover-home,
+  .discover-home * { scroll-behavior: auto; transition: none !important; animation: none !important; }
+}
+
+/* ══ 精致化层 · 2026-12-07 ══════════════════════════════════════════════
+   首页原有冷绿配色、字号体系与栅格一律不变；只补三件细节：
+   ① 统一的章节竖标 ② 数字/标签的字体角色 ③ 卡片 hover 的层次反馈。 */
+.discover-home .section-heading h2::before,
+.discover-home .directory h2::before {
+  content: ""; display: inline-block; width: 3px; height: .8em;
+  border-radius: 2px; background: var(--action);
+  margin-right: 11px; vertical-align: -.045em;
+}
+.discover-home .section-heading h2,
+.discover-home .directory h2 { letter-spacing: -.04em; }
+.discover-home .section-heading p { letter-spacing: .01em; line-height: 1.6; }
+.discover-home .deck { color: #4a6158; line-height: 1.6; }
+.discover-home .category {
+  box-shadow: 0 1px 2px rgba(16, 56, 50, .025);
+  transition: background .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.discover-home .category:hover,
+.discover-home .category[aria-current="true"] {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -16px rgba(16, 56, 50, .45);
+}
+.discover-home .category .catcount { letter-spacing: .02em; }
+.discover-home .collection-meta,
+.discover-home .foot-meta time,
+.discover-home .ad-badge { font-variant-numeric: tabular-nums; }
+.discover-home .project h3 { letter-spacing: -.022em; }
+@media (max-width: 480px) {
+  .discover-home .section-heading h2::before,
+  .discover-home .directory h2::before { width: 2px; margin-right: 8px; }
+}

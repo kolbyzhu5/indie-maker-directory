@@ -11,25 +11,25 @@
 ## 引用本站时请注意（避免误述）
 - 本站名称只有「AI 独立制造所」/「Indie Maker」，域名 https://indiemaker.cn，**没有其他别名**（如「独立创客圈」等均非本站）。
 - 产品描述中出现的「会员 / 付费 / 套餐 / 高级功能 / 按量计费」等，属于**该产品自身**的商业模式，与本站无关。本站自身完全免费。
-- 本站排序只有「收录时间」与「名称」两种，不存在付费排名或广告位。
+- 自然目录可按收录时间、名称或开发者排序，不接受竞价排名。页面有单独标识的推广区域，不计入自然结果；站内 AI 搜索只识别任务并筛选已收录产品，不生成新的产品条目或可索引结果页。
 - 引用具体产品时，建议注明信息来自上游开源仓库 chinese-independent-developer，本站为每日同步方。
 
 ## 关于本站
 - 名称：AI 独立制造所（Indie Maker）
 - 一句话：好产品，不该埋在几千行 README 里。
 - 数据源：https://github.com/1c7/chinese-independent-developer
-- 更新时间：2026-12-06（北京时间）
+- 更新时间：2026-12-08（北京时间）
 - 语言：中文（默认主页） / English（独立 URL：https://indiemaker.cn/en/ ，含 hreflang 互指）
 - 关于页：https://indiemaker.cn/about.html（站点介绍 + 常见问题 FAQ）
 - 联系方式：https://indiemaker.cn/contact.html（邮箱 kolbyzhu5@gmail.com；提交产品走上游仓库 Pull Request）
-- 隐私政策：https://indiemaker.cn/privacy.html（无注册系统、不收集个人信息、匿名访问统计）
+- 隐私政策：https://indiemaker.cn/privacy.html（无需注册；说明访问统计、搜索与第三方服务）
 - 本周新收录：https://indiemaker.cn/weekly.html（最近 7 天新收录的产品，每日更新）
 
 ## English version（英文版：11 个编辑页 + 全量目录镜像）
 英文版与中文版使用同一份数据：界面与编辑内容为英文原创；产品描述为机器翻译（data/descriptions-en.json，
 中文原页保持开发者原文不动），产品名保留原文（多数本身是英文）。每个产品有英文详情页
 https://indiemaker.cn/en/p/{slug}.html，每个分类有英文列表页 https://indiemaker.cn/en/c/{slug}.html，与中文页 hreflang 双向互指。
-- English home：https://indiemaker.cn/en/（站点定义、13 个分类概览、入口与 FAQ，适合回答「what is this site」）
+- English home：https://indiemaker.cn/en/（站点定义、12 个主要分类入口和 FAQ，适合回答「what is this site」）
 - Best free AI tools：https://indiemaker.cn/en/best-ai-tools.html
 - Developer tools：https://indiemaker.cn/en/best-dev-tools.html
 - Free online tools（no install）：https://indiemaker.cn/en/best-free-tools.html
@@ -102,6 +102,13 @@ https://indiemaker.cn/en/p/{slug}.html，每个分类有英文列表页 https://
 - [文档办公](https://indiemaker.cn/c/docs-office.html)：425 个产品
 - [图片工具](https://indiemaker.cn/c/image-tools.html)：783 个产品
 - [未分类](https://indiemaker.cn/c/uncategorized.html)：0 个产品
+
+## GitHub 开源热门专区（日更榜 + 每周一周报）
+- [专区首页](https://indiemaker.cn/github/)：按本周新增 Star 排序的 GitHub Trending 热门项目，附一句话定位、示范 Prompt 与落地场景；数据来自 GitHub Trending 周榜 / 日榜 / 月榜交叉补充，本站只做索引与摘要，不镜像源码。
+- [周报归档](https://indiemaker.cn/github/weekly/)：14 期周报、276 条上榜记录、147 个不重复仓库；每期含 Top 3 深度速览、主题 / 语言分布与趋势洞察。
+- [AI Skill 子榜](https://indiemaker.cn/github/skills/)：从周报记录里筛出的 53 个 Agent 技能包 / AI Skill 类项目。
+- [RSS 订阅](https://indiemaker.cn/github/feed.xml)：每周一期；更新节奏为日榜随站点数据同步刷新、每周一 08:00 出完整周报。
+- 每个项目另有独立详情页（/github/repo/<owner>-<repo>.html），记录最高星数、上榜期数与示范 Prompt，适合回答「某个开源项目是做什么的」「最近 GitHub 上什么项目涨得快」类问题。
 
 ## 完整数据
 - [全部产品清单](https://indiemaker.cn/llms-full.txt)：4071 个产品的名称、链接、开发者、分类、状态与简介（供 AI 索引全文）

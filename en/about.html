@@ -22,10 +22,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is AI Indie Maker?","acceptedAnswer":{"@type":"Answer","text":"A directory (not a tool site) of AI tools, websites, apps and games created by indie developers and OPCs worldwide. We organise works scattered across GitHub READMEs into a directory that is genuinely easy to browse, search and discover. Indexing and navigation only: we don't build, host or resell any product — entirely free, no membership, no paid ranking."}},{"@type":"Question","name":"Where does the data come from?","acceptedAnswer":{"@type":"Answer","text":"Synced daily from the open-source repository chinese-independent-developer. Product names, descriptions, makers and statuses follow the upstream repository as-is — nothing invented, nothing rewritten."}},{"@type":"Question","name":"How do I submit my product?","acceptedAnswer":{"@type":"Answer","text":"Open a pull request against the data-source repository chinese-independent-developer; your product will be included in the next daily sync. You can also contact me via the Feedback link in the homepage footer to have your product manually added."}},{"@type":"Question","name":"Is there paid ranking?","acceptedAnswer":{"@type":"Answer","text":"No. This is a pure directory — no paid placement and no ad slots. Only the work itself."}},{"@type":"Question","name":"Do you provide these tools? Do you charge for them?","acceptedAnswer":{"@type":"Answer","text":"No, and no. AI Indie Maker only indexes and navigates: every card links to the product's own site. The site itself is entirely free — no membership, no subscription, no paid features, nothing to pay here."}},{"@type":"Question","name":"Why do some descriptions mention \"membership\", \"payment\" or \"premium features\"?","acceptedAnswer":{"@type":"Answer","text":"That's the product's own business model, not ours. Names and descriptions come from the upstream open-source repository and are synced as-is (Markdown syntax cleaned only). If a product says \"unlimited downloads for members\" or \"pay as you go\", that's how that product charges — not this site. This site itself is completely free."}},{"@type":"Question","name":"Does this site go by other names?","acceptedAnswer":{"@type":"Answer","text":"No. This site has one name: AI Indie Maker (Chinese: AI 独立制造所), domain indiemaker.cn. It is not a maker community, does not sell SaaS templates, does not offer site-building services, and has no AI tools of its own — it only lists publicly released works by independent developers. Descriptions elsewhere that use other names or positioning are inaccurate retellings."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"kolbyzhu","jobTitle":["Operator of AI Indie Maker","AI Indie Developer","OPC Practitioner","WorkBuddy Applied Specialist","CodeBuddy Architect"],"email":"kolbyzhu5@gmail.com","url":"https://github.com/kolbyzhu5","description":"Creator and maintainer of AI Indie Maker (indiemaker.cn), an AI indie developer."}</script>
@@ -54,12 +51,9 @@
            ——英文品牌名必须短，否则在 390px 下会文本溢出（实测踩过）。 -->
       <span><strong>Indie Maker</strong><small>AI Indie Maker · indie developer & OPC directory</small></span>
     </a>
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="/en/">Directory</a>
-      <a href="/en/best-ai-tools.html">AI Tools</a>
-      <a href="/en/local-first.html">Local-first tools</a>
-      <a href="https://indiemaker.cn/about.html" hreflang="zh-CN" lang="zh-CN">中文</a>
-    </nav>
+    <nav class="top-nav" aria-label="Main navigation"><a href="/en/c/" data-i18n="navCategories">Categories</a><a href="/en/best/" data-i18n="navRankings">Rankings</a><a href="/en/topic/pdf.html" data-i18n="navTopics">Topics</a><a href="/en/weekly.html" data-i18n="navWeekly">Weekly</a><a href="/github/" data-i18n="navGithub">Open source</a></nav>
+    <div class="utility"><a class="nav-cta" href="/submit.html?lang=en" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="Submit your product for free"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">Get listed</span><span class="nav-cta-short" data-i18n="navSubmitShort">Submit</span></a><a class="detail-lang" href="https://indiemaker.cn/about.html" hreflang="zh-CN" lang="zh-CN">中文</a></div>
+  <nav class="nav-strip" aria-label="Section navigation"><a href="/en/c/" data-i18n="navCategories">Categories</a><a href="/en/best/" data-i18n="navRankings">Rankings</a><a href="/en/topic/pdf.html" data-i18n="navTopics">Topics</a><a href="/en/weekly.html" data-i18n="navWeekly">Weekly</a><a href="/github/" data-i18n="navGithub">Open source</a><a class="nav-cta nav-cta-strip" href="/submit.html?lang=en" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="Submit your product for free"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">Get listed</span><span class="nav-cta-short" data-i18n="navSubmitShort">Submit</span></a></nav>
   </header>
   <main class="detail-main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Directory</a><span class="sep">›</span><span class="current">About</span></nav>
@@ -92,11 +86,12 @@
         <li><b>WorkBuddy Applied Specialist</b></li>
         <li><b>CodeBuddy Architect</b></li>
       </ul>
-      <p class="author-meta">Maintained by kolbyzhu, last updated 2026-12-06. Reach me at <a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a> or <a href="https://github.com/kolbyzhu5" target="_blank" rel="noreferrer">GitHub @kolbyzhu5 ↗</a>.</p>
+      <p class="author-meta">Maintained by kolbyzhu, last updated 2026-12-08. Reach me at <a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a> or <a href="https://github.com/kolbyzhu5" target="_blank" rel="noreferrer">GitHub @kolbyzhu5 ↗</a>.</p>
     </section>
     <section class="support-note" id="support" aria-labelledby="supportTitle">
       <h2 id="supportTitle">Support this site</h2>
-      <p>AI Indie Maker is free and open — no ads, no membership, no paid ranking. It brings in no revenue, but it still costs money to keep running: servers, domain, site improvements and day-to-day maintenance all add up. If this site has helped you, an optional sponsorship helps keep it going for the long term. Sponsorship is entirely voluntary and never affects your access to any feature.</p>
+      <p>AI Indie Maker is free to browse, with no membership or paid ranking. Any affiliate recommendations are separate from the directory and do not affect search rankings. We mark affiliate links and may earn a commission from qualifying purchases.</p>
+      <p>Hosting, domains, and maintenance cost money. If the site helps you, you can support it with an optional contribution. This never affects access to any feature.</p>
       <div class="support-cards">
         <div class="support-card support-card--primary">
           <div class="support-card-head">
@@ -125,11 +120,8 @@
       <p class="support-contact">Want to support us, or just share feedback? Reach us by email: <a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a></p>
     </section>
     <section class="friends-note" id="friends" aria-labelledby="friendsTitle">
-      <h2 id="friendsTitle">Friendly links</h2>
-      <p>Sites also maintained by independent developers — recommending each other so that good work gets seen. To exchange links, reach out by email.</p>
-      <ul class="friend-list">
-        <li><a class="friend-link" href="https://zm94.com/" target="_blank" rel="noopener"><span class="friend-name">Dream Window (造梦橱窗)</span><span class="friend-desc">A showcase directory of indie developers' works · free submission</span></a></li>
-      </ul>
+      <h2 id="friendsTitle">Friends of Indie Maker</h2>
+      <p>Our links have moved to the home page. <a href="/en/#friends">Browse friends of Indie Maker</a>.</p>
     </section>
     <section class="faq-list">
       <h2 class="faq-title">Frequently asked questions</h2>

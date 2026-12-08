@@ -1,5 +1,13 @@
-import { LOCALES, t, setLocale, getCurrentLocale, getSavedLocale, browserLocale, detectLocaleByIP, categoryName } from "./i18n.js";
-import { expandQuery, matchesGroups, suggest, HOT_SCENES } from "./semantic-search.js";
+import { t, setLocale, getCurrentLocale, getSavedLocale, browserLocale, detectLocaleByIP, categoryName } from "./i18n.js";
+import { expandQuery, matchesGroups } from "./semantic-search.js";
+import { buildPanel, detectIntent, relatedScenes } from "./intent.js";
+import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup } from "./discover-ui.js";
+import { localTask, taskLabel, taskTerms, validTaskResult, mayTrackKeyword } from "./task-search.js";
+
+const englishHome = /^\/en\/(?:index\.html)?$/.test(location.pathname);
+const directory = document.querySelector("#directory");
+const form = document.querySelector("#discoverSearch");
+const directoryTitle = document.querySelector("#directoryTitle");
 
 const state = {
   data: null,
@@ -8,13 +16,18 @@ const state = {
   nameEnMap: null,    // id -> { nameEn }（英文界面的机翻产品名，异步加载；slug 不变只改展示名）
   cityEnMap: null,    // 中文城市/地区名 -> 英文（data/cities-en.json，与 scripts/en-pages.mjs 的 CITY_EN 同源）
   query: "",
+  shareKeyword: false,
+  task: null,
+  taskStatus: "",
   edition: "all",
   statuses: new Set(["online", "developing"]),
   category: "",
   sort: "newest",
-  limit: 48,
+  limit: FIRST_PAGE,
   smartOpen: false,  // 智能下拉是否展开
-  smartIndex: -1,    // 键盘选中的下拉项
+  smartIndex: -1,    // 键盘选中的下拉项（跨组连续）
+  intent: "keyword", // 当前输入的判别结果
+  keywordOnly: false,// 用户手动覆盖成「仅按关键词」
   lastResultCount: 0 // 最近一次筛选的结果数（搜索埋点判零结果用）
 };
 
@@ -29,7 +42,14 @@ const elements = {
   loadMore: document.querySelector("#loadMore"),
   sort: document.querySelector("#sortSelect"),
   langToggle: document.querySelector("#langToggle"),
-  smartPanel: document.querySelector("#smartPanel")
+  smartPanel: document.querySelector("#smartPanel"),
+  mainSearch: document.querySelector("#mainSearch"),
+  keywordOverride: document.querySelector("#keywordOverride"),
+  explainBar: document.querySelector("#explainBar"),
+  explainText: document.querySelector("#explainText"),
+  explainEdit: document.querySelector("#explainEdit"),
+  intentLive: document.querySelector("#intentLive"),
+  zeroHint: document.querySelector("#zeroHint")
 };
 
 const editionKeyMap = { main: "editionMain", programmer: "editionProgrammer", game: "editionGame" };
@@ -83,13 +103,33 @@ function buildSlugMap(projects) {
 }
 // ───────────────────────────────────────────────────────────────
 
+// 版面切换与「含已停止」都是按钮/单个复选框（原型目录工具栏形态），
+// 状态仍是 state.edition / state.statuses，DOM 同步收在这里，读写各一处。
+function syncEditionUI() {
+  document.querySelectorAll("#editions [data-edition]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.edition === state.edition));
+  });
+}
+function syncStatusUI() {
+  const box = document.querySelector("#includeInactive");
+  if (box) box.checked = state.statuses.has("inactive");
+}
+function syncCategoryUI() {
+  const select = document.querySelector("#categorySelect");
+  if (select) select.value = state.category || "";
+}
+function setStatusFromBox(checked) {
+  state.statuses = checked ? new Set(["online", "developing", "inactive"]) : new Set(["online", "developing"]);
+}
+
 function readURLState() {
   const params = new URLSearchParams(location.search);
-  state.query = params.get("q") || "";
+  state.query = (params.get("q") || "").slice(0, 160);
+  state.shareKeyword = mayTrackKeyword(state.query);
   state.edition = ["main", "programmer", "game"].includes(params.get("edition")) ? params.get("edition") : "all";
   state.category = params.get("category") || "";
   elements.search.value = state.query;
-  document.querySelector(`input[name="edition"][value="${state.edition}"]`).checked = true;
+  syncEditionUI();
 }
 
 // Umami 追踪器会挂钩 history.replaceState/pushState（挂在 history 实例上），
@@ -101,10 +141,12 @@ function readURLState() {
 // 真正的页面跳转是整页加载，不经过这里，所以不会漏记任何真实 pageview。
 function syncURL() {
   const params = new URLSearchParams();
-  if (state.query) params.set("q", state.query);
+  if (!englishHome && new URLSearchParams(location.search).get("lang") === "zh" && getCurrentLocale() === "zh") params.set("lang", "zh");
+  if (state.query && state.shareKeyword) params.set("q", state.query);
   if (state.edition !== "all") params.set("edition", state.edition);
   if (state.category) params.set("category", state.category);
-  const next = params.size ? `?${params}` : location.pathname;
+  const next = `${location.pathname}${params.size ? `?${params}` : ""}${location.hash}`;
+  if (next === `${location.pathname}${location.search}${location.hash}`) return;
   try {
     History.prototype.replaceState.call(history, null, "", next);
   } catch {
@@ -141,7 +183,7 @@ function trackEvent(name) {
 let lastLoggedQuery = null;
 function logSearch(query, resultCount, source) {
   const q = String(query || "").trim();
-  if (!q) { lastLoggedQuery = null; return; }
+  if (!q || !state.shareKeyword) { lastLoggedQuery = null; return; }
   if (q === lastLoggedQuery) return;
   lastLoggedQuery = q;
   const term = encTerm(q);
@@ -160,7 +202,7 @@ function logPanelClick(kind, label) {
 // 搜索后的转化：点详情/点出站。词取当前 state.query（用户此刻正处于搜索结果里）。
 function logConversion(type) {
   const q = String(state.query || "").trim();
-  if (!q) return; // 没在搜索态，不算搜索转化
+  if (!q || !state.shareKeyword) return; // AI 任务只计匿名事件，不记录原文
   trackEvent(`conv|${type}|${encTerm(q)}`);
 }
 
@@ -177,14 +219,20 @@ function filteredProjects() {
   // 智能语义匹配：把「抠图」「去背景」「把视频转文字」这类大白话/场景词
   // 扩展成同义词组，组内 OR、组间 AND。纯前端词典，不依赖后端与 LLM。
   // 兼容英文界面：expandQuery 对中英触发词都做了映射。
-  const groups = expandQuery(state.query, getCurrentLocale());
+  const locale = getCurrentLocale();
+  const terms = state.task ? [...new Set([...state.task.terms, ...taskTerms(state.task.intent)])].filter((term) => !/^(ai|tool[s]?|image[s]?|picture[s]?|ppt|slides?|工具|图片|简历制作工具)$/i.test(term)) : [];
+  const groups = expandQuery(state.query, locale);
+  const alternatives = terms.map((term) => [expandQuery(term, locale), normalize(term)]).filter(([group]) => group.length);
   const list = state.data.projects.filter((project) => {
     if (state.edition !== "all" && project.edition !== state.edition) return false;
     if (!state.statuses.has(project.status)) return false;
     if (state.category && !project.categories.includes(state.category)) return false;
     if (!groups.length) return true;
-    const haystack = normalize([project.name, displayName(project), project.description, project.maker, project.city, ...project.categories].join(" "));
-    return matchesGroups(groups, haystack, normalize(state.query));
+    const translated = locale === "en" ? state.descEnMap?.[project.id]?.descEn : "";
+    const productText = normalize([project.name, displayName(project), project.description, translated].join(" "));
+    const haystack = [productText, normalize([project.maker, project.city, ...project.categories, ...project.categories.map(categoryName)].join(" "))].join(" ");
+    return matchesGroups(groups, haystack, normalize(state.query)) || alternatives.some(([group, term]) =>
+      state.task?.intent === "slides" ? productText.replace(/(?<=[\p{Script=Han}])\s+(?=[a-z])/gu, "").includes(term) : matchesGroups(group, productText, term));
   });
   return list.sort((a, b) => {
     if (state.sort === "name") return displayName(a).localeCompare(displayName(b), getCurrentLocale() === "zh" ? "zh-CN" : "en");
@@ -229,28 +277,130 @@ function displayCity(raw) {
   return ""; // 含中文且不在映射表 → 隐藏
 }
 
-function cardTemplate(project, index) {
-  const city = displayCity(project.city) ? ` · ${escapeHTML(displayCity(project.city))}` : "";
-  const tags = project.categories.slice(0, 3).map((tag) => `<span>${escapeHTML(categoryName(tag))}</span>`).join("");
-  const editionLabel = t(editionKeyMap[project.edition] || "editionMain");
+function cardTemplate(project, index = 0) {
+  const cityLabel = displayCity(project.city) ? ` · ${displayCity(project.city)}` : "";
   const slug = state.slugMap.get(project.id);
   // 英文界面 + 已有翻译时显示英文描述（data/descriptions-en.json，异步加载）
   const desc = (getCurrentLocale() === "en" && state.descEnMap?.[project.id]?.descEn) || project.description;
-  const visit = `<a class="visit" href="${escapeHTML(project.url)}" target="_blank" rel="noreferrer"${outboundAttrs("card", slug)}>${t("cardVisit")}</a>`;
-  const detail = slug
-    ? `<span class="card-links"><a class="detail" href="${detailHref(slug)}">${t("cardDetail")}</a>${visit}</span>`
-    : visit;
-  return `<article class="project-card" style="animation-delay:${Math.min(index, 12) * 22}ms">
-    <div class="card-top"><span class="edition-badge">${editionLabel}</span><time class="card-date">${project.addedAt}</time></div>
-    <h2><a href="${slug ? detailHref(slug) : escapeHTML(project.url)}"${slug ? "" : ' target="_blank" rel="noreferrer"'}>${escapeHTML(displayName(project))}</a></h2>
-    <p>${escapeHTML(desc)}</p>
-    <div class="card-tags">${tags}</div>
-    <div class="card-footer"><span class="maker">${escapeHTML(project.maker)}${city}</span>${detail}</div>
-  </article>`;
+  // 卡片结构统一由 discover-ui.js 提供，与构建期 SSG 快照、英文首页保持同一份模板
+  return projectCardMarkup({
+    href: slug ? detailHref(slug) : project.url,
+    external: !slug,
+    name: displayName(project),
+    maker: `${project.maker}${cityLabel}`,
+    description: desc,
+    addedAt: project.addedAt,
+    edition: t(editionKeyMap[project.edition] || "editionMain"),
+    statusLabel: project.status === "online" ? "" : t(project.status === "inactive" ? "statusInactive" : "statusDeveloping"),
+    categories: project.categories.map((tag) => categoryName(tag)),
+    detailLabel: t("cardDetail"),
+    visitLabel: t("cardVisit"),
+    visitHref: project.url,
+    outbound: outboundAttrs("card", slug),
+    seed: index,
+    shot: state.shotsMap?.[slug]?.f ? `/${state.shotsMap[slug].f}` : ""
+  });
+}
+
+let taskRequest;
+function stopTask() {
+  taskRequest?.abort();
+  taskRequest = null;
+  state.task = null;
+  state.taskStatus = "";
+}
+
+function renderTask() {
+  const status = document.querySelector("#taskStatus");
+  const section = document.querySelector("#taskPromotion");
+  const cards = document.querySelector("#taskCards");
+  if (!status || !section || !cards) return;
+  const label = taskLabel(state.task?.intent, getCurrentLocale());
+  // 匹配成功改由 hero 里的解释条承担（可解释 + 可纠正），避免结果区重复播报。
+  status.hidden = !state.taskStatus || state.taskStatus === "discoverAiMatched";
+  if (state.taskStatus === "discoverAiLocal") announce(t("smartLiveFallback"));
+  const message = state.taskStatus ? t(state.taskStatus) : "";
+  const text = state.taskStatus === "discoverAiMatched" && label ? `${message} ${label}` : message;
+  if (status.textContent !== text) status.textContent = text;
+
+  // A model result alone cannot select a promotion. Require an editorial tag and
+  // independent evidence from the original task. Never inject these into the grid.
+  const intent = state.task?.intent;
+  const picks = intent && intent !== "other" && intent === localTask(state.query).intent
+    ? [...document.querySelectorAll(`#recommendations[data-affiliate-locale="${getCurrentLocale()}"] [data-tasks]`)]
+        .filter((card) => card.dataset.tasks.split(" ").includes(intent))
+        .sort((a, b) => Number(b.dataset.commission === "true") - Number(a.dataset.commission === "true")).slice(0, 2)
+    : [];
+  section.hidden = !picks.length;
+  const signature = picks.map((card) => card.querySelector("a").dataset.umamiEvent).join(";");
+  if (cards.dataset.signature !== signature) {
+    cards.dataset.signature = signature;
+    cards.replaceChildren(...picks.map((card) => {
+      const copy = card.cloneNode(true);
+      const link = copy.querySelector("a");
+      link.setAttribute("aria-describedby", "taskPromotionTitle");
+      link.dataset.umamiEvent += "|task";
+      return copy;
+    }));
+  }
+  const commissioned = picks.some((card) => card.dataset.commission === "true");
+  document.querySelector("#taskPromotionBadge").textContent = t(commissioned ? "discoverAiAd" : "discoverAiOfficial");
+  document.querySelector("#taskPromotionNote").textContent = t(commissioned ? "discoverAiCommission" : "discoverAiNoCommission");
+}
+
+async function submitTask(query) {
+  stopTask();
+  clearExplain();
+  state.query = query;
+  state.shareKeyword = false;
+  state.limit = FIRST_PAGE;
+  const fallback = localTask(query);
+  // 本地判别抓不到明确任务时，用同义/共现场景词给结果区兜底，
+  // 这样「AI 理解中」阶段先有相关站内结果，而不是空列表等 9 秒。
+  const seeds = fallback.intent === "other" ? relatedScenes(query, getCurrentLocale(), 2).map((s) => s.value) : [];
+  state.task = seeds.length ? { intent: "other", terms: seeds } : fallback;
+  state.taskStatus = "discoverAiPending";
+  closeSmartPanel();
+  syncSearchUI();
+  render();
+  directory.focus();
+  const controller = new AbortController();
+  taskRequest = controller;
+  // 后端上游超时 9s；前端留 1s 余量，避免先于后端放弃导致永远走不到 AI 结果。
+  const timer = setTimeout(() => controller.abort(), 8000);
+  const locale = getCurrentLocale();
+  try {
+    const response = await fetch("/api/task-search", { method: "POST", headers: { "Content-Type": "application/json" },
+      signal: controller.signal, cache: "no-store", body: JSON.stringify({ query, locale }) });
+    if (!response.ok) throw new Error("Task search unavailable");
+    const result = validTaskResult(await response.json());
+    if (!result) throw new Error("Invalid task result");
+    if (taskRequest !== controller) return;
+    const conflict = fallback.intent !== "other" && result.intent !== fallback.intent
+      && !(fallback.intent === "image-edit" && ["image-background", "image-compress"].includes(result.intent));
+    const matched = !conflict && (result.intent !== "other" || result.terms.length);
+    state.task = matched ? result : fallback;
+    state.taskStatus = matched ? "discoverAiMatched" : "discoverAiNoMatch";
+    if (matched && !taskLabel(result.intent, locale)) state.taskStatus = "discoverAiKeywords";
+    trackEvent(`ai-search|${matched ? "matched" : "unclassified"}`);
+    if (!matched) announce(t("smartLiveFallback"));
+  } catch {
+    if (taskRequest !== controller) return;
+    state.taskStatus = "discoverAiLocal";
+    trackEvent("ai-search|fallback");
+  } finally {
+    clearTimeout(timer);
+    if (taskRequest === controller) {
+      taskRequest = null;
+      syncSearchUI();
+      render();
+    }
+  }
 }
 
 function render() {
   if (!state.data) return;
+  renderTask();
   const projects = filteredProjects();
   state.lastResultCount = projects.length;
   // 每次有 query 的渲染都尝试上报；logSearch 内部去重（同词只记一次）。
@@ -261,95 +411,193 @@ function render() {
   const filters = [
     state.query && `“${state.query}”`,
     state.edition !== "all" && t(editionKeyMap[state.edition]),
-    state.category
+    state.category && categoryName(state.category)
   ].filter(Boolean);
+  const isFiltered = filters.length > 0 || !state.statuses.has("online") || !state.statuses.has("developing") || state.statuses.has("inactive") || state.sort !== "newest";
+  directoryTitle.textContent = t(isFiltered ? "discoverResults" : "discoverLatest");
+  elements.clear.hidden = !elements.search.value;
   elements.activeFilter.textContent = filters.join(" · ");
   elements.grid.innerHTML = projects.slice(0, state.limit).map(cardTemplate).join("");
   elements.grid.hidden = projects.length === 0;
   elements.empty.hidden = projects.length !== 0;
   elements.loadMore.hidden = projects.length <= state.limit;
-  const remaining = Math.min(48, projects.length - state.limit);
-  elements.loadMore.lastChild.textContent = `${t("resultsLoadMoreCount", remaining)} ↓`;
-  document.querySelectorAll("#quickTags button").forEach((button) => button.classList.toggle("active", button.dataset.category === state.category));
+  const remaining = Math.min(NEXT_PAGE, projects.length - state.limit);
+  if (!elements.loadMore.hidden) elements.loadMore.textContent = `${t("resultsLoadMoreCount", remaining)} ↓`;
+  elements.quickTags.querySelectorAll("[data-category]").forEach((link) => {
+    link.setAttribute("aria-current", String(link.dataset.category === state.category));
+  });
+  syncEditionUI();
+  syncStatusUI();
+  syncCategoryUI();
+  const resetButton = document.querySelector("#resetFilters");
+  if (resetButton) resetButton.hidden = !isFiltered;
+  renderExplain();
+  renderZeroHint();
   syncURL();
 }
 
 function reset() {
+  stopTask();
+  clearExplain();
+  state.keywordOnly = false;
   state.query = "";
+  state.shareKeyword = false;
   state.edition = "all";
   state.category = "";
   state.statuses = new Set(["online", "developing"]);
-  state.limit = 48;
+  state.sort = "newest";
+  elements.sort.value = "newest";
+  state.limit = FIRST_PAGE;
   elements.search.value = "";
-  document.querySelector('input[name="edition"][value="all"]').checked = true;
-  document.querySelectorAll('input[name="status"]').forEach((input) => { input.checked = input.value !== "inactive"; });
+  syncSearchUI();
   render();
 }
 
-// ── 智能搜索下拉（零后端）──────────────────────────────────────────
-// 两种状态：
-//   ① 空输入 + 聚焦 → 展示「热门场景词」（点一下就按场景搜，教用户会搜）
-//   ② 有输入 → 展示联想词（产品名/分类前缀匹配）+ 一行「用大白话回车搜索」
-// 下拉是纯粹的辅助，最终筛选仍走 filteredProjects 的语义匹配。
-function panelItems() {
-  const q = normalize(elements.search.value);
-  if (!q) {
-    return (HOT_SCENES[getCurrentLocale()] || HOT_SCENES.zh).map((s) => ({ kind: "scene", label: s.label, value: s.q }));
-  }
-  const hits = suggest(elements.search.value, state.data?.projects || [], 6);
-  return hits.map((name) => ({ kind: "suggest", label: name, value: name }));
+// ── 意图判别 + 混合智能下拉（零后端）────────────────────────────────
+// name / category / scene / keyword 本地短路出结果，只有 task 才走 AI。
+// 下拉是 A理解 / B直接打开 / C相关任务 / D分类入口 的混合流，随输入实时变化。
+function panelContext() {
+  const categories = [...(elements.quickTags?.querySelectorAll("[data-category]") || [])].map((link) => link.dataset.category);
+  const categoryLabels = Object.fromEntries(categories.map((key) => [key, categoryName(key)]));
+  return { projects: state.data?.projects || [], categories, categoryLabels, locale: getCurrentLocale() };
+}
+function panelData() {
+  const ctx = panelContext();
+  return buildPanel(elements.search.value, { ...ctx, detection: detectIntent(elements.search.value, ctx) });
+}
+// 「理解」行不可选，不进键盘索引；其余条目跨组扁平连续。
+function panelItems() { return panelData().items.filter((item) => item.group !== "understand"); }
+function effectiveIntent(value) {
+  const d = detectIntent(value, panelContext());
+  return state.keywordOnly ? "keyword" : d.intent;
 }
 
+const GROUP_TITLE = { open: "smartGroupOpen", tasks: "smartGroupTasks", categories: "smartGroupCategories" };
 function renderSmartPanel() {
   const panel = elements.smartPanel;
   if (!panel) return;
+  elements.search.setAttribute("aria-expanded", state.smartOpen && state.data ? "true" : "false");
+  elements.search.removeAttribute("aria-activedescendant");
   if (!state.smartOpen || !state.data) { panel.hidden = true; return; }
-  const items = panelItems();
+  const data = panelData();
+  const items = data.items.filter((item) => item.group !== "understand");
   const q = normalize(elements.search.value);
-  // 有输入但联想为空（例如输入的是场景词）：给一行「回车智能搜索」提示，
-  // 避免下拉凭空消失让用户以为没反应。搜索本身仍走 filteredProjects 的语义匹配。
-  if (!items.length) {
-    if (!q) { panel.hidden = true; return; }
-    panel.innerHTML = `<div class="smart-panel-head">${escapeHTML(t("smartPlainHint"))}</div>`;
-    panel.hidden = false;
-    return;
-  }
-  const head = q ? t("smartSuggestTitle") : t("smartSceneTitle");
-  const rows = items.map((item, i) =>
-    `<button type="button" class="smart-item${i === state.smartIndex ? " is-active" : ""}" data-smart-index="${i}" data-smart-value="${escapeHTML(item.value)}" data-smart-label="${escapeHTML(item.label)}">` +
-      `<span class="smart-item-kind ${item.kind}">${item.kind === "scene" ? escapeHTML(t("smartSceneBadge")) : escapeHTML(t("smartSuggestBadge"))}</span>` +
-      `<span class="smart-item-label">${escapeHTML(item.label)}</span>` +
-      `<span class="smart-item-go" aria-hidden="true">↗</span>` +
-    `</button>`
-  ).join("");
-  panel.innerHTML = `<div class="smart-panel-head">${escapeHTML(head)}</div><div class="smart-panel-list">${rows}</div>`;
+  panel.dataset.intent = state.keywordOnly ? "keyword" : data.intent;
+  const head = q ? "" :
+    `<div class="smart-panel-head"><span>${escapeHTML(t("smartSceneTitle"))}</span><span>${escapeHTML(t("smartPlainHint"))}</span></div>`;
+  const understand = data.items.find((item) => item.group === "understand");
+  const understandRow = understand
+    ? `<div class="smart-understand"><span class="smart-understand-label">${escapeHTML(t("smartUnderstand"))} ${escapeHTML(understand.label)}</span><button type="button" data-smart-edit>${escapeHTML(t("smartUnderstandEdit"))}</button></div>`
+    : "";
+  let group = "";
+  const rows = items.map((item, i) => {
+    const title = item.group !== group ? `<div class="smart-group-head" role="presentation">${escapeHTML(t(GROUP_TITLE[item.group] || "smartGroupOpen"))}</div>` : "";
+    group = item.group;
+    const badge = item.kind === "scene" ? t("smartSceneBadge") : item.kind === "category" ? t("smartGroupCategories") : t("smartSuggestBadge");
+    const hint = item.hint === "hot" ? t("smartHot")
+      : item.kind === "name" ? (item.hint ? categoryName(item.hint) : t("smartEnter"))
+      : t("smartEnter");
+    return title +
+      `<button type="button" id="smart-option-${i}" role="option" tabindex="-1" aria-selected="${i === state.smartIndex}" class="smart-item${i === state.smartIndex ? " is-active" : ""}" data-smart-index="${i}" data-smart-kind="${item.kind}" data-smart-value="${escapeHTML(item.value)}" data-smart-label="${escapeHTML(item.label)}">` +
+        `<span class="smart-item-kind ${item.kind}">${escapeHTML(badge)}</span>` +
+        `<span class="smart-item-label">${escapeHTML(item.label)}</span>` +
+        `<span class="smart-item-hint" aria-hidden="true">${escapeHTML(hint)}</span>` +
+      `</button>`;
+  }).join("");
+  const foot = q && !items.length ? `<div class="smart-panel-foot">${escapeHTML(t("smartPlainHint"))}</div>` : "";
+  panel.innerHTML = head + understandRow + `<div class="smart-panel-list" role="group" aria-label="${escapeHTML(t("smartSceneTitle"))}">${rows}</div>` + foot;
   panel.hidden = false;
+  if (state.smartIndex >= 0 && items[state.smartIndex]) elements.search.setAttribute("aria-activedescendant", `smart-option-${state.smartIndex}`);
 }
 
+// 输入框、主动作、覆盖入口、意图色带跟着意图一起变形
+let lastLoggedIntent = null;
+function syncSearchUI() {
+  const value = elements.search.value.trim();
+  const intent = effectiveIntent(value);
+  state.intent = intent;
+  if (elements.mainSearch) {
+    elements.mainSearch.textContent = t(intent === "task" ? "discoverFindTools" : "discoverSearch");
+    const loading = !!taskRequest && state.taskStatus === "discoverAiPending";
+    elements.mainSearch.disabled = loading;
+    elements.mainSearch.classList.toggle("is-loading", loading);
+  }
+  if (elements.keywordOverride) elements.keywordOverride.hidden = !value;
+  if (elements.smartPanel) elements.smartPanel.dataset.intent = intent;
+  if (value && lastLoggedIntent !== `${value}|${intent}`) {
+    lastLoggedIntent = `${value}|${intent}`;
+    trackEvent(`intent|${intent}`);
+  }
+  if (!value) lastLoggedIntent = null;
+}
+function announce(message) {
+  if (elements.intentLive && elements.intentLive.textContent !== message) elements.intentLive.textContent = message;
+}
+function renderExplain() {
+  if (!elements.explainBar) return;
+  const ok = !!state.task && (state.taskStatus === "discoverAiMatched" || state.taskStatus === "discoverAiKeywords");
+  elements.explainBar.hidden = !ok;
+  if (!ok) return;
+  const label = taskLabel(state.task.intent, getCurrentLocale()) || state.task.terms?.[0] || t("smartPlainHint");
+  elements.explainText.textContent = `${t("discoverExplainPrefix")} ${label} · ${t("explainReordered", state.lastResultCount)}`;
+  announce(t("smartLiveUnderstood").replace("{0}", label));
+}
+function renderZeroHint() {
+  const hint = elements.zeroHint;
+  if (!hint) return;
+  if (!state.query || state.lastResultCount !== 0) { hint.hidden = true; hint.innerHTML = ""; return; }
+  const picks = panelData().items.filter((i) => i.group !== "understand" && (i.kind === "scene" || i.kind === "category")).slice(0, 3);
+  const links = picks.map((i) => `<button type="button" data-zero-value="${escapeHTML(i.value)}" data-zero-kind="${i.kind}">${escapeHTML(i.label)}</button>`).join("、");
+  hint.innerHTML = `${escapeHTML(t("smartEmptyHint"))}${links ? ` ${links} · ` : " "}<a href="/submit.html">${escapeHTML(t("smartSubmitLink"))}</a>`;
+  hint.hidden = false;
+}
+function editExplanation() {
+  closeSmartPanel();
+  elements.search.focus();
+  elements.search.select();
+  openSmartPanel();
+  trackEvent("explain-edit|" + encTerm(state.task ? taskLabel(state.task.intent, getCurrentLocale()) : ""));
+}
 function openSmartPanel() {
   state.smartOpen = true;
   state.smartIndex = -1;
-  elements.search.setAttribute("aria-expanded", "true");
+  syncSearchUI();
   renderSmartPanel();
 }
-
 function closeSmartPanel() {
   state.smartOpen = false;
   state.smartIndex = -1;
   elements.search.setAttribute("aria-expanded", "false");
+  elements.search.removeAttribute("aria-activedescendant");
   if (elements.smartPanel) elements.smartPanel.hidden = true;
 }
-
-function applySmartValue(value, source, label) {
-  elements.search.value = value;
-  state.query = value.trim();
-  state.limit = 48;
-  // 来源传给 render 里的 logSearch，绑定到 search 事件（scene/suggest 来源事件）
-  state.lastSearchSource = source || null;
-  // 下拉项被点击本身就是信号：记录用户看到的 label（场景词"抠图去背景"比 value"抠图"更有意义）
-  if (source === "scene" || source === "suggest") logPanelClick(source, label || value);
+function applySmartValue(value, kind, label) {
+  stopTask();
+  clearExplain();
+  state.keywordOnly = false;
+  if (kind === "category") {
+    elements.search.value = "";
+    state.query = "";
+    state.shareKeyword = false;
+    state.category = value;
+  } else {
+    elements.search.value = value;
+    state.query = value.trim();
+    state.shareKeyword = mayTrackKeyword(state.query);
+    state.lastSearchSource = kind === "scene" ? "scene" : "suggest";
+  }
+  state.limit = FIRST_PAGE;
+  // 保留既有 scene|/suggest| 事件口径，同时用 panel| 记更细的 kind
+  if (kind === "scene" || kind === "name" || kind === "category") logPanelClick(kind === "scene" ? "scene" : "suggest", label || value);
+  trackEvent(`panel|${kind}|${encTerm(label || value)}`);
   closeSmartPanel();
+  syncSearchUI();
   render();
+  directory.focus();
+}
+function clearExplain() {
+  if (elements.explainBar) elements.explainBar.hidden = true;
+  announce("");
 }
 
 // 注入 ItemList 结构化数据（帮助 Google 展示富结果）
@@ -358,11 +606,12 @@ function applySmartValue(value, source, label) {
 const SITE_URL = "https://indiemaker.cn";
 function injectItemListJSONLD() {
   if (!state.data) return;
-  const items = state.data.projects.slice(0, 10).map((project, index) => ({
+  if (document.querySelector('script[data-seo="itemlist"]')) return; // Preserve the indexed locale's static list.
+  const items = state.data.projects.filter((project) => project.status !== "inactive").slice(0, FIRST_PAGE).map((project, index) => ({
     "@type": "ListItem",
     "position": index + 1,
     "name": displayName(project),
-    "url": `${SITE_URL}/p/${state.slugMap.get(project.id)}.html`
+    "url": `${SITE_URL}${englishHome ? "/en" : ""}/p/${state.slugMap.get(project.id)}.html`
   }));
   const ld = {
     "@context": "https://schema.org",
@@ -370,7 +619,6 @@ function injectItemListJSONLD() {
     "name": "全网独立开发者及OPC产品列表",
     "itemListElement": items
   };
-  document.querySelectorAll('script[data-seo="itemlist"]').forEach((node) => node.remove());
   const script = document.createElement("script");
   script.type = "application/ld+json";
   script.dataset.seo = "itemlist";
@@ -382,6 +630,7 @@ function injectItemListJSONLD() {
 function applyLocale() {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
+    if (el.id === "syncTime" || el.id === "resultCount") return; // Keep static counts until the dataset is loaded.
     // 元素若带 data-i18n-attr，只更新属性，不覆盖子内容
     if (el.hasAttribute("data-i18n-attr")) {
       el.setAttribute(el.getAttribute("data-i18n-attr"), t(key));
@@ -410,6 +659,19 @@ function applyLocale() {
   // 动态重建：需要根据 locale 重绘
   const isZh = getCurrentLocale() === "zh";
   document.documentElement.lang = isZh ? "zh-CN" : "en";
+  document.querySelectorAll("[data-en-href]").forEach((a) => {
+    a.dataset.zhHref ||= a.getAttribute("href");
+    a.setAttribute("href", isZh ? a.dataset.zhHref : a.dataset.enHref);
+  });
+  document.querySelectorAll("[data-zh-only]").forEach((link) => { link.hidden = !isZh; });
+  elements.quickTags.querySelectorAll("[data-category]").forEach((a) => {
+    a.dataset.categoryPath ||= a.getAttribute("href").replace(/^\/en\//, "/");
+    a.setAttribute("href", `${isZh ? "" : "/en"}${a.dataset.categoryPath}`);
+  });
+  document.querySelectorAll("[data-affiliate-locale]").forEach((section) => {
+    section.hidden = section.dataset.affiliateLocale !== getCurrentLocale();
+  });
+  if (englishHome) return; // Keep the canonical English home's editorial metadata.
   document.title = isZh ? "AI 独立制造所 - 独立开发者项目导航 | AI 工具合集" : "Indie Maker · AI tools directory for indie developers";
   // 产品数动态化：优先用真实数据，避免硬编码数字过时拖累 SERP 相关性
   const totalCount = state.data?.counts?.total;
@@ -442,8 +704,19 @@ function renderLocaleDependent() {
   if (heroTotal) heroTotal.textContent = loc === "zh" ? total.toLocaleString("zh-CN") : total.toLocaleString("en");
   const syncEl = document.querySelector("#syncTime");
   if (syncEl) syncEl.textContent = t("syncTime", new Date(state.data.generatedAt));
-  const categories = Object.entries(state.data.categoryCounts).sort((a, b) => b[1] - a[1]).slice(0, 9);
-  elements.quickTags.innerHTML = categories.map(([name, count]) => `<button type="button" data-category="${escapeHTML(name)}">${escapeHTML(categoryName(name))} <small>${count}</small></button>`).join("");
+  elements.quickTags.querySelectorAll("[data-category]").forEach((link) => {
+    link.querySelector(".discover-category-label").textContent = categoryName(link.dataset.category);
+  });
+  // 工具栏分类下拉：首项「全部分类」+ 12 个分类名都要跟着界面语言走
+  const catSelect = document.querySelector("#categorySelect");
+  if (catSelect) {
+    if (catSelect.options[0]) catSelect.options[0].textContent = t("categoryAll");
+    [...catSelect.options].slice(1).forEach((option) => { option.textContent = categoryName(option.value); });
+  }
+  const catToggleLabel = document.querySelector("#toggleCatsLabel");
+  if (catToggleLabel) catToggleLabel.textContent = t(elements.quickTags.classList.contains("is-open") ? "discoverFewerCats" : "discoverMoreCats");
+  if (state.query) elements.clear.hidden = false;
+  syncSearchUI(); // 主动作、覆盖入口、解释条文案随语言切换
   if (state.smartOpen) renderSmartPanel(); // 下拉标题/场景词随语言切换
   render();
 }
@@ -490,22 +763,79 @@ function ensureEnDescriptions() {
 
 function bindEvents() {
   let timer;
+  const focusDirectory = () => directory.focus();
+  const setKeyword = () => {
+    stopTask();
+    clearExplain();
+    state.query = elements.search.value.trim();
+    state.shareKeyword = mayTrackKeyword(state.query);
+    state.limit = FIRST_PAGE;
+    closeSmartPanel();
+    syncSearchUI();
+    render();
+    reportFilterUse("search");
+    focusDirectory();
+  };
+  document.querySelector(".discover-examples").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-query]");
+    if (!button || !state.data) return;
+    clearTimeout(timer);
+    const query = button.textContent.trim();
+    elements.search.value = query;
+    state.keywordOnly = false;
+    void submitTask(query);
+  });
+  form.addEventListener("submit", (event) => {
+    if (!state.data) return;
+    event.preventDefault();
+    clearTimeout(timer);
+    const query = elements.search.value.trim();
+    // 意图由系统判断：只有 task 才调 AI，其余全部本地出结果。
+    if (!state.keywordOnly && effectiveIntent(query) === "task") void submitTask(query);
+    else setKeyword();
+  });
+  elements.keywordOverride?.addEventListener("click", () => {
+    clearTimeout(timer);
+    state.keywordOnly = true;
+    trackEvent("override-keyword|" + encTerm(elements.search.value.trim()));
+    syncSearchUI();
+    setKeyword();
+  });
+  elements.explainEdit?.addEventListener("click", editExplanation);
+  elements.zeroHint?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-zero-value]");
+    if (button) applySmartValue(button.dataset.zeroValue, button.dataset.zeroKind, button.textContent);
+  });
   elements.search.addEventListener("input", () => {
     clearTimeout(timer);
+    stopTask();
+    clearExplain();
+    state.keywordOnly = false;
+    renderTask();
+    elements.clear.hidden = !elements.search.value;
     openSmartPanel();
-    timer = setTimeout(() => { state.query = elements.search.value.trim(); state.limit = 48; render(); reportFilterUse("search"); }, 120);
+    timer = setTimeout(() => {
+      state.query = elements.search.value.trim();
+      // Do not save in-progress typing to analytics or the address bar.
+      state.shareKeyword = false;
+      state.limit = FIRST_PAGE;
+      render();
+    }, 120);
+  });
+  form.addEventListener("focusout", (event) => {
+    if (!form.contains(event.relatedTarget)) closeSmartPanel();
   });
   elements.search.addEventListener("focus", openSmartPanel);
   // 键盘：上下选、回车确认、Esc 关闭。下拉用 mousedown 命中（避免 blur 先触发关闭）。
   elements.search.addEventListener("keydown", (event) => {
-    if (!state.smartOpen || elements.smartPanel?.hidden) return;
+    if (event.isComposing || !state.smartOpen || elements.smartPanel?.hidden) return;
     const items = panelItems();
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       if (!items.length) return;
       event.preventDefault();
       state.smartIndex = event.key === "ArrowDown"
         ? (state.smartIndex + 1) % items.length
-        : (state.smartIndex - 1 + items.length) % items.length;
+        : (state.smartIndex < 0 ? items.length - 1 : (state.smartIndex - 1 + items.length) % items.length);
       renderSmartPanel();
     } else if (event.key === "Enter") {
       if (state.smartIndex >= 0 && items[state.smartIndex]) {
@@ -521,13 +851,16 @@ function bindEvents() {
   });
   if (elements.smartPanel) {
     elements.smartPanel.addEventListener("mousedown", (event) => {
+      if (event.target.closest("[data-smart-value]")) event.preventDefault();
+    });
+    elements.smartPanel.addEventListener("click", (event) => {
+      if (event.target.closest("[data-smart-edit]")) { editExplanation(); return; }
       const item = event.target.closest("[data-smart-value]");
       if (!item) return;
-      event.preventDefault(); // 阻止 input 失焦，让点击走完
+      clearTimeout(timer);
       const value = item.getAttribute("data-smart-value");
       const label = item.getAttribute("data-smart-label") || value;
-      const kind = item.querySelector(".smart-item-kind")?.classList.contains("scene") ? "scene" : "suggest";
-      applySmartValue(value, kind, label);
+      applySmartValue(value, item.getAttribute("data-smart-kind") || "name", label);
     });
   }
   // 点搜索框外面关闭下拉
@@ -536,23 +869,81 @@ function bindEvents() {
     if (event.target.closest(".search-wrap") || event.target.closest("#smartPanel")) return;
     closeSmartPanel();
   });
-  elements.clear.addEventListener("click", () => { state.query = ""; elements.search.value = ""; closeSmartPanel(); elements.search.focus(); render(); });
-  document.querySelectorAll('input[name="edition"]').forEach((input) => input.addEventListener("change", () => { state.edition = input.value; state.limit = 48; render(); reportFilterUse("edition"); }));
-  document.querySelectorAll('input[name="status"]').forEach((input) => input.addEventListener("change", () => { input.checked ? state.statuses.add(input.value) : state.statuses.delete(input.value); state.limit = 48; render(); reportFilterUse("status"); }));
-  elements.sort.addEventListener("change", () => { state.sort = elements.sort.value; render(); reportFilterUse("sort"); });
-  elements.quickTags.addEventListener("click", (event) => { const button = event.target.closest("button"); if (!button) return; state.category = state.category === button.dataset.category ? "" : button.dataset.category; state.limit = 48; render(); reportFilterUse("category"); });
-  elements.loadMore.addEventListener("click", () => { state.limit += 48; render(); });
+  elements.clear.addEventListener("click", () => { clearTimeout(timer); stopTask(); clearExplain(); state.keywordOnly = false; state.shareKeyword = false; state.query = ""; state.limit = FIRST_PAGE; elements.search.value = ""; elements.search.focus(); closeSmartPanel(); syncSearchUI(); render(); elements.clear.hidden = true; });
+  // 目录工具栏：版面按钮组（原型形态，替代旧侧栏单选）+ 分类下拉 + 含已停止
+  document.querySelector("#editions").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-edition]");
+    if (!button || !state.data) return;
+    state.edition = button.dataset.edition;
+    state.limit = FIRST_PAGE;
+    render();
+    reportFilterUse("edition");
+  });
+  document.querySelector("#includeInactive").addEventListener("change", (event) => {
+    setStatusFromBox(event.target.checked);
+    state.limit = FIRST_PAGE;
+    render();
+    reportFilterUse("status");
+  });
+  const categorySelect = document.querySelector("#categorySelect");
+  if (categorySelect) {
+    // 选项直接复用分类卡里的 SSG 数据，避免再维护一份 12 条分类清单
+    const options = [...elements.quickTags.querySelectorAll("[data-category]")].map((link) => ({
+      value: link.dataset.category,
+      label: link.querySelector(".discover-category-label")?.textContent || link.dataset.category
+    }));
+    categorySelect.append(...options.map((item) => new Option(item.label, item.value)));
+    categorySelect.addEventListener("change", () => {
+      state.category = categorySelect.value;
+      state.limit = FIRST_PAGE;
+      render();
+      reportFilterUse("category");
+    });
+  }
+  // 分类卡默认只露 8 个，展开/收起全部 12 个
+  const toggleCats = document.querySelector("#toggleCats");
+  if (toggleCats) {
+    toggleCats.hidden = false;
+    toggleCats.addEventListener("click", () => {
+      const open = elements.quickTags.classList.toggle("is-open");
+      toggleCats.setAttribute("aria-expanded", String(open));
+      const label = document.querySelector("#toggleCatsLabel");
+      if (label) label.textContent = t(open ? "discoverFewerCats" : "discoverMoreCats");
+      toggleCats.querySelector(".icon")?.classList.toggle("is-up", open);
+    });
+  }
+  elements.sort.addEventListener("change", () => { state.sort = elements.sort.value; state.limit = FIRST_PAGE; render(); reportFilterUse("sort"); });
+  elements.quickTags.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-category]");
+    if (!link || !state.data || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    state.category = state.category === link.dataset.category ? "" : link.dataset.category;
+    state.limit = FIRST_PAGE;
+    render();
+    reportFilterUse("category");
+    focusDirectory();
+  });
+  elements.loadMore.addEventListener("click", () => {
+    const offset = state.limit;
+    state.limit += NEXT_PAGE;
+    render();
+    elements.grid.children[offset]?.querySelector("h3 a")?.focus();
+  });
   // 搜索转化：在搜索态（state.query 非空）点详情/点外链，记录 conv|detail|词 / conv|outbound|词。
   // 事件委托，动态卡片同样有效；.visit 的 outbound 声明式埋点照常触发，本事件是额外的搜索口径。
   elements.grid.addEventListener("click", (event) => {
     if (!state.query) return;
     if (event.target.closest("a.visit")) logConversion("outbound");
-    else if (event.target.closest("a.detail") || event.target.closest("h2 a[href*='/p/']") || event.target.closest("h2 a[href*='/en/p/']")) logConversion("detail");
+    else if (event.target.closest("a.detail, h3 a[href*='/p/']")) logConversion("detail");
   });
-  document.querySelector("#resetFilters").addEventListener("click", reset);
-  document.querySelector("#emptyReset").addEventListener("click", reset);
-  elements.langToggle.addEventListener("click", toggleLocale);
-  document.addEventListener("keydown", (event) => { if (event.key === "/" && document.activeElement !== elements.search) { event.preventDefault(); elements.search.focus(); } });
+  document.querySelector("#resetFilters").addEventListener("click", () => { clearTimeout(timer); reset(); });
+  document.querySelector("#emptyReset").addEventListener("click", () => { clearTimeout(timer); reset(); focusDirectory(); });
+  elements.langToggle?.addEventListener("click", toggleLocale);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || event.isComposing || event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    event.preventDefault();
+    elements.search.focus();
+  });
 }
 
 // 数据源顺序：站点本地副本优先 → COS 主库（回退）
@@ -560,7 +951,7 @@ function bindEvents() {
 // COS 由 sync 第一步即上传，可能超前于站点部署——若 COS 优先，前端会渲染出「尚无详情页」的
 // 新产品卡片，点详情 404（2026-09-15 实际事故）。正确性优先于及时性，故本地在前。
 const DATA_URLS = [
-  "data/projects.json",
+  "/data/projects.json",
   "https://indie-maker-data-1300618702.cos.ap-guangzhou.myqcloud.com/data/projects.json"
 ];
 
@@ -579,17 +970,32 @@ async function loadData() {
   throw lastError || new Error("所有数据源均不可用");
 }
 
+// 产品封面图索引（scripts/fetch-shots.mjs 生成）。
+// 拿不到就不显示图，卡片自动退回首字母色块 —— 所以这里失败不能影响主流程。
+async function loadShots() {
+  try {
+    const response = await fetch("/data/shots.json", { cache: "no-store" });
+    if (!response.ok) return {};
+    return await response.json();
+  } catch {
+    return {};
+  }
+}
+
 async function init() {
   // locale 决策：用户选择 > 浏览器 > 默认 zh
   const saved = getSavedLocale();
-  const initial = saved || browserLocale();
-  setLocale(initial);
+  const explicitChinese = new URLSearchParams(location.search).get("lang") === "zh";
+  const initial = englishHome ? "en" : (explicitChinese ? "zh" : saved || browserLocale());
+  setLocale(initial, !englishHome);
 
   // 首次应用 i18n（无数据时 render 会 return，但 DOM 文本已更新）
   applyLocale();
 
   readURLState();
   bindEvents();
+  // 封面图索引与主数据并行拉，避免多等一个来回
+  const shotsPromise = loadShots();
   try {
     state.data = await loadData();
     // 清洗上游 Markdown 残骸（本地副本与 COS 回退来源都可能带语法）
@@ -598,20 +1004,24 @@ async function init() {
       if (p.maker) p.maker = cleanText(p.maker);
     }
     state.slugMap = buildSlugMap(state.data.projects);
+    state.shotsMap = await shotsPromise;
     const total = state.data.counts.total;
-    document.querySelector("#countAll").textContent = total;
-    document.querySelector("#countMain").textContent = state.data.counts.main;
-    document.querySelector("#countProgrammer").textContent = state.data.counts.programmer;
-    document.querySelector("#countGame").textContent = state.data.counts.game;
+    const fmt = (n) => Number(n).toLocaleString(getCurrentLocale() === "en" ? "en" : "zh-CN");
+    document.querySelector("#countAll").textContent = fmt(total);
+    document.querySelector("#countMain").textContent = fmt(state.data.counts.main);
+    document.querySelector("#countProgrammer").textContent = fmt(state.data.counts.programmer);
+    document.querySelector("#countGame").textContent = fmt(state.data.counts.game);
     renderLocaleDependent();
+    document.querySelectorAll(".discover-examples, #aiSearchNote").forEach((element) => { element.hidden = false; });
+    syncSearchUI();
     injectItemListJSONLD();
     // 初始 locale 已是英文（saved 或浏览器语言）→ 预取英文描述
     ensureEnDescriptions();
 
     // 数据加载完后再根据 IP 智能切换（仅在用户没手动选过、且当前与 IP 推断不同时）
-    if (!saved) {
+    if (!englishHome && !explicitChinese && !saved) {
       const ipLocale = await detectLocaleByIP();
-      if (ipLocale && ipLocale !== getCurrentLocale()) {
+      if (ipLocale && getCurrentLocale() === initial && ipLocale !== initial) {
         setLocale(ipLocale);
         applyLocale();
         renderLocaleDependent();

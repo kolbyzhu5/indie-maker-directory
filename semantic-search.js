@@ -16,7 +16,7 @@
 // 覆盖：图片、视频、文档、写作、效率、开发、翻译、AI 等高频意图。
 // 每个词组里的词都应是「出现在产品 name/description/categories 里的实际词」，
 // 否则扩展了也匹配不到。
-const SYNONYMS = {
+export const SYNONYMS = {
   // —— 图片处理 ——
   "抠图": ["抠图", "去背景", "去背", "remove bg", "remove background", "背景移除", "背景去除", "cutout"],
   "去背景": ["抠图", "去背景", "去背", "remove bg", "remove background", "背景移除", "背景去除", "cutout"],

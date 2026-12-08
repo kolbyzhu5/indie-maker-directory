@@ -1,0 +1,84 @@
+name: Review product submissions
+
+# 自助收录 L1 的审核侧：站内 /api/submit 只开 Issue，真正写入与上架在这里完成。
+# 站长只需给 Issue 打 approved / rejected 标签，其余全自动。
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  approve:
+    if: >
+      github.event.label.name == 'approved' &&
+      contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate and append to custom source
+        id: review
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          node scripts/submit-review.mjs --write || echo "ok=false" >> "$GITHUB_OUTPUT"
+      - name: Commit and push (triggers the main build + deploy workflow)
+        if: steps.review.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/custom-projects.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: approve submission #${{ github.event.issue.number }}"
+          git pull --rebase -X ours origin main || true
+          git push
+      - name: Reply to submitter
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ok = '${{ steps.review.outputs.ok }}' === 'true';
+            const reason = '${{ steps.review.outputs.reason }}';
+            const body = ok
+              ? `已通过审核，会在下一次每日同步时自动上架。\n\nApproved — it will go live on the next daily sync.`
+              : reason === 'duplicate'
+                ? `这个网址已经在目录里了，无需重复提交。\n\nThis URL is already listed, no need to resubmit.`
+                : `提交内容无法通过自动校验（${reason}），请检查字段后重新提交。\n\nSubmission could not be validated (${reason}).`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, body
+            });
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: [ok ? 'published' : 'rejected']
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, state: 'closed'
+            });
+
+  reject:
+    if: >
+      github.event.label.name == 'rejected' &&
+      contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reply and close
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '这次没有通过审核。常见原因：产品打不开、说不清解决什么问题、或不属于独立开发者作品。欢迎调整后重新提交。\n\nNot approved this time. Feel free to resubmit after addressing the issue.'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, state: 'closed'
+            });
