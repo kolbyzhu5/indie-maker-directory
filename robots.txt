@@ -5,6 +5,7 @@
 User-agent: *
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 Sitemap: https://indiemaker.cn/sitemap.xml
 
@@ -13,40 +14,50 @@ Sitemap: https://indiemaker.cn/sitemap.xml
 User-agent: GPTBot
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 User-agent: CCBot
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 User-agent: Bytespider
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 # 中文搜索引擎爬虫（同上，显式列出便于未来精细控制）
 User-agent: Baiduspider
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 User-agent: Sogou web spider
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 User-agent: 360Spider
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
 
 User-agent: YisouSpider
 Allow: /
 Disallow: /indie-maker-directory-
+Disallow: /admin.html
