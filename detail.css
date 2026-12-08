@@ -260,7 +260,7 @@ h1 em { font-family: var(--display); font-weight: 700; color: var(--red); font-s
 .has-media .tone-sea    { background: #e5f1f1; color: #216369; }
 .has-media .project-card .card-top { margin-bottom: 8px; }
 .has-media .project-card h2 { margin: 0 0 6px; font-size: 16px; line-height: 1.38; }
-.has-media .project-card p { -webkit-line-clamp: 3; font-size: 12.5px; line-height: 1.66; }
+.has-media .project-card p { -webkit-line-clamp: 4; font-size: 12.5px; line-height: 1.66; }
 .has-media .project-card .card-tags { margin-top: 8px; }
 .has-media .project-card .card-footer { padding-top: 10px; }
 @media (max-width: 560px) {
