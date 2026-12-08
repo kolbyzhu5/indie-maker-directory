@@ -29,24 +29,35 @@ export function validateAffiliates(entries) {
   return entries;
 }
 
+// 首屏只放一行（3 列），其余收进原生 details，不用轮播，也不需要 JS。
+// 小屏单列时 3 张卡约占 0.7 屏，不会把「最近收录」推到两屏之外。
+const VISIBLE_PICKS = 3;
+
 export function renderAffiliates(entries, locale) {
   const picks = entries.filter((entry) => entry.enabled && entry.locale === locale);
   if (!picks.length) return "";
   const en = locale === "en";
   const hasAffiliate = picks.some((p) => p.affiliateUrl);
   const badge = en ? (hasAffiliate ? "Advertisement" : "Promoted picks") : (hasAffiliate ? "广告" : "推广专区");
-  const note = en
-    ? (hasAffiliate ? "We may earn a commission from qualifying purchases through marked links. Recommendations do not affect directory rankings." : "These links go directly to official sites. They do not earn us a commission or affect directory rankings.")
-    : (hasAffiliate ? "通过标有「联盟链接」的入口完成符合条件的购买，本站可能获得佣金。推荐不影响目录排序。" : "目前链接直达产品官网，不产生联盟佣金，也不影响目录排序。");
-  return `<section class="sponsor" id="recommendations" lang="${en ? "en" : "zh-CN"}" data-affiliate-locale="${locale}" aria-labelledby="recommendationsTitle">
-    <div class="section-heading"><div><h2 id="recommendationsTitle">${en ? "Tool picks" : "好物推荐"}</h2><p>${note}</p></div><span class="ad-badge">${badge}</span></div>
-    <div class="sponsorlinks">${picks.map((p) => {
-      const url = p.affiliateUrl ? httpsUrl(p.affiliateUrl, "affiliateUrl", p.id) : httpsUrl(p.officialUrl, "officialUrl", p.id);
-      const label = en ? (p.affiliateUrl ? "Affiliate link" : "Visit site") : (p.affiliateUrl ? "联盟链接" : "访问官网");
-      return `<article class="sponsorlink" data-tasks="${(p.tasks || []).join(" ")}" data-commission="${Boolean(p.affiliateUrl)}">
+
+  const card = (p) => {
+    const url = p.affiliateUrl ? httpsUrl(p.affiliateUrl, "affiliateUrl", p.id) : httpsUrl(p.officialUrl, "officialUrl", p.id);
+    const label = en ? (p.affiliateUrl ? "Affiliate link" : "Visit site") : (p.affiliateUrl ? "联盟链接" : "访问官网");
+    return `<article class="sponsorlink" data-tasks="${(p.tasks || []).join(" ")}" data-commission="${Boolean(p.affiliateUrl)}">
         <span class="promotion-category">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
         <a href="${esc(url)}" target="_blank" rel="${p.affiliateUrl ? "sponsored " : ""}noopener" aria-describedby="recommendationsTitle" data-umami-event="recommendation-click|${p.id}|${p.affiliateUrl ? "affiliate" : "official"}">${label} <span aria-hidden="true">↗</span></a>
       </article>`;
-    }).join("")}</div>
+  };
+  const grid = (list, cls = "sponsorlinks") => `<div class="${cls}">${list.map(card).join("")}</div>`;
+  // 原生 details：键盘可达、无 JS、无自动动效；展开是读者主动行为，不算广告打扰。
+  const more = picks.length > VISIBLE_PICKS ? `<details class="sponsor-more">
+      <summary><span class="more-label">${en ? `Show all ${picks.length} picks` : `查看全部 ${picks.length} 个推荐`}</span><span class="less-label">${en ? "Show fewer" : "收起推荐"}</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      ${grid(picks.slice(VISIBLE_PICKS), "sponsorlinks sponsorlinks-rest")}
+    </details>` : "";
+
+  return `<section class="sponsor" id="recommendations" lang="${en ? "en" : "zh-CN"}" data-affiliate-locale="${locale}" aria-labelledby="recommendationsTitle">
+    <div class="section-heading"><div><h2 id="recommendationsTitle">${en ? "Tool picks" : "好物推荐"}</h2></div><span class="ad-badge">${badge}</span></div>
+    ${grid(picks.slice(0, VISIBLE_PICKS))}
+    ${more}
   </section>`;
 }

@@ -21,18 +21,31 @@ test("the checked-in recommendation configuration is valid and renderable", () =
 
 test("recommendations distinguish official and commissioned links and escape text", () => {
   const official = renderAffiliates(validateAffiliates([item]), "zh");
-  assert.match(official, /不产生联盟佣金/);
+  assert.doesNotMatch(official, /佣金/);
   assert.match(official, /A &lt;strong&gt;/);
   assert.match(official, /recommendation-click\|sample\|official/);
   assert.doesNotMatch(official, /\bsponsored\b/);
   const commissioned = renderAffiliates(validateAffiliates([{ ...item, affiliateUrl: "https://example.test/?id=abc&market=zh" }]), "zh");
   assert.match(commissioned, /class="ad-badge">广告/);
-  assert.match(commissioned, /可能获得佣金/);
+  assert.doesNotMatch(commissioned, /佣金/);
   assert.match(commissioned, /id=abc&amp;market=zh/);
   assert.match(commissioned, /rel="sponsored noopener"/);
   assert.match(commissioned, /recommendation-click\|sample\|affiliate/);
   assert.equal(renderAffiliates([{ ...item, enabled: false }], "zh"), "");
   assert.match(renderAffiliates([{ ...item, locale: "en", affiliateUrl: "https://example.test/" }], "en"), /Advertisement/);
+});
+
+test("long recommendation lists collapse but stay reachable", () => {
+  const many = Array.from({ length: 8 }, (_, i) => ({ ...item, id: `sample-${i}` }));
+  const html = renderAffiliates(validateAffiliates(many), "zh");
+  assert.equal((html.match(/class="sponsorlink"/g) || []).length, 8);
+  assert.equal((html.match(/class="sponsorlinks"/g) || []).length, 1);
+  assert.equal(html.split("sponsorlinks-rest")[0].match(/class="sponsorlink"/g).length, 3);
+  assert.match(html, /<details class="sponsor-more">/);
+  assert.match(html, /class="sponsorlinks sponsorlinks-rest"/);
+  assert.match(html, /查看全部 8 个推荐/);
+  const short = renderAffiliates(validateAffiliates(many.slice(0, 3)), "zh");
+  assert.doesNotMatch(short, /sponsor-more/);
 });
 
 test("affiliate config rejects duplicates and unsafe link schemes", () => {

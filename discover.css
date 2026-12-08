@@ -587,43 +587,62 @@ html[lang="en"] .discover-home h1 .h1-main {
 }
 .discover-home .more:hover { background: var(--pale); }
 
-/* ── 推广专区（好物推荐）───────────────────────────────────────────── */
-.discover-home .sponsor {
-  background: #edf4ee; padding: 20px 23px; margin-bottom: 42px;
-  border: 1px solid #d8e4da; border-radius: 15px;
-}
-.discover-home .sponsor .section-heading { align-items: start; margin-bottom: 13px; }
-.discover-home .sponsor h2 { font-size: 21px; font-weight: 750; color: var(--ink); }
-.discover-home .sponsor .section-heading p { color: var(--muted); font-size: 13px; margin-top: 5px; }
+/* ── 推广专区（好物推荐）─────────────────────────────────────────────
+   与 .project 用同一套白卡 / 细线 / 14px 圆角 / 3 列栅格，
+   不再用独立绿底大容器；默认 6 条，其余收进原生 details。
+   视觉重点：让「最近收录」回到首屏附近，推广不抢目录的阅读节奏。 */
+.discover-home .sponsor { background: none; border: 0; border-radius: 0; padding: 0; margin-bottom: 38px; }
+.discover-home .sponsor .section-heading { align-items: center; margin-bottom: 14px; }
 .discover-home .ad-badge {
-  align-self: start; color: #3c5548; border: 1px solid #94ac9b; border-radius: 5px;
-  padding: 2px 8px; font-size: 11.5px; font-weight: 720; background: #fff; white-space: nowrap;
+  align-self: center; color: var(--muted); border: 1px solid var(--line); border-radius: 6px;
+  padding: 3px 9px; font-size: 11.5px; font-weight: 700; background: #fff; white-space: nowrap;
 }
-.discover-home .sponsorlinks {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-}
+.discover-home .sponsorlinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .discover-home .sponsorlink {
-  min-height: 48px; background: #fff; border: 1px solid var(--line); border-radius: 10px;
-  padding: 11px 13px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center; gap: 4px 12px;
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 13px 16px 12px;
+  transition: border-color .16s ease, transform .16s ease;
 }
-.discover-home .sponsorlink:hover { border-color: #84ad94; }
+.discover-home .sponsorlink:hover { border-color: #9db9a9; transform: translateY(-2px); }
 .discover-home .sponsorlink .promotion-category {
-  grid-column: 1; color: #6d8577; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+  align-self: start; border: 1px solid #dae5dd; background: #f4f8f4; border-radius: 6px;
+  color: #415c51; padding: 3px 6px; font-size: 11px; line-height: 1.4;
 }
 .discover-home .sponsorlink h3 {
-  grid-column: 1; font-size: 15px; font-weight: 720; letter-spacing: -.02em; color: var(--ink);
+  font-size: 16px; line-height: 1.3; letter-spacing: -.025em; overflow-wrap: anywhere; color: var(--ink);
 }
-.discover-home .sponsorlink p { grid-column: 1; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.discover-home .sponsorlink p {
+  font-size: 13px; line-height: 1.55; color: #40564d;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+}
 .discover-home .sponsorlink a {
-  /* 隐式行的 -1 不生效，必须显式 span，否则链接会贴在卡片顶部 */
-  grid-column: 2; grid-row: 1 / span 4; align-self: center;
-  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
-  color: var(--action); font-size: 12.5px; font-weight: 750;
+  margin-top: auto; padding-top: 8px; border-top: 1px solid #edf0ed;
+  color: var(--action); font-size: 12px; font-weight: 750;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 27px;
 }
 .discover-home .sponsorlink a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.discover-home .task-cards .sponsorlink { grid-template-columns: minmax(0, 1fr); }
-.discover-home .task-cards .sponsorlink a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 3px; }
+.discover-home .sponsorlink a:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* 折叠入口：真实 summary 控件，键盘与读屏可用，不依赖 JS、不自动轮播 */
+.discover-home .sponsor-more { margin-top: 12px; }
+.discover-home .sponsor-more summary {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
+  min-height: 42px; padding: 0 15px; border: 1px solid #bacec0; background: #fff;
+  border-radius: 9px; font-weight: 700; color: var(--action); font-size: 13px;
+}
+.discover-home .sponsor-more summary::-webkit-details-marker { display: none; }
+.discover-home .sponsor-more summary:hover { background: var(--pale); }
+.discover-home .sponsor-more summary:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.discover-home .sponsor-more summary .icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .18s ease; }
+.discover-home .sponsor-more[open] summary .icon { transform: rotate(180deg); }
+.discover-home .sponsor-more .less-label { display: none; }
+.discover-home .sponsor-more[open] .less-label { display: inline; }
+.discover-home .sponsor-more[open] .more-label { display: none; }
+.discover-home .sponsorlinks-rest { margin-top: 12px; }
+/* 任务搜索结果里注入的窄栏推广卡 */
+.discover-home .task-cards .sponsorlink { gap: 6px; padding: 11px 13px; }
 
 /* ── 友情专区 ───────────────────────────────────────────────────────── */
 .discover-home .discover-friends { margin-bottom: 48px; scroll-margin-top: 18px; }
@@ -725,6 +744,7 @@ html[lang="en"] .discover-home h1 .h1-main {
 
 @media (max-width: 900px) {
   .discover-home .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .discover-home .sponsorlinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .discover-home .task-promotion { grid-template-columns: minmax(0, 1fr); }
   /* 760～900 之间两栏会把搜索框挤到放不下，提前改为上下堆叠 */
   .discover-home .hero { grid-template-columns: minmax(0, 1fr); gap: 23px; padding: 34px 0 30px; }
@@ -779,8 +799,7 @@ html[lang="en"] .discover-home h1 .h1-main {
   .discover-home .section:has(+ .directory) { margin-bottom: 28px; }
   .discover-home .projects { gap: 9px; }
   .discover-home .project { padding: 12px; gap: 8px; }
-  .discover-home .sponsor { padding: 15px 16px; }
-  .discover-home .sponsorlinks { grid-template-columns: 1fr; }
+  .discover-home .sponsor { padding: 0; }
   .discover-home .friends-list { grid-template-columns: minmax(0, 1fr); }
   .discover-home .imd-footer .footrow,
   .discover-home .imd-footer .footer-cats { width: calc(100% - 36px); }
@@ -793,6 +812,7 @@ html[lang="en"] .discover-home h1 .h1-main {
 
 @media (max-width: 560px) {
   .discover-home .projects { grid-template-columns: 1fr; }
+  .discover-home .sponsorlinks { grid-template-columns: 1fr; }
   .discover-home .search-kbd { display: none; }
 }
 
