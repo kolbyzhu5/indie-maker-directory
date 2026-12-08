@@ -4,30 +4,63 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-08T08:03:05.229Z",
-  "upstreamHash": "4072b8eb1e8d4f62d2e7309333c852d299ccb4888e7bac33ddd05f1c0804d580",
+  "generatedAt": "2026-12-08T10:13:06.492Z",
+  "upstreamHash": "bc38ce062506d6418702a618b460d912dc3bf4ca3264f7367ae4b6c4622f499f",
   "counts": {
-    "total": 4119,
-    "main": 3377,
+    "total": 4121,
+    "main": 3378,
     "programmer": 520,
-    "game": 222,
+    "game": 223,
     "custom": 16
   },
   "categoryCounts": {
-    "开发工具": 855,
-    "免费工具": 1088,
+    "开发工具": 856,
+    "生活服务": 143,
+    "免费工具": 1089,
     "浏览器扩展": 510,
     "效率工具": 559,
     "游戏娱乐": 238,
     "AI 工具": 1416,
     "图片工具": 794,
-    "音视频": 751,
+    "音视频": 752,
     "文档办公": 438,
-    "生活服务": 142,
     "教育学习": 235,
     "社交社区": 146
   },
   "projects": [
+    {
+      "id": "main-20261208-pwu2775-dev-ggip",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "pwu2775-dev",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pwu2775-dev"
+        }
+      ],
+      "name": "GGIP",
+      "url": "https://ggip.dpdns.org/",
+      "status": "online",
+      "description": "全球地理情报地图，把航班、船舶、地震、气象、电网和新闻放到同一张二维地图和三维地球上，还能拉远看太阳系；网页演示免安装，Windows 版可在[微软商店](https://apps.microsoft.com/detail/9N6HH77N1RQT)免费下载，GPLv3 开源",
+      "extraLinks": [
+        {
+          "label": "微软商店",
+          "url": "https://apps.microsoft.com/detail/9N6HH77N1RQT"
+        },
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/pwu2775-dev/Global-Geospatial-Intelligence-Platform"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261208-suka233-积木远程-kubedesk",
       "edition": "main",
@@ -537,6 +570,28 @@
         "开发工具",
         "浏览器扩展",
         "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261208-leonzheng88-世界之树-eertree-the-eertree",
+      "edition": "game",
+      "addedAt": "2026-12-08",
+      "maker": "leonzheng88",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/leonzheng88"
+        }
+      ],
+      "name": "世界之树 Eertree（the eertree）",
+      "url": "https://eertree.com",
+      "status": "online",
+      "description": "无需登录的低多边形（Low-poly）几何油画风治愈系线上许愿与冥想网站，支持日夜切换、背景轻音乐与中英双语；许下的愿望“阅后即焚”，不会保存、不会上传、没人看得见，确认后化作微光滋养世界树成长",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
       ],
       "source": "upstream"
     },
