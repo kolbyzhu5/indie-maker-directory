@@ -1,10 +1,22 @@
-# AI 独立制造所 · 全部产品清单（4113）
+# AI 独立制造所 · 全部产品清单（4119）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-08（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3372）
+## 大众产品（3377）
+
+- **[积木远程 KubeDesk](https://desk.usekube.com/)** — 开发者 suka233 · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-08 · [详情页](https://indiemaker.cn/p/kubedesk.html)
+  开源的远程桌面，端到端加密，打开就能用，也可以自己搭服务器；控制 Mac 时，对方屏幕会跟着你的窗口变成同样大小，两边不留黑边
+
+- **[7 Sins & Virtues](https://7sinsandvirtues.com/)** — 开发者 穆超 · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-08 · [详情页](https://indiemaker.cn/p/7-sins-virtues.html)
+  英文七宗罪人格测验站，28 题同时测七宗罪与七美德并给出 14 项独立分数和雷达图，另有 21 题七美德测验；免费无需注册，答题在浏览器本地计分不上传
+
+- **[Monlight Studio](https://wuy165.github.io/monlight/)** — 开发者 WUY165 · 效率工具 / 开发工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-08 · [详情页](https://indiemaker.cn/p/monlight-studio.html)
+  Windows 全局鼠标光学星沙特效与桌面萌宠工具，内置 192 款纯代码手绘光效与合成音效，便携压缩包仅约 1.6 MB，默认开启办公专注护盾与全屏游戏自动暂停，打开网页即可免安装试玩全部特效，MIT 开源
+
+- **[MakeMemeVideo](https://makememevideo.com/)** — 开发者 jinxi12ss-cmyk · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-12-08 · [详情页](https://indiemaker.cn/p/makememevideo.html)
+  在线 AI 梗视频制作网站，挑选现成热门梗模板并加入 1–3 张照片，就能生成适配 TikTok、Instagram Reels 和 YouTube Shorts 的竖版梗视频，也能把照片变成 AI 视频内容
 
 - **[晴梢](https://solo.xin/product/1961)** — 开发者 晴梢项目方 · AI 工具 · 开发中 · 收录 2026-12-08 · [详情页](https://indiemaker.cn/p/project-d87927.html)
   面向吃喝玩乐的 AI 应用，目前从餐饮做起，可以用店名或关键词找餐馆、筛选候选并查看店铺详情；产品形态为微信小程序，链接是微信扫码访问引导页
@@ -1203,8 +1215,11 @@
 - **[FinchGram](https://www.finchgram.com)** — 开发者 Yumin Gui（旧金山湾区） · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-11-12 · [详情页](https://indiemaker.cn/p/finchgram.html)
   开源的 macOS Telegram 第三方客户端，Rust + Slint 编写，支持多账号与 MCP（AI 工具接入）
 
-- **[欧八面试陪练](https://interview.redboook.cn/)** — 开发者 欧八同学 · AI 工具 / 音视频 / 开发工具 / 免费工具 · 已上线 · 收录 2026-11-12 · [详情页](https://indiemaker.cn/p/project-c5073d.html)
-  中文语音与文字 AI 面试陪练网站，结合目标岗位 JD 与个人真实经历，先练 1–2 分钟自我介绍，再用三道经历题进行连环追问、原话引用五维点评与初答重答对比；内置 AI 产品、后端研发、数据分析等岗位练习库，在线版无需 API Key 即可免费练习（每位访客每天最多新建 3 场，受共享额度限制），也可使用自己的百炼 API Key，项目采用 MIT 协议开源
+- **[欧八面试陪练](https://interview.redboook.cn/)** — 开发者 欧八同学 · AI 工具 / 音视频 / 开发工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-11-12 · [详情页](https://indiemaker.cn/p/project-c5073d.html)
+  中英文语音与文字 AI 面试陪练网站，结合目标岗位 JD 与个人真实经历，先练 1–2 分钟自我介绍，再用三道经历题进行连环追问、原话引用五维点评与初答重答对比；内置 15 类高频岗位深挖题库，在线版无需 API Key 即可免费练习（每位访客每天最多新建 8 场，受共享额度限制），支持无麦克风纯文字降级与自备百炼 Key，MIT 协议开源
+
+- **[职势雷达 · 欧八求职工具站](https://oubacareer.com/radar/)** — 开发者 欧八同学 · 文档办公 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-11-12 · [详情页](https://indiemaker.cn/p/project-093381.html)
+  实时追踪真实雇主官网与国家 24365、国聘网、腾讯、美团等 18 个公开招聘源（500+ 雇主、1,000+ 在招岗、800+ 明薪样本）与国家重点政策传导的免费求职情报工具站，同时提供浏览器本地简历水分自检、15 家大厂入职前查公司清单、12 仓开源求职工具横评及开放 RSS / JSON API，无需注册免费使用
 
 - **[PitchReel](https://pitchreel.newkwlab.com)** — 开发者 Vision（广州） · AI 工具 / 音视频 / 文档办公 · 已上线 · 收录 2026-11-12 · [详情页](https://indiemaker.cn/p/pitchreel.html)
   把文字简历变成竖版口播视频简历，带讲解和字幕，投递前还能先做一次 AI 就绪度评分
@@ -4545,6 +4560,18 @@
 - **[思畅 AI](https://sichang.xyz/)** — 开发者 largepuma · AI 工具 · 已上线 · 收录 2026-04-16 · [详情页](https://indiemaker.cn/p/ai-46ca5f.html)
   私密、无审查、本地优先的中文AI对话
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 largepuma · AI 工具 · 已上线 · 收录 2026-04-16 · [详情页](https://indiemaker.cn/p/ai-637915.html)
+  本列表的可搜索、可筛选、每日自动同步的可视化版本
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 largepuma · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-16 · [详情页](https://indiemaker.cn/p/project-d541a2.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 largepuma · 开发工具 · 已上线 · 收录 2026-04-16 · [详情页](https://indiemaker.cn/p/project-80f7ac.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 largepuma · 浏览器扩展 · 已上线 · 收录 2026-04-16 · [详情页](https://indiemaker.cn/p/project-80fc2c.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[草灰笔记](https://github.com/stardust1900/ashes_note)** — 开发者 王一舠（南京） · 文档办公 / 效率工具 / 开发工具 / 教育学习 · 已上线 · 收录 2026-04-14 · [详情页](https://indiemaker.cn/p/project-60bcf6.html)
   笔记应用，专注于笔记管理功能。同时还是一款epub阅读器，可以将读书笔记以markdown格式直接导出到笔记管理中 (基于Flutter开发, 跨平台)
 
@@ -4592,18 +4619,6 @@
 
 - **[Seed Imagine](https://seedimagine.com/)** — 开发者 lisa · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-04-11 · [详情页](https://indiemaker.cn/p/seed-imagine.html)
   AI 图片与视频创作工作台，支持文生图、图像编辑、文生视频和图生视频，可在同一网页选择模型和调整输出参数
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 lisa · AI 工具 · 已上线 · 收录 2026-04-11 · [详情页](https://indiemaker.cn/p/ai-883f8e.html)
-  本列表的可搜索、可筛选、每日自动同步的可视化版本
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 lisa · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-11 · [详情页](https://indiemaker.cn/p/project-3302a8.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 lisa · 开发工具 · 已上线 · 收录 2026-04-11 · [详情页](https://indiemaker.cn/p/project-7a7fb5.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 lisa · 浏览器扩展 · 已上线 · 收录 2026-04-11 · [详情页](https://indiemaker.cn/p/project-7a8435.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[哪吒](https://github.com/hanshuaikang/nezha)** — 开发者 韩数 · AI 工具 / 效率工具 / 开发工具 · 已上线 · 收录 2026-04-10 · [详情页](https://indiemaker.cn/p/project-a799ef.html)
   专为多项目并行 VibeCoding 打造的轻量级 AI 编程工具，集成了 Claude Code 和 Codex，整合了多项目管理、待办系统、会话管理、虚拟终端、代码编辑器和 Git
@@ -8082,7 +8097,7 @@
 - **[一休](https://apps.apple.com/cn/app/%E4%B8%80%E4%BC%91-%E4%BC%91%E6%81%AF%E4%B8%80%E4%BC%9A%E5%84%BF/id6467176005)** — 开发者 mengxianliang（北京） · 效率工具 / 开发工具 · 已上线 · 收录 2023-12-18 · [详情页](https://indiemaker.cn/p/project-c8376d.html)
   macOS 休息提醒工具
 
-- **[免费API共享平台](https://www.liangmlk.cn)** — 开发者 menglike · 开发工具 / 免费工具 · 已上线 · 收录 2023-12-18 · [详情页](https://indiemaker.cn/p/api.html)
+- **[免费API共享平台](https://www.liangmlk.cn)** — 开发者 menglike · 开发工具 / 免费工具 · 已上线 · 收录 2023-12-18 · [详情页](https://indiemaker.cn/p/api-53fc20.html)
   给广大开发者提供免费 API 共享平台,目前共计 400+ 个API接口，欢迎大家使用
 
 - **[ajax-tools](https://chromewebstore.google.com/detail/ajax-interceptor-tools/kphegobalneikdjnboeiheiklpbbhncm)** — 开发者 PengChen96 · 浏览器扩展 · 已上线 · 收录 2023-12-14 · [详情页](https://indiemaker.cn/p/ajax-tools.html)
@@ -10122,7 +10137,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（519）
+## 程序员版（520）
+
+- **[北洛API](https://beiluoxi.xyz/)** — 开发者 北洛API 团队 · 图片工具 / 开发工具 · 已上线 · 收录 2026-12-08 · [详情页](https://indiemaker.cn/p/api-2295b7.html)
+  面向应用开发者的多模型 API 网关，按量计费；可用 OpenAI 兼容接口、Anthropic Messages 或 Gemini 接口接入文本模型，另外提供图像生成接口和分组价目
 
 - **[中文自然表达与改写](https://skillpay.alipay.com/shelf/product?productId=P0806000216858832&merchantId=2088102730560879)** — 开发者 MaggieSun-26 · AI 工具 / 文档办公 · 已上线 · 收录 2026-12-08 · [详情页](https://indiemaker.cn/p/project-751c83.html)
   给 Claude Code、Codex、WorkBuddy 等工具用的中文写作 Skill，把口述整理成周报时会保留原话里的数字、负责人和条件，把已经做完的事和接下来的打算写清楚；9.9 元／30 天，到期不自动续费

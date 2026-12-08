@@ -4,30 +4,135 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-08T05:00:32.413Z",
-  "upstreamHash": "177819824f31e62c93c3485df9d407390d75a87ab74707b7899e6b65d870439d",
+  "generatedAt": "2026-12-08T08:03:05.229Z",
+  "upstreamHash": "4072b8eb1e8d4f62d2e7309333c852d299ccb4888e7bac33ddd05f1c0804d580",
   "counts": {
-    "total": 4113,
-    "main": 3372,
-    "programmer": 519,
+    "total": 4119,
+    "main": 3377,
+    "programmer": 520,
     "game": 222,
     "custom": 16
   },
   "categoryCounts": {
-    "AI 工具": 1415,
-    "文档办公": 437,
-    "免费工具": 1084,
-    "音视频": 750,
-    "图片工具": 792,
-    "浏览器扩展": 508,
-    "效率工具": 558,
+    "开发工具": 855,
+    "免费工具": 1088,
+    "浏览器扩展": 510,
+    "效率工具": 559,
+    "游戏娱乐": 238,
+    "AI 工具": 1416,
+    "图片工具": 794,
+    "音视频": 751,
+    "文档办公": 438,
     "生活服务": 142,
-    "开发工具": 851,
-    "游戏娱乐": 237,
-    "教育学习": 234,
+    "教育学习": 235,
     "社交社区": 146
   },
   "projects": [
+    {
+      "id": "main-20261208-suka233-积木远程-kubedesk",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "suka233",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/suka233"
+        }
+      ],
+      "name": "积木远程 KubeDesk",
+      "url": "https://desk.usekube.com/",
+      "status": "online",
+      "description": "开源的远程桌面，端到端加密，打开就能用，也可以自己搭服务器；控制 Mac 时，对方屏幕会跟着你的窗口变成同样大小，两边不留黑边",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/suka233/kubedesk"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-markmu-7-sins-virtues",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "穆超",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Markmu"
+        }
+      ],
+      "name": "7 Sins & Virtues",
+      "url": "https://7sinsandvirtues.com/",
+      "status": "online",
+      "description": "英文七宗罪人格测验站，28 题同时测七宗罪与七美德并给出 14 项独立分数和雷达图，另有 21 题七美德测验；免费无需注册，答题在浏览器本地计分不上传",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-wuy165-monlight-studio",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "WUY165",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/WUY165"
+        }
+      ],
+      "name": "Monlight Studio",
+      "url": "https://wuy165.github.io/monlight/",
+      "status": "online",
+      "description": "Windows 全局鼠标光学星沙特效与桌面萌宠工具，内置 192 款纯代码手绘光效与合成音效，便携压缩包仅约 1.6 MB，默认开启办公专注护盾与全屏游戏自动暂停，打开网页即可免安装试玩全部特效，MIT 开源",
+      "extraLinks": [
+        {
+          "label": "GitHub 仓库",
+          "url": "https://github.com/WUY165/monlight"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "开发工具",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261208-jinxi12ss-cmyk-makememevideo",
+      "edition": "main",
+      "addedAt": "2026-12-08",
+      "maker": "jinxi12ss-cmyk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jinxi12ss-cmyk"
+        }
+      ],
+      "name": "MakeMemeVideo",
+      "url": "https://makememevideo.com/",
+      "status": "online",
+      "description": "在线 AI 梗视频制作网站，挑选现成热门梗模板并加入 1–3 张照片，就能生成适配 TikTok、Instagram Reels 和 YouTube Shorts 的竖版梗视频，也能把照片变成 AI 视频内容",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261208-晴梢项目方-晴梢",
       "edition": "main",
@@ -263,6 +368,34 @@
       "categories": [
         "图片工具",
         "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261208-feng2026-3-北洛api",
+      "edition": "programmer",
+      "addedAt": "2026-12-08",
+      "maker": "北洛API 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/feng2026-3"
+        }
+      ],
+      "name": "北洛API",
+      "url": "https://beiluoxi.xyz/",
+      "status": "online",
+      "description": "面向应用开发者的多模型 API 网关，按量计费；可用 OpenAI 兼容接口、Anthropic Messages 或 Gemini 接口接入文本模型，另外提供图像生成接口和分组价目",
+      "extraLinks": [
+        {
+          "label": "中文接入文档",
+          "url": "https://beiluoxi.xyz/help/_full.html"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "开发工具"
       ],
       "source": "upstream"
     },
@@ -8878,7 +9011,12 @@
       "url": "https://www.sn0vv.top/",
       "status": "online",
       "description": "可以在浏览器里漫游的 3D 滨海城市，点击建筑探索里面的项目，还能坐 08 号楼「技术手稿馆」的电梯，翻看架构笔记和 LoRA 指南",
-      "extraLinks": [],
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/SN0VV0511/web-luodi"
+        }
+      ],
       "categories": [
         "文档办公",
         "浏览器扩展"
@@ -13018,7 +13156,7 @@
       "name": "欧八面试陪练",
       "url": "https://interview.redboook.cn/",
       "status": "online",
-      "description": "中文语音与文字 AI 面试陪练网站，结合目标岗位 JD 与个人真实经历，先练 1–2 分钟自我介绍，再用三道经历题进行连环追问、原话引用五维点评与初答重答对比；内置 AI 产品、后端研发、数据分析等岗位练习库，在线版无需 API Key 即可免费练习（每位访客每天最多新建 3 场，受共享额度限制），也可使用自己的百炼 API Key，项目采用 MIT 协议开源",
+      "description": "中英文语音与文字 AI 面试陪练网站，结合目标岗位 JD 与个人真实经历，先练 1–2 分钟自我介绍，再用三道经历题进行连环追问、原话引用五维点评与初答重答对比；内置 15 类高频岗位深挖题库，在线版无需 API Key 即可免费练习（每位访客每天最多新建 8 场，受共享额度限制），支持无麦克风纯文字降级与自备百炼 Key，MIT 协议开源",
       "extraLinks": [
         {
           "label": "开源代码",
@@ -13029,6 +13167,37 @@
         "AI 工具",
         "音视频",
         "开发工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261112-ouxxyy-职势雷达-欧八求职工具站",
+      "edition": "main",
+      "addedAt": "2026-11-12",
+      "maker": "欧八同学",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ouxxyy"
+        }
+      ],
+      "name": "职势雷达 · 欧八求职工具站",
+      "url": "https://oubacareer.com/radar/",
+      "status": "online",
+      "description": "实时追踪真实雇主官网与国家 24365、国聘网、腾讯、美团等 18 个公开招聘源（500+ 雇主、1,000+ 在招岗、800+ 明薪样本）与国家重点政策传导的免费求职情报工具站，同时提供浏览器本地简历水分自检、15 家大厂入职前查公司清单、12 仓开源求职工具横评及开放 RSS / JSON API，无需注册免费使用",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://oubacareer.com/"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "开发工具",
+        "浏览器扩展",
         "免费工具"
       ],
       "source": "upstream"
@@ -48720,6 +48889,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260416-largepuma-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-04-16",
+      "maker": "largepuma",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/largepuma"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260416-largepuma-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-04-16",
+      "maker": "largepuma",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/largepuma"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260416-largepuma-独立星球",
+      "edition": "main",
+      "addedAt": "2026-04-16",
+      "maker": "largepuma",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/largepuma"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260416-largepuma-独立观察",
+      "edition": "main",
+      "addedAt": "2026-04-16",
+      "maker": "largepuma",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/largepuma"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260414-stardust1900-草灰笔记",
       "edition": "main",
       "addedAt": "2026-04-14",
@@ -49086,115 +49364,6 @@
         "AI 工具",
         "图片工具",
         "音视频"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260411-shisan12323-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-04-11",
-      "maker": "lisa",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/shisan12323"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260411-shisan12323-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-04-11",
-      "maker": "lisa",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/shisan12323"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260411-shisan12323-独立星球",
-      "edition": "main",
-      "addedAt": "2026-04-11",
-      "maker": "lisa",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/shisan12323"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260411-shisan12323-独立观察",
-      "edition": "main",
-      "addedAt": "2026-04-11",
-      "maker": "lisa",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/shisan12323"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
