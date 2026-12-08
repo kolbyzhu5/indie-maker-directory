@@ -5,9 +5,6 @@ on:
     branches: [main, master]
     paths-ignore:
       - "data/projects.json"
-      # 生成物：由 Sync CakeGrowth affiliate links 步骤写入并由 CI 自提交，
-      # 不当成源码 push，否则机器人每次自提交都会再触发一轮完整构建。
-      - "data/affiliates.json"
       - "index.html"
       - "sitemap.xml"
       - "robots.txt"
@@ -219,7 +216,10 @@ jobs:
             echo "No changes"
             exit 0
           fi
-          git commit -m "chore: sync data and rebuild static site" || echo "Nothing to commit"
+          # [skip ci]：机器人自提交的全部是生成物，本轮已经 build + deploy 过了，
+          # 再触发一轮 push run 只是重复烧 6 分钟 Actions 额度。
+          # 手工改 data/affiliates.json 等源文件的 push 仍会正常触发部署。
+          git commit -m "chore: sync data and rebuild static site [skip ci]" || echo "Nothing to commit"
           git pull --rebase -X theirs origin main || true
           git push
       # COS 只是 app.js 的【兜底数据源】（站点本地 data/projects.json 才是主源）。
