@@ -247,6 +247,25 @@ jobs:
           cp package.json "$EDGE_PACKAGE/"
           test -f "$EDGE_PACKAGE/edge-functions/api/task-search.js"
           test -f "$EDGE_PACKAGE/task-search.js"
+          # ── 部署包体积门禁 ─────────────────────────────────────────────
+          # EdgeOne Pages 生产环境对部署包体积有实际上限：实测 195M 稳定成功，
+          # 244M 连续 3 次 `Deployment failed with status: Failed`（同一个 244M 包
+          # 发到 preview 环境却能成功，所以不是包内容问题）。官方配额页只写了
+          # 单文件 25MB / 单项目 20000 文件 / 总存储 5GB，没有这一条，只能靠实测。
+          # 2026-12-08 事故：PR #3 把 2555 张封面图（49M）放进部署包，包从 195M
+          # 顶到 244M，构建全绿、部署全红，线上 5 个栏目页 404 一直没修上。
+          # 现在图片走 jsDelivr 不进包；这条门禁负责在包再长回去时提前叫停，
+          # 免得白跑几分钟才在最后一步失败。
+          if [ -d "$EDGE_PACKAGE/shots" ]; then
+            echo "::error::部署包里出现了 shots/（封面图不应随站点部署，见 scripts/shot-url.mjs）"
+            exit 1
+          fi
+          PKG_MB=$(du -sm "$EDGE_PACKAGE" | cut -f1)
+          echo "部署包体积：${PKG_MB} MB（上限按 200 MB 卡，实测 195M 过、244M 失败）"
+          if [ "$PKG_MB" -ge 200 ]; then
+            echo "::error::部署包 ${PKG_MB} MB 已接近/超过 EdgeOne 生产环境可接受上限，部署必然失败"
+            exit 1
+          fi
           edgeone makers deploy "$EDGE_PACKAGE" -n indie-maker-directory --json 2>&1 \
             | sed -E 's/eo_token=[A-Za-z0-9._-]+/eo_token=***REDACTED***/g; s/[a-z0-9-]+\.edgeone\.(cool|app)/***REDACTED***.edgeone.\1/g'
         env:

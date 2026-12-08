@@ -1,6 +1,14 @@
 import { t, setLocale, getCurrentLocale, getSavedLocale, browserLocale, detectLocaleByIP, categoryName } from "./i18n.js";
 import { expandQuery, matchesGroups } from "./semantic-search.js";
 import { buildPanel, detectIntent, relatedScenes } from "./intent.js";
+
+// 封面图对外地址前缀：图片不进部署包（2555 张 49M 会把 EdgeOne 生产部署包
+// 从 195M 顶到 244M 并导致 `Deployment failed with status: Failed`），
+// 改由 jsDelivr 回源 GitHub 仓库提供。
+// 这是 scripts/shot-url.mjs 的浏览器端副本 —— 那边是唯一源，换 CDN 要两处一起改
+// （scripts/ 目录不进部署产物，浏览器侧无法 import，只能内联）。
+const SHOT_CDN_BASE =
+  "https://cdn.jsdelivr.net/gh/kolbyzhu5/indie-maker-directory@main";
 import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup } from "./discover-ui.js";
 import { localTask, taskLabel, taskTerms, validTaskResult, mayTrackKeyword } from "./task-search.js";
 
@@ -298,7 +306,7 @@ function cardTemplate(project, index = 0) {
     visitHref: project.url,
     outbound: outboundAttrs("card", slug),
     seed: index,
-    shot: state.shotsMap?.[slug]?.f ? `/${state.shotsMap[slug].f}` : ""
+    shot: state.shotsMap?.[slug]?.f ? `${SHOT_CDN_BASE}/${state.shotsMap[slug].f}` : ""
   });
 }
 
