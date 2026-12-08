@@ -6,6 +6,8 @@ import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup, shotUrl } from "./discover-ui
 import { localTask, taskLabel, taskTerms, validTaskResult, mayTrackKeyword } from "./task-search.js";
 
 const englishHome = /\/en\/(?:index\.html)?$/.test(location.pathname);
+// 用户在首页手动切过语言时，把选择写进 ?lang=，让当前英文界面可复制分享、刷新不回退。
+let explicitLang = null;
 const siteAsset = (file) => new URL(file, import.meta.url).href;
 const directory = document.querySelector("#directory");
 const form = document.querySelector("#discoverSearch");
@@ -143,7 +145,8 @@ function readURLState() {
 // 真正的页面跳转是整页加载，不经过这里，所以不会漏记任何真实 pageview。
 function syncURL() {
   const params = new URLSearchParams();
-  if (!englishHome && new URLSearchParams(location.search).get("lang") === "zh" && getCurrentLocale() === "zh") params.set("lang", "zh");
+  const lang = englishHome ? null : (explicitLang || new URLSearchParams(location.search).get("lang"));
+  if (lang === "zh" || lang === "en") params.set("lang", lang);
   if (state.query && state.shareKeyword) params.set("q", state.query);
   if (state.edition !== "all") params.set("edition", state.edition);
   if (state.category) params.set("category", state.category);
@@ -726,8 +729,12 @@ function renderLocaleDependent() {
 function toggleLocale() {
   const next = getCurrentLocale() === "zh" ? "en" : "zh";
   setLocale(next);
+  explicitLang = next;
+  // applyLocale() 会同步 [data-en-href]：顶栏、横滑条、收录按钮、品牌链接一起切到目标语言路由，
+  // 不再出现「文案变英文、点栏目却跳中文页」。
   applyLocale();
   renderLocaleDependent();
+  syncURL();
   document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
   ensureEnDescriptions();
   // 语言切换量：用来判断英文界面的真实需求强度（站内海外访客占 46%，但「会点切换」才是真需求）。
@@ -987,8 +994,10 @@ async function loadShots() {
 async function init() {
   // locale 决策：用户选择 > 浏览器 > 默认 zh
   const saved = getSavedLocale();
-  const explicitChinese = new URLSearchParams(location.search).get("lang") === "zh";
-  const initial = englishHome ? "en" : (explicitChinese ? "zh" : saved || browserLocale());
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  const explicitChinese = urlLang === "zh";
+  const explicitEnglish = urlLang === "en";
+  const initial = englishHome ? "en" : (explicitChinese ? "zh" : explicitEnglish ? "en" : saved || browserLocale());
   setLocale(initial, !englishHome);
 
   // 首次应用 i18n（无数据时 render 会 return，但 DOM 文本已更新）
@@ -1021,7 +1030,7 @@ async function init() {
     ensureEnDescriptions();
 
     // 数据加载完后再根据 IP 智能切换（仅在用户没手动选过、且当前与 IP 推断不同时）
-    if (!englishHome && !explicitChinese && !saved) {
+    if (!englishHome && !explicitChinese && !explicitEnglish && !saved) {
       const ipLocale = await detectLocaleByIP();
       if (ipLocale && getCurrentLocale() === initial && ipLocale !== initial) {
         setLocale(ipLocale);

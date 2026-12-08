@@ -11,6 +11,7 @@ const SITE = process.env.INDIEMAKER_SITE || path.resolve(path.dirname(fileURLToP
 const GH = path.join(SITE, "github");
 const SITE_URL = "https://indiemaker.cn";
 const { renderHeaderNav } = await import(pathToFileURL(path.join(SITE, "scripts/nav-items.mjs")).href);
+const { BRAND_MARK } = await import(pathToFileURL(path.join(SITE, "scripts/brand.mjs")).href);
 
 const esc = (s) => s == null ? "" : String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fmt = (n) => n == null ? "—" : Number(n).toLocaleString("en-US");
@@ -69,7 +70,7 @@ async function main() {
 <body class="gh-hub">
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="AI 独立制造所首页"><span class="brand-seal">独立</span><span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span></a>
+    <a class="brand" href="/" aria-label="AI 独立制造所首页">${BRAND_MARK}<span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span></a>
     ${renderHeaderNav("zh", navPath, null)}
   </header>
   <main class="detail-main">

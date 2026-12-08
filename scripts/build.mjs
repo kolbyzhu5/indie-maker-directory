@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, cardMediaMarkup } from "../discover-ui.js";
 import { renderAffiliates, validateAffiliates } from "./affiliates.mjs";
 import { renderHeaderNav } from "./nav-items.mjs";
+import { BRAND_MARK } from "./brand.mjs";
 // slug 算法已抽到 scripts/slug-map.mjs 单一实现（抓图脚本也要用同一套）
 import { asciiSlug, hash8, buildSlugMap } from "./slug-map.mjs";
 // 封面图对外地址（默认走 jsDelivr 回源 GitHub，图片不进部署包）
@@ -109,11 +110,34 @@ const INNER_I18N_SCRIPT = `<script type="module">
   // 页面级英文跳转：body[data-en-redirect="/en/..."] 存在且当前为英文时整页跳转
   //（目前仅 about 页使用 → /en/about.html；英文版是英文原创内容，比 JS 逐段替换更完整）
   const enRedirect = document.body ? document.body.dataset.enRedirect : null;
-  if (getCurrentLocale() === "en" && enRedirect) { location.replace(enRedirect); }
+  const redirectEnglish = () => {
+    if (getCurrentLocale() !== "en") return;
+    const altEn = document.querySelector('link[rel="alternate"][hreflang="en"]');
+    if (altEn) {
+      const target = new URL(altEn.getAttribute("href"), location.href);
+      // 英文页自身的 hreflang="en" 是自引用，必须排除，否则会无限重载。
+      if (target.pathname !== location.pathname) { location.replace(target.pathname + target.search + location.hash); return; }
+    }
+    if (enRedirect) location.replace(enRedirect);
+  };
+  redirectEnglish();
+  // 手动点语言胶囊 = 明确选择，写进 localStorage，压过下一页的自动英文跳转，
+  // 否则「英文页 → 点中文 → 中文页又自动弹回英文」会来回打转。
+  // 脚本在 <head> 里执行，body 还没解析，必须用 document 上的事件委托。
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest?.("a.detail-lang");
+    if (!a) return;
+    try { localStorage.setItem("imd.locale", a.getAttribute("hreflang") === "zh-CN" ? "zh" : "en"); } catch {}
+  });
   const applyInnerI18n = () => {
     const zh = getCurrentLocale() === "zh";
     document.documentElement.lang = zh ? "zh-CN" : "en";
     if (zh) return;
+    const EN_HREFS = { "/c/": "/en/c/", "/best/": "/en/best/", "/topic/pdf.html": "/en/topic/pdf.html", "/weekly.html": "/en/weekly.html", "/submit.html": "/submit.html?lang=en" };
+    document.querySelectorAll(".site-header a[href]").forEach((a) => {
+      const u = a.getAttribute("href").split("?")[0];
+      if (EN_HREFS[u]) a.setAttribute("href", EN_HREFS[u]);
+    });
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const argAttr = el.getAttribute("data-i18n-arg");
@@ -127,7 +151,7 @@ const INNER_I18N_SCRIPT = `<script type="module">
   applyInnerI18n();
   if (!saved) {
     detectLocaleByIP().then((loc) => {
-      if (loc && loc !== getCurrentLocale()) { setLocale(loc); applyInnerI18n(); }
+      if (loc && loc !== getCurrentLocale()) { setLocale(loc); applyInnerI18n(); redirectEnglish(); }
     }).catch(() => {});
   }
 </script>`;
@@ -583,7 +607,7 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -727,7 +751,7 @@ function renderCategoryPage(category, catSlug, allProducts, slugMap, allCategori
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -844,7 +868,7 @@ function renderAboutPage() {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -968,7 +992,7 @@ function renderPrivacyPage() {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -1041,7 +1065,7 @@ function renderContactPage() {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -1293,7 +1317,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -1417,7 +1441,7 @@ function renderLocalFirstPage(allProjects, slugMap) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -1561,7 +1585,7 @@ function renderDataReportPage(allProjects) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -1766,7 +1790,7 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -1860,7 +1884,7 @@ function render404Page(allProjects, slugMap) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -1976,7 +2000,7 @@ function renderWeeklyPage(weekProducts, slugMap, startDate, endDate) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -2173,7 +2197,7 @@ function renderWeeklyArchivePage(ctx) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}
@@ -2292,7 +2316,7 @@ function renderWeeklyIndexPage(weeks, currentKey, total) {
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
+      ${BRAND_MARK}
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     ${BEST_TOP_NAV}

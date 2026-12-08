@@ -49,6 +49,34 @@ export function navHref(item, locale) {
   return locale === "en" ? item.enUrl : item.zhUrl;
 }
 
+// ── 语言切换：逐页对应，而不是一律跳回首页 ──────────────────────────────
+// 中文页的 EN / 英文页的「中文」都必须落到「同一篇内容的另一语言版本」。
+// 每个页面 head 里的 <link rel="alternate" hreflang="..."> 就是现成的映射表，
+// 生成期读它即可，不需要维护第二份 slug 对照表。
+
+const ALT_HREF = /<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g;
+const LEGACY_ZH = /<a[^>]*href="([^"]+)"[^>]*hreflang="zh-CN"[^>]*>中文<\/a>/;
+const LEGACY_EN = /<a[^>]*class="detail-lang"[^>]*href="([^"]+)"[^>]*hreflang="en"[^>]*>EN<\/a>/;
+
+/** 绝对 canonical 地址 → 站点根相对路径；本地预览 / Pages 子路径镜像也能用。 */
+export function normalizeLangHref(locale, href) {
+  const fallback = locale === "en" ? "/" : "/en/";
+  if (!href) return fallback;
+  const u = href.trim().replace(/^https?:\/\/(?:www\.)?indiemaker\.cn/i, "");
+  return u.startsWith("/") ? u : fallback;
+}
+
+/** 从 HTML 解析出「另一语言的对应页」；无 alternate 的历史页退回首页。 */
+export function langHrefFromHtml(html, locale) {
+  const end = html.indexOf("</head>");
+  const head = end < 0 ? html : html.slice(0, end);
+  const want = locale === "en" ? "zh-CN" : "en";
+  for (const m of head.matchAll(ALT_HREF)) {
+    if (m[1] === want) return normalizeLangHref(locale, m[2]);
+  }
+  return normalizeLangHref(locale, html.match(locale === "en" ? LEGACY_ZH : LEGACY_EN)?.[1] ?? null);
+}
+
 /** 四个栏目链接（含 aria-current）；首页与二级页、桌面与横滑条共用。 */
 export function renderNavLinks(locale, path) {
   const cur = currentNavId(path);
@@ -74,13 +102,18 @@ function submitCta(locale, short = false) {
   return `<a class="${cls}" href="${href}" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="${aria}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">${full}</span><span class="nav-cta-short" data-i18n="navSubmitShort">${brief}</span></a>`;
 }
 
-/** 桌面右侧动作区：唯一薄荷实底按钮 + 语言切换胶囊。 */
+// 语言切换是「明确选择」：写进 localStorage，压过目标页的自动英文跳转。
+// 放在共享顶栏里，中文页与英文页（英文详情页没有内联 i18n 脚本）都能拿到。
+const LANG_CHOICE_SCRIPT = `<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.detail-lang");if(!a)return;try{localStorage.setItem("imd.locale",a.getAttribute("hreflang")==="zh-CN"?"zh":"en")}catch(_){}});</script>`;
+
+/** 桌面右侧动作区：唯一薄荷实底按钮 + 语言切换胶囊。
+ *  langHref 是「另一语言的对应页」，两个方向都生效（不再只照顾英文页）。 */
 export function renderDetailUtility(locale, path, langHref = null) {
-  const zh = langHref || (locale === "en" ? "/" : "/en/");
+  const alt = normalizeLangHref(locale, langHref);
   const lang = locale === "en"
-    ? `<a class="detail-lang" href="${zh}" hreflang="zh-CN" lang="zh-CN">中文</a>`
-    : `<a class="detail-lang" href="/en/" hreflang="en" lang="en">EN</a>`;
-  return `<div class="utility">${submitCta(locale)}${lang}</div>`;
+    ? `<a class="detail-lang" href="${alt}" hreflang="zh-CN" lang="zh-CN">中文</a>`
+    : `<a class="detail-lang" href="${alt}" hreflang="en" lang="en">EN</a>`;
+  return `<div class="utility">${submitCta(locale)}${lang}${LANG_CHOICE_SCRIPT}</div>`;
 }
 
 /** 760px 以下的 44px 横滑栏目条：四栏目 + 收录，零 JS、不做汉堡抽屉。 */
@@ -91,7 +124,8 @@ export function renderNavStrip(locale, path) {
 
 /**
  * 生成「nav + utility + nav-strip」三段，align 脚本用它整段替换历史顶栏。
- * langHref 只在英文页需要（逐页对应中文页），由调用方从旧 nav 里捕获后传入。
+ * langHref 是逐页对应的另一语言 URL，调用方从 head 的 alternate 解析后传入；
+ * 中英文页都传，缺省时退回各自首页。
  */
 export function renderHeaderNav(locale, path, langHref = null) {
   return `${renderDetailNav(locale, path)}\n    ${renderDetailUtility(locale, path, langHref)}\n  ${renderNavStrip(locale, path)}`;

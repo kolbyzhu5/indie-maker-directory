@@ -16,6 +16,26 @@
       "statusCode": 301
     },
     {
+      "source": "/en/submit.html",
+      "destination": "/submit.html?lang=en",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/privacy.html",
+      "destination": "/privacy.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/contact.html",
+      "destination": "/contact.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/github/",
+      "destination": "/github/",
+      "statusCode": 301
+    },
+    {
       "source": "/p/3d.html",
       "destination": "/p/3d-bf225d.html",
       "statusCode": 301

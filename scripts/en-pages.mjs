@@ -36,6 +36,7 @@ import { shotUrl } from "./shot-url.mjs";
 import { localeText } from "../i18n.js";
 import { renderAffiliates } from "./affiliates.mjs";
 import { NAV_ITEMS, renderHeaderNav } from "./nav-items.mjs";
+import { BRAND_MARK } from "./brand.mjs";
 
 // ── 分类名中 → 英（与 i18n.js 的 CATEGORY_I18N 保持一致）──
 export const EN_CATEGORY = {
@@ -330,7 +331,7 @@ ${discoverHome ? discoverHome(footer) : `<body>
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/en/" aria-label="${BRAND_EN_FULL} — English home">
-      <span class="brand-seal">AI</span>
+      ${BRAND_MARK}
       <!-- strong 是移动端唯一显示的（.brand small 在窄屏隐藏），且 .brand strong 为 nowrap
            ——英文品牌名必须短，否则在 390px 下会文本溢出（实测踩过）。 -->
       <span><strong>${BRAND_EN}</strong><small>${BRAND_EN_FULL} · indie developer & OPC directory</small></span>
