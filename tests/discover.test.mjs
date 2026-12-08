@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { FIRST_PAGE, NEXT_PAGE, HOME_CATEGORIES, homeCategoryLinks } from "../discover-ui.js";
+import { FIRST_PAGE, NEXT_PAGE, HOME_CATEGORIES, homeCategoryLinks, shotUrl } from "../discover-ui.js";
 import { localeText } from "../i18n.js";
 import { validateAffiliates, renderAffiliates } from "../scripts/affiliates.mjs";
+import { inspectNavHtml, REQUIRED_NAV_ROUTES } from "../scripts/check-nav.mjs";
+import { renderHeaderNav } from "../scripts/nav-items.mjs";
 
 const item = { id: "sample", enabled: true, locale: "zh", name: "A <strong>", category: "工具", description: "效率 & 办公", officialUrl: "https://example.test/", affiliateUrl: null };
 
@@ -48,4 +50,35 @@ test("official categories have local URLs, counts and translations", () => {
   assert.equal(localeText("zh", "discoverSearch"), "搜索");
   assert.equal(FIRST_PAGE, 9);
   assert.equal(NEXT_PAGE, 12);
+});
+
+test("product covers resolve against the site's own origin and mirror path", () => {
+  assert.equal(shotUrl("shots/xyutil.webp"), "/shots/xyutil.webp");
+  assert.equal(shotUrl("shots/xyutil.webp", "https://indiemaker.cn/app.js"), "https://indiemaker.cn/shots/xyutil.webp");
+  assert.equal(shotUrl("shots/xyutil.webp", "https://kolbyzhu5.github.io/indie-maker-directory/app.js"), "https://kolbyzhu5.github.io/indie-maker-directory/shots/xyutil.webp");
+  for (const file of [undefined, "shots/../private.webp", "https://example.test/shots/x.webp", "shots/x.svg"]) {
+    assert.equal(shotUrl(file), "");
+  }
+});
+
+test("both homepage navigation bars have the correct locale and no active section", () => {
+  for (const file of ["index.html", "en/index.html"]) {
+    const html = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    assert.deepEqual(inspectNavHtml(html, file), []);
+    assert.match(inspectNavHtml(html.replace('class="nav-strip"', 'class="removed"'), file).join("\n"), /窄屏栏目条应有 1 个/);
+  }
+});
+
+test("archive routes reject homepage copies and enforce one active item in both bars", () => {
+  for (const route of ["/weekly/", "/github/weekly/", "/github/skills/"]) {
+    assert.ok(REQUIRED_NAV_ROUTES.includes(route));
+    const file = `${route.slice(1)}index.html`;
+    const header = renderHeaderNav("zh", route);
+    const canonical = `<link rel="canonical" href="https://indiemaker.cn${route}">`;
+    const html = `${canonical}${header}`;
+    assert.deepEqual(inspectNavHtml(html, file), []);
+    assert.match(inspectNavHtml(html.replace(canonical, '<link rel="canonical" href="https://indiemaker.cn/">'), file).join("\n"), /canonical/);
+    assert.match(inspectNavHtml(html.replace(' aria-current="page"', ""), file).join("\n"), /桌面顶栏 aria-current/);
+    assert.match(inspectNavHtml(`${html}${header.slice(header.indexOf('<nav class="nav-strip"'))}`, file).join("\n"), /窄屏栏目条应有 1 个，实得 2/);
+  }
 });

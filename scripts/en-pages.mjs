@@ -396,7 +396,7 @@ const faqLD = (faq) =>
 // Reuse the Discover markup for both indexable homes. Keep the English shell,
 // metadata and editorial material independent from the browser's locale decision.
 function renderDiscoverEnglish(ctx, footer) {
-  const { homeTemplate, projects, descEnMap, slugMap, categoryCounts, categorySlugs, generatedAt, affiliates } = ctx;
+  const { homeTemplate, projects, descEnMap, slugMap, categoryCounts, categorySlugs, generatedAt, affiliates, shots } = ctx;
   const active = projects.filter((p) => p.status === "online" || p.status === "developing");
   const homes = active.slice(0, FIRST_PAGE).map((p, i) => {
     const slug = slugMap.get(p.id);
@@ -415,7 +415,8 @@ function renderDiscoverEnglish(ctx, footer) {
       visitLabel: "Visit ↗",
       visitHref: p.url,
       outbound: ` data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="${esc(slug)}"`,
-      seed: i
+      seed: i,
+      shot: shotUrl(shots?.[slug]?.f)
     });
   }).join("\n");
   const body = homeTemplate.match(/<body class="discover-home">[\s\S]*<\/body>/)?.[0];
@@ -435,7 +436,7 @@ function renderDiscoverEnglish(ctx, footer) {
       return item ? tag.replace(/\bhref="[^"]*"/, `href="${item.enUrl}"`) : tag;
     })
     .replace(/href="\/submit\.html"/g, 'href="/submit.html?lang=en"')
-    .replace('<script src="app.js"', '<script src="/app.js"')
+    .replace('<script src="app.js"', '<script src="../app.js"')
     .replace(/<a [^>]*data-zh-only[^>]*>[\s\S]*?<\/a>/g, "")
     .replace(/href="[^"]*" data-en-href="([^"]*)"/g, 'href="$1" data-en-href="$1"')
     .replace(/(<([a-z][\w-]*)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (full, open, _tag, key, _text, close) => open.includes("data-i18n-attr=") ? full : `${open}${esc(localeText("en", key))}${close}`)

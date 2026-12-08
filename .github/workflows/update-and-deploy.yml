@@ -128,59 +128,59 @@ jobs:
           else
             echo "github/ 产物已存在，跳过渲染兜底"
           fi
-      # ── 新产品封面图：增量抓取 ─────────────────────────────────────────
-      # 此前完全缺失这一步：sync 拿到新产品后，build 读 data/shots.json 找不到对应 slug，
-      # 卡片就永久退回首字母色块，直到有人手动跑脚本。日均新增 23.5 个（峰值 42）。
-      #
-      # 只抓 og:image（纯 HTTP，不开浏览器）：实测新产品命中率约 97%，
-      # 老站才低到 12%（死站或压根没有 og 标签）。
-      # Playwright 截屏兜底【不】放进 CI —— 4071 个站要跑 3 小时且需要 Chrome。
-      #
-      # limit=200 = 按收录时间倒序取最新 200 个，再跳过已有图的；
-      # 恰好覆盖约 8 天积压。即使某轮失败，下轮窗口滚动也会自愈。
-      #
-      # 必须放在 Build 之前：build 要读更新后的 data/shots.json 才能把图写进页面。
-      #
-      # 两步都挂 continue-on-error：抓图是增强层，绝不能因为依赖装不上或某个站超时，
-      # 就把当天的数据同步和部署一起拖垮（站点用旧索引继续跑，只是新卡片暂时是色块）。
-      - name: Install deps for shot fetching
-        if: steps.gate.outputs.needs_sync == 'true'
-        continue-on-error: true
-        run: npm ci --omit=dev
-
+      # 官网封面增量补抓。每天固定补一次，即使上游产品指纹没变也能恢复缺图。
+      # 手动运行也可补抓；抓图失败保留旧图索引，不阻断站点更新。
       - name: Fetch cover shots for newly added products
-        if: steps.gate.outputs.needs_sync == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '13 1 * * *'
         continue-on-error: true
-        run: node scripts/fetch-shots.mjs --limit=200 --concurrency=12
+        timeout-minutes: 6
+        run: |
+          npm ci --omit=dev
+          node scripts/fetch-shots.mjs --limit=200 --concurrency=12
+
+      - name: Detect cover asset changes
+        id: covers
+        run: |
+          if [ -n "$(git status --porcelain -- data/shots.json shots/)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build static site (SSG)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
         run: |
-          node scripts/build.mjs --sync-dist
-          # 跨页导航：栏目总览页 → 幂等推平 15k 页顶栏/面包屑 → 一致性门禁
-          # 三者和 build.mjs 共用 scripts/nav-items.mjs 单一定义源，避免两套顶栏分裂。
+          # 先完善源页面，再镜像一次，避免对未对齐的临时 dist 做检查。
+          node scripts/build.mjs
           npm run nav:pages
           npm run align
-          npm run check:nav
-          # 幂等兜底：build 的 dist 同步段是「先 rm 再 copyDir」，一旦中断会留下残缺快照
-          # （曾只剩 1922/4071 个详情页、dist/c 整个消失）。这里按哈希再镜像一次并做数量门禁，
-          # 防止残缺 dist 被后续 Deploy 步骤发布上线。
           npm run sync:dist
-          test "$(find p -name '*.html' | wc -l)" = "$(find dist/p -name '*.html' | wc -l)"
-          test "$(find c -name '*.html' | wc -l)" = "$(find dist/c -name '*.html' | wc -l)"
-          test "$(find best -name '*.html' | wc -l)" = "$(find dist/best -name '*.html' | wc -l)"
-          test "$(find github -name '*.html' | wc -l)" = "$(find dist/github -name '*.html' | wc -l)"
-          # 栏目总览页存在性门禁 —— 上面四条只验证"根目录与 dist 数量相等"，
-          # 一旦 nav:pages 整段没跑，根目录和 dist 都没有 index.html，数量依旧相等 →
-          # 门禁全绿但上线就 404。2026-12-08 事故：main 的 build 步骤实际只执行了
-          # `build.mjs --sync-dist` 一条（nav:pages/align/check:nav/sync:dist 都不在），
-          # 结果 /c/ /best/ /en/c/ /en/best/ /github/ 五个栏目页 5xx 上线为 404。
-          # 数量相等不代表内容齐全，这里逐个点名。
-          for f in c/index.html best/index.html en/c/index.html en/best/index.html github/index.html; do
-            test -f "dist/$f" || { echo "::error::dist/$f 缺失，部署将产生 404"; exit 1; }
+          for dir in p c best en/p en/c en/best topic weekly github; do
+            test -d "$dir" && test -d "dist/$dir" || { echo "::error::缺少目录 $dir 或 dist/$dir"; exit 1; }
+            test "$(find "$dir" -name '*.html' | wc -l)" = "$(find "dist/$dir" -name '*.html' | wc -l)" || { echo "::error::$dir 的 HTML 文件数量与部署包不一致"; exit 1; }
           done
+          # 同时验证实际部署目录的中英文导航、真实入口及其 canonical，不能用源文件兜底。
+          npm run check:nav -- --dist
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFileSync, statSync } from "node:fs";
+          import { shotUrl } from "./discover-ui.js";
+          const index = JSON.parse(readFileSync("dist/data/shots.json", "utf8"));
+          const entries = Object.values(index);
+          assert(entries.length > 0, "封面索引为空");
+          for (const { f } of entries) {
+            assert(shotUrl(f), `封面索引路径无效：${f}`);
+            const asset = statSync(`dist/${f}`);
+            assert(asset.isFile() && asset.size > 0, `部署包缺少有效封面：${f}`);
+          }
+          for (const path of ["index.html", "en/index.html"]) {
+            const html = readFileSync(`dist/${path}`, "utf8");
+            const covers = [...html.matchAll(/<img\b[^>]*\bsrc="(?:\.\.\/)?shots\/[^"\s]+"/g)].length;
+            assert(covers > 0, `${path} 的首批产品均没有封面，请检查补抓结果`);
+            console.log(`${path}：${covers} 张首屏封面`);
+          }
+          console.log(`已校验 ${entries.length} 条封面索引与部署文件`);
+          NODE
       - name: Commit updated data and site
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -208,7 +208,7 @@ jobs:
       # 现在：sync-data.mjs 里 gzip 压缩（2.86MB → 约 0.55MB）、单次 90s 超时、
       # 单对象 2 次重试；这里再给步骤 8 分钟硬上限 + 2 次整脚本重试，最坏 8 分钟必放行。
       - name: Upload snapshot to COS (after build, keeps COS in sync with site)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
         continue-on-error: true
         timeout-minutes: 8
         run: |
@@ -237,7 +237,7 @@ jobs:
       #   `set -o pipefail` 是必需的：否则 sed 的成功退出码会盖掉部署失败的退出码，
       #   出现「部署失败但 CI 显示绿灯」的假成功。
       - name: Deploy to EdgeOne Makers (main domain indiemaker.cn)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
         run: |
           set -o pipefail
           npm install -g edgeone@latest
@@ -260,22 +260,13 @@ jobs:
           node -e 'const p=require("./package.json");require("fs").writeFileSync(process.argv[1],JSON.stringify({name:p.name,version:p.version,private:true,type:p.type},null,2))' "$EDGE_PACKAGE/package.json"
           test -f "$EDGE_PACKAGE/edge-functions/api/task-search.js"
           test -f "$EDGE_PACKAGE/task-search.js"
-          # ── 部署包体积门禁 ─────────────────────────────────────────────
-          # 注意：体积【不是】2026-12-08 那次部署失败的真因（真因是上面那行
-          # `cp package.json`，那次包只有 195M 也照样失败）。这条门禁是独立的
-          # 成本/风险护栏：包越大，上传与 Processing 越慢，越容易踩平台的隐性上限。
-          # 官方配额页只写了单文件 25MB / 单项目 20000 文件 / 总存储 5GB，
-          # 没有单次部署体积这一条；244M 的包在 preview 曾成功过，所以这里
-          # 按 200MB 卡的是一个保守的工程阈值，不是平台明文限制。
-          # 主站现在不含封面图（走 jsDelivr，见 scripts/shot-url.mjs），约 194M。
-          if [ -d "$EDGE_PACKAGE/shots" ]; then
-            echo "::error::部署包里出现了 shots/（封面图不应随站点部署，见 scripts/shot-url.mjs）"
-            exit 1
-          fi
+          # 封面同域交付，避免第三方 CDN 403；平台包仍只带精简 package.json。
+          # 300 MiB 是内部增长门槛，不是平台声明的单次限制。
+          test -d "$EDGE_PACKAGE/shots"
           PKG_MB=$(du -sm "$EDGE_PACKAGE" | cut -f1)
-          echo "部署包体积：${PKG_MB} MB（保守阈值 200 MB）"
-          if [ "$PKG_MB" -ge 200 ]; then
-            echo "::error::部署包 ${PKG_MB} MB 已超过保守阈值 200 MB，请先排查是什么变大了"
+          echo "部署包体积：${PKG_MB} MiB（内部阈值 300 MiB）"
+          if [ "$PKG_MB" -ge 300 ]; then
+            echo "::error::部署包 ${PKG_MB} MiB 已超过工程阈值，请排查体积增长"
             exit 1
           fi
           edgeone makers deploy "$EDGE_PACKAGE" -n indie-maker-directory --json 2>&1 \
@@ -287,20 +278,20 @@ jobs:
       # Google 不参与 IndexNow，靠 sitemap + 爬虫自然发现；百度需在站长平台单独配置推送。
       # 放在部署之后，确保引擎来抓时页面已就绪；失败不阻塞发布流程。
       - name: Notify search engines via IndexNow
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
         run: node scripts/indexnow.mjs
         continue-on-error: true
       # 百度主动推送（ziyuan.baidu.com 链接提交 API）。
       # 未配置 BAIDU_PUSH_TOKEN 时脚本自动跳过（exit 0），不影响发布。
       # token 获取：站长平台验证 indiemaker.cn 后，在「搜索服务 → 链接提交 → API 推送」页复制。
       - name: Push URLs to Baidu
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
         run: node scripts/baidu-push.mjs
         continue-on-error: true
         env:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - uses: actions/configure-pages@v5
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
       # ⚠️ path 必须是 dist/ 而不是 . —— 2026-09-21 实测：上传整仓库会把与站点无关的
       # 东西一起发布成公开网页，实测以下地址全部 200：
       #   /docs/现状与待办-2026-09-21.md、/docs/umami/2026-09-21.md（内部流量分析）、
@@ -308,13 +299,13 @@ jobs:
       # dist/ 正是 EdgeOne 的部署源，改成它之后 GitHub Pages 仍是站点的完整镜像
       # （含 p/ c/ en/ data/ 与运行时资源），只是不再夹带仓库内部文件。
       - uses: actions/upload-pages-artifact@v3
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
         with:
           path: dist
       # GitHub Pages 只是站点镜像，主站是 EdgeOne。artifact 服务偶发 "Found 0 artifact(s)"
       # （2026-12-05 实例，upload 步骤 success 但 deploy 取不到），不该把整条 run 标红。
       - uses: actions/deploy-pages@v4
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
         continue-on-error: true
         id: deployment
 

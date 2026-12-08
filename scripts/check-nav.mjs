@@ -1,107 +1,115 @@
-// check-nav.mjs — 跨页导航一致性门禁（CI 与本地验收共用）
-//
-// 方案稿 755524832728446 验收标准 ①②③：顶栏无 # 锚点残留、各页顶栏 DOM 一致、
-// aria-current 在 5 类页面判定正确。build 模板、align 推平、CI 三方共用
-// scripts/nav-items.mjs，任何一处走偏都会在这里被拦下。
-//
-// 用法：npm run check:nav（非零退出即视为失败）
+// Navigation acceptance: check the source tree locally or the final dist/ in CI.
+// npm run check:nav             → generated source pages, never a stale dist/
+// npm run check:nav -- --dist   → final deployment artifact, never source fallback
 
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { NAV_ITEMS, NAV_HREFS_ZH, NAV_HREFS_EN, navLocale, currentNavId, renderHeaderNav } from "./nav-items.mjs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { NAV_HREFS_ZH, NAV_HREFS_EN, NAV_ITEMS, navLocale, currentNavId, renderHeaderNav, renderNavStrip } from "./nav-items.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SKIP = new Set(["node_modules", ".git", ".edgeone", ".github", "docs", "data", "scripts", "tests", "assets", "edge-functions"]);
+const SOURCE_DIRS = new Set(["p", "c", "best", "en", "topic", "weekly", "github"]);
 const CONCURRENCY = 32;
-const NAV_BLOCK = /<nav class="top-nav"[^>]*>[\s\S]*?<\/nav>/;
-const HOME_NAV = /<nav class="mainnav discover-nav"[^>]*>[\s\S]*?<\/nav>/;
-const HREFS = /<a [^>]*href="([^"]+)"/g;
+const MAIN_NAV = /<nav class="top-nav"[^>]*>[\s\S]*?<\/nav>/g;
+const HOME_NAV = /<nav class="mainnav discover-nav"[^>]*>[\s\S]*?<\/nav>/g;
+const MOBILE_NAV = /<nav class="nav-strip"[^>]*>[\s\S]*?<\/nav>/g;
+const NO_NAV = /^\/(?:404\.html|baidu_verify[^/]*\.html)$/;
+const CANONICAL = /<link\s+rel="canonical"\s+href="([^"]+)"/;
+const hrefsOf = (block) => [...block.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]);
+const fileFor = (url) => url.endsWith("/") ? `${url.slice(1)}index.html` : url.slice(1);
 
-async function collect(dir, out = []) {
-  let entries;
-  try { entries = await readdir(dir, { withFileTypes: true }); } catch { return out; }
-  for (const e of entries) {
-    if (e.name.startsWith(".") || SKIP.has(e.name)) continue;
-    const full = path.join(dir, e.name);
-    if (e.isDirectory()) await collect(full, out);
-    else if (e.isFile() && e.name.endsWith(".html")) out.push(full);
+// Include archive/subsection paths that are linked one click past the top bar.
+export const REQUIRED_NAV_ROUTES = Object.freeze([...new Set([
+  "/", "/en/", ...NAV_HREFS_ZH, ...NAV_HREFS_EN,
+  "/weekly/", "/github/weekly/", "/github/skills/"
+])]);
+const REQUIRED = new Map(REQUIRED_NAV_ROUTES.map((route) => [fileFor(route), route]));
+
+async function collect(dir, source, prefix = "", out = []) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name.startsWith(".")) continue;
+    const rel = prefix + entry.name;
+    if (entry.isFile() && entry.name.endsWith(".html")) out.push(rel);
+    else if (entry.isDirectory() && (!source || prefix || SOURCE_DIRS.has(entry.name))) {
+      await collect(path.join(dir, entry.name), source, `${rel}/`, out);
+    }
   }
   return out;
 }
 
-function sitePath(file) {
-  let rel = "/" + path.relative(ROOT, file).split(path.sep).join("/");
-  if (rel.startsWith("/dist/")) rel = rel.slice(5);
-  if (rel.endsWith("/index.html")) rel = rel.slice(0, -10);
-  return rel;
+function checkBlock(block, expected, wantCurrent, label, issues) {
+  const actual = hrefsOf(block);
+  if (actual.length !== expected.length || actual.some((href, i) => href !== expected[i])) {
+    issues.push(`${label}链接 ${actual.join(",")} ≠ ${expected.join(",")}`);
+  }
+  if (actual.some((href) => href.includes("#"))) issues.push(`${label}仍有 # 锚点`);
+  const anchors = [...block.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+  const active = anchors.flatMap((a, i) => /\baria-current="page"/.test(a) ? [i] : []);
+  if (wantCurrent < 0 ? active.length > 0 : active.length !== 1 || active[0] !== wantCurrent) {
+    issues.push(`${label} aria-current 错误（期望 ${expected[wantCurrent] ?? "无"}）`);
+  }
 }
 
-const hrefsOf = (block) => [...block.matchAll(HREFS)].map((m) => m[1]);
-const eq = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
-
-async function check(file, bad) {
-  const s = await readFile(file, "utf8");
-  const rel = sitePath(file);
+export function inspectNavHtml(html, relFile) {
+  const rel = `/${relFile}`.replace(/\/index\.html$/, "/");
   const locale = navLocale(rel);
-  const expect = locale === "en" ? NAV_HREFS_EN : NAV_HREFS_ZH;
-  const nav = s.match(NAV_BLOCK)?.[0] || s.match(HOME_NAV)?.[0] || null;
-
-  if (!nav) {
-    // 只有入口类静态页（404、og、验证文件）允许没有导航
-    if (!/\/(404|9082|baidu_verify)/.test(rel)) bad.push(`${rel}: 找不到顶栏`);
-    return;
-  }
-  const links = hrefsOf(nav).slice(0, NAV_ITEMS.length);
-  if (!eq(links, expect)) bad.push(`${rel}: 栏目链接 ${links.join(",")} ≠ ${expect.join(",")}`);
-  if (/#/.test(nav)) bad.push(`${rel}: 顶栏仍有 # 锚点残留`);
-
-  // aria-current 只允许出现在当前栏目那一项上
-  const cur = currentNavId(rel);
-  const wantCur = cur === null ? -1 : NAV_ITEMS.findIndex((i) => i.id === cur);
-  const anchors = [...nav.matchAll(/<a [^>]*>/g)].map((m) => m[0]);
-  const marked = anchors.map((a) => /aria-current="page"/.test(a));
-  if (marked.filter(Boolean).length > 1 || (wantCur >= 0 && !marked[wantCur]) || (wantCur < 0 && marked.some(Boolean))) {
-    bad.push(`${rel}: aria-current 判定错误（期望 ${wantCur < 0 ? "无" : expect[wantCur]}，实得 ${marked.join("/")}）`);
+  const isHome = rel === "/" || rel === "/en/";
+  const issues = [];
+  const route = REQUIRED.get(relFile);
+  if (route && html.match(CANONICAL)?.[1] !== `https://indiemaker.cn${route}`) {
+    issues.push(`入口 canonical 不匹配 ${route}，可能是其他页面副本`);
   }
 
-  // 三段结构：nav + utility + nav-strip，缺一即说明推平不完整
-  if (s.includes('<nav class="top-nav"')) {
-    const fresh = renderHeaderNav(locale, rel, s.match(/href="([^"]+)"[^>]*hreflang="zh-CN"[^>]*>中文<\/a>/)?.[1] || null);
-    if (!s.includes(fresh)) bad.push(`${rel}: 顶栏三段结构与 nav-items.mjs 不一致`);
-    if (!s.includes('class="nav-strip"')) bad.push(`${rel}: 缺少窄屏横滑栏目条`);
+  if (NO_NAV.test(rel)) return issues;
+  const main = [...html.matchAll(isHome ? HOME_NAV : MAIN_NAV)];
+  const mobile = [...html.matchAll(MOBILE_NAV)];
+  const expected = locale === "en" ? NAV_HREFS_EN : NAV_HREFS_ZH;
+  const current = NAV_ITEMS.findIndex((item) => item.id === currentNavId(rel));
+  if (main.length !== 1) issues.push(`桌面顶栏应有 1 个，实得 ${main.length}`);
+  else checkBlock(main[0][0], expected, current, "桌面顶栏", issues);
+  if (mobile.length !== 1) issues.push(`窄屏栏目条应有 1 个，实得 ${mobile.length}`);
+  else checkBlock(mobile[0][0], hrefsOf(renderNavStrip(locale, rel)), current, "窄屏栏目条", issues);
+
+  if (!isHome && main.length === 1) {
+    const fresh = renderHeaderNav(locale, rel, html.match(/href="([^"]+)"[^>]*hreflang="zh-CN"[^>]*>中文<\/a>/)?.[1] ?? null);
+    if (!html.includes(fresh)) issues.push("顶栏三段结构与 nav-items.mjs 不一致");
   }
+  return issues;
 }
 
-async function main() {
-  const files = await collect(ROOT);
-  const bad = [];
+export async function auditNavigation(dir, { source = false } = {}) {
+  const files = await collect(dir, source);
+  const seen = new Set(files);
+  const problems = [];
+  for (const [file, route] of REQUIRED) {
+    if (!seen.has(file)) problems.push(`${route}: 缺少入口文件 ${file}`);
+  }
   let cursor = 0;
   const workers = Array.from({ length: CONCURRENCY }, async () => {
-    for (;;) {
-      const i = cursor++;
-      if (i >= files.length) return;
-      await check(files[i], bad);
+    while (cursor < files.length) {
+      const file = files[cursor++];
+      let s;
+      try { s = await readFile(path.join(dir, file), "utf8"); }
+      catch (err) { throw new Error(`无法读取导航页面 /${file}: ${err.message}`, { cause: err }); }
+      for (const issue of inspectNavHtml(s, file)) problems.push(`/${file}: ${issue}`);
     }
   });
   await Promise.all(workers);
-
-  // 5 个总览页必须真实存在（EdgeOne 对未知路径会返回首页副本 + 200，制造假页）
-  for (const p of ["c/index.html", "best/index.html", "en/c/index.html", "en/best/index.html", "en/weekly.html"]) {
-    try { if (!(await stat(path.join(ROOT, p))).isFile()) bad.push(`缺总览页 /${p}`); }
-    catch { bad.push(`缺总览页 /${p}`); }
-  }
-  // 顶栏 8 个目标 URL 必须落到真实文件
-  for (const u of [...NAV_HREFS_ZH, ...NAV_HREFS_EN]) {
-    const rel = u.slice(1).replace(/\/$/, "/index.html");
-    try { if (!(await stat(path.join(ROOT, rel))).isFile()) bad.push(`死链 ${u}`); }
-    catch { bad.push(`死链 ${u}`); }
-  }
-
-  console.log(`导航一致性：扫描 ${files.length} 个 HTML，问题 ${bad.length} 条`);
-  for (const b of bad.slice(0, 12)) console.log(`  ✗ ${b}`);
-  if (bad.length > 12) console.log(`  … 另有 ${bad.length - 12} 条`);
-  if (bad.length) process.exitCode = 1;
+  return { scanned: files.length, problems: problems.sort() };
 }
 
-main().catch((e) => { console.error("[check:nav] 失败：", e); process.exitCode = 1; });
+async function main() {
+  const args = process.argv.slice(2);
+  const dist = args.length === 1 && args[0] === "--dist";
+  if (args.length && !dist) throw new Error("用法：npm run check:nav -- [--dist]");
+  const { scanned, problems } = await auditNavigation(dist ? path.join(ROOT, "dist") : ROOT, { source: !dist });
+  console.log(`导航一致性（${dist ? "dist 部署产物" : "源页面"}）：扫描 ${scanned} 个 HTML，检查 ${REQUIRED.size} 个入口，问题 ${problems.length} 条`);
+  for (const problem of problems.slice(0, 12)) console.log(`  ✗ ${problem}`);
+  if (problems.length > 12) console.log(`  … 另有 ${problems.length - 12} 条`);
+  if (problems.length) process.exitCode = 1;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((error) => { console.error(`[check:nav] 失败：${error.message}`); process.exitCode = 1; });
+}

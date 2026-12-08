@@ -2,17 +2,11 @@ import { t, setLocale, getCurrentLocale, getSavedLocale, browserLocale, detectLo
 import { expandQuery, matchesGroups } from "./semantic-search.js";
 import { buildPanel, detectIntent, relatedScenes } from "./intent.js";
 
-// 封面图对外地址前缀：图片不进部署包（2555 张 49M 会把 EdgeOne 生产部署包
-// 从 195M 顶到 244M 并导致 `Deployment failed with status: Failed`），
-// 改由 jsDelivr 回源 GitHub 仓库提供。
-// 这是 scripts/shot-url.mjs 的浏览器端副本 —— 那边是唯一源，换 CDN 要两处一起改
-// （scripts/ 目录不进部署产物，浏览器侧无法 import，只能内联）。
-const SHOT_CDN_BASE =
-  "https://cdn.jsdelivr.net/gh/kolbyzhu5/indie-maker-directory@main";
-import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup } from "./discover-ui.js";
+import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup, shotUrl } from "./discover-ui.js";
 import { localTask, taskLabel, taskTerms, validTaskResult, mayTrackKeyword } from "./task-search.js";
 
-const englishHome = /^\/en\/(?:index\.html)?$/.test(location.pathname);
+const englishHome = /\/en\/(?:index\.html)?$/.test(location.pathname);
+const siteAsset = (file) => new URL(file, import.meta.url).href;
 const directory = document.querySelector("#directory");
 const form = document.querySelector("#discoverSearch");
 const directoryTitle = document.querySelector("#directoryTitle");
@@ -306,7 +300,7 @@ function cardTemplate(project, index = 0) {
     visitHref: project.url,
     outbound: outboundAttrs("card", slug),
     seed: index,
-    shot: state.shotsMap?.[slug]?.f ? `${SHOT_CDN_BASE}/${state.shotsMap[slug].f}` : ""
+    shot: shotUrl(state.shotsMap?.[slug]?.f, import.meta.url)
   });
 }
 
@@ -752,9 +746,9 @@ function ensureEnDescriptions() {
   // 新收录产品的英文翻译永远拿不到 → 英文首页卡片 fallback 显示中文（2026-11-23 踩坑）。
   // 与 projects.json 的加载方式保持一致（它本来就是 no-store，所以产品列表一直是新的）。
   enDescPromise = Promise.all([
-    fetch("/data/descriptions-en.json", { cache: "no-store" }),
-    fetch("/data/names-en.json", { cache: "no-store" }),
-    fetch("/data/cities-en.json", { cache: "no-store" })
+    fetch(siteAsset("data/descriptions-en.json"), { cache: "no-store" }),
+    fetch(siteAsset("data/names-en.json"), { cache: "no-store" }),
+    fetch(siteAsset("data/cities-en.json"), { cache: "no-store" })
   ])
     .then(([rDesc, rNames, rCity]) => Promise.all([rDesc.ok ? rDesc.json() : {}, rNames.ok ? rNames.json() : {}, rCity.ok ? rCity.json() : {}]))
     .then(([map, names, cities]) => {
@@ -959,7 +953,7 @@ function bindEvents() {
 // COS 由 sync 第一步即上传，可能超前于站点部署——若 COS 优先，前端会渲染出「尚无详情页」的
 // 新产品卡片，点详情 404（2026-09-15 实际事故）。正确性优先于及时性，故本地在前。
 const DATA_URLS = [
-  "/data/projects.json",
+  siteAsset("data/projects.json"),
   "https://indie-maker-data-1300618702.cos.ap-guangzhou.myqcloud.com/data/projects.json"
 ];
 
@@ -982,7 +976,7 @@ async function loadData() {
 // 拿不到就不显示图，卡片自动退回首字母色块 —— 所以这里失败不能影响主流程。
 async function loadShots() {
   try {
-    const response = await fetch("/data/shots.json", { cache: "no-store" });
+    const response = await fetch(siteAsset("data/shots.json"), { cache: "no-store" });
     if (!response.ok) return {};
     return await response.json();
   } catch {

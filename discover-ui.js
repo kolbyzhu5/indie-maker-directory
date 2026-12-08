@@ -2,6 +2,13 @@
 export const FIRST_PAGE = 9;
 export const NEXT_PAGE = 12;
 
+// Only publish known image files under shots/. At runtime, resolve against app.js
+// so the GitHub Pages project mirror preserves its repository subpath.
+export function shotUrl(file, moduleUrl) {
+  if (typeof file !== "string" || !/^shots\/[a-z0-9_-]+\.(?:webp|png|jpe?g|gif|avif)$/i.test(file)) return "";
+  return moduleUrl ? new URL(file, moduleUrl).href : `/${file}`;
+}
+
 export const HOME_CATEGORIES = {
   "AI 工具": ["mint", '<path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3Z"/>'],
   "开发工具": ["blue", '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>'],

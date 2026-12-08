@@ -16,8 +16,7 @@
 //   shots/<slug>.<ext>   图片本体（原格式，不转码，避免引入 sharp 依赖）
 //   data/shots.json      { "<slug>": { "f": "shots/x.jpg", "src": "og", "at": "2026-12-08" } }
 
-import { readFile, writeFile, mkdir, stat, rm } from "node:fs/promises";
-import { createHash } from "node:crypto";
+import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -39,10 +38,6 @@ const RATIO_MAX = 3.2;               // 超宽横幅在卡片里只剩一条缝
 // 不压缩的话 4000 张要几百 MB，仓库和带宽都扛不住。
 const OUT_WIDTH = 720;
 const WEBP_QUALITY = 72;
-
-// 本次运行内已用过的图片内容 hash：同一开发者的多个产品经常共用一张 og:image，
-// 重复的直接放弃，退回首字母色块 —— 一排卡片里出现两张一样的图更糟。
-const USED_HASHES = new Map();
 
 const args = process.argv.slice(2);
 const arg = (k) => {
@@ -192,8 +187,6 @@ async function grab(p, slug) {
     if (ratio > RATIO_MAX) return done({ ok: false, reason: `过扁横幅 ${size.w}×${size.h}` });
   }
 
-  // 内容去重放到整轮抓完之后做（dedupe）：并发抓取时谁先返回谁拿图太随机，
-  // 会让首页第一张卡反而没图。先都落盘，最后按「最新收录优先」统一清洗。
   // 压缩：统一 720px 宽 webp，失败就放弃这张（宁可没图，也不要几百 KB 原图）
   let out;
   try {
@@ -206,40 +199,9 @@ async function grab(p, slug) {
   }
 
   const file = `${slug}.webp`;
-  // 重抓时清掉同 slug 的旧文件（扩展名可能变），避免磁盘上留两份
-  for (const e of ["png", "jpg", "jpeg", "webp", "gif", "avif"]) {
-    await rm(path.join(SHOT_DIR, `${slug}.${e}`), { force: true });
-  }
+  // 只写当前产品的新图，不删除现有文件。不同产品可能合法地共享同一张官网封面。
   await writeFile(path.join(SHOT_DIR, file), out);
   return done({ ok: true, file: `shots/${file}`, bytes: out.length, src: "og", imgUrl, size });
-}
-
-/**
- * 内容去重：同一开发者的多个产品常指向同一张 og:image，
- * 一排卡片里出现两张一样的图比没有图更糟。
- * 按传入顺序（= 最新收录优先）保留第一个，其余删图并从索引移除。
- */
-async function dedupe(sortedProjects, slugMap, index) {
-  const seen = new Map();
-  let removed = 0;
-  for (const p of sortedProjects) {
-    const slug = slugMap.get(p.id);
-    const entry = slug ? index[slug] : null;
-    if (!entry) continue;
-    const abs = path.join(ROOT, entry.f);
-    let buf;
-    try { buf = await readFile(abs); } catch { delete index[slug]; continue; }
-    const h = createHash("sha1").update(buf).digest("hex").slice(0, 16);
-    if (seen.has(h)) {
-      await rm(abs, { force: true });
-      delete index[slug];
-      removed++;
-      console.log(`\n  去重：${slug} 与 ${seen.get(h)} 同图，已移除`);
-    } else {
-      seen.set(h, slug);
-    }
-  }
-  return removed;
 }
 
 async function main() {
@@ -259,17 +221,6 @@ async function main() {
   // 已有图索引
   let index = {};
   try { index = JSON.parse(await readFile(INDEX_FILE, "utf8")); } catch { index = {}; }
-
-  // 用已落盘的文件重建内容 hash 表，这样「跨次运行」也能去重：
-  // 上一轮已经拿了某张封面图，这轮另一个产品再用同一张就会被拒。
-  if (!REFRESH) {
-    for (const [slug, v] of Object.entries(index)) {
-      try {
-        const buf = await readFile(path.join(ROOT, v.f));
-        USED_HASHES.set(createHash("sha1").update(buf).digest("hex").slice(0, 16), slug);
-      } catch { /* 文件缺失，跳过 */ }
-    }
-  }
 
   const pending = [];
   for (const p of queue) {
@@ -309,13 +260,8 @@ async function main() {
     await writeFile(INDEX_FILE, JSON.stringify(index, null, 0), "utf8");
   }
 
-  // 去重清洗：同一张图只留给「最新收录」的那个产品
-  const removed = await dedupe(sorted, slugMap, index);
-  await writeFile(INDEX_FILE, JSON.stringify(index, null, 0), "utf8");
-
   const sec = ((Date.now() - t0) / 1000).toFixed(1);
   console.log(`\n\n完成：成功 ${ok} / ${pending.length}（${Math.round(ok / pending.length * 100)}%），耗时 ${sec}s，平均 ${(sec / pending.length).toFixed(1)}s/个`);
-  if (removed) console.log(`去重删掉 ${removed} 张与其他产品共享的封面图`);
   const total = Object.keys(index).length;
   console.log(`索引共 ${total} 张 → ${path.relative(ROOT, INDEX_FILE)}`);
   if (fail) {
