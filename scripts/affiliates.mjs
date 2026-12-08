@@ -1,0 +1,52 @@
+import { escapeMarkup as esc } from "../discover-ui.js";
+import { TASK_INTENTS } from "../task-search.js";
+
+function httpsUrl(value, field, id) {
+  let url;
+  try { url = new URL(value); } catch { throw new Error(`Affiliate ${id}: invalid ${field}`); }
+  if (url.protocol !== "https:" || url.username || url.password) {
+    throw new Error(`Affiliate ${id}: ${field} must be HTTPS without credentials`);
+  }
+  return url.href;
+}
+
+export function validateAffiliates(entries) {
+  if (!Array.isArray(entries)) throw new Error("Affiliate configuration must be an array");
+  const ids = new Set();
+  for (const entry of entries) {
+    if (!entry || typeof entry !== "object" || typeof entry.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id) || ids.has(entry.id)) {
+      throw new Error("Affiliate IDs must be unique kebab-case strings");
+    }
+    ids.add(entry.id);
+    if (typeof entry.enabled !== "boolean" || !["zh", "en"].includes(entry.locale)) throw new Error(`Affiliate ${entry.id}: invalid enabled or locale`);
+    for (const key of ["name", "category", "description"]) {
+      if (typeof entry[key] !== "string" || !entry[key].trim()) throw new Error(`Affiliate ${entry.id}: missing ${key}`);
+    }
+    if (entry.tasks != null && (!Array.isArray(entry.tasks) || new Set(entry.tasks).size !== entry.tasks.length || entry.tasks.some((task) => task === "other" || !TASK_INTENTS.includes(task)))) throw new Error(`Affiliate ${entry.id}: invalid tasks`);
+    httpsUrl(entry.officialUrl, "officialUrl", entry.id);
+    if (entry.affiliateUrl != null) httpsUrl(entry.affiliateUrl, "affiliateUrl", entry.id);
+  }
+  return entries;
+}
+
+export function renderAffiliates(entries, locale) {
+  const picks = entries.filter((entry) => entry.enabled && entry.locale === locale);
+  if (!picks.length) return "";
+  const en = locale === "en";
+  const hasAffiliate = picks.some((p) => p.affiliateUrl);
+  const badge = en ? (hasAffiliate ? "Advertisement" : "Promoted picks") : (hasAffiliate ? "广告" : "推广专区");
+  const note = en
+    ? (hasAffiliate ? "We may earn a commission from qualifying purchases through marked links. Recommendations do not affect directory rankings." : "These links go directly to official sites. They do not earn us a commission or affect directory rankings.")
+    : (hasAffiliate ? "通过标有「联盟链接」的入口完成符合条件的购买，本站可能获得佣金。推荐不影响目录排序。" : "目前链接直达产品官网，不产生联盟佣金，也不影响目录排序。");
+  return `<section class="sponsor" id="recommendations" lang="${en ? "en" : "zh-CN"}" data-affiliate-locale="${locale}" aria-labelledby="recommendationsTitle">
+    <div class="section-heading"><div><h2 id="recommendationsTitle">${en ? "Tool picks" : "好物推荐"}</h2><p>${note}</p></div><span class="ad-badge">${badge}</span></div>
+    <div class="sponsorlinks">${picks.map((p) => {
+      const url = p.affiliateUrl ? httpsUrl(p.affiliateUrl, "affiliateUrl", p.id) : httpsUrl(p.officialUrl, "officialUrl", p.id);
+      const label = en ? (p.affiliateUrl ? "Affiliate link" : "Visit site") : (p.affiliateUrl ? "联盟链接" : "访问官网");
+      return `<article class="sponsorlink" data-tasks="${(p.tasks || []).join(" ")}" data-commission="${Boolean(p.affiliateUrl)}">
+        <span class="promotion-category">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
+        <a href="${esc(url)}" target="_blank" rel="${p.affiliateUrl ? "sponsored " : ""}noopener" aria-describedby="recommendationsTitle" data-umami-event="recommendation-click|${p.id}|${p.affiliateUrl ? "affiliate" : "official"}">${label} <span aria-hidden="true">↗</span></a>
+      </article>`;
+    }).join("")}</div>
+  </section>`;
+}

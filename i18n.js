@@ -1,6 +1,63 @@
 // i18n 模块：双语字典 + 智能默认 + 切换
 // 数据（产品名/介绍）不在字典中，由源仓库提供，保持原样。
 
+const DISCOVER = {
+  zh: {
+    discoverSkip: "跳到正文", discoverNav: "主要导航", discoverBrandSub: "Indie Maker",
+    navSubmit: "免费收录", navSubmitShort: "收录", navSubmitAria: "免费提交产品收录申请", footerSubmit: "免费收录",
+    navCategories: "分类", navRankings: "榜单", navTopics: "专题", navWeekly: "周报", navGithub: "开源", navStrip: "栏目导航",
+    discoverCategoriesShort: "分类", discoverDirectory: "产品目录", discoverCollections: "专题合集", discoverPicks: "好物推荐",
+    discoverCount: "件独立作品", discoverHeadline: "从眼前任务出发", discoverHeadlineMid: "", discoverHeadlineEnd: "找到适合的产品或资源",
+    discoverDeck: "4,071 件独立作品，说名字或说任务都行。",
+    discoverPlaceholder: "说产品名，或直接说你想做什么", discoverSearch: "搜索",
+    discoverFindTools: "找工具", discoverKeywordOnly: "仅按关键词",
+    discoverExplainEdit: "改一下", discoverExplainPrefix: "我理解成：",
+    discoverAiKeywords: "已根据 AI 提取的关键词筛选站内目录。", discoverKeywordSearch: "关键词",
+    discoverRouteTitle: "你想做什么？", discoverRouteDesc: "从手头的任务出发。",
+    discoverTaskPdf: "处理 PDF", discoverTaskBrowser: "扩展浏览器", discoverTaskLocal: "不上传文件", discoverTaskGames: "玩独立游戏",
+    discoverCategories: "按分类找工具", discoverCategoriesDesc: "从你需要的工具类型开始。",
+    discoverLatest: "最近收录", discoverResults: "筛选结果", discoverDirectoryDesc: "按版面、分类和项目状态缩小范围。",
+    discoverCollectionDesc: "按任务整理的工具清单。", discoverCollectionPdf: "在线 PDF 工具",
+    discoverCollectionPdfDesc: "转换、合并、压缩或识别 PDF。", discoverCollectionLocal: "本地处理工具",
+    discoverCollectionLocalDesc: "让文件留在自己的设备上。", discoverCollectionGamesDesc: "找独立开发者制作的游戏。",
+    discoverMoreCollections: "查看全部专题", discoverTry: "试试这些关键词",
+    discoverQueryPdf: "PDF", discoverQueryImage: "抠图", discoverQueryVideo: "视频转文字", discoverQueryMac: "macOS",
+    discoverAi: "AI 找工具", discoverAiPrivacy: "使用 AI 时，任务描述将发送给智谱。请勿输入敏感信息。", discoverAiPending: "正在识别任务，先为你显示站内搜索结果。",
+    discoverAiMatched: "AI 识别的任务：", discoverAiLocal: "AI 暂不可用，已回退到站内搜索。", discoverAiNoMatch: "AI 没有识别出明确任务，已显示站内搜索结果。",
+    discoverAiPicks: "任务相关推荐", discoverAiOfficial: "推广专区", discoverAiAd: "广告", discoverAiCommission: "本站可能从符合条件的购买获得佣金，不影响目录排序。", discoverAiNoCommission: "直达官网，不产生联盟佣金。",
+    discoverTryTask: "试着让 AI 找工具", discoverTaskPptExample: "我想制作 PPT", discoverTaskImageExample: "我要处理图片", discoverTaskResumeExample: "帮我做一份简历",
+    discoverFriends: "友情专区", discoverFriendsDesc: "看看其他独立开发者维护的网站。", discoverFriendName: "造梦橱窗", discoverFriendDesc: "独立开发者作品收录榜，免费投稿。", discoverFriendsApply: "申请友链",
+    discoverMoreCats: "查看全部分类", discoverFewerCats: "收起分类", categoryAll: "全部分类", discoverOpenCollection: "查看专题"
+  },
+  en: {
+    discoverSkip: "Skip to content", discoverNav: "Main navigation", discoverBrandSub: "Independent tool directory",
+    navSubmit: "Get listed", navSubmitShort: "Submit", navSubmitAria: "Submit your product for free", footerSubmit: "Get listed free",
+    navCategories: "Categories", navRankings: "Rankings", navTopics: "Topics", navWeekly: "Weekly", navGithub: "Open source", navStrip: "Section navigation",
+    discoverCategoriesShort: "Categories", discoverDirectory: "Directory", discoverCollections: "Collections", discoverPicks: "Tool picks",
+    discoverCount: "indie products", discoverHeadline: "Start with the task at hand", discoverHeadlineMid: "", discoverHeadlineEnd: "find the right product.",
+    discoverDeck: "4,071 indie products. Search by name or by what you need to get done.",
+    discoverPlaceholder: "Name a product, or say what you need", discoverSearch: "Search",
+    discoverFindTools: "Find tools", discoverKeywordOnly: "Keyword only",
+    discoverExplainEdit: "Edit", discoverExplainPrefix: "I read this as:",
+    discoverAiKeywords: "Showing directory results based on AI-extracted keywords.", discoverKeywordSearch: "Keyword",
+    discoverRouteTitle: "What are you here to do?", discoverRouteDesc: "Start with a task.",
+    discoverTaskPdf: "Work with PDFs", discoverTaskBrowser: "Extend your browser", discoverTaskLocal: "Keep files on your device", discoverTaskGames: "Play an indie game",
+    discoverCategories: "Browse by category", discoverCategoriesDesc: "Go straight to the tools you need.",
+    discoverLatest: "Recently added", discoverResults: "Filtered results", discoverDirectoryDesc: "Filter by product type, category, or project status.",
+    discoverCollectionDesc: "Shortlists for common tasks.", discoverCollectionPdf: "PDF tools",
+    discoverCollectionPdfDesc: "Convert, merge, compress or OCR PDFs.", discoverCollectionLocal: "Local-first tools",
+    discoverCollectionLocalDesc: "Work on files without uploading them.", discoverCollectionGamesDesc: "Discover games by independent developers.",
+    discoverMoreCollections: "Browse all collections", discoverTry: "Try searching for",
+    discoverQueryPdf: "PDF", discoverQueryImage: "Remove background", discoverQueryVideo: "Transcribe video", discoverQueryMac: "macOS",
+    discoverAi: "Find with AI", discoverAiPrivacy: "AI search sends your task to Zhipu AI. Do not enter sensitive information.", discoverAiPending: "Reading your task. Showing directory results in the meantime.",
+    discoverAiMatched: "Task identified:", discoverAiLocal: "AI search is unavailable. Showing directory results instead.", discoverAiNoMatch: "AI could not identify a clear task. Showing directory results instead.",
+    discoverAiPicks: "Related picks", discoverAiOfficial: "Promoted picks", discoverAiAd: "Advertisement", discoverAiCommission: "We may earn a commission on qualifying purchases. Directory rankings are unaffected.", discoverAiNoCommission: "Direct links to official sites. We earn no commission.",
+    discoverTryTask: "Try a task with AI", discoverTaskPptExample: "I want to make a slide deck", discoverTaskImageExample: "I need to edit a photo", discoverTaskResumeExample: "Help me write a résumé",
+    discoverFriends: "Friends of Indie Maker", discoverFriendsDesc: "Explore other sites built by indie developers.", discoverFriendName: "Dream Window", discoverFriendDesc: "An indie product showcase with free submissions.", discoverFriendsApply: "Request a link exchange",
+    discoverMoreCats: "Show all categories", discoverFewerCats: "Show fewer", categoryAll: "All categories", discoverOpenCollection: "View collection"
+  }
+};
+
 export const LOCALES = {
   zh: {
     code: "zh",
@@ -13,6 +70,7 @@ export const LOCALES = {
     navBrowse: "逛产品",
     navBestAI: "AI 工具精选",
     navBestGames: "独立游戏精选",
+    navCategories: "分类", navRankings: "榜单", navTopics: "专题", navWeekly: "周报", navGithub: "开源", navStrip: "栏目导航",
     // hero
     heroEyebrow: "每日从 GitHub 自动整理",
     heroTitle1: "好产品，",
@@ -25,11 +83,16 @@ export const LOCALES = {
     // search
     searchPlaceholder: "试试：抠图、视频转文字、去 AI 味…也能搜产品名和开发者",
     searchClear: "清空",
-    smartSceneTitle: "试试这样搜",
+    smartSceneTitle: "最近大家在做",
     smartSuggestTitle: "按回车搜索，或点下面直接看",
-    smartSceneBadge: "场景",
-    smartSuggestBadge: "联想",
-    smartPlainHint: "按回车即可智能搜索，支持「抠图 / 视频转文字 / 去 AI 味」这类大白话",
+    smartSceneBadge: "任务",
+    smartSuggestBadge: "产品",
+    smartPlainHint: "可以直接说你要做什么",
+    smartUnderstand: "我理解成：", smartUnderstandEdit: "改一下",
+    smartGroupUnderstand: "理解", smartGroupOpen: "直接打开", smartGroupTasks: "相关任务", smartGroupCategories: "分类入口",
+    smartHot: "热门", smartEnter: "↵", smartCount: "{0} 件",
+    smartLiveUnderstood: "我理解成：{0}", smartLiveFallback: "AI 暂不可用，已用站内结果",
+    smartEmptyHint: "换个说法试试，或", smartSubmitLink: "提交收录",
     // filter
     filterTitle: "浏览目录",
     filterReset: "重置",
@@ -133,6 +196,7 @@ export const LOCALES = {
     navBrowse: "Browse",
     navBestAI: "AI Tools Picks",
     navBestGames: "Indie Games",
+    navCategories: "Categories", navRankings: "Rankings", navTopics: "Topics", navWeekly: "Weekly", navGithub: "Open source", navStrip: "Section navigation",
     heroEyebrow: "Curated daily from GitHub",
     heroTitle1: "Great products, ",
     heroTitleEm: "shouldn't be buried",
@@ -143,11 +207,16 @@ export const LOCALES = {
     heroLoading: "Loading...",
     searchPlaceholder: "Try: remove background, video to text, humanize AI… or a product name",
     searchClear: "Clear",
-    smartSceneTitle: "Try searching for",
+    smartSceneTitle: "What people are doing",
     smartSuggestTitle: "Press Enter, or tap a suggestion",
     smartSceneBadge: "Task",
-    smartSuggestBadge: "Match",
-    smartPlainHint: "Press Enter to search — try plain language like \"remove background\" or \"transcribe video\"",
+    smartSuggestBadge: "Product",
+    smartPlainHint: "Or just say what you need to get done",
+    smartUnderstand: "I read this as:", smartUnderstandEdit: "Edit",
+    smartGroupUnderstand: "Understood", smartGroupOpen: "Open directly", smartGroupTasks: "Related tasks", smartGroupCategories: "Categories",
+    smartHot: "Popular", smartEnter: "↵", smartCount: "{0} works",
+    smartLiveUnderstood: "I read this as: {0}", smartLiveFallback: "AI unavailable, showing directory results",
+    smartEmptyHint: "Try another phrasing, or", smartSubmitLink: "submit a product",
     filterTitle: "Browse directory",
     filterReset: "Reset",
     editionLegend: "Edition",
@@ -242,6 +311,7 @@ export const LOCALES = {
 
 // 动态函数：依赖当前 locale
 const DYNAMIC = {
+  explainReordered: (n) => (currentLocale === "zh" ? `已按任务重排 ${n.toLocaleString("zh-CN")} 件作品` : `Reordered ${n.toLocaleString("en")} works for this task`),
   syncTime: (date) => {
     // 界面只到天；统一北京时间避免海外用户差一天。后台 generatedAt 仍保留完整时分秒。
     const opt = { timeZone: "Asia/Shanghai" };
@@ -290,16 +360,19 @@ export function getCurrentLocale() {
   return currentLocale;
 }
 
-export function t(key, ...args) {
-  if (DYNAMIC[key]) return DYNAMIC[key](...args);
-  const value = LOCALES[currentLocale]?.[key];
-  if (value === undefined) return key;
-  return value;
+export function localeText(locale, key) {
+  return DISCOVER[locale]?.[key] ?? LOCALES[locale]?.[key] ?? key;
 }
 
-export function setLocale(locale) {
+export function t(key, ...args) {
+  if (DYNAMIC[key]) return DYNAMIC[key](...args);
+  return localeText(currentLocale, key);
+}
+
+export function setLocale(locale, persist = true) {
   if (!LOCALES[locale]) return;
   currentLocale = locale;
+  if (!persist) return;
   try {
     localStorage.setItem("imd.locale", locale);
   } catch {}

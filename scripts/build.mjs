@@ -1,7 +1,7 @@
 // build.mjs — SSG 静态生成（P0 + P1：让搜索引擎与 AI 爬虫能看到全部产品内容）
 //
 // 职责：
-//   1. 读取 data/projects.json，把默认视图（最近收录前 48 个）预渲染进 index.html 的 #projectGrid，
+//   1. 读取 data/projects.json，把默认视图（最近上线或开发中的作品）预渲染进首页 #projectGrid，
 //      让无 JS 的爬虫抓 HTML 源码时也能看到产品卡片（不再是一个空壳 div）。
 //   2. 静态化 hero 数字、分类计数、热门标签、ItemList 结构化数据。
 //   3. 生成 sitemap.xml（域名 indiemaker.cn）、robots.txt、llms.txt / llms-full.txt（AI 爬虫导航）。
@@ -21,11 +21,19 @@
 import { readFile, writeFile, mkdir, copyFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, cardMediaMarkup } from "../discover-ui.js";
+import { renderAffiliates, validateAffiliates } from "./affiliates.mjs";
+import { renderHeaderNav } from "./nav-items.mjs";
+// slug 算法已抽到 scripts/slug-map.mjs 单一实现（抓图脚本也要用同一套）
+import { asciiSlug, hash8, buildSlugMap } from "./slug-map.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = "https://indiemaker.cn";
-const PRE_RENDER = 48; // 首页预渲染卡片数（与 app.js 首屏 limit 一致）
-const QUICK_TAGS = 9; // 热门分类数（与 app.js slice(0,9) 一致）
+// 产品封面图索引：slug → { f: "shots/x.png", src, at }，main() 里读入
+let SHOTS = {};
+// 与 github-trending-hub/scripts/render.mjs 的 repoSlug 保持一致
+const repoSlug = (repo) => String(repo).replace("/", "-").replace(/[^A-Za-z0-9._-]/g, "-").toLowerCase();
+const PRE_RENDER = FIRST_PAGE;
 const RELATED_COUNT = 6; // 详情页「同分类推荐」数量
 const MAKER_LIST_MAX = 6; // 独有内容模块：同作者其他作品最多列几个
 const SAME_DATE_LIST_MAX = 8; // 独有内容模块：同日收录最多列几个
@@ -228,39 +236,8 @@ function beijingDateISO(offsetDays = 0) {
 }
 
 // ── slug 生成（与 app.js 完全一致） ──────────────────────────────
-function asciiSlug(name) {
-  return String(name).toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function hash8(str) {
-  let h = 5381;
-  for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
-  return h.toString(16).padStart(8, "0");
-}
-
 // 生成 id -> slug 映射：name 的 ASCII slug 唯一则直接用，冲突时追加 id 的短 hash 兜底
-function buildSlugMap(projects) {
-  const baseCount = new Map();
-  for (const p of projects) {
-    const base = asciiSlug(p.name) || "project";
-    baseCount.set(base, (baseCount.get(base) || 0) + 1);
-  }
-  const map = new Map();
-  const used = new Set();
-  for (const p of projects) {
-    const base = asciiSlug(p.name) || "project";
-    let slug = baseCount.get(base) === 1 ? base : `${base}-${hash8(p.id).slice(0, 6)}`;
-    // 二次碰撞兜底：djb2 高 24 位对「只差末位」的相邻 id（如 custom-20261130-10/-14）会撞车，
-    // 先到者保留原 slug（URL 不变），后到者改用完整 8 位 hash，再不行加序号
-    if (used.has(slug)) slug = `${base}-${hash8(p.id)}`;
-    for (let n = 2; used.has(slug); n++) slug = `${base}-${hash8(p.id)}-${n}`;
-    used.add(slug);
-    map.set(p.id, slug);
-  }
-  return map;
-}
+// 实现见 scripts/slug-map.mjs（与 fetch-shots.mjs 共用，保证截图文件名和详情页 URL 一致）
 // ───────────────────────────────────────────────────────────────
 
 // ── 埋点：外链点击（第 1 类自定义事件）──────────────────────────
@@ -286,27 +263,37 @@ function outboundAttrs(placement, slug) {
   return ` data-umami-event="outbound" data-umami-event-placement="${placement}"${target}`;
 }
 
-// 与 app.js 的 cardTemplate 保持一致的静态版本（中文快照），含详情页链接
-function cardTemplate(project, index, slugMap) {
-  const city = project.city ? ` · ${escapeHTML(project.city)}` : "";
-  const tags = (project.categories || []).slice(0, 3).map((t) => `<span data-i18n-cat="${escapeHTML(t)}">${escapeHTML(t)}</span>`).join("");
-  const edition = EDITION_LABEL[project.edition] || "大众产品";
-  const url = escapeHTML(project.url);
-  const name = escapeHTML(project.name);
+// 与 app.js / en-pages.mjs 共用 discover-ui.js 的 projectCardMarkup，
+// 保证静态快照、英文首页与动态重绘三处卡片结构完全一致。
+function cardTemplate(project, slugMap, index = 0) {
+  const city = project.city ? ` · ${project.city}` : "";
   const slug = slugMap.get(project.id);
-  const visit = `<a class="visit" href="${url}" target="_blank" rel="noreferrer"${outboundAttrs("card", slug)}>去看看 ↗</a>`;
-  const detail = slug ? `<span class="card-links"><a class="detail" href="/p/${slug}.html">详情</a>${visit}</span>` : visit;
-  return `<article class="project-card" style="animation-delay:${Math.min(index, 12) * 22}ms">
-    <div class="card-top"><span class="edition-badge">${edition}</span><time class="card-date">${project.addedAt}</time></div>
-    <h2><a href="${slug ? `/p/${slug}.html` : url}"${slug ? "" : ' target="_blank" rel="noreferrer"'}>${name}</a></h2>
-    <p>${escapeHTML(project.description)}</p>
-    <div class="card-tags">${tags}</div>
-    <div class="card-footer"><span class="maker">${escapeHTML(project.maker)}${city}</span>${detail}</div>
-  </article>`;
+  return projectCardMarkup({
+    href: slug ? `/p/${slug}.html` : project.url,
+    external: !slug,
+    name: project.name,
+    maker: `${project.maker || ""}${city}`,
+    description: project.description,
+    addedAt: project.addedAt,
+    edition: EDITION_LABEL[project.edition] || "大众产品",
+    statusLabel: project.status === "online" ? "" : (project.status === "inactive" ? "已停止" : "开发中"),
+    categories: project.categories || [],
+    detailLabel: "详情",
+    visitLabel: "去看看 ↗",
+    visitHref: project.url,
+    outbound: outboundAttrs("card", slug),
+    catAttr: "data-i18n-cat",
+    seed: index,
+    shot: slug && SHOTS[slug]?.f ? `/${SHOTS[slug].f}` : ""
+  });
 }
 
-function quickTagTemplate(name, count) {
-  return `<button type="button" data-category="${escapeHTML(name)}">${escapeHTML(name)} <small>${count}</small></button>`;
+// 列表卡图位（分类页 60 张/页、详情页相关推荐 13 张）：与首页共用同一份图位实现。
+// seed 用 id 的 hash 而不是下标 —— 同一个产品在分类第 1 页和第 3 页必须同色，
+// 否则翻页时字母块颜色会跳。
+function listCardMedia(project, slug) {
+  const shot = slug && SHOTS[slug]?.f ? `/${SHOTS[slug].f}` : "";
+  return cardMediaMarkup(project.name, shot, parseInt(hash8(project.id).slice(-4), 16));
 }
 
 // ── 首页频道入口（导流区）──────────────────────────────────────
@@ -326,7 +313,7 @@ function renderHub(allProjects) {
 
   const rankLinks = RANKINGS.map(
     (cfg) =>
-      `<a href="/${cfg.slug}.html"><span data-i18n-cat="${escapeHTML(cfg.navLabel)}">${escapeHTML(cfg.navLabel)}</span> <small>${rankingCount(cfg)}</small></a>`
+      `<a href="/${cfg.slug}.html" data-en-href="/en/${cfg.slug}.html"><span data-i18n-cat="${escapeHTML(cfg.navLabel)}">${escapeHTML(cfg.navLabel)}</span> <small>${rankingCount(cfg)}</small></a>`
   );
 
   // 独家内容页与场景页：计数来自真实数据（不上传工具数 / 场景聚合数）
@@ -346,7 +333,7 @@ function renderHub(allProjects) {
     [`/topic/${SCENARIOS[1].slug}.html`, "hubTranslate", "在线翻译工具", scenarioCounts[1]]
   ].map(
     ([href, key, label, count]) =>
-      `<a href="${href}"><span data-i18n="${key}">${label}</span>${count === "" ? "" : ` <small>${count}</small>`}</a>`
+      `<a href="${href}"${key === "hubWeekly" ? ' data-zh-only lang="zh-CN"' : ` data-en-href="/en${href}"`}><span data-i18n="${key}">${label}</span>${count === "" ? "" : ` <small>${count}</small>`}</a>`
   );
 
   // 13 个分类页【不】放这里，改由全站页脚的 .footer-cats 承担（见 footerCategoryNav）。
@@ -433,15 +420,15 @@ function injectBeian(pageHtml) {
   return pageHtml.replace(ICP_NOT_INJECTED, `${ICP_ANCHOR} · ${MPS_ANCHOR}`);
 }
 
-function buildItemListJSONLD(projects) {
-  const items = projects.slice(0, 10).map((project, index) => ({
+function buildItemListJSONLD(projects, slugMap) {
+  const items = projects.slice(0, PRE_RENDER).map((project, index) => ({
     "@type": "ListItem",
     "position": index + 1,
     "name": project.name,
-    "url": project.url
+    "url": `${SITE_URL}/p/${slugMap.get(project.id)}.html`
   }));
   return `<script type="application/ld+json" data-seo="itemlist">
-  ${JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", "name": "全网独立开发者及OPC产品列表", "itemListElement": items })}
+  ${JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", "name": "全网独立开发者及OPC产品列表", "itemListElement": items }).replace(/</g, "\\u003c")}
   </script>`;
 }
 
@@ -454,6 +441,9 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
   const edition = EDITION_LABEL[project.edition] || "大众产品";
   const status = STATUS_LABEL[project.status] || escapeHTML(project.status);
   const url = escapeHTML(project.url);
+  // 详情页主图：有封面图就在主卡底部铺一张（卡内满宽、贴圆角），
+  // 没有就整块不渲染 —— 不留空框，详情页版面不因缺图而塌一块。
+  const shot = slug && SHOTS[slug]?.f ? `/${SHOTS[slug].f}` : "";
   const categories = project.categories || [];
   const primaryCategory = categories[0] || "未分类";
   const catSlug = CATEGORY_SLUGS[primaryCategory] || "uncategorized";
@@ -468,10 +458,13 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
   const relatedCards = related.map((p) => {
     const ps = slugMap.get(p.id);
     return `<article class="project-card">
+      ${listCardMedia(p, ps)}
+      <div class="card-body">
       <div class="card-top"><span class="edition-badge">${EDITION_LABEL[p.edition] || "大众产品"}</span><time class="card-date">${p.addedAt}</time></div>
       <h2><a href="/p/${ps}.html">${escapeHTML(p.name)}</a></h2>
       <p>${escapeHTML(p.description)}</p>
       <div class="card-footer"><span class="maker">${escapeHTML(p.maker)}</span><a class="visit" href="/p/${ps}.html">详情 ↗</a></div>
+      </div>
     </article>`;
   }).join("");
 
@@ -499,7 +492,7 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
   });
 
   const relatedSection = relatedCards
-    ? `<section class="related" id="related"><h2 data-i18n="relatedTitle">同分类推荐</h2><div class="related-grid">${relatedCards}</div></section>`
+    ? `<section class="related" id="related"><h2 data-i18n="relatedTitle">同分类推荐</h2><div class="related-grid has-media">${relatedCards}</div></section>`
     : "";
 
   // ── 独有内容模块（P1 SEO：只用真实数据重组，不生成虚构内容）──
@@ -576,9 +569,6 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${name} - AI 独立制造所">
   <meta name="twitter:description" content="${desc}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${softwareApp}</script>
@@ -609,12 +599,13 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
         ${extraLinks}
         ${relatedCards ? '<a class="btn-ghost" href="#related" data-i18n="detailMoreLikeThis">看同类产品 ↓</a>' : ""}
       </div>
+      ${shot ? `<figure class="detail-shot"><img src="${shot}" alt="${escapeHTML(project.name)} 官网界面预览" loading="lazy" decoding="async"></figure>` : ""}
     </article>
     ${uniqueContent}
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -640,10 +631,30 @@ function renderCategoryPage(category, catSlug, allProducts, slugMap, allCategori
     const active = c === category ? ' class="active"' : "";
     return `<a href="/c/${cs}.html"${active}><span data-i18n-cat="${escapeHTML(c)}">${escapeHTML(c)}</span>（${n}）</a>`;
   }).join("");
+  const pageHref = (p) => (p === 1 ? `/c/${catSlug}.html` : `/c/${catSlug}/${p}.html`);
+  // 页码：首末页 + 当前页 ±2，中间空缺用省略号。全部是静态链接，不依赖 JS，
+  // 也不额外生成页面 —— 只为解决「想看第 18 页得点 17 次下一页」。
+  const pageNumbers = (() => {
+    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+    const picked = new Set([1, totalPages]);
+    for (let i = Math.max(2, safePage - 2); i <= Math.min(totalPages - 1, safePage + 2); i++) picked.add(i);
+    return [...picked].sort((a, b) => a - b);
+  })();
+  const pageNumHtml = pageNumbers.map((p, i) => {
+    const gap = i > 0 && p - pageNumbers[i - 1] > 1 ? '<span class="page-gap" aria-hidden="true">…</span>' : "";
+    return p === safePage
+      ? `${gap}<span class="page-num is-current" aria-current="page">${p}</span>`
+      : `${gap}<a class="page-num" href="${pageHref(p)}">${p}</a>`;
+  }).join("");
+  // 页码范围用纯数字，不掺语言依赖文案：英文镜像页由 en-pages.mjs 派生时不会残留中文
+  const rangeFrom = count === 0 ? 0 : start + 1;
+  const rangeTo = start + count;
   const paginationNav = totalPages > 1 ? `<nav class="pagination" aria-label="分页导航">
-    ${safePage > 1 ? `<a class="page-btn" href="${safePage === 2 ? `/c/${catSlug}.html` : `/c/${catSlug}/${safePage - 1}.html`}" data-i18n="paginationPrev">← 上一页</a>` : `<span class="page-btn is-disabled" data-i18n="paginationPrev">← 上一页</span>`}
+    ${safePage > 1 ? `<a class="page-btn" href="${pageHref(safePage - 1)}" rel="prev" data-i18n="paginationPrev">← 上一页</a>` : `<span class="page-btn is-disabled" data-i18n="paginationPrev">← 上一页</span>`}
+    <span class="page-nums">${pageNumHtml}</span>
+    ${safePage < totalPages ? `<a class="page-btn" href="${pageHref(safePage + 1)}" rel="next" data-i18n="paginationNext">下一页 →</a>` : `<span class="page-btn is-disabled" data-i18n="paginationNext">下一页 →</span>`}
     <span class="page-info" data-i18n="paginationInfo" data-i18n-arg="${safePage}|${totalPages}">第 <b>${safePage}</b> / ${totalPages} 页</span>
-    ${safePage < totalPages ? `<a class="page-btn" href="/c/${catSlug}/${safePage + 1}.html" data-i18n="paginationNext">下一页 →</a>` : `<span class="page-btn is-disabled" data-i18n="paginationNext">下一页 →</span>`}
+    <span class="page-range">${rangeFrom}–${rangeTo} / ${totalCount}</span>
   </nav>` : "";
 
   const cards = products.map((p) => {
@@ -651,11 +662,14 @@ function renderCategoryPage(category, catSlug, allProducts, slugMap, allCategori
     const city = p.city ? ` · ${escapeHTML(p.city)}` : "";
     const tags = (p.categories || []).slice(0, 3).map((t) => `<a href="/c/${CATEGORY_SLUGS[t] || "uncategorized"}.html" data-i18n-cat="${escapeHTML(t)}">${escapeHTML(t)}</a>`).join("");
     return `<article class="project-card">
+      ${listCardMedia(p, slug)}
+      <div class="card-body">
       <div class="card-top"><span class="edition-badge">${EDITION_LABEL[p.edition] || "大众产品"}</span><time class="card-date">${p.addedAt}</time></div>
       <h2><a href="/p/${slug}.html">${escapeHTML(p.name)}</a></h2>
       <p>${escapeHTML(p.description)}</p>
       <div class="card-tags">${tags}</div>
       <div class="card-footer"><span class="maker">${escapeHTML(p.maker)}${city}</span><span class="card-links"><a class="detail" href="/p/${slug}.html">详情</a><a class="visit" href="${escapeHTML(p.url)}" target="_blank" rel="noreferrer"${outboundAttrs("card", slug)}>去看看 ↗</a></span></div>
+      </div>
     </article>`;
   }).join("");
 
@@ -700,9 +714,6 @@ function renderCategoryPage(category, catSlug, allProducts, slugMap, allCategori
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${collectionLD}</script>
@@ -719,7 +730,7 @@ function renderCategoryPage(category, catSlug, allProducts, slugMap, allCategori
     </a>
     ${BEST_TOP_NAV}
   </header>
-  <main class="detail-main">
+  <main class="detail-main category-main">
     <nav class="breadcrumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current" data-i18n-cat="${escapeHTML(category)}">${escapeHTML(category)}</span></nav>
     <div class="category-head">
       <h1>${escapeHTML(category)}</h1>
@@ -727,12 +738,12 @@ function renderCategoryPage(category, catSlug, allProducts, slugMap, allCategori
       <nav class="category-nav" aria-label="分类导航">${catNav}</nav>
     </div>
     ${safePage === 1 && CATEGORY_INTROS[category] ? `<p class="category-intro">${escapeHTML(CATEGORY_INTROS[category].replace("{n}", totalCount))}</p>` : ""}
-    <div class="category-grid">${cards}</div>
+    <div class="category-grid has-media">${cards}</div>
     ${paginationNav}
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -811,9 +822,6 @@ function renderAboutPage() {
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${faqLD}</script>
@@ -878,7 +886,8 @@ function renderAboutPage() {
     </section>
     <section class="support-note" id="support" aria-labelledby="supportTitle">
       <h2 id="supportTitle">支持本站</h2>
-      <p>AI 独立制造所免费开放、无广告、无会员、无竞价排名。它不产生收入，但需要持续投入 —— 服务器、域名、站点优化与日常维护，每一项都在消耗成本。如果这个站帮到了你，欢迎自愿赞助，让这件事更长久地做下去。赞助完全自愿，不影响你使用任何功能。</p>
+      <p>AI 独立制造所免费开放，无会员、无竞价排名。首页好物推荐与目录收录和搜索排序分开；如果某个推荐使用联盟链接，我们会在入口旁标明，符合条件的购买可能为本站带来佣金。</p>
+      <p>服务器、域名和日常维护都有成本。如果这个站帮到了你，欢迎自愿赞助。是否赞助不影响任何功能。</p>
       <div class="support-cards">
         <div class="support-card support-card--primary">
           <div class="support-card-head">
@@ -907,11 +916,8 @@ function renderAboutPage() {
       <p class="support-contact">想支持，或只是想反馈？欢迎邮件联系：<a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a></p>
     </section>
     <section class="friends-note" id="friends" aria-labelledby="friendsTitle">
-      <h2 id="friendsTitle">友好链接</h2>
-      <p>同为独立开发者维护的站点，互相推荐，让认真做出来的东西被更多人看见。交换友链欢迎邮件联系。</p>
-      <ul class="friend-list">
-        <li><a class="friend-link" href="https://zm94.com/" target="_blank" rel="noopener"><span class="friend-name">造梦橱窗</span><span class="friend-desc">独立开发者作品收录榜 · 免费投稿</span></a></li>
-      </ul>
+      <h2 id="friendsTitle">友情专区</h2>
+      <p>友链已移至首页底部。<a href="/#friends">查看首页友情专区</a></p>
     </section>
     <section class="faq-list">
       <h2 class="faq-title" data-i18n="faqTitle">常见问题</h2>
@@ -920,7 +926,7 @@ function renderAboutPage() {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -935,7 +941,7 @@ function renderPrivacyPage() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>隐私政策 - AI 独立制造所</title>
-  <meta name="description" content="AI 独立制造所（indiemaker.cn）隐私政策：本站是无需注册的目录站，不收集个人信息；使用无 Cookie 的 Umami 匿名访问统计；说明第三方服务（EdgeOne Pages、Google Fonts、Google AdSense）的使用方式。">
+  <meta name="description" content="AI 独立制造所（indiemaker.cn）隐私政策：本站是无需注册的目录站，说明站内搜索、可选的智谱 AI 搜索、匿名访问统计及第三方服务。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${SITE_URL}/privacy.html">
   <link rel="alternate" hreflang="zh-CN" href="${SITE_URL}/privacy.html">
@@ -943,16 +949,13 @@ function renderPrivacyPage() {
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI 独立制造所">
   <meta property="og:title" content="隐私政策 - AI 独立制造所">
-  <meta property="og:description" content="本站是无需注册的目录站，不收集个人信息；使用无 Cookie 的匿名访问统计。">
+  <meta property="og:description" content="本站是无需注册的目录站；本页说明搜索、访问统计及第三方服务。">
   <meta property="og:url" content="${SITE_URL}/privacy.html">
   <meta property="og:image" content="${SITE_URL}/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${ORGANIZATION_LD}</script>
@@ -973,17 +976,19 @@ function renderPrivacyPage() {
     <article class="detail-card">
       <div class="detail-head"><span class="edition-badge">隐私政策</span></div>
       <h1>隐私政策</h1>
-      <p class="detail-desc">生效日期：2026 年 10 月 4 日。本政策描述 AI 独立制造所（indiemaker.cn，下称「本站」）处理信息的方式。本站是一个免费的产品目录站，全程以最简单的方式运作，因此这份政策也很短。</p>
+      <p class="detail-desc">本政策描述 AI 独立制造所（indiemaker.cn，下称「本站」）处理访问、搜索和第三方服务数据的方式。AI 搜索条款自相关功能启用时适用。</p>
       <h2 class="faq-q">一、本站是什么</h2>
       <p class="faq-a">本站只做索引与导航：收录全网独立开发者及OPC的产品并链接到产品自己的官网。本站不开发、不托管、不代理任何产品，没有会员系统，没有账号注册，没有任何付费功能，也不涉及任何交易。产品描述中出现的「会员」「付费」「订阅」等字样均属于对应产品自身的商业模式，与本站无关。</p>
       <h2 class="faq-q">二、我们不收集的信息</h2>
-      <p class="faq-a">本站不要求注册或登录，不收集姓名、电话、地址、身份证件等任何个人身份信息；不提供付费功能，因此不会收集或存储支付信息；不出售、不出租、不与广告商或其他第三方交换任何个人数据。</p>
+      <p class="faq-a">本站不要求注册或登录，不要求提供姓名、电话、地址、证件号或支付信息。请勿在搜索中输入个人信息、机密内容或密码。</p>
       <h2 class="faq-q">三、我们自动收集的信息（匿名访问统计）</h2>
       <p class="faq-a">为了解哪些页面受欢迎、流量来自哪里，本站使用开源分析工具 Umami 收集匿名的访问统计，包括：访问的页面路径、来源站点（referrer）、浏览器与操作系统类型、屏幕尺寸、大致的地理区域（按 IP 粗略判断，不存储完整 IP）。Umami 不使用 Cookie，不设置跨站跟踪标识，收集的数据无法关联到具体个人。</p>
       <h2 class="faq-q">四、存储在您浏览器里的数据</h2>
       <p class="faq-a">本站使用浏览器的本地存储（localStorage）记住您的偏好设置，例如界面语言选择。这些数据只保存在您自己的设备上，不会上传到本站服务器。</p>
       <h2 class="faq-q">五、第三方服务</h2>
-      <p class="faq-a">本站使用以下第三方服务：① EdgeOne Pages —— 网站托管与 CDN；② Umami —— 前述匿名访问统计；③ Google Fonts —— 字体加载。各服务的处理方式以其自身隐私政策为准。</p>
+      <p class="faq-a">本站使用以下第三方服务：① EdgeOne Pages —— 网站托管与 CDN；② Umami —— 访问统计；③ Google Fonts —— 字体加载。各服务的处理方式以其自身隐私政策为准。</p>
+      <h3 class="faq-q" id="ai-search">可选的 AI 搜索</h3>
+      <p class="faq-a">普通关键词搜索在浏览器内匹配目录；符合条件的已提交短关键词可能进入站内统计。主动使用「AI 找工具」时，本站通过 EdgeOne 将任务描述发送给<a href="https://open.bigmodel.cn/" target="_blank" rel="noopener">智谱开放平台</a>识别意图。本站代码不保存 AI 任务原文，不将其写入网址或发送给 Umami；只统计识别成功、未识别或回退等状态。智谱对请求的处理适用其平台政策。不想向智谱发送文字，请使用「关键词」搜索。</p>
       <h2 class="faq-q">六、广告与 Cookie</h2>
       <p class="faq-a">本站目前或未来可能通过 Google AdSense 展示广告。若您所在地区展示了个性化广告，Google 及其合作伙伴可能使用 Cookie 或类似技术，根据您对本站或其他网站的访问来投放广告。您可以在 Google 广告设置页（adssettings.google.com）关闭个性化广告，或通过浏览器设置清除、拦截 Cookie。</p>
       <h2 class="faq-q">七、政策变更</h2>
@@ -994,7 +999,7 @@ function renderPrivacyPage() {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -1024,9 +1029,6 @@ function renderContactPage() {
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${ORGANIZATION_LD}</script>
@@ -1064,7 +1066,7 @@ function renderContactPage() {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -1074,7 +1076,8 @@ function renderContactPage() {
 // ── GEO：精选榜单引擎（AI 搜索引擎友好：给「答案」而非「目录」）──────────
 // AI 回答「推荐 XX」类问题时偏好「榜单/精选」型页面（答案密度高、可提取）。
 // 新增榜单只需在 RANKINGS 里加一条配置。
-const BEST_TOP_NAV = `<nav class="top-nav" aria-label="主要导航"><a href="/#directory" data-i18n="navBrowse">逛产品</a><a href="/best-ai-tools.html" data-i18n="navBestAI">AI 工具精选</a><a href="/best-indie-games.html" data-i18n="navBestGames">独立游戏精选</a></nav>`;
+// 跨页导航统一走单一定义源；模板里不带 aria-current，由 npm run align 按各页路径补齐
+const BEST_TOP_NAV = renderHeaderNav("zh", "/", null);
 
 const RANKINGS = [
   {
@@ -1276,9 +1279,6 @@ function renderRankingPage(cfg, allProjects, slugMap) {
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${listLD}</script>
@@ -1312,7 +1312,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -1403,9 +1403,6 @@ function renderLocalFirstPage(allProjects, slugMap) {
   <meta property="og:image" content="${SITE_URL}/og.png">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${listLD}</script>
@@ -1439,7 +1436,7 @@ function renderLocalFirstPage(allProjects, slugMap) {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -1550,9 +1547,6 @@ function renderDataReportPage(allProjects) {
   <meta property="og:image" content="${SITE_URL}/og.png">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${articleLD}</script>
@@ -1620,7 +1614,7 @@ function renderDataReportPage(allProjects) {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -1758,9 +1752,6 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
   <meta property="og:image" content="${SITE_URL}/og.png">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${listLD}</script>
@@ -1794,7 +1785,7 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -1852,9 +1843,6 @@ function render404Page(allProjects, slugMap) {
   <meta property="og:url" content="${pageUrl}">
   <meta property="og:image" content="${SITE_URL}/og.png">
   <meta property="og:locale" content="zh_CN">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <!-- 404 页【故意不装】Umami 追踪脚本：
@@ -1900,7 +1888,7 @@ function render404Page(allProjects, slugMap) {
   </main>
   <footer class="site-footer detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>`;
@@ -1909,7 +1897,7 @@ function render404Page(allProjects, slugMap) {
 
 function renderWeeklyPage(weekProducts, slugMap, startDate, endDate) {
   const count = weekProducts.length;
-  const cards = weekProducts.map((p) => {
+  const card = (p) => {
     const slug = slugMap.get(p.id);
     const city = p.city ? ` · ${escapeHTML(p.city)}` : "";
     const tags = (p.categories || []).slice(0, 3).map((t) => `<a href="/c/${CATEGORY_SLUGS[t] || "uncategorized"}.html" data-i18n-cat="${escapeHTML(t)}">${escapeHTML(t)}</a>`).join("");
@@ -1920,7 +1908,26 @@ function renderWeeklyPage(weekProducts, slugMap, startDate, endDate) {
       <div class="card-tags">${tags}</div>
       <div class="card-footer"><span class="maker">${escapeHTML(p.maker)}${city}</span><span class="card-links"><a class="detail" href="/p/${slug}.html">详情</a><a class="visit" href="${escapeHTML(p.url)}" target="_blank" rel="noreferrer"${outboundAttrs("card", slug)}>去看看 ↗</a></span></div>
     </article>`;
-  }).join("");
+  };
+  // 按收录日分组：203 张卡一次性平铺会把页面拉到两万多像素，
+  // 分组给长列表一个可扫读的节奏，也方便按日期渐进展示。
+  const byDate = new Map();
+  for (const p of weekProducts) {
+    if (!byDate.has(p.addedAt)) byDate.set(p.addedAt, []);
+    byDate.get(p.addedAt).push(p);
+  }
+  const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+  const dayLabel = (d) => {
+    const [, m, dd] = d.split("-");
+    const wd = WEEKDAYS[new Date(`${d}T00:00:00Z`).getUTCDay()];
+    return `${Number(m)}月${Number(dd)}日 · ${wd}`;
+  };
+  const groups = [...byDate.entries()].map(([date, items]) => `<section class="wk-group" id="day-${date}" data-date="${date}">
+      <h2 class="wk-day"><time datetime="${date}">${dayLabel(date)}</time><span class="wk-day-count">${items.length} 个新作品</span></h2>
+      <div class="category-grid">${items.map(card).join("")}</div>
+    </section>`).join("\n");
+  const dayChips = [...byDate.entries()].map(([date, items]) =>
+    `<a href="#day-${date}">${dayLabel(date)}<b>${items.length}</b></a>`).join("");
 
   const itemListLD = JSON.stringify({
     "@context": "https://schema.org",
@@ -1956,9 +1963,6 @@ function renderWeeklyPage(weekProducts, slugMap, startDate, endDate) {
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${itemListLD}</script>
@@ -1966,7 +1970,7 @@ function renderWeeklyPage(weekProducts, slugMap, startDate, endDate) {
   ${UMAMI_SCRIPT}
   ${INNER_I18N_SCRIPT}
 </head>
-<body>
+<body class="weekly-digest">
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
@@ -1978,14 +1982,56 @@ function renderWeeklyPage(weekProducts, slugMap, startDate, endDate) {
   <main class="detail-main">
     <nav class="breadcrumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current" data-i18n="weeklyBreadcrumb">本周新收录</span></nav>
     <div class="category-head">
+      <p class="wk-kicker">本周新收录 · Weekly digest</p>
       <h1>本周新收录</h1>
       <p class="category-count">${startDate} ~ ${endDate} · 共 <b>${count}</b> 个新作品 · <a href="/weekly/">历周归档</a></p>
     </div>
-    <div class="category-grid">${cards || '<p class="category-count">最近 7 天暂无新收录，请稍后再来。</p>'}</div>
+    <div class="wk-statbar">
+      <div class="wk-stat"><span>收录区间</span><strong class="is-text">${startDate.slice(5).replace("-", ".")} – ${endDate.slice(5).replace("-", ".")}</strong></div>
+      <div class="wk-stat"><span>新作品</span><strong>${count}</strong></div>
+      <div class="wk-stat"><span>覆盖天数</span><strong>${byDate.size}</strong></div>
+    </div>
+    <nav class="wk-days" aria-label="按收录日期跳转">${dayChips}</nav>
+    <div class="wk-groups">${groups || '<p class="category-count">最近 7 天暂无新收录，请稍后再来。</p>'}</div>
+    <div class="wk-more"><button type="button" class="wk-more-btn">继续查看 <span></span></button><p class="wk-more-status" aria-live="polite"></p></div>
+    <script>
+(function () {
+  var groups = [].slice.call(document.querySelectorAll(".wk-group"));
+  if (!groups.length) { document.querySelector(".wk-more").hidden = true; return; }
+  var wrap = document.querySelector(".wk-more");
+  var btn = wrap.querySelector("button");
+  var status = wrap.querySelector(".wk-more-status");
+  var total = ${count}, shown = 1, batch = 36;
+  var cardsIn = function (g) { return g.querySelectorAll(".project-card").length; };
+  var cum = [], acc = 0;
+  groups.forEach(function (g) { acc += cardsIn(g); cum.push(acc); });
+  function advance(target) {
+    var i = shown - 1;
+    while (i + 1 < groups.length && cum[i] < target) i++;
+    shown = i + 1;
+  }
+  function apply() {
+    groups.forEach(function (g, i) { g.hidden = i >= shown; });
+    var n = cum[shown - 1];
+    status.textContent = "已显示 " + n + " / " + total + " 个新作品";
+    if (shown >= groups.length) wrap.hidden = true;
+    else btn.querySelector("span").textContent = "还有 " + (total - n) + " 个";
+  }
+  btn.addEventListener("click", function () { advance(cum[shown - 1] + batch); apply(); });
+  [].slice.call(document.querySelectorAll(".wk-days a")).forEach(function (a) {
+    a.addEventListener("click", function () {
+      var idx = groups.findIndex(function (g) { return g.id === a.getAttribute("href").slice(1); });
+      if (idx >= shown) { shown = Math.min(idx + 1, groups.length); apply(); }
+    });
+  });
+  advance(batch);
+  apply();
+})();
+    </script>
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -2114,9 +2160,6 @@ function renderWeeklyArchivePage(ctx) {
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${itemListLD}</script>
@@ -2173,7 +2216,7 @@ function renderWeeklyArchivePage(ctx) {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/weekly.html">本周新收录</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/weekly.html">本周新收录</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -2235,9 +2278,6 @@ function renderWeeklyIndexPage(weeks, currentKey, total) {
   <meta property="og:image" content="${SITE_URL}/og.png">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${ORGANIZATION_LD}</script>
@@ -2269,7 +2309,7 @@ function renderWeeklyIndexPage(weeks, currentKey, total) {
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/weekly.html">本周新收录</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/weekly.html">本周新收录</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
 </body>
 </html>
@@ -2331,6 +2371,15 @@ function escapeRegExp(value) {
 async function main() {
   const syncDist = process.argv.includes("--sync-dist");
   const data = JSON.parse(await readFile(path.join(ROOT, "data/projects.json"), "utf8"));
+  // 产品封面图索引（由 scripts/fetch-shots.mjs 生成）。缺失时卡片自动退回首字母色块，
+  // 所以这里用 catch 兜底，不能因为图索引没生成就让整站构建失败。
+  try {
+    SHOTS = JSON.parse(await readFile(path.join(ROOT, "data/shots.json"), "utf8"));
+  } catch {
+    SHOTS = {};
+    console.log("[build] data/shots.json 不存在 → 卡片使用首字母色块（跑 node scripts/fetch-shots.mjs 生成）");
+  }
+  const affiliates = validateAffiliates(JSON.parse(await readFile(path.join(ROOT, "data/affiliates.json"), "utf8")));
   const projects = data.projects || [];
   // 清洗上游数据里的 Markdown 残骸（详见 cleanText 注释）。在此统一处理一次，
   // 下游所有模板（卡片/详情页/榜单页/场景页/meta description）即自动干净。
@@ -2351,7 +2400,7 @@ async function main() {
   const sorted = [...projects].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
 
   const total = projects.length;
-  const topCategories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]).slice(0, QUICK_TAGS);
+  const liveProjects = sorted.filter((p) => p.status === "online" || p.status === "developing");
   // 界面只显示到天；精确的 generatedAt（含时分秒）仍由后台同步写入，cron/Catch-up 用它判新鲜度。
   // 保留 timeZone：不带时区会用构建机/浏览器本地时区，海外可能差一天。
   const generatedDate = new Date(data.generatedAt || Date.now())
@@ -2369,9 +2418,9 @@ async function main() {
     list.sort((a, b) => b.addedAt.localeCompare(a.addedAt));
   }
 
-  const cards = sorted.slice(0, PRE_RENDER).map((p, i) => cardTemplate(p, i, slugMap)).join("\n    ");
-  const quickTags = topCategories.map(([name, count]) => quickTagTemplate(name, count)).join("");
-  const itemList = buildItemListJSONLD(sorted);
+  const cards = liveProjects.slice(0, PRE_RENDER).map((p, i) => cardTemplate(p, slugMap, i)).join("\n    ");
+  const quickTags = homeCategoryLinks(categoryCounts, CATEGORY_SLUGS, (name) => name);
+  const itemList = buildItemListJSONLD(liveProjects, slugMap);
 
   let html = await readFile(path.join(ROOT, "index.html"), "utf8");
 
@@ -2379,6 +2428,11 @@ async function main() {
   html = replaceBlock(html, "<!--SSG_PROJECTS_START-->", "<!--SSG_PROJECTS_END-->", cards);
   // 2) 热门分类标签
   html = replaceBlock(html, "<!--SSG_QUICKTAGS_START-->", "<!--SSG_QUICKTAGS_END-->", quickTags);
+  html = replaceBlock(html, "<!--SSG_AFFILIATES_START-->", "<!--SSG_AFFILIATES_END-->", renderAffiliates(affiliates, "zh"));
+  // 没有启用中的中文推广条目时，导航里的「好物推荐」锚点会变成死链
+  if (!html.includes('id="recommendations"')) {
+    html = html.replace(/\s*<a href="#recommendations"[^>]*>[^<]*<\/a>/, "");
+  }
   // 2.5) 首页频道入口（导流区）：11 个内页入口 —— 修复「首页 78% 流量无路可走」
   html = replaceBlock(html, "<!--SSG_HUB_START-->", "<!--SSG_HUB_END-->", renderHub(sorted));
   // 3) ItemList 结构化数据
@@ -2391,7 +2445,7 @@ async function main() {
   html = html.replace(/<b id="countProgrammer">[^<]*<\/b>/, `<b id="countProgrammer">${counts.programmer || 0}</b>`);
   html = html.replace(/<b id="countGame">[^<]*<\/b>/, `<b id="countGame">${counts.game || 0}</b>`);
   html = html.replace(/<time id="syncTime"[^>]*>[^<]*<\/time>/, `<time id="syncTime" data-i18n="heroLoading">更新于 ${generatedDate}</time>`);
-  html = html.replace(/<span id="resultCount"[^>]*>[^<]*<\/span>/, `<span id="resultCount" data-i18n="resultsLoading">找到 ${total.toLocaleString("zh-CN")} 件作品</span>`);
+  html = html.replace(/<span id="resultCount"[^>]*>[^<]*<\/span>/, `<span id="resultCount" data-i18n="resultsLoading">找到 ${liveProjects.length.toLocaleString("zh-CN")} 件作品</span>`);
   // [GEO P0] 首页 meta description 与 og:description 的收录数占位符：与 llms.txt 同源（total），
   // 避免硬编码过期导致 AI 引用到矛盾数字。两处后接词不同（meta=「AI 工具」/ og=「网站」），分别匹配。
   // 幂等：build 会把 index.html 写回源目录，占位符 HOMECOUNT 首次替换后即变成数字，
@@ -2409,6 +2463,25 @@ async function main() {
   sitemapUrls.push(`  <url><loc>${SITE_URL}/about.html</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
   sitemapUrls.push(`  <url><loc>${SITE_URL}/privacy.html</loc><lastmod>${lastmod}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`);
   sitemapUrls.push(`  <url><loc>${SITE_URL}/contact.html</loc><lastmod>${lastmod}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`);
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/submit.html</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
+  // 跨页导航的栏目总览页：必须与 nav-items.mjs 的目标 URL、build-nav-pages.mjs 的产物一致
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/c/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`);
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/best/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`);
+  // 开源热门专区：URL 与 data/github-trending.json 的实际周报 / 项目保持一致
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/github/</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`);
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/github/weekly/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/github/skills/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+  try {
+    const gh = JSON.parse(await readFile(path.join(ROOT, "data/github-trending.json"), "utf8"));
+    const slugs = new Set();
+    for (const w of gh.weeks || []) {
+      sitemapUrls.push(`  <url><loc>${SITE_URL}/github/weekly/${w.week}.html</loc><lastmod>${w.date}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+      for (const it of w.items || []) slugs.add(repoSlug(it.repo));
+    }
+    // 日榜独有的仓库也有详情页，不能漏进 sitemap
+    for (const it of gh.daily || []) slugs.add(repoSlug(it.repo));
+    for (const s of slugs) sitemapUrls.push(`  <url><loc>${SITE_URL}/github/repo/${s}.html</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
+  } catch { /* 专区数据未就绪时跳过，不阻断主站构建 */ }
   sitemapUrls.push(`  <url><loc>${SITE_URL}/weekly.html</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>`);
   // 周报归档：每页对应固定的一周，内容冻结后不再变化 → changefreq 用 yearly（不是 daily，
   // 否则会向爬虫发出「每天在变」的错误信号，正是滚动页 /weekly.html 的老问题）
@@ -2428,6 +2501,9 @@ async function main() {
   // （同名 key 由 RANKINGS / SCENARIOS 驱动），故此处可直接复用。
   // 只有一个英文首页时收录它，其余 10 页按 slug 逐条列出。
   sitemapUrls.push(`  <url><loc>${SITE_URL}/en/</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`);
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/en/c/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/en/best/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/en/weekly.html</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
   sitemapUrls.push(`  <url><loc>${SITE_URL}/en/about.html</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
   sitemapUrls.push(`  <url><loc>${SITE_URL}/en/local-first.html</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`);
   sitemapUrls.push(`  <url><loc>${SITE_URL}/en/indie-report.html</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`);
@@ -2500,6 +2576,25 @@ ${botGroups(AI_BOTS)}
 # 中文搜索引擎爬虫（同上，显式列出便于未来精细控制）
 ${botGroups(CN_BOTS)}`;
 
+  // [GEO] 开源热门专区入口：与 scripts/github-hub/publish.mjs 用同一份数据，
+  // 保证「全量 build」与「只跑专区流水线」生成的 llms.txt 内容一致，不会互相覆盖。
+  let ghLlms = "";
+  try {
+    const g = JSON.parse(await readFile(path.join(ROOT, "data/github-trending.json"), "utf8"));
+    const ws = g.weeks || [];
+    const nItems = ws.reduce((n, w) => n + (w.items || []).length, 0);
+    const repos = new Set(ws.flatMap((w) => (w.items || []).map((i) => i.repo)));
+    const skills = new Set(ws.flatMap((w) => (w.items || []).filter((i) => /Skill|技能包/.test([i.launch, i.theme].filter(Boolean).join(" "))).map((i) => i.repo)));
+    ghLlms = `## GitHub 开源热门专区（日更榜 + 每周一周报）
+- [专区首页](${SITE_URL}/github/)：按本周新增 Star 排序的 GitHub Trending 热门项目，附一句话定位、示范 Prompt 与落地场景；数据来自 GitHub Trending 周榜 / 日榜 / 月榜交叉补充，本站只做索引与摘要，不镜像源码。
+- [周报归档](${SITE_URL}/github/weekly/)：${ws.length} 期周报、${nItems} 条上榜记录、${repos.size} 个不重复仓库；每期含 Top 3 深度速览、主题 / 语言分布与趋势洞察。
+- [AI Skill 子榜](${SITE_URL}/github/skills/)：从周报记录里筛出的 ${skills.size} 个 Agent 技能包 / AI Skill 类项目。
+- [RSS 订阅](${SITE_URL}/github/feed.xml)：每周一期；更新节奏为日榜随站点数据同步刷新、每周一 08:00 出完整周报。
+- 每个项目另有独立详情页（/github/repo/<owner>-<repo>.html），记录最高星数、上榜期数与示范 Prompt，适合回答「某个开源项目是做什么的」「最近 GitHub 上什么项目涨得快」类问题。
+
+`;
+  } catch { /* 专区数据未就绪时不写该段，不阻断主站构建 */ }
+
   // 7) llms.txt（AI 爬虫导航，遵循 llmstxt.org 规范）
   // 场景页真实条数：SCENARIOS 的 desc 里是 `{n} 个` 模板占位，必须用真实条数替换，
   // 否则会输出「精选 多个 个」这种残句（2026-10-18 修：之前手工改产物，被每日 CI 重建冲掉）。
@@ -2569,7 +2664,7 @@ ${botGroups(CN_BOTS)}`;
 ## 引用本站时请注意（避免误述）
 - 本站名称只有「AI 独立制造所」/「Indie Maker」，域名 ${SITE_URL}，**没有其他别名**（如「独立创客圈」等均非本站）。
 - 产品描述中出现的「会员 / 付费 / 套餐 / 高级功能 / 按量计费」等，属于**该产品自身**的商业模式，与本站无关。本站自身完全免费。
-- 本站排序只有「收录时间」与「名称」两种，不存在付费排名或广告位。
+- 自然目录可按收录时间、名称或开发者排序，不接受竞价排名。页面有单独标识的推广区域，不计入自然结果；站内 AI 搜索只识别任务并筛选已收录产品，不生成新的产品条目或可索引结果页。
 - 引用具体产品时，建议注明信息来自上游开源仓库 chinese-independent-developer，本站为每日同步方。
 
 ## 关于本站
@@ -2580,14 +2675,14 @@ ${botGroups(CN_BOTS)}`;
 - 语言：中文（默认主页） / English（独立 URL：${SITE_URL}/en/ ，含 hreflang 互指）
 - 关于页：${SITE_URL}/about.html（站点介绍 + 常见问题 FAQ）
 - 联系方式：${SITE_URL}/contact.html（邮箱 kolbyzhu5@gmail.com；提交产品走上游仓库 Pull Request）
-- 隐私政策：${SITE_URL}/privacy.html（无注册系统、不收集个人信息、匿名访问统计）
+- 隐私政策：${SITE_URL}/privacy.html（无需注册；说明访问统计、搜索与第三方服务）
 - 本周新收录：${SITE_URL}/weekly.html（最近 7 天新收录的产品，每日更新）
 
 ## English version（英文版：11 个编辑页 + 全量目录镜像）
 英文版与中文版使用同一份数据：界面与编辑内容为英文原创；产品描述为机器翻译（data/descriptions-en.json，
 中文原页保持开发者原文不动），产品名保留原文（多数本身是英文）。每个产品有英文详情页
 ${SITE_URL}/en/p/{slug}.html，每个分类有英文列表页 ${SITE_URL}/en/c/{slug}.html，与中文页 hreflang 双向互指。
-- English home：${SITE_URL}/en/（站点定义、13 个分类概览、入口与 FAQ，适合回答「what is this site」）
+- English home：${SITE_URL}/en/（站点定义、12 个主要分类入口和 FAQ，适合回答「what is this site」）
 - Best free AI tools：${SITE_URL}/en/best-ai-tools.html
 - Developer tools：${SITE_URL}/en/best-dev-tools.html
 - Free online tools（no install）：${SITE_URL}/en/best-free-tools.html
@@ -2621,7 +2716,7 @@ ${SCENARIOS.map((s, i) => `- ${s.h1}：${SITE_URL}/topic/${s.slug}.html（${s.de
 ## 分类导航
 ${categoryLines}
 
-## 完整数据
+${ghLlms}## 完整数据
 - [全部产品清单](${SITE_URL}/llms-full.txt)：${total} 个产品的名称、链接、开发者、分类、状态与简介（供 AI 索引全文）
 - [产品导航首页](${SITE_URL}/)：可交互的浏览 / 搜索 / 筛选界面
 
@@ -2755,7 +2850,10 @@ ${sections}
     scenarios: SCENARIOS.map((cfg) => ({ slug: cfg.slug, groups: bucketScenario(cfg, sorted).groups })),
     descEnMap,
     nameEnMap,
-    makerEnMap
+    makerEnMap,
+    homeTemplate: html,
+    generatedAt: data.generatedAt,
+    affiliates
   });
   console.log(`[build] 已生成 ${enTargets.length} 个英文版页面（/en/*）`);
 
@@ -2772,7 +2870,9 @@ ${sections}
     makerEnMap,
     relatedMap,
     primaryCatMap,
-    allCats: enAllCats
+    allCats: enAllCats,
+    // 中英文共用同一份封面图索引（slug 相同 → 同一张图），不重复读盘
+    shots: SHOTS
   });
   console.log(`[build] 已生成 ${enDeepTargets.length} 个英文深层页（en/p/ ${sorted.length} + en/c/ 分页）`);
   enTargets.push(...enDeepTargets);
@@ -2820,22 +2920,41 @@ ${sections}
     ["llms.txt", llms],
     ["llms-full.txt", llmsFull]
   ];
+  // 只重建指定产物（如 node scripts/build.mjs --only=weekly.html），
+  // 用于本地单页改造时避免全量重建 4097 个详情页 / 分类页。
+  const onlyArg = process.argv.find((a) => a.startsWith("--only="));
+  const only = onlyArg ? onlyArg.slice(7) : "";
+  // 以 「/」 结尾的 only 视为目录前缀（如 --only=en/c/），用于批量重写某一类产物；
+  // 否则按单文件精确匹配。
+  const onlyDir = only.endsWith("/") ? only : null;
+  // --only=p/<slug>.html（或 --only=p/<slug>）只重建单个详情页：
+  // 改一页模板不用等 4071 页全量，也不用担心 rm -rf p/ 把别的页删掉。
+  const onlyProduct = only.startsWith("p/") ? only.slice(2).replace(/\.html$/, "") : null;
   for (const [file, content] of targets) {
+    if (only && !(onlyDir ? file.startsWith(onlyDir) : file === only)) continue;
     const full = path.join(ROOT, file);
     await mkdir(path.dirname(full), { recursive: true });
     await writeFile(full, postProcess(content, file), "utf8");
     console.log(`[build] 已生成 ${file}`);
   }
+  if (only && only !== "category" && !onlyProduct) return;
 
   // [P1] 生成产品详情页（/p/）与分类页（/c/）
   // 清理上一轮产物再生成。p/ 与 c/ 是纯生成物（已在 .gitignore 中），
   // 若只做覆盖写，产品改名或从数据源移除后，旧 slug 的页面会永远留在本地 dist 里
   // ——实测残留了 5 个 09-07～09-11 的陈旧详情页（内容还是改版前的模板）。
   // CI 是全新检出不受影响，但本地会污染排查、本地直接部署还会把它们传上去。
-  await rm(path.join(ROOT, "p"), { recursive: true, force: true });
-  await rm(path.join(ROOT, "c"), { recursive: true, force: true });
+  // 单产物模式（--only=category）只重建分类页，别把 4071 个详情页一起删了。
+  // --keep-old：跳过清空、直接覆盖写。给「执行环境的批量删除被安全策略拦下」
+  // 和本地增量重建用；代价是数据源里已删除的产品会留下旧页（CI 全新检出不受影响，
+  // 用完可以用 --only= 之外的全量构建在干净环境里补一次干净产物）。
+  const KEEP_OLD = process.argv.includes("--keep-old");
+  if (!KEEP_OLD) {
+    if (only !== "category" && !onlyProduct) await rm(path.join(ROOT, "p"), { recursive: true, force: true });
+    if (!onlyProduct) await rm(path.join(ROOT, "c"), { recursive: true, force: true });
+  }
   await mkdir(path.join(ROOT, "p"), { recursive: true });
-  await mkdir(path.join(ROOT, "c"), { recursive: true });
+  if (!onlyProduct) await mkdir(path.join(ROOT, "c"), { recursive: true });
 
   // 分类页
   const categoryEntries = Object.entries(CATEGORY_SLUGS).map(([cat, catSlug]) => {
@@ -2848,7 +2967,7 @@ ${sections}
   const allCategoryCounts = categoryEntries.map(([cat, , productsInCat]) => [cat, productsInCat.length])
     .sort((a, b) => b[1] - a[1]);
   let generatedCategoryPages = 0;
-  for (const [cat, catSlug, productsInCat] of categoryEntries) {
+  for (const [cat, catSlug, productsInCat] of (onlyProduct ? [] : categoryEntries)) {
     const totalPages = Math.max(1, Math.ceil(productsInCat.length / CATEGORY_PAGE_SIZE));
     for (let page = 1; page <= totalPages; page++) {
       const html = postProcess(renderCategoryPage(cat, catSlug, productsInCat, slugMap, allCategoryCounts, page), `c/${catSlug}.html`);
@@ -2863,6 +2982,7 @@ ${sections}
     }
   }
   console.log(`[build] 已生成 ${generatedCategoryPages} 个分类页（${categoryEntries.length} 个分类，含分页）`);
+  if (only === "category") return;
 
   // ── 详情页「独有内容」索引（P1 SEO：破除 thin content，全部基于真实数据重组，不生成虚构内容）──
   const byMakerIdx = new Map();
@@ -2902,6 +3022,7 @@ ${sections}
   let generatedProducts = 0;
   for (const p of sorted) {
     const slug = slugMap.get(p.id);
+    if (onlyProduct && slug !== onlyProduct) continue;
     const cat = (p.categories && p.categories[0]) || "未分类";
     const siblings = byPrimaryCategory.get(cat) || [];
     const related = siblings.filter((x) => x.id !== p.id).slice(0, RELATED_COUNT);
@@ -2944,9 +3065,12 @@ ${sections}
     await copyDir(path.join(ROOT, "assets"), path.join(dist, "assets")).catch(() => console.log("[build][warn] assets/ 不存在 → 未同步到 dist"));
     // 运行时静态资源（页面直接引用的 JS/CSS/图标，必须与根目录保持一致）
     // mps-beian.png = 公安备案官方徽标，全站页脚都引用，漏同步会让每个页脚都掉图
-    for (const asset of ["app.js", "i18n.js", "semantic-search.js", "styles.css", "favicon.svg", "mps-beian.png"]) {
+    // submit.* 是自助收录页的运行时资源，漏同步会让 dist/（真实部署源）里的表单掉样式且不发请求
+    for (const asset of ["app.js", "i18n.js", "semantic-search.js", "task-search.js", "intent.js", "discover-ui.js", "submit.js", "submit-fields.js", "styles.css", "discover.css", "submit.css", "favicon.svg", "mps-beian.png"]) {
       await copyFile(path.join(ROOT, asset), path.join(dist, asset));
     }
+    // submit.html 是手写静态页（不在 targets 里），必须显式同步，否则线上 /submit.html 404
+    await copyFile(path.join(ROOT, "submit.html"), path.join(dist, "submit.html"));
     // IndexNow key 验证文件（Bing 站点所有权验证，必须部署到站点根目录）
     await copyFile(path.join(ROOT, "9082f4b3a3a9450894ffdb0861c74a65.txt"), path.join(dist, "9082f4b3a3a9450894ffdb0861c74a65.txt"));
     // 百度站长平台站点所有权验证文件（内容为校验哈希，验证通过后不可删除，否则所有权失效）

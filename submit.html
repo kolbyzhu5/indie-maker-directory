@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <title>提交产品收录 - AI 独立制造所</title>
+  <meta name="description" content="向 AI 独立制造所提交独立开发者产品收录申请。填写一次即进入审核队列，通常 3 个工作日内处理完，通过后由每日同步自动上架，全站免费、无付费收录、无竞价排名。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://indiemaker.cn/submit.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI 独立制造所">
+  <meta property="og:title" content="提交产品收录 - AI 独立制造所">
+  <meta property="og:description" content="填写一次，进入审核队列；通常 3 个工作日内处理完，通过后由每日同步自动上架。">
+  <meta property="og:url" content="https://indiemaker.cn/submit.html">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/detail.css">
+  <link rel="stylesheet" href="/submit.css">
+</head>
+<body class="submit-page">
+  <div class="paper-noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="AI 独立制造所首页">
+      <span class="brand-seal">独立</span>
+      <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主要导航"><a href="/c/" data-i18n="navCategories">分类</a><a href="/best/" data-i18n="navRankings">榜单</a><a href="/topic/pdf.html" data-i18n="navTopics">专题</a><a href="/weekly.html" data-i18n="navWeekly">周报</a><a href="/github/" data-i18n="navGithub">开源</a></nav>
+    <div class="utility"><a class="nav-cta" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a><a class="detail-lang" href="/en/" hreflang="en" lang="en">EN</a></div>
+  <nav class="nav-strip" aria-label="栏目导航"><a href="/c/" data-i18n="navCategories">分类</a><a href="/best/" data-i18n="navRankings">榜单</a><a href="/topic/pdf.html" data-i18n="navTopics">专题</a><a href="/weekly.html" data-i18n="navWeekly">周报</a><a href="/github/" data-i18n="navGithub">开源</a><a class="nav-cta nav-cta-strip" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a></nav>
+  </header>
+  <main class="detail-main submit-main">
+    <nav class="breadcrumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current" data-sub-i18n="crumb">提交收录</span></nav>
+    <div class="submit-layout">
+      <div>
+        <h1 data-sub-i18n="title">提交产品收录</h1>
+        <p class="submit-lead" data-sub-i18n="lead">填写一次，信息直接进入审核队列。通过后由每日同步自动上架，不需要来回发邮件。</p>
+        <form class="submit-card" id="submitForm" novalidate>
+          <div class="sf-status" id="sfStatus" role="status" aria-live="polite" hidden></div>
+
+          <label class="sf-field" for="sfName">
+            <span class="sf-label" data-sub-i18n="name">产品名</span>
+            <input class="sf-input" id="sfName" name="name" type="text" maxlength="60" autocomplete="off" placeholder="例如：Toonflow" required>
+          </label>
+          <label class="sf-field" for="sfUrl">
+            <span class="sf-label" data-sub-i18n="url">产品网址</span>
+            <input class="sf-input" id="sfUrl" name="url" type="url" maxlength="300" autocomplete="off" placeholder="https://" required>
+            <span class="sf-hint" data-sub-i18n="urlHint">已收录的产品会自动提示重复，不必重复提交。</span>
+          </label>
+          <label class="sf-field" for="sfDesc">
+            <span class="sf-label" data-sub-i18n="desc">一句话介绍</span>
+            <textarea class="sf-textarea" id="sfDesc" name="description" maxlength="160" rows="3" placeholder="它解决什么问题？不要写功能清单或营销词，120 字以内。" required></textarea>
+          </label>
+          <label class="sf-field" for="sfMaker">
+            <span class="sf-label" data-sub-i18n="maker">开发者 / 团队</span>
+            <input class="sf-input" id="sfMaker" name="maker" type="text" maxlength="60" autocomplete="off" placeholder="GitHub ID 或团队名" required>
+          </label>
+
+          <div class="sf-field" role="group" aria-labelledby="sfCatLabel">
+            <span class="sf-label" id="sfCatLabel"><span data-sub-i18n="cats">分类</span><span class="sf-opt" data-sub-i18n="catsHint">最多选 3 个</span></span>
+            <div class="sf-chips" id="sfChips">
+              <label class="sf-chip"><input type="checkbox" name="categories" value="AI 工具"><span>AI 工具</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="开发工具"><span>开发工具</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="图片工具"><span>图片工具</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="免费工具"><span>免费工具</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="音视频"><span>音视频</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="效率工具"><span>效率工具</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="浏览器扩展"><span>浏览器扩展</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="文档办公"><span>文档办公</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="游戏娱乐"><span>游戏娱乐</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="教育学习"><span>教育学习</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="社交社区"><span>社交社区</span></label>
+              <label class="sf-chip"><input type="checkbox" name="categories" value="生活服务"><span>生活服务</span></label>
+            </div>
+            <span class="sf-hint" data-sub-i18n="catsNote">分类决定它在目录里的归类，选最贴切的即可。</span>
+          </div>
+
+          <label class="sf-field" for="sfEmail">
+            <span class="sf-label"><span data-sub-i18n="email">联系邮箱</span><span class="sf-opt" data-sub-i18n="emailOpt">选填，仅在需要补资料时使用</span></span>
+            <input class="sf-input" id="sfEmail" name="email" type="email" maxlength="120" autocomplete="off" placeholder="不公开，不会写进审核队列">
+          </label>
+          <label class="sf-hp" aria-hidden="true">请勿填写<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+
+          <div class="sf-actions">
+            <button class="sf-submit" id="sfSubmit" type="submit" data-sub-i18n="submit">提交收录申请</button>
+            <span class="sf-actions-note" data-sub-i18n="submitNote">提交后立刻拿到编号，通常 3 个工作日内处理完。</span>
+          </div>
+        </form>
+      </div>
+
+      <aside class="submit-side">
+        <section class="sf-side-card">
+          <h2 data-sub-i18n="sideTitle">提交后会经过什么</h2>
+          <ol class="sf-steps">
+            <li><span class="sf-step-n">1</span><span class="sf-step-main" data-sub-i18n="step1">填写表单，字段结构化入队</span><em class="sf-step-when" data-sub-i18n="step1When">约 1 分钟</em></li>
+            <li><span class="sf-step-n">2</span><span class="sf-step-main" data-sub-i18n="step2">自动校验：URL 去重、格式、限流</span><em class="sf-step-when" data-sub-i18n="step2When">即时</em></li>
+            <li><span class="sf-step-n">3</span><span class="sf-step-main" data-sub-i18n="step3">人工复核，标 通过 / 驳回</span><em class="sf-step-when" data-sub-i18n="step3When">3 个工作日内</em></li>
+            <li><span class="sf-step-n">4</span><span class="sf-step-main" data-sub-i18n="step4">写入收录源 → 每日同步上架</span><em class="sf-step-when" data-sub-i18n="step4When">通过后 1 天内</em></li>
+          </ol>
+          <p class="sf-steps-note" data-sub-i18n="trackNote">编号 #N 是唯一的进度凭证：提交成功后页面直接给出这条申请的实时状态链接，之后凭编号也能查。</p>
+        </section>
+        <section class="sf-side-card is-plain sf-timing-card">
+          <h2 data-sub-i18n="timingTitle">审核要多久</h2>
+          <ul class="sf-timing">
+            <li><b data-sub-i18n="timingNormal">正常情况下 3 个工作日内处理完</b><span data-sub-i18n="timingNormalNote">工作日指周一至周五，不含法定节假日。</span></li>
+            <li><b data-sub-i18n="timingSlow">超过 5 个工作日没动静</b><span data-sub-i18n="timingSlowNote">说明积压了。带上编号发邮件，会挑出来优先处理，不必重新提交。</span></li>
+            <li><b data-sub-i18n="timingReject">没通过会写明原因</b><span data-sub-i18n="timingRejectNote">按原因改完可以重新提交，不影响后续收录，也不占用名额。</span></li>
+          </ul>
+          <p class="sf-side-foot"><a href="mailto:kolbyzhu5@gmail.com?subject=%E5%BD%95%E8%A7%84%E8%BF%9B%E5%BA%A6%E6%9F%A5%E8%AF%A2">kolbyzhu5@gmail.com</a></p>
+        </section>
+        <section class="sf-side-card is-plain">
+          <h2 data-sub-i18n="ruleTitle">收录标准</h2>
+          <p data-sub-i18n="ruleBody">独立开发者或一人公司做的产品；能打开、能说清解决什么问题。不收付费收录，不做竞价排名。已在目录里的产品会自动提示重复。</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="detail-footer">
+    <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
+    <nav class="footer-cats" aria-label="按分类浏览">
+      <span data-i18n="footerCatsLabel">分类</span><a href="/c/ai-tools.html">AI 工具</a><a href="/c/free-tools.html">免费工具</a><a href="/c/dev-tools.html">开发工具</a><a href="/c/image-tools.html">图片工具</a><a href="/c/audio-video.html">音视频</a><a href="/c/productivity.html">效率工具</a><a href="/c/browser-extensions.html">浏览器扩展</a><a href="/c/docs-office.html">文档办公</a><a href="/c/games.html">游戏娱乐</a><a href="/c/education.html">教育学习</a><a href="/c/social.html">社交社区</a><a href="/c/lifestyle.html">生活服务</a>
+    </nav>
+  </footer>
+  <script type="module" src="/submit.js"></script>
+</body>
+</html>

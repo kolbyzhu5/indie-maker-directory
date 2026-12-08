@@ -58,10 +58,8 @@
   <meta name="twitter:title" content="AI 独立制造所 - 独立开发者项目导航 | AI 工具合集">
   <meta name="twitter:description" content="发现全网独立开发者及OPC创造的网站、应用、工具与游戏，每日自动同步更新。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/discover.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -104,484 +102,295 @@
   </script>
   <!--SSG_ITEMLIST_START-->
 <script type="application/ld+json" data-seo="itemlist">
-  {"@context":"https://schema.org","@type":"ItemList","name":"全网独立开发者及OPC产品列表","itemListElement":[{"@type":"ListItem","position":1,"name":"晴梢","url":"https://solo.xin/product/1961"},{"@type":"ListItem","position":2,"name":"阅册","url":"https://yuecereview.top/"},{"@type":"ListItem","position":3,"name":"AI Fruit","url":"https://aifruit.app"},{"@type":"ListItem","position":4,"name":"Sketch To","url":"https://www.sketchto.com"},{"@type":"ListItem","position":5,"name":"GIFClear","url":"https://gifclear.com/"},{"@type":"ListItem","position":6,"name":"Devot","url":"https://devot.online/zh"},{"@type":"ListItem","position":7,"name":"Yesaas","url":"https://yesaas.com/?utm_source=chineseindie&utm_medium=referral&utm_campaign=founder_feedback_202612"},{"@type":"ListItem","position":8,"name":"HappyWan","url":"https://happywan4.video"},{"@type":"ListItem","position":9,"name":"LinkSet – 链接管理器","url":"https://apps.apple.com/cn/app/id6757075244"},{"@type":"ListItem","position":10,"name":"TraceBloom · 最美轨迹","url":"https://trace-bloom.cqaiclub.online/"}]}
+  {"@context":"https://schema.org","@type":"ItemList","name":"全网独立开发者及OPC产品列表","itemListElement":[{"@type":"ListItem","position":1,"name":"晴梢","url":"https://indiemaker.cn/p/project-d87927.html"},{"@type":"ListItem","position":2,"name":"阅册","url":"https://indiemaker.cn/p/project-d4ef61.html"},{"@type":"ListItem","position":3,"name":"AI Fruit","url":"https://indiemaker.cn/p/ai-fruit.html"},{"@type":"ListItem","position":4,"name":"Sketch To","url":"https://indiemaker.cn/p/sketch-to.html"},{"@type":"ListItem","position":5,"name":"GIFClear","url":"https://indiemaker.cn/p/gifclear.html"},{"@type":"ListItem","position":6,"name":"Devot","url":"https://indiemaker.cn/p/devot.html"},{"@type":"ListItem","position":7,"name":"Yesaas","url":"https://indiemaker.cn/p/yesaas.html"},{"@type":"ListItem","position":8,"name":"HappyWan","url":"https://indiemaker.cn/p/happywan.html"},{"@type":"ListItem","position":9,"name":"LinkSet – 链接管理器","url":"https://indiemaker.cn/p/linkset.html"}]}
   </script>
     <!--SSG_ITEMLIST_END-->
 </head>
-<body>
-  <div class="paper-noise" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="./" data-i18n-attr="aria-label" data-i18n="a11yHome" aria-label="AI 独立制造所首页">
-      <span class="brand-seal">独立</span>
-      <span><strong data-i18n="brandTitle">AI 独立制造所</strong><small data-i18n="brandSubtitle">独立开发者 · AI 工具导航</small></span>
-    </a>
-    <nav class="top-nav" aria-label="主要导航">
-      <a href="#directory" data-i18n="navBrowse">逛产品</a>
-      <a href="/best-ai-tools.html" data-i18n="navBestAI">AI 工具精选</a>
-      <a href="/best-indie-games.html" data-i18n="navBestGames">独立游戏精选</a>
-      <button id="langToggle" type="button" class="lang-toggle" data-i18n-attr="aria-label" data-i18n="a11yLangToggle" aria-label="切换语言">
-        <span data-i18n="langToggleLabel">EN</span>
-      </button>
+<body class="discover-home">
+  <a class="discover-skip" href="#main" data-i18n="discoverSkip">跳到正文</a>
+
+  <header class="sitehead">
+    <div class="shell mast">
+      <a class="discover-brand" href="/" data-i18n-attr="aria-label" data-i18n="a11yHome" aria-label="AI 独立制造所首页"><svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103832"/><path d="M18 4.2 C18.9 12 24 17.1 31.8 18 C24 18.9 18.9 24 18 31.8 C17.1 24 12 18.9 4.2 18 C12 17.1 17.1 12 18 4.2 Z" fill="#dbf0ab"/><circle cx="22.2" cy="13.8" r="1.08" fill="#103832"/><circle cx="22.2" cy="22.2" r="1.08" fill="#103832"/><circle cx="13.8" cy="22.2" r="1.08" fill="#103832"/><circle cx="13.8" cy="13.8" r="1.08" fill="#103832"/><circle cx="18" cy="18" r="3.6" fill="#103832"/><circle cx="18" cy="18" r="1.35" fill="#dbf0ab"/></svg><span data-i18n="brandTitle">AI 独立制造所</span></a>
+      <nav class="mainnav discover-nav" aria-label="主要导航" data-i18n-attr="aria-label" data-i18n="discoverNav">
+        <a href="/c/" data-i18n="navCategories">分类</a>
+        <a href="/best/" data-i18n="navRankings">榜单</a>
+        <a href="/topic/pdf.html" data-i18n="navTopics">专题</a>
+        <a href="/weekly.html" data-i18n="navWeekly">周报</a>
+        <a href="/github/" data-i18n="navGithub">开源</a>
+      </nav>
+      <div class="utility">
+        <a class="nav-cta" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a>
+        <button id="langToggle" type="button" class="lang-toggle" data-i18n-attr="aria-label" data-i18n="a11yLangToggle" aria-label="切换语言" data-i18n-text="langToggleLabel">EN</button>
+      </div>
+    </div>
+    <nav class="nav-strip" aria-label="栏目导航" data-i18n-attr="aria-label" data-i18n="navStrip">
+      <a href="/c/" data-i18n="navCategories">分类</a>
+      <a href="/best/" data-i18n="navRankings">榜单</a>
+      <a href="/topic/pdf.html" data-i18n="navTopics">专题</a>
+      <a href="/weekly.html" data-i18n="navWeekly">周报</a>
+      <a href="/github/" data-i18n="navGithub">开源</a>
+      <a class="nav-cta nav-cta-strip" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero">
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="heroEyebrow">每日从 GitHub 自动整理</p>
-        <h1>
-          <span data-i18n="heroTitle1">好产品，</span><em data-i18n="heroTitleEm">不该埋在</em><br>
-          <span data-i18n="heroTitle2">几千行 README 里。</span>
-        </h1>
-        <p class="hero-description" data-i18n="heroDesc">收录全网独立开发者及OPC创造的 AI 工具、网站、应用与游戏的目录站：不开发、不托管、不代理任何产品，只做索引与导航。全站免费，无竞价排名。</p>
+        <p class="eyebrow"><i class="signal" aria-hidden="true"></i><strong id="heroTotal">4,113</strong><span data-i18n="discoverCount">件独立作品</span><span class="eyebrow-sep" aria-hidden="true">/</span><time id="syncTime" data-i18n="heroLoading">更新于 2026/12/8</time></p>
+        <h1 id="heroTitle"><span class="h1-lead" data-i18n="discoverHeadline">从眼前任务出发</span><span class="h1-main" data-i18n="discoverHeadlineEnd">找到适合的产品或资源</span></h1>
+        <p class="deck" data-i18n="discoverDeck">4,071 件独立作品，说名字或说任务都行。</p>
+
+        <form id="discoverSearch" class="searchbox search-wrap" role="search" action="/#directory">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4 4"/></svg>
+          <label class="sr-only" for="searchInput" data-i18n="a11ySearch">搜索产品、开发者或介绍</label>
+          <input id="searchInput" name="q" type="search" maxlength="160" data-i18n-attr="placeholder" data-i18n="discoverPlaceholder" placeholder="说产品名，或直接说你想做什么" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="smartPanel" aria-expanded="false">
+          <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="清空搜索" data-i18n-text="searchClear" hidden>清空</button>
+          <button id="keywordOverride" class="keyword-override" type="button" data-i18n="discoverKeywordOnly" hidden>仅按关键词</button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button id="mainSearch" class="primary" type="submit" aria-describedby="aiSearchNote" data-i18n="discoverSearch">搜索</button>
+          <div id="smartPanel" class="smart-panel" role="listbox" hidden></div>
+        </form>
+
+        <div id="explainBar" class="explain-bar" hidden>
+          <span id="explainText" class="explain-text"></span>
+          <button id="explainEdit" type="button" data-i18n="discoverExplainEdit">改一下</button>
+        </div>
+        <p id="intentLive" class="sr-only" role="status" aria-live="polite"></p>
+
+        <div class="quick discover-examples" hidden>
+          <span data-i18n="discoverTryTask">试着让 AI 找工具</span>
+          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskPptExample">我想制作 PPT</button>
+          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskImageExample">我要处理图片</button>
+          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskResumeExample">帮我做一份简历</button>
+        </div>
+        <p class="ai-note" id="aiSearchNote" hidden><span data-i18n="discoverAiPrivacy">使用 AI 时，任务描述将发送给智谱。请勿输入敏感信息。</span> <a href="/privacy.html#ai-search" data-i18n="privacyLink">隐私政策</a></p>
       </div>
-      <aside class="hero-note">
-        <span class="note-pin"></span>
-        <p data-i18n="heroToday">今日馆藏</p>
-        <strong id="heroTotal">4,113</strong>
-        <small data-i18n="heroUnit">件独立作品</small>
-        <time id="syncTime" data-i18n="heroLoading">更新于 2026/12/8</time>
+
+      <aside class="route" aria-labelledby="routeTitle">
+        <svg class="route-art" viewBox="0 0 213 155" fill="none" aria-hidden="true"><g stroke="#74a784" opacity=".38"><path d="M99 -24C56 4 48 30 72 48C107 74 146 33 153 67C160 98 186 125 233 96"/><path d="M112 -24C70 4 58 30 81 43C111 63 151 24 163 62C172 92 191 110 233 87"/><path d="M126 -24C81 3 71 25 92 36C115 49 155 15 172 55C181 78 199 97 233 77"/><path d="M144 -24C92 3 85 21 103 28C125 36 159 8 178 48C192 76 204 80 233 66"/><path d="M169 -27C103 1 104 21 121 19C150 16 170 7 185 40C192 57 207 66 233 55"/><path d="M80 -24C41 5 34 33 63 56C103 88 141 45 142 74C143 102 180 139 233 106"/><path d="M61 -20C30 5 26 43 56 63C106 103 129 55 133 82C139 122 181 151 235 117"/></g><path d="M169 23v14m-7-7h14" stroke="#dbf0ab" stroke-width="1.5"/><circle cx="168.9" cy="30.2" r="12.5" stroke="#dbf0ab" opacity=".4"/></svg>
+        <h2 id="routeTitle" data-i18n="discoverRouteTitle">你想做什么？</h2>
+        <p data-i18n="discoverRouteDesc">从手头的任务出发。</p>
+        <ol>
+          <li><a href="/topic/pdf.html" data-en-href="/en/topic/pdf.html"><span class="route-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span><span data-i18n="discoverTaskPdf">处理 PDF</span><svg class="icon route-end" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/best-browser-extensions.html" data-en-href="/en/best-browser-extensions.html"><span class="route-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 9h16M7 7h.1m3 0h.1"/></svg></span><span data-i18n="discoverTaskBrowser">扩展浏览器</span><svg class="icon route-end" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/local-first.html" data-en-href="/en/local-first.html"><span class="route-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-4 8-8 10-4-2-8-5-8-10V6zM8.5 12l2.3 2.3 4.7-4.7"/></svg></span><span data-i18n="discoverTaskLocal">不上传文件</span><svg class="icon route-end" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/best-indie-games.html" data-en-href="/en/best-indie-games.html"><span class="route-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 8h10c2.1 0 3 2.5 3.5 5l.5 2.3c.4 2-1.7 3-3 1.8l-2.6-2.6H8.6L6 17.1c-1.3 1.2-3.4.2-3-1.8l.5-2.3C4 10.5 4.9 8 7 8Z"/><path d="M7 10.5v4m-2-2h4"/></svg></span><span data-i18n="discoverTaskGames">玩独立游戏</span><svg class="icon route-end" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+        </ol>
       </aside>
     </section>
 
-    <!-- 站点定义已移到两处更合适的位置（2026-09-18 用户反馈：首屏那块影响浏览体验）：
-         ① 首页：措辞融进 hero-description（一句话）+ 页脚一行小字 —— 纯静态、不依赖 JS、
-            不隐藏，既能让 AI 抓到，又不打断「进来逛的人」
-         ② 关于页：完整版（含「不是什么」的逐条声明）
-         另外 llms.txt 与结构化数据也承担同样的职责，这三处构成 AI 侧的完整信号。 -->
-
-    <section class="search-stage" id="directory">
-      <div class="search-wrap">
-        <label class="sr-only" for="searchInput" data-i18n="a11ySearch">搜索产品、开发者或介绍</label>
-        <span class="search-mark">⌕</span>
-        <input id="searchInput" type="search" data-i18n-attr="placeholder" data-i18n="searchPlaceholder" placeholder="搜产品、功能、开发者，例如：AI、PDF、macOS…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="smartPanel" aria-expanded="false">
-        <kbd>/</kbd>
-        <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="清空搜索" data-i18n-text="searchClear">清空</button>
-        <div id="smartPanel" class="smart-panel" role="listbox" hidden></div>
+    <section class="section" id="categories" aria-labelledby="categoryTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="categoryTitle" data-i18n="discoverCategories">按分类找工具</h2>
+          <p data-i18n="discoverCategoriesDesc">从你需要的工具类型开始。</p>
+        </div>
+        <button class="text-btn" id="toggleCats" type="button" aria-controls="quickTags" aria-expanded="false" hidden><span id="toggleCatsLabel" data-i18n="discoverMoreCats">查看全部分类</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
-      <div class="quick-tags" id="quickTags" data-i18n-attr="aria-label" data-i18n="a11yQuickTags" aria-label="热门分类"><!--SSG_QUICKTAGS_START-->
-<button type="button" data-category="AI 工具">AI 工具 <small>1415</small></button><button type="button" data-category="免费工具">免费工具 <small>1084</small></button><button type="button" data-category="开发工具">开发工具 <small>851</small></button><button type="button" data-category="图片工具">图片工具 <small>792</small></button><button type="button" data-category="音视频">音视频 <small>750</small></button><button type="button" data-category="效率工具">效率工具 <small>558</small></button><button type="button" data-category="浏览器扩展">浏览器扩展 <small>508</small></button><button type="button" data-category="文档办公">文档办公 <small>437</small></button><button type="button" data-category="游戏娱乐">游戏娱乐 <small>237</small></button>
-    <!--SSG_QUICKTAGS_END--></div>
+      <nav class="categories quick-tags" id="quickTags" aria-label="按分类找工具" data-i18n-attr="aria-label" data-i18n="discoverCategories"><!--SSG_QUICKTAGS_START-->
+<a class="category" href="/c/ai-tools.html" data-category="AI 工具"><span class="iconbox tone-mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3Z"/></svg></span><span><span class="catname discover-category-label">AI 工具</span><small class="catcount">1,415</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/dev-tools.html" data-category="开发工具"><span class="iconbox tone-blue" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><span><span class="catname discover-category-label">开发工具</span><small class="catcount">851</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/docs-office.html" data-category="文档办公"><span class="iconbox tone-sand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span><span><span class="catname discover-category-label">文档办公</span><small class="catcount">437</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/image-tools.html" data-category="图片工具"><span class="iconbox tone-rose" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.2"/><path d="m4 17 5-4 3 2 3-4 5 5"/></svg></span><span><span class="catname discover-category-label">图片工具</span><small class="catcount">792</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/audio-video.html" data-category="音视频"><span class="iconbox tone-violet" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span><span class="catname discover-category-label">音视频</span><small class="catcount">750</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/browser-extensions.html" data-category="浏览器扩展"><span class="iconbox tone-mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M7 7h1m2 0h1"/></svg></span><span><span class="catname discover-category-label">浏览器扩展</span><small class="catcount">508</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/productivity.html" data-category="效率工具"><span class="iconbox tone-mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m13 3-8 11h6l-1 7 9-11h-6z"/></svg></span><span><span class="catname discover-category-label">效率工具</span><small class="catcount">558</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/games.html" data-category="游戏娱乐"><span class="iconbox tone-violet" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5m-2.5-2.5h5m5-.5h1m2 2h1"/></svg></span><span><span class="catname discover-category-label">游戏娱乐</span><small class="catcount">237</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/free-tools.html" data-category="免费工具"><span class="iconbox tone-mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9h16v4H4zm2 4v7h12v-7M12 9v11m0-11c-6 0-6-5-3-5 2 0 3 5 3 5Zm0 0c6 0 6-5 3-5-2 0-3 5-3 5Z"/></svg></span><span><span class="catname discover-category-label">免费工具</span><small class="catcount">1,084</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/education.html" data-category="教育学习"><span class="iconbox tone-blue" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 3v5c4 2 8 2 12 0v-5"/></svg></span><span><span class="catname discover-category-label">教育学习</span><small class="catcount">234</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/social.html" data-category="社交社区"><span class="iconbox tone-rose" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-5 4v-4H4zM8 9h8m-8 3h5"/></svg></span><span><span class="catname discover-category-label">社交社区</span><small class="catcount">146</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="category" href="/c/lifestyle.html" data-category="生活服务"><span class="iconbox tone-sand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 18C3 7 13 5 20 4c-1 9-4 16-14 14Zm0 0L16 9"/></svg></span><span><span class="catname discover-category-label">生活服务</span><small class="catcount">142</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <!--SSG_QUICKTAGS_END--></nav>
     </section>
 
-    <!-- 频道入口（导流区）：把 6 榜单 + 2 独家页 + 2 场景页 + 13 分类页共 24 个
-         站内入口集中暴露。此前 <main> 里除产品卡外没有任何内页链接，
-         是「78% 流量堵在首页」的直接机械原因。内容由 build.mjs 注入。 -->
-    <section class="hub" aria-labelledby="hubTitle">
-      <div class="hub-head">
-        <h2 id="hubTitle" data-i18n="hubTitle">不知道从哪逛？</h2>
-        <p data-i18n="hubNote">下面这些入口，比翻列表快</p>
+    <!--SSG_AFFILIATES_START-->
+<section class="sponsor" id="recommendations" lang="zh-CN" data-affiliate-locale="zh" aria-labelledby="recommendationsTitle">
+    <div class="section-heading"><div><h2 id="recommendationsTitle">好物推荐</h2><p>目前链接直达产品官网，不产生联盟佣金，也不影响目录排序。</p></div><span class="ad-badge">推广专区</span></div>
+    <div class="sponsorlinks"><article class="sponsorlink" data-tasks="image-edit image-generate" data-commission="false">
+        <span class="promotion-category">影像创作</span><h3>Pavo</h3><p>生成、编辑图片和视频，适合需要制作视觉素材时使用。</p>
+        <a href="https://app.pavo-ai.cn/" target="_blank" rel="noopener" aria-describedby="recommendationsTitle" data-umami-event="recommendation-click|pavo|official">访问官网 <span aria-hidden="true">↗</span></a>
+      </article><article class="sponsorlink" data-tasks="resume" data-commission="false">
+        <span class="promotion-category">求职工具</span><h3>熊猫简历</h3><p>制作和优化简历，也可以练习面试。</p>
+        <a href="https://www.pandaresume.cn/" target="_blank" rel="noopener" aria-describedby="recommendationsTitle" data-umami-event="recommendation-click|panda-resume|official">访问官网 <span aria-hidden="true">↗</span></a>
+      </article></div>
+  </section>
+    <!--SSG_AFFILIATES_END-->
+
+    <section class="directory" id="directory" aria-labelledby="directoryTitle" tabindex="-1">
+      <div class="section-heading">
+        <div>
+          <h2 id="directoryTitle" data-i18n="discoverLatest">最近收录</h2>
+          <p data-i18n="discoverDirectoryDesc">按版面、分类和项目状态缩小范围。</p>
+        </div>
       </div>
-      <div class="hub-groups"><!--SSG_HUB_START-->
+      <div class="result-tools">
+        <div class="editions" id="editions" role="group" aria-label="作品版面" data-i18n-attr="aria-label" data-i18n="editionLegend">
+          <button type="button" class="edition" data-edition="all" aria-pressed="true"><span data-i18n="editionAll">全部作品</span><b id="countAll">4113</b></button>
+          <button type="button" class="edition" data-edition="main" aria-pressed="false"><span data-i18n="editionMain">大众产品</span><b id="countMain">3372</b></button>
+          <button type="button" class="edition" data-edition="programmer" aria-pressed="false"><span data-i18n="editionProgrammer">程序员版</span><b id="countProgrammer">519</b></button>
+          <button type="button" class="edition" data-edition="game" aria-pressed="false"><span data-i18n="editionGame">独立游戏</span><b id="countGame">222</b></button>
+        </div>
+        <div class="result-tools-right">
+          <label class="sr-only" for="categorySelect" data-i18n="discoverCategoriesShort">分类</label>
+          <select id="categorySelect"><option value="" data-i18n="categoryAll">全部分类</option></select>
+          <label class="sr-only" for="sortSelect" data-i18n="sortLabel">排序</label>
+          <select id="sortSelect">
+            <option value="newest" data-i18n="sortNewest">最近收录</option>
+            <option value="name" data-i18n="sortName">名称 A–Z</option>
+            <option value="maker" data-i18n="sortMaker">开发者</option>
+          </select>
+          <label class="include"><input id="includeInactive" type="checkbox"><span data-i18n="statusInactive">含已停止</span></label>
+        </div>
+      </div>
+      <div class="results-info">
+        <span class="result-status" id="resultCount" role="status" aria-live="polite" data-i18n="resultsLoading">找到 3,660 件作品</span>
+        <small class="result-filter-tag" id="activeFilter"></small>
+        <button type="button" class="remove" id="resetFilters" data-i18n="filterReset" hidden>重置</button>
+      </div>
+      <p id="taskStatus" class="task-state" role="status" hidden></p>
+      <section class="task-promotion" id="taskPromotion" aria-labelledby="taskPromotionTitle" hidden>
+        <div><span id="taskPromotionBadge" class="promotion-label"></span><h3 id="taskPromotionTitle" data-i18n="discoverAiPicks">任务相关推荐</h3><small class="task-disclosure" id="taskPromotionNote"></small></div>
+        <div class="task-cards" id="taskCards"></div>
+      </section>
+      <div id="projectGrid" class="projects" aria-live="polite" data-i18n-attr="aria-label" data-i18n="a11yResults" aria-label="产品列表"><!--SSG_PROJECTS_START-->
+<article class="project">
+    <span class="project-shot tone-mint" aria-hidden="true"><span class="shot-fallback">晴梢</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/project-d87927.html">晴梢</a></h3><p class="byline">晴梢项目方</p></div></div>
+      <p class="desc">面向吃喝玩乐的 AI 应用，目前从餐饮做起，可以用店名或关键词找餐馆、筛选候选并查看店铺详情；产品形态为微信小程序，链接是微信扫码访问引导页</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="AI 工具">AI 工具</span><span class="stop">开发中</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/project-d87927.html">详情</a><a class="visit" href="https://solo.xin/product/1961" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-d87927">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <article class="project">
+    <span class="project-shot tone-blue" aria-hidden="true"><span class="shot-fallback">阅册</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/project-d4ef61.html">阅册</a></h3><p class="byline">阅册 · Yuece</p></div></div>
+      <p class="desc">把企业 PDF 产品画册变成可印在名片、传单和包装上的二维码，微信和电脑扫码即看仿真 3D 翻页电子画册；支持跨页与三折页自动拆分、改版替换 PDF 保留原短链和原二维码免重印，首页免登录可直接试翻样册，免费版含 1 本画册额度</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="文档办公">文档办公</span><span class="tag" data-i18n-cat="免费工具">免费工具</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/project-d4ef61.html">详情</a><a class="visit" href="https://yuecereview.top/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-d4ef61">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <article class="project">
+    <span class="project-shot tone-sand" aria-hidden="true"><span class="shot-fallback">AI</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/ai-fruit.html">AI Fruit</a></h3><p class="byline">Wujie Li</p></div></div>
+      <p class="desc">专做「水果吃水果」ASMR 短视频的 AI 生成器（aifruit.app），50+ 水果模板一键出片，聚合 Wan 2.5、Seedance、Hailuo、Kling 等模型，直接导出 9:16 竖屏无水印可商用成片；注册送 20 积分，也可一次性购买积分包</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="AI 工具">AI 工具</span><span class="tag" data-i18n-cat="音视频">音视频</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/ai-fruit.html">详情</a><a class="visit" href="https://aifruit.app" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="ai-fruit">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <article class="project">
+    <span class="project-shot tone-rose" aria-hidden="true"><span class="shot-fallback">SK</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/sketch-to.html">Sketch To</a></h3><p class="byline">Wujie Li</p></div></div>
+      <p class="desc">AI 素描与图片互转网站（sketchto.com），把照片转成铅笔、炭笔、水墨等 9 种手绘风格，也能把草图反向生成逼真图像，另附背景移除、图片放大和智能扩图；注册即送试用积分，标准模型 1 积分一次，积分包一次性购买、不强制订阅</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="AI 工具">AI 工具</span><span class="tag" data-i18n-cat="图片工具">图片工具</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/sketch-to.html">详情</a><a class="visit" href="https://www.sketchto.com" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="sketch-to">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <article class="project">
+    <span class="project-shot tone-violet" aria-hidden="true"><span class="shot-fallback">GI</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/gifclear.html">GIFClear</a></h3><p class="byline">GIFClear 项目组</p></div></div>
+      <p class="desc">把带白底或绿底的 GIF 做成透明动图，保留原有帧间隔和循环方式。纯色去背景在浏览器内免费完成，无需注册；复杂背景可另选需登录的云端 AI</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="AI 工具">AI 工具</span><span class="tag" data-i18n-cat="浏览器扩展">浏览器扩展</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/gifclear.html">详情</a><a class="visit" href="https://gifclear.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="gifclear">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <article class="project">
+    <span class="project-shot tone-sea" aria-hidden="true"><span class="shot-fallback">DE</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/devot.html">Devot</a></h3><p class="byline">Jincheng</p></div></div>
+      <p class="desc">面向 Mac 和 iPhone 的本地优先 Markdown 笔记应用，笔记保存在本机 SQLite 无需账号、零远程遥测，支持实时双向 Markdown 镜像文件夹、个人 iCloud 或自建中继端到端加密同步，以及面向 Claude Code / Codex 的按笔记本授权本地 MCP 桥接</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="AI 工具">AI 工具</span><span class="tag" data-i18n-cat="文档办公">文档办公</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/devot.html">详情</a><a class="visit" href="https://devot.online/zh" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="devot">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <article class="project">
+    <span class="project-shot tone-mint" aria-hidden="true"><span class="shot-fallback">YE</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/yesaas.html">Yesaas</a></h3><p class="byline">fengmao</p></div></div>
+      <p class="desc">网站评价平台，输入域名即可免费建立公开评价页，读者可写下具体使用体验，站长可公开回复并把评分徽章放进网站或项目 README</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="免费工具">免费工具</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/yesaas.html">详情</a><a class="visit" href="https://yesaas.com/?utm_source=chineseindie&amp;utm_medium=referral&amp;utm_campaign=founder_feedback_202612" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="yesaas">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <article class="project">
+    <span class="project-shot tone-blue" aria-hidden="true"><span class="shot-fallback">HA</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/happywan.html">HappyWan</a></h3><p class="byline">stimQQ</p></div></div>
+      <p class="desc">长镜头有声 AI 视频生成网站，输入一段文字、上传首帧/首尾帧图片，或只上传一张结尾定格商品图（自动反推前序运镜），就能单次直出 2–45 秒连续不切镜的有声 MP4 视频（对白、动作音效与环境音同步生成，也可一键切静音），支持 21:9 电影宽画幅、16:9、9:16 等 7 种比例及 480p / 720p / 1080p 三档清晰度；网页英文界面，Google 登录，新用户赠送 125 免费积分（可生成 1 条 5 秒 720p 或 9 秒 480p 视频），之后按秒计费，一次性积分包 $11.90 起不订阅永不过期，生成失败自动退还积分</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="AI 工具">AI 工具</span><span class="tag" data-i18n-cat="图片工具">图片工具</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/happywan.html">详情</a><a class="visit" href="https://happywan4.video" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="happywan">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <article class="project">
+    <span class="project-shot tone-sand" aria-hidden="true"><span class="shot-fallback">LI</span></span>
+    <div class="project-body"><div class="project-header"><div><h3><a href="/p/linkset.html">LinkSet – 链接管理器</a></h3><p class="byline">Jason Liu</p></div></div>
+      <p class="desc">iPhone、iPad 和 Mac 通用的链接管理器，用分享扩展一键存链接，AI 自动按类型和主题分类归档，重复与失效链接可一键清理，iCloud 免费同步、链接数量不限，基础功能免费</p>
+      <div class="project-tags"><span class="tag" data-i18n-cat="AI 工具">AI 工具</span><span class="tag" data-i18n-cat="效率工具">效率工具</span></div>
+      <div class="projectfoot"><span class="foot-meta"><time datetime="2026-12-08">2026-12-08</time><span class="foot-edition">大众产品</span></span><span class="project-links"><a class="detail" href="/p/linkset.html">详情</a><a class="visit" href="https://apps.apple.com/cn/app/id6757075244" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="linkset">去看看 ↗</a></span></div>
+    </div>
+  </article>
+    <!--SSG_PROJECTS_END--></div>
+      <div id="emptyState" class="empty" hidden>
+        <span aria-hidden="true">∅</span>
+        <h3 data-i18n="resultsEmptyTitle">没找到相符的作品</h3>
+        <p data-i18n="resultsEmptyDesc">换个关键词，或者减少筛选条件试试。</p>
+        <button type="button" id="emptyReset" data-i18n="resultsEmptyAction">查看全部作品</button>
+        <p id="zeroHint" class="zero-hint" hidden></p>
+      </div>
+      <div class="more-wrap"><button id="loadMore" class="more" type="button" hidden data-i18n="resultsLoadMore">加载更多作品</button></div>
+    </section>
+
+    <section class="section" id="collections" aria-labelledby="collectionTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="collectionTitle" data-i18n="discoverCollections">专题合集</h2>
+          <p data-i18n="discoverCollectionDesc">按任务整理的工具清单。</p>
+        </div>
+      </div>
+      <div class="collection-grid">
+        <a class="collection" href="/topic/pdf.html" data-en-href="/en/topic/pdf.html">
+          <div><h3 data-i18n="discoverCollectionPdf">在线 PDF 工具</h3><p data-i18n="discoverCollectionPdfDesc">转换、合并、压缩或识别 PDF。</p><span class="collection-meta"><span data-i18n="discoverOpenCollection">查看专题</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+          <svg class="collection-art" viewBox="0 0 105 85" fill="none" aria-hidden="true"><rect x="23" y="9" width="49" height="60" rx="7" transform="rotate(-10 23 9)" fill="#d5e6d4" stroke="#729887"/><rect x="37" y="14" width="48" height="60" rx="7" transform="rotate(12 37 14)" fill="#f9fcf6" stroke="#467260"/><path d="M46 37l25 5m-27 4 19 4m-21 4 25 5" stroke="#5d8674" stroke-width="2" stroke-linecap="round"/><path d="M74 11v11m-5-5.5h10" stroke="#366b55" stroke-width="1.7"/></svg>
+        </a>
+        <a class="collection" href="/local-first.html" data-en-href="/en/local-first.html">
+          <div><h3 data-i18n="discoverCollectionLocal">本地处理工具</h3><p data-i18n="discoverCollectionLocalDesc">让文件留在自己的设备上。</p><span class="collection-meta"><span data-i18n="discoverOpenCollection">查看专题</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+          <svg class="collection-art" viewBox="0 0 105 85" fill="none" aria-hidden="true"><path d="M17 23h71v43H17z" fill="#d9dfef" stroke="#5d6c9c" stroke-width="1.3"/><path d="M23 29h59v28H23z" fill="#f7f9ff" stroke="#7482a9"/><path d="M12 66h81l-5 6H17z" fill="#aebcda" stroke="#5d6c9c"/><path d="M53 32l9 4v6c0 6-9 10-9 10s-9-4-9-10v-6z" fill="#d1d9ed" stroke="#53658f"/><path d="m49 41 3 3 5-6" stroke="#53658f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="collection" href="/best-indie-games.html" data-en-href="/en/best-indie-games.html">
+          <div><h3 data-i18n="discoverTaskGames">玩独立游戏</h3><p data-i18n="discoverCollectionGamesDesc">找独立开发者制作的游戏。</p><span class="collection-meta"><span data-i18n="discoverOpenCollection">查看专题</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+          <svg class="collection-art" viewBox="0 0 105 85" fill="none" aria-hidden="true"><path d="M25 25h55v8h8v27H77v-8H28v8H17V33h8z" fill="#e7d5b8" stroke="#8b643c" stroke-width="1.5"/><path d="M34 32v15m-7-7h14m27-4h1m7 6h1M56 7v12m-6-6h12M22 13h7m-3-3v7" stroke="#805632" stroke-width="2.5" stroke-linecap="square"/><path d="M47 62h11v11H47z" fill="#ebc98d" stroke="#98773d"/></svg>
+        </a>
+      </div>
+      <details class="hub">
+        <summary data-i18n="discoverMoreCollections">查看全部专题</summary>
+        <div class="hub-groups"><!--SSG_HUB_START-->
 <div class="hub-group">
         <h3 data-i18n="hubGroupRank">精选榜单</h3>
-        <div class="hub-links" style="--hub-cols:6"><a href="/best-ai-tools.html"><span data-i18n-cat="AI 工具精选">AI 工具精选</span> <small>33</small></a><a href="/best-indie-games.html"><span data-i18n-cat="独立游戏精选">独立游戏精选</span> <small>27</small></a><a href="/best-free-tools.html"><span data-i18n-cat="免费工具精选">免费工具精选</span> <small>19</small></a><a href="/best-dev-tools.html"><span data-i18n-cat="开发者工具精选">开发者工具精选</span> <small>21</small></a><a href="/best-productivity-tools.html"><span data-i18n-cat="效率工具精选">效率工具精选</span> <small>15</small></a><a href="/best-browser-extensions.html"><span data-i18n-cat="浏览器扩展精选">浏览器扩展精选</span> <small>17</small></a></div>
+        <div class="hub-links" style="--hub-cols:6"><a href="/best-ai-tools.html" data-en-href="/en/best-ai-tools.html"><span data-i18n-cat="AI 工具精选">AI 工具精选</span> <small>33</small></a><a href="/best-indie-games.html" data-en-href="/en/best-indie-games.html"><span data-i18n-cat="独立游戏精选">独立游戏精选</span> <small>27</small></a><a href="/best-free-tools.html" data-en-href="/en/best-free-tools.html"><span data-i18n-cat="免费工具精选">免费工具精选</span> <small>19</small></a><a href="/best-dev-tools.html" data-en-href="/en/best-dev-tools.html"><span data-i18n-cat="开发者工具精选">开发者工具精选</span> <small>21</small></a><a href="/best-productivity-tools.html" data-en-href="/en/best-productivity-tools.html"><span data-i18n-cat="效率工具精选">效率工具精选</span> <small>15</small></a><a href="/best-browser-extensions.html" data-en-href="/en/best-browser-extensions.html"><span data-i18n-cat="浏览器扩展精选">浏览器扩展精选</span> <small>17</small></a></div>
       </div>
       <div class="hub-group">
         <h3 data-i18n="hubGroupDeep">深度内容</h3>
-        <div class="hub-links" style="--hub-cols:5"><a href="/local-first.html"><span data-i18n="hubLocalFirst">不上传文件的工具</span> <small>500</small></a><a href="/indie-report.html"><span data-i18n="hubReport">独立开发者存活报告</span></a><a href="/weekly.html"><span data-i18n="hubWeekly">本周新收录</span></a><a href="/topic/pdf.html"><span data-i18n="hubPdf">在线 PDF 工具</span> <small>147</small></a><a href="/topic/translate.html"><span data-i18n="hubTranslate">在线翻译工具</span> <small>92</small></a></div>
+        <div class="hub-links" style="--hub-cols:5"><a href="/local-first.html" data-en-href="/en/local-first.html"><span data-i18n="hubLocalFirst">不上传文件的工具</span> <small>500</small></a><a href="/indie-report.html" data-en-href="/en/indie-report.html"><span data-i18n="hubReport">独立开发者存活报告</span></a><a href="/weekly.html" data-zh-only lang="zh-CN"><span data-i18n="hubWeekly">本周新收录</span></a><a href="/topic/pdf.html" data-en-href="/en/topic/pdf.html"><span data-i18n="hubPdf">在线 PDF 工具</span> <small>147</small></a><a href="/topic/translate.html" data-en-href="/en/topic/translate.html"><span data-i18n="hubTranslate">在线翻译工具</span> <small>92</small></a></div>
       </div>
     <!--SSG_HUB_END--></div>
+      </details>
     </section>
 
-    <section class="directory-shell">
-      <aside class="filter-panel" data-i18n-attr="aria-label" data-i18n="a11yFilters" aria-label="筛选条件">
-        <div class="filter-heading">
-          <span data-i18n="filterTitle">浏览目录</span>
-          <button id="resetFilters" type="button" data-i18n="filterReset">重置</button>
-        </div>
-        <fieldset>
-          <legend data-i18n="editionLegend">作品版面</legend>
-          <label><input type="radio" name="edition" value="all" checked><span data-i18n="editionAll">全部作品</span><b id="countAll">4113</b></label>
-          <label><input type="radio" name="edition" value="main"><span data-i18n="editionMain">大众产品</span><b id="countMain">3372</b></label>
-          <label><input type="radio" name="edition" value="programmer"><span data-i18n="editionProgrammer">程序员版</span><b id="countProgrammer">519</b></label>
-          <label><input type="radio" name="edition" value="game"><span data-i18n="editionGame">独立游戏</span><b id="countGame">222</b></label>
-        </fieldset>
-        <fieldset>
-          <legend data-i18n="statusLegend">项目状态</legend>
-          <label><input type="checkbox" name="status" value="online" checked><span><i class="dot online"></i><span data-i18n="statusOnline">已上线</span></span></label>
-          <label><input type="checkbox" name="status" value="developing" checked><span><i class="dot developing"></i><span data-i18n="statusDeveloping">开发中</span></span></label>
-          <label><input type="checkbox" name="status" value="inactive"><span><i class="dot inactive"></i><span data-i18n="statusInactive">已停止</span></span></label>
-        </fieldset>
-        <div class="source-note" data-i18n="sourceNote">数据来自开源社区，项目状态及描述以原仓库为准。</div>
-      </aside>
-
-      <div class="results-area">
-        <div class="results-toolbar">
-          <div><span id="resultCount" data-i18n="resultsLoading">找到 4,113 件作品</span><small id="activeFilter"></small></div>
-          <label><span data-i18n="sortLabel">排序</span>
-            <select id="sortSelect">
-              <option value="newest" data-i18n="sortNewest">最近收录</option>
-              <option value="name" data-i18n="sortName">名称 A–Z</option>
-              <option value="maker" data-i18n="sortMaker">开发者</option>
-            </select>
-          </label>
-        </div>
-        <div id="projectGrid" class="project-grid" aria-live="polite" data-i18n-attr="aria-label" data-i18n="a11yResults" aria-label="产品列表"><!--SSG_PROJECTS_START-->
-<article class="project-card" style="animation-delay:0ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/project-d87927.html">晴梢</a></h2>
-    <p>面向吃喝玩乐的 AI 应用，目前从餐饮做起，可以用店名或关键词找餐馆、筛选候选并查看店铺详情；产品形态为微信小程序，链接是微信扫码访问引导页</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span></div>
-    <div class="card-footer"><span class="maker">晴梢项目方</span><span class="card-links"><a class="detail" href="/p/project-d87927.html">详情</a><a class="visit" href="https://solo.xin/product/1961" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-d87927">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:22ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/project-d4ef61.html">阅册</a></h2>
-    <p>把企业 PDF 产品画册变成可印在名片、传单和包装上的二维码，微信和电脑扫码即看仿真 3D 翻页电子画册；支持跨页与三折页自动拆分、改版替换 PDF 保留原短链和原二维码免重印，首页免登录可直接试翻样册，免费版含 1 本画册额度</p>
-    <div class="card-tags"><span data-i18n-cat="文档办公">文档办公</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">阅册 · Yuece</span><span class="card-links"><a class="detail" href="/p/project-d4ef61.html">详情</a><a class="visit" href="https://yuecereview.top/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-d4ef61">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:44ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/ai-fruit.html">AI Fruit</a></h2>
-    <p>专做「水果吃水果」ASMR 短视频的 AI 生成器（aifruit.app），50+ 水果模板一键出片，聚合 Wan 2.5、Seedance、Hailuo、Kling 等模型，直接导出 9:16 竖屏无水印可商用成片；注册送 20 积分，也可一次性购买积分包</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="音视频">音视频</span></div>
-    <div class="card-footer"><span class="maker">Wujie Li</span><span class="card-links"><a class="detail" href="/p/ai-fruit.html">详情</a><a class="visit" href="https://aifruit.app" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="ai-fruit">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:66ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/sketch-to.html">Sketch To</a></h2>
-    <p>AI 素描与图片互转网站（sketchto.com），把照片转成铅笔、炭笔、水墨等 9 种手绘风格，也能把草图反向生成逼真图像，另附背景移除、图片放大和智能扩图；注册即送试用积分，标准模型 1 积分一次，积分包一次性购买、不强制订阅</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="图片工具">图片工具</span></div>
-    <div class="card-footer"><span class="maker">Wujie Li</span><span class="card-links"><a class="detail" href="/p/sketch-to.html">详情</a><a class="visit" href="https://www.sketchto.com" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="sketch-to">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:88ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/gifclear.html">GIFClear</a></h2>
-    <p>把带白底或绿底的 GIF 做成透明动图，保留原有帧间隔和循环方式。纯色去背景在浏览器内免费完成，无需注册；复杂背景可另选需登录的云端 AI</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">GIFClear 项目组</span><span class="card-links"><a class="detail" href="/p/gifclear.html">详情</a><a class="visit" href="https://gifclear.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="gifclear">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:110ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/devot.html">Devot</a></h2>
-    <p>面向 Mac 和 iPhone 的本地优先 Markdown 笔记应用，笔记保存在本机 SQLite 无需账号、零远程遥测，支持实时双向 Markdown 镜像文件夹、个人 iCloud 或自建中继端到端加密同步，以及面向 Claude Code / Codex 的按笔记本授权本地 MCP 桥接</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="文档办公">文档办公</span></div>
-    <div class="card-footer"><span class="maker">Jincheng</span><span class="card-links"><a class="detail" href="/p/devot.html">详情</a><a class="visit" href="https://devot.online/zh" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="devot">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:132ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/yesaas.html">Yesaas</a></h2>
-    <p>网站评价平台，输入域名即可免费建立公开评价页，读者可写下具体使用体验，站长可公开回复并把评分徽章放进网站或项目 README</p>
-    <div class="card-tags"><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">fengmao</span><span class="card-links"><a class="detail" href="/p/yesaas.html">详情</a><a class="visit" href="https://yesaas.com/?utm_source=chineseindie&amp;utm_medium=referral&amp;utm_campaign=founder_feedback_202612" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="yesaas">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:154ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/happywan.html">HappyWan</a></h2>
-    <p>长镜头有声 AI 视频生成网站，输入一段文字、上传首帧/首尾帧图片，或只上传一张结尾定格商品图（自动反推前序运镜），就能单次直出 2–45 秒连续不切镜的有声 MP4 视频（对白、动作音效与环境音同步生成，也可一键切静音），支持 21:9 电影宽画幅、16:9、9:16 等 7 种比例及 480p / 720p / 1080p 三档清晰度；网页英文界面，Google 登录，新用户赠送 125 免费积分（可生成 1 条 5 秒 720p 或 9 秒 480p 视频），之后按秒计费，一次性积分包 $11.90 起不订阅永不过期，生成失败自动退还积分</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="音视频">音视频</span></div>
-    <div class="card-footer"><span class="maker">stimQQ</span><span class="card-links"><a class="detail" href="/p/happywan.html">详情</a><a class="visit" href="https://happywan4.video" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="happywan">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:176ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/linkset.html">LinkSet – 链接管理器</a></h2>
-    <p>iPhone、iPad 和 Mac 通用的链接管理器，用分享扩展一键存链接，AI 自动按类型和主题分类归档，重复与失效链接可一键清理，iCloud 免费同步、链接数量不限，基础功能免费</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="效率工具">效率工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span></div>
-    <div class="card-footer"><span class="maker">Jason Liu</span><span class="card-links"><a class="detail" href="/p/linkset.html">详情</a><a class="visit" href="https://apps.apple.com/cn/app/id6757075244" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="linkset">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:198ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/tracebloom.html">TraceBloom · 最美轨迹</a></h2>
-    <p>轨迹海报制作网站，导入 GPX、TCX、KML 或 KMZ，把徒步或骑行路线配上地图和照片，导出可打印的 PNG 海报，也能预览 3D 地形相框，免注册，内置示例轨迹</p>
-    <div class="card-tags"><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="生活服务">生活服务</span></div>
-    <div class="card-footer"><span class="maker">g-dxw</span><span class="card-links"><a class="detail" href="/p/tracebloom.html">详情</a><a class="visit" href="https://trace-bloom.cqaiclub.online/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="tracebloom">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:220ms">
-    <div class="card-top"><span class="edition-badge">程序员版</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/project-751c83.html">中文自然表达与改写</a></h2>
-    <p>给 Claude Code、Codex、WorkBuddy 等工具用的中文写作 Skill，把口述整理成周报时会保留原话里的数字、负责人和条件，把已经做完的事和接下来的打算写清楚；9.9 元／30 天，到期不自动续费</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="文档办公">文档办公</span></div>
-    <div class="card-footer"><span class="maker">MaggieSun-26</span><span class="card-links"><a class="detail" href="/p/project-751c83.html">详情</a><a class="visit" href="https://skillpay.alipay.com/shelf/product?productId=P0806000216858832&amp;merchantId=2088102730560879" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-751c83">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:242ms">
-    <div class="card-top"><span class="edition-badge">程序员版</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/skillhubs.html">SkillHubs</a></h2>
-    <p>精选 AI Skills 集合站，收录结构化 Markdown Skill，教 Claude Code、Cursor、ChatGPT 等 AI Agent 完成写 PRD、数据分析、周报等具体任务；可按 11 种角色、10 个场景浏览搜索，下载 .md 即用，任何人都能创建分享 Skill，支持中英文，浏览免费</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="文档办公">文档办公</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">Xichen Wu</span><span class="card-links"><a class="detail" href="/p/skillhubs.html">详情</a><a class="visit" href="https://skillhubs.cc" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="skillhubs">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">程序员版</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/applymentor.html">千里策 ApplyMentor</a></h2>
-    <p>找岗位、改简历、跟踪投递、练面试，在自己的电脑上就能搞定。免费开源，简历无需上传，AI 可选</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="文档办公">文档办公</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">fangnster</span><span class="card-links"><a class="detail" href="/p/applymentor.html">详情</a><a class="visit" href="https://fangnster.github.io/applymentor/?lang=zh" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="applymentor">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">程序员版</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/oneself.html">OneSelf</a></h2>
-    <p>开源、自托管的个人上下文与认知系统，把经历、笔记和原件留在你自己的服务器上，让不同 AI 读同一份属于你的上下文，而不必每次重新认识你；Agent 从这些证据里逐渐整理长期画像 Soul 和近期状态 Recent，所属人批准后用同一套 HTTP / MCP 读取，公开站点单独上传且经人确认后才上线，MIT，Docker 部署</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="文档办公">文档办公</span><span data-i18n-cat="开发工具">开发工具</span></div>
-    <div class="card-footer"><span class="maker">CyberFD</span><span class="card-links"><a class="detail" href="/p/oneself.html">详情</a><a class="visit" href="https://github.com/ptonlix/OneSelf" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="oneself">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">程序员版</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/alwaysagent.html">AlwaysAgent 配置生成器</a></h2>
-    <p>Claude Code 和 Codex 配置生成器，选好 DeepSeek、Kimi、智谱 GLM、MiniMax、OpenRouter 或中转站，直接复制 settings.json 或 config.toml；免费免注册，浏览器本地生成，API Key 不上传</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="开发工具">开发工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span></div>
-    <div class="card-footer"><span class="maker">ken73666</span><span class="card-links"><a class="detail" href="/p/alwaysagent.html">详情</a><a class="visit" href="https://alwaysagent.app/zh/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="alwaysagent">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">独立游戏</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/quiz-lantern.html">Quiz Lantern 七宗罪测试</a></h2>
-    <p>回答 21 道日常习惯题即可查看七项得分，下载结果卡，还可以和朋友并排比较两人的结果，手机浏览器打开就能玩</p>
-    <div class="card-tags"><span data-i18n-cat="浏览器扩展">浏览器扩展</span></div>
-    <div class="card-footer"><span class="maker">clxfff</span><span class="card-links"><a class="detail" href="/p/quiz-lantern.html">详情</a><a class="visit" href="https://quizlantern.com/zh" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="quiz-lantern">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">独立游戏</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/cat-sudoku.html">Cat Sudoku 在线撸猫</a></h2>
-    <p>浏览器里摸麻薯、听呼噜、梳毛和喂小鱼。免费免登录，解开彩色格子的猫咪数独还能领养另外 14 只猫</p>
-    <div class="card-tags"><span data-i18n-cat="浏览器扩展">浏览器扩展</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">Henry Zhang</span><span class="card-links"><a class="detail" href="/p/cat-sudoku.html">详情</a><a class="visit" href="https://catsudoku.org/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="cat-sudoku">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">独立游戏</span><time class="card-date">2026-12-08</time></div>
-    <h2><a href="/p/project-3da4ff.html">网页版尤里的复仇</a></h2>
-    <p>浏览器即时战略游戏项目，支持单机遭遇战、多人联机和导入已有游戏资源</p>
-    <div class="card-tags"><span data-i18n-cat="浏览器扩展">浏览器扩展</span><span data-i18n-cat="游戏娱乐">游戏娱乐</span></div>
-    <div class="card-footer"><span class="maker">王二火大</span><span class="card-links"><a class="detail" href="/p/project-3da4ff.html">详情</a><a class="visit" href="https://youlidefuchou.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-3da4ff">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/project-2acac7.html">改版清单核对</a></h2>
-    <p>把 Excel 或 WPS 里的新旧装配清单粘进离线网页，按装配位置找出改了版号的零件、增减的用量和换掉的料号，导出带原表行号的 Excel；每版最多 2,000 行，标准版一次购买 9.90 元</p>
-    <div class="card-tags"><span data-i18n-cat="文档办公">文档办公</span></div>
-    <div class="card-footer"><span class="maker">智核工坊</span><span class="card-links"><a class="detail" href="/p/project-2acac7.html">详情</a><a class="visit" href="https://afdian.com/item/cc792144f22d11f1b82452540083324c" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-2acac7">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/my-advent-with-friend.html">My Advent With Friend</a></h2>
-    <p>给朋友一起填的线上圣诞倒数日历，手机浏览器可用；创建者分享邀请链接，朋友从 24 扇门里选一天留一条回忆或一个见面计划，可署名也可匿名让收件人猜，经典版免费、免注册</p>
-    <div class="card-tags"><span data-i18n-cat="效率工具">效率工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">git-benson</span><span class="card-links"><a class="detail" href="/p/my-advent-with-friend.html">详情</a><a class="visit" href="https://myadventwithfriend.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="my-advent-with-friend">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/blinna.html">Blinna</a></h2>
-    <p>Windows 眨眼提醒工具，读长文时用屏幕四角的柔光提示眨眼；相机可用时在本机检测闭眼并淡出，相机不可用时继续定时提醒，网页可直接比较两种提示效果</p>
-    <div class="card-tags"><span data-i18n-cat="效率工具">效率工具</span><span data-i18n-cat="开发工具">开发工具</span></div>
-    <div class="card-footer"><span class="maker">EyeBlink</span><span class="card-links"><a class="detail" href="/p/blinna.html">详情</a><a class="visit" href="https://blinna-windows-demo.deed.page/zh-hant.html" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="blinna">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/nightledger.html">眠迹 NightLedger</a></h2>
-    <p>早上打开 MacBook，就能看到昨晚合盖期间掉了多少电、后台唤醒了几次；能给每晚标记蓝牙开关状态，还能对比几晚的平均每小时掉电量，报告保存在本机，MIT 开源，适用于 Apple 芯片的 MacBook、需 macOS 14 或更高版本</p>
-    <div class="card-tags"><span data-i18n-cat="开发工具">开发工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">lxshwyan</span><span class="card-links"><a class="detail" href="/p/nightledger.html">详情</a><a class="visit" href="https://github.com/lxshwyan/NightLedger" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="nightledger">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/nabfox.html">Nabfox</a></h2>
-    <p>网页工具，从公开的 TikTok、X（Twitter）、Pinterest、Instagram 和 Facebook 链接保存视频、音频、图片和 GIF；免注册、免安装、免费</p>
-    <div class="card-tags"><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="音视频">音视频</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">Fugang Cui</span><span class="card-links"><a class="detail" href="/p/nabfox.html">详情</a><a class="visit" href="https://nabfox.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="nabfox">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/abc.html">ABC创业公司</a></h2>
-    <p>美国 AI 创业公司双语档案，可搜索 504 家已完成 A 轮或后续融资、独立未上市的公司，按技术方向和轮次筛查，先看产品解决的问题、购买方和融资出处，免费档案摘要可直接浏览</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">ABC 科创咨询团队</span><span class="card-links"><a class="detail" href="/p/abc.html">详情</a><a class="visit" href="https://abcaiatlasglobal.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="abc">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/snowair.html">SnowAir</a></h2>
-    <p>仅 5M 级轻量化 Windows 效率工具，涵盖截图、录屏、演示、贴图、识别、翻译、剪贴板、图片编辑、晾衣架等功能，纯 C++ 打造，UI 设计简洁现代，可自定义工具栏，支持离线 OCR 和离线翻译，常驻内存 5M 以内（含晾衣架 10M 左右），单文件无需安装</p>
-    <div class="card-tags"><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="效率工具">效率工具</span><span data-i18n-cat="开发工具">开发工具</span></div>
-    <div class="card-footer"><span class="maker">CM-idea</span><span class="card-links"><a class="detail" href="/p/snowair.html">详情</a><a class="visit" href="https://github.com/CM-idea/SnowAir" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="snowair">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/andee.html">Andee</a></h2>
-    <p>住进手机的 AI——自己看屏幕、自己点 App，不装插件、不 Root，能替你把手机上的活干完；记忆和密码存在本机不上传</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span></div>
-    <div class="card-footer"><span class="maker">booboosui · 北京</span><span class="card-links"><a class="detail" href="/p/andee.html">详情</a><a class="visit" href="https://heyandee.com" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="andee">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/removetext-video.html">RemoveText.video</a></h2>
-    <p>网页视频剪辑工具，框选成片里的硬字幕或标签，预览修复结果后下载，适合需要复用旧素材但已经没有原始工程的编辑者</p>
-    <div class="card-tags"><span data-i18n-cat="音视频">音视频</span></div>
-    <div class="card-footer"><span class="maker">RemoveText.video 团队</span><span class="card-links"><a class="detail" href="/p/removetext-video.html">详情</a><a class="visit" href="https://removetext.video/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="removetext-video">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/vps.html">VPS 站</a></h2>
-    <p>买 VPS 前先查官网价——搬瓦工、CloudCone、Hostinger 等热门套餐价格逐条核对并标注核对日期与出处，不跑分不吹捧，每款写明不适合谁</p>
-    <div class="card-tags"></div>
-    <div class="card-footer"><span class="maker">Foreveryoung1010</span><span class="card-links"><a class="detail" href="/p/vps.html">详情</a><a class="visit" href="https://vpszhan.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="vps">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/citepeel.html">CitePeel</a></h2>
-    <p>AI 搜索可见性体检与 50 站实测拆解库，粘贴网址 2 秒检测无 JS 价格盲区、10 类 AI 爬虫权限、/llms.txt 规范与 AI-404 死链，免登录开放 PostHog 与 Peec AI 完整 6 维图表拆解报告，另提供免配第三方 API Key 的远程 MCP</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="开发工具">开发工具</span></div>
-    <div class="card-footer"><span class="maker">Yuchuan</span><span class="card-links"><a class="detail" href="/p/citepeel.html">详情</a><a class="visit" href="https://citepeel.com/?utm_source=github&amp;utm_medium=1c7_indie&amp;utm_campaign=citepeel_v3" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="citepeel">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/censeroot.html">根策 CenseRoot 出海算账工具箱</a></h2>
-    <p>为一人公司与独立开发者打造的 6 个免登录纯前端跨境算账工具，可测算美国 Wyoming/Delaware LLC 三年成本、Stripe/Paddle/Wise 实收净利（含 Lemon Squeezy 2027 停服提示）、Steam/App Store 抽成与 W-8BEN 预扣税、美元回流汇损及海外 AI 付款排查，支持 URL 参数回填与一键导出 1200×675 PNG 算账卡片，核心零依赖 ESM 计算引擎 MIT 开源免费 - English</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="开发工具">开发工具</span><span data-i18n-cat="游戏娱乐">游戏娱乐</span></div>
-    <div class="card-footer"><span class="maker">easoninb402</span><span class="card-links"><a class="detail" href="/p/censeroot.html">详情</a><a class="visit" href="https://censeroot.com/zh/tools/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="censeroot">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/editimagetext.html">EditImageText</a></h2>
-    <p>在线改掉截图、海报、菜单、商品图里的文字，保留原字体、光影与宽高比；Google 登录送 2 个免费积分，之后按需购买一次性积分包，无订阅</p>
-    <div class="card-tags"><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">Wujie Li</span><span class="card-links"><a class="detail" href="/p/editimagetext.html">详情</a><a class="visit" href="https://editimagetext.org" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="editimagetext">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/lidless.html">Lidless</a></h2>
-    <p>Windows 笔记本熄屏挂机小工具，真正关掉内屏背光（不是把亮度调到 0），电脑仍全速运行，整夜跑 AI 推理、编译、渲染不中断；按任意键秒亮且不锁屏，MIT 开源免费</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="文档办公">文档办公</span><span data-i18n-cat="开发工具">开发工具</span></div>
-    <div class="card-footer"><span class="maker">Yang-YTY123</span><span class="card-links"><a class="detail" href="/p/lidless.html">详情</a><a class="visit" href="https://yang-yty123.github.io/screen-off-keep-awake/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="lidless">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/everygen-ai-ad1762.html">EveryGen AI</a></h2>
-    <p>AI 视频、图像与音频创作平台，聚合 Seedance 2.5、Veo 3.1、Kling 4.0、Wan 3、Nano Banana 2、GPT Image 2.6 等模型，内置对话式多镜头工作室、可一键导出 300 DPI 亚马逊 KDP 印刷 PDF 的 AI 涂色书工作室与儿童绘本动画工作室，另提供十余款免注册本地运行的音视频小工具与开源官方 MCP Server，注册即送 12 体验积分</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="音视频">音视频</span></div>
-    <div class="card-footer"><span class="maker">bytevirts</span><span class="card-links"><a class="detail" href="/p/everygen-ai-ad1762.html">详情</a><a class="visit" href="https://everygen-ai.com" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="everygen-ai-ad1762">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/civika.html">Civika</a></h2>
-    <p>面向奇幻小说作者与跑团 DM 的免费在线矢量奇幻地图生成器，按地形与气候雨影规则生成大陆，支持直接点击编辑地名、18 种地图印章、DM/玩家双视图，以及真矢量 SVG 与高分辨率 PNG/JPG 导出，纯浏览器运行免注册</p>
-    <div class="card-tags"><span data-i18n-cat="浏览器扩展">浏览器扩展</span><span data-i18n-cat="生活服务">生活服务</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">Jalor Shang</span><span class="card-links"><a class="detail" href="/p/civika.html">详情</a><a class="visit" href="https://civika.io/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="civika">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/audio-studio-ai.html">Audio Studio AI</a></h2>
-    <p>网页音频工具，可保留原声为英语或中文视频配成 28 种语言并导出双语字幕，也能分离背景音乐、更换人声、为无声视频配音效或从文字生成音频。新账号赠送 25 积分，后续可一次性购买积分，无需订阅</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="音视频">音视频</span><span data-i18n-cat="教育学习">教育学习</span></div>
-    <div class="card-footer"><span class="maker">Alex Reed</span><span class="card-links"><a class="detail" href="/p/audio-studio-ai.html">详情</a><a class="visit" href="https://audiostudioai.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="audio-studio-ai">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">程序员版</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/topxai.html">TopxAI</a></h2>
-    <p>用一个 API Key 调用 TopxAI 的文本、图片、视频和决策模型（文本有 topx-pip、topx-arc、topx-orb）；文本模型兼容 OpenAI Chat Completions 和 Anthropic Messages 两种格式，Claude Code、Codex CLI、Cursor 等工具改 base URL 和 key 即可使用；每个模型一个固定美元价格，从预付余额或月度套餐扣费，不保存请求和回复内容</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="音视频">音视频</span></div>
-    <div class="card-footer"><span class="maker">TopxAI 团队</span><span class="card-links"><a class="detail" href="/p/topxai.html">详情</a><a class="visit" href="https://api.topxai.xyz" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="topxai">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">程序员版</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/cn-notice-radar.html">CN-Notice-Radar</a></h2>
-    <p>中文生态双轨公告穿透雷达引擎，自动穿透官网列表/RSS → GBK/UTF-8 详情页 → 公开微信公众号推文 → 3× 放大纯图榜单 OCR，内置首跑基线静默防轰炸、飞书/钉钉/企微/SMTP 推送与零外网离线行为质检门禁，MIT 开源</p>
-    <div class="card-tags"><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">lyrics0097</span><span class="card-links"><a class="detail" href="/p/cn-notice-radar.html">详情</a><a class="visit" href="https://github.com/lyrics0097/cn-notice-radar" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="cn-notice-radar">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">程序员版</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/token.html">Token 用量口径核对台</a></h2>
-    <p>在浏览器里把 OpenAI Responses、Chat Completions 与 Anthropic Messages 的原生用量 JSON 拆成普通输入、缓存读、缓存写和输出四项，提示缺字段并导出统一 JSON；免登录、不用提供 API Key，另有断网可用的离线包与合成样例，MIT 开源</p>
-    <div class="card-tags"><span data-i18n-cat="开发工具">开发工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">m8500321</span><span class="card-links"><a class="detail" href="/p/token.html">详情</a><a class="visit" href="https://claudeu.com/tools/usage-normalizer/?from=indie-programmer" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="token">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">独立游戏</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/flanktactics.html">FlankTactics</a></h2>
-    <p>免费免安装网页版 Stratego 暗棋对战与单人 Signal Run 战术小游戏（含双人好友房、规则与开局布阵指南）</p>
-    <div class="card-tags"><span data-i18n-cat="游戏娱乐">游戏娱乐</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">Titanicccc</span><span class="card-links"><a class="detail" href="/p/flanktactics.html">详情</a><a class="visit" href="https://flanktactics.com/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="flanktactics">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">独立游戏</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/catplay.html">Catplay · 摸摸自家猫</a></h2>
-    <p>网页摸猫小游戏，选一张自家猫的照片，标出它最喜欢被挠的位置，用手指或鼠标轻抚就会冒出爱心，还可以打开呼噜声。照片只留在当前标签页</p>
-    <div class="card-tags"><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="游戏娱乐">游戏娱乐</span></div>
-    <div class="card-footer"><span class="maker">shancha</span><span class="card-links"><a class="detail" href="/p/catplay.html">详情</a><a class="visit" href="https://catplay.games/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="catplay">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-07</time></div>
-    <h2><a href="/p/excel-b672b1.html">Excel 双表核对</a></h2>
-    <p>给小店核对订单导出表与平台结算 CSV 的双表比对工具：粘贴含表头的两张表，选同一类编号列和金额列，按原字符匹配并保留前导零，标出缺项、重复编号与金额差，结果保留原表行号并可导出差异 CSV；每表最多 500 行，打开页面可直接加载合成样例，也提供离线 HTML 版。数据在本机浏览器处理、不上传，工具免费免登录；页面另有可选的 49 元双表代办，交付可编辑 XLSX，开工前邮件确认范围。作品使用 Codex 协助开发与测试</p>
-    <div class="card-tags"><span data-i18n-cat="文档办公">文档办公</span><span data-i18n-cat="效率工具">效率工具</span></div>
-    <div class="card-footer"><span class="maker">Noone Studio</span><span class="card-links"><a class="detail" href="/p/excel-b672b1.html">详情</a><a class="visit" href="https://htmlpad.org/noone-excel-compare/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="excel-b672b1">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-06</time></div>
-    <h2><a href="/p/xyutil.html">XYUtil 在线工具箱</a></h2>
-    <p>550+ 纯浏览器本地运行的免费实用工具网站，涵盖图片裁剪压缩与格式转换、大屏倒计时、个税与金融计算、人民币大写、二维码识别、文本排版与 AI Prompt 辅助等 14 大分类，免注册、零数据上传、打开即用</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="图片工具">图片工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span></div>
-    <div class="card-footer"><span class="maker">TangGee</span><span class="card-links"><a class="detail" href="/p/xyutil.html">详情</a><a class="visit" href="https://www.xyutil.com/zh/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="xyutil">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-06</time></div>
-    <h2><a href="/p/ai-agent.html">AI Agent 图解指南</a></h2>
-    <p>免费免登录的交互式 AI Agent 入门可视化教程，10 个图解章节 + 2 个扩展专题，内置可动手点击的上下文窗口压缩与 Agent 执行循环演示，通俗拆解提示缓存、Tool Calling、MCP、Skills 与多 Agent 协作机制</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="浏览器扩展">浏览器扩展</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">TangGee</span><span class="card-links"><a class="detail" href="/p/ai-agent.html">详情</a><a class="visit" href="https://www.xyutil.com/ai-agent-guide/zh/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="ai-agent">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-06</time></div>
-    <h2><a href="/p/obsidian-theater.html">指尖剧场 Obsidian Theater</a></h2>
-    <p>纯原生 Android 暗黑液态玻璃 AI 互动小说与角色卡阅读器，免折腾 Termux 或网页套壳，支持导入 SillyTavern V2/V3 角色卡与原生本地世界书，内置 OpenAI/Anthropic/Gemini 三协议 BYOK 预设，全本地离线 Room 存储 + Keystore 加密金库，无账号零追踪、GPL-3.0 开源免费（Android 10+，约 10.7 MB）</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="教育学习">教育学习</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">yet1111</span><span class="card-links"><a class="detail" href="/p/obsidian-theater.html">详情</a><a class="visit" href="https://github.com/yet1111/obsidian-theater/releases/latest" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="obsidian-theater">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-06</time></div>
-    <h2><a href="/p/zyyao.html">zyyao 人体经络穴位数字化图谱</a></h2>
-    <p>人体经络穴位在线学习工具，支持按穴位名、拼音、国际编码或经络名称搜索，可在正面、背面、侧面和局部视图间切换并进入穴位详情页</p>
-    <div class="card-tags"><span data-i18n-cat="教育学习">教育学习</span></div>
-    <div class="card-footer"><span class="maker">zyyao｜中医药知识库</span><span class="card-links"><a class="detail" href="/p/zyyao.html">详情</a><a class="visit" href="https://www.zyyao.cn/acupoint-map/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="zyyao">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-06</time></div>
-    <h2><a href="/p/project-311cea.html">千灯专注</a></h2>
-    <p>不开摄像头、不能聊天的 3D 线上阅览室（微信小程序，微信里搜「千灯专注」）。坐下选 25/50/100 分钟就亮一盏灯，每盏灯都是一个此刻真实在学习的人；手机立在桌上 20 秒不碰变成时钟，可设考研/四六级/期末倒计时；免费、无广告、不用登录</p>
-    <div class="card-tags"><span data-i18n-cat="效率工具">效率工具</span><span data-i18n-cat="教育学习">教育学习</span><span data-i18n-cat="社交社区">社交社区</span></div>
-    <div class="card-footer"><span class="maker">Tyler</span><span class="card-links"><a class="detail" href="/p/project-311cea.html">详情</a><a class="visit" href="https://zhuanlan.zhihu.com/p/2111909510910682318" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-311cea">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-06</time></div>
-    <h2><a href="/p/project-b816a8.html">命格宇宙</a></h2>
-    <p>命理排盘网站，八字、紫微斗数、七政四余排盘免费免注册，看大运流年与两人合盘，可起六爻、梅花、奇门、大六壬等课，命理百科逐条引用古籍原文，中英日韩四语；会员与命书付费，另有给 AI 助手用的 MCP 服务器</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="开发工具">开发工具</span><span data-i18n-cat="免费工具">免费工具</span></div>
-    <div class="card-footer"><span class="maker">命格宇宙团队</span><span class="card-links"><a class="detail" href="/p/project-b816a8.html">详情</a><a class="visit" href="https://mingge.org" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="project-b816a8">去看看 ↗</a></span></div>
-  </article>
-    <article class="project-card" style="animation-delay:264ms">
-    <div class="card-top"><span class="edition-badge">大众产品</span><time class="card-date">2026-12-06</time></div>
-    <h2><a href="/p/pii-shield.html">脱敏盾 PII Shield</a></h2>
-    <p>AI 对话与文档纯本地脱敏还原工具，纯单文件零联网运行（Network = 0），发给 DeepSeek/ChatGPT/Claude 前一键替换身份证（ISO 7064 校验）、银行卡（Luhn 校验）、手机号、企业税号与 API 密钥，AI 回复后一键还原真实信息，支持自定义词库与 .txt/.md/.csv/.json/.log 拖拽处理，MIT 开源免费免登录</p>
-    <div class="card-tags"><span data-i18n-cat="AI 工具">AI 工具</span><span data-i18n-cat="文档办公">文档办公</span><span data-i18n-cat="开发工具">开发工具</span></div>
-    <div class="card-footer"><span class="maker">林深</span><span class="card-links"><a class="detail" href="/p/pii-shield.html">详情</a><a class="visit" href="https://zidliu11-ops.github.io/pii-shield/" target="_blank" rel="noreferrer" data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="pii-shield">去看看 ↗</a></span></div>
-  </article>
-    <!--SSG_PROJECTS_END--></div>
-        <div id="emptyState" class="empty-state" hidden>
-          <span>空</span>
-          <h2 data-i18n="resultsEmptyTitle">没找到相符的作品</h2>
-          <p data-i18n="resultsEmptyDesc">换个关键词，或者减少筛选条件试试。</p>
-          <button type="button" id="emptyReset" data-i18n="resultsEmptyAction">查看全部作品</button>
-        </div>
-        <button id="loadMore" class="load-more" type="button" hidden>
-          <span data-i18n="resultsLoadMore">再翻一页</span> <span>↓</span>
-        </button>
+    <section class="discover-friends" id="friends" aria-labelledby="friendsTitle">
+      <div class="section-heading">
+        <div><h2 id="friendsTitle" data-i18n="discoverFriends">友情专区</h2><p data-i18n="discoverFriendsDesc">看看其他独立开发者维护的网站。</p></div>
+      </div>
+      <div class="friends-list">
+        <a class="friend" href="https://zm94.com/" hreflang="zh-CN" target="_blank" rel="noopener"><span class="friend-glyph" aria-hidden="true">◇</span><span class="friend-body"><strong data-i18n="discoverFriendName">造梦橱窗</strong><small data-i18n="discoverFriendDesc">独立开发者作品收录榜，免费投稿。</small></span><span class="friend-go" aria-hidden="true">↗</span></a>
+        <a class="friends-apply" href="mailto:kolbyzhu5@gmail.com?subject=Indie%20Maker%20Link%20Exchange" data-i18n="discoverFriendsApply">申请友链</a>
       </div>
     </section>
   </main>
 
   <footer class="imd-footer">
-    <p class="footer-brand"><a href="/" data-i18n="footerBrand">AI 独立制造所</a><span data-i18n="footerTagline">让认真做出来的东西被看见</span></p>
-    <nav class="footer-navigation" data-i18n-attr="aria-label" data-i18n="a11yFooterLinks" aria-label="页脚导航">
-      <a href="/about.html" data-i18n="aboutLink">关于本站</a>
-      <a href="/about.html#friends" data-i18n="footerFriends">友好链接</a>
-      <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a>
-      <a href="/contact.html" data-i18n="footerContact">联系与反馈</a>
-      <a href="/en/" hreflang="en" lang="en">English</a>
-      <a class="footer-support-link" href="/about.html#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span data-i18n="footerSupport">支持本站</span></a>
-    </nav>
+    <div class="footrow">
+      <p class="footer-brand"><a href="/" data-i18n="footerBrand">AI 独立制造所</a><span data-i18n="footerTagline">让认真做出来的东西被看见</span></p>
+      <nav class="footer-navigation" data-i18n-attr="aria-label" data-i18n="a11yFooterLinks" aria-label="页脚导航">
+        <a href="/about.html" data-i18n="aboutLink">关于本站</a>
+        <a href="/submit.html" data-i18n="footerSubmit">免费收录</a>
+        <a href="#friends" data-i18n="discoverFriends">友情专区</a>
+        <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a>
+        <a href="/contact.html" data-i18n="footerContact">联系与反馈</a>
+        <a href="/en/" hreflang="en" lang="en">English</a>
+        <a class="footer-support-link" href="/about.html#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span data-i18n="footerSupport">支持本站</span></a>
+      </nav>
+    </div>
     <nav class="footer-cats" data-i18n-attr="aria-label" data-i18n="a11yFooterCats" aria-label="按分类浏览">
       <span data-i18n="footerCatsLabel">分类</span><a href="/c/ai-tools.html" data-i18n-cat="AI 工具">AI 工具</a><a href="/c/dev-tools.html" data-i18n-cat="开发工具">开发工具</a><a href="/c/image-tools.html" data-i18n-cat="图片工具">图片工具</a><a href="/c/free-tools.html" data-i18n-cat="免费工具">免费工具</a><a href="/c/audio-video.html" data-i18n-cat="音视频">音视频</a><a href="/c/productivity.html" data-i18n-cat="效率工具">效率工具</a><a href="/c/browser-extensions.html" data-i18n-cat="浏览器扩展">浏览器扩展</a><a href="/c/docs-office.html" data-i18n-cat="文档办公">文档办公</a><a href="/c/games.html" data-i18n-cat="游戏娱乐">游戏娱乐</a><a href="/c/education.html" data-i18n-cat="教育学习">教育学习</a><a href="/c/social.html" data-i18n-cat="社交社区">社交社区</a><a href="/c/lifestyle.html" data-i18n-cat="生活服务">生活服务</a>
     </nav>
   </footer>
+
   <script src="i18n.js" type="module"></script>
   <script src="app.js" type="module"></script>
 </body>

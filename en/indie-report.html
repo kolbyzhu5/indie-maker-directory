@@ -22,10 +22,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What share of indie developer & OPC products are still maintained?","acceptedAnswer":{"@type":"Answer","text":"Across the whole database, roughly {onlinePct}% of products are still live and {inactivePct}% are no longer maintained. The figure moves with age: products first listed in the current year are almost all still active, while older cohorts have naturally lost more of their number."}},{"@type":"Question","name":"Why do older products stop being maintained?","acceptedAnswer":{"@type":"Answer","text":"The same reasons anywhere: the developer moved on, the project merged into something else, the market didn't materialise, or it was a learning project that served its purpose. A non-maintained product isn't a failure — many were deliberately finished rather than abandoned."}},{"@type":"Question","name":"Where does this data come from?","acceptedAnswer":{"@type":"Answer","text":"The open-source repository chinese-independent-developer, which indie developers and OPCs worldwide submit their work to. Our directory syncs it daily. We count only what appears there — we don't scrape stores or estimate market size."}},{"@type":"Question","name":"Can I reuse this report or its numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes, with attribution. Citing 'AI Indie Maker (indiemaker.cn) — indie developer & OPC survival report' and linking back is enough. The underlying data is open source."}},{"@type":"Question","name":"How current is this data?","acceptedAnswer":{"@type":"Answer","text":"The dataset is re-synced daily, and the counts on this page are regenerated on every build, so they reflect the latest sync rather than a frozen snapshot."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AI Indie Maker","alternateName":"AI 独立制造所 · Indie Maker","url":"https://indiemaker.cn/en/","logo":"https://indiemaker.cn/favicon.svg","description":"A directory of AI tools, websites, apps and games built by indie developers and OPCs worldwide. Synced daily from an open-source repository, organised by category and use case. We don't build, host or resell any of the products listed — entirely free, no paid ranking.","sameAs":["https://github.com/kolbyzhu5/indie-maker-directory","https://github.com/1c7/chinese-independent-developer"]}</script>
@@ -53,12 +50,9 @@
            ——英文品牌名必须短，否则在 390px 下会文本溢出（实测踩过）。 -->
       <span><strong>Indie Maker</strong><small>AI Indie Maker · indie developer & OPC directory</small></span>
     </a>
-    <nav class="top-nav" aria-label="Main navigation">
-      <a href="/en/">Directory</a>
-      <a href="/en/best-ai-tools.html">AI Tools</a>
-      <a href="/en/local-first.html">Local-first tools</a>
-      <a href="https://indiemaker.cn/indie-report.html" hreflang="zh-CN" lang="zh-CN">中文</a>
-    </nav>
+    <nav class="top-nav" aria-label="Main navigation"><a href="/en/c/" data-i18n="navCategories">Categories</a><a href="/en/best/" data-i18n="navRankings">Rankings</a><a href="/en/topic/pdf.html" data-i18n="navTopics">Topics</a><a href="/en/weekly.html" data-i18n="navWeekly">Weekly</a><a href="/github/" data-i18n="navGithub">Open source</a></nav>
+    <div class="utility"><a class="nav-cta" href="/submit.html?lang=en" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="Submit your product for free"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">Get listed</span><span class="nav-cta-short" data-i18n="navSubmitShort">Submit</span></a><a class="detail-lang" href="https://indiemaker.cn/indie-report.html" hreflang="zh-CN" lang="zh-CN">中文</a></div>
+  <nav class="nav-strip" aria-label="Section navigation"><a href="/en/c/" data-i18n="navCategories">Categories</a><a href="/en/best/" data-i18n="navRankings">Rankings</a><a href="/en/topic/pdf.html" data-i18n="navTopics">Topics</a><a href="/en/weekly.html" data-i18n="navWeekly">Weekly</a><a href="/github/" data-i18n="navGithub">Open source</a><a class="nav-cta nav-cta-strip" href="/submit.html?lang=en" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="Submit your product for free"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">Get listed</span><span class="nav-cta-short" data-i18n="navSubmitShort">Submit</span></a></nav>
   </header>
   <main class="detail-main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Directory</a><span class="sep">›</span><span class="current">Data report</span></nav>

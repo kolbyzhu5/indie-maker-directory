@@ -21,9 +21,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI 独立制造所是什么？","acceptedAnswer":{"@type":"Answer","text":"一个收录全网独立开发者及OPC创造的 AI 工具、网站、应用与游戏的目录站（不是工具站）。我们把散落在 GitHub README 里的作品，整理成真正好逛、好搜、好发现的目录。本站只做索引与导航：不开发、不托管、不代理任何产品，全站免费、无会员、无竞价排名。"}},{"@type":"Question","name":"数据从哪里来？","acceptedAnswer":{"@type":"Answer","text":"每日自动从开源仓库 chinese-independent-developer 同步，产品名称、介绍、开发者与状态均以原仓库为准，不虚构、不篡改。"}},{"@type":"Question","name":"如何提交我的产品？","acceptedAnswer":{"@type":"Answer","text":"向数据源仓库 chinese-independent-developer 提交 Pull Request，下一次同步时就会收录。也可以点击首页底部的「反馈建议」联系我手工收录。"}},{"@type":"Question","name":"有竞价排名吗？","acceptedAnswer":{"@type":"Answer","text":"没有。这里是纯收录目录，没有任何付费排序或广告位——只有创造本身。"}},{"@type":"Question","name":"本站提供这些工具吗？收费吗？","acceptedAnswer":{"@type":"Answer","text":"不提供，也不收费。AI 独立制造所是一个目录站，只做索引与导航：不开发、不托管、不代理任何产品，点进去都会跳到产品自己的官网。全站免费，没有会员、没有订阅、没有付费功能，也没有任何需要在本站付款的环节。"}},{"@type":"Question","name":"为什么有些产品描述里提到「会员」「付费」「高级功能」？","acceptedAnswer":{"@type":"Answer","text":"那是该产品自己的商业模式，与本站无关。产品名称与描述由上游开源仓库提供，本站原样同步（仅清理 Markdown 语法），不做改写。所以会看到某个产品写「会员可无限下载」或「按量付费」——那是那个产品的收费方式，不是本站的。本站自身完全免费。"}},{"@type":"Question","name":"本站还有其他名字吗（比如「独立创客圈」）？","acceptedAnswer":{"@type":"Answer","text":"没有。本站只有一个名字：AI 独立制造所（英文名 Indie Maker），域名 indiemaker.cn。本站不是创客社区、不做 SaaS 模板、不提供建站服务、也没有自己的 AI 工具产品，只收录独立开发者已公开的作品。若在别处看到用其他名字或定位描述本站，均属不准确转述。"}}]}</script>
@@ -80,7 +77,9 @@
       <span class="brand-seal">独立</span>
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
-    <nav class="top-nav" aria-label="主要导航"><a href="/#directory" data-i18n="navBrowse">逛产品</a><a href="/best-ai-tools.html" data-i18n="navBestAI">AI 工具精选</a><a href="/best-indie-games.html" data-i18n="navBestGames">独立游戏精选</a></nav>
+    <nav class="top-nav" aria-label="主要导航"><a href="/c/" data-i18n="navCategories">分类</a><a href="/best/" data-i18n="navRankings">榜单</a><a href="/topic/pdf.html" data-i18n="navTopics">专题</a><a href="/weekly.html" data-i18n="navWeekly">周报</a><a href="/github/" data-i18n="navGithub">开源</a></nav>
+    <div class="utility"><a class="nav-cta" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a><a class="detail-lang" href="/en/" hreflang="en" lang="en">EN</a></div>
+  <nav class="nav-strip" aria-label="栏目导航"><a href="/c/" data-i18n="navCategories">分类</a><a href="/best/" data-i18n="navRankings">榜单</a><a href="/topic/pdf.html" data-i18n="navTopics">专题</a><a href="/weekly.html" data-i18n="navWeekly">周报</a><a href="/github/" data-i18n="navGithub">开源</a><a class="nav-cta nav-cta-strip" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a></nav>
   </header>
   <main class="detail-main">
     <nav class="breadcrumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current" data-i18n="aboutBreadcrumb">关于</span></nav>
@@ -121,7 +120,8 @@
     </section>
     <section class="support-note" id="support" aria-labelledby="supportTitle">
       <h2 id="supportTitle">支持本站</h2>
-      <p>AI 独立制造所免费开放、无广告、无会员、无竞价排名。它不产生收入，但需要持续投入 —— 服务器、域名、站点优化与日常维护，每一项都在消耗成本。如果这个站帮到了你，欢迎自愿赞助，让这件事更长久地做下去。赞助完全自愿，不影响你使用任何功能。</p>
+      <p>AI 独立制造所免费开放，无会员、无竞价排名。首页好物推荐与目录收录和搜索排序分开；如果某个推荐使用联盟链接，我们会在入口旁标明，符合条件的购买可能为本站带来佣金。</p>
+      <p>服务器、域名和日常维护都有成本。如果这个站帮到了你，欢迎自愿赞助。是否赞助不影响任何功能。</p>
       <div class="support-cards">
         <div class="support-card support-card--primary">
           <div class="support-card-head">
@@ -150,11 +150,8 @@
       <p class="support-contact">想支持，或只是想反馈？欢迎邮件联系：<a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a></p>
     </section>
     <section class="friends-note" id="friends" aria-labelledby="friendsTitle">
-      <h2 id="friendsTitle">友好链接</h2>
-      <p>同为独立开发者维护的站点，互相推荐，让认真做出来的东西被更多人看见。交换友链欢迎邮件联系。</p>
-      <ul class="friend-list">
-        <li><a class="friend-link" href="https://zm94.com/" target="_blank" rel="noopener"><span class="friend-name">造梦橱窗</span><span class="friend-desc">独立开发者作品收录榜 · 免费投稿</span></a></li>
-      </ul>
+      <h2 id="friendsTitle">友情专区</h2>
+      <p>友链已移至首页底部。<a href="/#friends">查看首页友情专区</a></p>
     </section>
     <section class="faq-list">
       <h2 class="faq-title" data-i18n="faqTitle">常见问题</h2>
@@ -191,7 +188,7 @@
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
-    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a></p>
+    <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
     <nav class="footer-cats" data-i18n-attr="aria-label" data-i18n="a11yFooterCats" aria-label="按分类浏览">
       <span data-i18n="footerCatsLabel">分类</span><a href="/c/ai-tools.html" data-i18n-cat="AI 工具">AI 工具</a><a href="/c/free-tools.html" data-i18n-cat="免费工具">免费工具</a><a href="/c/dev-tools.html" data-i18n-cat="开发工具">开发工具</a><a href="/c/image-tools.html" data-i18n-cat="图片工具">图片工具</a><a href="/c/audio-video.html" data-i18n-cat="音视频">音视频</a><a href="/c/productivity.html" data-i18n-cat="效率工具">效率工具</a><a href="/c/browser-extensions.html" data-i18n-cat="浏览器扩展">浏览器扩展</a><a href="/c/docs-office.html" data-i18n-cat="文档办公">文档办公</a><a href="/c/games.html" data-i18n-cat="游戏娱乐">游戏娱乐</a><a href="/c/education.html" data-i18n-cat="教育学习">教育学习</a><a href="/c/social.html" data-i18n-cat="社交社区">社交社区</a><a href="/c/lifestyle.html" data-i18n-cat="生活服务">生活服务</a>
     </nav>

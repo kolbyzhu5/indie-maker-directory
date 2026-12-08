@@ -11,6 +11,54 @@
   --card: rgba(255, 253, 247, .74);
   --serif: "Noto Serif SC", "Songti SC", serif;
   --display: "Ma Shan Zheng", "Noto Serif SC", serif;
+
+  /* ══════════════════════════════════════════════════════════════════
+     indiemaker.cn 设计系统 token（唯一来源，全站加载 styles.css）
+     冷绿体系页面由 detail.css / discover.css 覆盖 --paper/--ink 等老变量，
+     --imd-* 前缀不参与覆盖，保证跨页面语义一致。新增组件一律只用 token。
+     ══════════════════════════════════════════════════════════════════ */
+  /* 容器：按页面角色分三档，不是所有页面同一个宽度 */
+  --imd-shell: 1200px;   /* 首页 / 导航 / 表单 */
+  --imd-hub: 1160px;     /* 聚合与列表页 */
+  --imd-read: 880px;     /* 长文阅读页 */
+
+  /* 字号：标题三档 + 正文三档 */
+  --imd-h1-hero: clamp(30px, 4vw, 78px);
+  --imd-h1-hub: 52px;
+  --imd-h1-page: 46px;
+  --imd-text-lg: 15px;
+  --imd-text-base: 13.5px;
+  --imd-text-sm: 12px;
+  --imd-font-display: "Avenir Next", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --imd-font-num: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* 文字层级：text-3 为通过 WCAG AA(4.5:1) 的最浅可用文字色 */
+  --imd-text-1: #152824;  /* 12.85:1 */
+  --imd-text-2: #4a6158;  /*  6.68:1 */
+  --imd-text-3: #5d7267;  /*  5.16:1 */
+  --imd-faint: #93a89b;   /*  2.53:1 —— 仅装饰/分隔符，禁止承载信息 */
+  --imd-action: #145747;  /*  8.45:1 */
+  --imd-fir: #103832;
+  --imd-mint: #dbf0ab;
+  --imd-pale: #e9f2eb;
+  --imd-line: #dce5df;
+  --imd-rule: #e2eae4;
+  --imd-focus: #145747;
+
+  /* 间距：4px 基准 */
+  --imd-sp-1: 4px;  --imd-sp-2: 8px;   --imd-sp-3: 12px; --imd-sp-4: 16px;
+  --imd-sp-6: 24px; --imd-sp-8: 32px;  --imd-sp-12: 48px; --imd-sp-16: 64px;
+
+  /* 圆角：五档，取代历史上 14/15 种散值 */
+  --imd-r-xs: 2px; --imd-r-sm: 6px; --imd-r-md: 10px;
+  --imd-r-lg: 14px; --imd-r-xl: 18px; --imd-r-pill: 999px;
+
+  /* 阴影与过渡 */
+  --imd-shadow-sm: 0 1px 2px rgba(16, 56, 50, .04);
+  --imd-shadow-card: 0 1px 2px rgba(16, 56, 50, .03), 0 18px 48px -28px rgba(16, 56, 50, .20);
+  --imd-shadow-lift: 0 10px 26px -18px rgba(16, 56, 50, .35);
+  --imd-t-fast: 150ms ease;
+  --imd-t-normal: 300ms ease;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

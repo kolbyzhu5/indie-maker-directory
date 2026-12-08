@@ -1,0 +1,122 @@
+/* submit.css — 自助收录表单页专用；只在 submit.html 加载，不污染 detail.css */
+
+.submit-main { max-width: var(--imd-shell); }
+/* 侧栏 320px：步骤要同时放「文字 + 时效」，300px 会把中文挤到断行 */
+.submit-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+.submit-lead { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.8; max-width: 640px; }
+.submit-main h1 { font-size: clamp(30px, 3.4vw, var(--imd-h1-page)); line-height: 1.25; letter-spacing: -.04em; margin: 0 0 10px; font-weight: 800; }
+
+.submit-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 32px; box-shadow: var(--soft-shadow);
+}
+.sf-field { display: block; margin-bottom: 20px; }
+.sf-label { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.sf-label .sf-opt { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.sf-input, .sf-textarea {
+  display: block; width: 100%; box-sizing: border-box;
+  background: #f6f8f6; border: 1px solid var(--line); border-radius: 9px;
+  padding: 11px 14px; font: 400 14px/1.6 var(--serif); color: var(--ink);
+  transition: border-color .15s ease, background .15s ease;
+}
+.sf-input { height: 44px; }
+.sf-textarea { min-height: 82px; resize: vertical; }
+.sf-input::placeholder, .sf-textarea::placeholder { color: #93a89b; }
+.sf-input:focus, .sf-textarea:focus {
+  outline: none; border-color: #145747; background: #fff; box-shadow: 0 0 0 3px rgba(20, 87, 71, .1);
+}
+.sf-input[aria-invalid="true"], .sf-textarea[aria-invalid="true"] { border-color: #a2483d; }
+.sf-hint { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* 分类 chip：真 checkbox + label，键盘与读屏都可用 */
+.sf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sf-chip { position: relative; cursor: pointer; }
+.sf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sf-chip span {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.sf-chip:hover span { border-color: #b6cdbe; }
+.sf-chip input:checked + span { background: var(--mint); border-color: var(--mint); color: #103832; }
+.sf-chip input:focus-visible + span { outline: 2px solid #145747; outline-offset: 2px; }
+
+.sf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.sf-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+.sf-submit {
+  min-height: 48px; padding: 0 24px; border: 0; border-radius: 9px;
+  background: #145747; color: #fff; font: 700 15px/1 var(--serif); cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.sf-submit:hover:not(:disabled) { background: #0e4537; transform: translateY(-1px); }
+.sf-submit:focus-visible { outline: 2px solid #145747; outline-offset: 3px; }
+.sf-submit:disabled { opacity: .55; cursor: not-allowed; }
+.sf-actions-note { font-size: 13px; color: var(--muted); }
+
+.sf-status {
+  margin: 0 0 20px; padding: 14px 16px; border-radius: 10px;
+  font-size: 13.5px; line-height: 1.7; border: 1px solid transparent;
+}
+.sf-status[hidden] { display: none; }
+.sf-status.is-info { background: var(--pale); border-color: #cfe0d5; color: #103832; }
+.sf-status.is-ok { background: var(--pale); border-color: #b6cdbe; color: #103832; }
+.sf-status.is-error { background: #fbeeec; border-color: #e6c4bf; color: #8a3b31; }
+.sf-status a { color: #145747; font-weight: 700; }
+
+/* 侧栏：沿用首页浅绿 sponsor 卡的语言 */
+.submit-side { display: flex; flex-direction: column; gap: 16px; }
+.sf-side-card { background: var(--pale); border-radius: 16px; padding: 24px; }
+.sf-side-card.is-plain { background: #fff; border: 1px solid var(--line); }
+.sf-side-card h2 { font-size: 16px; font-weight: 800; color: #103832; margin: 0 0 14px; }
+.sf-side-card p { font-size: 12.5px; line-height: 1.7; color: var(--muted); margin: 0; }
+.sf-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.sf-steps li { display: flex; align-items: center; gap: 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink); }
+.sf-step-n {
+  flex: none; width: 24px; height: 24px; border-radius: 12px; background: var(--mint);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: #103832;
+}
+
+/* 步骤时效：「要等多久」写在每一步上，而不是只留一句「请耐心等待」。
+   侧栏只有 300px，标签与文字同行会把中文挤断行，所以改成两行网格：
+   第一行文字、第二行时效标签，数字圆点跨两行居中。 */
+.sf-steps li {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 10px; row-gap: 4px; align-items: start;
+}
+.sf-step-n { grid-column: 1; grid-row: 1 / -1; align-self: center; margin: 0; }
+.sf-step-main { grid-column: 2; grid-row: 1; min-width: 0; }
+.sf-step-when {
+  grid-column: 2; grid-row: 2; justify-self: start;
+  font-style: normal; font-size: 11px; font-weight: 700;
+  letter-spacing: .01em; color: var(--imd-text-3, #5d7267);
+  padding: 2px 7px; border-radius: var(--imd-r-sm, 6px);
+  background: rgba(16, 56, 50, .055); white-space: nowrap;
+}
+.sf-steps-note {
+  margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(16, 56, 50, .12);
+  font-size: 12px; line-height: 1.7; color: var(--imd-text-3, #5d7267);
+}
+
+/* 「审核要多久」：正常 / 超时 / 未通过 三个分支都说清楚，用户才敢投 */
+.sf-timing { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 13px; }
+.sf-timing li { display: flex; flex-direction: column; gap: 3px; }
+.sf-timing b { font-size: 12.5px; font-weight: 700; color: #103832; line-height: 1.5; }
+.sf-timing span { font-size: 12px; line-height: 1.65; color: var(--imd-text-3, #5d7267); }
+.sf-side-foot { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+.sf-side-foot a { color: var(--imd-action, #145747); font-weight: 700; text-decoration: none; }
+.sf-side-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 980px) {
+  .submit-layout { grid-template-columns: minmax(0, 1fr); }
+  .submit-side { flex-direction: row; }
+  .sf-side-card { flex: 1; }
+}
+@media (max-width: 760px) {
+  .submit-card { padding: 22px 18px; border-radius: 16px; box-shadow: none; }
+  .submit-side { flex-direction: column; }
+  .sf-submit { flex: 1 1 100%; }
+  .sf-actions-note { width: 100%; }
+}

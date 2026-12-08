@@ -1,0 +1,24 @@
+[
+  {
+    "id": "pavo",
+    "enabled": true,
+    "locale": "zh",
+    "name": "Pavo",
+    "category": "影像创作",
+    "tasks": ["image-edit", "image-generate"],
+    "description": "生成、编辑图片和视频，适合需要制作视觉素材时使用。",
+    "officialUrl": "https://app.pavo-ai.cn/",
+    "affiliateUrl": null
+  },
+  {
+    "id": "panda-resume",
+    "enabled": true,
+    "locale": "zh",
+    "name": "熊猫简历",
+    "category": "求职工具",
+    "tasks": ["resume"],
+    "description": "制作和优化简历，也可以练习面试。",
+    "officialUrl": "https://www.pandaresume.cn/",
+    "affiliateUrl": null
+  }
+]

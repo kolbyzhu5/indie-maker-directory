@@ -15,7 +15,10 @@ on:
       - "*.zip"
   # ── 纯 GitHub 侧数据更新闭环（不依赖任何本机/外部定时器）──────────────────
   # 触发：8 条 cron 每 3 小时（UTC 1/4/7/10/13/16/19/22:13
-  #       = 北京 9/12/15/18/21/0/3/6:13），避开整点高峰。
+  #       = 北京 9/12/15/18/21/0/3/6:13），避开整点高峰；
+  #       再加 1 条周一 UTC 0:13 = 北京 08:13，作为开源专区周报的固定检查点。
+  #       专区流水线是 --mode=auto 自追赶，即使这条 cron 延迟/不触发，
+  #       后续任意一轮只要发现「本周周报还没出」就会自动补上。
   #       2026-12-06 整体平移 1 小时，让早上 9 点有一个固定检查点。
   #       GitHub 单条 schedule 实测会延迟数小时甚至整天不触发（12/1–12/5 触发时间
   #       飘到 23:51、18:46、14:25、07:41 UTC），故用多条 + 末尾 Catch-up 自追赶兜底。
@@ -31,6 +34,7 @@ on:
     - cron: "13 16 * * *"
     - cron: "13 19 * * *"
     - cron: "13 22 * * *"
+    - cron: "13 0 * * 1"   # 北京周一 08:13：开源热门周报固定检查点
   workflow_dispatch:
     inputs:
       catchupDepth:
@@ -87,11 +91,47 @@ jobs:
           node scripts/translate.mjs || echo "::warning::描述翻译部分失败，未翻译产品英文页 fallback 中文，下次 CI 会补"
           node scripts/translate-names.mjs || echo "::warning::产品名翻译部分失败，下次 CI 会补"
           node scripts/translate-makers.mjs || echo "::warning::作者名翻译部分失败，下次 CI 会补"
+      # ── 开源热门专区：完全由 GitHub Actions 自闭环，不依赖本机 WorkBuddy / 电脑开机 ──
+      # 数据源即 GitHub 自身（Trending 三榜 + REST + HN/GitHub Blog 线索），
+      # 更新节奏也由 GitHub 的 cron 驱动：8 条每 3 小时 + 周一条，另有末尾 Catch-up 自追赶。
+      # 独立步骤、不受 gate（上游产品目录指纹）限制，否则上游没变时专区永远不更新。
+      # 必须放在 Build 之前：build.mjs 要从更新后的 data/github-trending.json 生成 sitemap / llms，
+      # 并由 Build 末尾的 sync:dist 产出完整 dist/（专区有变更时会强制放行 Build，
+      # 否则在全新检出的 runner 上会拿一个缺 4071 个详情页的残缺 dist 去部署）。
+      # --mode=auto 只看「本周周报是否已存在」：缺就补一期（cron 延迟也会在下一轮补上），
+      # 否则做日更；已有的人工周报优先，机器汇总版会在下一轮被 safeHistory() 替换。
+      - name: GitHub open-source hub (auto daily + weekly catch-up)
+        id: ghhub
+        # 专区是增强层：采集/渲染万一失败，不能把主站当天的同步与部署一起拖垮。
+        continue-on-error: true
+        run: |
+          node scripts/github-hub/pipeline.mjs --mode=auto
+          # 专区有新数据（新周报 / 新日榜 / sitemap / llms）时，放行 Build 与后续 Commit / Deploy，
+          # 否则本周周报只会生成在临时 runner 里、随 job 结束一起消失。
+          if ! git diff --quiet -- data/github-trending.json sitemap.xml llms.txt; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build static site (SSG)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
-        run: node scripts/build.mjs --sync-dist
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
+        run: |
+          node scripts/build.mjs --sync-dist
+          # 跨页导航：栏目总览页 → 幂等推平 15k 页顶栏/面包屑 → 一致性门禁
+          # 三者和 build.mjs 共用 scripts/nav-items.mjs 单一定义源，避免两套顶栏分裂。
+          npm run nav:pages
+          npm run align
+          npm run check:nav
+          # 幂等兜底：build 的 dist 同步段是「先 rm 再 copyDir」，一旦中断会留下残缺快照
+          # （曾只剩 1922/4071 个详情页、dist/c 整个消失）。这里按哈希再镜像一次并做数量门禁，
+          # 防止残缺 dist 被后续 Deploy 步骤发布上线。
+          npm run sync:dist
+          test "$(find p -name '*.html' | wc -l)" = "$(find dist/p -name '*.html' | wc -l)"
+          test "$(find c -name '*.html' | wc -l)" = "$(find dist/c -name '*.html' | wc -l)"
+          test "$(find best -name '*.html' | wc -l)" = "$(find dist/best -name '*.html' | wc -l)"
+          test "$(find github -name '*.html' | wc -l)" = "$(find dist/github -name '*.html' | wc -l)"
       - name: Commit updated data and site
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -119,7 +159,7 @@ jobs:
       # 现在：sync-data.mjs 里 gzip 压缩（2.86MB → 约 0.55MB）、单次 90s 超时、
       # 单对象 2 次重试；这里再给步骤 8 分钟硬上限 + 2 次整脚本重试，最坏 8 分钟必放行。
       - name: Upload snapshot to COS (after build, keeps COS in sync with site)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         continue-on-error: true
         timeout-minutes: 8
         run: |
@@ -148,11 +188,17 @@ jobs:
       #   `set -o pipefail` 是必需的：否则 sed 的成功退出码会盖掉部署失败的退出码，
       #   出现「部署失败但 CI 显示绿灯」的假成功。
       - name: Deploy to EdgeOne Makers (main domain indiemaker.cn)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         run: |
           set -o pipefail
           npm install -g edgeone@latest
-          edgeone makers deploy dist/ -n indie-maker-directory --json 2>&1 \
+          EDGE_PACKAGE="$(mktemp -d "$RUNNER_TEMP/indiemaker-edge.XXXXXX")"
+          cp -R dist/. "$EDGE_PACKAGE/"
+          cp -R edge-functions "$EDGE_PACKAGE/"
+          cp package.json "$EDGE_PACKAGE/"
+          test -f "$EDGE_PACKAGE/edge-functions/api/task-search.js"
+          test -f "$EDGE_PACKAGE/task-search.js"
+          edgeone makers deploy "$EDGE_PACKAGE" -n indie-maker-directory --json 2>&1 \
             | sed -E 's/eo_token=[A-Za-z0-9._-]+/eo_token=***REDACTED***/g; s/[a-z0-9-]+\.edgeone\.(cool|app)/***REDACTED***.edgeone.\1/g'
         env:
           EDGEONE_PAGES_API_TOKEN: ${{ secrets.EDGEONE_PAGES_API_TOKEN }}
@@ -161,20 +207,20 @@ jobs:
       # Google 不参与 IndexNow，靠 sitemap + 爬虫自然发现；百度需在站长平台单独配置推送。
       # 放在部署之后，确保引擎来抓时页面已就绪；失败不阻塞发布流程。
       - name: Notify search engines via IndexNow
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         run: node scripts/indexnow.mjs
         continue-on-error: true
       # 百度主动推送（ziyuan.baidu.com 链接提交 API）。
       # 未配置 BAIDU_PUSH_TOKEN 时脚本自动跳过（exit 0），不影响发布。
       # token 获取：站长平台验证 indiemaker.cn 后，在「搜索服务 → 链接提交 → API 推送」页复制。
       - name: Push URLs to Baidu
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         run: node scripts/baidu-push.mjs
         continue-on-error: true
         env:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - uses: actions/configure-pages@v5
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
       # ⚠️ path 必须是 dist/ 而不是 . —— 2026-09-21 实测：上传整仓库会把与站点无关的
       # 东西一起发布成公开网页，实测以下地址全部 200：
       #   /docs/现状与待办-2026-09-21.md、/docs/umami/2026-09-21.md（内部流量分析）、
@@ -182,13 +228,13 @@ jobs:
       # dist/ 正是 EdgeOne 的部署源，改成它之后 GitHub Pages 仍是站点的完整镜像
       # （含 p/ c/ en/ data/ 与运行时资源），只是不再夹带仓库内部文件。
       - uses: actions/upload-pages-artifact@v3
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         with:
           path: dist
       # GitHub Pages 只是站点镜像，主站是 EdgeOne。artifact 服务偶发 "Found 0 artifact(s)"
       # （2026-12-05 实例，upload 步骤 success 但 deploy 取不到），不该把整条 run 标红。
       - uses: actions/deploy-pages@v4
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true'
         continue-on-error: true
         id: deployment
 
