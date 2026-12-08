@@ -145,8 +145,28 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # ── CakeGrowth 联盟推广专区：由 GitHub Actions cron 自闭环，不依赖本机开机 ──
+      # 数据源是 api.cakegrowth.cn：登录 → 拉「我已合作的项目」→ 逐项取推广链接 →
+      # 合并写回 data/affiliates.json（人工维护的中文名/分类/描述/tasks 覆盖字段保留）。
+      # 不受 gate（上游产品目录指纹）限制，否则联盟产品更新时专区永远不刷新。
+      # 凭据只在 GitHub Secrets，脚本在未配置时自动跳过；采集失败也不拖垮主站部署。
+      - name: Sync CakeGrowth affiliate links
+        id: affiliates
+        continue-on-error: true
+        env:
+          CAKEGROWTH_TOKEN: ${{ secrets.CAKEGROWTH_TOKEN }}
+          CAKEGROWTH_EMAIL: ${{ secrets.CAKEGROWTH_EMAIL }}
+          CAKEGROWTH_PASSWORD: ${{ secrets.CAKEGROWTH_PASSWORD }}
+        run: |
+          node scripts/sync-affiliates.mjs || echo "::warning::联盟推广数据同步失败，保留上一版 data/affiliates.json"
+          if [ -n "$(git status --porcelain -- data/affiliates.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build static site (SSG)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         run: |
           # 先完善源页面，再镜像一次，避免对未对齐的临时 dist 做检查。
           node scripts/build.mjs
@@ -180,7 +200,7 @@ jobs:
           console.log(`已校验 ${entries.length} 条封面索引与部署文件`);
           NODE
       - name: Commit updated data and site
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -208,7 +228,7 @@ jobs:
       # 现在：sync-data.mjs 里 gzip 压缩（2.86MB → 约 0.55MB）、单次 90s 超时、
       # 单对象 2 次重试；这里再给步骤 8 分钟硬上限 + 2 次整脚本重试，最坏 8 分钟必放行。
       - name: Upload snapshot to COS (after build, keeps COS in sync with site)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         continue-on-error: true
         timeout-minutes: 8
         run: |
@@ -237,7 +257,7 @@ jobs:
       #   `set -o pipefail` 是必需的：否则 sed 的成功退出码会盖掉部署失败的退出码，
       #   出现「部署失败但 CI 显示绿灯」的假成功。
       - name: Deploy to EdgeOne Makers (main domain indiemaker.cn)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         run: |
           set -o pipefail
           npm install -g edgeone@latest
@@ -278,20 +298,20 @@ jobs:
       # Google 不参与 IndexNow，靠 sitemap + 爬虫自然发现；百度需在站长平台单独配置推送。
       # 放在部署之后，确保引擎来抓时页面已就绪；失败不阻塞发布流程。
       - name: Notify search engines via IndexNow
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         run: node scripts/indexnow.mjs
         continue-on-error: true
       # 百度主动推送（ziyuan.baidu.com 链接提交 API）。
       # 未配置 BAIDU_PUSH_TOKEN 时脚本自动跳过（exit 0），不影响发布。
       # token 获取：站长平台验证 indiemaker.cn 后，在「搜索服务 → 链接提交 → API 推送」页复制。
       - name: Push URLs to Baidu
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         run: node scripts/baidu-push.mjs
         continue-on-error: true
         env:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - uses: actions/configure-pages@v5
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
       # ⚠️ path 必须是 dist/ 而不是 . —— 2026-09-21 实测：上传整仓库会把与站点无关的
       # 东西一起发布成公开网页，实测以下地址全部 200：
       #   /docs/现状与待办-2026-09-21.md、/docs/umami/2026-09-21.md（内部流量分析）、
@@ -299,13 +319,13 @@ jobs:
       # dist/ 正是 EdgeOne 的部署源，改成它之后 GitHub Pages 仍是站点的完整镜像
       # （含 p/ c/ en/ data/ 与运行时资源），只是不再夹带仓库内部文件。
       - uses: actions/upload-pages-artifact@v3
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         with:
           path: dist
       # GitHub Pages 只是站点镜像，主站是 EdgeOne。artifact 服务偶发 "Found 0 artifact(s)"
       # （2026-12-05 实例，upload 步骤 success 但 deploy 取不到），不该把整条 run 标红。
       - uses: actions/deploy-pages@v4
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
         continue-on-error: true
         id: deployment
 
