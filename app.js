@@ -29,7 +29,9 @@ function initFeaturedCarousel() {
   const toggle = root.querySelector(".featured-toggle");
   const count = root.querySelector(".featured-count");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const INTERVAL = 5000;
+  // 桌面一组 3 张、共 22 张：3.5s 一组约 28s 走完一轮（5s 需 40s）。
+  // 用翻页速度换暴露量，不靠加大首屏高度——两行 6 张会把目录推下 400px。
+  const INTERVAL = 3500;
   let timer = 0;
   let userPaused = reduce.matches;
   let hovering = false;
