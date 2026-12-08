@@ -20,10 +20,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 
 // 需要递归镜像的目录（与 build.mjs --sync-dist 段的 copyDir / targets 一致）
-// 注意：shots 不在此列 —— 2555 张封面图（49M）会把 EdgeOne 生产部署包顶到
-// 244M 并导致 `Deployment failed with status: Failed`（实测 195M 能过）。
-// 图片改由 scripts/shot-url.mjs 指向 jsDelivr 回源 GitHub 仓库，不进部署产物。
-const DIRS = ["data", "assets", "p", "c", "best", "github", "en", "topic", "weekly"];
+// 封面与索引一起进入部署包，不依赖第三方 CDN 的仓库限额。
+const DIRS = ["data", "assets", "shots", "p", "c", "best", "github", "en", "topic", "weekly"];
 // 根目录下的开发态文件，不属于部署产物
 const SKIP_FILES = new Set([
   ".env", ".env.example", ".gitignore", ".git", "package.json", "README.md",
@@ -79,19 +77,6 @@ async function main() {
     await mirrorFile(src, path.join(DIST, name));
   }
   for (const dir of DIRS) await mirrorDir(dir);
-  // shots 已不在 DIRS 里，旧 dist/shots 不会被遍历到 → 显式清掉，
-  // 否则历史残留的 2555 张图会一直留在部署目录里，包体积回落不了。
-  // 本地沙箱的安全策略会拦下这种批量删除（2555 个文件 > 阈值），所以做降级：
-  // 删不掉只告警。CI 是干净环境，能正常删；本地残留也不影响，因为部署包是按
-  // dist 现拷的，而 CI 那份 dist 里根本不会有 shots。
-  try {
-    await rm(path.join(DIST, "shots"), { recursive: true, force: true });
-  } catch (e) {
-    console.warn(
-      `[sync-dist][warn] 未能清理 dist/shots（${String(e.message).slice(0, 100)}）；` +
-        "本地安全策略拦截时属预期，CI 不受影响。请确认部署包里没有 shots/。"
-    );
-  }
   console.log(`dist 镜像完成：新增 ${stats.added} · 更新 ${stats.updated} · 删除孤儿 ${stats.removed} · 已一致 ${stats.same}`);
 }
 

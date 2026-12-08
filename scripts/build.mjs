@@ -2854,6 +2854,7 @@ ${sections}
     nameEnMap,
     makerEnMap,
     homeTemplate: html,
+    shots: SHOTS,
     generatedAt: data.generatedAt,
     affiliates
   });
@@ -2900,7 +2901,10 @@ ${sections}
     if (!file.endsWith(".html")) return pageHtml;
     const withFavicon = injectFavicon(pageHtml);
     const withBeian = injectBeian(withFavicon);
-    return file.startsWith("en/") ? withBeian : withFooterCats(withBeian);
+    const html = file.startsWith("en/") ? withBeian : withFooterCats(withBeian);
+    // Relative cover URLs support both the custom domain and the GitHub Pages project subpath.
+    const prefix = "../".repeat(file.split("/").length - 1);
+    return html.replace(/(\bsrc=")\/(shots\/)/g, `$1${prefix}$2`);
   };
 
   const targets = [
@@ -3050,6 +3054,8 @@ ${sections}
     // 数据文件 + 静态资源同步
     await mkdir(path.join(dist, "data"), { recursive: true });
     await copyFile(path.join(ROOT, "data", "projects.json"), path.join(dist, "data", "projects.json"));
+    await copyFile(path.join(ROOT, "data", "shots.json"), path.join(dist, "data", "shots.json"));
+    await copyDir(path.join(ROOT, "shots"), path.join(dist, "shots"));
     // 英文界面机翻描述（app.js 在英文 locale 下 fetch；缺文件 = 首页英文卡片显示中文原文，静默降级）
     await copyFile(path.join(ROOT, "data", "descriptions-en.json"), path.join(dist, "data", "descriptions-en.json")).catch(() => console.log("[build][warn] descriptions-en.json 缺失 → 未同步到 dist"));
     await copyFile(path.join(ROOT, "data", "names-en.json"), path.join(dist, "data", "names-en.json")).catch(() => console.log("[build][warn] names-en.json 缺失 → 未同步到 dist"));
