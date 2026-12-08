@@ -60,6 +60,7 @@
   redirectEnglish();
   // 手动点语言胶囊 = 明确选择，写进 localStorage，压过下一页的自动英文跳转，
   // 否则「英文页 → 点中文 → 中文页又自动弹回英文」会来回打转。
+  // 脚本在 <head> 里执行，body 还没解析，必须用 document 上的事件委托。
   document.addEventListener("click", (ev) => {
     const a = ev.target.closest?.("a.detail-lang");
     if (!a) return;
