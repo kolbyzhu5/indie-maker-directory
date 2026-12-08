@@ -5,6 +5,9 @@ on:
     branches: [main, master]
     paths-ignore:
       - "data/projects.json"
+      # 生成物：由 Sync CakeGrowth affiliate links 步骤写入并由 CI 自提交，
+      # 不当成源码 push，否则机器人每次自提交都会再触发一轮完整构建。
+      - "data/affiliates.json"
       - "index.html"
       - "sitemap.xml"
       - "robots.txt"
