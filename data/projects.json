@@ -4,30 +4,156 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-08T10:13:06.492Z",
+  "generatedAt": "2026-12-09T03:19:29.791Z",
   "upstreamHash": "bc38ce062506d6418702a618b460d912dc3bf4ca3264f7367ae4b6c4622f499f",
   "counts": {
-    "total": 4121,
-    "main": 3378,
+    "total": 4128,
+    "main": 3385,
     "programmer": 520,
     "game": 223,
-    "custom": 16
+    "custom": 23
   },
   "categoryCounts": {
+    "AI 工具": 1420,
+    "免费工具": 1092,
+    "图片工具": 795,
+    "效率工具": 561,
+    "社交社区": 147,
+    "音视频": 754,
+    "文档办公": 439,
     "开发工具": 856,
     "生活服务": 143,
-    "免费工具": 1089,
     "浏览器扩展": 510,
-    "效率工具": 559,
     "游戏娱乐": 238,
-    "AI 工具": 1416,
-    "图片工具": 794,
-    "音视频": 752,
-    "文档办公": 438,
-    "教育学习": 235,
-    "社交社区": 146
+    "教育学习": 235
   },
   "projects": [
+    {
+      "id": "custom-20261209-16",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "Migoo Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Migoo",
+      "url": "https://migoo.ai/",
+      "status": "online",
+      "description": "面向电商与营销团队的 AI 视频智能体:商品链接生成商品图与视频、达人风广告、品牌片与短剧分集,AI Canvas 支持局部改图与替换片段。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-17",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "Cicada",
+      "city": "",
+      "makerLinks": [],
+      "name": "Memory Harbor",
+      "url": "https://memory.cicadanotes.com/launch/check.html",
+      "status": "online",
+      "description": "ZIP 能解压,照片也都能打开,原相册仍可能漏一张。用电脑免费核对 Snapchat 回忆导出的 ZIP,找出哪些索引条目没匹配到照片或视频。免注册,文件不上传。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-18",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "Vibcall",
+      "city": "",
+      "makerLinks": [],
+      "name": "Vibcall",
+      "url": "https://vibcall.com/",
+      "status": "online",
+      "description": "Random 1-on-1 video, voice and text chat in the browser. About 10 free starter matches; real, easygoing conversations with report and block.",
+      "extraLinks": [],
+      "categories": [
+        "社交社区"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-19",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "Xingmao Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "RainSleep",
+      "url": "https://rainsleep.net/zh-hans/generator",
+      "status": "online",
+      "description": "用文字生成个人聆听的睡眠音乐、冥想引导和睡前故事,也可以免费播放雨声并混合四路环境音。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-20",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "万象栈",
+      "city": "",
+      "makerLinks": [],
+      "name": "万象栈",
+      "url": "https://wxstack.cn/",
+      "status": "online",
+      "description": "面向学生、办公用户和创作者的中文文件工具箱,把 PDF 合并与压缩、文档转换、图片和音视频处理集中到一个入口;游客有一次性试用额度,部分任务使用积分或需微信小程序确认。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-21",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "VoiceTestLab Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "VoiceTestLab",
+      "url": "https://voicetestlab.com/zh",
+      "status": "online",
+      "description": "免费在线音域测试,唱一分钟就能测出最低音和最高音(含 Hz)、八度跨度与声部匹配,无需注册、录音不上传。另有音准、绝对音感等免费嗓音测试及 AI 配音与声音评分。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-22",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "HappyWanGen Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "HappyWanGen",
+      "url": "https://happywangen.com/",
+      "status": "online",
+      "description": "独立在线 AI 视频生成工作室,支持文生视频、图生视频、首尾帧及最多 70 组多模态参考,单次生成最长 45 秒含同步原生音频的 480P-1080P 视频,新用户赠送 120 免费积分。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "custom"
+    },
     {
       "id": "main-20261208-pwu2775-dev-ggip",
       "edition": "main",
