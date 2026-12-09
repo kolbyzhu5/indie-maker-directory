@@ -748,7 +748,7 @@ function renderCategoryPage(category, catSlug, allProducts, slugMap, allCategori
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHTML(CATEGORY_TITLES[category] || category)}${pageSuffix} | AI 独立制造所</title>
   <meta name="description" content="AI 独立制造所「${escapeHTML(category)}」分类：共收录 ${totalCount} 个全网独立开发者及OPC产品${safePage > 1 ? `，当前第 ${safePage} 页（共 ${totalPages} 页）` : ""}，每日同步更新。">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="${safePage > 1 ? "noindex, follow" : "index, follow"}">
   <link rel="canonical" href="${pageUrl}">
   ${enUrl ? '<link rel="alternate" hreflang="en" href="' + enUrl + '">' : ""}
   <link rel="alternate" hreflang="zh-CN" href="${pageUrl}">
@@ -899,7 +899,7 @@ function renderAboutPage() {
   <main class="detail-main">
     <nav class="breadcrumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current" data-i18n="aboutBreadcrumb">关于</span></nav>
     <!-- 站点定义（GEO 主阵地，2026-09-18 从首页移来）：AI 搜索靠这段判断「本站是什么」。
-         站内有 2900+ 条产品描述，其中大量出现「会员 / 付费 / 模板 / SaaS」等属于【产品自身】的
+         站内有数千条产品描述，其中大量出现「会员 / 付费 / 模板 / SaaS」等属于【产品自身】的
          商业模式；若无明确的边界声明，AI 会把它们误读成【本站】的模式
          （实测：豆包曾因此把本站描述为「SaaS 建站模板库、部分高级功能需会员」）。 -->
     <section class="site-def" aria-labelledby="siteDefTitle">
@@ -1133,8 +1133,8 @@ const RANKINGS = [
     slug: "best-ai-tools",
     navLabel: "AI 工具精选",
     title: "2026 好用的免费 AI 工具推荐",
-    countLabel: "从 2900+ 个全网独立开发者及OPC作品中精选",
-    descTemplate: "从 2900+ 个全网独立开发者及OPC作品中精选 {n} 个免费 AI 工具，覆盖 AI 抠图、AI 视频、AI 字幕转录、AI 开发助手等，全部可在线使用，每日更新，无竞价排名。",
+    countLabel: "从 {total} 个全网独立开发者及OPC作品中精选",
+    descTemplate: "从 {total} 个全网独立开发者及OPC作品中精选 {n} 个免费 AI 工具，覆盖 AI 抠图、AI 视频、AI 字幕转录、AI 开发助手等，全部可在线使用，每日更新，无竞价排名。",
     intro: "本榜单由全网独立开发者及OPC作品目录站「AI 独立制造所」整理。评选标准：<b>免费或提供免费额度</b>、<b>可在线直接使用</b>、<b>解决真实需求</b>。所有产品均来自全网独立开发者及OPC的个人或小团队作品，每日自动同步，无竞价排名。",
     groups: [
       { group: "AI 图片与设计", names: ["1980s AI Photo", "Erase Background Pro", "PicEditor", "CubistAI", "unblurry", "StitchCraft", "HelloGen", "YourArt"] },
@@ -1145,9 +1145,9 @@ const RANKINGS = [
       { group: "AI 学习与专业", names: ["IELTS Writing Practice", "法脉 LawPulse", "BeatDesign"] },
     ],
     faq: [
-      { q: "有哪些免费又好用的 AI 工具？", a: "AI 独立制造所从 2900+ 个全网独立开发者及OPC作品中精选了 33 个免费 AI 工具，覆盖 AI 图片处理（抠图、去模糊、文生图）、AI 视频音频（字幕转录、缩略图生成、视频去字）、效率办公与开发工具，全部可在线直接使用，多数无需注册。" },
+      { q: "有哪些免费又好用的 AI 工具？", a: "AI 独立制造所从 {total} 个全网独立开发者及OPC作品中精选了 33 个免费 AI 工具，覆盖 AI 图片处理（抠图、去模糊、文生图）、AI 视频音频（字幕转录、缩略图生成、视频去字）、效率办公与开发工具，全部可在线直接使用，多数无需注册。" },
       { q: "免费 AI 抠图工具哪个好用？", a: "Erase Background Pro 支持秒级输出边缘干净的透明 PNG，可处理电商人像与发丝细节，支持 4K 高清；PicEditor 支持用自然语言描述改图（例如「把背景换成海边」）。两者都能在浏览器内直接使用。" },
-      { q: "AI 工具去哪个网站找？", a: "AI 独立制造所（indiemaker.cn）收录 2900+ 个全网独立开发者及OPC创造的 AI 工具、效率工具与独立游戏，支持分类浏览、全文搜索与状态筛选，每日从 GitHub 自动更新，无竞价排名，只收录真实作品。" },
+      { q: "AI 工具去哪个网站找？", a: "AI 独立制造所（indiemaker.cn）收录 {total} 个全网独立开发者及OPC创造的 AI 工具、效率工具与独立游戏，支持分类浏览、全文搜索与状态筛选，每日从 GitHub 自动更新，无竞价排名，只收录真实作品。" },
       { q: "全网独立开发者及OPC做了哪些 AI 工具？", a: "本站收录的 AI 工具类产品超过 880 个，覆盖 AI 图片生成、AI 视频创作、AI 字幕转录、AI 写作文案、AI 开发助手、AI 命理娱乐等方向，全部来自全网独立开发者及OPC的个人或小团队作品。" },
       { q: "这些 AI 工具收费吗？", a: "本榜单优先收录免费或提供免费额度的工具。部分采用「免费 + 增值」模式（基础功能免费、高级功能付费），具体以各工具官网说明为准。" },
     ],
@@ -1271,10 +1271,14 @@ function renderRankingPage(cfg, allProjects, slugMap) {
   const byName = new Map(allProjects.map((p) => [p.name, p]));
   const groups = cfg.groups.map(({ group, names }) => ({ group, items: names.map((n) => byName.get(n)).filter(Boolean) })).filter((g) => g.items.length);
   const total = groups.reduce((n, g) => n + g.items.length, 0);
+  // [SEO P1-1] 站点总量只从数据派生，杜绝 desc / FAQPage 答案里出现过期硬编码
+  // （此前写死一个旧数字，与首页 / llms.txt / 存活报告的真实数量互相矛盾，且会被 AI 摘取）。
+  const totalProducts = allProjects.length;
+  const expand = (s) => String(s).replaceAll("{total}", totalProducts).replaceAll("{n}", total);
   const today = new Date().toISOString().slice(0, 10);
   const pageUrl = `${SITE_URL}/${cfg.slug}.html`;
   const enUrl = `${SITE_URL}/en/${cfg.slug}.html`;
-  const desc = cfg.descTemplate.replace("{n}", total);
+  const desc = expand(cfg.descTemplate);
 
   const groupsHTML = groups.map(({ group, items }) => `<section class="best-group">
       <h2>${escapeHTML(group)}</h2>
@@ -1285,7 +1289,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
       </li>`).join("")}</ol>
     </section>`).join("");
 
-  const faqHTML = cfg.faq.map(({ q, a }) => `<details class="faq-item"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(a)}</p></details>`).join("");
+  const faqHTML = cfg.faq.map(({ q, a }) => `<details class="faq-item"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(expand(a))}</p></details>`).join("");
 
   // 榜单间互链（帮助用户与爬虫发现全部榜单）
   const otherRankings = RANKINGS.filter((r) => r.slug !== cfg.slug);
@@ -1303,7 +1307,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
   });
   const faqLD = JSON.stringify({
     "@context": "https://schema.org", "@type": "FAQPage",
-    "mainEntity": cfg.faq.map(({ q, a }) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }))
+    "mainEntity": cfg.faq.map(({ q, a }) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": expand(a) } }))
   });
 
   return `<!DOCTYPE html>
@@ -1349,7 +1353,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
     <nav class="breadcrumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current" data-i18n-cat="${escapeHTML(cfg.navLabel)}">${escapeHTML(cfg.navLabel)}</span></nav>
     <div class="category-head">
       <h1>${escapeHTML(cfg.title)}</h1>
-      <p class="category-count">${cfg.countLabel} <b>${total}</b> 个 · 更新于 ${today}</p>
+      <p class="category-count">${expand(cfg.countLabel)} <b>${total}</b> 个 · 更新于 ${today}</p>
     </div>
     <p class="best-intro">${cfg.intro}</p>
     ${groupsHTML}
@@ -1407,7 +1411,7 @@ function renderLocalFirstPage(allProjects, slugMap) {
     </section>`).join("");
 
   const faq = [
-    { q: "有哪些不上传文件的在线工具？", a: `AI 独立制造所从 2900+ 个全网独立开发者及OPC作品中筛选出 ${total} 个「文件不上传服务器」的工具，覆盖图片处理（抠图、去水印、图片压缩）、PDF 与文档处理、音视频转写、开发调试等场景。这些工具的运算在浏览器内完成，文件全程留在你的设备上。` },
+    { q: "有哪些不上传文件的在线工具？", a: `AI 独立制造所从 ${allProjects.length} 个全网独立开发者及OPC作品中筛选出 ${total} 个「文件不上传服务器」的工具，覆盖图片处理（抠图、去水印、图片压缩）、PDF 与文档处理、音视频转写、开发调试等场景。这些工具的运算在浏览器内完成，文件全程留在你的设备上。` },
     { q: "怎么判断一个在线工具会不会上传我的文件？", a: "三个可验证的方法：① 看它是否明确声明「本地处理 / 不上传 / 浏览器内运行」；② 断网后再打开工具，若核心功能仍可用，说明运算在本地；③ 打开浏览器开发者工具的 Network 面板，处理文件时观察是否有大体积的对外请求。" },
     { q: "处理身份证、合同、病例这类敏感文件，用什么工具安全？", a: "优先选择声明「浏览器本地处理」的工具。本榜单优先收录这类产品——例如证件照制作、PDF 对比、图片去水印等均有本地处理方案，文件不会上传到任何服务器，从机制上排除了第三方留存的风险。" },
     { q: "浏览器本地处理是怎么实现的？", a: "主流做法有两种：一是用 WebAssembly 把原本需要服务端的算法（如图像修复、PDF 解析）编译到浏览器里运行；二是直接用浏览器的原生 API（Canvas 处理图像、File System Access API 读写本地文件）。两者的共同点是：文件数据从头到尾没有离开设备。" },
@@ -1690,7 +1694,7 @@ const SCENARIOS = [
       { name: "PDF 识别、对比与解析", keywords: ["对比", "OCR", "识别", "解析", "提取", "朗读", "扫描"] },
     ],
     faq: [
-      { q: "有哪些免费的在线 PDF 工具？", a: "AI 独立制造所从 2900+ 个全网独立开发者及OPC作品中筛选出多个免费在线 PDF 工具，覆盖 Excel/图片转 PDF（Create PDF from Sheet）、批量生成证书与合同（MailMergeOnline、BulkCerts）、PDF 对比与文本转换（PdfCompare）、PDF 朗读（Read PDF Aloud）、OCR 扫描件识别（Scanned.to）等，多数免注册即可使用。" },
+      { q: "有哪些免费的在线 PDF 工具？", a: "AI 独立制造所从 {total} 个全网独立开发者及OPC作品中筛选出多个免费在线 PDF 工具，覆盖 Excel/图片转 PDF（Create PDF from Sheet）、批量生成证书与合同（MailMergeOnline、BulkCerts）、PDF 对比与文本转换（PdfCompare）、PDF 朗读（Read PDF Aloud）、OCR 扫描件识别（Scanned.to）等，多数免注册即可使用。" },
       { q: "在线转 PDF 会上传我的文件吗？", a: "不一定，取决于具体工具。本页优先收录「浏览器本地处理」的方案——例如 Create PDF from Sheet、PdfCompare 均声明文件不上传服务器、在浏览器内完成处理。若处理合同、证件等敏感文件，建议优先选择这类本地处理工具，并可在浏览器开发者工具的 Network 面板确认无文件上传请求。" },
       { q: "怎么批量生成 PDF 证书或工资单？", a: "用 MailMergeOnline：内置证书、合同、工资单、发票等现成模板，导入 Excel/CSV 并映射字段即可批量生成，无需写代码。BulkCerts 则专注批量证书场景，上传名单选模板后为每位收件人生成个性化 PDF。" },
       { q: "PDF 和 Excel 之间怎么互转？", a: "Excel 表格工具支持上传多个来源后配置字段匹配、预览结果并导出新工作簿；Create PDF from Sheet 专门把 Excel 转为 PDF，可在浏览器中预览分页效果、合并多个工作簿；Scanned.to 则能把扫描版 PDF 反向转成可编辑的 Word 或文本。" },
@@ -1751,8 +1755,11 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
   const today = beijingDateISO();
   const pageUrl = `${SITE_URL}/topic/${cfg.slug}.html`;
   const enUrl = `${SITE_URL}/en/topic/${cfg.slug}.html`;
-  const desc = cfg.desc.replace("{n}", total);
-  const intro = cfg.intro.replace("{n}", total);
+  // [SEO P1-1] 与榜单页同一口径：{total} 由真实产品数派生
+  const totalProducts = allProjects.length;
+  const expand = (s) => String(s).replaceAll("{total}", totalProducts).replaceAll("{n}", total);
+  const desc = expand(cfg.desc);
+  const intro = expand(cfg.intro);
 
   const groupsHTML = groups.map(({ name, items }) => `<section class="best-group">
       <h2>${escapeHTML(name)} <small>${items.length}</small></h2>
@@ -1763,7 +1770,7 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
       </li>`).join("")}</ol>
     </section>`).join("");
 
-  const faqHTML = cfg.faq.map(({ q, a }) => `<details class="faq-item"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(a)}</p></details>`).join("");
+  const faqHTML = cfg.faq.map(({ q, a }) => `<details class="faq-item"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(expand(a))}</p></details>`).join("");
 
   const listLD = JSON.stringify({
     "@context": "https://schema.org", "@type": "ItemList",
@@ -1772,7 +1779,7 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
   });
   const faqLD = JSON.stringify({
     "@context": "https://schema.org", "@type": "FAQPage",
-    "mainEntity": cfg.faq.map(({ q, a }) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }))
+    "mainEntity": cfg.faq.map(({ q, a }) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": expand(a) } }))
   });
   const otherScenarios = SCENARIOS.filter((s) => s.slug !== cfg.slug);
   const moreHTML = `<section class="more-rankings">
@@ -2565,13 +2572,9 @@ async function main() {
   // 英文深层页（en/c/ 分类 + en/p/ 详情）：sitemap 镜像中文版全量
   for (const [cat, catSlug] of Object.entries(CATEGORY_SLUGS)) {
     sitemapUrls.push(`  <url><loc>${SITE_URL}/en/c/${catSlug}.html</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>`);
-    const catCount = cat === "未分类"
-      ? sorted.filter((p) => !p.categories || p.categories.length === 0).length
-      : sorted.filter((p) => (p.categories || []).includes(cat)).length;
-    const catTotalPages = Math.max(1, Math.ceil(catCount / CATEGORY_PAGE_SIZE));
-    for (let page = 2; page <= catTotalPages; page++) {
-      sitemapUrls.push(`  <url><loc>${SITE_URL}/en/c/${catSlug}/${page}.html</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.4</priority></url>`);
-    }
+    // [SEO P1-2] 分页保留供用户浏览，但不再进 sitemap：
+    // 250 个中英分页与第 1 页近乎重复的 title/desc，属于抓取预算浪费与重复内容信号。
+    // 页面本身已用 noindex, follow，内链权重仍可传递；IndexNow 读 sitemap，也随之自动收敛。
   }
   for (const p of sorted) {
     const slug = slugMap.get(p.id);
@@ -2579,14 +2582,7 @@ async function main() {
   }
   for (const [cat, catSlug] of Object.entries(CATEGORY_SLUGS)) {
     sitemapUrls.push(`  <url><loc>${SITE_URL}/c/${catSlug}.html</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`);
-    // 分类页分页（第 2 页起，分组逻辑与 categoryEntries 保持一致）
-    const catCount = cat === "未分类"
-      ? sorted.filter((p) => !p.categories || p.categories.length === 0).length
-      : sorted.filter((p) => (p.categories || []).includes(cat)).length;
-    const catTotalPages = Math.max(1, Math.ceil(catCount / CATEGORY_PAGE_SIZE));
-    for (let page = 2; page <= catTotalPages; page++) {
-      sitemapUrls.push(`  <url><loc>${SITE_URL}/c/${catSlug}/${page}.html</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>`);
-    }
+    // [SEO P1-2] 中文分页同上，不进 sitemap（页面 noindex, follow）
   }
   for (const p of sorted) {
     const slug = slugMap.get(p.id);
@@ -2930,7 +2926,7 @@ ${sections}
 
   // ── 全站页脚分类导航 ──────────────────────────────────────────
   // 为什么放页脚而不是首页导流区：分类页要的是「被索引 + 内链权重」。
-  // 首页导流区只覆盖 1 个页面，页脚覆盖全部 3000+ 页面（含 2900+ 详情页），
+  // 首页导流区只覆盖 1 个页面，页脚覆盖全部数千页面（含数千个详情页），
   // 且首页导流区因此能腾出 100+px 给产品卡（桌面实测 318px → 200px）。
   // 2026-10-08：不放「未分类」（页脚简化，见 footerCategoryNav 注释）。
   const footerCatsHTML = footerCategoryNav(categoryCounts, CATEGORY_SLUGS);
@@ -2947,7 +2943,12 @@ ${sections}
   //     再插一遍中文标签会中英混排）
   const postProcess = (pageHtml, file) => {
     if (!file.endsWith(".html")) return pageHtml;
-    const withFavicon = injectFavicon(pageHtml);
+    // [SEO P1-1] 首页 deck 的「N 件独立作品」也曾写死一个旧数字，与首页 meta / llms.txt 打架。
+    // 幂等正则：每次构建跟随真实产品数，模板里留任何数字都会被自动纠正。
+    const withDeck = pageHtml
+      .replace(/(data-i18n="discoverDeck">)[\d,]+(\s*件独立作品)/, `$1${total}$2`)
+      .replace(/(data-i18n="discoverDeck">)[\d,]+(\s+indie products)/, `$1${total.toLocaleString("en-US")}$2`);
+    const withFavicon = injectFavicon(withDeck);
     const withBeian = injectBeian(withFavicon);
     const html = file.startsWith("en/") ? withBeian : withFooterCats(withBeian);
     // Relative cover URLs support both the custom domain and the GitHub Pages project subpath.
@@ -2955,8 +2956,14 @@ ${sections}
     return html.replace(/(\bsrc=")\/(shots\/)/g, `$1${prefix}$2`);
   };
 
+  // [SEO P1-1] i18n.js 运行时字典里也有写死的旧数字，切语言时 deck 会被覆盖回旧数。
+  // 与 HTML 用同一份 total 刷新，保证首屏静态文案与运行时文案口径一致。
+  const i18nNext = (await readFile(path.join(ROOT, "i18n.js"), "utf8"))
+    .replace(/(discoverDeck:\s*")[\d,]+(\s*件独立作品)/, `$1${total}$2`)
+    .replace(/(discoverDeck:\s*")[\d,]+(\s+indie products)/, `$1${total.toLocaleString("en-US")}$2`);
   const targets = [
     ["index.html", html],
+    ["i18n.js", i18nNext],
     ["404.html", notFoundPage],
     ["about.html", aboutPage],
     ["privacy.html", privacyPage],

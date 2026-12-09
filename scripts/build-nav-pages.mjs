@@ -64,8 +64,9 @@ function page({ lang, title, desc, canonical, altHref, altLang, crumb, path: nav
   <meta name="description" content="${esc(desc)}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${canonical}">
+  <link rel="alternate" hreflang="${en ? "en" : "zh-CN"}" href="${canonical}">
   <link rel="alternate" hreflang="${altLang}" href="${altHref}">
-  <link rel="alternate" hreflang="x-default" href="${canonical}">
+  <link rel="alternate" hreflang="x-default" href="${en ? altHref : canonical}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
@@ -133,11 +134,11 @@ async function main() {
   await write("c/index.html", page({
     lang: "zh", path: "/c/", altLang: "en", altHref: `${SITE}/en/c/`,
     title: "全部分类 - 独立开发者 AI 工具目录 | AI 独立制造所",
-    desc: "按用途浏览 4,071 件独立开发者作品：AI 工具、图片工具、浏览器扩展、开发工具、效率工具等 13 个分类，全站免费、无竞价排名。",
+    desc: `按用途浏览 ${totalProducts} 件独立开发者作品：AI 工具、图片工具、浏览器扩展、开发工具、效率工具等 13 个分类，全站免费、无竞价排名。`,
     canonical: `${SITE}/c/`, crumb: "分类", h1: "全部分类",
     lead: "按用途浏览全部作品。分类页按收录时间排序，不竞价、不插广告位；想按具体任务找工具，回首页直接描述你要做的事。",
     cards: zhCats.join("\n"), collectionName: "Indie Maker category index",
-    summary: [["分类", String(zhCats.length)], ["收录作品", totalProducts.toLocaleString("zh-CN")], ["更新频率", "每日同步"]]
+    summary: [["分类", String(zhCats.length)], ["收录作品", String(totalProducts)], ["更新频率", "每日同步"]]
   }));
 
   const enCats = [];
@@ -145,11 +146,11 @@ async function main() {
   await write("en/c/index.html", page({
     lang: "en", path: "/en/c/", altLang: "zh-CN", altHref: `${SITE}/c/`,
     title: "All categories - Indie maker product directory | Indie Maker",
-    desc: "Browse 4,071 indie-made products by category: AI tools, image tools, browser extensions, dev tools, productivity and more. Free, no paid rankings.",
+    desc: `Browse ${totalProducts} indie-made products by category: AI tools, image tools, browser extensions, dev tools, productivity and more. Free, no paid rankings.`,
     canonical: `${SITE}/en/c/`, crumb: "Categories", h1: "All categories",
     lead: "Browse the whole directory by what a product is for. No paid placements, no ads. To search by a concrete task, use the search box on the home page.",
     cards: enCats.join("\n"), collectionName: "Indie Maker category index (English)",
-    summary: [["Categories", String(enCats.length)], ["Products", totalProducts.toLocaleString("en-US")], ["Updated", "daily"]]
+    summary: [["Categories", String(enCats.length)], ["Products", String(totalProducts)], ["Updated", "daily"]]
   }));
 
   // ── /best/ 榜单总览 ────────────────────────────────────────────
@@ -167,18 +168,18 @@ async function main() {
     title: "全部精选榜 - 好用的免费工具与独立游戏 | AI 独立制造所",
     desc: "6 份人工整理的精选榜：AI 工具、浏览器扩展、开发者工具、免费工具、独立游戏、效率工具。每份榜单按用途筛选，无竞价排名。",
     canonical: `${SITE}/best/`, crumb: "榜单", h1: "全部精选榜",
-    lead: "从 4,071 件作品里挑出的可用清单。榜单按用途组织，附一句为什么值得试；没有付费位，也不会因为投稿多就往前排。",
+    lead: `从 ${totalProducts} 件作品里挑出的可用清单。榜单按用途组织，附一句为什么值得试；没有付费位，也不会因为投稿多就往前排。`,
     cards: zhRanks.join("\n"), collectionName: "Indie Maker ranking index",
-    summary: [["精选榜", String(RANKINGS.length)], ["入选作品", String(totalPicks)], ["筛选自", "4,071 件"]]
+    summary: [["精选榜", String(RANKINGS.length)], ["入选作品", String(totalPicks)], ["筛选自", `${totalProducts} 件`]]
   }));
   await write("en/best/index.html", page({
     lang: "en", path: "/en/best/", altLang: "zh-CN", altHref: `${SITE}/best/`,
     title: "All rankings - best free indie tools & games | Indie Maker",
     desc: "Six curated rankings of indie-made AI tools, browser extensions, dev tools, free tools, indie games and productivity apps. No paid placements.",
     canonical: `${SITE}/en/best/`, crumb: "Rankings", h1: "All rankings",
-    lead: "Hand-picked shortlists from 4,071 indie products, grouped by what you are trying to do. No sponsored slots, no paid ranking.",
+    lead: `Hand-picked shortlists from ${totalProducts} indie products, grouped by what you are trying to do. No sponsored slots, no paid ranking.`,
     cards: enRanks.join("\n"), collectionName: "Indie Maker ranking index (English)",
-    summary: [["Curated lists", String(RANKINGS.length)], ["Picks", String(totalPicks)], ["From", "4,071 products"]]
+    summary: [["Curated lists", String(RANKINGS.length)], ["Picks", String(totalPicks)], ["From", `${totalProducts} products`]]
   }));
 
   // ── /en/weekly.html 英文周报入口 ───────────────────────────────

@@ -296,7 +296,7 @@ export const EN_HOME = {
 // 页面外壳
 // ═══════════════════════════════════════════════════════════
 
-function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, zhUrl, jsonLd = [], body, footer, discoverHome = null, mainClass = "detail-main" }) {
+function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, zhUrl, jsonLd = [], body, footer, discoverHome = null, mainClass = "detail-main", robots = "index, follow" }) {
   const ldTags = [...jsonLd, organizationLd].map((s) => `<script type="application/ld+json">${s}</script>`).join("\n  ");
   return `<!DOCTYPE html>
 <html lang="en">
@@ -305,7 +305,7 @@ function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, z
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="${robots}">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="en" href="${canonical}">
   <link rel="alternate" hreflang="zh-CN" href="${zhUrl}">
@@ -1155,6 +1155,8 @@ function renderEnCategoryPage(cat, catSlug, productsInCat, slugMap, descEnMap, a
     desc: `Browse ${productsInCat.length} ${catEn.toLowerCase()} built by indie developers, with English descriptions, updated daily. Entirely free directory, no paid ranking.${page > 1 ? ` Page ${page} of ${totalPages}.` : ""}`,
     canonical,
     zhUrl,
+    // [SEO P1-2] 分类分页与第 1 页内容高度重复，不进索引但保留内链传递
+    robots: page > 1 ? "noindex, follow" : "index, follow",
     jsonLd: [listLD],
     // 分类页是「列表页」不是「阅读页」：需要 1160px 才排得下 4 列，
     // 沿用 detail-main 的 880px 会退回 3 列、页高翻倍（与中文分类页同一处理）。
