@@ -4,14 +4,14 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-09T03:41:20.570Z",
+  "generatedAt": "2026-12-09T04:04:48.991Z",
   "upstreamHash": "bc38ce062506d6418702a618b460d912dc3bf4ca3264f7367ae4b6c4622f499f",
   "counts": {
-    "total": 4130,
-    "main": 3387,
+    "total": 4131,
+    "main": 3388,
     "programmer": 520,
     "game": 223,
-    "custom": 25
+    "custom": 26
   },
   "categoryCounts": {
     "AI 工具": 1421,
@@ -22,10 +22,10 @@
     "音视频": 754,
     "文档办公": 439,
     "游戏娱乐": 239,
+    "教育学习": 236,
     "开发工具": 856,
     "生活服务": 143,
-    "浏览器扩展": 510,
-    "教育学习": 235
+    "浏览器扩展": 510
   },
   "projects": [
     {
@@ -186,6 +186,23 @@
       "extraLinks": [],
       "categories": [
         "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-25",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "易学啦团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "易学啦 - AI互动课件",
+      "url": "https://www.yixuela.cn/",
+      "status": "online",
+      "description": "面向小学、初中和高中教师的 AI 互动课件与教学资源平台。",
+      "extraLinks": [],
+      "categories": [
+        "教育学习"
       ],
       "source": "custom"
     },
