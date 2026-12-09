@@ -394,11 +394,17 @@ jobs:
         id: deployment
 
       # ── Catch-up：服务端自追赶，闭环收尾 ──────────────────────────────────
-      # 本次 run 结束时再查一次上游指纹：若上游在运行期间又更新了（或本次任一
-      # 步骤失败导致没追平），用 GitHub REST API 触发下一次 workflow_dispatch，
-      # 由下一轮的指纹门决定要不要真同步。这样 GitHub schedule 无论怎么延迟，
-      # 只要有一条 run 被触发，就能一路追平上游，不需要本机 WorkBuddy 参与。
-      # catchupDepth 上限 5，防止上游持续变动 / 持续失败时无限触发。
+      # 本次 run 结束时再查一次上游指纹：只有「上游还没追平」才触发下一次
+      # workflow_dispatch，由下一轮的指纹门决定要不要真同步。这样 GitHub schedule
+      # 无论怎么延迟，只要有一条 run 被触发，就能一路追平上游，不需要本机参与。
+      #
+      # 2026-12-09 收紧：旧逻辑把 job.status != success 也当触发理由，结果
+      # EdgeOne 套餐额度耗尽时，上游明明已同步完毕，仍连跑满 5 轮 dispatch 空转，
+      # 白烧 Actions 分钟并产生一串 sync 提交。上游指纹门本身已覆盖
+      # 「sync 中途失败 → upstreamHash 未更新 → NEEDS=true」的自愈场景，
+      # 所以这里只看 NEEDS，不再看 job 状态；部署侧失败交给下一轮 cron
+      # 或 forceDeploy 补发（产物指纹未记录，下一轮会自动重新尝试部署）。
+      # catchupDepth 硬上限 5 轮，跑满即停，防上游持续变动时无限触发。
       - name: Catch-up - recheck upstream and trigger next run if needed
         if: always()
         env:
@@ -406,19 +412,19 @@ jobs:
           CATCHUP_DEPTH: ${{ github.event.inputs.catchupDepth || '0' }}
         run: |
           DEPTH=${CATCHUP_DEPTH:-0}
+          # 最多 5 轮：DEPTH 0..4 可触发第 1..5 轮，第 5 轮结束后必定停止。
           if [ "$DEPTH" -ge 5 ]; then
             echo "::warning::Catch-up 链已达上限 $DEPTH，停止自触发（等下一轮 cron）"
             exit 0
           fi
           NEEDS=$(node scripts/check-sync-needed.mjs)
           echo "catchup_needs_sync=$NEEDS"
-          # 上游没变 且 本次 job 无失败步骤 → 已追平，不触发
-          if [ "$NEEDS" = "false" ] && [ "${{ job.status }}" = "success" ]; then
-            echo "已追平上游，闭环结束"
+          if [ "$NEEDS" = "false" ]; then
+            echo "已追平上游，闭环结束（job 状态=${{ job.status }}；部署侧失败由下一轮 cron / forceDeploy 补发）"
             exit 0
           fi
           NEXT=$((DEPTH + 1))
-          echo "上游仍有更新或本次 job 状态=${{ job.status }} → 触发第 $NEXT 轮追赶"
+          echo "上游仍有更新 → 触发第 $NEXT 轮追赶"
           curl -sS -f -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
