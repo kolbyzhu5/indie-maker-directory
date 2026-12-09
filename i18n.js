@@ -27,6 +27,10 @@ const DISCOVER = {
     discoverAiPicks: "任务相关推荐", discoverAiOfficial: "推广专区", discoverAiAd: "广告", discoverAiCommission: "本站可能从符合条件的购买获得佣金，不影响目录排序。", discoverAiNoCommission: "直达官网，不产生联盟佣金。",
     discoverTryTask: "试着让 AI 找工具", discoverTaskPptExample: "我想制作 PPT", discoverTaskImageExample: "我要处理图片", discoverTaskResumeExample: "帮我做一份简历",
     discoverFriends: "友情专区", discoverFriendsDesc: "看看其他独立开发者维护的网站。", discoverFriendName: "造梦橱窗", discoverFriendDesc: "独立开发者作品收录榜，免费投稿。", discoverFriendsApply: "申请友链",
+    friendDescProductHunt: "每日新品发布榜，独立产品首发地。", friendDescTrustmrr: "已验证收入的独立项目数据库。",
+    friendDescCakegrowth: "面向 AI 产品的联盟营销平台。", friendDescW2solo: "中文独立开发者社区与作品广场。",
+    friendDescAibot: "中文 AI 工具导航与资讯站。", friendDescOpenfuture: "免费提交的 AI 工具目录。",
+    friendDescFuturetools: "人工策展的 AI 工具精选。", friendDescToolpilot: "带对比与评价的工具目录。",
     discoverMoreCats: "查看全部分类", discoverFewerCats: "收起分类", categoryAll: "全部分类", discoverOpenCollection: "查看专题"
   },
   en: {
@@ -54,6 +58,10 @@ const DISCOVER = {
     discoverAiPicks: "Related picks", discoverAiOfficial: "Promoted picks", discoverAiAd: "Advertisement", discoverAiCommission: "We may earn a commission on qualifying purchases. Directory rankings are unaffected.", discoverAiNoCommission: "Direct links to official sites. We earn no commission.",
     discoverTryTask: "Try a task with AI", discoverTaskPptExample: "I want to make a slide deck", discoverTaskImageExample: "I need to edit a photo", discoverTaskResumeExample: "Help me write a résumé",
     discoverFriends: "Friends of Indie Maker", discoverFriendsDesc: "Explore other sites built by indie developers.", discoverFriendName: "Dream Window", discoverFriendDesc: "An indie product showcase with free submissions.", discoverFriendsApply: "Request a link exchange",
+    friendDescProductHunt: "Daily launch leaderboard for new products.", friendDescTrustmrr: "Verified-revenue database for indie projects.",
+    friendDescCakegrowth: "Affiliate marketing platform for AI products.", friendDescW2solo: "Chinese indie maker community and showcase.",
+    friendDescAibot: "Chinese AI tools directory and news hub.", friendDescOpenfuture: "Free-submission AI tools directory.",
+    friendDescFuturetools: "Hand-curated AI tools collection.", friendDescToolpilot: "Tool directory with comparisons and reviews.",
     discoverMoreCats: "Show all categories", discoverFewerCats: "Show fewer", categoryAll: "All categories", discoverOpenCollection: "View collection"
   }
 };
