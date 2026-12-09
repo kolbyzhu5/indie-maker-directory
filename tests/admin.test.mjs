@@ -170,6 +170,98 @@ test("绑定 ADMIN_RATE_KV 时失败计数写入 KV，可在 isolate 之外共�
   assert.equal(JSON.parse([...store.values()][0]).count, 5);
 });
 
+// ——— 运营看板 action ———
+const freshIssue = (over = {}) => issue({ created_at: new Date().toISOString(), user: { login: "kolbyzhu5" }, ...over });
+
+test("analytics 需要会话、只拉 submission 队列且不下发 PAT", async () => {
+  const cookie = await login();
+  assert.equal((await call({ action: "analytics" })).status, 401);
+  const seen = [];
+  const res = await call({ action: "analytics", range: "7d" }, { Cookie: `imd_admin=${cookie}` }, async (url, init) => {
+    seen.push(url);
+    assert.match(url, /\/issues\?labels=submission&state=all&per_page=100&page=1&sort=created&direction=desc/);
+    assert.equal(init.method, "GET");
+    assert.equal(init.headers.Authorization, `Bearer ${env.GITHUB_SUBMIT_TOKEN}`);
+    return jsonResponse([freshIssue(), freshIssue({ number: 13, labels: [{ name: "submission" }, { name: "approved" }] })]);
+  });
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.analytics.meta.range, "7d");
+  assert.equal(body.analytics.kpi.applications, 2);
+  assert.equal(body.analytics.kpi.accounts, 1); // issue.user.login 去重
+  assert.equal(body.analytics.outcomes.approved, 1);
+  assert.equal(seen.length, 1);
+  assert.ok(!JSON.stringify(body).includes(env.GITHUB_SUBMIT_TOKEN), "看板响应不得包含凭据");
+  assert.ok(!JSON.stringify(body).includes(env.ADMIN_PASSCODE));
+  // 非法 range 回退到 30d；上游报错时不返回缓存或空看板伪装成功。
+  const bad = await call({ action: "analytics", range: "bogus" }, { Cookie: `imd_admin=${cookie}` }, async (url) => {
+    assert.match(url, /page=1/);
+    return jsonResponse({}, 500);
+  });
+  assert.equal(bad.status, 502);
+  assert.equal((await bad.json()).error, "upstream");
+});
+
+test("analytics 分页拉全量并在短页停止", async () => {
+  const cookie = await login();
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  const seen = [];
+  const paged = await call({ action: "analytics", range: "30d" }, headers, async (url) => {
+    seen.push(url);
+    return jsonResponse(url.includes("page=1&") ? Array.from({ length: 100 }, () => freshIssue()) : [freshIssue({ number: 200 })]);
+  });
+  assert.equal(paged.status, 200);
+  assert.equal(seen.length, 2);
+  assert.match(seen[1], /page=2/);
+  const pagedBody = await paged.json();
+  assert.equal(pagedBody.analytics.meta.scanned, 101);
+  assert.equal(pagedBody.analytics.meta.truncated, false);
+
+});
+
+test("analytics 60s 缓存与 review 后失效", async () => {
+  const cookie = await login();
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  let hits = 0;
+  const upstream = async () => { hits++; return jsonResponse([freshIssue()]); };
+  const first = await call({ action: "analytics", range: "90d" }, headers, upstream);
+  assert.equal((await first.json()).analytics.kpi.applications, 1);
+  const second = await call({ action: "analytics", range: "90d" }, headers, upstream);
+  assert.equal((await second.json()).cached, true);
+  assert.equal(hits, 1);
+  // 审核动作清空缓存，下一次聚合必须重新拉 GitHub
+  const reviewed = await call({ action: "review", number: 12, decision: "approved" }, headers, async (url) => {
+    if (/\/issues\/12$/.test(url)) return jsonResponse(issue());
+    return jsonResponse([]);
+  });
+  assert.equal(reviewed.status, 200);
+  const third = await call({ action: "analytics", range: "90d" }, headers, upstream);
+  assert.equal(third.status, 200);
+  assert.equal((await third.json()).cached, undefined);
+  assert.equal(hits, 2);
+});
+
+test("dry-run 看板不发外联，且能给出多天、多结果的可演练样例", async () => {
+  const res = await call({ action: "login", passcode: env.ADMIN_PASSCODE }, {}, noFetch, dryEnv);
+  const cookie = res.headers.get("set-cookie").match(/imd_admin=([^;]+)/)[1];
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  const dash = await call({ action: "analytics", range: "30d" }, headers, noFetch, dryEnv);
+  assert.equal(dash.status, 200);
+  const body = await dash.json();
+  assert.equal(body.dryRun, true);
+  assert.ok(body.analytics.kpi.applications >= 10);
+  assert.ok(body.analytics.outcomes.approved > 0);
+  assert.ok(body.analytics.outcomes.rejected > 0);
+  assert.ok(body.analytics.outcomes.pending > 0);
+  assert.ok(body.analytics.topics.length > 0);
+  assert.ok(body.analytics.people.accounts > 0);
+  assert.ok(body.analytics.recent.length <= 10);
+  assert.equal(body.analytics.meta.truncated, false);
+  const all = await call({ action: "analytics", range: "all" }, headers, noFetch, dryEnv);
+  assert.equal((await all.json()).analytics.meta.range, "all");
+});
+
 test("review 只接受队列内的未审核单据，越权编号不打标签", async () => {
   const cookie = await login();
   const headers = { Cookie: `imd_admin=${cookie}` };
@@ -196,4 +288,16 @@ test("review 只接受队列内的未审核单据，越权编号不打标签", a
   });
   assert.equal(missing.status, 404);
   assert.equal(labeled, false);
+});
+
+test("analytics 达到分页上限时如实标记 truncated，不假装数据完整", async () => {
+  const cookie = await login();
+  let pages = 0;
+  const res = await call({ action: "analytics", range: "all" }, { Cookie: `imd_admin=${cookie}` },
+    async () => { pages++; return jsonResponse(Array.from({ length: 100 }, () => freshIssue())); });
+  assert.equal(res.status, 200);
+  assert.equal(pages, 10);
+  const body = await res.json();
+  assert.equal(body.analytics.meta.scanned, 1000);
+  assert.equal(body.analytics.meta.truncated, true);
 });
