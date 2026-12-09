@@ -1,4 +1,5 @@
 import { parseIssueBody } from "../../submit-fields.js";
+import { aggregateAnalytics, RANGES } from "../../analytics.js";
 
 // GET/POST /api/admin — 收录审核后台的唯一后端端点。
 //
@@ -11,6 +12,7 @@ import { parseIssueBody } from "../../submit-fields.js";
 //   POST {action:"logout"}                           → 清会话
 //   POST {action:"submissions", state:"open"|"all"} → 列 submission 队列
 //   POST {action:"review", number, decision}         → 打 approved / rejected 标签
+//   POST {action:"analytics", range:"7d"|"30d"|"90d"|"all"} → 运营看板聚合结果
 //
 // 全部走 POST：同源 GET 不带 Origin 头，会让「必须同源」这道校验形同虚设。
 //
@@ -33,6 +35,10 @@ const UPSTREAM_TIMEOUT = 9000;
 // 登录失败锁定：10 分钟窗口内错 5 次，锁到窗口结束；成功登录立刻清零。
 const LOGIN_WINDOW = 10 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 5;
+// 看板聚合：分页拉全量 submission Issues，短缓存 60s，总预算仍是 9s。
+const ANALYTICS_TTL = 60_000;
+const ANALYTICS_PER_PAGE = 100;
+const ANALYTICS_MAX_PAGES = 10;
 const BASE_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -50,6 +56,8 @@ let requests = 0;
 // per-isolate 失败计数；绑定了 ADMIN_RATE_KV 时优先用 KV 做跨 isolate 全局限流。
 // key 是 HMAC(secret, 客户端 IP) 的十六进制串，不落明文 IP。
 const loginFailures = new Map();
+// 看板结果按 range 缓存；review 成功后清空，避免刚审核完还看到旧构成。
+const analyticsCache = new Map();
 
 // 固定长度比较，避免用 === 提前退出泄露口令/签名前缀。
 function safeEqual(a, b) {
@@ -230,6 +238,8 @@ function shapeIssue(issue) {
     url: issue.html_url,
     state: issue.state,
     createdAt: issue.created_at,
+    // 公开 GitHub 登录名，只用于「独立提交账号」去重；不下发任何邮箱或身份信息。
+    account: typeof issue.user?.login === "string" ? issue.user.login : "",
     labels,
     approved: labels.includes("approved"),
     rejected: labels.includes("rejected"),
@@ -251,6 +261,85 @@ async function submissions(env, upstreamFetch, state) {
     const issues = await response.json();
     if (!Array.isArray(issues)) return reply(502, { error: "upstream-format" });
     return reply(200, { ok: true, items: issues.map(shapeIssue) });
+  } catch { return reply(controller.signal.aborted ? 504 : 502, { error: "upstream" }); }
+  finally { clearTimeout(timer); }
+}
+
+// 本地看板演练数据：形状与 shapeIssue() 完全一致，跨度 12 天，覆盖三种结果与多类主题词。
+// 只在 ADMIN_DRY_RUN=true 时出现，绝不进入生产响应，也不写真实 Issue。
+const DEV_ANALYTICS_SEEDS = [
+  ["AI 海报生成器", "用 AI 大模型自动生成海报图片，支持中文提示词", ["AI 工具", "图片工具"], "青禾", "maker-a", "approved"],
+  ["PDF 中文翻译", "把 PDF 文档翻译成中文并保留排版，适合开发者阅读", ["文档办公", "AI 工具"], "Lin", "maker-a", "approved"],
+  ["RepoPulse", "监控 GitHub 仓库数据，生成开源项目分析报表", ["开发工具", "效率工具"], "阿岩", "maker-b", "pending"],
+  ["单词卡片", "面向背单词学习场景的浏览器扩展与笔记同步", ["浏览器扩展", "教育学习"], "Nina", "maker-c", "rejected"],
+  ["剪映轻剪辑", "在线视频剪辑与音频降噪，免费使用无需部署", ["音视频", "免费工具"], "老周", "maker-c", "approved"],
+  ["LandingKit", "快速生成 SEO 落地页，帮助独立开发者做增长推广", ["开发工具", "效率工具"], "Kai", "maker-d", "pending"],
+  ["表格透视", "把 CSV 数据变成可视化 dashboard 与统计图表", ["文档办公", "效率工具"], "小满", "maker-b", "approved"],
+  ["头像工坊", "图片抠图与设计素材生成，支持批量导出", ["图片工具"], "青禾", "maker-a", "pending"],
+  ["CodeReview Bot", "接入 API 自动审查代码并给出 debug 建议", ["开发工具", "AI 工具"], "阿岩", "maker-b", "approved"],
+  ["会议速记", "音视频转文字笔记，自动输出 Markdown 文档", ["效率工具", "文档办公"], "Nina", "maker-c", "pending"],
+  ["自托管看板", "开源免费的 self-host 数据分析工具", ["开发工具", "免费工具"], "Kai", "maker-d", "rejected"],
+  ["课程排期表", "给教育学习场景做课程表与工作流自动化", ["教育学习", "效率工具"], "小满", "maker-b", "approved"],
+  ["截图美化", "浏览器插件一键截图并进行图像设计标注", ["浏览器扩展", "图片工具"], "老周", "maker-c", "pending"],
+  ["PromptBase", "管理大模型提示词，支持 AI agent 工作流", ["AI 工具"], "青禾", "maker-a", "approved"],
+  ["播客转写", "把播客音频转成中英翻译文档", ["音视频", "文档办公"], "Lin", "maker-a", "pending"],
+  ["流量罗盘", "SEO 数据分析与营销增长监控", ["效率工具"], "Kai", "maker-d", "approved"],
+  ["图标工厂", "批量生成 SVG 图片与设计资产", ["图片工具", "开发工具"], "小满", "maker-b", "pending"],
+  ["学习打卡", "免费的学习笔记与背单词工作流", ["教育学习", "免费工具"], "Nina", "maker-c", "approved"]
+];
+
+function devAnalyticsItems() {
+  const now = Date.now();
+  return DEV_ANALYTICS_SEEDS.map(([name, description, categories, maker, account, outcome], i) => {
+    const createdAt = new Date(now - (i % 12) * 86_400_000 - (i % 5) * 3_600_000).toISOString();
+    const labels = ["submission"];
+    if (outcome !== "pending") labels.push(outcome);
+    return {
+      number: 900100 + i, title: `[收录申请] ${name}`, state: outcome === "pending" ? "open" : "closed",
+      url: "https://github.com/kolbyzhu5/indie-maker-directory/issues", createdAt, labels, account,
+      approved: outcome === "approved", rejected: outcome === "rejected",
+      data: { name, url: `https://example.com/dev-${i}`, description, maker, categories, status: "online" },
+      parseError: null
+    };
+  });
+}
+
+// 分页拉全量 submission Issues；GitHub 单页上限 100，最多 10 页（1000 条），
+// 到上限就标记 truncated，让前端知道趋势可能被截断，而不是假装数据完整。
+async function fetchAnalyticsIssues(env, upstreamFetch, signal) {
+  const all = [];
+  for (let page = 1; page <= ANALYTICS_MAX_PAGES; page++) {
+    const response = await github(env, upstreamFetch,
+      `/issues?labels=submission&state=all&per_page=${ANALYTICS_PER_PAGE}&page=${page}&sort=created&direction=desc`, { signal });
+    if (!response.ok) return { status: response.status === 429 ? 429 : 502 };
+    const issues = await response.json();
+    if (!Array.isArray(issues)) return { status: 502 };
+    all.push(...issues);
+    if (issues.length < ANALYTICS_PER_PAGE) return { items: all.map(shapeIssue), truncated: false };
+  }
+  return { items: all.map(shapeIssue), truncated: true };
+}
+
+async function analytics(input, env, upstreamFetch) {
+  const range = RANGES.includes(input.range) ? input.range : "30d";
+  if (env.ADMIN_DRY_RUN === "true") {
+    const items = devAnalyticsItems();
+    return reply(200, { ok: true, dryRun: true, analytics: aggregateAnalytics(items, { range, scanned: items.length }) });
+  }
+  const cached = analyticsCache.get(range);
+  if (cached && Date.now() - cached.at < ANALYTICS_TTL) {
+    return reply(200, { ok: true, cached: true, analytics: cached.analytics });
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT);
+  try {
+    const result = await fetchAnalyticsIssues(env, upstreamFetch, controller.signal);
+    if (result.status) return reply(result.status, { error: "upstream" });
+    const data = aggregateAnalytics(result.items, {
+      range, scanned: result.items.length, truncated: result.truncated
+    });
+    analyticsCache.set(range, { at: Date.now(), analytics: data });
+    return reply(200, { ok: true, analytics: data });
   } catch { return reply(controller.signal.aborted ? 504 : 502, { error: "upstream" }); }
   finally { clearTimeout(timer); }
 }
@@ -291,6 +380,7 @@ async function review(input, env, upstreamFetch) {
     const response = await github(env, upstreamFetch, `/issues/${number}/labels`,
       { method: "POST", body: { labels: [decision] }, signal: controller.signal });
     if (!response.ok) return reply(response.status === 429 ? 429 : 502, { error: "upstream" });
+    analyticsCache.clear(); // 审核结果变了，看板下一次请求必须重新聚合
     return reply(200, { ok: true, number, decision, url: `https://github.com/${env.ADMIN_REPO || REPO_DEFAULT}/issues/${number}` });
   } catch { return reply(controller.signal.aborted ? 504 : 502, { error: "upstream" }); }
   finally { clearTimeout(timer); }
@@ -331,11 +421,11 @@ async function handle({ request, env }, upstreamFetch) {
     if (!input || typeof input !== "object") return reply(400, { error: "body" });
     if (input.action === "login") return await login(input, env, request);
     if (input.action === "logout") return logout(env);
-    if (input.action === "submissions" || input.action === "review") {
+    if (input.action === "submissions" || input.action === "review" || input.action === "analytics") {
       if (!await validSession(request, env)) return reply(401, { error: "auth" });
-      return input.action === "submissions"
-        ? await submissions(env, upstreamFetch, input.state === "all" ? "all" : "open")
-        : await review(input, env, upstreamFetch);
+      if (input.action === "submissions") return await submissions(env, upstreamFetch, input.state === "all" ? "all" : "open");
+      if (input.action === "analytics") return await analytics(input, env, upstreamFetch);
+      return await review(input, env, upstreamFetch);
     }
     return reply(404, { error: "action" });
   } catch { return reply(500, { error: "internal" }); }

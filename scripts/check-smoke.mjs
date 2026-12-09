@@ -61,7 +61,10 @@ try {
   for (const secret of ["GITHUB_SUBMIT_TOKEN", "ADMIN_SESSION_SECRET", "github_pat_", "ghp_"]) {
     assert.ok(!admin.includes(secret), `审核后台前端泄露了 ${secret}`);
   }
-  pass("审核后台入口在部署包内，未被索引且不含凭据");
+  assert.ok(admin.includes('id="dashView"') && admin.includes('call("analytics"'),
+    "审核后台缺少运营看板视图或 analytics 接口调用");
+  assert.ok(!/<script[^>]+src=/iu.test(admin), "审核后台不得引入外部脚本");
+  pass("审核后台入口在部署包内，未被索引且不含凭据，运营看板视图齐全");
   console.log("[check:smoke] 全部通过");
 } catch (error) {
   console.error(`::error::[check:smoke] ${error.message}`);

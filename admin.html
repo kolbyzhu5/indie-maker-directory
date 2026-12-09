@@ -12,7 +12,7 @@
     :root { --ink: #103832; --paper: #f5f0e6; --lime: #dbf0ab; --muted: #69756f; --line: #ded6c4; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
     h1 { font-size: 22px; margin: 0; letter-spacing: .02em; }
     .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
@@ -51,7 +51,40 @@
     .dialog h3 { margin: 0 0 8px; font-size: 17px; }
     .dialog p { color: var(--muted); font-size: 14px; margin: 0 0 18px; white-space: pre-wrap; }
     .dialog-actions { display: flex; gap: 10px; justify-content: flex-end; }
-    @media (max-width: 520px) { .wrap { padding: 18px 12px 48px; } .card { padding: 14px; } }
+    /* 运营看板：Bento 网格 + 线性描边，沿用后台的 lime / cream 体系，不引第三方图表库。 */
+    .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .kpi .v { font-size: 26px; font-weight: 650; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .kpi .k { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+    .grid .panel { margin-bottom: 0; }
+    .panel h3 { font-size: 14px; margin: 0 0 4px; letter-spacing: .02em; }
+    .cap { color: var(--muted); font-size: 12px; margin: 0 0 14px; }
+    .brow { display: flex; align-items: center; gap: 10px; margin: 9px 0; font-size: 13px; }
+    .brow .lab { width: 108px; flex: none; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .brow .track { flex: 1; height: 9px; background: var(--paper); border-radius: 999px; overflow: hidden; }
+    .brow .fill { height: 100%; background: var(--ink); border-radius: 999px; }
+    .brow .fill.ok { background: #84b98a; }
+    .brow .fill.no { background: #d4938b; }
+    .brow .fill.wait { background: var(--lime); border: 1px solid var(--line); }
+    .brow .num { width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
+    svg.trend { width: 100%; height: 190px; display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+    td.desc { color: var(--muted); max-width: 280px; overflow-wrap: anywhere; }
+    .tag { border-radius: 999px; padding: 2px 8px; font-size: 11px; border: 1px solid var(--line); white-space: nowrap; }
+    .tag.approved { background: #e7f2ff; border-color: #9dc2f0; }
+    .tag.rejected { background: #fbe9e7; border-color: #e6b3ac; }
+    .tag.pending { background: var(--lime); }
+    .foot { color: var(--muted); font-size: 12px; line-height: 1.9; margin: 4px 0 0; }
+    .fact { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 7px 0; font-size: 13px; }
+    .fact:last-of-type { border-bottom: 0; }
+    .fact b { font-weight: 600; font-variant-numeric: tabular-nums; }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(3, 1fr); } .grid, .grid.three { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .wrap { padding: 18px 12px 48px; } .card { padding: 14px; } .kpis { grid-template-columns: repeat(2, 1fr); } .panel { padding: 14px; } }
   </style>
 </head>
 <body>
@@ -71,16 +104,58 @@
 
     <section id="console" hidden>
       <header>
-        <div><h1>收录审核</h1><div class="sub">通过 / 驳回会触发既有审核工作流，自动上架或回复并关单。</div></div>
+        <div><h1>收录审核</h1><div id="consoleSub" class="sub">通过 / 驳回会触发既有审核工作流，自动上架或回复并关单。</div></div>
         <div class="bar" style="margin:0"><button id="refresh" type="button">刷新</button><button id="logout" type="button">退出</button></div>
       </header>
       <div class="bar">
-        <button id="filterOpen" class="active" type="button">待审</button>
-        <button id="filterAll" type="button">全部</button>
+        <button id="tabQueue" class="active" type="button">审核队列</button>
+        <button id="tabDash" type="button">运营看板</button>
         <span id="count" class="count"></span>
       </div>
       <div id="msg" class="msg" hidden></div>
-      <div id="list"></div>
+
+      <div id="queueView">
+        <div class="bar">
+          <button id="filterOpen" class="active" type="button">待审</button>
+          <button id="filterAll" type="button">全部</button>
+        </div>
+        <div id="list"></div>
+      </div>
+
+      <section id="dashView" hidden>
+        <div class="bar">
+          <span class="sub">时间范围</span>
+          <button class="rangeBtn" data-range="7d" type="button">近 7 天</button>
+          <button class="rangeBtn active" data-range="30d" type="button">近 30 天</button>
+          <button class="rangeBtn" data-range="90d" type="button">近 90 天</button>
+          <button class="rangeBtn" data-range="all" type="button">全部</button>
+          <span id="dashRange" class="count"></span>
+        </div>
+        <div id="kpis" class="kpis"></div>
+        <div class="grid">
+          <div class="panel">
+            <h3>每日申请趋势</h3>
+            <p class="cap">按北京时间归集到自然日 · 深色柱为该日申请总数</p>
+            <div id="trend"></div>
+          </div>
+          <div class="panel">
+            <h3>审核结果构成</h3>
+            <p class="cap">按 Issue 标签判定，通过率 = 通过 /（通过 + 驳回）</p>
+            <div id="outcomes"></div>
+          </div>
+        </div>
+        <div class="grid three">
+          <div class="panel"><h3>分类分布</h3><p class="cap">申请表单 categories，可多选</p><div id="categories"></div></div>
+          <div class="panel"><h3>产品主题词</h3><p class="cap">name + description 的规则词典命中</p><div id="topics"></div></div>
+          <div class="panel"><h3>人数口径</h3><p class="cap">Issue 无真实身份，两个口径不可混用</p><div id="people"></div></div>
+        </div>
+        <div class="panel">
+          <h3>最近申请明细</h3>
+          <p class="cap">按提交时间倒序，最多 10 条</p>
+          <div id="recent"></div>
+        </div>
+        <p id="dashFoot" class="foot"></p>
+      </section>
     </section>
   </div>
 
@@ -102,6 +177,8 @@
     var API = "/api/admin";
     var $ = function (id) { return document.getElementById(id); };
     var filter = "open";
+    var view = "queue";
+    var range = "30d";
     var flash = "";
     var pendingOk = null;
     var host = location.hostname;
@@ -163,6 +240,157 @@
       try { return new Date(iso).toLocaleString("zh-CN", { hour12: false }); } catch (_) { return ""; }
     }
 
+    // ——— 运营看板：所有 Issue 字段一律走 textContent，不拼 innerHTML，不引第三方库。 ———
+    var NS = "http://www.w3.org/2000/svg";
+    function svgEl(tag, attrs) {
+      var node = document.createElementNS(NS, tag);
+      Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+      return node;
+    }
+    function safeLink(url, text) {
+      var a = el("a", "", text);
+      // 只接受 GitHub Issue 链接，避免任何异常 href 协议进入后台 DOM。
+      if (typeof url === "string" && /^https:\/\/github\.com\//.test(url)) {
+        a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      } else { a.setAttribute("aria-disabled", "true"); }
+      return a;
+    }
+    function kpiCard(value, label) {
+      var box = el("div", "kpi");
+      box.appendChild(el("div", "v", value));
+      box.appendChild(el("div", "k", label));
+      return box;
+    }
+    function bars(id, rows, variant) {
+      var box = $(id); box.textContent = "";
+      if (!rows.length) { box.appendChild(el("p", "msg", "暂无数据")); return; }
+      var max = rows.reduce(function (m, r) { return Math.max(m, Number(r.count) || 0); }, 1);
+      rows.forEach(function (r) {
+        var row = el("div", "brow");
+        row.appendChild(el("span", "lab", r.name));
+        var track = el("div", "track");
+        var fill = el("div", "fill" + (r.cls ? " " + r.cls : (variant ? " " + variant : "")));
+        fill.style.width = Math.max(2, Math.round((Number(r.count) || 0) / max * 100)) + "%";
+        track.appendChild(fill);
+        row.appendChild(track);
+        row.appendChild(el("span", "num", r.count));
+        box.appendChild(row);
+      });
+    }
+    function trendChart(daily) {
+      var box = $("trend"); box.textContent = "";
+      if (!daily.length) { box.appendChild(el("p", "msg", "暂无数据")); return; }
+      var W = 720, H = 190, pad = 24, bottom = 26;
+      var max = daily.reduce(function (m, d) { return Math.max(m, d.total || 0); }, 1);
+      var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "trend", role: "img", "aria-label": "每日申请量趋势" });
+      [0, .5, 1].forEach(function (p) {
+        var y = H - bottom - p * (H - bottom - pad);
+        svg.appendChild(svgEl("line", { x1: pad, y1: y, x2: W - pad, y2: y, stroke: "#ded6c4", "stroke-width": 1 }));
+        var lab = svgEl("text", { x: 0, y: y - 3, "font-size": 10, fill: "#69756f" });
+        lab.textContent = String(Math.round(max * p));
+        svg.appendChild(lab);
+      });
+      var bw = (W - pad * 2) / daily.length;
+      daily.forEach(function (d, i) {
+        var h = (d.total || 0) / max * (H - bottom - pad);
+        svg.appendChild(svgEl("rect", {
+          x: pad + i * bw + Math.min(1, bw * .12), y: H - bottom - h,
+          width: Math.max(1, bw * .76), height: Math.max(d.total ? 1 : 0, h),
+          fill: "#103832", rx: Math.min(2, bw / 4)
+        }));
+      });
+      var marks = daily.length <= 8 ? [0, daily.length - 1] : [0, Math.floor((daily.length - 1) / 2), daily.length - 1];
+      marks.forEach(function (i) {
+        var t = svgEl("text", {
+          x: Math.min(W - pad - 56, pad + i * bw), y: H - 6, "font-size": 10, fill: "#69756f"
+        });
+        t.textContent = String(daily[i].date || "").slice(5);
+        svg.appendChild(t);
+      });
+      box.appendChild(svg);
+    }
+    function fact(label, value) {
+      var row = el("div", "fact");
+      row.appendChild(el("span", "", label));
+      row.appendChild(el("b", "", value));
+      return row;
+    }
+    function renderDash(a) {
+      var k = a.kpi, p = a.people, o = a.outcomes, m = a.meta;
+      var kpis = $("kpis"); kpis.textContent = "";
+      [
+        [k.applications, "申请总数"], [k.accounts, "独立提交账号"], [k.makers, "独立开发者 maker"],
+        [k.approvalRate + "%", "通过率"], [k.pending, "待处理"], [k.avgPerDay, "日均申请"]
+      ].forEach(function (pair) { kpis.appendChild(kpiCard(pair[0], pair[1])); });
+      trendChart(a.daily || []);
+      bars("outcomes", [
+        { name: "已通过", count: o.approved, cls: "ok" },
+        { name: "已驳回", count: o.rejected, cls: "no" },
+        { name: "待处理", count: o.pending, cls: "wait" }
+      ]);
+      bars("categories", a.categories || []);
+      bars("topics", a.topics || []);
+      var people = $("people"); people.textContent = "";
+      people.appendChild(fact("独立提交账号", p.accounts));
+      people.appendChild(fact("独立开发者 maker", p.makers));
+      people.appendChild(fact("去重产品数", p.uniqueProducts));
+      people.appendChild(fact("重复提交 / 重复率", p.repeatSubmissions + " / " + p.repeatRate + "%"));
+      people.appendChild(el("p", "cap", "账号来自 issue.user.login；开发者来自表单 maker。Issue 不含真实身份，两者都只是可观测口径。"));
+      people.appendChild(el("p", "cap", "结构化字段覆盖 " + a.coverage.parseable + " 条，无法解析 " + a.coverage.unparsable + " 条。"));
+
+      var recent = $("recent"); recent.textContent = "";
+      if (!(a.recent || []).length) { recent.appendChild(el("p", "msg", "该区间内没有申请。")); }
+      else {
+        var table = el("table");
+        var head = el("tr");
+        ["#", "产品", "开发者", "分类", "北京时间", "结果", "Issue"].forEach(function (h) { head.appendChild(el("th", "", h)); });
+        var thead = el("thead"); thead.appendChild(head); table.appendChild(thead);
+        var tbody = el("tbody");
+        a.recent.forEach(function (r) {
+          var tr = el("tr");
+          tr.appendChild(el("td", "", "#" + r.number));
+          var name = el("td"); name.appendChild(el("div", "", r.name));
+          name.appendChild(el("div", "desc", r.description)); tr.appendChild(name);
+          tr.appendChild(el("td", "", r.maker));
+          tr.appendChild(el("td", "", (r.categories || []).join("、") || "—"));
+          tr.appendChild(el("td", "", r.day));
+          var out = el("td");
+          var labels = { approved: "已通过", rejected: "已驳回", pending: "待处理" };
+          out.appendChild(el("span", "tag " + r.outcome, labels[r.outcome] || r.outcome));
+          tr.appendChild(out);
+          var link = el("td"); link.appendChild(safeLink(r.url, "打开 ↗")); tr.appendChild(link);
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody); recent.appendChild(table);
+      }
+      var foot = "数据源：GitHub Issues（submission 标签）与 IMD-SUBMISSION 结构化块；按北京时间（UTC+8）归集到自然日，区间 " +
+        m.from + " ~ " + m.to + "，共扫描 " + m.scanned + " 条、命中 " + m.total + " 条。不采集访客级身份与设备信息，也不额外落库。" +
+        "人数口径：Issue 无真实身份，issue.user.login 去重代表独立提交账号，表单 maker 去重代表独立开发者，两者不可混用。" +
+        "主题词为规则词典命中，用于观察产品特点，不是分类体系。" +
+        (m.truncated ? "注意：Issue 数量达到分页上限，聚合结果可能不完整。" : "");
+      $("dashFoot").textContent = foot;
+      $("dashRange").textContent = m.from + " ~ " + m.to + " · " + m.timezone;
+      $("count").textContent = view === "dash" ? "运营看板" : "";
+    }
+
+    function syncView() {
+      $("tabQueue").classList.toggle("active", view === "queue");
+      $("tabDash").classList.toggle("active", view === "dash");
+      $("queueView").hidden = view !== "queue";
+      $("dashView").hidden = view !== "dash";
+      $("consoleSub").textContent = view === "dash"
+        ? "每日申请量、审核结果与产品特征 · 数据源为 GitHub Issues 的 submission 队列"
+        : "通过 / 驳回会触发既有审核工作流，自动上架或回复并关单。";
+    }
+    function setView(next) {
+      view = next;
+      syncView();
+      // #dash 可收藏；切回队列时清掉 hash，刷新不会跳回看板。
+      if (next === "dash") location.hash = "dash";
+      else if (location.hash === "#dash") history.replaceState(null, "", location.pathname);
+      load();
+    }
+
     function card(item) {
       var box = el("div", "card" + (item.approved || item.rejected || item.state === "closed" ? " done" : ""));
       var title = el("h2");
@@ -222,7 +450,7 @@
       $("count").textContent = "共 " + items.length + " 条 · " + (filter === "open" ? "待审" : "全部");
     }
 
-    function load() {
+    function loadQueue() {
       return call("submissions").then(function (r) {
         if (r.status === 401) { flash = ""; show("login"); return; }
         show("console");
@@ -232,6 +460,21 @@
         render(r.data.items || []);
       }).catch(function () { show("console"); message("无法连接后台接口，请确认已在主域打开。", true); });
     }
+
+    function loadDash() {
+      return call("analytics", { range: range }).then(function (r) {
+        if (r.status === 401) { flash = ""; show("login"); return; }
+        show("console");
+        if (r.status !== 200 || !r.data.ok || !r.data.analytics) {
+          flash = ""; message("看板加载失败（HTTP " + r.status + " " + (r.data.error || "") + "）", true); return;
+        }
+        message(flash || (r.data.dryRun ? "本地演练模式：看板为样例数据，不代表真实申请。" : ""), false);
+        flash = "";
+        renderDash(r.data.analytics);
+      }).catch(function () { show("console"); message("无法连接后台接口，请确认已在主域打开。", true); });
+    }
+
+    function load() { return view === "dash" ? loadDash() : loadQueue(); }
 
     $("loginForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -248,7 +491,16 @@
     });
     $("refresh").addEventListener("click", load);
     $("logout").addEventListener("click", function () {
-      call("logout").then(function () { flash = ""; show("login"); });
+      call("logout").then(function () { flash = ""; view = "queue"; show("login"); });
+    });
+    $("tabQueue").addEventListener("click", function () { if (view !== "queue") setView("queue"); });
+    $("tabDash").addEventListener("click", function () { if (view !== "dash") setView("dash"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".rangeBtn"), function (btn) {
+      btn.addEventListener("click", function () {
+        range = btn.getAttribute("data-range");
+        Array.prototype.forEach.call(document.querySelectorAll(".rangeBtn"), function (b) { b.classList.toggle("active", b === btn); });
+        loadDash();
+      });
     });
     $("confirmCancel").addEventListener("click", closeConfirm);
     $("confirmOk").addEventListener("click", function () { var fn = pendingOk; closeConfirm(); if (fn) fn(); });
@@ -257,6 +509,7 @@
     $("filterOpen").addEventListener("click", function () { filter = "open"; $("filterOpen").classList.add("active"); $("filterAll").classList.remove("active"); load(); });
     $("filterAll").addEventListener("click", function () { filter = "all"; $("filterAll").classList.add("active"); $("filterOpen").classList.remove("active"); load(); });
 
+    if (location.hash === "#dash") { view = "dash"; syncView(); }
     load();
   })();
   </script>
