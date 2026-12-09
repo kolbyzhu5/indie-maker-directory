@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { onRequest } from "../edge-functions/api/admin.js";
+import { onRequest, shapeIssue } from "../edge-functions/api/admin.js";
 import { makeIssueBody } from "../submit-fields.js";
 
 const base = "https://indiemaker.cn";
@@ -126,6 +126,25 @@ test("dry-run covers login, queue and review without any upstream call", async (
   assert.equal((await call({ action: "review", number: 900002, decision: "approved" }, headers, noFetch, dryEnv)).status, 404);
   const out = await call({ action: "logout" }, headers, noFetch, dryEnv);
   assert.match(out.headers.get("set-cookie"), /Max-Age=0/);
+});
+
+test("DEF-001 契约：dry-run 队列样例与 shapeIssue() 输出字段集合、类型一致", async () => {
+  const res = await call({ action: "login", passcode: env.ADMIN_PASSCODE }, {}, noFetch, dryEnv);
+  const cookie = res.headers.get("set-cookie").match(/imd_admin=([^;]+)/)[1];
+  const queue = await call({ action: "submissions", state: "all" },
+    { Cookie: `imd_admin=${cookie}` }, noFetch, dryEnv);
+  assert.equal(queue.status, 200);
+  const dev = (await queue.json()).items[0];
+  const real = shapeIssue(issue({ user: { login: "kolbyzhu5" } }));
+  assert.deepEqual(Object.keys(dev).sort(), Object.keys(real).sort(), "dry-run 与真实链路字段集合漂移");
+  for (const key of Object.keys(real)) {
+    assert.equal(typeof dev[key], typeof real[key], `${key} 的类型与真实链路不一致`);
+  }
+  assert.equal(dev.parseError, null, "可解析样例的 parseError 必须是显式 null");
+  assert.equal(dev.approved, false);
+  assert.equal(dev.rejected, false);
+  assert.equal(typeof dev.account, "string");
+  assert.ok(Array.isArray(dev.labels) && dev.labels.includes("submission"));
 });
 
 test("v2 会话绑定口令指纹：改口令后旧 Cookie 立即失效，无需轮换密钥", async () => {
