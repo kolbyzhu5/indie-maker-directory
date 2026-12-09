@@ -1,10 +1,28 @@
-# AI 独立制造所 · 全部产品清单（4148）
+# AI 独立制造所 · 全部产品清单（4154）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2026-12-09（北京时间）
+> 更新时间：2026-12-10（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3402）
+## 大众产品（3407）
+
+- **[LyricCut](https://lyriccut.app/)** — 开发者 mango111 · 音视频 / 浏览器扩展 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/lyriccut.html)
+  记得副歌唱了哪几句时，可以直接选歌词行截取那段录音，微调开头和结尾后导出 MP3 或 WAV；剪辑在浏览器内完成，免注册
+
+- **[AI Face Swap Live](https://aifaceswaplive.net/)** — 开发者 Jordan · AI 工具 / 图片工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/ai-face-swap-live.html)
+  浏览器内实时换脸工具，上传一张正面照并打开摄像头，就能把自己实时换成照片里的人，头部转动、表情和口型都保留；全程在云端跑，无需安装也无需显卡，Windows 与 Mac（含 Apple Silicon）用 Chrome 或 Edge 都能跑，可经 OBS 窗口采集推流到 Twitch、Kick、YouTube Live；注册送 60 秒免费额度、不绑卡
+
+- **[ShotGuard Studio](https://287523023qq-hue.github.io/ai-cinematic-skills/)** — 开发者 郭鹏 · AI 工具 / 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/shotguard-studio.html)
+  AI 视频运镜提示词防废片体检与改写工具，粘贴即梦、可灵、Runway、Sora、Veo 或海螺的提示词，5 毫秒查出假变焦 2D 裁切、多轴运镜冲突和动作叠罗汉等 10 类废片隐患并一键改写；内置 30+ 中英双语电影运镜词库和角色三视图锁脸生成器，纯浏览器本地运行、免费无需注册，另附开源 Edge/Chrome/Firefox 浏览器插件
+
+- **[TwiClip 视频保存工具](https://twiclip.app/?lang=zh-CN#save)** — 开发者 TwiClip 团队 · 音视频 / 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/twiclip.html)
+  免费保存 X / Twitter 的公开视频，粘贴帖子链接即可拿到下载链接；视频由原站提供，原帖被删除、转为私密或源链接过期后下载链接可能失效。同域的发现页与排行榜另有按日榜、周榜、近 30 天浏览的热门视频，含仅限成年人访问的内容
+
+- **[CardPress](https://hanlin-luo.github.io/cardpress/)** — 开发者 hanlin-luo（杭州） · AI 工具 / 文档办公 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/cardpress.html)
+  Markdown 转 2x 高清知识卡片与轮播图工具，内置 6 套出版级主题、9 种语义版式与 4 种画幅（小红书 3:4 / X 16:9 / 竖屏 9:16 / 公众号长图），中文、代码与指标零乱码；纯浏览器离线导出、免注册不上传，MIT 开源并附零 pip 命令行与 Agent Skill
+
+- **[八字排盘计算器 BaZi Chart Calculator](https://bazichartcalculator.com/zh-hant)** — 开发者 BaZi Chart Calculator 项目组 · 音视频 / 效率工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/bazi-chart-calculator.html)
+  免费八字排盘工具，只填出生日期就能排出年月日三柱、日主和五行分布，补上出生时间与城市即得完整四柱，可选按真太阳时校正；免注册，排盘在浏览器本地计算，有英文和繁体中文两版；完整六部分解读与无水印命盘视频为 $9.90 付费解锁
 
 - **[Nano Banana 3](https://banananano3.com/)** — 开发者 Nano Banana 3 项目组 · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/nano-banana-3.html)
   在线 AI 生图与图片编辑工具，输入文字生成图片，或上传照片用自然语言修改内容；支持多图参考、图片放大、物体提取、图层拆分、分层 SVG、深度与表面法线图，还能把短视频转成静图，并附可复制的提示词示例；新用户通过 Google 登录赠送 10 积分，可体验一次默认设置的标准 1K 生图或改图，后续按积分订阅
@@ -47,9 +65,6 @@
 
 - **[ImgDesk](https://imgdesk.org/)** — 开发者 ImgDesk · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/imgdesk.html)
   基于 Nano Banana 的图片创作与编辑工作台,从文字、参考照片和真实样例出发,制作人像、商品图和不同视觉风格;采用一次性积分包,无自动续费。由授权代表 Richer Ren 在 AI 协助下提交。
-
-- **[Batter Hurry!](https://webgamesdaily.com/batter-hurry)** — 开发者 Web Games Daily · 游戏娱乐 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/batter-hurry.html)
-  免费英语每日网页问答。用键盘回答五道题,煎饼会随时间依次烧焦。答对时没烧焦的每张煎饼计一分。适合电脑浏览器,无需下载或注册。
 
 - **[易学啦 - AI互动课件](https://www.yixuela.cn/)** — 开发者 易学啦团队 · 教育学习 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/ai-b673ca.html)
   面向小学、初中和高中教师的 AI 互动课件与教学资源平台。
@@ -4536,6 +4551,18 @@
 - **[xinsight智创汇](https://www.aiext.co/)** — 开发者 anyfly8 · 未分类 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/xinsight.html)
   发现机会、跟踪变化，提供一站式情报决策支持
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 anyfly8 · AI 工具 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/ai-669eb1.html)
+  本列表的可搜索、可筛选、每日自动同步的可视化版本
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 anyfly8 · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/project-606973.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 anyfly8 · 开发工具 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/project-2e3f3a.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 anyfly8 · 浏览器扩展 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/project-2e43ba.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[ai-application-roadmap](https://qiuner.github.io/ai-application-roadmap/zh/)** — 开发者 Qiuner · AI 工具 / 效率工具 · 已上线 · 收录 2026-04-22 · [详情页](https://indiemaker.cn/p/ai-application-roadmap.html)
   追踪 AI 应用工程演进的双语路线图，记录 MCP、Function Calling、Multi-agent 等技术的落地时间线、是否被吸收/过时/换名词
 
@@ -4586,18 +4613,6 @@
 
 - **[Wan AI](https://wanai.dev/)** — 开发者 zongguowu · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-04-17 · [详情页](https://indiemaker.cn/p/wan-ai.html)
   AI 视频生成器，可将文本或图像转换为视频
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 zongguowu · AI 工具 · 已上线 · 收录 2026-04-17 · [详情页](https://indiemaker.cn/p/ai-7005c4.html)
-  本列表的可搜索、可筛选、每日自动同步的可视化版本
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 zongguowu · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-17 · [详情页](https://indiemaker.cn/p/project-c19fbd.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 zongguowu · 开发工具 · 已上线 · 收录 2026-04-17 · [详情页](https://indiemaker.cn/p/project-537aee.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 zongguowu · 浏览器扩展 · 已上线 · 收录 2026-04-17 · [详情页](https://indiemaker.cn/p/project-537f6e.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[IndieCN](https://indiecn.app)** — 开发者 Sun(山东) - · 开发工具 · 已上线 · 收录 2026-04-16 · [详情页](https://indiemaker.cn/p/indiecn.html)
   中文独立开发者简讯，每周精选 20~30 张核心资讯卡片
@@ -11780,7 +11795,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（224）
+## 独立游戏（225）
+
+- **[Batter Hurry!](https://webgamesdaily.com/batter-hurry)** — 开发者 Web Games Daily · 效率工具 / 教育学习 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/batter-hurry.html)
+  英语每日网页问答小游戏，用键盘回答五道常识题，答得越快救下的煎饼越多，答错可以接着试、卡住能要提示或跳过；题目按纽约时间午夜换成新的一套，答完可复制成绩，也能不计分重玩同一套题（免费、免注册）
 
 - **[Bet On My Year](https://betonmyyear.com/)** — 开发者 Titanicccc · 游戏娱乐 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/bet-on-my-year.html)
   2027 跨年预言宾果（Prophecy Bingo）免登录互动游戏站，支持创建 5×5 年度预言卡、刮刮乐开奖、好友押注与 9:16 分享海报导出

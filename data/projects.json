@@ -4,30 +4,218 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-09T12:44:20.622Z",
-  "upstreamHash": "7e817c3395d7aea02ea8898763d7a609a0dc3c8d9d6a364d6af56fbb21877d33",
+  "generatedAt": "2026-12-09T22:20:52.118Z",
+  "upstreamHash": "817eac8ea240e94e00c1aa3a309354f948d156039b71652b0c8b19c0c6ef8c99",
   "counts": {
-    "total": 4148,
-    "main": 3402,
+    "total": 4154,
+    "main": 3407,
     "programmer": 522,
-    "game": 224,
+    "game": 225,
     "custom": 32
   },
   "categoryCounts": {
-    "AI 工具": 1426,
-    "图片工具": 798,
-    "音视频": 756,
-    "浏览器扩展": 513,
-    "免费工具": 1096,
-    "效率工具": 565,
-    "文档办公": 441,
-    "开发工具": 859,
+    "音视频": 760,
+    "浏览器扩展": 518,
+    "AI 工具": 1429,
+    "图片工具": 799,
+    "开发工具": 861,
+    "免费工具": 1102,
+    "文档办公": 442,
+    "效率工具": 567,
+    "教育学习": 238,
     "游戏娱乐": 241,
     "社交社区": 148,
-    "教育学习": 237,
     "生活服务": 145
   },
   "projects": [
+    {
+      "id": "main-20261210-mango111-lyriccut",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "mango111",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mango111"
+        }
+      ],
+      "name": "LyricCut",
+      "url": "https://lyriccut.app/",
+      "status": "online",
+      "description": "记得副歌唱了哪几句时，可以直接选歌词行截取那段录音，微调开头和结尾后导出 MP3 或 WAV；剪辑在浏览器内完成，免注册",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261210-frio99-ai-face-swap-live",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Jordan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Frio99"
+        }
+      ],
+      "name": "AI Face Swap Live",
+      "url": "https://aifaceswaplive.net/",
+      "status": "online",
+      "description": "浏览器内实时换脸工具，上传一张正面照并打开摄像头，就能把自己实时换成照片里的人，头部转动、表情和口型都保留；全程在云端跑，无需安装也无需显卡，Windows 与 Mac（含 Apple Silicon）用 Chrome 或 Edge 都能跑，可经 OBS 窗口采集推流到 Twitch、Kick、YouTube Live；注册送 60 秒免费额度、不绑卡",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://aifaceswaplive.net/face-swap-for-streaming"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261210-287523023qq-hue-shotguard-studio",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "郭鹏",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/287523023qq-hue"
+        }
+      ],
+      "name": "ShotGuard Studio",
+      "url": "https://287523023qq-hue.github.io/ai-cinematic-skills/",
+      "status": "online",
+      "description": "AI 视频运镜提示词防废片体检与改写工具，粘贴即梦、可灵、Runway、Sora、Veo 或海螺的提示词，5 毫秒查出假变焦 2D 裁切、多轴运镜冲突和动作叠罗汉等 10 类废片隐患并一键改写；内置 30+ 中英双语电影运镜词库和角色三视图锁脸生成器，纯浏览器本地运行、免费无需注册，另附开源 Edge/Chrome/Firefox 浏览器插件",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/287523023qq-hue/camera-prompt-quickcheck"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261210-xhexcaliburmorgan-twiclip-视频保存工具",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "TwiClip 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/XHExcaliburMorgan"
+        }
+      ],
+      "name": "TwiClip 视频保存工具",
+      "url": "https://twiclip.app/?lang=zh-CN#save",
+      "status": "online",
+      "description": "免费保存 X / Twitter 的公开视频，粘贴帖子链接即可拿到下载链接；视频由原站提供，原帖被删除、转为私密或源链接过期后下载链接可能失效。同域的发现页与排行榜另有按日榜、周榜、近 30 天浏览的热门视频，含仅限成年人访问的内容",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261210-hanlin-luo-cardpress",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "hanlin-luo",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hanlin-luo"
+        }
+      ],
+      "name": "CardPress",
+      "url": "https://hanlin-luo.github.io/cardpress/",
+      "status": "online",
+      "description": "Markdown 转 2x 高清知识卡片与轮播图工具，内置 6 套出版级主题、9 种语义版式与 4 种画幅（小红书 3:4 / X 16:9 / 竖屏 9:16 / 公众号长图），中文、代码与指标零乱码；纯浏览器离线导出、免注册不上传，MIT 开源并附零 pip 命令行与 Agent Skill",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/hanlin-luo/cardpress"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261210-stone16-八字排盘计算器-bazi-chart-calculator",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "BaZi Chart Calculator 项目组",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stone16"
+        }
+      ],
+      "name": "八字排盘计算器 BaZi Chart Calculator",
+      "url": "https://bazichartcalculator.com/zh-hant",
+      "status": "online",
+      "description": "免费八字排盘工具，只填出生日期就能排出年月日三柱、日主和五行分布，补上出生时间与城市即得完整四柱，可选按真太阳时校正；免注册，排盘在浏览器本地计算，有英文和繁体中文两版；完整六部分解读与无水印命盘视频为 $9.90 付费解锁",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "效率工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261210-cdg18703860154-lang-batter-hurry",
+      "edition": "game",
+      "addedAt": "2026-12-10",
+      "maker": "Web Games Daily",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cdg18703860154-lang"
+        }
+      ],
+      "name": "Batter Hurry!",
+      "url": "https://webgamesdaily.com/batter-hurry",
+      "status": "online",
+      "description": "英语每日网页问答小游戏，用键盘回答五道常识题，答得越快救下的煎饼越多，答错可以接着试、卡住能要提示或跳过；题目按纽约时间午夜换成新的一套，答完可复制成绩，也能不计分重玩同一套题（免费、免注册）",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "教育学习",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261209-ryantryor-nano-banana-3",
       "edition": "main",
@@ -387,23 +575,6 @@
       "categories": [
         "AI 工具",
         "图片工具"
-      ],
-      "source": "custom"
-    },
-    {
-      "id": "custom-20261209-24",
-      "edition": "main",
-      "addedAt": "2026-12-09",
-      "maker": "Web Games Daily",
-      "city": "",
-      "makerLinks": [],
-      "name": "Batter Hurry!",
-      "url": "https://webgamesdaily.com/batter-hurry",
-      "status": "online",
-      "description": "免费英语每日网页问答。用键盘回答五道题,煎饼会随时间依次烧焦。答对时没烧焦的每张煎饼计一分。适合电脑浏览器,无需下载或注册。",
-      "extraLinks": [],
-      "categories": [
-        "游戏娱乐"
       ],
       "source": "custom"
     },
@@ -48765,6 +48936,115 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260423-anyfly8-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-04-23",
+      "maker": "anyfly8",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/anyfly8"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260423-anyfly8-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-04-23",
+      "maker": "anyfly8",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/anyfly8"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260423-anyfly8-独立星球",
+      "edition": "main",
+      "addedAt": "2026-04-23",
+      "maker": "anyfly8",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/anyfly8"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260423-anyfly8-独立观察",
+      "edition": "main",
+      "addedAt": "2026-04-23",
+      "maker": "anyfly8",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/anyfly8"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260422-qiuner-ai-application-roadmap",
       "edition": "main",
       "addedAt": "2026-04-22",
@@ -49150,115 +49430,6 @@
         "AI 工具",
         "图片工具",
         "音视频"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260417-zongguowu-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-04-17",
-      "maker": "zongguowu",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/zongguowu"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260417-zongguowu-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-04-17",
-      "maker": "zongguowu",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/zongguowu"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260417-zongguowu-独立星球",
-      "edition": "main",
-      "addedAt": "2026-04-17",
-      "maker": "zongguowu",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/zongguowu"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260417-zongguowu-独立观察",
-      "edition": "main",
-      "addedAt": "2026-04-17",
-      "maker": "zongguowu",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/zongguowu"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
