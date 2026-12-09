@@ -212,24 +212,29 @@ async function github(env, upstreamFetch, path, { method = "GET", body, signal }
   });
 }
 
-// 本地 dry-run 用的样例，形状与真实解析结果一致，不发外联也不动真实 Issue。
+// 本地 dry-run 用的样例，形状与 shapeIssue() 输出严格一致，不发外联也不动真实 Issue。
+// 字段集合由 tests/admin.test.mjs 的契约断言守着：shapeIssue() 加字段时这里必须同步补，
+// 否则本地演练会给出与线上不同的结论（DEF-001）。
 const DEV_ITEMS = [{
   // 用正整数假号，让 dry-run 也走完整的 number 校验，不给自己开后门。
   number: 900001, title: "[收录申请] [DEV] 本地演示产品", state: "open",
   url: "https://github.com/kolbyzhu5/indie-maker-directory/issues",
-  createdAt: new Date(0).toISOString(), labels: ["submission"],
+  createdAt: new Date(0).toISOString(), account: "qa-dev-bot", labels: ["submission"],
+  approved: false, rejected: false,
   data: {
     name: "[DEV] 本地演示产品", url: "https://example.com/dev-demo",
     description: "用于本地端到端验收的样例数据，不会写入真实审核队列或站内数据。",
     maker: "QA Bot", categories: ["开发工具"], status: "online"
-  }
+  },
+  parseError: null
 }];
 
 function issueLabels(issue) {
   return (issue.labels || []).map((l) => typeof l === "string" ? l : l?.name).filter(Boolean);
 }
 
-function shapeIssue(issue) {
+// 导出给契约断言复用：dry-run 样例与真实解析结果必须同形，避免两套形状漂移。
+export function shapeIssue(issue) {
   const labels = issueLabels(issue);
   const parsed = parseIssueBody(issue.body || "");
   return {
