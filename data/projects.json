@@ -4,27 +4,27 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-09T03:19:29.791Z",
+  "generatedAt": "2026-12-09T03:41:20.570Z",
   "upstreamHash": "bc38ce062506d6418702a618b460d912dc3bf4ca3264f7367ae4b6c4622f499f",
   "counts": {
-    "total": 4128,
-    "main": 3385,
+    "total": 4130,
+    "main": 3387,
     "programmer": 520,
     "game": 223,
-    "custom": 23
+    "custom": 25
   },
   "categoryCounts": {
-    "AI 工具": 1420,
+    "AI 工具": 1421,
     "免费工具": 1092,
-    "图片工具": 795,
+    "图片工具": 796,
     "效率工具": 561,
     "社交社区": 147,
     "音视频": 754,
     "文档办公": 439,
+    "游戏娱乐": 239,
     "开发工具": 856,
     "生活服务": 143,
     "浏览器扩展": 510,
-    "游戏娱乐": 238,
     "教育学习": 235
   },
   "projects": [
@@ -151,6 +151,41 @@
       "extraLinks": [],
       "categories": [
         "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-23",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "ImgDesk",
+      "city": "",
+      "makerLinks": [],
+      "name": "ImgDesk",
+      "url": "https://imgdesk.org/",
+      "status": "online",
+      "description": "基于 Nano Banana 的图片创作与编辑工作台,从文字、参考照片和真实样例出发,制作人像、商品图和不同视觉风格;采用一次性积分包,无自动续费。由授权代表 Richer Ren 在 AI 协助下提交。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-24",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "Web Games Daily",
+      "city": "",
+      "makerLinks": [],
+      "name": "Batter Hurry!",
+      "url": "https://webgamesdaily.com/batter-hurry",
+      "status": "online",
+      "description": "免费英语每日网页问答。用键盘回答五道题,煎饼会随时间依次烧焦。答对时没烧焦的每张煎饼计一分。适合电脑浏览器,无需下载或注册。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
       ],
       "source": "custom"
     },
