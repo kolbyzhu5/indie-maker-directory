@@ -234,8 +234,6 @@ html[lang="en"] .discover-home h1 .h1-main {
   padding: 4px 8px; font-size: 12px; line-height: 1.4; min-height: 29px;
 }
 .discover-home .quick button:hover { background: var(--pale); color: var(--action); border-color: #a9c6b4; }
-.discover-home .ai-note { margin-top: 9px; color: var(--imd-text-3); font-size: 11.5px; line-height: 1.5; max-width: 560px; }
-.discover-home .ai-note a { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 智能下拉：意图色带 + 分组混合流 */
 .discover-home .smart-panel {

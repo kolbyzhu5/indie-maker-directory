@@ -83,7 +83,7 @@
           <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="Clear search" data-i18n-text="searchClear" hidden>清空</button>
           <button id="keywordOverride" class="keyword-override" type="button" data-i18n="discoverKeywordOnly" hidden>Keyword only</button>
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          <button id="mainSearch" class="primary" type="submit" aria-describedby="aiSearchNote" data-i18n="discoverSearch">Search</button>
+          <button id="mainSearch" class="primary" type="submit" data-i18n="discoverSearch">Search</button>
           <div id="smartPanel" class="smart-panel" role="listbox" hidden></div>
         </form>
 
@@ -95,11 +95,10 @@
 
         <div class="quick discover-examples" hidden>
           <span data-i18n="discoverTryTask">Try a task with AI</span>
-          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskPptExample">I want to make a slide deck</button>
-          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskImageExample">I need to edit a photo</button>
-          <button type="button" data-query aria-describedby="aiSearchNote" data-i18n="discoverTaskResumeExample">Help me write a résumé</button>
+          <button type="button" data-query data-i18n="discoverTaskPptExample">I want to make a slide deck</button>
+          <button type="button" data-query data-i18n="discoverTaskImageExample">I need to edit a photo</button>
+          <button type="button" data-query data-i18n="discoverTaskResumeExample">Help me write a résumé</button>
         </div>
-        <p class="ai-note" id="aiSearchNote" hidden><span data-i18n="discoverAiPrivacy">AI search sends your task to Zhipu AI. Do not enter sensitive information.</span> <a href="/privacy.html#ai-search" data-i18n="privacyLink">Privacy</a></p>
       </div>
 
       <aside class="route" aria-labelledby="routeTitle">

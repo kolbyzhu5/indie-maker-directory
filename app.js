@@ -1108,7 +1108,7 @@ async function init() {
     document.querySelector("#countProgrammer").textContent = fmt(state.data.counts.programmer);
     document.querySelector("#countGame").textContent = fmt(state.data.counts.game);
     renderLocaleDependent();
-    document.querySelectorAll(".discover-examples, #aiSearchNote").forEach((element) => { element.hidden = false; });
+    document.querySelectorAll(".discover-examples").forEach((element) => { element.hidden = false; });
     syncSearchUI();
     injectItemListJSONLD();
     // 初始 locale 已是英文（saved 或浏览器语言）→ 预取英文描述
