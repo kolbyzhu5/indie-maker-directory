@@ -209,9 +209,15 @@ jobs:
       # 却因为 push / ghhub.changed / covers.changed 又部署一遍」。这里比对 dist/ 全量
       # 内容指纹与「上一次成功部署」的指纹，只有真正不同才放行部署及后续推搜。
       # 指纹文件由部署成功后的 Record 步骤写入，部署失败时绝不更新 → 下轮自动重试。
+      # 另加月度部署预算护栏：免费版 300 分钟/月构建时长，失败/取消的构建同样计费，
+      # 2026-12-09 已被 8 条/天的 cron 烧穿。按每次平台侧构建约 2 分钟估算，
+      # 预算 60 次/月 ≈ 120 分钟，只占免费额度 40%，给失败构建和 push 留足余量。
+      # 计数来自 data/edgeone-deploy-log.txt（只记成功部署），forceDeploy 可绕过。
       - name: Compute deployment fingerprint
         id: deploygate
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
+        env:
+          DEPLOY_BUDGET_PER_MONTH: 60
         run: |
           set -euo pipefail
           if [ ! -d dist ]; then
@@ -227,10 +233,18 @@ jobs:
           if [ "$FINGERPRINT" = "$PREV" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "dist/ 与上次成功部署一致（$FINGERPRINT），跳过 EdgeOne 部署与推搜"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "dist/ 已变化：${PREV:-<无记录>} → $FINGERPRINT，需要部署"
+            exit 0
           fi
+          MONTH=$(date -u +%Y-%m)
+          USED=$(grep -c "^$MONTH" data/edgeone-deploy-log.txt 2>/dev/null || true)
+          USED=${USED:-0}
+          if [ "$USED" -ge "$DEPLOY_BUDGET_PER_MONTH" ] && [ "${{ github.event.inputs.forceDeploy }}" != "true" ]; then
+            echo "::warning::当月已部署 $USED 次（预算 $DEPLOY_BUDGET_PER_MONTH），为守住免费版 300 分钟构建额度跳过本轮；确需补发请用 forceDeploy"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "dist/ 已变化：${PREV:-<无记录>} → $FINGERPRINT，需要部署（当月已用 $USED/$DEPLOY_BUDGET_PER_MONTH 次）"
       - name: Commit updated data and site
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         run: |
@@ -342,14 +356,17 @@ jobs:
             exit 0
           fi
           echo "$FINGERPRINT" > data/edgeone-deploy-fingerprint.txt
+          # 成功部署记一行，供 deploygate 统计当月次数。注意这是「成功次数」账本，
+          # 不是额度账本：平台失败/取消的构建同样扣免费版时长，故预算只按 40% 留余量。
+          printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${FINGERPRINT:0:12}" >> data/edgeone-deploy-log.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/edgeone-deploy-fingerprint.txt
+          git add data/edgeone-deploy-fingerprint.txt data/edgeone-deploy-log.txt
           if git diff --cached --quiet; then
             echo "指纹未变化，无需提交"
             exit 0
           fi
-          git commit -m "chore: record EdgeOne deploy fingerprint [skip ci]"
+          git commit -m "chore: record EdgeOne deploy fingerprint and usage [skip ci]"
           git pull --rebase -X theirs origin main || true
           git push
       # 部署完成后主动通知搜索引擎（IndexNow 覆盖 Bing / Yandex / Naver 等）。
