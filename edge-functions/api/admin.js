@@ -16,13 +16,23 @@ import { parseIssueBody } from "../../submit-fields.js";
 //
 // 审核动作只补标签、不删 submission：submit-review.yml 要求 Issue 同时带 submission。
 // 真正的写库与部署仍由既有工作流完成，本函数不碰站内数据。
+//
+// 安全加固（v2）：
+//   - 会话载荷带当前口令的 HMAC 指纹，改 ADMIN_PASSCODE 后所有旧会话立即失效；
+//   - 登录按客户端 IP 计数，10 分钟内错 5 次锁到窗口结束，成功登录清零；
+//     绑定 ADMIN_RATE_KV 时计数跨 isolate 全局共享，否则退回本 isolate 内存；
+//   - review 打标签前先 GET Issue，确认 open + submission + 未审核 + 正文可解析。
 
 const REPO_DEFAULT = "kolbyzhu5/indie-maker-directory";
 const ENDPOINT = "https://api.github.com/repos";
 const COOKIE = "imd_admin";
 const SESSION_TTL = 7 * 24 * 60 * 60;
+const SESSION_VERSION = "v2";
 const MAX_BODY = 4096;
 const UPSTREAM_TIMEOUT = 9000;
+// 登录失败锁定：10 分钟窗口内错 5 次，锁到窗口结束；成功登录立刻清零。
+const LOGIN_WINDOW = 10 * 60 * 1000;
+const LOGIN_MAX_FAILURES = 5;
 const BASE_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -37,6 +47,9 @@ const encoder = new TextEncoder();
 let inFlight = 0;
 let windowStart = 0;
 let requests = 0;
+// per-isolate 失败计数；绑定了 ADMIN_RATE_KV 时优先用 KV 做跨 isolate 全局限流。
+// key 是 HMAC(secret, 客户端 IP) 的十六进制串，不落明文 IP。
+const loginFailures = new Map();
 
 // 固定长度比较，避免用 === 提前退出泄露口令/签名前缀。
 function safeEqual(a, b) {
@@ -52,8 +65,14 @@ async function hmac(payload, secret) {
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// 会话绑定「当前口令的指纹」：换 ADMIN_PASSCODE 后，所有旧会话的 tag 立刻不匹配，
+// 无需再手动轮换 ADMIN_SESSION_SECRET 就能把已签发的 Cookie 全部踢下线。
+async function passcodeTag(env) {
+  return (await hmac(`passcode:${env.ADMIN_PASSCODE}`, env.ADMIN_SESSION_SECRET)).slice(0, 16);
+}
+
 async function makeSession(env) {
-  const payload = `v1.${Math.floor(Date.now() / 1000) + SESSION_TTL}`;
+  const payload = `${SESSION_VERSION}.${Math.floor(Date.now() / 1000) + SESSION_TTL}.${await passcodeTag(env)}`;
   return `${payload}.${await hmac(payload, env.ADMIN_SESSION_SECRET)}`;
 }
 
@@ -67,8 +86,66 @@ async function validSession(request, env) {
   const payload = value.slice(0, dot);
   const sig = value.slice(dot + 1);
   if (!safeEqual(sig, await hmac(payload, env.ADMIN_SESSION_SECRET))) return false;
-  const exp = Number(payload.split(".")[1]);
+  const [version, expRaw, tag] = payload.split(".");
+  if (version !== SESSION_VERSION || !tag || !safeEqual(tag, await passcodeTag(env))) return false;
+  const exp = Number(expRaw);
   return Number.isFinite(exp) && exp > Math.floor(Date.now() / 1000);
+}
+
+// 客户端标识：优先 x-forwarded-for 首段（边缘代理追加的原始 IP），不落明文 IP。
+async function clientKey(request, env) {
+  const forwarded = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  const ip = forwarded || (request.headers.get("x-real-ip") || "").trim() || "unknown";
+  return hmac(`client:${ip}`, env.ADMIN_SESSION_SECRET);
+}
+
+// KV 可用则跨 isolate 全局计数；没绑定或 KV 出错则退回本 isolate 内存，不阻断登录。
+async function readRate(key, env) {
+  const kv = env.ADMIN_RATE_KV;
+  if (kv && typeof kv.get === "function") {
+    try {
+      const raw = await kv.get(`admin-login:${key}`);
+      const state = typeof raw === "string" ? JSON.parse(raw) : raw;
+      if (state && typeof state === "object") return state;
+    } catch { /* 降级到内存 */ }
+  }
+  return loginFailures.get(key) || null;
+}
+
+async function writeRate(key, env, state) {
+  const kv = env.ADMIN_RATE_KV;
+  if (state === null) loginFailures.delete(key);
+  else loginFailures.set(key, state);
+  if (kv && typeof kv.put === "function") {
+    try {
+      if (state === null) {
+        if (typeof kv.delete === "function") await kv.delete(`admin-login:${key}`);
+      } else {
+        await kv.put(`admin-login:${key}`, JSON.stringify(state), { expirationTtl: Math.ceil(LOGIN_WINDOW / 1000) });
+      }
+    } catch { /* 内存副本已写，忽略 KV 异常 */ }
+  }
+}
+
+async function loginGate(key, env) {
+  const state = await readRate(key, env);
+  if (!state) return null;
+  const now = Date.now();
+  if (now - state.first >= LOGIN_WINDOW) { await writeRate(key, env, null); return null; }
+  if (state.count >= LOGIN_MAX_FAILURES) {
+    const retryAfter = Math.max(1, Math.ceil((state.first + LOGIN_WINDOW - now) / 1000));
+    return reply(429, { error: "locked" }, { "Retry-After": String(retryAfter) });
+  }
+  return null;
+}
+
+async function recordLoginFailure(key, env) {
+  const now = Date.now();
+  const state = await readRate(key, env);
+  const fresh = !state || now - state.first >= LOGIN_WINDOW
+    ? { count: 1, first: now }
+    : { count: state.count + 1, first: state.first };
+  await writeRate(key, env, fresh);
 }
 
 function cookieHeader(token, env) {
@@ -86,7 +163,7 @@ function guard(request, env) {
   if (!origin || request.headers.get("sec-fetch-site") === "cross-site" || !allowed.includes(origin)) {
     return reply(403, { error: "origin" });
   }
-  // Per-isolate safety belt：登录接口同样限流，挡口令爆破。生产还应配平台侧 per-IP 规则。
+  // Per-isolate safety belt：所有 action 的粗限流；登录另有按 IP 的失败锁定（见 loginGate）。
   const now = Date.now();
   if (now - windowStart >= 60_000) { windowStart = now; requests = 0; }
   if (inFlight >= 8 || requests >= 120) return reply(429, { error: "busy" }, { "Retry-After": "60" });
@@ -140,8 +217,12 @@ const DEV_ITEMS = [{
   }
 }];
 
+function issueLabels(issue) {
+  return (issue.labels || []).map((l) => typeof l === "string" ? l : l?.name).filter(Boolean);
+}
+
 function shapeIssue(issue) {
-  const labels = (issue.labels || []).map((l) => typeof l === "string" ? l : l?.name).filter(Boolean);
+  const labels = issueLabels(issue);
   const parsed = parseIssueBody(issue.body || "");
   return {
     number: issue.number,
@@ -174,17 +255,38 @@ async function submissions(env, upstreamFetch, state) {
   finally { clearTimeout(timer); }
 }
 
+// 打标签前先确认这个编号确实在审核队列里，避免会话被滥用给任意 Issue 打标签。
+// 返回错误码字符串表示拒绝，null 表示允许。
+async function eligibleIssue(env, upstreamFetch, number, signal) {
+  const response = await github(env, upstreamFetch, `/issues/${number}`, { signal });
+  if (response.status === 404) return "not-found";
+  if (!response.ok) return "upstream";
+  const issue = await response.json();
+  const labels = issueLabels(issue);
+  if (issue.state !== "open") return "not-open";
+  if (!labels.includes("submission")) return "not-submission";
+  if (labels.includes("approved") || labels.includes("rejected")) return "already-reviewed";
+  if (!parseIssueBody(issue.body || "").ok) return "unparsable";
+  return null;
+}
+
 async function review(input, env, upstreamFetch) {
   const number = Number(input.number);
   const decision = input.decision;
   if (!Number.isInteger(number) || number <= 0) return reply(422, { error: "number" });
   if (decision !== "approved" && decision !== "rejected") return reply(422, { error: "decision" });
   if (env.ADMIN_DRY_RUN === "true") {
+    // dry-run 也做归属校验，只是数据源换成本地样例，不发外联。
+    const match = DEV_ITEMS.find((i) => i.number === number && i.state === "open" && i.labels.includes("submission"));
+    if (!match) return reply(404, { error: "not-in-queue" });
     return reply(200, { ok: true, dryRun: true, number, decision });
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT);
   try {
+    const reason = await eligibleIssue(env, upstreamFetch, number, controller.signal);
+    if (reason === "upstream") return reply(502, { error: "upstream" });
+    if (reason) return reply(reason === "not-found" ? 404 : 409, { error: reason });
     // POST /issues/:n/labels 是「追加」，不会移除 submission，审核工作流仍能被触发。
     const response = await github(env, upstreamFetch, `/issues/${number}/labels`,
       { method: "POST", body: { labels: [decision] }, signal: controller.signal });
@@ -194,10 +296,15 @@ async function review(input, env, upstreamFetch) {
   finally { clearTimeout(timer); }
 }
 
-async function login(input, env) {
+async function login(input, env, request) {
+  const key = await clientKey(request, env);
+  const blocked = await loginGate(key, env);
+  if (blocked) return blocked;
   if (typeof input.passcode !== "string" || !safeEqual(input.passcode, env.ADMIN_PASSCODE)) {
+    await recordLoginFailure(key, env);
     return reply(401, { error: "auth" });
   }
+  await writeRate(key, env, null); // 登录成功立刻清零，避免误锁自己
   return reply(200, { ok: true }, { "Set-Cookie": cookieHeader(await makeSession(env), env) });
 }
 
@@ -222,7 +329,7 @@ async function handle({ request, env }, upstreamFetch) {
     }
     const input = await readBody(request);
     if (!input || typeof input !== "object") return reply(400, { error: "body" });
-    if (input.action === "login") return await login(input, env);
+    if (input.action === "login") return await login(input, env, request);
     if (input.action === "logout") return logout(env);
     if (input.action === "submissions" || input.action === "review") {
       if (!await validSession(request, env)) return reply(401, { error: "auth" });
