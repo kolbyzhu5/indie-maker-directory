@@ -69,6 +69,9 @@ const server = createServer(async (req, res) => {
         "Content-Type": req.headers["content-type"] || "",
         Origin: req.headers.origin || "",
         Cookie: req.headers.cookie || "",
+        // 登录限流按客户端 IP 分桶，本地也要能透传，否则所有请求都落到 "unknown" 同一个桶。
+        "X-Forwarded-For": req.headers["x-forwarded-for"] || "",
+        "X-Real-IP": req.headers["x-real-ip"] || "",
         "Sec-Fetch-Site": req.headers["sec-fetch-site"] || "same-origin",
         "Content-Length": String(Buffer.concat(chunks).byteLength)
       },

@@ -200,7 +200,8 @@
                   load();
                 } else {
                   btn.disabled = false;
-                  message("操作失败（HTTP " + r.status + " " + (r.data.error || "") + "）", true);
+                  var reasons = { "not-submission": "该申请不在收录队列", "not-open": "该申请已关闭", "already-reviewed": "该申请已审核过", "unparsable": "申请内容无法解析", "not-found": "找不到该申请", "not-in-queue": "队列里没有这个编号" };
+                message("操作失败：" + (reasons[r.data.error] || "HTTP " + r.status + " " + (r.data.error || "")), true);
                 }
               }).catch(function () { btn.disabled = false; message("网络异常，请重试", true); });
             });
@@ -237,7 +238,12 @@
       var box = $("loginMsg"); box.hidden = true;
       call("login", { passcode: $("passcode").value }).then(function (r) {
         if (r.status === 200 && r.data.ok) { $("passcode").value = ""; load(); }
-        else { box.hidden = false; box.textContent = r.status === 401 ? "口令不正确" : "登录失败（HTTP " + r.status + "）"; }
+        else {
+          box.hidden = false;
+          box.textContent = r.status === 401 ? "口令不正确"
+            : r.status === 429 ? "尝试次数过多，请 10 分钟后再试。"
+              : "登录失败（HTTP " + r.status + "）";
+        }
       }).catch(function () { box.hidden = false; box.textContent = "网络异常，请重试"; });
     });
     $("refresh").addEventListener("click", load);

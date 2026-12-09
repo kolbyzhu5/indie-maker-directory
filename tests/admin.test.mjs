@@ -61,7 +61,7 @@ test("login issues an HMAC session cookie and never echoes credentials", async (
   for (const secret of [env.ADMIN_PASSCODE, env.ADMIN_SESSION_SECRET, env.GITHUB_SUBMIT_TOKEN]) {
     assert.ok(!text.includes(secret), "响应体不得包含任何凭据");
   }
-  assert.match(res.headers.get("set-cookie"), /imd_admin=v1\.\d+\.[0-9a-f]{64}/);
+  assert.match(res.headers.get("set-cookie"), /imd_admin=v2\.\d+\.[0-9a-f]{16}\.[0-9a-f]{64}/);
   assert.equal((await call({ action: "login", passcode: "wrong" })).status, 401);
 });
 
@@ -95,16 +95,21 @@ test("review validates input, appends only the decision label, and keeps submiss
   assert.equal((await call({ action: "review", number: 12, decision: "published" }, headers)).status, 422);
   assert.equal((await call({ action: "review", number: -1, decision: "approved" }, headers)).status, 422);
 
-  let seen = null;
+  const seen = [];
   const res = await call({ action: "review", number: 12, decision: "approved" }, headers, async (url, init) => {
-    seen = { url, init };
+    seen.push({ url, init });
+    if (/\/issues\/12$/.test(url)) return jsonResponse(issue()); // 归属校验先 GET
     return jsonResponse([]);
   });
   assert.equal(res.status, 200);
-  assert.match(seen.url, /\/issues\/12\/labels$/);
-  assert.equal(seen.init.method, "POST");
-  assert.deepEqual(JSON.parse(seen.init.body), { labels: ["approved"] });
-  assert.equal(seen.init.headers.Authorization, `Bearer ${env.GITHUB_SUBMIT_TOKEN}`);
+  assert.equal(seen.length, 2);
+  assert.match(seen[0].url, /\/issues\/12$/);
+  assert.equal(seen[0].init.method, "GET");
+  const post = seen[1];
+  assert.match(post.url, /\/issues\/12\/labels$/);
+  assert.equal(post.init.method, "POST");
+  assert.deepEqual(JSON.parse(post.init.body), { labels: ["approved"] });
+  assert.equal(post.init.headers.Authorization, `Bearer ${env.GITHUB_SUBMIT_TOKEN}`);
   assert.equal((await res.json()).url, "https://github.com/kolbyzhu5/indie-maker-directory/issues/12");
 });
 
@@ -118,6 +123,77 @@ test("dry-run covers login, queue and review without any upstream call", async (
   assert.equal((await queue.json()).dryRun, true);
   const review = await call({ action: "review", number: 900001, decision: "approved" }, headers, noFetch, dryEnv);
   assert.equal((await review.json()).dryRun, true);
+  assert.equal((await call({ action: "review", number: 900002, decision: "approved" }, headers, noFetch, dryEnv)).status, 404);
   const out = await call({ action: "logout" }, headers, noFetch, dryEnv);
   assert.match(out.headers.get("set-cookie"), /Max-Age=0/);
+});
+
+test("v2 会话绑定口令指纹：改口令后旧 Cookie 立即失效，无需轮换密钥", async () => {
+  const cookie = await login();
+  const changed = { ...env, ADMIN_PASSCODE: "a-brand-new-passcode" };
+  assert.equal((await call({ action: "submissions" }, { Cookie: `imd_admin=${cookie}` }, noFetch, changed)).status, 401);
+  const res = await call({ action: "login", passcode: changed.ADMIN_PASSCODE },
+    { "X-Forwarded-For": "203.0.113.10" }, noFetch, changed);
+  assert.equal(res.status, 200);
+  const fresh = res.headers.get("set-cookie").match(/imd_admin=([^;]+)/)[1];
+  assert.equal((await call({ action: "submissions" }, { Cookie: `imd_admin=${fresh}` },
+    async () => jsonResponse([]), changed)).status, 200);
+});
+
+test("登录失败 5 次锁定 10 分钟，成功登录后计数清零", async () => {
+  const ip = { "X-Forwarded-For": "203.0.113.77" };
+  for (let i = 0; i < 5; i++) assert.equal((await call({ action: "login", passcode: "bad" }, ip)).status, 401);
+  const locked = await call({ action: "login", passcode: env.ADMIN_PASSCODE }, ip);
+  assert.equal(locked.status, 429);
+  assert.equal((await locked.json()).error, "locked");
+  assert.ok(Number(locked.headers.get("retry-after")) > 0);
+
+  const ip2 = { "X-Forwarded-For": "203.0.113.78" };
+  for (let i = 0; i < 3; i++) assert.equal((await call({ action: "login", passcode: "bad" }, ip2)).status, 401);
+  assert.equal((await call({ action: "login", passcode: env.ADMIN_PASSCODE }, ip2)).status, 200);
+  for (let i = 0; i < 3; i++) assert.equal((await call({ action: "login", passcode: "bad" }, ip2)).status, 401);
+  assert.equal((await call({ action: "login", passcode: env.ADMIN_PASSCODE }, ip2)).status, 200);
+});
+
+test("绑定 ADMIN_RATE_KV 时失败计数写入 KV，可在 isolate 之外共享", async () => {
+  const store = new Map();
+  const kv = {
+    get: async (k) => store.get(k) ?? null,
+    put: async (k, v, opts) => { assert.ok(opts?.expirationTtl > 0); store.set(k, v); },
+    delete: async (k) => store.delete(k)
+  };
+  const kvEnv = { ...env, ADMIN_RATE_KV: kv };
+  const ip = { "X-Forwarded-For": "203.0.113.99" };
+  for (let i = 0; i < 5; i++) assert.equal((await call({ action: "login", passcode: "bad" }, ip, noFetch, kvEnv)).status, 401);
+  assert.equal((await call({ action: "login", passcode: env.ADMIN_PASSCODE }, ip, noFetch, kvEnv)).status, 429);
+  assert.equal([...store.keys()].filter((k) => k.startsWith("admin-login:")).length, 1);
+  assert.equal(JSON.parse([...store.values()][0]).count, 5);
+});
+
+test("review 只接受队列内的未审核单据，越权编号不打标签", async () => {
+  const cookie = await login();
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  const cases = [
+    [issue({ labels: [] }), "not-submission"],
+    [issue({ state: "closed" }), "not-open"],
+    [issue({ labels: [{ name: "submission" }, { name: "approved" }] }), "already-reviewed"],
+    [issue({ body: "no structured payload here" }), "unparsable"]
+  ];
+  for (const [fake, reason] of cases) {
+    let labeled = false;
+    const res = await call({ action: "review", number: 12, decision: "approved" }, headers, async (url) => {
+      if (/\/labels$/.test(url)) { labeled = true; return jsonResponse([]); }
+      return jsonResponse(fake);
+    });
+    assert.equal(res.status, 409, reason);
+    assert.equal((await res.json()).error, reason);
+    assert.equal(labeled, false, `${reason} 不应触发打标签`);
+  }
+  let labeled = false;
+  const missing = await call({ action: "review", number: 999999, decision: "approved" }, headers, async (url) => {
+    if (/\/labels$/.test(url)) { labeled = true; return jsonResponse([]); }
+    return jsonResponse({}, 404);
+  });
+  assert.equal(missing.status, 404);
+  assert.equal(labeled, false);
 });
