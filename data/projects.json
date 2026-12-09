@@ -4,30 +4,77 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-09T08:32:40.427Z",
-  "upstreamHash": "864d3b1ccd7011c4f3d000280a82703ee73a926ed4f3699c02c21993b818cbc8",
+  "generatedAt": "2026-12-09T12:44:20.622Z",
+  "upstreamHash": "7e817c3395d7aea02ea8898763d7a609a0dc3c8d9d6a364d6af56fbb21877d33",
   "counts": {
-    "total": 4145,
-    "main": 3399,
+    "total": 4148,
+    "main": 3402,
     "programmer": 522,
     "game": 224,
-    "custom": 31
+    "custom": 32
   },
   "categoryCounts": {
-    "效率工具": 564,
+    "AI 工具": 1426,
+    "图片工具": 798,
+    "音视频": 756,
+    "浏览器扩展": 513,
+    "免费工具": 1096,
+    "效率工具": 565,
     "文档办公": 441,
     "开发工具": 859,
-    "浏览器扩展": 512,
-    "免费工具": 1095,
-    "AI 工具": 1425,
-    "图片工具": 797,
     "游戏娱乐": 241,
     "社交社区": 148,
-    "音视频": 755,
     "教育学习": 237,
-    "生活服务": 144
+    "生活服务": 145
   },
   "projects": [
+    {
+      "id": "main-20261209-ryantryor-nano-banana-3",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "Nano Banana 3 项目组",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ryantryor"
+        }
+      ],
+      "name": "Nano Banana 3",
+      "url": "https://banananano3.com/",
+      "status": "online",
+      "description": "在线 AI 生图与图片编辑工具，输入文字生成图片，或上传照片用自然语言修改内容；支持多图参考、图片放大、物体提取、图层拆分、分层 SVG、深度与表面法线图，还能把短视频转成静图，并附可复制的提示词示例；新用户通过 Google 登录赠送 10 积分，可体验一次默认设置的标准 1K 生图或改图，后续按积分订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261209-mouheng2024-跨境汇选-realcny",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "mouheng2024",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mouheng2024"
+        }
+      ],
+      "name": "跨境汇选 RealCNY",
+      "url": "https://realcny.com",
+      "status": "online",
+      "description": "海外收款汇率与手续费计算器，输入收到的美元金额，按参考中间价自动扣掉汇率点差、非美卡附加费和提现保底费，算出进国内银行卡或支付宝的真实到手人民币，也能反算对外报价；支持手动改银行牌价，纯浏览器本地计算、免登录不上传账单，另附 14 家收款渠道的实测费率与开户条件对比（免费、无广告）",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261209-joeworkspace-拾序待办",
       "edition": "main",
@@ -459,6 +506,24 @@
       "extraLinks": [],
       "categories": [
         "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-31",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "Leonid Gorok",
+      "city": "",
+      "makerLinks": [],
+      "name": "IziRento",
+      "url": "https://izirento.com/en-gb",
+      "status": "online",
+      "description": "面向个人房东的早期网页应用:按每处出租房记录公用事业账单、基本租金和每月表读数,并显示收入、欠租和公用事业费用合计。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "生活服务"
       ],
       "source": "custom"
     },
@@ -12803,7 +12868,7 @@
       "name": "okdata",
       "url": "https://okdata.online/zh/",
       "status": "online",
-      "description": "给 AI 智能体和开发者用的社媒数据 API 和 MCP，覆盖抖音、小红书、公众号、视频号、B站、微博、快手、TikTok、X、YouTube 等 17 个平台约 200 个接口；按次付费，失败不扣费，新账号送 0.1 美元试用额度",
+      "description": "给 AI 智能体和开发者用的社媒数据 API 和 MCP，覆盖抖音、小红书、公众号、视频号、B站、微博、快手、TikTok、X、YouTube 等 69 个平台 510 个接口；一个 key 调用，按次付费，不用登录平台账号，新 key 自带 $0.20 试用额度",
       "extraLinks": [
         {
           "label": "源码与 SDK",
