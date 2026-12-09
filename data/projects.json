@@ -4,17 +4,17 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-09T06:26:08.975Z",
+  "generatedAt": "2026-12-09T08:32:40.427Z",
   "upstreamHash": "864d3b1ccd7011c4f3d000280a82703ee73a926ed4f3699c02c21993b818cbc8",
   "counts": {
-    "total": 4144,
-    "main": 3398,
+    "total": 4145,
+    "main": 3399,
     "programmer": 522,
     "game": 224,
-    "custom": 30
+    "custom": 31
   },
   "categoryCounts": {
-    "效率工具": 563,
+    "效率工具": 564,
     "文档办公": 441,
     "开发工具": 859,
     "浏览器扩展": 512,
@@ -442,6 +442,23 @@
       "extraLinks": [],
       "categories": [
         "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-30",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "Mirai",
+      "city": "",
+      "makerLinks": [],
+      "name": "Punch Clock Calculator",
+      "url": "https://punchclockcalculator.com/",
+      "status": "online",
+      "description": "项目组自荐:免费打卡工时计算器,按上下班时间、休息和加班规则汇总工时,可估算税前工资并导出 CSV,无需注册。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
       ],
       "source": "custom"
     },
