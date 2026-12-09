@@ -8,7 +8,11 @@
       "maker": "HBAI-Ltd",
       "city": "",
       "status": "online",
-      "categories": ["AI 工具", "音视频", "效率工具"],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "效率工具"
+      ],
       "addedAt": "2026-08-29"
     },
     {
@@ -18,7 +22,10 @@
       "maker": "陈生",
       "city": "",
       "status": "online",
-      "categories": ["音视频", "AI 工具"],
+      "categories": [
+        "音视频",
+        "AI 工具"
+      ],
       "addedAt": "2026-11-18"
     },
     {
@@ -28,7 +35,10 @@
       "maker": "山海渡团队",
       "city": "",
       "status": "online",
-      "categories": ["AI 工具", "开发工具"],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
       "addedAt": "2026-11-18"
     },
     {
@@ -38,7 +48,10 @@
       "maker": "David Yang",
       "city": "",
       "status": "online",
-      "categories": ["AI 工具", "文档办公"],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
       "addedAt": "2026-11-18"
     },
     {
@@ -48,7 +61,10 @@
       "maker": "CEOFans 团队",
       "city": "",
       "status": "online",
-      "categories": ["AI 工具", "效率工具"],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
       "addedAt": "2026-11-18"
     },
     {
@@ -58,7 +74,10 @@
       "maker": "巧手打字通团队",
       "city": "",
       "status": "online",
-      "categories": ["教育学习", "免费工具"],
+      "categories": [
+        "教育学习",
+        "免费工具"
+      ],
       "addedAt": "2026-11-19"
     },
     {
@@ -68,7 +87,10 @@
       "maker": "Page for Us 团队",
       "city": "",
       "status": "online",
-      "categories": ["生活服务", "免费工具"],
+      "categories": [
+        "生活服务",
+        "免费工具"
+      ],
       "addedAt": "2026-11-29"
     },
     {
@@ -78,7 +100,10 @@
       "maker": "Alex Rezvov",
       "city": "",
       "status": "online",
-      "categories": ["生活服务", "免费工具"],
+      "categories": [
+        "生活服务",
+        "免费工具"
+      ],
       "addedAt": "2026-11-29"
     },
     {
@@ -88,7 +113,10 @@
       "maker": "ClearPDF 团队",
       "city": "",
       "status": "online",
-      "categories": ["文档办公", "免费工具"],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
       "addedAt": "2026-11-29"
     },
     {
@@ -98,7 +126,10 @@
       "maker": "Cheng Dajun",
       "city": "",
       "status": "online",
-      "categories": ["游戏娱乐", "教育学习"],
+      "categories": [
+        "游戏娱乐",
+        "教育学习"
+      ],
       "addedAt": "2026-11-29"
     },
     {
@@ -108,7 +139,10 @@
       "maker": "自品",
       "city": "",
       "status": "online",
-      "categories": ["效率工具", "文档办公"],
+      "categories": [
+        "效率工具",
+        "文档办公"
+      ],
       "addedAt": "2026-11-30"
     },
     {
@@ -118,7 +152,10 @@
       "maker": "北京符动科技有限公司",
       "city": "",
       "status": "online",
-      "categories": ["音视频", "AI 工具"],
+      "categories": [
+        "音视频",
+        "AI 工具"
+      ],
       "addedAt": "2026-11-30"
     },
     {
@@ -128,7 +165,10 @@
       "maker": "函子Zion 团队",
       "city": "",
       "status": "online",
-      "categories": ["开发工具", "AI 工具"],
+      "categories": [
+        "开发工具",
+        "AI 工具"
+      ],
       "addedAt": "2026-11-30"
     },
     {
@@ -138,7 +178,10 @@
       "maker": "Receipt Print Check",
       "city": "",
       "status": "online",
-      "categories": ["文档办公", "效率工具"],
+      "categories": [
+        "文档办公",
+        "效率工具"
+      ],
       "addedAt": "2026-11-30"
     },
     {
@@ -148,7 +191,10 @@
       "maker": "增长样本库团队",
       "city": "",
       "status": "online",
-      "categories": ["效率工具", "免费工具"],
+      "categories": [
+        "效率工具",
+        "免费工具"
+      ],
       "addedAt": "2026-11-30"
     },
     {
@@ -158,8 +204,24 @@
       "maker": "Noone Studio",
       "city": "",
       "status": "online",
-      "categories": ["文档办公", "效率工具"],
+      "categories": [
+        "文档办公",
+        "效率工具"
+      ],
       "addedAt": "2026-12-07"
+    },
+    {
+      "name": "Migoo",
+      "url": "https://migoo.ai/",
+      "description": "面向电商与营销团队的 AI 视频智能体:商品链接生成商品图与视频、达人风广告、品牌片与短剧分集,AI Canvas 支持局部改图与替换片段。",
+      "maker": "Migoo Team",
+      "city": "",
+      "status": "online",
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "addedAt": "2026-12-09"
     }
   ]
 }
