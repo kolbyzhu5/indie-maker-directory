@@ -14,26 +14,22 @@ on:
       - "README.md"
       - "*.zip"
   # ── 纯 GitHub 侧数据更新闭环（不依赖任何本机/外部定时器）──────────────────
-  # 触发：8 条 cron 每 3 小时（UTC 1/4/7/10/13/16/19/22:13
-  #       = 北京 9/12/15/18/21/0/3/6:13），避开整点高峰；
+  # 触发：3 条 cron 每 6 小时（UTC 1/7/13:13 = 北京 9/15/21:13），避开整点高峰；
   #       再加 1 条周一 UTC 0:13 = 北京 08:13，作为开源专区周报的固定检查点。
   #       专区流水线是 --mode=auto 自追赶，即使这条 cron 延迟/不触发，
   #       后续任意一轮只要发现「本周周报还没出」就会自动补上。
-  #       2026-12-06 整体平移 1 小时，让早上 9 点有一个固定检查点。
-  #       GitHub 单条 schedule 实测会延迟数小时甚至整天不触发（12/1–12/5 触发时间
-  #       飘到 23:51、18:46、14:25、07:41 UTC），故用多条 + 末尾 Catch-up 自追赶兜底。
-  # 去重：指纹门比对上游内容指纹，上游没变就跳过 sync 与全部重步骤（成本 ~10 秒）。
+  # 2026-12-09 降频原因：原先 8 条每 3 小时，配合「任一 changed 就部署」的门控，
+  #       每轮都跑一遍完整 build + EdgeOne 部署，12/9 就把 EdgeOne 免费套餐的
+  #       Monthly build duration 烧光，CreatePagesDeployment 直接被拒。
+  #       现在三重保险：cron 3 次/天 + 产物指纹门（dist 内容没变不部署）+ Catch-up 自追赶。
+  # 去重：上游指纹门比对上游内容，上游没变就跳过 sync 与全部重步骤（成本 ~10 秒）；
+  #       产物指纹门比对 dist/ 全量内容，产物没变就跳过 EdgeOne 部署与推搜（见 deploygate）。
   # 自愈：run 末尾 Catch-up 再次比对指纹，上游在本次运行期间又变了或本次有步骤失败
   #       → 用 GitHub API 触发下一次 run，形成服务端自循环，直到追平上游。
   schedule:
-    - cron: "13 1 * * *"
-    - cron: "13 4 * * *"
-    - cron: "13 7 * * *"
-    - cron: "13 10 * * *"
-    - cron: "13 13 * * *"
-    - cron: "13 16 * * *"
-    - cron: "13 19 * * *"
-    - cron: "13 22 * * *"
+    - cron: "13 1 * * *"    # 北京 09:13（兼当日封面抓取）
+    - cron: "13 7 * * *"    # 北京 15:13
+    - cron: "13 13 * * *"   # 北京 21:13
     - cron: "13 0 * * 1"   # 北京周一 08:13：开源热门周报固定检查点
   workflow_dispatch:
     inputs:
@@ -41,6 +37,11 @@ on:
         description: "Catch-up 链深度（内部使用，防无限循环）"
         required: false
         default: "0"
+      forceDeploy:
+        description: "强制部署（跳过产物指纹门，手动补发时用）"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -67,8 +68,8 @@ jobs:
       - name: Test parser
         run: npm test
       # 自愈门：比对上游内容指纹，任何触发（push/schedule/dispatch）都先过这道门。
-      # 指纹一致 → 跳过 sync 及后续全部重步骤（8 条 cron + 本机 automation 每天可能触发 16 次，
-      #             若每次都跑 6 分钟 build+EdgeOne 部署会撑爆 Actions 免费额度）。
+      # 指纹一致 → 跳过 sync 及后续全部重步骤（3 条 cron + Catch-up 每天可能触发多次，
+      #             若每次都跑 6 分钟 build+EdgeOne 部署会撑爆 Actions / EdgeOne 免费额度）。
       # 指纹不同 → 正常 sync+翻译+构建+部署，实现「上游一变就同步」。
       # push 事件始终放行重步骤：手工收录/改代码即使上游没变也要部署。
       - name: Self-heal gate - check today's sync
@@ -93,7 +94,7 @@ jobs:
           node scripts/translate-makers.mjs || echo "::warning::作者名翻译部分失败，下次 CI 会补"
       # ── 开源热门专区：完全由 GitHub Actions 自闭环，不依赖本机 WorkBuddy / 电脑开机 ──
       # 数据源即 GitHub 自身（Trending 三榜 + REST + HN/GitHub Blog 线索），
-      # 更新节奏也由 GitHub 的 cron 驱动：8 条每 3 小时 + 周一条，另有末尾 Catch-up 自追赶。
+      # 更新节奏也由 GitHub 的 cron 驱动：3 条每 6 小时 + 周一条，另有末尾 Catch-up 自追赶。
       # 独立步骤、不受 gate（上游产品目录指纹）限制，否则上游没变时专区永远不更新。
       # 必须放在 Build 之前：build.mjs 要从更新后的 data/github-trending.json 生成 sitemap / llms，
       # 并由 Build 末尾的 sync:dist 产出完整 dist/（专区有变更时会强制放行 Build，
@@ -131,7 +132,9 @@ jobs:
       # 官网封面增量补抓。每天固定补一次，即使上游产品指纹没变也能恢复缺图。
       # 手动运行也可补抓；抓图失败保留旧图索引，不阻断站点更新。
       - name: Fetch cover shots for newly added products
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'workflow_dispatch' || github.event.schedule == '13 1 * * *'
+        # 2026-12-09：不再对任意 workflow_dispatch 抓封面——Catch-up 链每轮都会
+        # dispatch，白白跑一遍封面抓取。只在每日 09:13 那轮或手动 forceDeploy 时补抓。
+        if: steps.gate.outputs.needs_sync == 'true' || github.event.inputs.forceDeploy == 'true' || github.event.schedule == '13 1 * * *'
         continue-on-error: true
         timeout-minutes: 6
         run: |
@@ -166,7 +169,7 @@ jobs:
           fi
 
       - name: Build static site (SSG)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         run: |
           # 先完善源页面，再镜像一次，避免对未对齐的临时 dist 做检查。
           node scripts/build.mjs
@@ -201,8 +204,35 @@ jobs:
           NODE
           # QA P3 门禁：尾斜杠规则、双语 404、关键入口、品牌唯一性（纯离线，不依赖网络）。
           npm run check:smoke
+      # ── 产物指纹门：dist/ 内容没变就别再烧一次 EdgeOne 构建时长 ──────────────
+      # 上游指纹门（steps.gate）管的是「要不要重新抓数据」，管不住「产物其实没变
+      # 却因为 push / ghhub.changed / covers.changed 又部署一遍」。这里比对 dist/ 全量
+      # 内容指纹与「上一次成功部署」的指纹，只有真正不同才放行部署及后续推搜。
+      # 指纹文件由部署成功后的 Record 步骤写入，部署失败时绝不更新 → 下轮自动重试。
+      - name: Compute deployment fingerprint
+        id: deploygate
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
+        run: |
+          set -euo pipefail
+          if [ ! -d dist ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "本轮没有构建 dist/，跳过部署"
+            exit 0
+          fi
+          # 路径排序后逐文件 sha256，再对整份清单求一次 sha256；不看 mtime，
+          # build.mjs 重复生成同一份产物时指纹保持一致。
+          FINGERPRINT=$(find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          echo "fingerprint=$FINGERPRINT" >> "$GITHUB_OUTPUT"
+          PREV=$(cat data/edgeone-deploy-fingerprint.txt 2>/dev/null || echo "")
+          if [ "$FINGERPRINT" = "$PREV" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "dist/ 与上次成功部署一致（$FINGERPRINT），跳过 EdgeOne 部署与推搜"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "dist/ 已变化：${PREV:-<无记录>} → $FINGERPRINT，需要部署"
+          fi
       - name: Commit updated data and site
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -233,7 +263,7 @@ jobs:
       # 现在：sync-data.mjs 里 gzip 压缩（2.86MB → 约 0.55MB）、单次 90s 超时、
       # 单对象 2 次重试；这里再给步骤 8 分钟硬上限 + 2 次整脚本重试，最坏 8 分钟必放行。
       - name: Upload snapshot to COS (after build, keeps COS in sync with site)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         continue-on-error: true
         timeout-minutes: 8
         run: |
@@ -262,7 +292,7 @@ jobs:
       #   `set -o pipefail` 是必需的：否则 sed 的成功退出码会盖掉部署失败的退出码，
       #   出现「部署失败但 CI 显示绿灯」的假成功。
       - name: Deploy to EdgeOne Makers (main domain indiemaker.cn)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         run: |
           set -o pipefail
           npm install -g edgeone@latest
@@ -299,29 +329,52 @@ jobs:
         env:
           EDGEONE_PAGES_API_TOKEN: ${{ secrets.EDGEONE_PAGES_API_TOKEN }}
           PAGES_SOURCE: skills
+      # 只有 EdgeOne 部署成功才会走到这一步（前一步失败时后续步骤默认全跳过）。
+      # 指纹写回仓库供下一轮比对；部署失败（如套餐额度耗尽）绝不更新，
+      # 于是下一轮 cron 仍判定 changed=true 自动重试部署，额度一恢复就补发。
+      - name: Record successful deployment fingerprint
+        if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
+        run: |
+          set -euo pipefail
+          FINGERPRINT="${{ steps.deploygate.outputs.fingerprint }}"
+          if [ -z "$FINGERPRINT" ]; then
+            echo "::warning::本轮没有产物指纹，跳过记录"
+            exit 0
+          fi
+          echo "$FINGERPRINT" > data/edgeone-deploy-fingerprint.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/edgeone-deploy-fingerprint.txt
+          if git diff --cached --quiet; then
+            echo "指纹未变化，无需提交"
+            exit 0
+          fi
+          git commit -m "chore: record EdgeOne deploy fingerprint [skip ci]"
+          git pull --rebase -X theirs origin main || true
+          git push
       # 部署完成后主动通知搜索引擎（IndexNow 覆盖 Bing / Yandex / Naver 等）。
       # Google 不参与 IndexNow，靠 sitemap + 爬虫自然发现；百度需在站长平台单独配置推送。
       # 放在部署之后，确保引擎来抓时页面已就绪；失败不阻塞发布流程。
       - name: Notify search engines via IndexNow
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         run: node scripts/indexnow.mjs
         continue-on-error: true
       # 百度主动推送（ziyuan.baidu.com 链接提交 API）。
       # 未配置 BAIDU_PUSH_TOKEN 时脚本自动跳过（exit 0），不影响发布。
       # token 获取：站长平台验证 indiemaker.cn 后，在「搜索服务 → 链接提交 → API 推送」页复制。
       - name: Push URLs to Baidu
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         run: node scripts/baidu-push.mjs
         continue-on-error: true
         env:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - uses: actions/configure-pages@v5
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
       # GitHub Pages 是项目站点（/indie-maker-directory/），而站点产物全站用根绝对路径
       # 引用 CSS/JS/站内链接，直接上传会让镜像的样式与导航全部落到 github.io 根。
       # 上传前复制一份并统一加项目前缀；主域 EdgeOne 的部署包仍是原样 dist/。
       - name: Build GitHub Pages project-path mirror
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         run: node scripts/pages-mirror.mjs
       # ⚠️ path 必须是 dist-pages/ 而不是 . —— 2026-09-21 实测：上传整仓库会把与站点无关的
       # 东西一起发布成公开网页，实测以下地址全部 200：
@@ -330,13 +383,13 @@ jobs:
       # dist-pages/ 是 dist/ 的镜像（仅根绝对路径加了项目前缀），仍是站点的完整镜像
       # （含 p/ c/ en/ data/ 与运行时资源），且不会夹带仓库内部文件。
       - uses: actions/upload-pages-artifact@v3
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         with:
           path: dist-pages
       # GitHub Pages 只是站点镜像，主站是 EdgeOne。artifact 服务偶发 "Found 0 artifact(s)"
       # （2026-12-05 实例，upload 步骤 success 但 deploy 取不到），不该把整条 run 标红。
       - uses: actions/deploy-pages@v4
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true'
+        if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         continue-on-error: true
         id: deployment
 
