@@ -404,18 +404,26 @@ export function browserLocale() {
 
 // IP 地理位置检测（异步、不阻塞首屏、不影响主流程）
 // 策略：浏览器语言已经 95% 准，IP 仅在用户未手动选择时作为增强。
-// 失败/被限流时返回 null，自动降级到浏览器语言。
+// 失败/被限流/超时时返回 null，自动降级到浏览器语言。
+// 2026-12-09：api.country.is 实测 1.83s 且无超时，会拖住 init 尾部；
+// 现有 800ms 硬超时 + 会话级缓存，同会话后续访问不再外呼。
 export async function detectLocaleByIP() {
-  // 优先：country.is（极简 CORS 友好）
   try {
-    const res = await fetch("https://api.country.is/", { cache: "no-store" });
+    const cached = sessionStorage.getItem("imd.ipLocale");
+    if (cached === "zh" || cached === "en") return cached;
+  } catch { /* 隐私模式下 sessionStorage 不可用，继续走网络 */ }
+  // 优先：country.is（极简 CORS 友好）。外部接口必须带超时，挂起不能拖累主流程。
+  try {
+    const res = await fetch("https://api.country.is/", { signal: AbortSignal.timeout(800) });
     if (res.ok) {
       const data = await res.json();
       if (data && data.country) {
-        return data.country === "CN" ? "zh" : "en";
+        const locale = data.country === "CN" ? "zh" : "en";
+        try { sessionStorage.setItem("imd.ipLocale", locale); } catch {}
+        return locale;
       }
     }
-  } catch {}
+  } catch { /* 超时 / 被限流 / 网络错误一律降级到浏览器语言 */ }
   return null;
 }
 

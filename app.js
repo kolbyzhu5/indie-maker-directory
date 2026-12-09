@@ -833,14 +833,15 @@ function toggleLocale() {
 let enDescPromise = null;
 function ensureEnDescriptions() {
   if (getCurrentLocale() !== "en" || state.descEnMap || enDescPromise) return;
-  // ⚠️ 必须 no-store：这三个 JSON 每天由 CI 重写，但 EdgeOne CDN 给 /data/* 设了
-  // max-age=31536000（缓存一年）。不加 no-store 时浏览器会锁死首次缓存的旧文件，
-  // 新收录产品的英文翻译永远拿不到 → 英文首页卡片 fallback 显示中文（2026-11-23 踩坑）。
-  // 与 projects.json 的加载方式保持一致（它本来就是 no-store，所以产品列表一直是新的）。
+  // 走浏览器默认缓存（Cache-Control: public,max-age=0,must-revalidate + ETag）：
+  // 每次发起条件请求，内容未变返回 304（0B），内容一变 ETag 变化即拿新文件，
+  // 既保住翻译新鲜度，又不重复下载约 408KB。
+  // 2026-12-09 实测：EdgeOne CDN 对 /data/* 已改为 max-age=0 并带 ETag，
+  // 旧注释里「CDN 缓存一年、必须 no-store」的前提不再成立（原 2026-11-23 踩坑）。
   enDescPromise = Promise.all([
-    fetch(siteAsset("data/descriptions-en.json"), { cache: "no-store" }),
-    fetch(siteAsset("data/names-en.json"), { cache: "no-store" }),
-    fetch(siteAsset("data/cities-en.json"), { cache: "no-store" })
+    fetch(siteAsset("data/descriptions-en.json")),
+    fetch(siteAsset("data/names-en.json")),
+    fetch(siteAsset("data/cities-en.json"))
   ])
     .then(([rDesc, rNames, rCity]) => Promise.all([rDesc.ok ? rDesc.json() : {}, rNames.ok ? rNames.json() : {}, rCity.ok ? rCity.json() : {}]))
     .then(([map, names, cities]) => {
@@ -1053,7 +1054,9 @@ async function loadData() {
   let lastError = null;
   for (const url of DATA_URLS) {
     try {
-      const response = await fetch(url, { cache: "no-store" });
+      // 不加 no-store：CDN 返回 max-age=0,must-revalidate + ETag，条件请求命中时
+      // 只回 304（0B / 约 150ms），内容变化则自动拉新文件，新鲜度不受影响。
+      const response = await fetch(url);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return await response.json();
     } catch (error) {
@@ -1068,7 +1071,7 @@ async function loadData() {
 // 拿不到就不显示图，卡片自动退回首字母色块 —— 所以这里失败不能影响主流程。
 async function loadShots() {
   try {
-    const response = await fetch(siteAsset("data/shots.json"), { cache: "no-store" });
+    const response = await fetch(siteAsset("data/shots.json"));
     if (!response.ok) return {};
     return await response.json();
   } catch {
@@ -1114,16 +1117,19 @@ async function init() {
     // 初始 locale 已是英文（saved 或浏览器语言）→ 预取英文描述
     ensureEnDescriptions();
 
-    // 数据加载完后再根据 IP 智能切换（仅在用户没手动选过、且当前与 IP 推断不同时）
+    // 数据加载完后再根据 IP 智能切换（仅在用户没手动选过、且当前与 IP 推断不同时）。
+    // fire-and-forget：这是增强项，不该让 init 收尾去等一个外部接口；
+    // detectLocaleByIP 自带 800ms 硬超时与会话级缓存，失败静默降级到浏览器语言。
     if (!englishHome && !explicitChinese && !explicitEnglish && !saved) {
-      const ipLocale = await detectLocaleByIP();
-      if (ipLocale && getCurrentLocale() === initial && ipLocale !== initial) {
-        setLocale(ipLocale);
-        applyLocale();
-        renderLocaleDependent();
-        ensureEnDescriptions();
-        try { sessionStorage.setItem("imd.ipDetected", "1"); } catch {}
-      }
+      void detectLocaleByIP().then((ipLocale) => {
+        if (ipLocale && getCurrentLocale() === initial && ipLocale !== initial) {
+          setLocale(ipLocale);
+          applyLocale();
+          renderLocaleDependent();
+          ensureEnDescriptions();
+          try { sessionStorage.setItem("imd.ipDetected", "1"); } catch {}
+        }
+      }).catch(() => {});
     }
   } catch (error) {
     elements.resultCount.textContent = t("errorTitle");
