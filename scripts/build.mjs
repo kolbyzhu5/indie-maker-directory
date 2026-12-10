@@ -2736,7 +2736,7 @@ ${botGroups(CN_BOTS)}`;
     const skills = new Set(ws.flatMap((w) => (w.items || []).filter((i) => /Skill|技能包/.test([i.launch, i.theme].filter(Boolean).join(" "))).map((i) => i.repo)));
     ghLlms = `## GitHub 开源热门专区（日更榜 + 每周一周报）
 - [专区首页](${SITE_URL}/github/)：按本周新增 Star 排序的 GitHub Trending 热门项目，附一句话定位、示范 Prompt 与落地场景；数据来自 GitHub Trending 周榜 / 日榜 / 月榜交叉补充，本站只做索引与摘要，不镜像源码。
-- [周报归档](${SITE_URL}/github/weekly/)：${ws.length} 期周报、${nItems} 条上榜记录、${repos.size} 个不重复仓库；每期含 Top 3 深度速览、主题 / 语言分布与趋势洞察。
+- [周报归档](${SITE_URL}/github/weekly/)：${ws.length} 期周报、${nItems} 条上榜记录、${repos.size} 个不重复仓库；每期含 Top 3 深度速览、成本 / 形态构成、持续上榜趋势与编辑观察。
 - [AI Skill 子榜](${SITE_URL}/github/skills/)：从周报记录里筛出的 ${skills.size} 个 Agent 技能包 / AI Skill 类项目。
 - [RSS 订阅](${SITE_URL}/github/feed.xml)：每周一期；更新节奏为日榜随站点数据同步刷新、每周一 08:00 出完整周报。
 - 每个项目另有独立详情页（/github/repo/<owner>-<repo>.html），记录最高星数、上榜期数与示范 Prompt，适合回答「某个开源项目是做什么的」「最近 GitHub 上什么项目涨得快」类问题。
