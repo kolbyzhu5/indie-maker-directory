@@ -62,5 +62,41 @@
   "nightly-labs/openbot": {
     "zh": "本地优先的常驻 AI 队友工作台",
     "by": "editor"
+  },
+  "forcedotcom/sf-skills": {
+    "zh": "Salesforce 精选的用于构建应用程序的代理技能集合",
+    "by": "mt"
+  },
+  "nousresearch/hermes-agent": {
+    "zh": "与您共同成长的代理商",
+    "by": "mt"
+  },
+  "zed-industries/gpui": {
+    "zh": "一个 GPU 加速的 Rust 开源 UI 框架，结合了立即模式和保留模式",
+    "by": "mt"
+  },
+  "koala73/worldmonitor": {
+    "zh": "开源实时全球情报仪表板、REST API 和 MCP 服务器 — 实时地缘政治、冲突、运输瓶颈、市场和国家风险",
+    "by": "mt"
+  },
+  "minimax-ai/minimax-code": {
+    "zh": "MiniMax 代码：在成本和注意力约束下提供情报",
+    "by": "mt"
+  },
+  "laravel/rust": {
+    "zh": "Laravel Rust 是一个适合雄心勃勃的应用程序的全栈 Web 框架",
+    "by": "mt"
+  },
+  "laravel/rust-framework": {
+    "zh": "Laravel 是一个用于构建雄心勃勃的应用程序的 Web 应用程序框架",
+    "by": "mt"
+  },
+  "baarai/artex": {
+    "zh": "ARTEX：人工智能自主渗透测试系统",
+    "by": "mt"
+  },
+  "lemomo-ai/lemo-opuscar": {
+    "zh": "用 Claude Code: 99 代码制作的电影风格工具箱可供使用，并且是您自己的",
+    "by": "mt"
   }
 }

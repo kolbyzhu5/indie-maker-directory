@@ -4,30 +4,85 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-10T06:10:22.985Z",
-  "upstreamHash": "8a08fa79cbbfd77a4e549829e4bf8a6f0268913c789af3a360161cc247304c53",
+  "generatedAt": "2026-12-10T15:22:11.410Z",
+  "upstreamHash": "d0667ebf70b5a3eb9d6721bf96da5d19b61cf0f24cde143fb7a6c2f37de38ca4",
   "counts": {
-    "total": 4160,
-    "main": 3411,
-    "programmer": 524,
+    "total": 4197,
+    "main": 3446,
+    "programmer": 526,
     "game": 225,
-    "custom": 36
+    "custom": 70
   },
   "categoryCounts": {
-    "音视频": 761,
+    "免费工具": 1108,
+    "AI 工具": 1468,
+    "音视频": 766,
     "浏览器扩展": 519,
-    "AI 工具": 1434,
-    "图片工具": 801,
+    "文档办公": 443,
     "开发工具": 863,
-    "免费工具": 1105,
-    "文档办公": 442,
-    "效率工具": 567,
-    "社交社区": 149,
+    "效率工具": 588,
+    "社交社区": 150,
     "教育学习": 238,
     "游戏娱乐": 242,
+    "图片工具": 809,
     "生活服务": 145
   },
   "projects": [
+    {
+      "id": "main-20261210-billpwchan-初雪",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Bill Chan",
+      "city": "香港",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/billpwchan"
+        }
+      ],
+      "name": "初雪",
+      "url": "https://chuxue.billpwchan.art/?ref=1c7",
+      "status": "online",
+      "description": "让 Mac 桌面跟着季节和节日变的菜单栏应用。冬天雪积在 Dock 和窗口顶上，Dock 上住着会打雪仗的雪人；跨年零点，桌面上的光点从 10 倒数，变成 2027，烟花升起；后面还有新春醒狮、花吹雪、花火大会、七夕和中秋。下雪和节日当天免费，收藏版 ¥1.99，MIT 开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/billpwchan/chuxue"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261210-arbitrarystone-拓元ai",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "拓元AI团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/arbitrarystone"
+        }
+      ],
+      "name": "拓元AI",
+      "url": "https://tuoyuanai.com/",
+      "status": "online",
+      "description": "一句话成片，全自动拆解剧本、场景、人物、道具、分镜图，专业的 AI 视频制作平台",
+      "extraLinks": [
+        {
+          "label": "打开团队短片《高燃打斗》的制作画布",
+          "url": "https://tuoyuanai.com/inspiration/42?view=process"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261210-mango111-lyriccut",
       "edition": "main",
@@ -48,37 +103,6 @@
       "categories": [
         "音视频",
         "浏览器扩展"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261210-frio99-ai-face-swap-live",
-      "edition": "main",
-      "addedAt": "2026-12-10",
-      "maker": "Jordan",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/Frio99"
-        }
-      ],
-      "name": "AI Face Swap Live",
-      "url": "https://aifaceswaplive.net/",
-      "status": "online",
-      "description": "浏览器内实时换脸工具，上传一张正面照并打开摄像头，就能把自己实时换成照片里的人，头部转动、表情和口型都保留；全程在云端跑，无需安装也无需显卡，Windows 与 Mac（含 Apple Silicon）用 Chrome 或 Edge 都能跑，可经 OBS 窗口采集推流到 Twitch、Kick、YouTube Live；注册送 60 秒免费额度、不绑卡",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://aifaceswaplive.net/face-swap-for-streaming"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "图片工具",
-        "开发工具",
-        "浏览器扩展",
-        "免费工具"
       ],
       "source": "upstream"
     },
@@ -187,6 +211,55 @@
         "音视频",
         "效率工具",
         "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261210-super-agent-团队-super-agent",
+      "edition": "programmer",
+      "addedAt": "2026-12-10",
+      "maker": "Super Agent 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "Super Agent",
+      "url": "https://super-agent.team/",
+      "status": "online",
+      "description": "常驻 AI 助手，把任务交给你自己电脑上已登录的 Claude Code 或 Codex 去完成，在浏览器（含手机）里聊天、审批改动和命令，文件留在本机；免费版可连接电脑使用，Pro 版 $14.90/月 增加 24 小时助手、微信和 Telegram 控制及定时任务",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
+        "社交社区",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261210-fengyiqicoder-onetag",
+      "edition": "programmer",
+      "addedAt": "2026-12-10",
+      "maker": "FengYQ",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fengyiqicoder"
+        }
+      ],
+      "name": "OneTag",
+      "url": "https://onetagai.com/cn",
+      "status": "online",
+      "description": "把机器人拉进 Telegram 群、Discord 或 Slack 频道，在自己的 Claude Code 会话里跑一条命令，群里的人直接提问就由你电脑上正在干活的那个会话回答，不用 @，同事什么都不用装；中转服务可自部署，MIT 开源",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/fengyiqicoder/onetag"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
         "免费工具"
       ],
       "source": "upstream"
@@ -345,6 +418,618 @@
       "categories": [
         "AI 工具",
         "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-36",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Free Image Generator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Free Image Generator",
+      "url": "https://freeimagegenerator.app/",
+      "status": "online",
+      "description": "Create images from text prompts or a reference image. Explore aspect ratios, image variations and creative photo tools in one online workspace. Genera",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-37",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Free Video Generator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Free Video Generator",
+      "url": "https://freevideogenerator.io/",
+      "status": "online",
+      "description": "Create videos from text or images and explore image, music and advertising workflows. Review available options and credit costs before generating and",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-38",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Flux 3 Max AI Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Flux 3 Max AI",
+      "url": "https://flux3maxai.com/",
+      "status": "online",
+      "description": "Create short videos from text, an image or a sequence of keyframes. Adjust camera direction, output format and optional audio in a browser workspace.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-39",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Free 12 Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Free 12",
+      "url": "https://generatepassword12.org/",
+      "status": "online",
+      "description": "Generate strong, secure 12-character passwords instantly. Free online password generator with uppercase, lowercase, numbers, and symbols. No registrat",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-40",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Spec Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Spec",
+      "url": "https://getspec.ai/",
+      "status": "online",
+      "description": "Turn a raw product idea into an engineering-ready PRD in minutes. Spec AI automates JTBD framing, market sizing, competitor analysis, and user persona",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-41",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Claude Fable 5 Guide Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Claude Fable 5 Guide",
+      "url": "https://claudefable5.online/",
+      "status": "online",
+      "description": "Claude Fable 5 is Anthropic&#x27;s most powerful publicly available AI model, released June 9, 2026. Explore benchmarks, API pricing ($10/$50 per M to",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-42",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "DocsOnline Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "DocsOnline",
+      "url": "https://docsonline.app/",
+      "status": "online",
+      "description": "Choose a PDF, DOCX or PPTX workspace in one document hub. Edit with self-hosted browser engines and export copies with clear format limitations. Choos",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-43",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "GoMotion AI Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "GoMotion AI",
+      "url": "https://gomotionai.net/",
+      "status": "online",
+      "description": "Turn ideas and scripts into videos with stock footage, a consistent visual series or story scenes. Review each stage and download the completed video.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-44",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "GPT GIF Generator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "GPT GIF Generator",
+      "url": "https://gptgifgenerator.com/",
+      "status": "online",
+      "description": "Turn a text prompt or a reference image into an animated GIF. Choose a visual style, preview the loop and download your animation. Use GPT GIF Generat",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-45",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Grow a Garden Calculator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Grow a Garden Calculator",
+      "url": "https://growagarden-calculator.io/",
+      "status": "online",
+      "description": "Calculate the value of your crops in Roblox Grow a Garden with our advanced calculator. Get accurate valuations for all plants with modifiers and boos",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-46",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "H3 Max AI Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "H3 Max AI",
+      "url": "https://h3maxai.com/",
+      "status": "online",
+      "description": "Create short videos from a text prompt, a still image, or first and last frames. Choose the available duration and resolution, review credits, and dow",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-47",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Krillion Play Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Krillion Play",
+      "url": "https://krillionplay.com/",
+      "status": "online",
+      "description": "Play Krillion free: today&#x27;s daily dive, Unlimited mode, geography, movies, sports, and words packs, plus spoiler-protected hints and answer sheet",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-48",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Luna Lisa Image Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Luna Lisa Image",
+      "url": "https://lunalisaimage.com/",
+      "status": "online",
+      "description": "Create and edit images with Luna Lisa Image. Try GPT Image 2.6 Economy, 2.5 Flare and Sunburst, 269 art styles, editable prompts and supported 4K outp",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-49",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "MAI Transcribe 2 Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "MAI Transcribe 2",
+      "url": "https://maitranscribe2.net/",
+      "status": "online",
+      "description": "Transcribe meetings, calls, and podcasts in the browser with MAI Transcribe 2. Optional speaker labels and timestamps, about 60 languages, plus TXT, S",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-50",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "MiniMax H3 Video Generator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "MiniMax H3 Video Generator",
+      "url": "https://minimaxh3gen.com/",
+      "status": "online",
+      "description": "Create videos from text, images, first and last frames, or supported visual and audio references. Choose available settings and sound, review credits,",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-51",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "货号取图",
+      "city": "",
+      "makerLinks": [],
+      "name": "货号取图",
+      "url": "https://mbd.pub/o/bread/YZaXkpZuZg==",
+      "status": "online",
+      "description": "把 Excel、WPS 报价表里嵌入的商品图按货号存到电脑,同款多图自动编号,可只导出选中的可见行。文件在本机处理,免费版每批 20 个带图行,可分批导出。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-52",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Mac Ninja",
+      "city": "",
+      "makerLinks": [],
+      "name": "Mac Ninja",
+      "url": "https://macninjaa.com/",
+      "status": "online",
+      "description": "Mac Ninja 是原生 Mac 菜单栏应用,内置可配置的 AI 助手和 26 项日常技能,可处理文件、浏览网页、起草邮件回复,并让闲置标签页休眠。需自备 AI 方案、API 密钥或本地模型;一次付费 9.99 美元,最多用于三台 Mac,可免绑卡试用七天。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-53",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "SwiftImageAI Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "SwiftImageAI",
+      "url": "https://swiftimageai.com/",
+      "status": "online",
+      "description": "SwiftImageAI is a fast online AI image generator and photo editing tool in the browser.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-54",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "UseNanoBanana3 Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "UseNanoBanana3",
+      "url": "https://usenanobanana3.com/",
+      "status": "online",
+      "description": "Online AI image creation and editing workspace for generating and editing visuals.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-55",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "WordOnline Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "WordOnline",
+      "url": "https://wordonline.app/",
+      "status": "online",
+      "description": "Free Word Online editor with no download or sign-in. Open, write, and edit DOCX, DOC, RTF, and ODT documents on your device and export DOCX or PDF. Fr",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-56",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "WanVideoGen Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "WanVideoGen",
+      "url": "https://wanvideogen.com/",
+      "status": "online",
+      "description": "Create short videos from text, images, keyframes or supported references. Adjust format, duration and sound, review the credit estimate, then download",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-57",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Wall Art Generator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Wall Art Generator",
+      "url": "https://wallartgenerator.app/",
+      "status": "online",
+      "description": "Create artwork, preview frames in a room and plan a gallery wall. Explore styles, colors and print-readiness checks before downloading your design. Us",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-58",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "VideoToLive Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "VideoToLive",
+      "url": "https://videotolive.online/",
+      "status": "online",
+      "description": "Convert a short video clip into an iPhone Live Photo file pair or an Android Motion Photo. Trim the clip, preview a cover and download the export from",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-59",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Tomodachi Hub Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Tomodachi Hub",
+      "url": "https://tomodachi.wiki/",
+      "status": "online",
+      "description": "Build an island that feels like you. Find your Mii’s personality, unlock your next shop, and get help with friendships, wishes, and everyday island li",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-60",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "TextSong Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "TextSong",
+      "url": "https://textsong.pro/",
+      "status": "online",
+      "description": "Turn words, an idea or lyrics into an AI-generated song with vocals and accompaniment. Explore musical styles and download completed music. Text to So",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-61",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "SVG Animation Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "SVG Animation",
+      "url": "https://svganimation.pro/",
+      "status": "online",
+      "description": "Create animated SVGs from text or your own artwork. Preview the motion, adjust timing, colors and canvas size, then save and download your animation.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-62",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Seedream Studio Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Seedream Studio",
+      "url": "https://seedream55.app/",
+      "status": "online",
+      "description": "Create images from a description or edit a reference image in an independent creative studio. Choose output settings and keep your work in a personal",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-63",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Seedance2 Love Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Seedance2 Love",
+      "url": "https://seedance2.love/",
+      "status": "online",
+      "description": "Explore short-video and multi-scene video creation from text and images. Review the currently available generation options, output settings and credit",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-64",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "拾价",
+      "city": "",
+      "makerLinks": [],
+      "name": "拾价",
+      "url": "https://shijiabijia.cn/",
+      "status": "online",
+      "description": "免登录对比 ChatGPT、Claude、Gemini、Grok 等 AI 订阅及影视会员的公开报价,可按库存筛选、查看采集时间并跳转原商家。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-65",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "sirius ai labs",
+      "city": "",
+      "makerLinks": [],
+      "name": "TextRemover.video",
+      "url": "https://textremover.video/",
+      "status": "online",
+      "description": "浏览器内用 AI 去除视频里的文字、字幕与硬字幕,重建背景而非打码,保留原始分辨率,注册送 30 秒免费额度",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-66",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Apostate Verity Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Apostate Verity",
+      "url": "https://apostateverity.xyz/",
+      "status": "online",
+      "description": "Apostate Verity demo reference: browser play, Windows v0.1.10 install steps, boss guides, and patch notes from KitDa Games&#x27; itch.io listing. Apos",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-67",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "BLUE REFLECTION Quartet Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "BLUE REFLECTION Quartet",
+      "url": "https://bluereflectionquartet.xyz/",
+      "status": "online",
+      "description": "Four stories. One collection. Explore Reflectors, Heartscapes, and bonds across the complete BLUE REFLECTION saga — out now since July 30, 2026. Four",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-68",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Warhammer 40K Name Generator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Warhammer 40K Name Generator",
+      "url": "https://name-generator.app/",
+      "status": "online",
+      "description": "Generate authentic names for your Warhammer 40,000 characters, armies, vehicles, and locations. Perfect for tabletop gaming, roleplay, and creative wr",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-69",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Noillirk Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Noillirk",
+      "url": "https://noillirk.dev/",
+      "status": "online",
+      "description": "The daily common-answer game. Ten questions, 30 seconds, and a crowd of 100 little people. Trust your instincts and bring them to your side. The daily",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
       ],
       "source": "custom"
     },
