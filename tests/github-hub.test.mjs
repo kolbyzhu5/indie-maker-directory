@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { editorialIndex, pitch, themeOf, rangeOf, groupByPeriod, splitInsight, space, item } from "../scripts/github-hub/view.mjs";
+import { editorialIndex, pitch, themeOf, rangeOf, groupByPeriod, splitInsight, space, item, compositionRows, evergreenStats } from "../scripts/github-hub/view.mjs";
 
 const weeks = [
   { week: "2026-W50", items: [{ repo: "a/x", oneLiner: "一句中文定位" }] },
@@ -56,4 +56,32 @@ test("日榜与周报同一组件：日榜不出 Prompt，周报出；英文原�
   assert.doesNotMatch(brief, /gh-prompt|gh-uses|AI Skill/);
   assert.match(brief, /lang="en"/);
   assert.match(item({ ...it, period: "daily" }, {}), /当日新增/);
+});
+
+test("成本与形态：形态去 emoji，费用按语义着色，缺字段不计入", () => {
+  const w = { items: [
+    { launch: "🧩 AI Skill", model: "免费：本地运行" },
+    { launch: "🧩 AI Skill", model: "免费：自备 Key" },
+    { launch: "💻 桌面客户端", model: "商业：需 Claude" },
+    { model: "不需要" }
+  ] };
+  const { cost, form } = compositionRows(w);
+  assert.deepEqual(form, [{ label: "AI Skill", value: 2, color: "#5d7267" }, { label: "桌面客户端", value: 1, color: "#5d7267" }]);
+  assert.equal(cost.find((r) => r.label === "免费：本地运行").color, "#145747");
+  assert.equal(cost.find((r) => r.label === "商业：需 Claude").color, "#a8470c");
+  assert.equal(cost.find((r) => r.label === "不需要").color, "#8a9a92");
+});
+
+test("持续上榜：同一期重复只算一次，新面孔只比较本期之前", () => {
+  const ws = [
+    { week: "2026-W50", items: [{ repo: "A/keep" }, { repo: "A/keep" }, { repo: "B/new" }] },
+    { week: "2026-W49", items: [{ repo: "A/keep" }, { repo: "C/old" }] },
+    { week: "2026-W48", items: [{ repo: "A/keep" }, { repo: "C/old" }] }
+  ];
+  const e = evergreenStats(ws[0], ws);
+  assert.equal(e.fresh, 1, "B/new 是首次上榜");
+  assert.equal(e.total, 2, "同一仓库在本期重复出现只算一个");
+  assert.equal(e.weeks, 3);
+  assert.deepEqual(e.streak, [{ repo: "a/keep", n: 3 }, { repo: "c/old", n: 2 }]);
+  assert.equal(evergreenStats(ws[1], ws).fresh, 0, "历史期不能把后来期次的项目算进已上榜");
 });

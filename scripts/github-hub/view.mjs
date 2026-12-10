@@ -132,13 +132,45 @@ export function bars(rows) {
   const list = (rows || []).filter((r) => r.label && r.label !== "—" && r.value);
   if (!list.length) return "";
   const max = Math.max(...list.map((r) => r.value));
-  return `<ul class="gh-bars">${list.map((r) => `<li style="--lang:${langColor(r.label)}"><span>${esc(r.label)}</span><i style="--share:${Math.round(r.value / max * 100)}%"></i><b>${r.value}</b></li>`).join("")}</ul>`;
+  return `<ul class="gh-bars">${list.map((r) => `<li style="--lang:${r.color || langColor(r.label)}"><span title="${esc(r.label)}">${esc(r.label)}</span><i style="--share:${Math.round(r.value / max * 100)}%"></i><b>${r.value}</b></li>`).join("")}</ul>`;
 }
 
-/** 周报没带语言分布时，从条目里现算，不留空模块。 */
-export function languageRows(w) {
-  if (w.distributions?.language?.length) return w.distributions.language;
+/** 费用口径着色：绿色阶 = 免费，橙 = 商业绑定，灰 = 不需要模型；不复用榜单口径色。 */
+const COST_COLOR = (label) => /商业|付费|需 /.test(label) ? "#a8470c"
+  : /不需要/.test(label) ? "#8a9a92"
+  : /本地/.test(label) ? "#145747"
+  : /自备|自带/.test(label) ? "#3f8f6b" : "#7cc69f";
+const FORM_COLOR = "#5d7267";
+const tally = (items, get, color) => {
   const m = new Map();
-  for (const i of w.items || []) if (i.language && i.language !== "—") m.set(i.language, (m.get(i.language) || 0) + 1);
-  return [...m].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
+  for (const i of items || []) {
+    const k = get(i);
+    if (k) m.set(k, (m.get(k) || 0) + 1);
+  }
+  return [...m].map(([label, value]) => ({ label, value, color: color(label) })).sort((a, b) => b.value - a.value);
+};
+
+/** 替代语言分布的两个决策维度：要不要花钱 / 是什么形态。字段缺失就不计入，不编造。 */
+export function compositionRows(w) {
+  return {
+    cost: tally(w.items, (i) => i.model, COST_COLOR),
+    form: tally(w.items, (i) => stripEmoji(i.launch), () => FORM_COLOR)
+  };
+}
+
+/** 跨期趋势：本期新面孔数、以及全站累计上榜期数最多的项目（同一期只算一次）。 */
+export function evergreenStats(w, weeks) {
+  const all = (weeks || []).flatMap((x) => (x.items || []).map((i) => ({ repo: i.repo.toLowerCase(), week: x.week })));
+  const hits = new Map();
+  for (const h of all) {
+    if (!hits.has(h.repo)) hits.set(h.repo, { repo: h.repo, weeks: new Set() });
+    hits.get(h.repo).weeks.add(h.week);
+  }
+  const cur = new Set((w.items || []).map((i) => i.repo.toLowerCase()));
+  // 只比较本期之前的周报：历史期不能把后来才出现的项目当成「已上榜」
+  const before = new Set(all.filter((h) => h.week < w.week).map((h) => h.repo));
+  const fresh = [...cur].filter((r) => !before.has(r)).length;
+  const streak = [...hits.values()].map((h) => ({ repo: h.repo, n: h.weeks.size }))
+    .filter((h) => h.n >= 2).sort((a, b) => b.n - a.n || a.repo.localeCompare(b.repo)).slice(0, 5);
+  return { fresh, total: cur.size, weeks: new Set(all.map((h) => h.week)).size, streak };
 }

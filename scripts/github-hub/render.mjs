@@ -6,7 +6,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { esc, fmt, repoSlug, periodLabel, editorialIndex, pitch, themeOf, rangeOf, dayLabel, groupByPeriod, splitInsight, space, item, bars, languageRows } from "./view.mjs";
+import { esc, fmt, repoSlug, periodLabel, editorialIndex, pitch, themeOf, rangeOf, dayLabel, groupByPeriod, splitInsight, space, item, bars, compositionRows, evergreenStats } from "./view.mjs";
 
 // 与 pipeline.mjs / fetch.mjs 一致：按脚本位置推导站点根，CI runner 上无本机绝对路径。
 const SITE = process.env.INDIEMAKER_SITE || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -125,9 +125,24 @@ ${body}
       ${head(title, "编辑判断，不参与排名", { count: w.insights.length })}
       <ul>${w.insights.map(splitInsight).map((s) => `<li>${s.head ? `<h3>${esc(s.head)}</h3>` : ""}<p>${esc(s.body)}</p></li>`).join("")}</ul>
     </section>` : "";
-  const languagePanel = (w, wide = false) => {
-    const b = bars(languageRows(w));
-    return b ? `<section class="gh-panel${wide ? " is-wide-only" : ""}">${head("语言分布", "按收录项目数统计")}${b}</section>` : "";
+  /** 01 章节：费用 + 形态两组成图，回答「能不能直接用、这波是什么形态」。 */
+  const compositionPanel = (w) => {
+    const { cost, form } = compositionRows(w);
+    const a = bars(cost), b = bars(form);
+    if (!a && !b) return "";
+    return `<section class="gh-block gh-composition">${head("成本与形态", `按本期 ${w.items.length} 个收录项目统计；字段缺失的项目不计入`)}<div class="gh-composition-grid">${a ? `<div><h3>模型与费用</h3>${a}</div>` : ""}${b ? `<div><h3>项目形态</h3>${b}</div>` : ""}</div></section>`;
+  };
+  /** 03 章节：跨期趋势，替代语言分布。同一仓库多期上榜只算一次。 */
+  const evergreenPanel = (w, wide = false) => {
+    const e = evergreenStats(w, weeks);
+    if (!e.streak.length) return "";
+    const max = e.streak[0].n;
+    return `<section class="gh-panel gh-evergreen${wide ? " is-wide-only" : ""}">
+      ${head("持续上榜", `按 ${e.weeks} 期周报的上榜记录统计`, { count: e.streak.length })}
+      <p class="gh-evergreen-lead"><b>${e.fresh}<span> / ${e.total}</span></b>本期项目是首次上榜</p>
+      <ol class="gh-evergreen-list">${e.streak.map((s, k) => `<li style="--share:${Math.round(s.n / max * 100)}%"><a href="/github/repo/${repoSlug(s.repo)}.html"><em>${k + 1}</em><span>${esc(s.repo.split("/")[1])}</span><i></i><b>${s.n} 期</b></a></li>`).join("")}</ol>
+      <p class="gh-foot">连续上榜说明热度在延续，不代表项目质量或推荐度。</p>
+    </section>`;
   };
   const weekSummary = (w) => themeOf(w) ? readable(themeOf(w)) : w.items.slice(0, 3).map((i) => i.repo.split("/")[1]).join("、");
   const weekLinks = (ws) => `<ul class="gh-archive">${ws.map((w, k) => `<li><a href="/github/weekly/${esc(w.week)}.html"><b>${esc(w.week)}</b><span>${esc(weekSummary(w))}</span><time datetime="${esc(w.date)}">${esc(w.date)}</time><em>${w.items.length} 项</em></a></li>`).join("")}</ul>`;
@@ -170,14 +185,15 @@ ${body}
   const homeBody = `    ${chapter("01", "本周精选", "每周一从 GitHub Trending 挑出值得上手的项目，附中文定位、示范 Prompt 与落地场景。", "weekly")}
     ${cur.feature}
     ${cur.rest}
+    ${compositionPanel(latest)}
     ${chapter("02", "每日与补充榜单", "三个口径分开陈列：今日热榜看当天，日榜补充看当日新增，月榜补充看整月；数字不跨口径比较。", "feeds")}
     ${dailyTop.length ? miniPanel(dailyTop, dailyDate) : ""}
     ${cur.extras}
-    ${chapter("03", "观察与归档", "编辑判断、往期回看与语言分布，用来理解趋势，不参与任何排名。", "reading")}
+    ${chapter("03", "观察与归档", "编辑判断、往期回看与持续上榜趋势，用来理解走向，不参与任何排名。", "reading")}
     ${insightPanel(latest, "本周观察", "is-wide")}
     <div class="gh-front gh-end is-paired">
       <section class="gh-panel">${head("往期周报", "", { more: '<a class="gh-btn is-ghost is-small" href="/github/weekly/">查看全部</a>' })}${weekLinks(weeks.slice(0, 6))}</section>
-      ${languagePanel(latest)}
+      ${evergreenPanel(latest)}
     </div>`;
   await write("index.html", shell({
     title: "GitHub 开源热门项目 · 每周速递 | AI 独立制造所",
@@ -201,8 +217,8 @@ ${body}
     const part = weeklyParts(w, { compact: true });
     // 03 章节回到双栏：两侧同为白底面板、标题同层，stretch 保证等高不重现高度差
     const side = insightPanel(w, "本期观察", "is-boxed");
-    const dist = languagePanel(w);
-    const distSolo = languagePanel(w, true); // 没有观察条目时独占整宽，条形图排两列
+    const dist = evergreenPanel(w);
+    const distSolo = evergreenPanel(w, true); // 没有观察条目时独占整宽
     const notes = [];
     if (w.generatedFrom) notes.push(`本期由 ${w.generatedFrom.length} 份日快照自动汇总，没有示范 Prompt 和落地场景；人工精编版入库后会替换。`);
     else if (!w.items.every((i) => i.oneLiner && i.gain)) notes.push("这一期的原始周报字段不全，缺失内容留空，没有补写。");
@@ -211,8 +227,9 @@ ${body}
     ${part.feature}
     ${part.rest}
     ${part.tail}
+    ${compositionPanel(w)}
     ${part.extras ? `${chapter("02", "补充榜单", "不同时间口径的项目单独成组，新增星数不跨口径比较。", "feeds")}${part.extras}` : ""}
-    ${side || dist ? `${chapter("03", "观察与分布", "编辑判断与语言构成，用来理解趋势，不参与排名。", "reading")}${side && dist ? `<div class="gh-front gh-end is-paired">${side}${dist}</div>` : side || distSolo}` : ""}
+    ${side || dist ? `${chapter("03", "观察与分布", "编辑判断与持续上榜趋势，用来理解走向，不参与排名。", "reading")}${side && dist ? `<div class="gh-front gh-end is-paired">${side}${dist}</div>` : side || distSolo}` : ""}
     ${mtNote(w.generatedFrom ? w.items.map((i) => ({ ...i, _raw: true })) : [])}
     ${notes.map((n) => `<p class="gh-foot">${esc(n)}</p>`).join("")}
     <nav class="gh-pager" aria-label="前后期周报">${older ? `<a class="gh-btn is-ghost" href="/github/weekly/${older.week}.html" rel="prev"><span>上一期</span>${older.week}</a>` : "<span></span>"}<a class="gh-btn is-ghost" href="/github/weekly/">全部周报</a>${newer ? `<a class="gh-btn is-ghost" href="/github/weekly/${newer.week}.html" rel="next"><span>下一期</span>${newer.week}</a>` : "<span></span>"}</nav>`;
