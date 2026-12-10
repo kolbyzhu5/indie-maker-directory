@@ -4,19 +4,19 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-10T04:05:45.691Z",
+  "generatedAt": "2026-12-10T04:11:46.835Z",
   "upstreamHash": "d08195bed921de96a232d91ef6e0a147a62b2b5e3eafcd163669a56165d78095",
   "counts": {
-    "total": 4157,
-    "main": 3409,
+    "total": 4158,
+    "main": 3410,
     "programmer": 523,
     "game": 225,
-    "custom": 34
+    "custom": 35
   },
   "categoryCounts": {
     "音视频": 761,
     "浏览器扩展": 518,
-    "AI 工具": 1431,
+    "AI 工具": 1432,
     "图片工具": 800,
     "开发工具": 862,
     "免费工具": 1104,
@@ -279,6 +279,23 @@
       "categories": [
         "AI 工具",
         "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-34",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "EngageIM 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "EngageIM",
+      "url": "https://engageim.com/zh",
+      "status": "online",
+      "description": "面向跨语言客服团队。客户从网站、Telegram 或 WhatsApp 发来问题时,团队可在同一收件箱用自己的帮助文档回答常见问题,再由人工接手复杂咨询。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
       ],
       "source": "custom"
     },
