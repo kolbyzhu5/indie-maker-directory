@@ -844,6 +844,16 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 .gh-mini .gh-total { font-size: 11px; }
 .gh-mini .gh-tags { margin-top: 7px !important; }
 .gh-mini .gh-tags li { min-height: 20px; padding: 0 7px; font-size: 11px; }
+/* 紧凑卡的一行 Prompt 折叠入口：默认只占一行，展开后给全文 + 复制 */
+.gh-prompt-fold { margin-top: 7px; }
+.gh-prompt-fold summary { display: inline-flex; align-items: center; min-height: 24px; font-size: 12px; font-weight: 700; color: var(--tone); cursor: pointer; list-style: none; }
+.gh-prompt-fold summary::-webkit-details-marker { display: none; }
+.gh-prompt-fold summary::after { content: ""; width: 6px; height: 6px; margin: -3px 0 0 7px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.gh-prompt-fold[open] summary::after { margin-top: 3px; transform: rotate(225deg); }
+.gh-prompt-fold-body { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; padding: 8px 9px; border: 1px solid var(--tone-line); border-radius: 10px; background: var(--tone-soft); }
+.gh-prompt-fold-body q { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; quotes: "“" "”"; }
+.gh-prompt-fold-body .gh-copy { flex: none; min-height: 26px; padding: 0 9px; font-size: 11.5px; }
+
 /* 最后一行不满 3 张时把剩余列补满，避免尾部右侧空洞 */
 .gh-mini .gh-list:has(> li:last-child:nth-child(3n + 1)) > li:last-child { grid-column: 1 / -1; }
 .gh-mini .gh-list:has(> li:nth-last-child(2):nth-child(3n + 1)) > li:nth-last-child(2) { grid-column: span 2; }
@@ -855,6 +865,12 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 .gh-source-wrap { margin-top: 30px; padding-top: 22px; border-top: 1px dashed #dde7e0; }
 .gh-panel > .gh-source-wrap:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .gh-source { font-size: 14.5px; line-height: 1.75; color: var(--imd-text-2); overflow-wrap: anywhere; }
+
+/* 03 章节等高双栏：左右同为白底面板、标题同层，stretch 吸收内容高度差 */
+.gh-front.is-paired { align-items: stretch; }
+.gh-notes.is-boxed { padding: 24px 24px 22px; border: 1px solid var(--gh-rule); border-radius: 20px; background: #fff; box-shadow: var(--gh-shadow); }
+.gh-notes.is-boxed .gh-sec { margin-bottom: 8px; }
+.gh-notes.is-boxed ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* 观察：编辑判断，浅薄荷卡与数据卡区分 */
 .gh-notes { min-width: 0; scroll-margin-top: 16px; }
@@ -874,8 +890,7 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 
 /* 语言分布 */
 .gh-bars { margin-top: 12px !important; }
-/* 章节下的独立语言块：两列排布，避免跨满宽时条形过长 */
-.gh-block > .gh-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.gh-panel.is-wide-only > .gh-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 .gh-bars li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 26px; align-items: center; gap: 12px; padding: 7px 0; font-size: 13px; color: var(--imd-text-2); }
 .gh-bars span { display: flex; align-items: center; gap: 7px; }
 .gh-bars span::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lang); }
@@ -930,7 +945,8 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
   .gh-chapter h2 { font-size: 20px; }
   .gh-chapter p { font-size: 12.5px; }
   .gh-mini .gh-list { grid-template-columns: minmax(0, 1fr); }
-  .gh-block > .gh-bars { grid-template-columns: minmax(0, 1fr); }
+  .gh-notes.is-boxed ul { grid-template-columns: minmax(0, 1fr); }
+  .gh-panel.is-wide-only > .gh-bars { grid-template-columns: minmax(0, 1fr); }
   .gh-notes.is-wide ul:has(> li:nth-child(5):last-child) { grid-template-columns: minmax(0, 1fr); }
   .gh-notes.is-wide ul:has(> li:nth-child(5):last-child) > li { grid-column: auto !important; }
   .gh-notes.is-wide ul:has(> li:nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); }
@@ -940,7 +956,8 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
   .gh-prompt { flex-wrap: wrap; }
   .gh-prompt q { order: 3; flex-basis: 100%; }
   .gh-copy { margin-left: auto; min-height: 36px; }
-  .gh-more summary { min-height: 44px; }
+  .gh-more summary, .gh-prompt-fold summary { min-height: 44px; }
+  .gh-prompt-fold-body .gh-copy { min-height: 44px; }
   .gh-btns .gh-btn { flex: 1; min-height: 42px; }
   .gh-mini .gh-body, .gh-split .gh-grid .gh-body { margin-left: 0; }
   .gh-archive a { grid-template-columns: auto minmax(0, 1fr); }

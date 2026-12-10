@@ -88,7 +88,7 @@ const toneOf = (p) => GAIN_UNIT[p] ? p : "weekly";
  * 颜色只编码榜单口径：t-weekly 绿、t-daily 橙、t-monthly 蓝，作用于涨幅数字、热度条和 Prompt 底色。
  * max 是同组最大新增星数：热度条宽度 = 本条新增 ÷ max。
  */
-export function item(it, { n = null, max = 0, depth = "full", open = false, p = null, unit = null, week = null, actions = true } = {}) {
+export function item(it, { n = null, max = 0, depth = "full", open = false, p = null, unit = null, week = null, actions = true, promptFold = false } = {}) {
   const [owner, name] = it.repo.split("/");
   const period = toneOf(it.period);
   const full = depth === "full";
@@ -106,12 +106,16 @@ export function item(it, { n = null, max = 0, depth = "full", open = false, p = 
   const total = it.stars ? `<span class="gh-total" title="GitHub 总星数">${fmt(it.stars)} 星</span>` : "";
   const track = share || total ? `<div class="gh-track">${share ? '<span class="gh-meter" aria-hidden="true"><i></i></span>' : ""}${total}</div>` : "";
   const prompt = full ? space(cleanPrompt(it.demoPrompt)) : "";
+  // 紧凑卡只留一行折叠入口：展开后才显示 Prompt 全文与复制按钮，不占版面高度
+  const foldText = !full && promptFold ? space(cleanPrompt(it.demoPrompt)) : "";
+  const fold = foldText ? `<details class="gh-prompt-fold"><summary>示范 Prompt</summary><div class="gh-prompt-fold-body"><q>${esc(foldText)}</q><button type="button" class="gh-copy" data-copy="${esc(foldText)}">复制</button></div></details>` : "";
   const uses = full ? it.scenarios || [] : [];
   const list = uses.length ? `<ul class="gh-uses">${uses.map((s) => `<li>${esc(space(s))}</li>`).join("")}</ul>` : "";
   const top = n && n <= 3 ? ` is-r${n}` : "";
   const body = [
     track,
     tags.length ? `<ul class="gh-tags">${tags.join("")}</ul>` : "",
+    fold,
     prompt ? `<div class="gh-prompt"><span>示范 Prompt</span><q>${esc(prompt)}</q><button type="button" class="gh-copy" data-copy="${esc(prompt)}">复制</button></div>` : "",
     list ? (open ? list : `<details class="gh-more"><summary>${uses.length} 个落地场景</summary>${list}</details>`) : "",
     full && actions ? `<p class="gh-btns"><a class="gh-btn" href="/github/repo/${slug}.html">查看详情</a><a class="gh-btn is-ghost" href="${esc(it.url)}" target="_blank" rel="noopener">GitHub 仓库</a></p>` : ""
