@@ -1,0 +1,122 @@
+// view.mjs — 开源专区的展示规则（纯函数，无 IO，可单测）
+// 日榜、周报、子榜、详情页共用同一个条目组件 item()，差别只在信息深度，不在样式。
+
+export const esc = (s) => s == null ? "" : String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const fmt = (n) => n == null ? "—" : Number(n).toLocaleString("en-US");
+export const repoSlug = (repo) => String(repo).replace("/", "-").replace(/[^A-Za-z0-9._-]/g, "-").toLowerCase();
+export const periodLabel = (p) => p === "monthly" ? "月榜" : p === "daily" ? "日榜" : "周榜";
+// 周报里的日榜数据是采集那天的，不是「今天」；只有首页今日热榜会传入「今日新增」
+const GAIN_UNIT = { daily: "当日新增", weekly: "当周新增", monthly: "当月新增" };
+/** 中英文、中文与数字之间补空格：各期文案来源不同，排版在这里统一。 */
+export const space = (s) => String(s || "").replace(/([\u4e00-\u9fff])([A-Za-z0-9+])/g, "$1 $2").replace(/([A-Za-z0-9+%])([\u4e00-\u9fff])/g, "$1 $2");
+const hasZh = (s) => /[\u4e00-\u9fff]/.test(s || "");
+
+// GitHub linguist 配色；没登记的语言用中性灰
+const LANG_COLOR = {
+  TypeScript: "#3178c6", JavaScript: "#d9b913", Python: "#3572a5", Rust: "#b7410e", Go: "#00a0c6", "C++": "#f34b7d", C: "#555555",
+  Shell: "#5fa82c", HTML: "#e34c26", CSS: "#663399", Java: "#b07219", Kotlin: "#a97bff", Ruby: "#701516", Zig: "#ec915c", Dart: "#00b4ab", Lean: "#6b5b95"
+};
+
+/** 往期人工周报里写过的中文定位，按仓库名（小写）建索引；weeks 为倒序，先到先得即取最新。 */
+export function editorialIndex(weeks) {
+  const map = new Map();
+  for (const w of weeks || []) {
+    if (w.generatedFrom) continue;
+    for (const i of w.items || []) {
+      const k = i.repo.toLowerCase();
+      if (!map.has(k) && hasZh(i.oneLiner)) map.set(k, i.oneLiner);
+    }
+  }
+  return map;
+}
+
+/**
+ * 一句话定位的取值顺序：自身中文 → 往期人工周报 → data/github-zh.json → GitHub 原文。
+ * 自动汇总周报与日榜的 oneLiner 是 GitHub 原始简介，可能中英混排、长达 300 字，
+ * 所以 raw=true 时先查人工文案，最后才用原文。
+ */
+export function pitch(it, { editorial = new Map(), zh = {}, raw = false } = {}) {
+  const k = it.repo.toLowerCase();
+  if (!raw && hasZh(it.oneLiner)) return { text: it.oneLiner, lang: "zh", by: "editor" };
+  if (editorial.has(k)) return { text: editorial.get(k), lang: "zh", by: "editor" };
+  if (zh[k]?.zh) return { text: zh[k].zh, lang: "zh", by: zh[k].by || "mt" };
+  if (it.oneLiner) return { text: it.oneLiner, lang: hasZh(it.oneLiner) ? "zh" : "en", by: "source" };
+  return null;
+}
+
+/** 早期模板把「数据源 / 统计区间」写进了 theme 字段，那不是主题句。 */
+export const themeOf = (w) => w.theme && !/数据源|统计区间|统计周期|快照汇总/.test(w.theme) ? w.theme : null;
+
+/** 展示用日期区间：从 range 或误入 theme 的文本里取，取不到就用报告日期。 */
+export function rangeOf(w) {
+  const m = [w.range, w.theme].filter(Boolean).join(" ").match(/(?:\d{4}[.-])?(\d{2})[.-](\d{2})\s*[–-]\s*(?:\d{4}[.-])?(\d{2})[.-](\d{2})/);
+  return m ? `${+m[1]} 月 ${+m[2]} 日至 ${+m[3]} 月 ${+m[4]} 日` : dayLabel(w.date);
+}
+export const dayLabel = (d) => { const [, m, day] = String(d).split("-"); return `${+m} 月 ${+day} 日`; };
+
+/**
+ * 三个榜单的「新增」时间窗不同，不能混排比大小：按口径分组，组内按新增降序。
+ * mixed=true 表示该期声明过混合采集、但逐条口径没有留存，此时不标具体时间窗。
+ */
+export function groupByPeriod(w) {
+  const periods = new Set((w.items || []).map((i) => i.period));
+  const mixed = periods.size === 1 && /日榜|月榜/.test(w.theme || "");
+  return {
+    mixed,
+    groups: ["weekly", "daily", "monthly"].map((period) => ({
+      period,
+      items: (w.items || []).filter((i) => i.period === period).sort((a, b) => (b.gain || 0) - (a.gain || 0) || (a.rank || 99) - (b.rank || 99))
+    })).filter((g) => g.items.length)
+  };
+}
+
+/** 趋势洞察的第一句是小标题，其余是正文。 */
+export function splitInsight(s) {
+  const m = String(s).match(/^(.{4,28}?)。(.+)$/s);
+  return m ? { head: m[1], body: m[2] } : { head: null, body: String(s) };
+}
+
+const stripEmoji = (s) => String(s || "").replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "").replace(/\s*·\s*/g, " / ").replace(/\s+/g, " ").trim();
+const cleanPrompt = (s) => String(s || "").replace(/^\s*(?:💬\s*)?示范\s*Prompt\s*[｜:：]\s*/, "").trim();
+
+/**
+ * 榜单条目。depth: "brief" 日榜（定位 + 语言），"full" 周报（再加形态 / 费用 / Prompt / 场景）。
+ * max 是同组最大新增星数：条目底部的分隔线按比例填色，直接读出涨幅差距。
+ */
+export function item(it, { n = null, max = 0, depth = "full", open = false, p = null, unit = null, week = null } = {}) {
+  const [owner, name] = it.repo.split("/");
+  const share = it.gain && max ? Math.max(1.5, it.gain / max * 100).toFixed(1) : 0;
+  const facts = [];
+  if (it.language && it.language !== "—") facts.push(`<span class="gh-lang" style="--lang:${LANG_COLOR[it.language] || "#8a9a91"}">${esc(it.language)}</span>`);
+  if (depth === "full") {
+    if (stripEmoji(it.launch)) facts.push(`<span>${esc(stripEmoji(it.launch))}</span>`);
+    if (it.model) facts.push(`<span>${it.model === "不需要" ? "不需要模型" : esc(it.model)}</span>`);
+  }
+  if (it.stars) facts.push(`<span class="gh-total">共 ${fmt(it.stars)} 星</span>`);
+  if (week) facts.push(`<a href="/github/weekly/${esc(week)}.html">${esc(week)}</a>`);
+  const prompt = depth === "full" ? cleanPrompt(it.demoPrompt) : "";
+  const uses = depth === "full" ? it.scenarios || [] : [];
+  const list = uses.length ? `<ul class="gh-uses">${uses.map((s) => `<li>${esc(space(s))}</li>`).join("")}</ul>` : "";
+  return `<li class="gh-item" style="--share:${share}%">
+  <div class="gh-head">${n ? `<span class="gh-no">${n}</span>` : ""}<h3 class="gh-name"><a href="/github/repo/${repoSlug(it.repo)}.html"><span>${esc(owner)}/</span><wbr>${esc(name)}</a></h3>${it.gain ? `<p class="gh-gain"><b>+${fmt(it.gain)}</b><span>${unit || GAIN_UNIT[it.period] || "新增"}</span></p>` : ""}</div>
+  ${p ? `<p class="gh-pitch"${p.lang === "en" ? ' lang="en"' : ""}>${esc(space(p.text))}</p>` : ""}
+  ${facts.length ? `<p class="gh-facts">${facts.join("")}</p>` : ""}
+  ${prompt ? `<p class="gh-prompt"><span>示范 Prompt</span>${esc(space(prompt))}</p>` : ""}
+  ${list ? (open ? list : `<details class="gh-more"><summary>${uses.length} 个落地场景</summary>${list}</details>`) : ""}
+</li>`.replace(/\n\s*(?=\n)/g, "");
+}
+
+export function bars(rows) {
+  const list = (rows || []).filter((r) => r.label && r.label !== "—" && r.value);
+  if (!list.length) return "";
+  const max = Math.max(...list.map((r) => r.value));
+  return `<ul class="gh-bars">${list.map((r) => `<li><span>${esc(r.label)}</span><i style="--share:${Math.round(r.value / max * 100)}%"></i><b>${r.value}</b></li>`).join("")}</ul>`;
+}
+
+/** 周报没带语言分布时，从条目里现算，不留空模块。 */
+export function languageRows(w) {
+  if (w.distributions?.language?.length) return w.distributions.language;
+  const m = new Map();
+  for (const i of w.items || []) if (i.language && i.language !== "—") m.set(i.language, (m.get(i.language) || 0) + 1);
+  return [...m].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
+}

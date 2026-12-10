@@ -76,6 +76,10 @@ async function main() {
 
   console.log(`— 2/4 归一化（${mode === "weekly" ? "合成周报" : "合并当日快照"}）`);
   run("normalize.mjs", mode === "weekly" ? ["--week"] : []);
+  // 补中文定位是增强项：翻译接口限流时页面显示 GitHub 原文，不能拖垮当轮更新
+  try { run("localize.mjs"); } catch (e) { console.log(`  ⚠ 中文定位未补全：${e.message}`); }
+  // 补中文定位是增强项：翻译接口限流时页面显示 GitHub 原文，不能拖垮当轮更新
+  try { run("localize.mjs"); } catch (e) { console.log(`  ⚠ 中文定位未补全：${e.message}`); }
   console.log("— 3/4 渲染专区页面");
   run("render.mjs");
   console.log("— 4/4 本地发布检查");

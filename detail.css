@@ -17,6 +17,8 @@
   --serif: "Avenir Next", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   --display: "Avenir Next", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   --mint: #dbf0ab;
+  --action: #145747;     /* 与 discover.css 同值；此前只在首页定义，二级页引用全部落空 */
+  --action: #145747;     /* 与 discover.css 同值；此前只在首页定义，二级页引用全部落空 */
   --pale: #e9f2eb;
   --soft-shadow: 0 1px 2px rgba(16, 56, 50, .04), 0 8px 24px -12px rgba(16, 56, 50, .16);
 }
@@ -644,241 +646,148 @@ h1 em { font-family: var(--display); font-weight: 700; color: var(--red); font-s
   .utility .detail-lang { padding: 0 10px; font-size: 12px; }
 }
 
-/* ── GitHub 开源热门专区 /github/ ───────────────────────────── */
-.gh-statbar { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 14px 18px; margin: 22px 0 18px; background: var(--pale); border-radius: 12px; font-size: 14px; color: var(--muted); }
-.gh-statbar b { color: var(--red-dark); font-size: 17px; }
-.gh-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0 0 14px; font-size: 13px; color: var(--muted); }
-.gh-actions a { color: var(--red); text-decoration: none; }
-.gh-actions a:hover { text-decoration: underline; }
-.gh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.gh-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--card); display: flex; flex-direction: column; gap: 8px; }
-.gh-card-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-.gh-rank { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--pale); font-size: 13px; font-weight: 700; color: var(--red-dark); }
-.gh-rank-top { background: var(--mint); }
-.gh-repo { flex: 1; min-width: 140px; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; font-family: var(--display); }
-.gh-repo:hover { color: var(--red); }
-.gh-stars { flex: none; font-size: 12px; font-weight: 700; color: var(--red); white-space: nowrap; }
-.gh-pos { font-size: 14px; font-weight: 600; color: var(--ink); }
-.gh-pos-big { font-size: 19px; margin: 4px 0 10px; }
-.gh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.gh-chip { font-size: 11.5px; padding: 3px 9px; border-radius: 12px; color: var(--red-dark); background: var(--pale); white-space: nowrap; }
-.gh-chip-period { background: var(--mint); font-weight: 700; }
-.gh-prompt { background: var(--pale); border-left: 3px solid var(--red); border-radius: 6px; padding: 7px 10px; font-size: 12.5px; overflow-wrap: anywhere; }
-.gh-prompt span { color: var(--red); font-weight: 700; margin-right: 8px; }
-.gh-prompt code { color: var(--ink); font-family: var(--display); }
-.gh-scenes { font-size: 12.5px; color: var(--muted); }
-.gh-scenes b { color: var(--ink); }
-.gh-scenes ul { margin: 4px 0 0; padding-left: 18px; }
-.gh-scenes li { margin: 2px 0; }
-.gh-card-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; font-size: 12.5px; }
-.gh-card-foot a { color: var(--red); text-decoration: none; }
-.gh-card-foot a:hover { text-decoration: underline; }
-.gh-weekbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 16px; background: var(--pale); border-radius: 10px; font-size: 13px; color: var(--red-dark); }
-.gh-weekbar a { color: var(--red); font-weight: 700; text-decoration: none; white-space: nowrap; }
-.gh-h2 { font-size: 19px; font-weight: 700; color: var(--ink); margin: 30px 0 14px; }
-.gh-weeks { display: grid; gap: 8px; }
-.gh-weeks a { display: grid; grid-template-columns: 100px 100px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-size: 13px; color: var(--muted); }
-.gh-weeks a:hover { background: var(--pale); border-color: #a9c8b5; }
-.gh-weeks b { color: var(--red-dark); }
-.gh-weeks span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gh-weeks-all a { grid-template-columns: 100px 100px minmax(0, 1fr) 110px; }
-.gh-dist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.gh-bars { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.gh-bars h3 { font-size: 14px; margin-bottom: 10px; color: var(--ink); }
-.gh-bar { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-size: 12px; }
-.gh-bar-label { width: 110px; flex: none; color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gh-bar-track { flex: 1; height: 12px; background: var(--pale); border-radius: 6px; overflow: hidden; }
-.gh-bar-fill { display: block; height: 100%; background: var(--red); border-radius: 6px; }
-.gh-bar-val { width: 24px; flex: none; font-weight: 700; color: var(--ink); text-align: right; }
-.gh-top3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.gh-top3 > div { border: 1px solid var(--line); border-top: 4px solid var(--mint); border-radius: 10px; padding: 13px; font-size: 12.5px; color: var(--muted); }
-.gh-top3 a { font-size: 13px; font-weight: 700; color: var(--red-dark); text-decoration: none; overflow-wrap: anywhere; }
-.gh-top3 b { display: block; margin: 5px 0; color: var(--red); }
-.gh-top3 ul { padding-left: 16px; margin-top: 6px; }
-.gh-insight { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 13.5px; line-height: 1.8; }
-.gh-insight ul { padding-left: 20px; }
-.gh-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
-@media (max-width: 760px) {
-  .gh-grid, .gh-dist, .gh-top3 { grid-template-columns: minmax(0, 1fr); }
-  .gh-weeks a, .gh-weeks-all a { grid-template-columns: 90px minmax(0, 1fr); }
-  .gh-weeks a span:nth-child(n + 3) { display: none; }
-  .gh-bar-label { width: 84px; }
-}
+/* ── GitHub 开源热门专区 /github/ ─────────────────────────────
+   日榜、周报、子榜、详情页共用一个条目组件 .gh-item，差别只在信息深度。
+   条目之间的分隔线就是涨幅条：深色段 = 该项目新增星数 ÷ 同组第一名（--share）。
+   HTML 由 scripts/github-hub/view.mjs + render.mjs 生成。 */
+body.gh-hub { --gh-rule: #e2eae4; --gh-num: var(--imd-font-num); }
+body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 26px 24px 88px; }
+.gh-hub h1, .gh-hub h2, .gh-hub h3, .gh-hub p, .gh-hub ul, .gh-hub ol { margin: 0; }
+.gh-hub main ul, .gh-hub main ol { padding: 0; list-style: none; }
+.gh-hub main a:focus-visible, .gh-hub summary:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; border-radius: 4px; }
 
-/* ══ 精致化层 · 2026-12-07 ══════════════════════════════════════════════
-   配色、色调一律不动；只重排「版面宽度 / 层级 / 数字呈现 / 细节节奏」。
-   全部规则收在 body.gh-hub 下，4097 个普通详情页不受影响。
-   旧 .gh-* 规则保留作兜底，这里靠更高特异性覆盖。                      */
-body.gh-hub {
-  --gh-rule: #e2eae4;
-  --gh-soft: #f4f8f4;
-  --gh-num: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-}
+.gh-intro { padding: 30px 0 28px; }
+.gh-intro h1 { font-family: var(--display); font-size: clamp(32px, 4.4vw, 52px); line-height: 1.12; font-weight: 800; letter-spacing: -.035em; color: var(--ink); overflow-wrap: anywhere; }
+.gh-intro > p:not(.gh-cta) { margin-top: 12px; max-width: 60ch; font-size: 16px; line-height: 1.75; color: var(--imd-text-2); }
+.gh-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.gh-tabs a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 650; text-decoration: none; }
+.gh-tabs a:hover { border-color: #a9c6b4; background: var(--pale); }
+.gh-tabs span { font-weight: 500; font-size: 12.5px; color: var(--imd-text-3); }
+.gh-cta { margin-top: 20px !important; }
+.gh-cta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--action); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
+.gh-cta a:hover { background: var(--red-dark); }
 
-/* 主轴对齐：顶栏 1200px，专区正文从 730px 放宽到与卡片同级的阅读宽度 */
-body.gh-hub .detail-main { max-width: 1160px; padding: 30px 24px 88px; }
-body.gh-hub .breadcrumb { padding: 12px 0 10px; font-size: 12.5px; letter-spacing: .015em; }
-body.gh-hub .detail-card {
-  margin-top: 14px; padding: 46px 52px 52px;
-  border-color: #d7e3da; border-radius: 20px;
-  box-shadow: 0 1px 2px rgba(16, 56, 50, .03), 0 18px 48px -28px rgba(16, 56, 50, .20);
-}
+/* 版面：主栏 + 侧栏 */
+.gh-front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 20px; }
+.gh-front.is-single { grid-template-columns: minmax(0, 1fr); }
+.gh-panel { min-width: 0; padding: 26px 28px 28px; border: 1px solid var(--line); border-radius: 18px; background: #fff; scroll-margin-top: 16px; }
+.gh-block { margin-top: 52px; }
+.gh-intro + .gh-block { margin-top: 0; }
+.gh-end { margin-top: 20px; }
+.gh-main > .gh-panel, .gh-hub .detail-main > .gh-panel { margin-top: 20px; }
 
-/* 编辑式刊头：栏目标签 + 采集日期，给大标题一个「出处」而不是直接砸字 */
-body.gh-hub .gh-kicker {
-  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
-  margin: 0 0 18px; font-size: 11.5px; line-height: 1.4;
-  font-weight: 700; letter-spacing: .12em; color: var(--action);
-}
-body.gh-hub .gh-kicker::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--action); }
-body.gh-hub .gh-kicker .gh-kicker-sep { width: 1px; height: 11px; background: var(--line); }
-body.gh-hub .gh-kicker time { color: var(--imd-text-3); font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-body.gh-hub .detail-card h1 {
-  font-size: clamp(32px, 3.7vw, 46px); line-height: 1.16; letter-spacing: -.038em; margin: 0 0 14px;
-}
-body.gh-hub .detail-desc { max-width: 76ch; font-size: 15px; line-height: 1.85; color: #4a6158; margin: 0 0 4px; }
+.gh-sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.gh-sec h2 { font-family: var(--display); font-size: 23px; line-height: 1.3; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+.gh-sec p { font-size: 13px; line-height: 1.6; color: var(--imd-text-3); }
+.gh-sec a { margin-left: auto; font-size: 13px; font-weight: 650; color: var(--action); }
+.gh-theme { margin-top: 10px !important; font-size: 16px; line-height: 1.6; font-weight: 600; color: var(--action); }
 
-/* 数据摘要行：从「浅绿胶囊」改为带分隔线的三段式指标，数字单独成层 */
-body.gh-hub .gh-statbar {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
-  margin: 30px 0 0; padding: 20px 0; border-radius: 0;
-  background: transparent; border-top: 1px solid var(--gh-rule); border-bottom: 1px solid var(--gh-rule);
-  font-size: 12px; color: var(--muted);
-}
-body.gh-hub .gh-stat { display: flex; flex-direction: column; gap: 8px; padding: 0 26px; border-left: 1px solid var(--gh-rule); }
-body.gh-hub .gh-stat:first-child { padding-left: 0; border-left: 0; }
-body.gh-hub .gh-stat-label { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; color: var(--imd-text-3); }
-body.gh-hub .gh-stat-value {
-  font-family: var(--gh-num); font-size: 30px; line-height: 1; font-weight: 800;
-  letter-spacing: -.04em; color: var(--red-dark); font-variant-numeric: tabular-nums;
-}
-/* 日期 / 文本型指标降到与标签同一量级，避免长串把三段式指标行撑破 */
-body.gh-hub .gh-stat-value.is-text { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
-/* 未重新生成的旧页兜底（旧结构是 <span>本周合计 <b>…</b> 星</span>） */
-body.gh-hub .gh-statbar > span { font-size: 13px; }
-body.gh-hub .gh-statbar > span b { font-size: 20px; font-variant-numeric: tabular-nums; }
-body.gh-hub .gh-actions { margin: 16px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--imd-text-3); }
-body.gh-hub .gh-actions a { color: var(--action); font-weight: 650; text-underline-offset: 3px; }
+/* 条目：全专区唯一的项目展示组件 */
+.gh-list { margin-top: 8px !important; }
+.gh-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; }
+.gh-item { position: relative; min-width: 0; padding: 20px 0 21px; }
+.gh-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: linear-gradient(var(--action), var(--action)) 0 0 / var(--share, 0%) 100% no-repeat var(--gh-rule); }
+.gh-head { display: flex; align-items: baseline; gap: 10px; }
+.gh-no { flex: none; min-width: 20px; font-family: var(--gh-num); font-size: 15px; font-weight: 700; color: var(--imd-text-3); font-variant-numeric: tabular-nums; }
+.gh-name { flex: 1; min-width: 0; font-family: var(--display); font-size: 16px; line-height: 1.4; font-weight: 750; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.gh-name a { color: var(--ink); text-decoration: none; }
+.gh-name a span { font-weight: 500; color: var(--imd-text-3); }
+.gh-name a:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.gh-gain { flex: none; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.gh-gain b { font-family: var(--gh-num); font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--action); font-variant-numeric: tabular-nums; }
+.gh-gain span { font-size: 12px; color: var(--imd-text-3); }
+.gh-pitch { margin-top: 6px !important; font-size: 15px; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+.gh-pitch[lang="en"], .gh-brief .gh-pitch { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.gh-facts { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 7px !important; font-size: 12.5px; line-height: 1.6; color: var(--imd-text-3); }
+.gh-facts a { color: var(--action); }
+.gh-lang::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--lang); }
+.gh-total { font-variant-numeric: tabular-nums; }
+.gh-prompt { margin-top: 12px !important; padding: 9px 13px; border-radius: 8px; background: var(--pale); font-size: 13.5px; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+.gh-prompt span { margin-right: 10px; font-size: 12.5px; font-weight: 700; color: var(--action); }
+.gh-uses { margin-top: 10px !important; }
+.gh-uses li { position: relative; padding-left: 15px; font-size: 13.5px; line-height: 1.75; color: var(--imd-text-2); }
+.gh-uses li::before { content: ""; position: absolute; left: 1px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: #9dbba9; }
+.gh-more { margin-top: 8px; }
+.gh-more summary { display: inline-flex; align-items: center; min-height: 28px; cursor: pointer; font-size: 13px; font-weight: 650; color: var(--action); list-style: none; }
+.gh-more summary::-webkit-details-marker { display: none; }
+.gh-more summary::after { content: ""; width: 6px; height: 6px; margin: -3px 0 0 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.gh-more[open] summary::after { margin-top: 3px; transform: rotate(225deg); }
+.gh-more .gh-uses { margin-top: 2px !important; }
+/* 序号占位对齐：有序号的列表，正文与仓库名左对齐 */
+ol.gh-list > .gh-item > :not(.gh-head) { margin-left: 30px !important; }
+.gh-panel > .gh-list > .gh-item:last-child { padding-bottom: 0; }
+.gh-panel > .gh-list > .gh-item:last-child::after { display: none; }
+/* 日榜：同一组件的紧凑档 */
+.gh-brief .gh-item { padding: 12px 0 13px; }
+.gh-brief .gh-name { font-size: 15px; }
+.gh-brief .gh-gain b { font-size: 15px; }
+.gh-brief .gh-pitch { margin-top: 2px !important; font-size: 14px; }
+.gh-brief .gh-facts { margin-top: 2px !important; }
+/* 详情页：标题区已有仓库名和定位，这里只留用法 */
+.gh-solo .gh-head, .gh-solo .gh-pitch { display: none; }
+.gh-solo .gh-item { padding-top: 4px; }
+.gh-solo .gh-facts { margin-top: 0 !important; }
+.gh-solo + .gh-sec { margin-top: 28px; }
+.gh-source { margin-top: 10px !important; font-size: 14.5px; line-height: 1.75; color: var(--imd-text-2); overflow-wrap: anywhere; }
 
-/* 章节标题：细竖标 + 下划线 + 右侧口径说明，形成可扫读的段落边界 */
-body.gh-hub .gh-h2 {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px;
-  font-family: var(--display); font-size: 22px; font-weight: 780; letter-spacing: -.028em;
-  color: var(--ink); margin: 46px 0 20px; padding: 0 0 13px;
-  border-bottom: 1px solid var(--gh-rule);
-}
-body.gh-hub .gh-h2::before {
-  content: ""; align-self: center; flex: none;
-  width: 3px; height: 17px; border-radius: 2px; background: var(--action);
-}
-body.gh-hub .gh-h2 small {
-  font-family: var(--serif); font-size: 12px; font-weight: 500;
-  letter-spacing: .01em; color: var(--imd-text-3); margin-left: auto;
-}
+/* 观察：编辑判断，用首页同款深绿面板与数据区分开 */
+.gh-notes { min-width: 0; padding: 28px 30px 32px; border-radius: 18px; background: var(--imd-fir); color: #fff; scroll-margin-top: 16px; }
+.detail-main > .gh-notes { margin-top: 56px; }
+.gh-front > .gh-notes { align-self: start; position: sticky; top: 16px; }
+.gh-notes h2 { font-family: var(--display); font-size: 23px; font-weight: 800; letter-spacing: -.025em; color: #fff; }
+.gh-notes li { margin-top: 20px; }
+.gh-notes h3 { font-family: var(--display); font-size: 16px; line-height: 1.5; font-weight: 700; color: var(--mint); }
+.gh-notes li p { margin-top: 5px; font-size: 14px; line-height: 1.8; color: #d3e2da; }
+.detail-main > .gh-notes ol { columns: 2; column-gap: 44px; }
+.detail-main > .gh-notes li { break-inside: avoid; margin: 0; padding-top: 20px; }
 
-/* 卡片：头部/正文/标签/脚注四段分层，用发丝线而非堆叠底色 */
-body.gh-hub .gh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-body.gh-hub .gh-card {
-  min-height: 176px; padding: 20px 22px 16px; gap: 11px;
-  border-color: var(--gh-rule); border-radius: 14px; background: #fff;
-  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-}
-body.gh-hub .gh-card:hover {
-  border-color: #a9c6b4; transform: translateY(-1px);
-  box-shadow: 0 10px 26px -18px rgba(16, 56, 50, .35); text-decoration: none;
-}
-body.gh-hub .gh-card-head { gap: 10px; padding-bottom: 11px; border-bottom: 1px solid var(--gh-rule); }
-body.gh-hub .gh-rank {
-  width: 24px; height: 24px; border-radius: 6px; font-size: 12px;
-  font-family: var(--gh-num); font-variant-numeric: tabular-nums;
-  background: var(--gh-soft); color: var(--imd-text-3);
-}
-body.gh-hub .gh-rank-top { background: var(--mint); color: var(--red-dark); }
-body.gh-hub .gh-repo { font-size: 15px; font-weight: 750; letter-spacing: -.015em; }
-body.gh-hub .gh-stars {
-  font-family: var(--gh-num); font-size: 12.5px; font-weight: 700;
-  color: var(--action); letter-spacing: 0; font-variant-numeric: tabular-nums;
-}
-body.gh-hub .gh-pos { font-size: 13.5px; line-height: 1.68; font-weight: 500; color: #38574d; overflow-wrap: anywhere; }
-body.gh-hub .gh-pos-big { font-size: 20px; line-height: 1.5; font-weight: 600; color: var(--ink); }
-body.gh-hub .gh-chips { gap: 6px; }
-body.gh-hub .gh-chip {
-  font-size: 11px; padding: 3px 8px; border: 1px solid var(--gh-rule);
-  border-radius: 6px; background: #fff; color: #61786d; letter-spacing: .01em;
-}
-body.gh-hub .gh-chip-period { background: var(--mint); border-color: var(--mint); color: var(--red-dark); font-weight: 700; }
-body.gh-hub .gh-prompt { border-left: 2px solid var(--action); border-radius: 0 8px 8px 0; padding: 9px 12px; font-size: 12.5px; line-height: 1.65; }
-body.gh-hub .gh-prompt span { letter-spacing: .04em; }
-body.gh-hub .gh-scenes { font-size: 12.5px; line-height: 1.6; }
-body.gh-hub .gh-scenes ul { margin-top: 3px; }
-body.gh-hub .gh-card-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--gh-rule); font-size: 12px; gap: 8px; }
-body.gh-hub .gh-card-foot a { color: var(--action); font-weight: 650; text-underline-offset: 3px; }
+.gh-bars { margin-top: 14px !important; }
+.gh-bars li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 24px; align-items: center; gap: 12px; padding: 6px 0; font-size: 13px; color: var(--imd-text-2); }
+.gh-bars i { height: 6px; border-radius: 3px; background: linear-gradient(var(--action), var(--action)) 0 0 / var(--share) 100% no-repeat var(--gh-rule); }
+.gh-bars b { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-/* 归档/分布/Top3：表格式行 + 留白卡片，不再是一排同款浅绿块 */
-body.gh-hub .gh-weekbar {
-  margin-top: 34px; padding: 16px 20px; border-radius: 12px;
-  background: #fff; border: 1px solid var(--gh-rule); border-left: 3px solid var(--action);
-  font-size: 13px; color: #4a6158;
-}
-body.gh-hub .gh-weekbar a { background: var(--mint); color: var(--red-dark); padding: 8px 14px; border-radius: 8px; }
-body.gh-hub .gh-weekbar a:hover { background: #cfe99a; text-decoration: none; }
-body.gh-hub .gh-weeks { gap: 0; border-top: 1px solid var(--gh-rule); }
-body.gh-hub .gh-weeks a {
-  border: 0; border-bottom: 1px solid var(--gh-rule); border-radius: 0;
-  padding: 14px 10px; gap: 14px; font-size: 13px;
-}
-body.gh-hub .gh-weeks a:hover { background: var(--gh-soft); }
-body.gh-hub .gh-weeks b { font-family: var(--gh-num); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
-body.gh-hub .gh-weeks span:nth-child(2) { color: var(--imd-text-3); font-variant-numeric: tabular-nums; }
-body.gh-hub .gh-dist { gap: 16px; }
-/* 自动汇总版没有主题分布时，不要留半屏空白 */
-body.gh-hub .gh-dist > .gh-bars:only-child { grid-column: 1 / -1; }
-body.gh-hub .gh-bars { border-color: var(--gh-rule); border-radius: 14px; padding: 20px 22px; background: #fff; }
-body.gh-hub .gh-bars h3 { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--imd-text-3); margin-bottom: 14px; }
-body.gh-hub .gh-bar { font-size: 12px; }
-body.gh-hub .gh-bar-track { height: 6px; border-radius: 3px; }
-body.gh-hub .gh-bar-fill { border-radius: 3px; background: var(--action); }
-body.gh-hub .gh-bar-val { font-family: var(--gh-num); font-variant-numeric: tabular-nums; }
-body.gh-hub .gh-top3 { gap: 14px; }
-body.gh-hub .gh-top3 > div {
-  border-color: var(--gh-rule); border-top: 3px solid var(--mint);
-  border-radius: 12px; padding: 18px; background: #fff; line-height: 1.6;
-}
-body.gh-hub .gh-top3 a { font-family: var(--display); font-size: 14px; letter-spacing: -.01em; }
-body.gh-hub .gh-top3 p { margin: 6px 0 0; }
-body.gh-hub .gh-top3 .gh-empty { margin: 8px 0 0; font-size: 12px; color: var(--imd-text-3); }
-body.gh-hub .gh-insight { border-color: var(--gh-rule); border-radius: 14px; padding: 20px 24px; line-height: 1.85; }
-body.gh-hub .gh-note {
-  margin-top: 22px; font-size: 12px; line-height: 1.75; color: var(--imd-text-3);
-  border-left: 2px solid var(--gh-rule); padding-left: 12px;
-}
-body.gh-hub .gh-empty-state {
-  border: 1px dashed #c6d7cb; border-radius: 14px; padding: 34px 26px;
-  background: var(--gh-soft); text-align: center; color: var(--imd-text-3); font-size: 13.5px; line-height: 1.8;
-}
-body.gh-hub .gh-empty-state strong { display: block; color: var(--ink); font-size: 16px; margin-bottom: 6px; }
-body.gh-hub .gh-empty-state a { color: var(--action); font-weight: 650; }
+.gh-archive, .gh-log { margin-top: 8px !important; }
+.gh-archive li + li, .gh-log li + li { border-top: 1px solid var(--gh-rule); }
+.gh-archive a { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto 76px; gap: 16px; align-items: baseline; padding: 13px 0; font-size: 13.5px; color: var(--imd-text-3); text-decoration: none; }
+.gh-archive b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.gh-archive span { color: var(--imd-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gh-archive time, .gh-archive em, .gh-log time { font-style: normal; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.gh-archive em { text-align: right; }
+.gh-archive a:hover b, .gh-log a:hover b { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.gh-log a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 12px 0; font-size: 13.5px; color: var(--imd-text-3); text-decoration: none; }
+.gh-log b { color: var(--ink); }
+.gh-log span { margin-left: auto; color: var(--action); font-weight: 650; font-variant-numeric: tabular-nums; }
 
-@media (max-width: 900px) {
-  body.gh-hub .detail-main { padding: 24px 18px 70px; }
-  body.gh-hub .detail-card { padding: 32px 26px 40px; }
-  body.gh-hub .gh-grid,
-  body.gh-hub .gh-dist,
-  body.gh-hub .gh-top3 { grid-template-columns: minmax(0, 1fr); }
+.gh-foot { margin-top: 18px !important; font-size: 12.5px; line-height: 1.7; color: var(--imd-text-3); }
+.gh-pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 650; }
+.gh-pager a { color: var(--action); text-decoration: none; }
+.gh-pager a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gh-pager a span { margin-right: 8px; font-weight: 500; color: var(--imd-text-3); }
+.gh-pager > :last-child { text-align: right; }
+.gh-empty h2 { font-size: 20px; }
+.gh-empty p { margin-top: 8px; color: var(--imd-text-2); line-height: 1.8; }
+
+@media (max-width: 960px) {
+  .gh-front { grid-template-columns: minmax(0, 1fr); }
+  .gh-cols { grid-template-columns: minmax(0, 1fr); }
+  .detail-main > .gh-notes ol { columns: 1; }
 }
 @media (max-width: 620px) {
-  body.gh-hub .detail-card { padding: 26px 18px 34px; border-radius: 16px; }
-  body.gh-hub .gh-statbar { grid-template-columns: minmax(0, 1fr); padding: 0; }
-  body.gh-hub .gh-stat {
-    flex-direction: row; align-items: baseline; justify-content: space-between;
-    padding: 13px 2px; border-left: 0; border-top: 1px solid var(--gh-rule);
-  }
-  body.gh-hub .gh-stat:first-child { padding-left: 2px; border-top: 0; }
-  body.gh-hub .gh-stat-value { font-size: 22px; }
-  body.gh-hub .gh-h2 { font-size: 20px; margin-top: 38px; }
-  body.gh-hub .gh-h2 small { margin-left: 0; width: 100%; }
-  body.gh-hub .gh-card { padding: 17px 16px 14px; min-height: 0; }
-  body.gh-hub .detail-desc { font-size: 14px; }
+  body.gh-hub .detail-main { padding: 14px 16px 56px; }
+  .gh-intro { padding: 20px 0 22px; }
+  .gh-intro > p:not(.gh-cta) { font-size: 15px; }
+  .gh-tabs a { min-height: 44px; }
+  .gh-panel { padding: 20px 18px 22px; border-radius: 16px; }
+  .gh-notes { padding: 22px 18px 24px; border-radius: 16px; }
+  .gh-block { margin-top: 40px; }
+  .gh-gain { flex-direction: column; align-items: flex-end; gap: 0; }
+  .gh-gain b { line-height: 1.3; }
+  .gh-gain span { font-size: 11.5px; line-height: 1.3; }
+  ol.gh-list > .gh-item > :not(.gh-head) { margin-left: 0 !important; }
+  .gh-more summary { min-height: 44px; }
+  .gh-archive a { grid-template-columns: 78px minmax(0, 1fr); gap: 2px 12px; }
+  .gh-archive time { grid-column: 2; }
+  .gh-archive em { display: none; }
 }
 
 /* ══ /weekly.html 本周新收录 · 精修层 ═══════════════════════════════════
