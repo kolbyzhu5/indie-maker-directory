@@ -45,7 +45,9 @@ test("洞察拆成小标题与正文；排版补中英文空格", () => {
 test("日榜与周报同一组件：日榜不出 Prompt，周报出；英文原文标 lang；内容转义", () => {
   const it = { repo: "o/r", period: "weekly", gain: 50, stars: 1000, language: "Go", launch: "🧩 AI Skill · 🔌 MCP", model: "不需要", demoPrompt: "💬 示范 Prompt：试试<b>", scenarios: ["s1"] };
   const full = item(it, { max: 100, p: { text: "定位", lang: "zh" } });
-  assert.match(full, /class="gh-item" style="--share:50\.0%"/);
+  assert.match(full, /class="gh-item t-weekly" style="--share:50\.0%"/);
+  assert.match(full, /class="is-free"|class="gh-copy" data-copy="试试&lt;b&gt;"/);
+  assert.match(full, /查看详情/);
   assert.match(full, /AI Skill \/ MCP/);
   assert.match(full, /不需要模型/);
   assert.match(full, /试试&lt;b&gt;/);

@@ -12,7 +12,7 @@ export const space = (s) => String(s || "").replace(/([\u4e00-\u9fff])([A-Za-z0-
 const hasZh = (s) => /[\u4e00-\u9fff]/.test(s || "");
 
 // GitHub linguist 配色；没登记的语言用中性灰
-const LANG_COLOR = {
+export const LANG_COLOR = {
   TypeScript: "#3178c6", JavaScript: "#d9b913", Python: "#3572a5", Rust: "#b7410e", Go: "#00a0c6", "C++": "#f34b7d", C: "#555555",
   Shell: "#5fa82c", HTML: "#e34c26", CSS: "#663399", Java: "#b07219", Kotlin: "#a97bff", Ruby: "#701516", Zig: "#ec915c", Dart: "#00b4ab", Lean: "#6b5b95"
 };
@@ -78,39 +78,55 @@ export function splitInsight(s) {
 
 const stripEmoji = (s) => String(s || "").replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "").replace(/\s*·\s*/g, " / ").replace(/\s+/g, " ").trim();
 const cleanPrompt = (s) => String(s || "").replace(/^\s*(?:💬\s*)?示范\s*Prompt\s*[｜:：]\s*/, "").trim();
+const langColor = (l) => LANG_COLOR[l] || "#8a9a91";
+const modelTone = (m) => /^商业/.test(m) ? "is-paid" : "is-free";
+const toneOf = (p) => GAIN_UNIT[p] ? p : "weekly";
 
 /**
- * 榜单条目。depth: "brief" 日榜（定位 + 语言），"full" 周报（再加形态 / 费用 / Prompt / 场景）。
- * max 是同组最大新增星数：条目底部的分隔线按比例填色，直接读出涨幅差距。
+ * 榜单条目（全专区唯一的项目组件）。
+ * depth: "brief" 日榜行（定位 + 语言 + 热度条），"full" 周报卡片（再加形态 / 费用 / Prompt / 场景 / 按钮）。
+ * 颜色只编码榜单口径：t-weekly 绿、t-daily 橙、t-monthly 蓝，作用于涨幅数字、热度条和 Prompt 底色。
+ * max 是同组最大新增星数：热度条宽度 = 本条新增 ÷ max。
  */
-export function item(it, { n = null, max = 0, depth = "full", open = false, p = null, unit = null, week = null } = {}) {
+export function item(it, { n = null, max = 0, depth = "full", open = false, p = null, unit = null, week = null, actions = true } = {}) {
   const [owner, name] = it.repo.split("/");
-  const share = it.gain && max ? Math.max(1.5, it.gain / max * 100).toFixed(1) : 0;
-  const facts = [];
-  if (it.language && it.language !== "—") facts.push(`<span class="gh-lang" style="--lang:${LANG_COLOR[it.language] || "#8a9a91"}">${esc(it.language)}</span>`);
-  if (depth === "full") {
-    if (stripEmoji(it.launch)) facts.push(`<span>${esc(stripEmoji(it.launch))}</span>`);
-    if (it.model) facts.push(`<span>${it.model === "不需要" ? "不需要模型" : esc(it.model)}</span>`);
+  const period = toneOf(it.period);
+  const full = depth === "full";
+  const slug = repoSlug(it.repo);
+  const share = it.gain && max ? Math.max(2, it.gain / max * 100).toFixed(1) : 0;
+  const tags = [];
+  if (it.language && it.language !== "—") tags.push(`<li class="gh-tag-lang" style="--lang:${langColor(it.language)}">${esc(it.language)}</li>`);
+  if (full) {
+    const launch = stripEmoji(it.launch);
+    if (launch) tags.push(`<li>${esc(launch)}</li>`);
+    if (it.model) tags.push(`<li class="${modelTone(it.model)}">${it.model === "不需要" ? "不需要模型" : esc(it.model)}</li>`);
   }
-  if (it.stars) facts.push(`<span class="gh-total">共 ${fmt(it.stars)} 星</span>`);
-  if (week) facts.push(`<a href="/github/weekly/${esc(week)}.html">${esc(week)}</a>`);
-  const prompt = depth === "full" ? cleanPrompt(it.demoPrompt) : "";
-  const uses = depth === "full" ? it.scenarios || [] : [];
+  if (it.stars) tags.push(`<li class="gh-tag-stars" title="GitHub 总星数">${fmt(it.stars)} 星</li>`);
+  if (week) tags.push(`<li><a href="/github/weekly/${esc(week)}.html">${esc(week)}</a></li>`);
+  const prompt = full ? space(cleanPrompt(it.demoPrompt)) : "";
+  const uses = full ? it.scenarios || [] : [];
   const list = uses.length ? `<ul class="gh-uses">${uses.map((s) => `<li>${esc(space(s))}</li>`).join("")}</ul>` : "";
-  return `<li class="gh-item" style="--share:${share}%">
-  <div class="gh-head">${n ? `<span class="gh-no">${n}</span>` : ""}<h3 class="gh-name"><a href="/github/repo/${repoSlug(it.repo)}.html"><span>${esc(owner)}/</span><wbr>${esc(name)}</a></h3>${it.gain ? `<p class="gh-gain"><b>+${fmt(it.gain)}</b><span>${unit || GAIN_UNIT[it.period] || "新增"}</span></p>` : ""}</div>
-  ${p ? `<p class="gh-pitch"${p.lang === "en" ? ' lang="en"' : ""}>${esc(space(p.text))}</p>` : ""}
-  ${facts.length ? `<p class="gh-facts">${facts.join("")}</p>` : ""}
-  ${prompt ? `<p class="gh-prompt"><span>示范 Prompt</span>${esc(space(prompt))}</p>` : ""}
-  ${list ? (open ? list : `<details class="gh-more"><summary>${uses.length} 个落地场景</summary>${list}</details>`) : ""}
-</li>`.replace(/\n\s*(?=\n)/g, "");
+  const top = n && n <= 3 ? ` is-r${n}` : "";
+  const body = [
+    share ? '<span class="gh-meter" aria-hidden="true"><i></i></span>' : "",
+    tags.length ? `<ul class="gh-tags">${tags.join("")}</ul>` : "",
+    prompt ? `<div class="gh-prompt"><span>示范 Prompt</span><q>${esc(prompt)}</q><button type="button" class="gh-copy" data-copy="${esc(prompt)}">复制</button></div>` : "",
+    list ? (open ? list : `<details class="gh-more"><summary>${uses.length} 个落地场景</summary>${list}</details>`) : "",
+    full && actions ? `<p class="gh-btns"><a class="gh-btn" href="/github/repo/${slug}.html">查看详情</a><a class="gh-btn is-ghost" href="${esc(it.url)}" target="_blank" rel="noopener">GitHub 仓库</a></p>` : ""
+  ].filter(Boolean);
+  return `<li class="gh-item t-${period}${top}" style="--share:${share}%">
+  <div class="gh-head">${n ? `<span class="gh-no${top}">${n}</span>` : ""}<div class="gh-title"><h3 class="gh-name"><a href="/github/repo/${slug}.html"><span>${esc(owner)}/</span><wbr>${esc(name)}</a></h3>${p ? `<p class="gh-pitch"${p.lang === "en" ? ' lang="en"' : ""}>${esc(space(p.text))}</p>` : ""}</div>${it.gain ? `<p class="gh-gain"><b>+${fmt(it.gain)}</b><span>${unit || GAIN_UNIT[period]}</span></p>` : ""}</div>${body.length ? `
+  <div class="gh-body">
+    ${body.join("\n    ")}
+  </div>` : ""}
+</li>`;
 }
 
 export function bars(rows) {
   const list = (rows || []).filter((r) => r.label && r.label !== "—" && r.value);
   if (!list.length) return "";
   const max = Math.max(...list.map((r) => r.value));
-  return `<ul class="gh-bars">${list.map((r) => `<li><span>${esc(r.label)}</span><i style="--share:${Math.round(r.value / max * 100)}%"></i><b>${r.value}</b></li>`).join("")}</ul>`;
+  return `<ul class="gh-bars">${list.map((r) => `<li style="--lang:${langColor(r.label)}"><span>${esc(r.label)}</span><i style="--share:${Math.round(r.value / max * 100)}%"></i><b>${r.value}</b></li>`).join("")}</ul>`;
 }
 
 /** 周报没带语言分布时，从条目里现算，不留空模块。 */
