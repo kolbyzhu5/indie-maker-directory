@@ -96,6 +96,14 @@ ${body}
 
   // ── 页面积木 ────────────────────────────────────────────────
   const head = (title, note = "", { more = "", count = null } = {}) => `<header class="gh-sec"><h2>${esc(title)}${count != null ? `<span class="gh-count">${count}</span>` : ""}</h2>${note ? `<p>${esc(note)}</p>` : ""}${more}</header>`;
+  /** 一级分区：编号 + 标题 + 一句范围说明，下面才是 gh-sec 二级版块。 */
+  const chapter = (no, title, desc, id) => `<header class="gh-chapter"${id ? ` id="${esc(id)}"` : ""}><b>${no}</b><div><h2>${esc(title)}</h2><p>${esc(desc)}</p></div></header>`;
+  /** 紧凑榜：今日热榜的 12 条按 3 列铺开，与补充榜同属「快照」层，不再挂在长榜单右侧。 */
+  const miniPanel = (items, date) => `<section class="gh-block gh-mini t-daily" id="daily">
+      ${head("今日热榜", `GitHub 日榜 · ${dayLabel(date)}`, { count: items.length })}
+      ${list(items, { depth: "brief", unit: "今日" })}
+      ${mtNote(items)}
+    </section>`;
   const list = (items, opts = {}, cls = "") => {
     const { from = 1, numbered = true, ...rest } = opts;
     const max = opts.max ?? Math.max(0, ...items.map((i) => i.gain || 0));
@@ -143,8 +151,8 @@ ${body}
     return {
       note, mixed, ranked, total, main,
       feature: `<section class="gh-block" id="top">${head(rest.length ? "前三名" : "本期项目", note)}${list(top, { max, open: true, unit }, "gh-feature")}</section>`,
-      rest: rest.length ? `<section class="gh-block">${head(`第 ${FEATURE + 1} 至 ${main.items.length} 名`, ranked ? "彩色条是新增星数，以第一名为满格" : "", { count: rest.length })}${list(rest, { max, from: FEATURE + 1, unit }, "gh-grid")}</section>` : "",
-      extras: extra.map((g) => `<section class="gh-block t-${g.period}">${head(...EXTRA[g.period], { count: g.items.length })}${list(g.items, { numbered: false }, "gh-grid gh-grid-3")}</section>`).join("\n    "),
+      rest: rest.length ? `<section class="gh-block">${head(`第 ${FEATURE + 1} 至 ${main.items.length} 名`, ranked ? "彩色条是新增星数，以第一名为满格" : "", { count: rest.length })}${list(rest, { max, from: FEATURE + 1, unit }, "gh-grid is-even")}</section>` : "",
+      extras: extra.map((g) => `<section class="gh-block t-${g.period}">${head(...EXTRA[g.period], { count: g.items.length })}${list(g.items, { numbered: false }, "gh-grid gh-grid-3 is-even")}</section>`).join("\n    "),
       ordered: groups.flatMap((g) => g.items)
     };
   }
@@ -153,13 +161,14 @@ ${body}
   // ── 专区首页 ────────────────────────────────────────────────
   const cur = weeklyParts(latest);
   const lead1 = dailyTop[0];
-  const homeBody = `    ${cur.feature}
-    ${split(cur.rest, dailyTop.length ? `<section class="gh-panel gh-brief t-daily" id="daily">
-        ${head("今日热榜", `GitHub 日榜 · ${dayLabel(dailyDate)}`, { count: dailyTop.length })}
-        ${list(dailyTop, { depth: "brief", unit: "今日" })}
-        ${mtNote(dailyTop)}
-      </section>` : "")}
+  // 首页三层：① 本周精选（周报主榜）② 每日与补充榜单（三种时间口径的数据快照）③ 观察与归档
+  const homeBody = `    ${chapter("01", "本周精选", "每周一从 GitHub Trending 挑出值得上手的项目，附中文定位、示范 Prompt 与落地场景。", "weekly")}
+    ${cur.feature}
+    ${cur.rest}
+    ${chapter("02", "每日与补充榜单", "三个口径分开陈列：今日热榜看当天，日榜补充看当日新增，月榜补充看整月；数字不跨口径比较。", "feeds")}
+    ${dailyTop.length ? miniPanel(dailyTop, dailyDate) : ""}
     ${cur.extras}
+    ${chapter("03", "观察与归档", "编辑判断、往期回看与语言分布，用来理解趋势，不参与任何排名。", "reading")}
     ${insightPanel(latest, "本周观察", "is-wide")}
     <div class="gh-front gh-end">
       <section class="gh-panel">${head("往期周报", "", { more: '<a class="gh-btn is-ghost is-small" href="/github/weekly/">查看全部</a>' })}${weekLinks(weeks.slice(0, 6))}</section>
@@ -171,7 +180,7 @@ ${body}
     canonical: `${SITE_URL}/github/`, crumbs: [{ label: "开源" }], date: dailyTop.length ? dailyDate : latest.date,
     h1: "GitHub 开源热门",
     lead: themeOf(latest) ? `本周看点：${readable(themeOf(latest))}。日榜每天更新，周报每周一挑出值得上手的项目。` : "日榜看今天谁涨得快，周报挑出值得上手的，并写清楚能拿来做什么。",
-    actions: buttons([["#top", "本周精选", rangeOf(latest), true], dailyTop.length && ["#daily", "今日热榜", dayLabel(dailyDate), true], ["/github/skills/", "AI Skill 子榜"], ["/github/weekly/", "往期周报"], ["/github/feed.xml", "RSS"]]),
+    actions: buttons([["#weekly", "本周精选", rangeOf(latest), true], dailyTop.length && ["#feeds", "今日与补充", dayLabel(dailyDate), true], ["#reading", "本周观察"], ["/github/skills/", "AI Skill 子榜"], ["/github/weekly/", "往期周报"], ["/github/feed.xml", "RSS"]]),
     aside: cur.ranked ? race(cur.main.items, cur.mixed ? "本周涨星前五" : `本周涨星前五 · ${periodLabel(cur.main.period)}`) : "",
     stats: [
       cur.ranked && ["本周新增星", `+${fmt(cur.total)}`, `${cur.main.items.length} 个${periodLabel(cur.main.period)}项目`],
@@ -185,15 +194,17 @@ ${body}
   // ── 每期周报页 ──────────────────────────────────────────────
   for (const [idx, w] of weeks.entries()) {
     const part = weeklyParts(w);
-    const side = insightPanel(w, "本期观察") || languagePanel(w);
+    const side = insightPanel(w, "本期观察", "is-wide");
+    const dist = languagePanel(w);
     const notes = [];
     if (w.generatedFrom) notes.push(`本期由 ${w.generatedFrom.length} 份日快照自动汇总，没有示范 Prompt 和落地场景；人工精编版入库后会替换。`);
     else if (!w.items.every((i) => i.oneLiner && i.gain)) notes.push("这一期的原始周报字段不全，缺失内容留空，没有补写。");
     const newer = weeks[idx - 1], older = weeks[idx + 1];
-    const body = `    ${part.feature}
-    ${split(part.rest || "", side)}
-    ${part.extras}
-    ${side && w.insights?.length ? `<div class="gh-front gh-end">${languagePanel(w)}</div>` : ""}
+    const body = `    ${chapter("01", "本期精选", "当周榜单的主榜，附中文定位、示范 Prompt 与落地场景。", "weekly")}
+    ${part.feature}
+    ${part.rest}
+    ${part.extras ? `${chapter("02", "补充榜单", "不同时间口径的项目单独成组，新增星数不跨口径比较。", "feeds")}${part.extras}` : ""}
+    ${side || dist ? `${chapter("03", "观察与分布", "编辑判断与语言构成，用来理解趋势，不参与排名。", "reading")}<div class="gh-front gh-end">${side}${dist}</div>` : ""}
     ${mtNote(w.generatedFrom ? w.items.map((i) => ({ ...i, _raw: true })) : [])}
     ${notes.map((n) => `<p class="gh-foot">${esc(n)}</p>`).join("")}
     <nav class="gh-pager" aria-label="前后期周报">${older ? `<a class="gh-btn is-ghost" href="/github/weekly/${older.week}.html" rel="prev"><span>上一期</span>${older.week}</a>` : "<span></span>"}<a class="gh-btn is-ghost" href="/github/weekly/">全部周报</a>${newer ? `<a class="gh-btn is-ghost" href="/github/weekly/${newer.week}.html" rel="next"><span>下一期</span>${newer.week}</a>` : "<span></span>"}</nav>`;
