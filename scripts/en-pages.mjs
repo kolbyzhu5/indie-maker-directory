@@ -802,7 +802,7 @@ function renderEnAboutPage({ siteUrl, umamiScript, organizationLd }) {
       <h1>${BRAND_EN_FULL}</h1>
       <p class="detail-desc">Great products shouldn't be buried in thousands of lines of README. We do one small thing: turn what independent developers have built into a directory that's genuinely easy to browse, search and discover.</p>
       <div class="detail-meta">
-        <span><b>Data source</b><a href="https://github.com/1c7/chinese-independent-developer" target="_blank" rel="noreferrer">chinese-independent-developer ↗</a></span>
+        <span><b>Curated from</b><a href="https://github.com/1c7/chinese-independent-developer" target="_blank" rel="noreferrer">chinese-independent-developer open source community ↗</a></span>
         <span><b>Source code</b><a href="https://github.com/kolbyzhu5/indie-maker-directory" target="_blank" rel="noreferrer">indie-maker-directory ↗</a></span>
         <span><b>Feedback</b><a href="mailto:kolbyzhu5@gmail.com">kolbyzhu5@gmail.com</a></span>
         <span><b>Filings</b><a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">湘ICP备2026036319号</a> · <a href="https://beian.mps.gov.cn/#/query/webSearch?code=43010402003127" target="_blank" rel="noreferrer" class="mps-beian"><img src="/mps-beian.png" alt="" width="16" height="16" decoding="async">湘公网安备43010402003127号</a></span>
