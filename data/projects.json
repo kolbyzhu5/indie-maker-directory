@@ -4,27 +4,27 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-10T15:22:11.410Z",
+  "generatedAt": "2026-12-10T15:30:57.411Z",
   "upstreamHash": "d0667ebf70b5a3eb9d6721bf96da5d19b61cf0f24cde143fb7a6c2f37de38ca4",
   "counts": {
-    "total": 4197,
-    "main": 3446,
+    "total": 4203,
+    "main": 3452,
     "programmer": 526,
     "game": 225,
-    "custom": 70
+    "custom": 76
   },
   "categoryCounts": {
     "免费工具": 1108,
-    "AI 工具": 1468,
+    "AI 工具": 1473,
     "音视频": 766,
     "浏览器扩展": 519,
     "文档办公": 443,
     "开发工具": 863,
-    "效率工具": 588,
+    "效率工具": 592,
     "社交社区": 150,
     "教育学习": 238,
     "游戏娱乐": 242,
-    "图片工具": 809,
+    "图片工具": 811,
     "生活服务": 145
   },
   "projects": [
@@ -1030,6 +1030,113 @@
       "categories": [
         "AI 工具",
         "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-70",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Outfit Check Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Outfit Check",
+      "url": "https://outfitcheck.pro/",
+      "status": "online",
+      "description": "Get outfit ratings and practical styling suggestions from a photo. Review feedback on color, fit, coordination and suitability for an occasion. Rate m",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-71",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "PDFOnline Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "PDFOnline",
+      "url": "https://pdfonline.app/",
+      "status": "online",
+      "description": "Review a contract, correct a line, or put a scattered set of pages in order. Open a PDF in the workbench and save an edited copy when you are ready. R",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-72",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "PNG Maker Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "PNG Maker",
+      "url": "https://pngmaker.studio/",
+      "status": "online",
+      "description": "Remove an image background and create a transparent PNG. Check the edges and transparency on a checkerboard before downloading your image. Upload a JP",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-73",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "PPTOnline Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "PPTOnline",
+      "url": "https://pptonline.io/",
+      "status": "online",
+      "description": "Create slides and edit PPTX presentations in your browser. Arrange text and shapes, then export a deck. Legacy PPT and ODP files are not supported. Cr",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-74",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "8码分享团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "8码分享",
+      "url": "https://8ma.co/",
+      "status": "online",
+      "description": "面向出售原创或已获授权数字资料的创作者,生成购买链接,管理订单,并在付款确认后交付文件或提取码。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-75",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "PicWit Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "PicWit",
+      "url": "https://picwit.ai/",
+      "status": "online",
+      "description": "PicWit is an AI Image Generator & Creative Studio featuring Seedream 5.5 & 5.0 Pro, multi-turn editing, 1K-3K output, native transparent RGBA PNG expo",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
       ],
       "source": "custom"
     },
