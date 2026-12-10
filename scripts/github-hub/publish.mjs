@@ -1,4 +1,5 @@
 // publish.mjs — 开源专区「本地发布检查」：sitemap 增量、llms.txt 入口、推送清单、完整性校验
+// 注意：下方 llmsBlock 的专区描述与本区展示维度耦合，换维度时同步改文案并跑一次本脚本。
 //
 // 只改本地文件，不部署、不 commit/push。CI 里由 build 之后的流水线调用；
 // 本地周报自动化用 --full-check 额外跑 check:nav / sync:dist / npm test。
