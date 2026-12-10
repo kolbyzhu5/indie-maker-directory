@@ -4,27 +4,27 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-10T04:11:46.835Z",
-  "upstreamHash": "d08195bed921de96a232d91ef6e0a147a62b2b5e3eafcd163669a56165d78095",
+  "generatedAt": "2026-12-10T04:18:30.729Z",
+  "upstreamHash": "8a08fa79cbbfd77a4e549829e4bf8a6f0268913c789af3a360161cc247304c53",
   "counts": {
-    "total": 4158,
+    "total": 4159,
     "main": 3410,
-    "programmer": 523,
+    "programmer": 524,
     "game": 225,
     "custom": 35
   },
   "categoryCounts": {
     "音视频": 761,
-    "浏览器扩展": 518,
-    "AI 工具": 1432,
+    "浏览器扩展": 519,
+    "AI 工具": 1433,
     "图片工具": 800,
-    "开发工具": 862,
-    "免费工具": 1104,
+    "开发工具": 863,
+    "免费工具": 1105,
     "文档办公": 442,
     "效率工具": 567,
+    "社交社区": 149,
     "教育学习": 238,
     "游戏娱乐": 242,
-    "社交社区": 148,
     "生活服务": 145
   },
   "projects": [
@@ -187,6 +187,37 @@
         "音视频",
         "效率工具",
         "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261210-varium-ai-bosapi-企业-ai-安全网关",
+      "edition": "programmer",
+      "addedAt": "2026-12-10",
+      "maker": "BosAPI 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/varium-ai"
+        }
+      ],
+      "name": "BosAPI 企业 AI 安全网关",
+      "url": "https://bosapi.net/",
+      "status": "online",
+      "description": "开源、自托管的大模型与 AI 编程安全网关（Go + React，一行 Docker 命令私有化部署），将上游供应商 API Key 与官方订阅 OAuth 留在自有服务器，按团队签发受限网关 Key 并管控 Claude Code、Codex、Cursor 等客户端的可用模型、QPS 与周期额度，内置 50 ms 同步敏感凭证脱敏审计与 3 款浏览器本地免登录测试工具，0% Token 抽成（MIT 社区版免费）",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/varium-ai/bosapi"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展",
+        "社交社区",
         "免费工具"
       ],
       "source": "upstream"

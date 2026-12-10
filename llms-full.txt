@@ -1,4 +1,4 @@
-# AI 独立制造所 · 全部产品清单（4158）
+# AI 独立制造所 · 全部产品清单（4159）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-10（北京时间）
@@ -10236,7 +10236,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（523）
+## 程序员版（524）
+
+- **[BosAPI 企业 AI 安全网关](https://bosapi.net/)** — 开发者 BosAPI 团队 · AI 工具 / 开发工具 / 浏览器扩展 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/bosapi-ai.html)
+  开源、自托管的大模型与 AI 编程安全网关（Go + React，一行 Docker 命令私有化部署），将上游供应商 API Key 与官方订阅 OAuth 留在自有服务器，按团队签发受限网关 Key 并管控 Claude Code、Codex、Cursor 等客户端的可用模型、QPS 与周期额度，内置 50 ms 同步敏感凭证脱敏审计与 3 款浏览器本地免登录测试工具，0% Token 抽成（MIT 社区版免费）
 
 - **[Verre](https://github.com/EveningStudy/verre)** — 开发者 EveningStudy · AI 工具 / 音视频 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/verre.html)
   约 14 MB 的原生 Rust + 系统 WebView 桌面与网页客户端，将本机已安装登录的 Claude Code、Codex、Devin、Kiro、Antigravity 等 22 种 AI 编程命令行工具收进同一窗口，零系统提示词与 MCP 注入（提供原始 JSON 日志逐行核验），支持跨工具只读历史搜索、父子会话并排查看、局域网/Tailscale 手机远控批权限与离线语音输入，MIT 开源（Windows / macOS / Linux）
