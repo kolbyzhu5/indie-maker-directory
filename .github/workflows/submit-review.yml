@@ -18,10 +18,10 @@ jobs:
       contains(github.event.issue.labels.*.name, 'submission')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - name: Validate and append to custom source
         id: review
         env:
@@ -39,7 +39,7 @@ jobs:
           git pull --rebase -X ours origin main || true
           git push
       - name: Reply to submitter
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const ok = '${{ steps.review.outputs.ok }}' === 'true';
@@ -70,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Reply and close
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             await github.rest.issues.createComment({
