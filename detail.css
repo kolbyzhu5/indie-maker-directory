@@ -844,6 +844,9 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 .gh-mini .gh-total { font-size: 11px; }
 .gh-mini .gh-tags { margin-top: 7px !important; }
 .gh-mini .gh-tags li { min-height: 20px; padding: 0 7px; font-size: 11px; }
+/* 最后一行不满 3 张时把剩余列补满，避免尾部右侧空洞 */
+.gh-mini .gh-list:has(> li:last-child:nth-child(3n + 1)) > li:last-child { grid-column: 1 / -1; }
+.gh-mini .gh-list:has(> li:nth-last-child(2):nth-child(3n + 1)) > li:nth-last-child(2) { grid-column: span 2; }
 
 /* 详情页「怎么用」：标题区已有仓库名和定位，这里只留用法 */
 .gh-solo .gh-item { padding: 0; border: 0; background: none; box-shadow: none; }
@@ -859,6 +862,11 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 .gh-end .gh-notes.is-wide { margin-top: 0; }
 .gh-notes ul { display: grid; gap: 14px; }
 .gh-notes.is-wide ul { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+/* 观察条数不整除时补齐最后一行：4 条排 2×2，5 条排 3+2（后半各占半宽） */
+.gh-notes.is-wide ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gh-notes.is-wide ul:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gh-notes.is-wide ul:has(> li:nth-child(5):last-child) > li:nth-child(-n + 3) { grid-column: span 2; }
+.gh-notes.is-wide ul:has(> li:nth-child(5):last-child) > li:nth-child(n + 4) { grid-column: span 3; }
 .gh-notes li { padding: 18px 20px 20px; border: 1px solid #dde9cc; border-radius: 16px; background: linear-gradient(180deg, #f5fae9, #fbfdf7); }
 .gh-notes h3 { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 16px; line-height: 1.45; font-weight: 800; color: var(--imd-fir); }
 .gh-notes h3::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 3px; background: #9cc95f; }
@@ -866,6 +874,8 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 
 /* 语言分布 */
 .gh-bars { margin-top: 12px !important; }
+/* 章节下的独立语言块：两列排布，避免跨满宽时条形过长 */
+.gh-block > .gh-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 .gh-bars li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 26px; align-items: center; gap: 12px; padding: 7px 0; font-size: 13px; color: var(--imd-text-2); }
 .gh-bars span { display: flex; align-items: center; gap: 7px; }
 .gh-bars span::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lang); }
@@ -902,6 +912,7 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
   .gh-hero.has-aside { grid-template-columns: minmax(0, 1fr); }
   .gh-chapter { margin-top: 56px; }
   .gh-mini .gh-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gh-mini .gh-list > li { grid-column: auto !important; }
 }
 @media (max-width: 720px) {
   body.gh-hub .detail-main { padding: 10px 14px 60px; }
@@ -919,6 +930,10 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
   .gh-chapter h2 { font-size: 20px; }
   .gh-chapter p { font-size: 12.5px; }
   .gh-mini .gh-list { grid-template-columns: minmax(0, 1fr); }
+  .gh-block > .gh-bars { grid-template-columns: minmax(0, 1fr); }
+  .gh-notes.is-wide ul:has(> li:nth-child(5):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .gh-notes.is-wide ul:has(> li:nth-child(5):last-child) > li { grid-column: auto !important; }
+  .gh-notes.is-wide ul:has(> li:nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); }
   .gh-item { padding: 17px 16px 16px; border-radius: 16px; }
   .gh-panel { padding: 20px 16px 18px; border-radius: 18px; }
   .gh-gain b { font-size: 18px; }

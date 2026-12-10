@@ -17,6 +17,7 @@ const { BRAND_MARK } = await import(pathToFileURL(path.join(SITE, "scripts/brand
 
 const isSkill = (i) => /Skill|技能包/.test([i.launch, i.theme].filter(Boolean).join(" "));
 const FEATURE = 3; // 前三名单独做大卡，其余进网格
+const MID = 6;     // 往期周报页：第 4–9 名用中卡，第 10 名起降为紧凑卡，形成密度梯度
 const readable = (s) => String(s).replace(/\s+·\s+/g, "，");
 
 async function main() {
@@ -128,18 +129,26 @@ ${body}
     const b = bars(languageRows(w));
     return b ? `<section class="gh-panel">${head("语言分布", "按收录项目数统计")}${b}</section>` : "";
   };
+  // 往期周报页：与「本期观察」同为章节下的独立块，避免两栏高度不齐、标题错位
+  const languageSection = (w) => {
+    const b = bars(languageRows(w));
+    return b ? `<section class="gh-block">${head("语言分布", "按收录项目数统计")}${b}</section>` : "";
+  };
   const weekSummary = (w) => themeOf(w) ? readable(themeOf(w)) : w.items.slice(0, 3).map((i) => i.repo.split("/")[1]).join("、");
   const weekLinks = (ws) => `<ul class="gh-archive">${ws.map((w, k) => `<li><a href="/github/weekly/${esc(w.week)}.html"><b>${esc(w.week)}</b><span>${esc(weekSummary(w))}</span><time datetime="${esc(w.date)}">${esc(w.date)}</time><em>${w.items.length} 项</em></a></li>`).join("")}</ul>`;
 
-  /** 周报主体：前三名大卡，其余网格，日榜 / 月榜补充各自成组。首页与每期周报页共用。 */
-  function weeklyParts(w) {
+  /** 周报主体：前三名大卡，其余网格，日榜 / 月榜补充各自成组。首页与每期周报页共用。
+   *  compact=true 时把长尾（第 10 名起）降为紧凑卡，避免往期周报页几十张大卡平铺。 */
+  function weeklyParts(w, { compact = false } = {}) {
     const { mixed, groups } = groupByPeriod({ ...w, items: w.items.map((i) => ({ ...i, _raw: Boolean(w.generatedFrom) })) });
     const [main, ...extra] = groups;
     const unit = mixed ? "新增" : null;
     const max = Math.max(0, ...main.items.map((i) => i.gain || 0));
     const total = main.items.reduce((n, i) => n + (i.gain || 0), 0);
     const ranked = total > 0;
-    const top = main.items.slice(0, FEATURE), rest = main.items.slice(FEATURE);
+    const top = main.items.slice(0, FEATURE), after = main.items.slice(FEATURE);
+    const rest = compact ? after.slice(0, MID) : after;
+    const tail = compact ? after.slice(MID) : [];
     const note = !ranked ? "这一期没有留存新增星数，按原周报顺序排列"
       : mixed ? "日榜、周榜、月榜混合采集，按新增星数排列"
       : `${main.items.length} 个${periodLabel(main.period)}项目合计新增 ${fmt(total)} 星`;
@@ -151,7 +160,8 @@ ${body}
     return {
       note, mixed, ranked, total, main,
       feature: `<section class="gh-block" id="top">${head(rest.length ? "前三名" : "本期项目", note)}${list(top, { max, open: true, unit }, "gh-feature")}</section>`,
-      rest: rest.length ? `<section class="gh-block">${head(`第 ${FEATURE + 1} 至 ${main.items.length} 名`, ranked ? "彩色条是新增星数，以第一名为满格" : "", { count: rest.length })}${list(rest, { max, from: FEATURE + 1, unit }, "gh-grid is-even")}</section>` : "",
+      rest: rest.length ? `<section class="gh-block">${head(`第 ${FEATURE + 1} 至 ${FEATURE + rest.length} 名`, ranked ? "彩色条是新增星数，以第一名为满格" : "", { count: rest.length })}${list(rest, { max, from: FEATURE + 1, unit }, "gh-grid is-even")}</section>` : "",
+      tail: tail.length ? `<section class="gh-block gh-mini t-${main.period}">${head(`第 ${FEATURE + MID + 1} 至 ${main.items.length} 名`, "点项目名查看示范 Prompt 与落地场景", { count: tail.length })}${list(tail, { max, from: FEATURE + MID + 1, depth: "brief", unit })}</section>` : "",
       extras: extra.map((g) => `<section class="gh-block t-${g.period}">${head(...EXTRA[g.period], { count: g.items.length })}${list(g.items, { numbered: false }, "gh-grid gh-grid-3 is-even")}</section>`).join("\n    "),
       ordered: groups.flatMap((g) => g.items)
     };
@@ -193,18 +203,19 @@ ${body}
 
   // ── 每期周报页 ──────────────────────────────────────────────
   for (const [idx, w] of weeks.entries()) {
-    const part = weeklyParts(w);
+    const part = weeklyParts(w, { compact: true });
     const side = insightPanel(w, "本期观察", "is-wide");
-    const dist = languagePanel(w);
+    const dist = languageSection(w);
     const notes = [];
     if (w.generatedFrom) notes.push(`本期由 ${w.generatedFrom.length} 份日快照自动汇总，没有示范 Prompt 和落地场景；人工精编版入库后会替换。`);
     else if (!w.items.every((i) => i.oneLiner && i.gain)) notes.push("这一期的原始周报字段不全，缺失内容留空，没有补写。");
     const newer = weeks[idx - 1], older = weeks[idx + 1];
-    const body = `    ${chapter("01", "本期精选", "当周榜单的主榜，附中文定位、示范 Prompt 与落地场景。", "weekly")}
+    const body = `    ${chapter("01", "本期精选", "前三名完整展开，第 4 至 9 名中卡，其余按名次排成紧凑榜；点项目名看全部用法。", "weekly")}
     ${part.feature}
     ${part.rest}
+    ${part.tail}
     ${part.extras ? `${chapter("02", "补充榜单", "不同时间口径的项目单独成组，新增星数不跨口径比较。", "feeds")}${part.extras}` : ""}
-    ${side || dist ? `${chapter("03", "观察与分布", "编辑判断与语言构成，用来理解趋势，不参与排名。", "reading")}<div class="gh-front gh-end">${side}${dist}</div>` : ""}
+    ${side || dist ? `${chapter("03", "观察与分布", "编辑判断与语言构成，用来理解趋势，不参与排名。", "reading")}${side}${dist}` : ""}
     ${mtNote(w.generatedFrom ? w.items.map((i) => ({ ...i, _raw: true })) : [])}
     ${notes.map((n) => `<p class="gh-foot">${esc(n)}</p>`).join("")}
     <nav class="gh-pager" aria-label="前后期周报">${older ? `<a class="gh-btn is-ghost" href="/github/weekly/${older.week}.html" rel="prev"><span>上一期</span>${older.week}</a>` : "<span></span>"}<a class="gh-btn is-ghost" href="/github/weekly/">全部周报</a>${newer ? `<a class="gh-btn is-ghost" href="/github/weekly/${newer.week}.html" rel="next"><span>下一期</span>${newer.week}</a>` : "<span></span>"}</nav>`;
