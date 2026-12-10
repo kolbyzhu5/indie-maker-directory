@@ -101,14 +101,16 @@ export function item(it, { n = null, max = 0, depth = "full", open = false, p = 
     if (launch) tags.push(`<li>${esc(launch)}</li>`);
     if (it.model) tags.push(`<li class="${modelTone(it.model)}">${it.model === "不需要" ? "不需要模型" : esc(it.model)}</li>`);
   }
-  if (it.stars) tags.push(`<li class="gh-tag-stars" title="GitHub 总星数">${fmt(it.stars)} 星</li>`);
   if (week) tags.push(`<li><a href="/github/weekly/${esc(week)}.html">${esc(week)}</a></li>`);
+  // 总星数是数据、不是标签：与热度条同行右对齐，避免标签行因它换行造成并列卡片错位
+  const total = it.stars ? `<span class="gh-total" title="GitHub 总星数">${fmt(it.stars)} 星</span>` : "";
+  const track = share || total ? `<div class="gh-track">${share ? '<span class="gh-meter" aria-hidden="true"><i></i></span>' : ""}${total}</div>` : "";
   const prompt = full ? space(cleanPrompt(it.demoPrompt)) : "";
   const uses = full ? it.scenarios || [] : [];
   const list = uses.length ? `<ul class="gh-uses">${uses.map((s) => `<li>${esc(space(s))}</li>`).join("")}</ul>` : "";
   const top = n && n <= 3 ? ` is-r${n}` : "";
   const body = [
-    share ? '<span class="gh-meter" aria-hidden="true"><i></i></span>' : "",
+    track,
     tags.length ? `<ul class="gh-tags">${tags.join("")}</ul>` : "",
     prompt ? `<div class="gh-prompt"><span>示范 Prompt</span><q>${esc(prompt)}</q><button type="button" class="gh-copy" data-copy="${esc(prompt)}">复制</button></div>` : "",
     list ? (open ? list : `<details class="gh-more"><summary>${uses.length} 个落地场景</summary>${list}</details>`) : "",

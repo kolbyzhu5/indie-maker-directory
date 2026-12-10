@@ -727,7 +727,7 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 .gh-split .gh-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 /* 单列宽卡：标签、Prompt 横向铺开，卡片更矮 */
 .gh-split .gh-grid .gh-body { margin-left: 45px; }
-.gh-split .gh-grid .gh-meter { margin-top: 12px; }
+.gh-split .gh-grid .gh-track { margin-top: 12px; }
 .gh-split .gh-grid .gh-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
 .gh-split .gh-grid .gh-body > * { flex: 1 0 100%; }
 .gh-split .gh-grid .gh-body > .gh-more { flex: 1 1 auto; align-self: flex-start; }
@@ -759,14 +759,16 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 .gh-gain { flex: none; text-align: right; padding-top: 2px; }
 .gh-gain b { display: block; font-family: var(--gh-num); font-size: 20px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: var(--tone); font-variant-numeric: tabular-nums; }
 .gh-gain span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--imd-text-3); white-space: nowrap; }
-.gh-meter { display: block; height: 6px; margin-top: 14px; border-radius: 99px; background: #edf2ee; overflow: hidden; }
+/* 数据行：轨道等宽、填充按占比，右侧总星数在同一水平线上 */
+.gh-track { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.gh-meter { flex: 1; min-width: 0; display: block; height: 6px; border-radius: 99px; background: #edf2ee; overflow: hidden; }
 .gh-meter i { display: block; width: var(--share); height: 100%; border-radius: inherit; background: var(--tone-bar); }
+.gh-total { flex: none; font-family: var(--gh-num); font-size: 12px; font-weight: 700; color: var(--imd-text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gh-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px !important; }
 .gh-tags li { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 9px; border-radius: 7px; background: #f1f5f2; color: #4a6158; font-size: 12px; font-weight: 600; line-height: 1.4; }
 .gh-tags .gh-tag-lang::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lang); }
 .gh-tags .is-free { background: #e6f3eb; color: #145747; }
 .gh-tags .is-paid { background: #fdf0e3; color: #94400b; }
-.gh-tags .gh-tag-stars { background: transparent; padding: 2px; color: var(--imd-text-3); font-variant-numeric: tabular-nums; }
 .gh-tags a { color: var(--action); }
 .gh-prompt { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 8px 8px 12px; border: 1px solid var(--tone-line); border-radius: 12px; background: var(--tone-soft); }
 .gh-prompt > span { flex: none; font-size: 12px; font-weight: 800; color: var(--tone); }
@@ -802,6 +804,10 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 .gh-feature .gh-prompt { flex-wrap: wrap; }
 .gh-feature .gh-prompt q { order: 3; flex-basis: 100%; }
 .gh-feature .gh-copy { margin-left: auto; }
+/* 三张大卡逐行对齐：标题、标签、Prompt 三块预留统一高度，不受文案长短影响 */
+.gh-feature .gh-title { min-height: 56px; }
+.gh-feature .gh-tags { min-height: 54px; align-content: center; }
+.gh-feature .gh-prompt { min-height: 74px; align-content: flex-start; }
 
 /* 日榜侧栏：同一组件的紧凑行 */
 .gh-brief { box-shadow: inset 0 3px 0 var(--tone), var(--gh-shadow); }
@@ -816,7 +822,9 @@ body.gh-hub .detail-main { max-width: var(--imd-shell); padding: 14px 24px 96px;
 .gh-brief .gh-gain b { font-size: 15.5px; }
 .gh-brief .gh-gain span { font-size: 11px; }
 .gh-brief .gh-body { margin-left: 37px; }
-.gh-brief .gh-meter { height: 4px; margin-top: 8px; }
+.gh-brief .gh-track { margin-top: 8px; }
+.gh-brief .gh-meter { height: 4px; }
+.gh-brief .gh-total { font-size: 11px; }
 .gh-brief .gh-tags { margin-top: 7px !important; }
 .gh-brief .gh-tags li { min-height: 20px; padding: 0 7px; font-size: 11.5px; }
 
