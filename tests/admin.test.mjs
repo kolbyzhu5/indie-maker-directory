@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { onRequest, shapeIssue } from "../edge-functions/api/admin.js";
-import { makeIssueBody } from "../submit-fields.js";
+import { makeIssueBody, parseIssueBody } from "../submit-fields.js";
 
 const base = "https://indiemaker.cn";
 const env = {
@@ -307,6 +307,117 @@ test("review 只接受队列内的未审核单据，越权编号不打标签", a
   });
   assert.equal(missing.status, 404);
   assert.equal(labeled, false);
+});
+
+test("通过时纠正分类：PATCH 正文 JSON 块后再打标签，下游解析到新分类", async () => {
+  const cookie = await login();
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  const seen = [];
+  const res = await call({ action: "review", number: 12, decision: "approved", categories: ["游戏娱乐", "免费工具"] }, headers, async (url, init) => {
+    seen.push({ url, init });
+    if (/\/issues\/12$/.test(url) && init.method === "GET") return jsonResponse(issue());
+    if (/\/issues\/12$/.test(url) && init.method === "PATCH") return jsonResponse(issue());
+    return jsonResponse([]);
+  });
+  assert.equal(res.status, 200);
+  const out = await res.json();
+  assert.equal(out.categoriesUpdated, true);
+
+  assert.equal(seen.length, 3, "纠错路径：GET → PATCH → 打标签");
+  const patch = seen[1];
+  assert.equal(patch.init.method, "PATCH");
+  const patched = JSON.parse(patch.init.body);
+  const reparsed = parseIssueBody(patched.body);
+  assert.equal(reparsed.ok, true);
+  assert.deepEqual(reparsed.value.categories, ["游戏娱乐", "免费工具"]);
+  assert.match(patched.body, /分类：游戏娱乐、免费工具/); // 人可读区同步更新
+  assert.match(seen[2].url, /\/issues\/12\/labels$/);
+  assert.deepEqual(JSON.parse(seen[2].init.body), { labels: ["approved"] });
+});
+
+test("分类无变化时不 PATCH，保持基础审核两次调用", async () => {
+  const cookie = await login();
+  const seen = [];
+  const res = await call({ action: "review", number: 12, decision: "approved", categories: ["开发工具"] },
+    { Cookie: `imd_admin=${cookie}` }, async (url, init) => {
+      seen.push({ url, init });
+      if (/\/issues\/12$/.test(url)) return jsonResponse(issue());
+      return jsonResponse([]);
+    });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).categoriesUpdated, false);
+  assert.equal(seen.length, 2);
+  assert.ok(!seen.some((s) => s.init.method === "PATCH"));
+});
+
+test("驳回写原因评论后再打标签；原因缺失/非法被 422 拒绝", async () => {
+  const cookie = await login();
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  const seen = [];
+  const ok = await call({ action: "review", number: 12, decision: "rejected", reason: "  分类错了，请改选游戏娱乐后重提  " }, headers, async (url, init) => {
+    seen.push({ url, init });
+    if (/\/issues\/12$/.test(url)) return jsonResponse(issue());
+    return jsonResponse([]);
+  });
+  assert.equal(ok.status, 200);
+  const out = await ok.json();
+  assert.equal(out.reasonPosted, true);
+  assert.equal(seen.length, 3, "驳回路径：GET → comment → 标签");
+  const comment = seen[1];
+  assert.match(comment.url, /\/issues\/12\/comments$/);
+  const commentBody = JSON.parse(comment.init.body).body;
+  assert.match(commentBody, /分类错了，请改选游戏娱乐后重提/);
+  assert.match(commentBody, /审核反馈（驳回原因）/);
+  assert.ok(!commentBody.includes("  分类错了"), "原因应被 trim");
+  assert.match(seen[2].url, /\/labels$/);
+
+  const noFetch = (u, i) => assert.fail(`校验失败不应外联：${i?.method} ${u}`);
+  assert.deepEqual(
+    [(await call({ action: "review", number: 12, decision: "rejected" }, headers, noFetch)).status,
+     (await call({ action: "review", number: 12, decision: "rejected", reason: "   " }, headers, noFetch)).status,
+     (await call({ action: "review", number: 12, decision: "rejected", reason: 123 }, headers, noFetch)).status,
+     (await call({ action: "review", number: 12, decision: "rejected", reason: "x".repeat(501) }, headers, noFetch)).status],
+    [422, 422, 422, 422]
+  );
+});
+
+test("修正字段校验：非法分类对在任何外联前被 422 拒绝", async () => {
+  const cookie = await login();
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  const noFetch = (u, i) => assert.fail(`校验失败不应外联：${i?.method} ${u}`);
+  const bad = [
+    { categories: "游戏娱乐" },
+    { categories: [] },
+    { categories: ["不存在的分类"] },
+    { categories: ["AI 工具", "开发工具", "图片工具", "免费工具"] },
+    { categories: ["AI 工具", "开发工具", "图片工具", "免费工具", "免费工具"] },
+    { reason: "这是一段理由" } // 通过时忽略 reason 字段，不应报错
+  ];
+  for (const extra of bad.slice(0, 5)) {
+    assert.equal((await call(Object.assign({ action: "review", number: 12, decision: "approved" }, extra), headers, noFetch)).status, 422);
+  }
+  const dup = await call({ action: "review", number: 12, decision: "approved", categories: ["AI 工具", "AI 工具"] },
+    headers, async (url, init) => {
+      if (/\/issues\/12$/.test(url)) return jsonResponse(issue());
+      return jsonResponse([]);
+    });
+  assert.equal(dup.status, 200, "去重后 1 个合法分类应通过");
+  assert.equal((await dup.json()).categoriesUpdated, true);
+});
+
+test("dry-run 回显分类纠错与驳回原因动作标记，不产生外联", async () => {
+  const res = await call({ action: "login", passcode: env.ADMIN_PASSCODE }, {}, noFetch, dryEnv);
+  const cookie = res.headers.get("set-cookie").match(/imd_admin=([^;]+)/)[1];
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  const approved = await call({ action: "review", number: 900001, decision: "approved", categories: ["游戏娱乐"] }, headers, noFetch, dryEnv);
+  assert.equal(approved.status, 200);
+  const a = await approved.json();
+  assert.equal(a.dryRun, true);
+  assert.equal(a.categoriesUpdated, true);
+  const rejected = await call({ action: "review", number: 900001, decision: "rejected", reason: "分类不符" }, headers, noFetch, dryEnv);
+  const r = await rejected.json();
+  assert.equal(rejected.status, 200);
+  assert.equal(r.reasonPosted, true);
 });
 
 test("analytics 达到分页上限时如实标记 truncated，不假装数据完整", async () => {

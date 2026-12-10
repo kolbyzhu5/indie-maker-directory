@@ -34,6 +34,15 @@
     .desc { margin: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
     .chip { background: var(--lime); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+    .catpick { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 4px; }
+    .catpick button { border-radius: 999px; padding: 4px 11px; font-size: 12px; }
+    .catpick button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .field-label { font-size: 13px; margin: 0 0 8px; }
+    .field-note { color: var(--muted); font-size: 12px; }
+    .reason-box textarea { width: 100%; min-height: 92px; resize: vertical; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; }
+    .reason-box textarea:focus { outline: 2px solid var(--lime); border-color: var(--ink); }
+    .reason-count { color: var(--muted); font-size: 12px; text-align: right; margin-top: 4px; }
+    .reason-count.over { color: #a33; }
     .badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; border: 1px solid var(--line); }
     .badge.approved { background: #e7f2ff; border-color: #9dc2f0; }
     .badge.rejected { background: #fbe9e7; border-color: #e6b3ac; }
@@ -164,6 +173,7 @@
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
       <h3 id="confirmTitle">确认审核操作</h3>
       <p id="confirmText"></p>
+      <div id="confirmExtra"></div>
       <div class="dialog-actions">
         <button id="confirmCancel" type="button">取消</button>
         <button id="confirmOk" class="primary" type="button">确认</button>
@@ -175,6 +185,9 @@
   (function () {
     "use strict";
     var API = "/api/admin";
+    // 与 /submit-fields.js 的 CATEGORIES 同源，后端会以白名单再校验一次；此处仅用于渲染选择器。
+    var CATEGORIES = ["AI 工具", "开发工具", "图片工具", "免费工具", "音视频", "效率工具", "浏览器扩展", "文档办公", "游戏娱乐", "教育学习", "社交社区", "生活服务"];
+    var MAX_CATS = 3, MAX_REASON = 500;
     var $ = function (id) { return document.getElementById(id); };
     var filter = "open";
     var view = "queue";
@@ -211,15 +224,21 @@
       box.textContent = text || "";
       box.className = isError ? "msg err" : "msg";
     }
-    function askConfirm(text, onOk) {
+    var pendingValidate = null;
+    function askConfirm(text, onOk, extraBuilder, validate) {
       $("confirmText").textContent = text;
+      $("confirmExtra").textContent = "";
+      if (typeof extraBuilder === "function") extraBuilder($("confirmExtra"));
       pendingOk = onOk;
+      pendingValidate = typeof validate === "function" ? validate : null;
       $("confirm").hidden = false;
       $("confirmOk").focus();
     }
     function closeConfirm() {
       $("confirm").hidden = true;
+      $("confirmExtra").textContent = "";
       pendingOk = null;
+      pendingValidate = null;
     }
     function call(action, payload) {
       // 统一 POST：同源 GET 不带 Origin 头，后端无法做同源校验。
@@ -416,23 +435,85 @@
       var actions = el("div", "actions");
       if (item.data && !item.approved && !item.rejected && item.state === "open") {
         ["approved", "rejected"].forEach(function (decision) {
-          var btn = el("button", decision === "approved" ? "primary" : "danger", decision === "approved" ? "通过" : "驳回");
+          var isApprove = decision === "approved";
+          var btn = el("button", isApprove ? "primary" : "danger", isApprove ? "通过" : "驳回");
           btn.type = "button";
           btn.addEventListener("click", function () {
             var label = item.data ? item.data.name : ("#" + item.number);
-            askConfirm("确认" + (decision === "approved" ? "通过" : "驳回") + " #" + item.number + " " + label + "？\n打标签后会自动触发审核工作流。", function () {
+            var extra = null, validate = null, payloadExtras = {};
+
+            if (isApprove) {
+              // 分类可现场纠正：默认带上用户所选，最多 3 个、至少 1 个。后端只在新旧分类不同时才 PATCH 正文。
+              var picked = (item.data.categories || []).slice();
+              extra = function (host) {
+                host.appendChild(el("p", "field-label", "核对分类（可多选，最多 3 个）——错了会写进站点，请在这里改正："));
+                var pick = el("div", "catpick");
+                var buttons = {};
+                function sync() {
+                  CATEGORIES.forEach(function (c) { buttons[c].classList.toggle("on", picked.indexOf(c) !== -1); });
+                }
+                CATEGORIES.forEach(function (c) {
+                  var cb = el("button", "", c);
+                  cb.type = "button";
+                  cb.addEventListener("click", function () {
+                    var i = picked.indexOf(c);
+                    if (i !== -1) picked.splice(i, 1);
+                    else if (picked.length < MAX_CATS) picked.push(c);
+                    else { message("最多选 " + MAX_CATS + " 个分类，先取消一个再选。", true); return; }
+                    sync();
+                  });
+                  buttons[c] = cb; pick.appendChild(cb);
+                });
+                sync(); host.appendChild(pick);
+                host.appendChild(el("p", "field-note", "不改就直接用现在的分类。通过后才写入收录源。"));
+              };
+              validate = function () {
+                if (picked.length < 1) { message("请至少保留 1 个分类。", true); return false; }
+                payloadExtras.categories = picked.slice();
+                return true;
+              };
+            } else {
+              var reasonBox, countEl;
+              extra = function (host) {
+                var box = el("div", "reason-box");
+                box.appendChild(el("label", "field-label", "驳回原因（必填，用户能在自己那条申请里看到）："));
+                reasonBox = el("textarea");
+                reasonBox.maxLength = MAX_REASON;
+                reasonBox.placeholder = "例：这是游戏类产品，请改选「游戏娱乐」后重新提交；或说明网址打不开等具体问题。";
+                countEl = el("div", "reason-count", "0 / " + MAX_REASON);
+                reasonBox.addEventListener("input", function () {
+                  var n = reasonBox.value.length;
+                  countEl.textContent = n + " / " + MAX_REASON;
+                  countEl.classList.toggle("over", n > MAX_REASON);
+                });
+                box.appendChild(reasonBox); box.appendChild(countEl);
+                host.appendChild(box);
+              };
+              validate = function () {
+                var reason = reasonBox ? reasonBox.value.trim() : "";
+                if (!reason) { message("请填写驳回原因，用户靠它判断怎么改。", true); if (reasonBox) reasonBox.focus(); return false; }
+                if (reason.length > MAX_REASON) { message("驳回原因不能超过 " + MAX_REASON + " 字。", true); return false; }
+                payloadExtras.reason = reason;
+                return true;
+              };
+            }
+
+            askConfirm("确认" + (isApprove ? "通过" : "驳回") + " #" + item.number + " " + label + "？\n打标签后会自动触发审核工作流。", function () {
               btn.disabled = true;
-              call("review", { number: item.number, decision: decision }).then(function (r) {
+              var payload = Object.assign({ number: item.number, decision: decision }, payloadExtras);
+              call("review", payload).then(function (r) {
                 if (r.status === 200 && r.data.ok) {
-                  flash = "#" + item.number + " 已" + (decision === "approved" ? "通过" : "驳回") + (r.data.dryRun ? "（本地演练，未打真实标签）" : "，工作流已触发");
+                  var note = r.data.dryRun ? "（本地演练，未打真实标签）"
+                    : (isApprove && r.data.categoriesUpdated ? "，分类已纠正" : (!isApprove && r.data.reasonPosted ? "，原因已回复" : ""));
+                  flash = "#" + item.number + " 已" + (isApprove ? "通过" : "驳回") + note + (r.data.dryRun ? "" : "，工作流已触发");
                   load();
                 } else {
                   btn.disabled = false;
-                  var reasons = { "not-submission": "该申请不在收录队列", "not-open": "该申请已关闭", "already-reviewed": "该申请已审核过", "unparsable": "申请内容无法解析", "not-found": "找不到该申请", "not-in-queue": "队列里没有这个编号" };
-                message("操作失败：" + (reasons[r.data.error] || "HTTP " + r.status + " " + (r.data.error || "")), true);
+                  var reasons = { "not-submission": "该申请不在收录队列", "not-open": "该申请已关闭", "already-reviewed": "该申请已审核过", "unparsable": "申请内容无法解析", "not-found": "找不到该申请", "not-in-queue": "队列里没有这个编号", "categories": "分类不合法（最多 3 个）", "reason": "驳回原因不合法", "reason-required": "驳回原因不能为空" };
+                  message("操作失败：" + (reasons[r.data.error] || "HTTP " + r.status + " " + (r.data.error || "")), true);
                 }
               }).catch(function () { btn.disabled = false; message("网络异常，请重试", true); });
-            });
+            }, extra, validate);
           });
           actions.appendChild(btn);
         });
@@ -503,7 +584,10 @@
       });
     });
     $("confirmCancel").addEventListener("click", closeConfirm);
-    $("confirmOk").addEventListener("click", function () { var fn = pendingOk; closeConfirm(); if (fn) fn(); });
+    $("confirmOk").addEventListener("click", function () {
+      if (pendingValidate && pendingValidate() === false) return; // 校验失败：保留弹层，让用户改
+      var fn = pendingOk; closeConfirm(); if (fn) fn();
+    });
     $("confirm").addEventListener("click", function (e) { if (e.target === $("confirm")) closeConfirm(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("confirm").hidden) closeConfirm(); });
     $("filterOpen").addEventListener("click", function () { filter = "open"; $("filterOpen").classList.add("active"); $("filterAll").classList.remove("active"); load(); });

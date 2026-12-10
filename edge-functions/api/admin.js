@@ -1,4 +1,4 @@
-import { parseIssueBody } from "../../submit-fields.js";
+import { parseIssueBody, makeIssueBody, CATEGORIES } from "../../submit-fields.js";
 import { aggregateAnalytics, RANGES } from "../../analytics.js";
 
 // GET/POST /api/admin — 收录审核后台的唯一后端端点。
@@ -11,7 +11,8 @@ import { aggregateAnalytics, RANGES } from "../../analytics.js";
 //   POST {action:"login", passcode}                  → 下发 HttpOnly 会话
 //   POST {action:"logout"}                           → 清会话
 //   POST {action:"submissions", state:"open"|"all"} → 列 submission 队列
-//   POST {action:"review", number, decision}         → 打 approved / rejected 标签
+//   POST {action:"review", number, decision, categories?, reason?}
+//        → 可选先修正分类（PATCH 正文 JSON 块）/ 写入驳回原因（Issue 评论），再打标签
 //   POST {action:"analytics", range:"7d"|"30d"|"90d"|"all"} → 运营看板聚合结果
 //
 // 全部走 POST：同源 GET 不带 Origin 头，会让「必须同源」这道校验形同虚设。
@@ -31,6 +32,7 @@ const COOKIE = "imd_admin";
 const SESSION_TTL = 7 * 24 * 60 * 60;
 const SESSION_VERSION = "v2";
 const MAX_BODY = 4096;
+const MAX_REASON = 500; // 驳回原因上限，与前端 maxlength 一致，防刷
 const UPSTREAM_TIMEOUT = 9000;
 // 登录失败锁定：10 分钟窗口内错 5 次，锁到窗口结束；成功登录立刻清零。
 const LOGIN_WINDOW = 10 * 60 * 1000;
@@ -349,19 +351,39 @@ async function analytics(input, env, upstreamFetch) {
   finally { clearTimeout(timer); }
 }
 
+// 审核修正字段的校验：分类走 CATEGORIES 白名单（与提交端单一事实源一致），
+// 驳回原因限长。两者都可选，缺省时行为与旧版完全一致（不写正文、不发评论）。
+function normalizeCategories(value) {
+  if (value === undefined) return null; // 未提供
+  if (!Array.isArray(value)) return undefined; // 非法
+  const list = [...new Set(value.map((c) => typeof c === "string" ? c.normalize("NFKC").trim() : ""))];
+  if (list.length < 1 || list.length > 3 || list.some((c) => !CATEGORIES.includes(c))) return undefined;
+  return list;
+}
+
+function normalizeReason(value) {
+  if (value === undefined) return null;
+  if (typeof value !== "string") return undefined;
+  // 自由文本只 trim：不做 NFKC，否则中文标点会被改成半角，篡改用户写下的原因。
+  const text = value.trim();
+  if (!text || text.length > MAX_REASON) return undefined;
+  return text;
+}
+
 // 打标签前先确认这个编号确实在审核队列里，避免会话被滥用给任意 Issue 打标签。
-// 返回错误码字符串表示拒绝，null 表示允许。
+// 返回 { error, value }：error 为拒绝码，成功时 value 是已解析的提交字段，供分类纠错重建正文。
 async function eligibleIssue(env, upstreamFetch, number, signal) {
   const response = await github(env, upstreamFetch, `/issues/${number}`, { signal });
-  if (response.status === 404) return "not-found";
-  if (!response.ok) return "upstream";
+  if (response.status === 404) return { error: "not-found" };
+  if (!response.ok) return { error: "upstream" };
   const issue = await response.json();
   const labels = issueLabels(issue);
-  if (issue.state !== "open") return "not-open";
-  if (!labels.includes("submission")) return "not-submission";
-  if (labels.includes("approved") || labels.includes("rejected")) return "already-reviewed";
-  if (!parseIssueBody(issue.body || "").ok) return "unparsable";
-  return null;
+  if (issue.state !== "open") return { error: "not-open" };
+  if (!labels.includes("submission")) return { error: "not-submission" };
+  if (labels.includes("approved") || labels.includes("rejected")) return { error: "already-reviewed" };
+  const parsed = parseIssueBody(issue.body || "");
+  if (!parsed.ok) return { error: "unparsable" };
+  return { error: null, value: parsed.value };
 }
 
 async function review(input, env, upstreamFetch) {
@@ -369,24 +391,71 @@ async function review(input, env, upstreamFetch) {
   const decision = input.decision;
   if (!Number.isInteger(number) || number <= 0) return reply(422, { error: "number" });
   if (decision !== "approved" && decision !== "rejected") return reply(422, { error: "decision" });
+
+  // 修正字段按需校验：任何一个提供了但非法 → 422，且在任何外联之前拒绝。
+  const categories = normalizeCategories(input.categories);
+  const reason = normalizeReason(input.reason);
+  if (categories === undefined) return reply(422, { error: "categories" });
+  if (reason === undefined) return reply(422, { error: "reason" });
+  // 驳回必须写明原因：原因既是用户可见的反馈，也是审核留痕。通过时忽略 reason 字段。
+  if (decision === "rejected" && reason === null) return reply(422, { error: "reason-required" });
+
   if (env.ADMIN_DRY_RUN === "true") {
     // dry-run 也做归属校验，只是数据源换成本地样例，不发外联。
     const match = DEV_ITEMS.find((i) => i.number === number && i.state === "open" && i.labels.includes("submission"));
     if (!match) return reply(404, { error: "not-in-queue" });
-    return reply(200, { ok: true, dryRun: true, number, decision });
+    return reply(200, { ok: true, dryRun: true, number, decision,
+      categoriesUpdated: !!(decision === "approved" && categories), reasonPosted: !!(decision === "rejected" && reason) });
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT);
   try {
-    const reason = await eligibleIssue(env, upstreamFetch, number, controller.signal);
-    if (reason === "upstream") return reply(502, { error: "upstream" });
-    if (reason) return reply(reason === "not-found" ? 404 : 409, { error: reason });
+    const gate = await eligibleIssue(env, upstreamFetch, number, controller.signal);
+    if (gate.error === "upstream") return reply(502, { error: "upstream" });
+    if (gate.error) return reply(gate.error === "not-found" ? 404 : 409, { error: gate.error });
+
+    // 分类纠错：只在通过且分类确有变化时 PATCH 正文。用同一份 makeIssueBody 重建，
+    // 保证「人可读区 + IMD-SUBMISSION JSON 块」两处同步，下游 submit-review.mjs 解析到的一定是新分类。
+    let categoriesUpdated = false;
+    if (decision === "approved" && categories) {
+      const current = gate.value.categories || [];
+      const changed = current.length !== categories.length || categories.some((c) => !current.includes(c));
+      if (changed) {
+        const body = makeIssueBody({ ...gate.value, categories });
+        const patched = await github(env, upstreamFetch, `/issues/${number}`,
+          { method: "PATCH", body: { body }, signal: controller.signal });
+        if (!patched.ok) return reply(patched.status === 429 ? 429 : 502, { error: "upstream" });
+        categoriesUpdated = true;
+      }
+    }
+
+    // 驳回原因：写成 Issue 评论，用户凭提交后拿到的 Issue 链接即可看到，不依赖站内查询页。
+    // 先发评论再打标签：Actions 的 reply-and-close 无论先后都能读到这条留言。
+    let reasonPosted = false;
+    if (decision === "rejected" && reason) {
+      const comment = [
+        "审核反馈（驳回原因）：",
+        "",
+        reason,
+        "",
+        "—— 以上内容由审核员填写。若已按说明调整，欢迎重新提交。",
+        "Review feedback (reason for rejection):",
+        "",
+        reason
+      ].join("\n");
+      const posted = await github(env, upstreamFetch, `/issues/${number}/comments`,
+        { method: "POST", body: { body: comment }, signal: controller.signal });
+      if (!posted.ok) return reply(posted.status === 429 ? 429 : 502, { error: "upstream" });
+      reasonPosted = true;
+    }
+
     // POST /issues/:n/labels 是「追加」，不会移除 submission，审核工作流仍能被触发。
     const response = await github(env, upstreamFetch, `/issues/${number}/labels`,
       { method: "POST", body: { labels: [decision] }, signal: controller.signal });
     if (!response.ok) return reply(response.status === 429 ? 429 : 502, { error: "upstream" });
     analyticsCache.clear(); // 审核结果变了，看板下一次请求必须重新聚合
-    return reply(200, { ok: true, number, decision, url: `https://github.com/${env.ADMIN_REPO || REPO_DEFAULT}/issues/${number}` });
+    return reply(200, { ok: true, number, decision, categoriesUpdated, reasonPosted,
+      url: `https://github.com/${env.ADMIN_REPO || REPO_DEFAULT}/issues/${number}` });
   } catch { return reply(controller.signal.aborted ? 504 : 502, { error: "upstream" }); }
   finally { clearTimeout(timer); }
 }
