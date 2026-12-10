@@ -4,26 +4,26 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-09T22:20:52.118Z",
-  "upstreamHash": "817eac8ea240e94e00c1aa3a309354f948d156039b71652b0c8b19c0c6ef8c99",
+  "generatedAt": "2026-12-10T04:05:45.691Z",
+  "upstreamHash": "d08195bed921de96a232d91ef6e0a147a62b2b5e3eafcd163669a56165d78095",
   "counts": {
-    "total": 4154,
-    "main": 3407,
-    "programmer": 522,
+    "total": 4157,
+    "main": 3409,
+    "programmer": 523,
     "game": 225,
-    "custom": 32
+    "custom": 34
   },
   "categoryCounts": {
-    "音视频": 760,
+    "音视频": 761,
     "浏览器扩展": 518,
-    "AI 工具": 1429,
-    "图片工具": 799,
-    "开发工具": 861,
-    "免费工具": 1102,
+    "AI 工具": 1431,
+    "图片工具": 800,
+    "开发工具": 862,
+    "免费工具": 1104,
     "文档办公": 442,
     "效率工具": 567,
     "教育学习": 238,
-    "游戏娱乐": 241,
+    "游戏娱乐": 242,
     "社交社区": 148,
     "生活服务": 145
   },
@@ -192,6 +192,36 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261210-eveningstudy-verre",
+      "edition": "programmer",
+      "addedAt": "2026-12-10",
+      "maker": "EveningStudy",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/EveningStudy"
+        }
+      ],
+      "name": "Verre",
+      "url": "https://github.com/EveningStudy/verre",
+      "status": "online",
+      "description": "约 14 MB 的原生 Rust + 系统 WebView 桌面与网页客户端，将本机已安装登录的 Claude Code、Codex、Devin、Kiro、Antigravity 等 22 种 AI 编程命令行工具收进同一窗口，零系统提示词与 MCP 注入（提供原始 JSON 日志逐行核验），支持跨工具只读历史搜索、父子会话并排查看、局域网/Tailscale 手机远控批权限与离线语音输入，MIT 开源（Windows / macOS / Linux）",
+      "extraLinks": [
+        {
+          "label": "下载",
+          "url": "https://github.com/EveningStudy/verre/releases"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "game-20261210-cdg18703860154-lang-batter-hurry",
       "edition": "game",
       "addedAt": "2026-12-10",
@@ -215,6 +245,42 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261210-32",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Small Magic Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Small Magic Game",
+      "url": "https://smallmagicgame.net/",
+      "status": "online",
+      "description": "免费在线游玩的 3D 魔法沙盒:9 种元素法术、可破坏的草甸山谷与 AI 法师对决,附 18 种法术和 Boss 攻略。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-33",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Depth3D",
+      "city": "",
+      "makerLinks": [],
+      "name": "Depth3D",
+      "url": "https://depth3d.com/",
+      "status": "online",
+      "description": "只有一张照片也能得到 3D 模型:上传 JPG、PNG 或 WEBP 图片,AI 生成带贴图的 3D 模型并补全看不到的背面和侧面,可下载 GLB、OBJ、STL 或 USDZ,用于 3D 打印、游戏和 AR。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261209-ryantryor-nano-banana-3",
