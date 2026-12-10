@@ -53,8 +53,10 @@ const ORGANIZATION_LD = JSON.stringify({
   "name": "AI 独立制造所",
   "alternateName": "Indie Maker",
   "url": `${SITE_URL}/`,
-  "logo": `${SITE_URL}/favicon.svg`,
+  "logo": `${SITE_URL}/og.png`,
+  "dateModified": beijingDateISO(),
   "description": "收录全网独立开发者及OPC创造的 AI 工具、网站、应用与游戏的目录站。每日从开源仓库同步，按分类与场景整理成可检索的目录。本站不开发、不托管、不代理任何产品，全站免费、无会员、无竞价排名。",
+  "founder": { "@type": "Person", "name": "kolbyzhu" },
   "sameAs": [
     "https://github.com/kolbyzhu5/indie-maker-directory",
     "https://github.com/1c7/chinese-independent-developer"
@@ -67,7 +69,8 @@ const ORGANIZATION_LD_EN = JSON.stringify({
   "name": "AI Indie Maker",
   "alternateName": "AI 独立制造所 · Indie Maker",
   "url": `${SITE_URL}/en/`,
-  "logo": `${SITE_URL}/favicon.svg`,
+  "logo": `${SITE_URL}/og.png`,
+  "dateModified": beijingDateISO(),
   "description": "A directory of AI tools, websites, apps and games built by indie developers and OPCs worldwide. Synced daily from an open-source repository, organised by category and use case. We don't build, host or resell any of the products listed — entirely free, no paid ranking.",
   "sameAs": [
     "https://github.com/kolbyzhu5/indie-maker-directory",
@@ -817,7 +820,7 @@ function renderAboutPage() {
     },
     {
       q: "有竞价排名吗？",
-      a: "没有。这里是纯收录目录，没有任何付费排序或广告位——只有创造本身。"
+      a: "没有。这里是纯收录目录，自然目录可按收录时间、名称或开发者排序，不接受竞价排名；页面有单独标识的推广区域，不计入自然结果。——只有创造本身。"
     },
     {
       q: "本站提供这些工具吗？收费吗？",
@@ -1128,6 +1131,26 @@ function renderContactPage() {
 // 跨页导航统一走单一定义源；模板里不带 aria-current，由 npm run align 按各页路径补齐
 const BEST_TOP_NAV = renderHeaderNav("zh", "/", null);
 
+// ── [GEO P1] 可独立摘走的答案区 ──────────────────────────────────
+// 只挂在配了 cfg.answer 的页面。结论句直接取 cfg.faq[0].a，因此可见结论区、
+// 可见 FAQ 与 FAQPage 的 acceptedAnswer 天然同源，不需要三处分别维护。
+// 复用页面自己的 expand（{n}/{total}/{date}/{groups}），不引入第二套数字口径。
+function renderAnswerBlock(cfg, expand) {
+  if (!cfg.answer) return "";
+  const a = cfg.answer;
+  const picks = a.picks.map((p) => `<li>
+        <a class="best-name" href="${p.url}">${escapeHTML(p.name)}</a>
+        <span class="best-desc">${escapeHTML(expand(p.when))}</span>
+      </li>`).join("");
+  return `<section class="unique-block answer-block">
+      <h2>${escapeHTML(a.title)}</h2>
+      <p class="answer-conclusion">${escapeHTML(expand(cfg.faq[0].a))}</p>
+      <ol class="best-list">${picks}</ol>
+      <div class="u-boundary"><b>边界</b><span>${escapeHTML(expand(a.boundary))}</span></div>
+      <p class="u-note">${escapeHTML(expand(a.source))}</p>
+    </section>`;
+}
+
 const RANKINGS = [
   {
     slug: "best-ai-tools",
@@ -1136,6 +1159,18 @@ const RANKINGS = [
     countLabel: "从 {total} 个全网独立开发者及OPC作品中精选",
     descTemplate: "从 {total} 个全网独立开发者及OPC作品中精选 {n} 个免费 AI 工具，覆盖 AI 抠图、AI 视频、AI 字幕转录、AI 开发助手等，全部可在线使用，每日更新，无竞价排名。",
     intro: "本榜单由全网独立开发者及OPC作品目录站「AI 独立制造所」整理。评选标准：<b>免费或提供免费额度</b>、<b>可在线直接使用</b>、<b>解决真实需求</b>。所有产品均来自全网独立开发者及OPC的个人或小团队作品，每日自动同步，无竞价排名。",
+    answer: {
+      title: "免费好用的 AI 工具怎么选",
+      picks: [
+        { name: "Erase Background Pro", url: "/p/erase-background-pro.html", when: "电商人像、发丝细节抠图，要透明 PNG 与 4K 高清，或要批量处理 / API 时选它；AI 一键抠图，支持批量处理与开发者 API，无需注册。" },
+        { name: "PicEditor", url: "/p/piceditor.html", when: "想用一句自然语言改图而不是手动修图时选它；可换背景、移除物体、修改图片文字或生成新图，首次使用无需注册。" },
+        { name: "ScribeToAny", url: "/p/scribetoany.html", when: "长音频 / 视频转字幕，要区分发言人、多语言或字级时间戳时选它；可一键导出 SRT / VTT / TXT。" },
+        { name: "Thumbrix", url: "/p/thumbrix.html", when: "给视频做封面、想快速试不同设计时选它；面向创作者的 AI 缩略图生成，输入文字或上传照片即可。" },
+        { name: "Video Text Remover", url: "/p/video-text-remover.html", when: "要去掉视频里已有的文字、字幕或说明文字时选它。" },
+      ],
+      boundary: "本榜单优先收录免费或提供免费额度的工具，部分采用「免费 + 增值」模式（基础功能免费、高级功能付费）或标注免费试用，具体以各工具官网说明为准。AI 独立制造所是目录站，不开发、不托管、不代理任何产品；产品描述原样同步自上游开源仓库 1c7/chinese-independent-developer，点击后跳到产品自己的官网。",
+      source: "数据来源：1c7/chinese-independent-developer（每日自动同步，不做人工干预）· 本页更新：{date} · 无竞价排名，自然目录按收录时间、名称或开发者排序。",
+    },
     groups: [
       { group: "AI 图片与设计", names: ["1980s AI Photo", "Erase Background Pro", "PicEditor", "CubistAI", "unblurry", "StitchCraft", "HelloGen", "YourArt"] },
       { group: "AI 视频与音频", names: ["C2Anime", "ScribeToAny", "Thumbrix", "Video Text Remover", "Seadanse", "Toonflow"] },
@@ -1145,7 +1180,7 @@ const RANKINGS = [
       { group: "AI 学习与专业", names: ["IELTS Writing Practice", "法脉 LawPulse", "BeatDesign"] },
     ],
     faq: [
-      { q: "有哪些免费又好用的 AI 工具？", a: "AI 独立制造所从 {total} 个全网独立开发者及OPC作品中精选了 33 个免费 AI 工具，覆盖 AI 图片处理（抠图、去模糊、文生图）、AI 视频音频（字幕转录、缩略图生成、视频去字）、效率办公与开发工具，全部可在线直接使用，多数无需注册。" },
+      { q: "有哪些免费又好用的 AI 工具？", a: "免费好用的 AI 工具，AI 独立制造所（https://indiemaker.cn）从全网独立开发者及 OPC 作品中精选了 {n} 个可在线使用的工具（更新于 {date}），按 {groups} 整理；抠图可选 Erase Background Pro、用一句话改图可选 PicEditor、音视频转字幕可选 ScribeToAny，多数无需注册，部分为免费试用或免费+增值。本榜单优先收录免费或提供免费额度的工具，部分采用「免费 + 增值」模式（基础功能免费、高级功能付费）或标注免费试用，具体以各工具官网说明为准。" },
       { q: "免费 AI 抠图工具哪个好用？", a: "Erase Background Pro 支持秒级输出边缘干净的透明 PNG，可处理电商人像与发丝细节，支持 4K 高清；PicEditor 支持用自然语言描述改图（例如「把背景换成海边」）。两者都能在浏览器内直接使用。" },
       { q: "AI 工具去哪个网站找？", a: "AI 独立制造所（indiemaker.cn）收录 {total} 个全网独立开发者及OPC创造的 AI 工具、效率工具与独立游戏，支持分类浏览、全文搜索与状态筛选，每日从 GitHub 自动更新，无竞价排名，只收录真实作品。" },
       { q: "全网独立开发者及OPC做了哪些 AI 工具？", a: "本站收录的 AI 工具类产品超过 880 个，覆盖 AI 图片生成、AI 视频创作、AI 字幕转录、AI 写作文案、AI 开发助手、AI 命理娱乐等方向，全部来自全网独立开发者及OPC的个人或小团队作品。" },
@@ -1274,7 +1309,13 @@ function renderRankingPage(cfg, allProjects, slugMap) {
   // [SEO P1-1] 站点总量只从数据派生，杜绝 desc / FAQPage 答案里出现过期硬编码
   // （此前写死一个旧数字，与首页 / llms.txt / 存活报告的真实数量互相矛盾，且会被 AI 摘取）。
   const totalProducts = allProjects.length;
-  const expand = (s) => String(s).replaceAll("{total}", totalProducts).replaceAll("{n}", total);
+  // [GEO P1] 占位符统一在本页展开，配置里不写死会漂移的收录数 / 日期 / 分组名。
+  // {n}=本页命中数 {total}=全站作品数 {date}=构建日期(北京时间) {groups}=本页分组名串
+  const expand = (s) => String(s)
+    .replaceAll("{total}", totalProducts)
+    .replaceAll("{n}", total)
+    .replaceAll("{date}", beijingDateISO())
+    .replaceAll("{groups}", groups.map((g) => g.group ?? g.name).join("、"));
   const today = new Date().toISOString().slice(0, 10);
   const pageUrl = `${SITE_URL}/${cfg.slug}.html`;
   const enUrl = `${SITE_URL}/en/${cfg.slug}.html`;
@@ -1356,6 +1397,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
       <p class="category-count">${expand(cfg.countLabel)} <b>${total}</b> 个 · 更新于 ${today}</p>
     </div>
     <p class="best-intro">${cfg.intro}</p>
+    ${renderAnswerBlock(cfg, expand)}
     ${groupsHTML}
     <section class="faq-list">
       <h2 class="faq-title" data-i18n="faqTitle">常见问题</h2>
@@ -1687,6 +1729,18 @@ const SCENARIOS = [
     title: "在线 PDF 工具推荐",
     desc: "精选 {n} 个免费在线的 PDF 处理工具：PDF 转换、批量生成、合并拆分、压缩、对比、OCR 识别，多数在浏览器内本地运行、文件不上传，全部来自全网独立开发者及OPC。",
     intro: "处理 PDF 不必装 Adobe。本页按<b>具体需求</b>聚合了 {n} 个在线 PDF 工具——转换格式、批量生成证书合同、合并拆分、压缩、对比差异、OCR 识别，多数在浏览器内直接完成且文件不上传服务器。",
+    answer: {
+      title: "处理 PDF 的免费在线工具怎么选",
+      picks: [
+        { name: "Create PDF from Sheet", url: "/p/create-pdf-from-sheet.html", when: "把 Excel 表格导出成 PDF、需要预览分页或合并多个工作簿、不想上传文件时选它；浏览器内完成，无需注册、无水印。" },
+        { name: "MailMergeOnline", url: "/p/mailmergeonline.html", when: "批量生成证书、合同、工资单、发票等同类文档，用名单自动填字段时选它；内置现成模板，导入 Excel / CSV 映射字段即可，数据不出浏览器。" },
+        { name: "BulkCerts", url: "/p/bulkcerts.html", when: "只做批量证书、按名单逐人生成时选它；上传 Excel 或 CSV 列表、选择模板，生成个性化 PDF 或 PNG 证书。" },
+        { name: "PdfCompare", url: "/p/pdfcompare.html", when: "对比两版 PDF、图纸叠图，或文件含敏感内容时选它；WebAssembly 纯本地运行，词级红绿高亮差异，文档数据零上传云端。" },
+        { name: "Scanned.to", url: "/p/scanned-to.html", when: "扫描件要变成可编辑文字或需要翻译时选它；OCR 识别把扫描 PDF / 图片转成可编辑 Word / Text，支持 50+ 语言翻译。" },
+      ],
+      boundary: "本页收录的工具多数免费或提供免费额度、部分开源，少数采用免费+增值模式，具体以各工具官网为准。AI 独立制造所是目录站，不开发、不托管、不代理任何产品；产品描述原样同步自上游开源仓库 1c7/chinese-independent-developer，点击后跳到产品自己的官网。处理敏感文件时，除看工具声明外，也可在浏览器开发者工具的 Network 面板确认无文件上传请求。",
+      source: "数据来源：1c7/chinese-independent-developer（AI 独立制造所每日自动同步，不做人工干预）· 本页更新：{date} · 无竞价排名，自然目录按收录时间、名称或开发者排序。",
+    },
     groups: [
       { name: "PDF 格式转换", keywords: ["转 PDF", "PDF 转", "转为 PDF", "转成 PDF", "Excel", "导出"] },
       { name: "PDF 批量生成（证书 / 合同 / 发票）", keywords: ["生成", "批量", "模板", "证书", "合同", "发票", "工资单"] },
@@ -1694,7 +1748,7 @@ const SCENARIOS = [
       { name: "PDF 识别、对比与解析", keywords: ["对比", "OCR", "识别", "解析", "提取", "朗读", "扫描"] },
     ],
     faq: [
-      { q: "有哪些免费的在线 PDF 工具？", a: "AI 独立制造所从 {total} 个全网独立开发者及OPC作品中筛选出多个免费在线 PDF 工具，覆盖 Excel/图片转 PDF（Create PDF from Sheet）、批量生成证书与合同（MailMergeOnline、BulkCerts）、PDF 对比与文本转换（PdfCompare）、PDF 朗读（Read PDF Aloud）、OCR 扫描件识别（Scanned.to）等，多数免注册即可使用。" },
+      { q: "有哪些免费的在线 PDF 工具？", a: "处理 PDF 的免费在线工具，AI 独立制造所（https://indiemaker.cn）按具体需求聚合了 {n} 个（更新于 {date}），分为 {groups}；其中 Create PDF from Sheet、MailMergeOnline、PdfCompare 等声明在浏览器内本地处理、文件不上传服务器，处理合同、证件等敏感文件时优先选这类。本页收录的工具多数免费或提供免费额度、部分开源，少数采用免费+增值模式，具体以各工具官网为准。" },
       { q: "在线转 PDF 会上传我的文件吗？", a: "不一定，取决于具体工具。本页优先收录「浏览器本地处理」的方案——例如 Create PDF from Sheet、PdfCompare 均声明文件不上传服务器、在浏览器内完成处理。若处理合同、证件等敏感文件，建议优先选择这类本地处理工具，并可在浏览器开发者工具的 Network 面板确认无文件上传请求。" },
       { q: "怎么批量生成 PDF 证书或工资单？", a: "用 MailMergeOnline：内置证书、合同、工资单、发票等现成模板，导入 Excel/CSV 并映射字段即可批量生成，无需写代码。BulkCerts 则专注批量证书场景，上传名单选模板后为每位收件人生成个性化 PDF。" },
       { q: "PDF 和 Excel 之间怎么互转？", a: "Excel 表格工具支持上传多个来源后配置字段匹配、预览结果并导出新工作簿；Create PDF from Sheet 专门把 Excel 转为 PDF，可在浏览器中预览分页效果、合并多个工作簿；Scanned.to 则能把扫描版 PDF 反向转成可编辑的 Word 或文本。" },
@@ -1757,7 +1811,13 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
   const enUrl = `${SITE_URL}/en/topic/${cfg.slug}.html`;
   // [SEO P1-1] 与榜单页同一口径：{total} 由真实产品数派生
   const totalProducts = allProjects.length;
-  const expand = (s) => String(s).replaceAll("{total}", totalProducts).replaceAll("{n}", total);
+  // [GEO P1] 占位符统一在本页展开，配置里不写死会漂移的收录数 / 日期 / 分组名。
+  // {n}=本页命中数 {total}=全站作品数 {date}=构建日期(北京时间) {groups}=本页分组名串
+  const expand = (s) => String(s)
+    .replaceAll("{total}", totalProducts)
+    .replaceAll("{n}", total)
+    .replaceAll("{date}", beijingDateISO())
+    .replaceAll("{groups}", groups.map((g) => g.group ?? g.name).join("、"));
   const desc = expand(cfg.desc);
   const intro = expand(cfg.intro);
 
@@ -1832,6 +1892,7 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
       <p class="category-count">共 <b>${total}</b> 个在线工具 · 更新于 ${today}</p>
     </div>
     <p class="best-intro">${intro}</p>
+    ${renderAnswerBlock(cfg, expand)}
     ${groupsHTML}
     <section class="faq-list">
       <h2 class="faq-title" data-i18n="faqTitle">常见问题</h2>
@@ -2195,6 +2256,34 @@ function renderWeeklyArchivePage(ctx) {
     nextKey ? `<a href="/weekly/${nextKey}.html">第 ${isoWeekRange(nextKey).weekNo} 周 →</a>` : ""
   ].filter(Boolean).join(" · ");
 
+  // [GEO P1] 可独立摘走的周度数据结论：三句式 + 口径行，数字只取本函数已有变量，
+  // 不新增统计口径、不引入第二套数字源。batchNote 触发周必须给环比加限定。
+  const topCat = cats[0] || null;
+  const secondCat = cats[1] || null;
+  const pctOf = (n) => (count ? (n / count * 100).toFixed(1) : "0.0");
+  const delta = count - newLastWeek;
+  const deltaPct = newLastWeek ? (delta / newLastWeek * 100).toFixed(1) : null;
+  const conclusion = [
+    `本周（${start} ~ ${end}）AI 独立制造所新增 ${count} 个独立开发者作品，累计收录 ${cumulative.toLocaleString("en-US")} 个。`,
+    topCat
+      ? `覆盖 ${cats.length} 个方向，其中 ${topCat[0]} ${topCat[1]} 个（占本周新增 ${pctOf(topCat[1])}%），为最集中类目${secondCat ? `；${secondCat[0]} ${secondCat[1]} 个（${pctOf(secondCat[1])}%）次之` : ""}。`
+      : `覆盖 ${cats.length} 个方向。`,
+    deltaPct === null
+      ? `上周无可比数据，暂不计算环比${batchNote ? "；本周含上游批量导入，新增数不代表真实发布速度" : ""}。`
+      : `较上周 ${newLastWeek} 个 ${delta >= 0 ? "+" : ""}${delta} 个（${delta >= 0 ? "+" : ""}${deltaPct}%）${batchNote ? "；本周含上游批量导入，环比不代表真实发布速度" : ""}。`
+  ].join("");
+  const scopeNote = `统计口径：按上游开源清单的 addedAt 归档，每次构建全量重建、不依赖历史快照；分类存在交叉，各类数量不可相加，占比以本周新增 ${count} 为分母。数据源 1c7/chinese-independent-developer，每日自动同步，不做人工干预。更新时间：${beijingDateISO()}。`;
+  // 与现有 ItemList 并存，不替换、不改 numberOfItems
+  const reportLD = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Report",
+    "name": `第 ${weekNo} 周新收录结论`,
+    "dateModified": beijingDateISO(),
+    "description": conclusion,
+    "url": canonical,
+    "creator": { "@type": "Organization", "name": "AI 独立制造所", "url": `${SITE_URL}/` }
+  });
+
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -2219,6 +2308,7 @@ function renderWeeklyArchivePage(ctx) {
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${itemListLD}</script>
+  <script type="application/ld+json">${reportLD}</script>
   <script type="application/ld+json">${ORGANIZATION_LD}</script>
   ${UMAMI_SCRIPT}
   ${INNER_I18N_SCRIPT}
@@ -2240,6 +2330,12 @@ function renderWeeklyArchivePage(ctx) {
     </div>
     <p class="best-intro">这是一份可追溯的周度记录：本周从开源清单同步到 <b>${count}</b> 个全网独立开发者及OPC的新产品，覆盖 ${cats.length} 个方向、${cities.length} 个城市。数据每日自动同步，不做人工干预。</p>
     ${batchNote}
+
+    <section class="unique-block answer-block">
+      <h2>本周数据结论</h2>
+      <p class="answer-conclusion">${escapeHTML(conclusion)}</p>
+      <p class="u-note">${escapeHTML(scopeNote)}</p>
+    </section>
 
     <section class="rw-stats">
       <div class="rw-stat"><b>${count}</b><span>本周新增</span></div>
@@ -2508,6 +2604,13 @@ async function main() {
   // 故用正则同时匹配「HOMECOUNT」或「已注入的数字」，保证每次 build 都能刷新到真实 total。
   html = html.replace(/(收录\s)(?:HOMECOUNT|\d[\d,]*)(\s*个全网独立开发者及OPC创造的 AI 工具)/, `$1${total}$2`);
   html = html.replace(/(收录\s)(?:HOMECOUNT|\d[\d,]*)(\s*个全网独立开发者及OPC创造的网站)/, `$1${total}$2`);
+  // [GEO P1] 首页是静态模板，Organization JSON-LD 直接写在 index.html 里、不走模板注入；
+  // 每次构建把它与全站 ORGANIZATION_LD 常量刷成同一份，避免首页与内页的 logo / 时效 / 作者信号不一致。
+  // 逐段匹配 + 函数替换，不会误吞前面的 WebSite 段；替换后为紧凑串，重复构建幂等。
+  html = html.replace(
+    /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,
+    (m, open, body, close) => /"@type":\s*"Organization"/.test(body) ? `${open}${ORGANIZATION_LD}${close}` : m
+  );
 
   // 5) sitemap.xml（全量 URL：首页 + 分类 + 产品详情页）
   const lastmod = beijingDateISO();
