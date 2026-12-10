@@ -4,20 +4,20 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-10T04:18:30.729Z",
+  "generatedAt": "2026-12-10T06:10:22.985Z",
   "upstreamHash": "8a08fa79cbbfd77a4e549829e4bf8a6f0268913c789af3a360161cc247304c53",
   "counts": {
-    "total": 4159,
-    "main": 3410,
+    "total": 4160,
+    "main": 3411,
     "programmer": 524,
     "game": 225,
-    "custom": 35
+    "custom": 36
   },
   "categoryCounts": {
     "音视频": 761,
     "浏览器扩展": 519,
-    "AI 工具": 1433,
-    "图片工具": 800,
+    "AI 工具": 1434,
+    "图片工具": 801,
     "开发工具": 863,
     "免费工具": 1105,
     "文档办公": 442,
@@ -327,6 +327,24 @@
       "extraLinks": [],
       "categories": [
         "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-35",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "ELyra(Auralis Labs)",
+      "city": "",
+      "makerLinks": [],
+      "name": "PawCinema",
+      "url": "https://pawcinema.com/",
+      "status": "online",
+      "description": "用一张猫狗照片生成 AI 宠物肖像,可选 37 种艺术风格。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
       ],
       "source": "custom"
     },

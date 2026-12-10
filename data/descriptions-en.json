@@ -17890,5 +17890,13 @@
  "custom-20261210-34": {
   "descEn": "For cross-language customer service teams. When customers send questions from the website, Telegram or WhatsApp, the team can answer common questions with their own help documents in the same inbox, and then manually handle complex inquiries.",
   "at": "2026-12-10"
+ },
+ "programmer-20261210-varium-ai-bosapi-企业-ai-安全网关": {
+  "descEn": "Open source, self-hosted large model and AI programming security gateway (Go + React, privatized deployment with one line of Docker command), leaving the upstream supplier API Key and official subscription OAuth on its own server, issuing restricted gateway keys by team and controlling the available models, QPS and cycle quotas of Claude Code, Codex, Cursor and other clients. It has built-in 50 ms synchronization of sensitive credentials desensitization audit and 3 browser local login-free testing tools, 0% Token Commission (free for MIT Community Edition)",
+  "at": "2026-12-10"
+ },
+ "custom-20261210-35": {
+  "descEn": "Generate an AI pet portrait from a photo of a cat or dog, with 37 art styles to choose from.",
+  "at": "2026-12-10"
  }
 }
