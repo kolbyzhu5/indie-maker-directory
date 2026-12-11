@@ -4,30 +4,143 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-10T15:30:57.411Z",
-  "upstreamHash": "d0667ebf70b5a3eb9d6721bf96da5d19b61cf0f24cde143fb7a6c2f37de38ca4",
+  "generatedAt": "2026-12-10T23:59:47.372Z",
+  "upstreamHash": "804b8b64b9ba2fdd5a1b27a86ab16ecdd24c6b896867e1b98f981c3e55722425",
   "counts": {
-    "total": 4203,
-    "main": 3452,
-    "programmer": 526,
+    "total": 4209,
+    "main": 3457,
+    "programmer": 527,
     "game": 225,
     "custom": 76
   },
   "categoryCounts": {
-    "免费工具": 1108,
-    "AI 工具": 1473,
-    "音视频": 766,
-    "浏览器扩展": 519,
-    "文档办公": 443,
-    "开发工具": 863,
+    "AI 工具": 1475,
+    "文档办公": 444,
+    "教育学习": 239,
+    "浏览器扩展": 520,
+    "音视频": 767,
+    "免费工具": 1110,
+    "开发工具": 865,
     "效率工具": 592,
     "社交社区": 150,
-    "教育学习": 238,
     "游戏娱乐": 242,
     "图片工具": 811,
     "生活服务": 145
   },
   "projects": [
+    {
+      "id": "main-20261211-quincy515-freetcf",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Quincy",
+      "city": "Canada",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Quincy515"
+        }
+      ],
+      "name": "FreeTCF",
+      "url": "https://freetcf.com/",
+      "status": "online",
+      "description": "TCF Canada 法语考试备考网站，提供听力和阅读模考、AI 写作批改及口语反馈",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-johnuncle-makegridfinity",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "JohnUncle",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JohnUncle"
+        }
+      ],
+      "name": "MakeGridfinity",
+      "url": "https://makegridfinity.cc/",
+      "status": "online",
+      "description": "给 3D 打印玩家用的 Gridfinity 收纳设计工具，可按抽屉尺寸生成底板和盒子，导出 STL 或 3MF",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-johnuncle-stl-to-step-converter",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "JohnUncle",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JohnUncle"
+        }
+      ],
+      "name": "STL to STEP Converter",
+      "url": "https://stltostepconverter.org/",
+      "status": "online",
+      "description": "在浏览器里把 STL 网格转换成 STEP，适合需要把 3D 打印模型导入 CAD 的用户",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-johnuncle-the-colour-edit",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "JohnUncle",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JohnUncle"
+        }
+      ],
+      "name": "The Colour Edit",
+      "url": "https://wardrobehues.site/",
+      "status": "online",
+      "description": "可查看柔夏和柔秋色板、参考穿搭示例，也可在线比较这两种个人色彩季型",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-ayithub-yhz-io",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "weiyuan zhou",
+      "city": "Seattle",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ayithub"
+        }
+      ],
+      "name": "YHZ.IO",
+      "url": "https://yhz.io",
+      "status": "online",
+      "description": "输入提示词或歌词即可创作歌曲，还能编配翻唱、分离音轨并保存可复用声音，无需乐器或录音棚经验",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://yhz.io/blog/future-of-ai-in-music-creation"
+        }
+      ],
+      "categories": [
+        "音视频"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261210-billpwchan-初雪",
       "edition": "main",
@@ -211,6 +324,30 @@
         "音视频",
         "效率工具",
         "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261210-hejiaz-native-ai-coordinator",
+      "edition": "programmer",
+      "addedAt": "2026-12-10",
+      "maker": "hejiaz",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hejiaz"
+        }
+      ],
+      "name": "Native AI Coordinator",
+      "url": "https://github.com/hejiaz/native-ai-coordinator",
+      "status": "online",
+      "description": "Mac 多 AI 协作应用，选一个 AI 当 planner，把任务的各步整段交给 ChatGPT、Claude、Gemini、Kimi、DeepSeek 等网页会话（含 Deep Research、Claude Cowork）和 Claude Code、Codex，读回结果再定下一步，省去在各家 AI 之间来回复制粘贴；用已有订阅，无需 API key，开源免费",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
         "免费工具"
       ],
       "source": "upstream"
@@ -49874,7 +50011,7 @@
       "name": "AI 独立制造所",
       "url": "https://indiemaker.cn/",
       "status": "online",
-      "description": "本列表的可搜索、可筛选、每日自动同步的可视化版本",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -49882,7 +50019,9 @@
         }
       ],
       "categories": [
-        "AI 工具"
+        "AI 工具",
+        "开发工具",
+        "免费工具"
       ],
       "source": "upstream"
     },
