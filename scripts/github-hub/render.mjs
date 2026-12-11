@@ -25,6 +25,11 @@ async function main() {
   let zh = {};
   try { zh = JSON.parse(await readFile(path.join(SITE, "data/github-zh.json"), "utf8")); }
   catch (e) { console.log(`  ⚠ 读不到 data/github-zh.json，缺中文定位的项目显示原文：${e.message}`); }
+  // 深度档案：人工整理的「它是什么 / 谁在做 / 怎么用 / 代码结构 / README 解剖」。
+  // 只给写有档案的仓库渲染深度板块，其余 170+ 页保持原样；缺文件也不影响主流程。
+  let dossiers = {};
+  try { dossiers = JSON.parse(await readFile(path.join(SITE, "data/github-dossiers.json"), "utf8")); }
+  catch (e) { console.log(`  ⚠ 读不到 data/github-dossiers.json，详情页跳过深度档案：${e.message}`); }
   const weeks = data.weeks || [];
   if (!weeks.length) throw new Error("没有周报数据，请先跑 normalize.mjs --history");
   const latest = weeks[0];
@@ -44,6 +49,50 @@ async function main() {
     stats.files++;
   };
   const pitchOf = (i) => pitch(i, { editorial, zh, raw: i._raw });
+
+  // ── 深度档案渲染器 ──────────────────────────────────────────
+  // 数据源 data/github-dossiers.json，按 section.type 选渲染形态。只服务写了档案的仓库。
+  const safeHref = (u) => /^https?:\/\//i.test(String(u)) ? u : "#";
+  const dossierHtml = (d) => {
+    if (!d) return "";
+    const panel = (title, inner) => `<section class="gh-panel gd-panel"><header class="gh-sec"><h2>${esc(title)}</h2></header>${inner}</section>`;
+    const blocks = [];
+    if (d.verdict) {
+      blocks.push(`<div class="gd-verdict"><span class="gd-verdict-tag">一句话结论</span><p>${esc(d.verdict)}</p>${d.asOf ? `<small>数据核对截至 ${esc(d.asOf)}</small>` : ""}</div>`);
+    }
+    for (const s of d.sections || []) {
+      switch (s.type) {
+        case "prose":
+          blocks.push(panel(s.title,
+            `${(s.paras || []).map((p) => `<p class="gd-p">${esc(p)}</p>`).join("")}${(s.list || []).length ? `<ul class="gd-bullets">${s.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`));
+          break;
+        case "facts":
+          blocks.push(panel(s.title, `<dl class="gd-facts">${(s.rows || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`));
+          break;
+        case "people":
+          blocks.push(panel(s.title, `${s.note ? `<p class="gd-note">${esc(s.note)}</p>` : ""}<ul class="gd-people">${(s.items || []).map((it) => `<li class="gd-person"><div class="gd-person-top"><strong>${esc(it.name)}</strong><span>${esc(it.role || "")}</span></div>${it.note ? `<p>${esc(it.note)}</p>` : ""}${it.url ? `<a href="${esc(safeHref(it.url))}" target="_blank" rel="noopener">GitHub 主页 →</a>` : ""}</li>`).join("")}</ul>`));
+          break;
+        case "cards":
+          blocks.push(panel(s.title, `<ul class="gd-cards">${(s.items || []).map((it) => `<li><strong>${esc(it.title)}</strong><p>${esc(it.desc)}</p></li>`).join("")}</ul>`));
+          break;
+        case "steps":
+          blocks.push(panel(s.title, `${s.intro ? `<p class="gd-note">${esc(s.intro)}</p>` : ""}<ol class="gd-steps">${(s.items || []).map((it) => `<li><strong>${esc(String(it.title).replace(/^\d+\s*[·.]\s*/, ""))}</strong><p>${esc(it.desc)}</p>${it.code ? `<pre><code>${esc(it.code)}</code></pre>` : ""}</li>`).join("")}</ol>`));
+          break;
+        case "code":
+          blocks.push(panel(s.title, `${s.intro ? `<p class="gd-note">${esc(s.intro)}</p>` : ""}${(s.tree || []).length ? `<pre class="gd-tree"><code>${esc(s.tree.join("\n"))}</code></pre>` : ""}${(s.modules || []).length ? `<dl class="gd-facts gd-modules">${s.modules.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}${(s.stack || []).length ? `<ul class="gd-stack">${s.stack.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`));
+          break;
+        case "split": {
+          const col = (title, arr, cls) => arr?.length ? `<div class="gd-split-col ${cls}"><h3>${esc(title)}</h3><ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+          blocks.push(panel(s.title, `<div class="gd-split-grid">${col("值得用", s.good, "is-good")}${col("要留意", s.watch, "is-watch")}</div>`));
+          break;
+        }
+        case "links":
+          blocks.push(panel(s.title, `<ul class="gd-links">${(s.items || []).map(([label, url]) => `<li><a href="${esc(safeHref(url))}" target="_blank" rel="noopener">${esc(label)}<span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`));
+          break;
+      }
+    }
+    return `<section class="gd-dossier" id="deep-dive"><div class="gd-chapter"><b>深度解剖</b><p>基于仓库 README、贡献者数据与公开资料整理，与上方的榜单快照分开看。</p></div><div class="gd-body">${blocks.join("")}</div></section>`;
+  };
 
   // ── 公共外壳 ────────────────────────────────────────────────
   // 每页顶部是深色刊头：标题 + 主操作按钮 + 关键数字，右侧可放涨星榜图表。
@@ -294,9 +343,9 @@ ${body}
       canonical: `${SITE_URL}/github/repo/${repoSlug(repo)}.html`, date: hits.map((h) => h.date).sort().at(-1),
       crumbs: [{ href: "/github/", label: "开源" }, { label: repo }],
       h1: repo, lead: space(p?.text),
-      actions: `<nav class="gh-actions"><a class="gh-btn" href="${esc(best.url)}" target="_blank" rel="noopener">在 GitHub 打开</a><a class="gh-btn is-ghost" href="/github/">返回开源热门</a></nav>`,
+      actions: `<nav class="gh-actions"><a class="gh-btn" href="${esc(best.url)}" target="_blank" rel="noopener">在 GitHub 打开</a>${dossiers[repo] ? `<a class="gh-btn is-ghost" href="#deep-dive">看深度解剖 ↓</a>` : ""}<a class="gh-btn is-ghost" href="/github/">返回开源热门</a></nav>`,
       stats: [stars && ["GitHub 星数", fmt(stars), "上榜期间的最高记录"], ["上榜次数", `${hits.length} 次`], gainMax && ["单次最高新增", `+${fmt(gainMax)}`]].filter(Boolean),
-      body: `    ${main ? split(main, log) : log}`,
+      body: `    ${main ? split(main, log) : log}${dossierHtml(dossiers[repo])}`,
       ld: { "@context": "https://schema.org", "@type": "SoftwareApplication", name: repo, url: best.url, applicationCategory: "DeveloperApplication" }
     }));
   }
