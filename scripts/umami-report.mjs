@@ -111,14 +111,37 @@ async function payloadFromCookie() {
     get(`${base}/stats?${qs}&compare=prev`),
     get(`${base}/pageviews?${qs}&unit=hour`),
     get(`${base}/events?${qs}&pageSize=${EVENT_LIMIT}`),
-    get(`${base}/sessions?${qs}&pageSize=100`),
+    // 2026-12-11 修正：pageSize 原为 100，而 /sessions 返回条数 = 窗口内会话数（今天 174 条 → 只拿到 100 条，
+    // 74 条直接丢失）。所有逐会话聚类（fpCluster / selfFp / pairPattern / burst）都建立在 sessList 上，
+    // 截断会让「同画像簇」「sitemap 爬虫族」少算三到五成，进而把机器量误算成真人。
+    get(`${base}/sessions?${qs}&pageSize=500`),
     ...METRIC_TYPES.map((t) => get(`${base}/metrics?${qs}&type=${t}&limit=30`))
   ]);
   if (!stats) throw new Error("EMPTY");
 
+  // 出站归因（2026-12-03 新增）：outbound 事件带 placement/target 两个自定义属性，
+  // 但 /events 列表接口**不返回 eventData**（只有 hasData=1），必须单独查 /event-data/values。
+  // 不加这一步，「哪个位置在转化」（首页卡片 / 详情页 / 榜单）永远只能靠推断。
+  const edv = (eventName, propertyName) =>
+    get(`${base}/event-data/values?${qs}&eventName=${eventName}&propertyName=${propertyName}`).catch(() => null);
+  const eventData = {
+    outboundPlacement: await edv("outbound", "placement"),
+    outboundTarget: await edv("outbound", "target")
+  };
+
   const metrics = {};
   METRIC_TYPES.forEach((t, i) => (metrics[t] = ms[i]));
-  return { source: "cookie", window: { startAt, endAt }, stats, pageviews, metrics, events, sessions, eventLimit: EVENT_LIMIT };
+  return {
+    source: "cookie",
+    window: { startAt, endAt },
+    stats,
+    pageviews,
+    metrics,
+    events,
+    sessions,
+    eventData,
+    eventLimit: EVENT_LIMIT
+  };
 }
 
 // ── 通道 3：官方 API（Pro）────────────────────────────────
@@ -167,7 +190,7 @@ async function payloadFromApi() {
     request(...auth, `/websites/${WEBSITE_ID}/stats`, range),
     request(...auth, `/websites/${WEBSITE_ID}/pageviews`, { ...range, unit: "hour" }),
     request(...auth, `/websites/${WEBSITE_ID}/events`, { ...range, pageSize: EVENT_LIMIT }).catch(() => null),
-    request(...auth, `/websites/${WEBSITE_ID}/sessions`, { ...range, pageSize: 100 }).catch(() => null),
+    request(...auth, `/websites/${WEBSITE_ID}/sessions`, { ...range, pageSize: 500 }).catch(() => null),
     ...METRIC_TYPES.map((t) => request(...auth, `/websites/${WEBSITE_ID}/metrics`, { ...range, type: t, limit: 30 }))
   ]);
 
@@ -332,6 +355,10 @@ function analyze(p) {
   const obTop = obRanked[0] || null;
   const obTopN = obTop ? obTop[1] : 0;
   const obClean = outboundEv.length - obTopN;
+  // 出站归因（2026-12-03 新增）：placement = card（首页/列表卡片）/ detail（详情页）/ …
+  // 这是判定「哪一层在转化」的唯一硬证据，此前只能靠会话行为反推，误判过多次。
+  const obPlacement = asList(p.eventData?.outboundPlacement).filter((x) => x && x.value != null);
+  const obTargets = asList(p.eventData?.outboundTarget).filter((x) => x && x.value != null);
   // 干净口径的分母：剔除「最大 outbound 会话」对应的那 1 次访问
   const visitsClean = Math.max(s.visits - (obTop ? 1 : 0), 1);
   // 长窗口（如 7 天）会混入历史噪音，访问/访客 严重偏离正常时该比率没有意义，宁可不给数
@@ -361,18 +388,23 @@ function analyze(p) {
   // 上界口径：不剔除任何会话
   const obAllRatio = ratioUsable ? +((outboundEv.length / Math.max(s.visits, 1)) * 100).toFixed(0) : null;
   // 最大 outbound 会话的画像 → 用于判断「该会话像真人还是像自测/自动化」
+  // 2026-12-03 修正：旧判据「路径 ≤2 即自测」长期误伤真人（真人常点卡片直出站，只留 1 个 PV）。
+  // 真人特征应是「自定义事件多 + 出站多 + 停留久」，所以只有三者都很低才算自测。
+  const sessMeta = Object.fromEntries(sessList.map((x) => [x.id, x]));
   const topProfile = (() => {
     if (!obTop) return null;
     const q = prof[obTop[0]];
     if (!q) return null;
     const spanMin = Math.max(0, Math.round((new Date(q.lastAt) - new Date(q.firstAt)) / 60000));
+    const evCount = sessMeta[obTop[0]]?.events ?? 0;
     return {
       pv: q.pv,
       distinctPaths: q.paths.size,
       spanMin,
+      evCount,
       dupExtra: q.dupExtra,
-      // 自测/自动化特征：只碰 1–2 个路径，或单会话跨度 >6 小时（挂着的自测标签页）
-      selfTestSuspect: q.paths.size <= 2 || spanMin > 360
+      // 自测/自动化特征：只碰 1–2 个路径 + 几乎无自定义事件 + 出站 ≤1，或单会话跨度 >6 小时（挂着的自测标签页）
+      selfTestSuspect: (q.paths.size <= 2 && evCount <= 1 && obTopN <= 1) || spanMin > 360
     };
   })();
 
@@ -629,6 +661,97 @@ function analyze(p) {
     }))
   };
 
+  // 2026-12-09 新增：站长「自测指纹族」（高互动，fpCluster 抓不到）。
+  // 为什么必须单列：站长的验收会话往往**高互动**（几十个 pageview / 几十个自定义事件 / 跨数小时），
+  // 被 `fpCluster` 的入口条件（只扫 ≤1 浏览且 0 自定义事件）整体排除，只能靠「单会话占 pageview ≥30%」
+  // 抓到最大那一个。实测 2026-12-09：7 个会话屏幕全是 Mac 1728x1117（站长已知自测签名），
+  // 合计 108/178 = 61% 的 pageview，脚本只标出最大的（60pv / 34%），另 6 个（28+13+3+2+2+1）完全隐形
+  // → 浏览 +78%、平均停留 4m02s、浏览/访问 2.66 三项全被污染。
+  // 判据：系统+屏幕分辨率命中已知自测签名，不限互动高低、不限时间跨度。
+  // ⚠️ 只作提示，不参与 detected / clean 剔除（同分辨率真人也可能存在）。
+  const SELF_SIGNATURES = [
+    ["Mac OS", "1728x1117"],
+    ["Mac OS", "1470x956"],
+    ["Windows 10", "1536x864"]
+  ];
+  const isSelfSig = (x) => SELF_SIGNATURES.some(([os, sc]) => (x.os || "") === os && (x.screen || "") === sc);
+  const selfSess = sessList.filter(isSelfSig);
+  const selfViews = selfSess.reduce((a, x) => a + (viewsBySession[x.id] || 0), 0);
+  const selfFp = {
+    signatures: SELF_SIGNATURES.map(([os, sc]) => `${os} · ${sc}`),
+    triggered: selfSess.length > 0,
+    sessions: selfSess.length,
+    share: s.visitors ? +((selfSess.length / s.visitors) * 100).toFixed(1) : 0,
+    views: selfViews,
+    viewsShare: s.pageviews ? +((selfViews / s.pageviews) * 100).toFixed(1) : 0,
+    detail: selfSess
+      .map((x) => ({
+        id: x.id.slice(0, 8),
+        screen: `${x.os || "?"} · ${x.screen || "-"}`,
+        firstAt: x.firstAt,
+        views: viewsBySession[x.id] || 0,
+        events: customBySession[x.id] || 0
+      }))
+      .sort((a, b) => b.views - a.views)
+  };
+
+  // 2026-12-11 新增：第六种自动化形态 ——「sitemap 爬虫族」（会执行 JS，1pv/会话，落点几乎全不同）。
+  // 为什么必须单列：前几代检测器全部按「时间并发」或「低互动」聚类，而这一族**不并发、跨度长达 8 小时**，
+  // 每个会话恰好 1 个 pageview（所以不占 pageview 占比），落点却几乎互不相同 —— 是「读 sitemap 逐条访问」。
+  // 实测血统：12/4 Miami·Linux ×10 → 12/5 CN 1920x1080 ×16 → 12/7 Linux 全球代理池 ×9 → 12/11 CN 1280x1200 ×105（占访客 60%）。
+  // → 不识别它，日报的访客数 / 跳出率 / 停留 / 浏览访问 / 首页占比五项全部不可用。
+  // 判据（三条件同时满足才算，避免误伤真实的小众设备人群）：
+  //   ① 同指纹 ≥8 个会话（指纹含**屏幕分辨率**，非主流分辨率是最强判据）
+  //   ② 该组内每个会话都 ≤1 次浏览
+  //   ③ 去重落点 / 会话数 ≥ 0.9（真人几乎不可能每人落在不同页面）
+  //   ④ 组内跨度 ≥60 分钟（排除并发爆发，那由 burst 族负责）
+  // ⚠️ 只作提示，不参与 detected / clean 剔除（同型号设备的一群人理论上仍可能存在）。
+  const SS_MIN_SESSIONS = 8;
+  // 注意：sitemap 爬虫族**不能按带 city 的指纹分组** —— 城市是 IP 反查结果，代理池/机房出网会把同一台机器
+  // 拆成十几个 city（实测 12/11 的 105 个会话按 city 分成了 60+ 若干组，只抓到最大那 60 个）。
+  // 这里改用「国家+系统+浏览器+设备+屏幕分辨率+语言」，把 city 剔掉。
+  const ssSig = (x) => [x.country || "?", x.os || "?", x.browser || "?", x.device || "?", x.screen || "-", x.language || "-"].join("|");
+  const ssGroups = new Map();
+  for (const x of sessList) {
+    const k = ssSig(x);
+    const g = ssGroups.get(k) || { signature: k, ids: [], firstAt: x.firstAt, lastAt: x.firstAt, paths: new Set(), maxViews: 0 };
+    g.ids.push(x.id);
+    if (new Date(x.firstAt) < new Date(g.firstAt)) g.firstAt = x.firstAt;
+    if (new Date(x.firstAt) > new Date(g.lastAt)) g.lastAt = x.firstAt;
+    g.paths.add(firstPathBySession[x.id] || "/");
+    g.maxViews = Math.max(g.maxViews, viewsBySession[x.id] || 0);
+    ssGroups.set(k, g);
+  }
+  const ssList = [...ssGroups.values()]
+    .map((g) => {
+      const spanMinutes = Math.round((new Date(g.lastAt) - new Date(g.firstAt)) / 60000);
+      const pathRatio = g.ids.length ? g.paths.size / g.ids.length : 0;
+      return { ...g, spanMinutes, pathRatio };
+    })
+    .filter((g) => g.ids.length >= SS_MIN_SESSIONS && g.maxViews <= 1 && g.pathRatio >= 0.9 && g.spanMinutes >= 60)
+    .sort((a, b) => b.ids.length - a.ids.length);
+  const ssTotal = ssList.reduce((a, g) => a + g.ids.length, 0);
+  const ssViews = ssList.reduce((a, g) => a + g.ids.reduce((b, id) => b + (viewsBySession[id] || 0), 0), 0);
+  const fpSitemap = {
+    minSessions: SS_MIN_SESSIONS,
+    triggered: ssList.length > 0,
+    groups: ssList.length,
+    sessions: ssTotal,
+    share: s.visitors ? +((ssTotal / s.visitors) * 100).toFixed(1) : 0,
+    views: ssViews,
+    viewsShare: s.pageviews ? +((ssViews / s.pageviews) * 100).toFixed(1) : 0,
+    detail: ssList.slice(0, 3).map((g) => ({
+      signature: g.signature,
+      sessions: g.ids.length,
+      spanMinutes: g.spanMinutes,
+      uniquePaths: g.paths.size,
+      pathRatio: +g.pathRatio.toFixed(2),
+      firstAt: g.firstAt,
+      lastAt: g.lastAt,
+      paths: [...g.paths].slice(0, 4)
+    }))
+  };
+
   // 2026-10-17 新增：utm 归因口径。
   // 为什么必须单列：2026-10-17 全天 101 条事件 referrerDomain **全为空**，Umami 的 channel 指标
   // 只认 referrer → 报表里 LLM / Organic / Referral 全 0、100% 记成 Direct。
@@ -727,6 +850,8 @@ function analyze(p) {
     lowInteraction,
     pairPattern,
     fpCluster,
+    selfFp,
+    fpSitemap,
     utm,
     langSwitch: evList.filter((e) => e.eventName === "lang-switch").length,
     outbound: {
@@ -739,7 +864,10 @@ function analyze(p) {
       cleanRatio: ratioUsable ? +((obClean / visitsClean) * 100).toFixed(0) : null,
       // 2026-10-08 新增：上界口径（不剔除）与最大会话画像，避免单一剔除口径系统性低估
       allRatio: obAllRatio,
-      topProfile
+      topProfile,
+      // 出站归因：placement（card / detail / …）与 target（产品 slug）
+      placement: obPlacement.map((x) => ({ placement: x.value, count: x.total })),
+      targets: obTargets.map((x) => ({ target: x.value, count: x.total }))
     },
     dominated: domSession
       ? {
@@ -795,14 +923,19 @@ function analyze(p) {
   // 首页占比：噪音偏高时不作正面结论，避免「噪音把首页占比冲低」被误读成内页有承接
   // 2026-10-17 补充：详情页落地的自动化簇（fpCluster / pairPattern）会把首页占比**人为压到 30% 以下**，
   // 与「内页动线改善」长得一模一样 → 只要这两类噪音占比 >30%，首页占比一律不给正面结论。
-  const landingNoiseHeavy = (fpCluster.share > 30) || (pairPattern.share > 30);
+  const landingNoiseHeavy = (fpCluster.share > 30) || (pairPattern.share > 30) || (fpSitemap.share > 30);
   if (homeShare > 60) note("warn", `首页占 ${homeShare.toFixed(0)}% —— 流量堵在首页，内页动线是短板`);
   else if (homeShare > 0 && !noiseMaterial && !landingNoiseHeavy) note("good", `首页占 ${homeShare.toFixed(0)}% —— 内页有承接`);
   else if (homeShare > 0 && landingNoiseHeavy)
     note(
       "warn",
-      `首页占 ${homeShare.toFixed(0)}% **不可采信**：${fpCluster.share > 30 ? `同画像簇占访客 ${fpCluster.share}%` : `低互动重复对占访客 ${pairPattern.share}%`}，` +
-        `这些会话几乎全部落在详情页 → 分母被自动化流量抬高，真实首页占比更高`
+      `首页占 ${homeShare.toFixed(0)}% **不可采信**：${
+        fpSitemap.share > 30
+          ? `sitemap 爬虫族占访客 ${fpSitemap.share}%`
+          : fpCluster.share > 30
+            ? `同画像簇占访客 ${fpCluster.share}%`
+            : `低互动重复对占访客 ${pairPattern.share}%`
+      }，` + `这些会话几乎全部落在详情页 → 分母被自动化流量抬高，真实首页占比更高`
     );
   else if (homeShare > 0) note("warn", `首页占 ${homeShare.toFixed(0)}%（噪音偏高，该读数不可直接采信）`);
 
@@ -836,6 +969,17 @@ function analyze(p) {
       `并发会话爆发：${events.burst.clusters} 簇 / ${events.burst.visitors} 个会话（判据 ${scalesTxt}）` +
         `占访客 ${events.burst.share}% → 访客/访问数被自动化流量抬高；` +
         `剔除后访客 ${events.burst.clean.visitors} / 访问 ${events.burst.clean.visits} / 浏览 ${events.burst.clean.pageviews}`
+    );
+  }
+
+  // sitemap 爬虫族（1pv / 会话，落点几乎全不同）—— 它不并发、不刷量，只放大访客数
+  if (fpSitemap.triggered) {
+    const g0 = fpSitemap.detail[0];
+    note(
+      "warn",
+      `sitemap 爬虫族：${fpSitemap.groups} 组 / ${fpSitemap.sessions} 个会话（占访客 ${fpSitemap.share}%），` +
+        `最大一组 \`${g0.signature}\` ${g0.sessions} 会话 / 跨度 ${g0.spanMinutes} 分钟 / ${g0.uniquePaths} 个不同落点 / 各 ≤1 浏览 = 逐条读 sitemap 的 JS 爬虫` +
+        `→ 访客数被放大，本窗口所有比率指标不可用`
     );
   }
 
@@ -1039,10 +1183,10 @@ function buildEventsSection(a) {
           `真实值在两者之间，谁更接近取决于最大会话是不是真人`
       );
       lines.push(
-        `- 最大会话画像：**${tp.pv}** 浏览 / **${tp.distinctPaths}** 个不同路径 / 跨度 **${tp.spanMin}** 分钟 / 同秒重复多出 ${tp.dupExtra} 条 → ` +
+        `- 最大会话画像：**${tp.pv}** 浏览 / **${tp.distinctPaths}** 个不同路径 / 跨度 **${tp.spanMin}** 分钟 / 自定义事件 **${tp.evCount}** / 同秒重复多出 ${tp.dupExtra} 条 → ` +
           (tp.selfTestSuspect
-            ? "**具备自测特征**（路径 ≤2 或跨度 >6h）→ 取剔除口径更接近真实"
-            : "**具备真人特征**（多路径 + 短跨度）→ 取不剔除口径更接近真实")
+            ? "**具备自测特征**（路径 ≤2 + 事件 ≤1 + 出站 ≤1，或跨度 >6h）→ 取剔除口径更接近真实"
+            : "**具备真人特征**（有自定义事件 / 多次出站）→ 取不剔除口径更接近真实")
       );
       lines.push(
         `- ⚠️ 若上表另有「单会话占 pageview ≥30%」告警且该会话与最大 outbound 会话**不是同一个**，浏览/停留口径仍不可用`
@@ -1050,6 +1194,29 @@ function buildEventsSection(a) {
     }
   } else {
     lines.push("- 本窗口没有 outbound 事件");
+  }
+  // 出站归因（2026-12-03 新增）：回答「哪一层在转化」，别再靠会话行为反推
+  if (ob.placement && ob.placement.length) {
+    lines.push("");
+    lines.push(
+      `- **出站归因（placement）**：` +
+        ob.placement
+          .slice()
+          .sort((x, y) => y.count - x.count)
+          .map((x) => `\`${x.placement}\` ${x.count} 次`)
+          .join(" ｜ ")
+    );
+    if (ob.targets && ob.targets.length) {
+      lines.push(
+        `- 出站落点（target）：` +
+          ob.targets
+            .slice()
+            .sort((x, y) => y.count - x.count)
+            .slice(0, 8)
+            .map((x) => `\`${x.target}\` ×${x.count}`)
+            .join("、")
+      );
+    }
   }
 
   // ── 搜索行为（2026-11-30）─────────────────────────────────────────
@@ -1197,6 +1364,56 @@ function buildEventsSection(a) {
     );
     lines.push("- ⚠️ 与「并发爆发」「低互动重复对」可能命中同一批会话，**三个数字不可相加**。");
   }
+  if (e.fpSitemap && e.fpSitemap.triggered) {
+    const ss = e.fpSitemap;
+    lines.push("");
+    lines.push("### ⚠️ sitemap 爬虫族（1pv/会话 + 落点几乎全不同，前几代检测器都抓不到）");
+    lines.push("");
+    lines.push(
+      `- **${ss.groups} 组 / ${ss.sessions} 个会话**（占访客 **${ss.share}%**，仅贡献 ${ss.views} 次浏览 = pageview 的 ${ss.viewsShare}%）：` +
+        `同指纹、每个会话 ≤1 次浏览、去重落点/会话数 ≥0.9、跨度 ≥60 分钟`
+    );
+    for (const g of ss.detail) {
+      lines.push(
+        `  - \`${g.signature}\` ｜ **${g.sessions}** 会话 ｜ 跨度 ${g.spanMinutes} 分钟 ｜ ${g.uniquePaths} 个不同落点（比值 ${g.pathRatio}）` +
+          ` ｜ ${new Date(g.firstAt).toLocaleString("zh-CN", { timeZone: TZ })} → ${new Date(g.lastAt).toLocaleString("zh-CN", { timeZone: TZ })}`
+      );
+      lines.push(`    · 落点样本：${g.paths.join(" ")}`);
+    }
+    lines.push(
+      "- 判读：**不并发、不刷量、每会话恰好 1 个 pageview**，所以躲过「单会话刷量」「并发爆发」「低互动重复对」全部判据；" +
+        "但落点逐条几乎互不相同 + 跨度数小时 = 按 sitemap 顺序遍历的 JS 爬虫。"
+    );
+    lines.push(
+      "- → **只作提示，未从访客数中剔除**（理论上同型号设备的一群人仍可能命中）。若占比 >30%：" +
+        "**访客数、跳出率、平均停留、浏览/访问、首页占比五项全部不可用**，判真人量级请逐会话还原（真人通常 ≥2pv 或有自定义事件）。"
+    );
+    lines.push("- ⚠️ 与「并发爆发」「低互动重复对」「同画像簇」可能命中同一批会话，**四个数字不可相加**。");
+  }
+  if (e.selfFp && e.selfFp.triggered) {
+    const sf = e.selfFp;
+    lines.push("");
+    lines.push("### ⚠️ 站长自测指纹族（高互动，同画像簇抓不到）");
+    lines.push("");
+    lines.push(
+      `- **${sf.sessions} 个会话**的系统·屏幕分辨率命中已知自测签名（${sf.signatures.join(" ／ ")}），` +
+        `占访客 **${sf.share}%**，却贡献 **${sf.views}** 次浏览 = 本窗口 pageview 的 **${sf.viewsShare}%**`
+    );
+    for (const g of sf.detail.slice(0, 8)) {
+      lines.push(
+        `  - \`${g.id}\` ｜ ${g.screen} ｜ ${g.views} 浏览 / ${g.events} 自定义事件 ｜ ` +
+          `${new Date(g.firstAt).toLocaleString("zh-CN", { timeZone: TZ })}`
+      );
+    }
+    lines.push(
+      "- 判读：这类会话**高互动**（几十 pv / 多个事件 / 跨数小时），被「同画像簇」的入口条件（≤1 浏览且 0 事件）整体排除，" +
+        "只靠「单会话占 pageview ≥30%」能抓到最大那一个 → 其余会话隐形。"
+    );
+    lines.push(
+      "- → 若占比 >30%：**浏览/访问、平均停留、pageview 总量、跳出率本窗口均不可用**；" +
+        "判真人量级请用「会话数 − 自测 − 机器族」，不要看访客数。"
+    );
+  }
   if (e.lowInteraction && e.lowInteraction.sessions > 0) {
     const li = e.lowInteraction;
     lines.push("");
@@ -1313,6 +1530,15 @@ if (a.events?.available) {
   console.log(
     `outbound ${ob.count} 次 / ${ob.sessions} 会话（剔除最大会话后 ${ob.clean} 次${ob.ratioUsable ? ` ≈ 访问 ${ob.cleanRatio}%` : "，比率不可用"}；不剔除 ${ob.allRatio}%）｜lang-switch ${a.events.langSwitch}`
   );
+  if (ob.placement && ob.placement.length) {
+    console.log(
+      `出站归因：${ob.placement
+        .slice()
+        .sort((x, y) => y.count - x.count)
+        .map((x) => `${x.placement} ${x.count}`)
+        .join(" / ")}`
+    );
+  }
   if (a.events.dominated && a.events.dominated.share >= 30) {
     console.log(
       `⚠️ 单会话占 pageview ${a.events.dominated.share}%（${a.events.dominated.country} · ${a.events.dominated.os}）→ 浏览/停留口径不可用`
@@ -1369,6 +1595,23 @@ if (a.events?.available) {
       console.log(
         `    · ${g.signature.replace(/\|/g, " · ")} ${g.sessions} 会话 / 跨度 ${g.spanMinutes}m / ${g.pathCount} 个落点`
       );
+    }
+  }
+  const sf = a.events.selfFp;
+  if (sf && sf.triggered) {
+    console.log(
+      `⚠️ 自测指纹族：${sf.sessions} 会话命中站长自测签名（${sf.signatures.join(" / ")}），占访客 ${sf.share}%，` +
+        `却占 pageview ${sf.viewsShare}%（${sf.views} 次）→ 浏览/停留/浏览访问不可用`
+    );
+  }
+  const ss = a.events.fpSitemap;
+  if (ss && ss.triggered) {
+    console.log(
+      `⚠️ sitemap 爬虫族：${ss.groups} 组 / ${ss.sessions} 会话占访客 ${ss.share}%（各 ≤1 浏览、落点几乎全不同）` +
+        `→ 访客数与全部比率指标不可用，判真人须逐会话还原`
+    );
+    for (const g of ss.detail) {
+      console.log(`    · ${g.signature.replace(/\|/g, " · ")} ${g.sessions} 会话 / 跨度 ${g.spanMinutes}m / ${g.uniquePaths} 个不同落点`);
     }
   }
 }
