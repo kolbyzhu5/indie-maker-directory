@@ -1,10 +1,22 @@
-# AI 独立制造所 · 全部产品清单（4209）
+# AI 独立制造所 · 全部产品清单（4223）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-11（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3457）
+## 大众产品（3471）
+
+- **[DepthMapAI](https://depthmapai.com)** — 开发者 Wujie Li · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/depthmapai.html)
+  AI 深度图生成器，把任意照片转成 16 位无损深度图或 3D 法线贴图，用白话描述就能压平背景，适合激光雕刻、CNC 浮雕和 3D 建模；一次性积分包，无订阅
+
+- **[CutPlan Studio](https://cuttinglistoptimizer.com)** — 开发者 梁晨 · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/cutplan-studio.html)
+  浏览器里用的胶合板 2D 与线性料 1D 开料优化器，按锯缝和封边算可下锯的开料顺序，免费可用到 2 张板 / 6 根料
+
+- **[SlideBeaver](https://html-to-pptx.com)** — 开发者 梁晨 · AI 工具 / 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/slidebeaver.html)
+  把 Claude/ChatGPT 或手写的 HTML 幻灯片在浏览器里预览微调后导出静态 PPTX，免注册、文件不上传
+
+- **[PetMorph](https://www.petmorph.app/)** — 开发者 梁晨 · AI 工具 / 图片工具 / 免费工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/petmorph.html)
+  用宠物清晰照片生成 AI 肖像、拟人角色演绎、证件风格照片和节日贺卡图，登录后免费 2 次，后续按次买积分无订阅
 
 - **[FreeTCF](https://freetcf.com/)** — 开发者 Quincy（Canada） · AI 工具 / 文档办公 / 教育学习 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/freetcf.html)
   TCF Canada 法语考试备考网站，提供听力和阅读模考、AI 写作批改及口语反馈
@@ -20,6 +32,36 @@
 
 - **[YHZ.IO](https://yhz.io)** — 开发者 weiyuan zhou（Seattle） · 音视频 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/yhz-io.html)
   输入提示词或歌词即可创作歌曲，还能编配翻唱、分离音轨并保存可复用声音，无需乐器或录音棚经验
+
+- **[TickerStat](https://tickerstat.com/)** — 开发者 TickerStat Team · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/tickerstat.html)
+  免费的股票筛选与公司研究工具,帮助投资者结合 AI 估值与财务报表比较股票。
+
+- **[HOL Guard](https://hol.org/guard)** — 开发者 HOL · 开发工具 / AI 工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/hol-guard.html)
+  HOL Guard 面向 Claude Code、Codex、Cursor 的开发者,在 AI 编程代理执行高风险 shell 命令、读取机密、MCP 调用或安装软件包之前先暂停,由开发者批准或阻止。HOL 出品,Apache-2.0 开源,本地版免费。
+
+- **[Neon Banana](https://neonbanana.online/)** — 开发者 Neon Banana 团队 · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/neon-banana.html)
+  独立开发的浏览器 AI 图像工具,可根据文字生成图片,或上传参考图后用自然语言描述希望修改的内容。支持免费访客预览。
+
+- **[GTA Cheats 6](https://gtacheats6.com/)** — 开发者 Owen Zhang · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/gta-cheats-6.html)
+  Searchable GTA cheat codes and guide database
+
+- **[SCloudConverter](https://scloudconverter.com/)** — 开发者 Owen Zhang · 音视频 / 免费工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/scloudconverter.html)
+  Fast browser-based SoundCloud MP3 downloader
+
+- **[H3Img](https://h3img.com/)** — 开发者 H3Img Team · 图片工具 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/h3img.html)
+  Independent browser studio using MiniMax H3 Image to generate images from text or edit photos with up to 16 reference images, in 2K or 4K. Credit cost shown bef
+
+- **[Kissing AI](https://kissingai.net/)** — 开发者 Kissing AI team · AI 工具 / 音视频 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/kissing-ai.html)
+  Turn two consented adult portraits into a short video after checking both faces in a still preview.
+
+- **[CommsAdvisor](https://commsadvisor.com/)** — 开发者 Owen Zhang · 效率工具 / 文档办公 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/commsadvisor.html)
+  VoIP, business phone, and team messaging comparisons
+
+- **[CashFlowPick](https://cashflowpick.com/)** — 开发者 Owen Zhang · 效率工具 / 文档办公 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/cashflowpick.html)
+  Accounting, invoicing, and expense tool comparisons
+
+- **[BAH Calculators](https://bahcalculators.com/)** — 开发者 Owen Zhang · 免费工具 / 生活服务 · 已上线 · 收录 2026-12-11 · [详情页](https://indiemaker.cn/p/bah-calculators.html)
+  Free US military BAH housing allowance calculator
 
 - **[初雪](https://chuxue.billpwchan.art/?ref=1c7)** — 开发者 Bill Chan（香港） · 免费工具 · 已上线 · 收录 2026-12-10 · [详情页](https://indiemaker.cn/p/project-89311b.html)
   让 Mac 桌面跟着季节和节日变的菜单栏应用。冬天雪积在 Dock 和窗口顶上，Dock 上住着会打雪仗的雪人；跨年零点，桌面上的光点从 10 倒数，变成 2027，烟花升起；后面还有新春醒狮、花吹雪、花火大会、七夕和中秋。下雪和节日当天免费，收藏版 ¥1.99，MIT 开源
@@ -2077,7 +2119,7 @@
   在线音视频转文字工具，上传录音或粘贴 YouTube 链接，在线校对并导出 TXT、DOCX、PDF、CSV、SRT/VTT；支持说话人区分、翻译和 AI 摘要，免费账号每月 120 分钟，另有按量付费及订阅方案
 
 - **[巨浪 AI](https://jvlangai.com/)** — 开发者 2EU55 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-23 · [详情页](https://indiemaker.cn/p/ai-8b0f29.html)
-  AI 模型/API 报价查询网站（免费），无需登录，可按模型查服务商报价、计费单位和原始来源，区分账户余额与实际费用
+  AI 模型/API 报价查询网站，可按模型对比各家中转站的报价、计费单位和原始来源，区分账户余额与实际费用；每天自动探测这些站点的官网连通性与公开报价，列出连续正常天数与报价条数，并对连续多日失联的站点给出跑路预警，免费、无需登录
 
 - **[趣站博物馆](https://sitopia.youquhome.com/)** — 开发者 Wenxi闻西 · 游戏娱乐 · 已上线 · 收录 2026-10-23 · [详情页](https://indiemaker.cn/p/project-7997ca.html)
   英文 Sitopia 取自复合词 Site+Utopia，意为网站乌托邦，在浪漫温馨的游戏世界里沉浸式浏览趣站
@@ -4650,6 +4692,18 @@
 - **[Moono AI 帮你写歌](https://music.stockai.trade)** — 开发者 yvonuk · AI 工具 / 音视频 · 已上线 · 收录 2026-04-30 · [详情页](https://indiemaker.cn/p/moono-ai.html)
   AI 音乐生成器
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 yvonuk · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-04-30 · [详情页](https://indiemaker.cn/p/ai-6d6fdb.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 yvonuk · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-30 · [详情页](https://indiemaker.cn/p/project-633ac0.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 yvonuk · 开发工具 · 已上线 · 收录 2026-04-30 · [详情页](https://indiemaker.cn/p/project-ae6f1d.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 yvonuk · 浏览器扩展 · 已上线 · 收录 2026-04-30 · [详情页](https://indiemaker.cn/p/project-ae739c.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[Scanned.to](https://scanned.to)** — 开发者 michael0127 · AI 工具 / 图片工具 / 文档办公 · 已上线 · 收录 2026-04-28 · [详情页](https://indiemaker.cn/p/scanned-to.html)
   AI 驱动的 OCR 文档识别与翻译平台，将扫描 PDF/图片转为可编辑 Word/Text，保留原始排版，支持 50+ 语言翻译
 
@@ -4700,18 +4754,6 @@
 
 - **[xinsight智创汇](https://www.aiext.co/)** — 开发者 anyfly8 · 未分类 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/xinsight.html)
   发现机会、跟踪变化，提供一站式情报决策支持
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 anyfly8 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/ai-669eb1.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 anyfly8 · 开发工具 / 免费工具 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/project-606973.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 anyfly8 · 开发工具 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/project-2e3f3a.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 anyfly8 · 浏览器扩展 · 已上线 · 收录 2026-04-23 · [详情页](https://indiemaker.cn/p/project-2e43ba.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[ai-application-roadmap](https://qiuner.github.io/ai-application-roadmap/zh/)** — 开发者 Qiuner · AI 工具 / 效率工具 · 已上线 · 收录 2026-04-22 · [详情页](https://indiemaker.cn/p/ai-application-roadmap.html)
   追踪 AI 应用工程演进的双语路线图，记录 MCP、Function Calling、Multi-agent 等技术的落地时间线、是否被吸收/过时/换名词
