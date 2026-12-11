@@ -993,6 +993,19 @@
         "免费工具"
       ],
       "addedAt": "2026-12-11"
+    },
+    {
+      "name": "HOL Guard",
+      "url": "https://hol.org/guard",
+      "description": "HOL Guard 面向 Claude Code、Codex、Cursor 的开发者,在 AI 编程代理执行高风险 shell 命令、读取机密、MCP 调用或安装软件包之前先暂停,由开发者批准或阻止。HOL 出品,Apache-2.0 开源,本地版免费。",
+      "maker": "HOL",
+      "city": "",
+      "status": "online",
+      "categories": [
+        "开发工具",
+        "AI 工具"
+      ],
+      "addedAt": "2026-12-11"
     }
   ]
 }
