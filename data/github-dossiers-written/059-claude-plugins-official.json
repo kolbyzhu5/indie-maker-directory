@@ -1,0 +1,152 @@
+{
+  "anthropics/claude-plugins-official": {
+    "asOf": "2026-12-11",
+    "verdict": "Anthropic 官方维护的 Claude Code 插件目录与市场——高质量官方插件的家。5 万星，Apache-2.0，Python。关键变化：插件提交已全面迁移到 claude.ai/directory/manage，.claude-plugin/marketplace.json 正逐步缩减为只保留 Anthropic 自家插件；第三方插件不要再在这里提 PR（没人看）。仓库里 /plugins 是 Anthropic 官方开发的插件，/external_plugins 是早期第三方插件和官方渠道插件（Discord、iMessage、Telegram 等）。README 藏着几条硬规则：插件名发布后不可变（改名会让用户安装报 plugin-not-found）、skill-bundle 插件用 strict:false 声明。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Anthropic 自己的 Claude 插件，以及 Claude Code 官方插件市场（claude-plugins-official）的所在地。4.96 万星，Apache-2.0。",
+          "README 开篇讲「What is changing」（正在发生的变化），信息量很大：一是所有插件现在都通过 claude.ai/directory/manage 提交，并从那里分发到所有 Claude 产品；二是 .claude-plugin/marketplace.json 对第三方插件正逐步淘汰，会缩减到只剩 Anthropic 自家插件；三是这个仓库成为 Anthropic 自家插件的家，它的检查只覆盖本仓库的插件目录，不覆盖其它仓库托管的插件。",
+          "结构上分两块：/plugins 是 Anthropic 内部开发维护的插件；/external_plugins 是提交流程迁移到 claude.ai/directory/manage 之前加入的第三方插件，以及 Anthropic 的渠道插件（Discord、fakechat、iMessage、Telegram）。",
+          "安装很简单：在 Claude Code 里用 /plugin install {plugin-name}@claude-plugins-official，或在 /plugin > Discover 里浏览安装。",
+          "README 有几条对插件作者极有价值的硬规则。第一，插件名不可变（immutable slug）：一旦发布就不能改名字，用户是按这个名字安装的，改名会让他们的安装报 plugin-not-found；想改 UI 显示名用 displayName；确实要改名，就在 marketplace.json 顶层 renames map 加一条映射（{\"old-name\": \"new-name\"}），Claude Code 插件加载器会在用户下次同步时透明地把旧名改写成新名。第二，skill-bundle 插件：如果源仓库只带 SKILL.md 而没有 plugin.json manifest，marketplace 条目可以用 strict:false + 显式 skills 数组直接声明，每个路径指向含 SKILL.md 的目录，可跨多个子目录挑选子集，注册为 <plugin-name>:<skill-name>。",
+          "贡献政策明确：第三方插件去 claude.ai/directory/manage 提交管理，不要在这里提 PR——PR 没人监控，marketplace.json 也在缩减。Anthropic 插件在 /plugins 目录，每个文件夹在每次 PR 都会被检查（不管 marketplace.json 是否列出），/plugins/example-plugin 是参考实现。提交主力是 github-actions[bot]（3454 次）、mhegazy（411）、jordanecker-ant（373）等 Anthropic 团队账号。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "anthropics/claude-plugins-official（Apache-2.0）"],
+          ["形态", "Claude Code 官方插件目录 + 插件市场"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "49,614 / 5,254"],
+          ["开放 issues", "1,367"],
+          ["创建 / 最近推送", "2025-11-20 / 2026-12-11"],
+          ["组织 / 文档", "Anthropic / code.claude.com/docs/en/plugins"],
+          ["结构", "/plugins 官方插件 · /external_plugins 早期第三方+渠道插件"],
+          ["第三方提交", "已迁移至 claude.ai/directory/manage，本仓库不收 PR"],
+          ["安装", "/plugin install {name}@claude-plugins-official 或 /plugin > Discover"],
+          ["硬规则", "插件名不可变（displayName/renames map 处理改名）"],
+          ["skill bundle", "strict:false + skills 数组声明，注册为 plugin:skill"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Anthropic 官方团队维护，github-actions[bot] 承担大量自动化提交。mhegazy、jordanecker-ant、bryan-k-thompson 等是主要人工贡献者（多数带 ant- 后缀为 Anthropic 员工）。",
+        "items": [
+          { "name": "anthropics", "role": "官方组织", "note": "Anthropic 公司，官方插件发布方。", "url": "https://github.com/anthropics" },
+          { "name": "github-actions[bot]", "role": "3454 次提交", "note": "自动化机器人，承担大量插件同步/检查提交。", "url": "https://github.com/github-actions" },
+          { "name": "mhegazy", "role": "411 次提交", "note": "主要贡献者。", "url": "https://github.com/mhegazy" },
+          { "name": "jordanecker-ant", "role": "373 次提交", "note": "Anthropic 员工。", "url": "https://github.com/jordanecker-ant" },
+          { "name": "bryan-k-thompson", "role": "242 次提交", "note": "Anthropic 员工。", "url": "https://github.com/bryan-k-thompson" },
+          { "name": "claude", "role": "125 次提交", "note": "AI 辅助账号。", "url": "https://github.com/claude" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "官方插件市场", "desc": "在 /plugin > Discover 浏览 Anthropic 官方与精选插件，一行命令安装。" },
+          { "title": "渠道插件", "desc": "Discord、iMessage、Telegram 等 Anthropic 渠道插件在 external_plugins 目录。" },
+          { "title": "插件结构范本", "desc": "plugin.json + .mcp.json + commands/ + agents/ + skills/ 的标准结构，example-plugin 是参考实现。" },
+          { "title": "改名兼容机制", "desc": "plugin name 不可变；用 displayName 改显示名，用 renames map 让旧安装自动迁移。" },
+          { "title": "skill bundle 声明", "desc": "没有 plugin.json 的 skill 仓库可用 strict:false + skills 数组，跨子目录挑选 skill 注册。" },
+          { "title": "PR 自动检查", "desc": "/plugins 下每个文件夹在每次 PR 都检查，保证官方插件质量。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "作为用户直接装插件；作为作者要搞清楚「官方 vs 第三方」两条完全不同的提交路径。",
+        "items": [
+          {
+            "title": "安装插件", "desc": "命令行按名字装，或从 Discover 里挑。",
+            "code": "/plugin install {plugin-name}@claude-plugins-official\n# 或：/plugin → Discover 浏览"
+          },
+          {
+            "title": "第三方作者发布插件", "desc": "去 claude.ai/directory/manage 提交管理，不要在本仓库提 PR。",
+            "code": "# 访问 claude.ai/directory/manage 提交与管理"
+          },
+          {
+            "title": "Anthropic 官方插件开发", "desc": "在 /plugins 下建目录，照 example-plugin 结构，每个文件夹会被自动检查。",
+            "code": "plugin-name/\n├── .claude-plugin/plugin.json   # 必须\n├── .mcp.json                    # 可选 MCP 配置\n├── commands/ / agents/ / skills/  # 可选\n└── README.md"
+          },
+          {
+            "title": "处理改名", "desc": "别改 name；改显示名用 displayName，必须改名就在 marketplace.json 顶层加 renames。",
+            "code": "{ \"renames\": { \"old-name\": \"new-name\" } }"
+          },
+          {
+            "title": "声明 skill bundle", "desc": "源仓库只有 SKILL.md 时，用 strict:false + skills 数组。",
+            "code": "{ \"name\": \"example-bundle\", \"strict\": false, \"skills\": [\"./skill-a\", \"./libB/skill-2\"] }"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "结构极简：插件市场清单 + 两个插件目录 + 自动化检查工作流。所有规范都写在 README 里。",
+        "tree": [
+          "claude-plugins-official/",
+          "├── .claude-plugin/marketplace.json   插件市场清单（正缩减为官方插件；含 renames map）",
+          "├── plugins/                       Anthropic 官方开发维护的插件",
+          "│   └── example-plugin/            参考实现",
+          "├── external_plugins/              早期第三方插件 + Anthropic 渠道插件（Discord/iMessage/Telegram）",
+          "├── .github/                       PR 检查工作流",
+          "├── LICENSE / README.md",
+          "└── .gitignore"
+        ],
+        "modules": [
+          ["marketplace.json", "插件市场核心清单：name 不可变、displayName、renames 映射、strict/skills 声明都在这里。"],
+          ["plugins/", "官方插件目录，每个插件一个文件夹（plugin.json/.mcp.json/commands/agents/skills）。"],
+          ["external_plugins/", "历史第三方插件与渠道插件，是迁移前的遗留集合。"],
+          [".github/ 工作流", "对每个 PR 检查 /plugins 下所有文件夹，保证官方插件质量。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "Claude Code Plugin", "MCP", "Marketplace", "plugin.json 规范"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 以 What is changing 开头而不是介绍——这是因为它正处在插件提交体系迁移的关键期。三条变化（统一到 claude.ai/directory/manage、marketplace.json 缩减为官方插件、本仓库检查范围只覆盖自家插件）直接告诉读者「别走错门」。",
+          "Structure 讲清 /plugins 与 /external_plugins 的分工；Installation 给一行安装命令；Contributing 分第三方（去官网管理）和 Anthropic 官方（在 /plugins 开发）两条路，并再次强调第三方 PR 没人监控。",
+          "Plugin Structure 给出标准目录树；Plugin names are immutable 讲透改名问题——这是插件体系里最容易踩的坑，README 给了 displayName 与 renames map 两种正规解法；Skill-bundle plugins 讲 strict:false 的特别声明方式，用于源仓库没有 plugin.json 的场景，还说明路径可跨子目录、注册为 plugin:skill。",
+          "整份 README 是「变更公告 + 目录说明 + 作者规范 + 坑位提示」的实用文档，对插件作者的价值远大于普通用户。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Anthropic 官方维护，插件质量与权威性有保障",
+          "插件结构规范、改名兼容、skill bundle 声明等规则写得清楚，作者友好",
+          "PR 自动检查机制保证官方插件质量",
+          "marketplace + Discover 安装路径简单",
+          "Apache-2.0 许可，渠道插件覆盖 Discord/iMessage/Telegram 等"
+        ],
+        "watch": [
+          "插件提交体系正在迁移，marketplace.json 缩减中，第三方作者需转向官网管理",
+          "第三方 PR 不被监控，在此提 PR 无效",
+          "插件名发布后不可变，改名需走 renames map，规则不熟容易踩坑",
+          "issues 1367 偏高，迁移期问题较多",
+          "提交主力是机器人，人工维护集中在少数 Anthropic 员工"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/anthropics/claude-plugins-official"],
+          ["插件文档", "https://code.claude.com/docs/en/plugins"],
+          ["插件提交管理", "https://claude.ai/directory/manage"],
+          ["README", "https://github.com/anthropics/claude-plugins-official/blob/main/README.md"],
+          ["参考插件", "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/example-plugin"],
+          ["贡献者", "https://github.com/anthropics/claude-plugins-official/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

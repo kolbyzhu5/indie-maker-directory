@@ -1,0 +1,157 @@
+{
+  "multica-ai/andrej-karpathy-skills": {
+    "asOf": "2026-12-11",
+    "verdict": "这是一个只有一份 CLAUDE.md 的极简项目：把 Andrej Karpathy 对 LLM 写代码常见坑的观察，浓缩成四条可直接塞进 agent 指令的原则——先想再写、简单优先、外科手术式改动、目标驱动执行。239,971 星、23,832 fork，是「一份规则文件」类项目里的顶流。它不卖工具、不搞框架，只做一件事：让 Claude Code/Cursor 少犯过度设计、乱改无关代码、闷头猜需求这类昂贵错误。代价是偏保守、无正式许可证、且作者强调琐碎任务不必照搬全套。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一份 CLAUDE.md，改善 Claude Code 的行为。README 定义——一个单一的 CLAUDE.md 文件，源自 Andrej Karpathy 对 LLM 编码陷阱的观察，用来改善 Claude Code 行为。没有工具、没有框架，就是一份写给 agent 的行为准则。",
+          "它针对的「问题」段在清洗后的 README 里标题下没有展开正文，但从四条原则能反推出它要治的病：LLM 会默默选一种解释就开干、会过度设计、会顺手改一堆无关代码、会把命令式任务做成半吊子。四条原则逐一对应。",
+          "① Think Before Coding（先想再写）：不要假设、不要藏起困惑、摆出权衡。明确说出假设；不确定就问而不是猜；有歧义时列出多种解释而不是默默选一个；有更简单方案就直说；困惑时停下来指名哪里不清并请求澄清。",
+          "② Simplicity First（简单优先）：只写解决问题的最少代码，不做投机性设计——不加没要求的功能、不为一次性代码做抽象、不加没要的「灵活性/可配置」、不给不可能的场景写错误处理；200 行能写成 50 行就重写。判据是「资深工程师会不会说这太复杂」。",
+          "③ Surgical Changes（外科手术式改动）：只碰必须碰的，只清理自己制造的烂摊子——不「改进」相邻代码/注释/格式、不重构没坏的东西、沿用现有风格即使你更喜欢别的、发现无关的死代码只提一句别删、只移除因自己改动而变得无用的 import/变量/函数。判据是「每一行改动都能直接追溯到用户请求」。",
+          "④ Goal-Driven Execution（目标驱动执行）：定义成功标准、循环到验证通过。把命令式任务转成可验证的目标；多步任务先给一个简短计划（每步 → verify 检查）；强的成功标准让 LLM 能独立循环，弱的（「让它能跑」）只能靠不断澄清。README 称这条是整套的核心洞见——把命令式指令转成带验证循环的声明式目标。",
+          "截至 2026-12-11，约 239,971 星、23,832 fork、140 个开放 issue，2026-01-27 创建、最近推送 2026-04-20（近两个月未更新）。仓库元数据主语言缺失（?）、许可证 no-license。贡献者 forrestchang（17）主导——README 的安装命令指向 forrestchang/andrej-karpathy-skills 原仓库，本仓库 multica-ai 是分发/镜像之一。目录极小：CLAUDE.md、CURSOR.md、EXAMPLES.md、README(.zh).md、skills/、.claude-plugin/、.cursor/。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "multica-ai/andrej-karpathy-skills"],
+          ["形态", "单文件 agent 行为准则（CLAUDE.md / Cursor rule）"],
+          ["主语言 / 许可证", "元数据缺失（?） / no-license"],
+          ["Stars / Forks", "239,971 / 23,832"],
+          ["开放 issues", "140"],
+          ["创建 / 最近推送", "2026-01-27 / 2026-04-20"],
+          ["定位", "源自 Karpathy 观察的四条 LLM 编码原则"],
+          ["四原则", "Think Before Coding / Simplicity First / Surgical Changes / Goal-Driven Execution"],
+          ["核心洞见", "把命令式指令转成带验证循环的声明式目标"],
+          ["适用 agent", "Claude Code（plugin / CLAUDE.md）、Cursor（.cursor rule）"],
+          ["安装", "Claude plugin marketplace + plugin install；或直接下载/追加 CLAUDE.md"],
+          ["配套文件", "CURSOR.md、EXAMPLES.md、README.zh.md、skills/"],
+          ["性格", "偏谨慎：减少昂贵错误，非-trivial 任务收益最大"],
+          ["来源说明", "README 安装链接指向 forrestchang 原仓库；本仓库为 multica-ai 分发"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "内容源自 Andrej Karpathy 对 LLM 编码陷阱的公开观察；仓库层面由 forrestchang 主导整理。贡献者数据依据仓库缓存，规模很小。",
+        "items": [
+          { "name": "Andrej Karpathy", "role": "思想来源", "note": "其对 LLM 编码常见陷阱的观察是这套准则的来源（非本仓库提交者）。", "url": "https://github.com/karpathy" },
+          { "name": "forrestchang", "role": "17 次提交 / 主要整理者", "note": "README 安装命令指向其原仓库 forrestchang/andrej-karpathy-skills。", "url": "https://github.com/forrestchang" },
+          { "name": "multica-ai", "role": "组织 / 分发方", "note": "本仓库所属组织，分发该技能包。", "url": "https://github.com/multica-ai" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "四条原则能干什么",
+        "items": [
+          { "title": "先想再写", "desc": "逼 agent 说出假设、列出歧义、该问就问，别闷头选一种解释开干。" },
+          { "title": "简单优先", "desc": "只写最少代码，砍掉没要的功能/抽象/可配置/防御式错误处理。" },
+          { "title": "外科手术式改动", "desc": "只碰必须碰的行，不顺手改相邻代码、不重构没坏的、不删无关死代码。" },
+          { "title": "目标驱动执行", "desc": "把任务写成「步骤→验证」清单，让 agent 自己循环到验证通过。" },
+          { "title": "可合并项目指令", "desc": "设计成能和你项目原有的 CLAUDE.md 合并，追加项目专属规则。" },
+          { "title": " Cursor 也能用", "desc": "仓库带 .cursor rule 与 CURSOR.md，同一套准则在 Cursor 里生效。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "两种路径：装 Claude Code plugin（跨项目可用），或直接把 CLAUDE.md 下载/追加到项目。Cursor 用仓库自带的 rule。",
+        "items": [
+          {
+            "title": "Claude Code plugin（推荐）",
+            "desc": "先在 Claude Code 里加 marketplace，再装 plugin，准则在所有项目可用。注意命令指向 forrestchang 原仓库。",
+            "code": "/plugin marketplace add forrestchang/andrej-karpathy-skills\n/plugin install andrej-karpathy-skills@karpathy-skills"
+          },
+          {
+            "title": "新项目：直接下载",
+            "desc": "把 CLAUDE.md 下载到项目根目录。",
+            "code": "curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md"
+          },
+          {
+            "title": "已有项目：追加",
+            "desc": "追加到现有 CLAUDE.md 末尾，避免覆盖你原有的项目指令。",
+            "code": "echo \"\" >> CLAUDE.md\ncurl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md"
+          },
+          {
+            "title": "Cursor",
+            "desc": "仓库含 .cursor/rules/karpathy-guidelines.mdc；详见 CURSOR.md 了解如何在其他项目启用及与 Claude Code 的关系。",
+            "code": "# 见 CURSOR.md"
+          },
+          {
+            "title": "加项目专属规则",
+            "desc": "在文件里补一段 Project-Specific Guidelines（如用 TS strict、API Endpoint 必须有测试、沿用现有错误处理）。",
+            "code": "## Project-Specific Guidelines\n- Use TypeScript strict mode\n- All API endpoints must have tests"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "几乎没有代码——这一仓库的价值全在几份 Markdown/规则文件。按缓存目录树拆解。",
+        "tree": [
+          "andrej-karpathy-skills/",
+          "├── CLAUDE.md              四条原则正文（核心文件）",
+          "├── CURSOR.md              Cursor rule 的使用说明",
+          "├── EXAMPLES.md            示例",
+          "├── README.md README.zh.md  英中文案",
+          "├── .cursor/               Cursor 项目规则（karpathy-guidelines.mdc）",
+          "├── .claude-plugin/        Claude plugin 清单",
+          "└── skills/                技能定义"
+        ],
+        "modules": [
+          ["CLAUDE.md", "四条原则的正文，项目的全部价值所在。"],
+          [".cursor/", "Karpathy guidelines 的 Cursor rule 版本。"],
+          [".claude-plugin/ skills/", "Claude plugin 分发形态与技能定义。"]
+        ],
+        "stack": ["Markdown", "Claude Code", "Cursor", "CLAUDE.md", "Cursor rules"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 短而直接：标题点明「Karpathy-Inspired Claude Code Guidelines」，一句话说清是「一份 CLAUDE.md、源自 Karpathy 的观察」。The Problems 段在清洗后的版本里标题下没有正文（可能是图片/折叠内容被清洗），The Solution 段直接给出「四条原则在一个文件里」。",
+          "The Four Principles in Detail 是全文主体，四条各占一节，每条都用「要治的病 + 具体做法 + 判据」的结构。比如 Simplicity First 给了一系列「No…」清单和一个可操作的测试（资深工程师会说太复杂吗）；Surgical Changes 的判据是「每一行改动都能追溯到用户请求」。这种「原则 + 判据」的写法让抽象准则变得可执行。",
+          "Install 段给三种路径：Claude Code plugin（推荐，跨项目）、新项目下载 CLAUDE.md、已有项目追加。值得注意——所有下载 URL 都指向 forrestchang/andrej-karpathy-skills，而不是当前仓库 multica-ai；这是分发镜像与原始来源的关系，使用者应留意来源。",
+          "Key Insight 段把 Goal-Driven Execution 单拎出来——把命令式指令转成带验证循环的声明式目标。How to Know It's Working 给四个可观察信号：diff 里无关改动变少、因过度设计的重写变少、澄清问题出现在实现前而非出错后、PR 干净无 drive-by 重构。",
+          "Tradeoff Note 很实在：这套准则偏谨慎而非求快，琐碎任务（拼写错误、明显一行改动）用判断力即可，不必全套照搬；目标是减少非平凡任务上的昂贵错误，而不是拖慢简单任务。Customization 段鼓励和项目专属指令合并。整份 README 是「极简、可执行、讲分寸」的典范——和它倡导的 Simplicity First 气质一致。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "极简：一份文件，装了就生效，无工具/框架负担",
+          "四条原则直击 LLM 编码的常见昂贵错误（闷头猜、过度设计、乱改无关代码、无验证）",
+          "每条原则都带可执行判据，不是空泛口号",
+          "可与项目原有 CLAUDE.md 合并，追加专属规则",
+          "Claude Code + Cursor 双支持",
+          "自己讲清了分寸：琐碎任务不必照搬全套"
+        ],
+        "watch": [
+          "无正式许可证（no-license），且元数据主语言缺失，商用/再分发前需确认权利",
+          "内容源自 Karpathy 观察，非本仓库原创；安装链接指向 forrestchang 原仓库，注意来源",
+          "偏保守，可能让追求速度的团队觉得束手束脚",
+          "近两个月未更新（最近推送 2026-04-20），时效性需留意",
+          "效果依赖 agent 是否真的遵守指令，纯粹靠文本约束没有强制力",
+          "The Problems 段正文在缓存中为空（疑为图片/折叠内容），问题清单需回原文核对"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/multica-ai/andrej-karpathy-skills"],
+          ["原仓库（安装来源）", "https://github.com/forrestchang/andrej-karpathy-skills"],
+          ["中文 README", "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/README.zh.md"],
+          ["示例", "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/EXAMPLES.md"]
+        ]
+      }
+    ]
+  }
+}

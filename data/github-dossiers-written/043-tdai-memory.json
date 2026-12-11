@@ -1,0 +1,149 @@
+{
+  "TencentCloud/TencentDB-Agent-Memory": {
+    "asOf": "2026-12-11",
+    "verdict": "腾讯云出的「团队级 AI agent 记忆中枢」：把对话、文档、代码变成四类可复用记忆资产（Chat Memory、Skill、LLM-Wiki、Code-Graph），经过治理、共享、装配到不同 agent 和框架上。核心是一条 L0 原始对话→L1 原子记忆→L2 场景块→L3 用户画像的 LLM 提取管线。3.1 万星，TypeScript。两种部署形态：Standalone（SQLite 零依赖）和 Service（TCVDB+COS+Redis 多副本）。贡献者提交数偏低（最高 24 次），是文档型开源仓库。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：团队级 AI agent 记忆中枢——把对话、文档、代码转成四类可复用记忆资产（Chat Memory、Skill、LLM-Wiki、Code-Graph），让它们被治理、共享、装配到各种 agent 和框架。",
+          "核心是那条分层记忆管线，README 用一行讲清：L0 对话原始记录（Conversation）→自动写入→L1 原子化结构记忆（Atomic Memory，LLM 提取+去重）→L2 场景块（Scene Blocks，LLM 场景抽取）→L3 用户画像（Persona，LLM 人格合成）。每一层都是上一层经 LLM 加工的结果，越往上越抽象、越接近「这个人是谁」。",
+          "两种部署形态共享同一个 Gateway 二进制和同一套 v1/v2 HTTP API，只靠 TDAI_DEPLOY_MODE 环境变量切换。Standalone 模式零外部依赖、数据全本地（SQLite 存向量+记录、本地文件系统存 L2/L3 文档、进程内 Map/Timer 管状态），适合本地开发、单 agent sidecar、Docker 一体化。Service 模式用外部存储（TCVDB 向量库+COS 对象存储+Redis 分布式锁和任务队列），支持多副本水平扩展，适合 K8s、多租户 SaaS、多 agent 共享记忆。生产推荐用 Shark 配置服务动态下发 per-instance 的 VDB/COS 凭证。",
+          "集成上以 Hermes agent 插件为主。v1 插件 memory_tencentdb 自管理——自动启动并管理 Gateway 子进程、健康检查看门狗（10s）、自动恢复、熔断保护；v2 插件 memory_tencentdb_v2 连外部 Gateway——基于 tdaimemory Python SDK、Bearer Token 认证、多租户隔离、熔断器（5 次失败→60s 冷却）。配合 v2 API 的 x-tdai-service-id 实现多 agent 数据隔离。",
+          "工程上很务实：随手就能用 DeepSeek 配起来（TDAI_LLM_API_KEY/BASE_URL/MODEL），配了 hybrid 检索（embedding+BM25）、每 N 轮对话触发提取、L1/L2/L3 各自定时器。提供两份 E2E 脚本基于真实 Hermes API + 真实 LLM + 真实 Gateway 跑通全链路，service E2E 甚至起两个 Gateway 共享 TCVDB、在一个写 marker 另一个能搜到，来证明多副本一致性。README 也坦诚：仓库当前没提交可直接应用的 K8s manifests，只给 Deployment/ConfigMap/Secret 模板。",
+          "归属腾讯云，主页 tencentdb-agent-memory.com。贡献者提交数普遍很低（最高 Yuntong8888 24 次），加上大量中文部署文档，看起来更像「先把能力和文档开源、社区再跟进」的项目。3.1 万星、842 issues。许可证标注 NOASSERTION，商用前要核对。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "TencentCloud/TencentDB-Agent-Memory（NOASSERTION）"],
+          ["形态", "团队级 AI agent 记忆中枢 / Gateway 服务"],
+          ["主语言 / 协议", "TypeScript / NOASSERTION"],
+          ["Stars / Forks", "31,453 / 3,091"],
+          ["开放 issues", "842"],
+          ["创建 / 最近推送", "2026-04-07 / 2026-12-11"],
+          ["厂商 / 主页", "腾讯云 / tencentdb-agent-memory.com"],
+          ["记忆管线", "L0 对话 → L1 原子记忆 → L2 场景块 → L3 用户画像"],
+          ["四类资产", "Chat Memory · Skill · LLM-Wiki · Code-Graph"],
+          ["Standalone", "SQLite + 本地 FS，零外部依赖，端口 8420"],
+          ["Service", "TCVDB + COS + Redis，多副本，端口 3100"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "腾讯云团队项目，但贡献者提交数普遍偏低——最高 Yuntong8888 只有 24 次，其余个位数。这在文档密集、把服务化能力开源的仓库里常见，说明重心在架构设计和文档，而非高频代码迭代。",
+        "items": [
+          { "name": "Yuntong8888", "role": "最高贡献 · 24 次提交", "note": "", "url": "https://github.com/Yuntong8888" },
+          { "name": "Maxwell-Code07", "role": "4 次提交", "note": "", "url": "https://github.com/Maxwell-Code07" },
+          { "name": "LeonSGP43", "role": "3 次提交", "note": "", "url": "https://github.com/LeonSGP43" },
+          { "name": "nicwn", "role": "3 次提交", "note": "", "url": "https://github.com/nicwn" },
+          { "name": "Xuruida", "role": "3 次提交", "note": "", "url": "https://github.com/Xuruida" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "分层记忆提取", "desc": "L0 对话经 LLM 提取去重成 L1 原子记忆、抽成 L2 场景块、合成 L3 用户画像。" },
+          { "title": "混合检索", "desc": "embedding + BM25 hybrid，带阈值和最大结果数，跨会话召回。" },
+          { "title": "单机体检", "desc": "Standalone 模式零依赖，SQLite+本地 FS，一个 sidecar 就能给单 agent 加长期记忆。" },
+          { "title": "多租户共享", "desc": "Service 模式 x-tdai-service-id 隔离，多 agent 共享一个 Gateway，Redis 分布式状态。" },
+          { "title": "Hermes 插件", "desc": "v1 自管理子进程 + 看门狗；v2 连外部 Gateway，Bearer Token + 熔断。" },
+          { "title": "四类记忆资产", "desc": "Chat Memory、Skill、LLM-Wiki、Code-Graph，可治理、共享、装配到不同框架。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Standalone 三步：进 MemoryCore 装依赖、配 LLM 环境变量、启动 Gateway（默认 127.0.0.1:8420）。或者直接 Docker 跑 all-in-one。",
+        "items": [
+          {
+            "title": "配 LLM", "desc": "设 API key/base url/model（默认示例用 DeepSeek）。",
+            "code": "export TDAI_LLM_API_KEY=\"sk-xxx\"\nexport TDAI_LLM_BASE_URL=\"https://api.deepseek.com/v1\"\nexport TDAI_LLM_MODEL=\"deepseek-chat\""
+          },
+          {
+            "title": "启动 Gateway", "desc": "在 MemoryCore 里启动，默认监听 8420，数据在 ~/.memory-tencentdb/。",
+            "code": "npx tsx src/gateway/server.ts\n# http://127.0.0.1:8420"
+          },
+          {
+            "title": "Docker 一体机", "desc": "一行 docker run 起 Hermes + Gateway，数据挂卷。",
+            "code": "docker run -d -e MODEL_API_KEY=\"sk-xxx\" -p 8420:8420 \\\n  -v hermes-data:/home/agentuser agentmemory/hermes-memory:latest"
+          },
+          {
+            "title": "切 Service 模式", "desc": "设 TDAI_DEPLOY_MODE=service，配 VDB/COS/Redis（或 Shark），支持多副本。",
+            "code": "export TDAI_DEPLOY_MODE=service\nexport STATE_BACKEND=redis\nexport VDB_ENDPOINT=\"http://vdb:8100\""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按能力和部署分目录：MemoryCore 是核心 Gateway 与记忆管线，MemoryKnowledge/MemoryPanel/MemoryProxy 是知识/面板/代理，adapters/agents/sdk 是集成层，deploy 部署，中英双语文档齐全。",
+        "tree": [
+          "TencentDB-Agent-Memory/",
+          "├── MemoryCore/          核心：Gateway server、L0-L3 管线、Hermes 插件",
+          "├── MemoryKnowledge/ / MemoryPanel/ / MemoryProxy/  知识/面板/代理",
+          "├── adapters/ / agents/ / sdk/  集成层与 Python SDK（tdaimemory）",
+          "├── deploy/              部署配置",
+          "├── scripts/             辅助脚本",
+          "├── assets/              图片资源",
+          "├── README.md / README_CN.md / INSTALL*.md / ROADMAP*.md",
+          "├── README.deployment.md / README.docker.md",
+          "└── LICENSE / CHANGELOG.md / CONTRIBUTING*.md"
+        ],
+        "modules": [
+          ["MemoryCore/src/gateway/", "Gateway 服务：v1/v2 HTTP API、记忆管线、存储后端。"],
+          ["MemoryCore/hermes-plugin/", "v1 自管理 + v2 外部 Gateway 两种 Hermes 插件。"],
+          ["MemoryCore/__tests__/e2e/", "Standalone 与 Service 两份真实链路 E2E。"],
+          ["sdk/", "tdaimemory Python SDK（httpx），v2 插件用。"],
+          ["adapters/", "不同 agent 框架的适配层。"]
+        ],
+        "stack": ["TypeScript", "NOASSERTION", "SQLite/TCVDB", "COS", "Redis", "BM25 + Embedding"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是「部署与集成指南（开源单机/云服务化）」，直接用一行 ASCII 图讲清 L0→L1→L2→L3 记忆管线，并说明两种形态共享 Gateway 二进制和 v1/v2 API、靠 TDAI_DEPLOY_MODE 切换。这种「先讲架构再讲用法」的写法，对基础设施类项目很合适。",
+          "快速开始三步（进 MemoryCore 装依赖、配 LLM、启动 Gateway），然后是环境变量配置、YAML 配置文件搜索顺序、memory 配置（capture/recall/embedding/bm25/pipeline 各项都有合理默认值）。Docker 部署给纯 Gateway 命令和数据目录结构（vectors.db、conversations/、records/、sceneblocks/、persona.md、checkpoint.json 一目了然）。",
+          "Service 模式段列出关键环境变量（STATE_BACKEND、REDIS_*、VDB_*、COS_*、SHARK_BASE_URL 等）和 YAML 示例，还画了多副本架构图（多个 Hermes→Gateway N 副本→TCVDB，Scanner Worker→COS，Redis 管状态）。Hermes 插件配置分 v1/v2 讲清选择建议，API 概览分 v1/v2。",
+          "最有参考价值的是 E2E 段：两份脚本基于真实 Hermes API + 真实 LLM + 真实 Gateway，service E2E 起两个 Gateway 共享 TCVDB、在 GW1 写 marker、GW2 能搜到，用这种方式证明多副本一致性。README 也坦诚「当前未提交可直接应用的 K8s manifests，只给模板」。整体是一份面向工程落地、边界清晰的技术文档，中英双语，适合有运维能力的团队。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "L0-L3 分层记忆管线设计清晰，把对话沉淀成可用画像",
+          "Standalone 零依赖上手快，Service 支持多副本多租户，弹性好",
+          "v1/v2 双插件 + x-tdai-service-id 隔离，集成 Hermes 生态顺畅",
+          "真实 E2E 覆盖两种形态，service E2E 验证多副本一致性，工程质量扎实",
+          "腾讯云背书，中英双语，生产级部署考虑（Shark 动态凭证、熔断、看门狗）"
+        ],
+        "watch": [
+          "许可证 NOASSERTION，商用前必须核对 LICENSE",
+          "贡献者提交数低，社区活跃度和长期维护待观察",
+          "概念和配置项较多（四种部署组合、Shark/TCVDB/COS/Redis），运维门槛高",
+          "K8s manifests 未直接提供，要自己按模板搭",
+          "记忆内容涉及用户隐私，L3 画像的合规与授权要自己把关"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/TencentCloud/TencentDB-Agent-Memory"],
+          ["产品主页", "https://tencentdb-agent-memory.com/"],
+          ["README 中文", "https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/main/README_CN.md"],
+          ["安装指南", "https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/main/INSTALL.md"],
+          ["部署说明", "https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/main/README.deployment.md"],
+          ["贡献者", "https://github.com/TencentCloud/TencentDB-Agent-Memory/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

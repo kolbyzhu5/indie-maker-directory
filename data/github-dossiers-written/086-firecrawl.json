@@ -1,0 +1,183 @@
+{
+  "firecrawl/firecrawl": {
+    "asOf": "2026-12-11",
+    "verdict": "Firecrawl 是给 AI agent 用的网页知识基础设施：search、scrape、interact、agent、crawl、map、batch scrape，把网页变成干净 Markdown 或结构化数据，让 agent 少烧 token。219,143 星、AGPL-3.0、TypeScript、920 issues。它现在有三种形态：Firecrawl Local（本机一个二进制 + MCP + localhost API）、Cloud（托管规模化，带 search/Alexandria/Interact/Agent）、Self-hosted（从 apps/api 自建 server）。最有战略意味的是 Alexandria：agent 直接调用公司 filing、法院判决、论文等数据源，从源头拿答案并按使用付费。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：让 AI agent 能搜网页、读网页、操作网页，并把结果变成适合 LLM 的干净数据。README 的定位是 Knowledge infrastructure to make your agents smarter，一边连接真实 web，一边连接 Alexandria——他们的「everything else」数据 provider 库。",
+          "它把能力分成四类：Search 在全网找信息并返回全文；Scrape 从任意页面拿干净 Markdown、结构化 JSON、截图；Interact 在 scrape 后的页面上点击、导航、操作；Agent 给定目标后自主搜索、导航和取数，不需要用户给 URL。还有 Crawl 抓整站、Map 发现站点 URL、Batch Scrape 批量抓取。",
+          "产品有三种使用方式。Firecrawl Local：本机一个二进制，输出干净 Markdown，自带 MCP server 和 localhost API。Firecrawl Cloud：Local 的全部能力规模化托管，无需自己管浏览器和机器，并增加 search 与 Alexandria。Self-hosting：用 apps/api 把完整 server 部署到自己的基础设施。README 说这个 repo 同时存放 Local、self-hosted server 和通用 SDK 代码。",
+          "Cloud 的差异化是「真实 web + 源头数据」。真实 web 侧处理 JavaScript-heavy 页面和动态 app；输出侧提供 clean Markdown 或 structured data，附截图等格式，减少 agent token 消耗。Alexandria 侧让 agent 调用公司申报、法院意见、论文、航班状态等数据 provider，答案带来源，provider 被使用时获得收入，并使用用户已有的 Firecrawl 账号、key 和 credits。",
+          "Firecrawl Keyless 每月给 1,000 free credits，不需要 API key 或注册，覆盖 MCP、CLI 和 API。要长期用则去 firecrawl.dev 注册 key，在 playground 试。这个 keyless 策略明显是为了降低 agent 首次接入门槛。",
+          "API 设计非常统一。Search 示例 app.search('firecrawl', limit=5) 返回 url/title/markdown；Scrape 用 /v2/scrape；Interact 先用 scrape 得到 scrapeId，再用 /v2/scrape/SCRAPEID/interact 提交 prompt；Agent 用 /v2/agent 提交自然语言目标，并可传 Pydantic schema 获取结构化结果；Crawl 返回 job ID，SDK 会轮询；Map 按相关性返回 URL；Batch Scrape 批量抓。",
+          "Agent 接入也简单。CLI：npx -y firecrawl-cli@latest init --all --browser，支持 Claude Code、Antigravity、OpenCode 等，安装后重启 agent。MCP 配置用 npx -y firecrawl-mcp，env 里放 FIRECRAWL_API_KEY。甚至 AI agent 可以通过 curl 获取 onboarding skill 自行注册用户和拿 key。",
+          "截至 2026-12-11，仓库 219,143 stars、11,552 forks、920 issues，创建于 2024-04-15，最近推送 2026-12-10。贡献榜 nickscamara 1,914、mogery 1,887、rafaelsideguide 597、abimaelmartell 416，另有 firecrawl-spring bot 与 devin-ai-integration bot。许可证 AGPL-3.0，看到 21.9 万星也要记住：商业闭源集成必须评估 AGPL 义务或购买商业授权。",
+          "判断：Firecrawl 的价值不只是 scrape，而是把 web 与结构化数据源统一成 agent 可用的「知识调用层」。如果 agent 的真实瓶颈是拿不到干净、可追溯的数据，它就是强候选。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "firecrawl/firecrawl（AGPL-3.0）"],
+          ["形态", "AI agent 网页抓取、搜索与知识基础设施"],
+          ["主语言 / 许可证", "TypeScript / AGPL-3.0"],
+          ["Stars / Forks", "219,143 / 11,552"],
+          ["开放 issues", "920"],
+          ["创建 / 最近推送", "2024-04-15 / 2026-12-10"],
+          ["官网", "https://firecrawl.dev"],
+          ["三种形态", "Firecrawl Local、Firecrawl Cloud、Self-hosted server"],
+          ["核心能力", "Search、Scrape、Interact、Agent、Crawl、Map、Batch Scrape"],
+          ["输出", "Clean Markdown、structured JSON、screenshots、sources"],
+          ["Alexandria", "Cloud 数据 provider 市场：公司申报、法院记录、论文、实时状态等"],
+          ["免费额度", "Firecrawl Keyless 每月 1,000 credits，无需 key 或注册"],
+          ["接入方式", "CLI、MCP、Python/Node SDK、REST API"],
+          ["自托管", "apps/api + docker-compose.yaml + SELF_HOST.md"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Firecrawl 是高速增长的基础设施项目，贡献集中在 nickscamara 与 mogery 两位主力，bot 参与明显。21.9 万星但 920 issues，说明需求膨胀很快，工程债和兼容性压力不小。",
+        "items": [
+          { "name": "firecrawl", "role": "官方组织", "note": "Firecrawl 官方组织账号。", "url": "https://github.com/firecrawl" },
+          { "name": "nickscamara", "role": "1,914 次提交", "note": "最高频贡献者，核心工程主力。", "url": "https://github.com/nickscamara" },
+          { "name": "mogery", "role": "1,887 次提交", "note": "核心贡献者，提交量与第一名接近。", "url": "https://github.com/mogery" },
+          { "name": "rafaelsideguide", "role": "597 次提交", "note": "主要贡献者。", "url": "https://github.com/rafaelsideguide" },
+          { "name": "abimaelmartell", "role": "416 次提交", "note": "主要贡献者。", "url": "https://github.com/abimaelmartell" },
+          { "name": "developersdigest", "role": "264 次提交", "note": "活跃贡献者。", "url": "https://github.com/developersdigest" },
+          { "name": "firecrawl-spring[bot]", "role": "234 次提交", "note": "自动化 bot。", "url": "https://github.com/firecrawl" },
+          { "name": "devin-ai-integration[bot]", "role": "142 次提交", "note": "AI 集成 bot，说明开发流程中大量 agent 参与。", "url": "https://github.com/devin-ai" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "网页搜索增强", "desc": "Search 返回全文 Markdown，不只是标题和摘要，直接喂给 agent。" },
+          { "title": "页面抓取", "desc": "Scrape 从 JS-heavy 页面提取干净 Markdown、结构化 JSON 和截图。" },
+          { "title": "页面交互", "desc": "用 scrapeId 在页面上点击、搜索、导航，并拿到 liveViewUrl。" },
+          { "title": "自主数据采集", "desc": "Agent 模式只需给目标描述，自主找 URL、搜索、导航和取数。" },
+          { "title": "整站爬取", "desc": "Crawl 抓整个网站，返回 job ID，SDK 自动轮询完成。" },
+          { "title": "站点 URL 发现", "desc": "Map 快速列出网站 URL，并按搜索词相关性排序。" },
+          { "title": "批量抓取", "desc": "Batch Scrape 一次处理多个 URL，适合数据集构建。" },
+          { "title": "源头数据调用", "desc": "Alexandria 让 agent 调公司 filing、法院记录、论文等 provider，并显示来源。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是 keyless CLI 或 npx 一把跑；长期用配 API key / MCP；要数据主权就 self-host。",
+        "items": [
+          {
+            "title": "Keyless CLI 试跑", "desc": "无需 key 或注册，每月 1,000 credits。",
+            "code": "npx -y firecrawl-cli@latest scrape https://firecrawl.dev"
+          },
+          {
+            "title": "安装到 AI agent", "desc": "CLI 一键把 Cloud 工具装给 Claude Code、Antigravity、OpenCode 等，装后重启 agent。",
+            "code": "npx -y firecrawl-cli@latest init --all --browser"
+          },
+          {
+            "title": "配置 MCP", "desc": "任何 MCP client 用以下命令启动 firecrawl-mcp，并传 API key。",
+            "code": "{\n  \"mcpServers\": {\n    \"firecrawl-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"firecrawl-mcp\"],\n      \"env\": { \"FIRECRAWL_API_KEY\": \"fc-...\" }\n    }\n  }\n}"
+          },
+          {
+            "title": "REST Search / Scrape", "desc": "用 /v2/search 搜索并返回全文，用 /v2/scrape 抓单页。",
+            "code": "curl -X POST 'https://api.firecrawl.dev/v2/search' \\\n  -H 'Authorization: Bearer fc-...' \\\n  -H 'Content-Type: application/json' \\\n  -d '{ \"query\": \"firecrawl\", \"limit\": 5 }'"
+          },
+          {
+            "title": "Interact", "desc": "先 scrape 拿 scrapeId，再对页面发 prompt 操作。",
+            "code": "curl -X POST 'https://api.firecrawl.dev/v2/scrape/SCRAPEID/interact' \\\n  -H 'Authorization: Bearer fc-...' \\\n  -H 'Content-Type: application/json' \\\n  -d '{ \"prompt\": \"Search for mechanical keyboard\" }'"
+          },
+          {
+            "title": "Agent 自主取数", "desc": "用自然语言描述目标，可选 schema 拿结构化结果。",
+            "code": "curl -X POST 'https://api.firecrawl.dev/v2/agent' \\\n  -H 'Authorization: Bearer fc-...' \\\n  -H 'Content-Type: application/json' \\\n  -d '{ \"prompt\": \"Find the pricing plans for Notion\" }'"
+          },
+          {
+            "title": "Self-host", "desc": "从 apps/api 与 docker-compose.yaml 部署完整 server；详见 SELF_HOST.md。",
+            "code": "# 关键文件\napps/api/\ndocker-compose.yaml\nSELF_HOST.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库把核心 server、CLI、skills、workflows、examples 和 self-host 配置放在同一 monorepo。对 AI agent 的友好接入是它的一等公民，所以 skills 与 CLI 目录很显眼。",
+        "tree": [
+          "firecrawl/",
+          "├── apps/                        Firecrawl server / API 应用",
+          "├── firecrawl-cli/               CLI 实现",
+          "├── firecrawl-cli-skills/        CLI 相关 agent skills",
+          "├── firecrawl-skills/            通用 Firecrawl skills",
+          "├── firecrawl-workflows/         可复用工作流",
+          "├── skills/                      仓库级 skills",
+          "├── examples/                    SDK、搜索、抓取、Agent 示例",
+          "├── docker-compose.yaml          self-host 编排",
+          "├── SELF_HOST.md                 自托管文档",
+          "├── img/                         文档图片",
+          "├── .github/                     CI 与模板",
+          "├── AGENTS.md / CLAUDE.md        agent 协作规则",
+          "└── README.md / CONTRIBUTING.md / LICENSE（AGPL-3.0）"
+        ],
+        "modules": [
+          ["apps/", "核心 API server 与云端能力实现，self-host 也从这里部署。"],
+          ["firecrawl-cli/", "给 agent 和人类用的命令行入口，支持 init、scrape、search、interact 等。"],
+          ["firecrawl-cli-skills/ 与 firecrawl-skills/", "让 coding agent 学会何时以及怎样调用 Firecrawl。"],
+          ["firecrawl-workflows/", "把 scrape/search/agent 等能力组合成可复用工作流。"],
+          ["examples/", "Python、Node、cURL、CLI 示例，README 中大量例子来自这里。"],
+          ["docker-compose.yaml / SELF_HOST.md", "自建完整 Firecrawl server 的入口。"],
+          ["AGENTS.md / CLAUDE.md", "仓库内 agent 工作规则，说明项目自身大量使用 AI 协作。"],
+          ["LICENSE", "AGPL-3.0；商业闭源集成需评估义务或购买授权。"]
+        ],
+        "stack": ["TypeScript", "Node.js", "Python SDK", "REST API", "MCP", "CLI", "Headless browser", "Markdown extraction", "Structured extraction", "AGPL-3.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头把定位从「scraper」抬高到 Knowledge infrastructure：一边连 web，一边连 Alexandria。它说在 web 上 agent 可以 search、read any page、act on it；在 Alexandria 里可以调用公司 filing、court records、research papers 等 provider。一个 key，在 agent 已有工具里工作。",
+          "三种使用方式紧随其后：Local、Cloud、Self-hosting。这个分层很实用，因为它让用户先按数据主权和运维能力选型，而不是直接被 Cloud 带走。Local 的卖点是一个二进制、干净 Markdown、MCP server、localhost API；Cloud 的卖点是规模化和 Alexandria；Self-host 的卖点是完整 server 自建。",
+          "Cloud 段把差异化讲清：处理 JS-heavy 页面、为实时 AI agent 设计、输出 Markdown/结构化数据/截图减少 token。Keyless 1,000 credits 是增长钩子。",
+          "能力示例按 Search、Scrape、Interact、Agent、Crawl、Map、Batch Scrape 分节，每节都给 Python、Node、cURL 和 CLI 多种写法。Interact 的 scrapeId 流程和 Agent 的 schema 示例尤其有价值，说明项目不只是「抓文本」，而是面向 agent 的可操作数据层。",
+          "Alexandria 段解释 provider 经济：agent 发现数据工具、检查输入和价格、运行工具；discovery 免费，运行按 credits 计费；provider 被使用时获得收入。这个设计把网页抓取扩展为数据市场。",
+          "Connect your AI agent 与 SDK 段展示 CLI、MCP、onboarding skill 和多语言 SDK。整体 README 是产品型文档：定位、形态、能力、示例、接入、SDK 一应俱全。缺点是 21.9 万星项目仍 920 issues，README 对 self-host 的复杂度和 AGPL 商业边界着墨不够。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "能力覆盖 search/scrape/interact/agent/crawl/map/batch，几乎包含 agent 上网的全部动作",
+          "输出为 Markdown 与结构化数据，直接降低 LLM token 成本",
+          "Local、Cloud、Self-host 三种形态，适配从本机试验到企业级部署",
+          "CLI、MCP、SDK、REST 全接入，Claude Code/Cursor 等 agent 可快速接上",
+          "Keyless 每月 1,000 credits，试用门槛极低",
+          "Alexandria 把源数据 provider 纳入同一 key 和 credit 体系，来源可追溯"
+        ],
+        "watch": [
+          "AGPL-3.0 是硬约束，商业闭源服务或二次分发要评估授权",
+          "920 issues 说明规模扩张快、问题面广",
+          "Cloud 的 credits、价格与 Keyless 额度会决定真实成本，别只看免费额度",
+          "网页抓取面临目标站点反爬、结构变化和合规风险，需自行控制用途",
+          "Interact 和 Agent 涉及自动操作页面，权限与误操作边界要设计好",
+          "Self-host 需要浏览器、队列、API、存储等运维能力，不等于本地 CLI 体验"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/firecrawl/firecrawl"],
+          ["README", "https://github.com/firecrawl/firecrawl/blob/main/README.md"],
+          ["官网", "https://firecrawl.dev"],
+          ["Self-host 文档", "https://github.com/firecrawl/firecrawl/blob/main/SELF_HOST.md"],
+          ["Alexandria", "https://alexandria.firecrawl.dev"],
+          ["Agent onboarding skill", "https://firecrawl.dev/agent-onboarding/SKILL.md"]
+        ]
+      }
+    ]
+  }
+}

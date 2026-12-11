@@ -1,0 +1,156 @@
+{
+  "mattpocock/skills": {
+    "asOf": "2026-12-11",
+    "verdict": "mattpocock/skills 是「给真工程师用的 agent skills」——作者 Matt Pocock 把自己 .agents 目录里天天用的技能开出来，明确对立于 vibe coding 和 GSD/BMAD/Spec-Kit 那种「替你掌管流程、夺走控制、出错难查」的框架。技能小、可改、可组合、跨模型通用，围绕四个真实失败模式设计：agent 没听懂、太啰嗦、代码跑不起来、越写越烂。Shell、MIT、34.4 万星（全站最高量级之一）、2.9 万 fork，2026-02 建仓——它把「软件工程基本功」重新打包成了 agent 时代的可复用实践。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：作者日常做真工程时用的 agent skills 合集，直接从他的 .agents 目录搬出来。README 开宗明义——「Skills For Real Engineers」，对立面是 vibe coding；也点名 GSD、BMAD、Spec-Kit 这类「own the process」的框架，认为它们夺走你的控制、让流程里的 bug 难查。这里的技能刻意做得小、好改、可组合，配任何模型都能用，基于几十年工程经验，鼓励你改造成自己的。",
+          "整套技能是针对四个真实失败模式设计的。#1 agent 没做你想要的（misalignment）——解法是「拷问式对话」/grill-me、/grill-with-docs，让 agent 详细追问你要做什么，动手前先对齐。#2 agent 太啰嗦——解法是「共同语言」：用 GLOSSARY.md 记录项目术语，把 20 个词压成 1 个（README 举例：从一长句描述压成「materialization cascade」），这个技巧被内建进 /grill-with-docs。",
+          "#3 代码跑不起来——解法是反馈回路：静态类型、浏览器访问、自动化测试，其中 /tdd 强制 red-green-refactor（先写失败测试再修），/diagnosing-bugs 把调试变成分阶段 gated  discipline。#4 写成一团泥——解法是「重新在乎代码设计」：/to-spec 动手前先盘问要改哪些模块，/improve-codebase-architecture 扫描代码库找出「加深模块」的机会（作者强调它是 survey 不是 rescue）。",
+          "技能按「谁能调用」分成两类：user-invoked（你输入才触发，如 /grill-me，负责编排）和 model-invoked（你或 agent 在合适时自动调用，承载可复用 discipline）。规则是 user-invoked 可以调 model-invoked，但不能调另一个 user-invoked。Engineering 类有 ask-matt、grill-with-docs、triage、implement、implement-spec、wayfinder、retro、code-review、tdd、diagnosing-bugs 等；Productivity 类有 grill-me、handoff、teach、to-questionnaire、wait-what 等。",
+          "截至 2026-12-11，约 344,596 星、29,282 fork、235 个开放 issue，2026-02-03 创建、最近推送 2026-12-10。主语言 Shell，MIT。贡献者 mattpocock（547）绝对主导，claude、github-actions[bot] 等自动化账号在列。作者有 6 万订阅者newsletter，这是他「把工程经验开源」的代表作。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "mattpocock/skills"],
+          ["形态", "Agent skills 集合（可复用工程实践提示包）"],
+          ["主语言 / 许可证", "Shell / MIT"],
+          ["Stars / Forks", "344,596 / 29,282"],
+          ["开放 issues", "235"],
+          ["创建 / 最近推送", "2026-02-03 / 2026-12-10"],
+          ["定位", "Skills for Real Engineers——反 vibe coding 的工程基本功"],
+          ["设计哲学", "小、可改、可组合、跨模型，给能力而非夺控制"],
+          ["四大失败模式", "没听懂 / 太啰嗦 / 代码跑不起来 / 写成一团泥"],
+          ["王牌技能", "/grill-me、/grill-with-docs（拷问对齐）、/tdd、/improve-codebase-architecture"],
+          ["技能分类", "user-invoked（编排）与 model-invoked（discipline）"],
+          ["安装方式", "plugin（自更新）或 skills.sh（可编辑、手动更新），二选一"],
+          ["支持 agent", "Claude Code / Codex / GitHub Copilot / Gemini CLI / Cursor / OpenCode / Devin / Windsurf / Amp / Pi"],
+          ["初始化", "每个 repo 跑一次 /setup-matt-pocock-skills"],
+          ["官网", "aihero.dev/skills"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 Matt Pocock 主导，是 TypeScript 教育领域知名作者（总型 TypeScript），技能来自其真实工程经验。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "mattpocock", "role": "547 次提交 / 作者", "note": "项目作者，技能的设计者与主要维护者。", "url": "https://github.com/mattpocock" },
+          { "name": "claude", "role": "15 次提交 / 自动化", "note": "AI 辅助提交账号。", "url": "https://github.com/mattpocock/skills" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "拷问对齐", "desc": "/grill-me、/grill-with-docs 让 agent 把设计树的每个分支问透，动手前先真正对齐。" },
+          { "title": "建共同语言", "desc": "GLOSSARY.md 把项目黑话写清，agent 用你的术语沟通，一处定义长期受益。" },
+          { "title": "TDD 反馈回路", "desc": "/tdd 强制 red-green-refactor，一次一个垂直切片，给 agent 稳定的反馈。" },
+          { "title": "诊断疑难 bug", "desc": "/diagnosing-bugs 把调试变成「复现→最小化→假设→插桩→修→回归」的纪律循环。" },
+          { "title": "对抗代码熵", "desc": "/improve-codebase-architecture 扫描加深机会，输出可视化 HTML 报告，挑一个来改。" },
+          { "title": "规格与票据", "desc": "to-spec / to-tickets / implement-spec 把对话变成 spec、拆成带依赖的票据、按任务图并行实现。" },
+          { "title": "代码审查", "desc": "/code-review 从标准与规格两轴并行审查 diff，互不污染。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "30 秒装好：选一种安装方式（plugin 或可编辑文件，二选一），每个 repo 跑一次 setup，然后输入斜杠命令。",
+        "items": [
+          {
+            "title": "选一种安装方式",
+            "desc": "plugin 会自动更新；skills.sh 把可编辑文件拷进项目、手动更新。别两种都装，否则每个技能重复一遍。",
+            "code": "# Claude Code（plugin，自更新）\nclaude plugin install mattpocock-skills@claude-plugins-official\n# 或任意 agent（可编辑文件）\nnpx skills@latest add mattpocock/skills -a <agent>"
+          },
+          {
+            "title": "其他 agent 的安装",
+            "desc": "Codex / Copilot / Gemini CLI 各有 plugin 命令；安装时把 setup-matt-pocock-skills 一并选上。",
+            "code": "codex plugin marketplace add mattpocock/skills\ncodex plugin add mattpocock-skills@mattpocock\n# Gemini（手动更新）\ngemini skills install https://github.com/mattpocock/skills.git --path skills/engineering"
+          },
+          {
+            "title": "每个 repo 初始化一次",
+            "desc": "运行 setup，选 issue tracker（GitHub/GitLab/本地文件等）、triage 标签、文档存放位置。",
+            "code": "/setup-matt-pocock-skills"
+          },
+          {
+            "title": "开干", "desc": "想对齐就 /grill-me，想做功能就 /implement 或 /tdd，想治代码烂就 /improve-codebase-architecture。", "code": "/grill-me\n/tdd\n/implement"
+          },
+          {
+            "title": "更新", "desc": "plugin 自动更新；可编辑文件用 npx skills@latest update，重跑 add 收新技能。", "code": "npx skills@latest update"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "技能本体是 Markdown/Shell 提示包，按 skills/ 组织；GLOSSARY.md、SCOPE.md 等是配套约定。按缓存目录树拆解。",
+        "tree": [
+          "skills/",
+          "├── skills/               技能本体（engineering/ + productivity/）",
+          "├── .agents/              作者原始 agents 目录",
+          "├── .claude-plugin/       Claude plugin 清单",
+          "├── docs/                 文档",
+          "├── GLOSSARY.md           共同语言（术语表）约定",
+          "├── SCOPE.md OUT-OF-SCOPE 技能边界定义",
+          "├── AGENTS.md CLAUDE.md   给 agent 的仓库约定",
+          "├── CHANGELOG.md          变更记录",
+          "├── scripts/ package.json 脚本与包定义",
+          "└── CONTRIBUTING.md LICENSE"
+        ],
+        "modules": [
+          ["skills/", "技能集合：Engineering 类（tdd、code-review、implement-spec 等）与 Productivity 类（grill-me、handoff 等）。"],
+          ["GLOSSARY.md", "共同语言机制的载体，沉淀项目术语。"],
+          ["SCOPE.md / .out-of-scope/", "界定技能覆盖范围。"],
+          [".claude-plugin/", "plugin 分发形态的安装清单。"]
+        ],
+        "stack": ["Shell", "Markdown", "Claude Code", "Codex", "Copilot", "Gemini CLI"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 的立场极其鲜明：开篇就讲「真工程很难，GSD/BMAD/Spec-Kit 想帮你却夺走控制、让流程 bug 难查」，然后给出自己的 answering——小、好改、可组合、跨模型。这不是功能列表，是一篇「为什么这样做」的宣言。",
+          "Installation 段务实到近乎啰嗦：把 Claude Code、Codex、GitHub Copilot（CLI 与 VS Code）、Gemini CLI、其他 agent 的安装命令全列出来，还专门提醒「plugin 自更新、skills.sh 手动更新，别两种都装」。这种把用户会踩的坑前置说明的写法，省掉大量支持成本。",
+          "Why These Skills Exist 是全文精华，用四个编号问题（The agent didn't do what I want / too verbose / code doesn't work / built a ball of mud）串起整套技能的设计逻辑。每个问题都是「问题→解法→对应技能」三段式，把零散技能组织成一套方法论。#2 里的 glossary 例子（一长句 vs 「materialization cascade」）尤其直观。",
+          "Reference 段讲清 user-invoked 与 model-invoked 的区别与调用规则，然后是一长串技能清单，每条一句话说明——从 ask-matt（技能路由器）、wayfinder（超大任务拆成决策票据地图）、implement-spec（任务图并行实现）到 wait-what（消息没听懂时重新表述）。这份清单本身就是技能能力的索引。",
+          "整份 README 的语气是「有经验的工程师在带徒弟」：不堆术语、不卖概念，用真实失败模式驱动，每个设计都有「为什么」。它卖的不是工具，是工程判断力。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "立场清晰：给能力而非夺控制，小、可改、可组合，跨模型通用",
+          "针对真实失败模式设计，不是拍脑袋的 prompt 合集",
+          "/grill-me 拷问对齐 + GLOSSARY 共同语言被作者称为最 cool 的技巧",
+          "覆盖从对话对齐、TDD、调试到架构改善、代码审查的完整链路",
+          "多 agent 原生安装（Claude/Codex/Copilot/Gemini/Cursor…），plugin 自更新省心",
+          "MIT 开源，鼓励改造成自己的"
+        ],
+        "watch": [
+          "技能多且分类（user/model-invoked）有学习成本，需要读 Reference 才用得顺",
+          "plugin 与可编辑文件两种安装方式别混用，否则技能重复",
+          "安装后必须每个 repo 跑 setup 并选 issue tracker/标签，前期有配置成本",
+          "作者个人风格强（基于其工程经验），未必贴合所有团队规范",
+          "34 万星里多少是实际使用、多少是收藏，需自行判断",
+          "技能是提示/流程约定，效果依赖模型能力与使用者是否照流程走"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/mattpocock/skills"],
+          ["官网", "https://aihero.dev/skills"],
+          ["贡献指南", "https://github.com/mattpocock/skills/blob/main/CONTRIBUTING.md"],
+          ["变更记录", "https://github.com/mattpocock/skills/blob/main/CHANGELOG.md"]
+        ]
+      }
+    ]
+  }
+}

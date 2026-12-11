@@ -1,0 +1,150 @@
+{
+  "EpicGames/raddebugger": {
+    "asOf": "2026-12-11",
+    "verdict": "Epic Games 开源的原生、多进程、图形化调试器，纯 C 写成。它不满足于调试，还想重做整套工具链：自研 RDI 调试信息格式（按需把 PDB/DWARF 转过去）+ 一个专为巨型可执行文件设计的新链接器（微软体量测试里链接快 50%，大内存页再快 25%）。目前 ALPHA，只支持本机 x64（Windows 为主，Linux 很早期）。核心作者 ryanfleury 一人 3,356 次提交——这是「为超大型项目造轮子」的硬核工程。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个原生、用户态、多进程、图形化的调试器。当前只支持本机 x64 调试——Windows 和 Linux（Linux 支持还很早期），计划扩展到其它架构以及远程/多机调试。现在处于 ALPHA，作者明确请大家多报 issue、附 dump 文件、复现步骤和测试程序，把工具「锤到坚不可摧」。",
+          "它的野心不止调试器本身，而是三件事一起做：① RAD Debugger（调试器本体）；② RDI（RAD Debug Info）格式——自研的调试信息格式，不直接用工具链原生的 PDB/DWARF，而是按需把它们转成 RDI 再解析；③ RAD Linker——一个为生成巨型 x64 PE/COFF 可执行文件而生的高性能链接器。",
+          "RDI 格式解决的是老格式的痛点：PDB 在超大可执行文件上会溢出内部 32 位表、产生损坏。RAD Linker 能原生直接产出 RDI，既省掉调试时的按需转换时间，也绕开 PDB 的溢出问题。格式规范目前直接写在代码里（src/librdi 的 rdi.h/rdi.c 定义格式，rdiparse.* 做解析），还有在做的构造/序列化库和 radbin 转换工具。",
+          "链接器的数字很能说明定位：命令行语法完全兼容 MSVC，默认按 CPU 核数开线程，测试用例里（调试信息好几个 GB）链接快 50%——加上大内存页（/radlargepages）再快 25%。但大内存页默认关，因为 Windows 支持有 bug、会快速碎片化内存逼你重启——作者建议只在每次链接后重置环境的 Docker/VM 镜像里用。这种「把坑直接写进 README」的坦率很工程。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "EpicGames/raddebugger（MIT）"],
+          ["作者", "Epic Games（核心作者 ryanfleury）"],
+          ["形态", "原生图形化调试器 + RDI 格式 + RAD 链接器"],
+          ["主语言 / 协议", "C / MIT"],
+          ["Stars / Forks", "8,958 / 490"],
+          ["创建 / 最近推送", "2024-01-10 / 2026-12-11"],
+          ["当前状态", "ALPHA；仅本机 x64（Windows 主，Linux 早期）"],
+          ["链接器性能", "大型项目 -50% 链接时间；大内存页再 -25%"],
+          ["命令行", "完全兼容 MSVC"],
+          ["官网", "无（prebuilt release 在 GitHub Releases）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "提交高度集中在两名核心工程师手里，NikitaSmith057 贡献量也很大。Epic 系账号（NikitaAtEpic、rfleury-epic）和 ryanfleury 并存，看得出是公司项目开源。",
+        "items": [
+          { "name": "ryanjleury / ryanfleury", "role": "核心作者 · 3,356 次提交", "note": "RAD 调试器的主导者（素材中为 ryanfleury）。", "url": "https://github.com/ryanjleury" },
+          { "name": "NikitaSmith057", "role": "1,348 次提交", "note": "第二核心贡献者。", "url": "https://github.com/NikitaSmith057" },
+          { "name": "mmozeiko", "role": "30 次提交", "note": "知名系统底层工程师。", "url": "https://github.com/mmozeiko" },
+          { "name": "NikitaAtEpic", "role": "22 次提交", "note": "Epic 官方账号。", "url": "https://github.com/NikitaAtEpic" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "多进程图形调试", "desc": "原生用户态调试器，多进程支持，带图形界面；当前本机 x64，未来支持远程/多机。" },
+          { "title": "RDI 调试信息格式", "desc": "自研格式，按需把 PDB/DWARF 转成 RDI；radbin 工具做格式转换和文本 dump。" },
+          { "title": "RAD 链接器", "desc": "为巨型可执行文件设计，MSVC 命令行兼容，大项目链接快 50%，可原生产出 RDI。" },
+          { "title": "大型项目优化", "desc": "默认按核数开线程（/radworkers 限制）、大内存页（/radlargepages）、后续规划 LTO。" },
+          { "title": "跨平台构建", "desc": "Windows（MSVC/Clang + Windows SDK）和 Linux（GCC/Clang + 一组 X11/GL 库）都能本地构建。" },
+          { "title": "社区共建", "desc": "ALPHA 阶段公开征集 issue、dump、复现步骤和测试程序，一起把调试器做稳。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 明确说自己不是使用说明，而是技术概览——调试器的用法文档打包在 release 里，或本地构建后的 build 目录里。这里给的是「从源码构建」的流程。",
+        "items": [
+          {
+            "title": "直接用预构建版",
+            "desc": "GitHub Releases 有预构建二进制，用法文档随 release 打包。",
+            "code": "# GitHub Releases 下载预构建版"
+          },
+          {
+            "title": "Windows 构建",
+            "desc": "装 MSVC/Windows SDK（Build Tools 2017+），在 x64 Native Tools 命令行里跑 build.bat。默认 debug 模式，release 加参数。",
+            "code": "build.bat\nbuild.bat release\nbuild.bat radlink release    # 连链接器一起\nbuild.bat radbin release     # 连 radbin 一起"
+          },
+          {
+            "title": "Linux 构建",
+            "desc": "装 GCC 或 Clang + 一组开发库（freetype/x11/xext/xfixes/xrandr/gl/egl），再跑 build.sh。",
+            "code": "sudo apt install -y libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxrandr-dev libgl-dev libegl-dev\n./build.sh"
+          },
+          {
+            "title": "确认构建成功",
+            "desc": "构建脚本会先跑 metagen 扫描源码、生成 layer 代码，成功后根目录出现 build/raddbg.exe。",
+            "code": "# build/raddbg.exe"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "C 写的底层系统项目，用自家的 metadesk 元编程手段生成代码（构建日志里能看到 metagen 扫描源码、解析 metadesk 文件、生成 layer 代码）。",
+        "tree": [
+          "raddebugger/",
+          "├── src/                 源码主体",
+          "│   ├── librdi/          RDI 格式定义与解析（rdi.h/.c, rdiparse.h/.c）",
+          "│   ├── librdimake/      RDI 构造与序列化（in-progress）",
+          "│   └── radbin / radlink / raddbg   工具与调试器源码",
+          "├── data/               数据文件",
+          "├── obsolete/           废弃代码",
+          "├── build.bat / build.sh  Windows / Linux 构建脚本",
+          "├── run_tests.bat / run_tests.sh   测试",
+          "├── project.raddbg / project.4coder   工程配置",
+          "├── launch.vs.json      VS 调试配置",
+          "└── CHANGELOG.md / LICENSE"
+        ],
+        "modules": [
+          ["src/librdi/", "RDI 格式的权威定义——目前「规范即代码」，类型和解析函数都在这里。"],
+          ["src/librdimake/", "RDI 的构造与序列化库，仍在开发中。"],
+          ["radbin", "调试格式转换 + RDI 文本 dump 工具，也能通过调试器 --bin 调用。"],
+          ["RAD Linker", "独立的高性能链接器，可产 PDB 或原生产 RDI。"]
+        ],
+        "stack": ["C", "MIT", "metadesk 元编程", "Win32 / X11", "PDB/DWARF 转换"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇就划清范围：这是技术概览，不是使用说明——调试器用法在 release 打包的文档里。这种「各司其职、不混为一谈」的写法很清晰，省得读者在一篇文档里找错东西。",
+          "它把三个子项目（调试器、RDI、链接器）分开讲，每个都讲清楚「解决什么问题」而不只是「是什么」。RDI 那段点明为什么不用 PDB/DWARF——超大可执行文件的 PDB 会溢出 32 位表而损坏，这是真实存在、Gamedev 大项目天天遇到的痛点。",
+          "ALPHA 状态和征集 issue 的段落很务实：直接列出希望用户附上的信息（dump、构建版本、复现步骤、测试程序）。这不是客套，是调试器类工具做稳的唯一路径——真实崩溃样本。",
+          "构建章节按平台（Windows/Linux）和工具链（MSVC/Clang/GCC）分得极细，连「怎么确认 cl 可用」「各发行版装哪些 -dev 包」「输出应该长什么样」都写了。对一个 ALPHA 阶段的系统级工具，这种可复现的构建说明是能否吸引贡献者的关键。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "原生 C 实现、图形化多进程调试，性能和对巨项目的针对性是真实差异点",
+          "RDI + 自研链接器解决 PDB 溢出等大项目痛点，思路完整且有数据支撑",
+          "链接器 MSVC 命令行兼容，迁移成本低；大项目 -50% 链接时间的收益可观",
+          "Epic Games 背书 + MIT 协议，工程质量和持续投入有保障",
+          "跨平台构建说明详尽，愿意敞开让社区参与打磨"
+        ],
+        "watch": [
+          "ALPHA 阶段，bug 多、功能不全，别当日常主力调试器",
+          "只支持本机 x64，Windows 为主、Linux 很早期，远程/多机还没做",
+          "RDI 是私有格式，生态工具和现有工作流要按需转换适配",
+          "大内存页默认关闭且有内存碎片风险，用错环境会逼你重启",
+          "提交集中在两人手里，LTO 等特性还在 roadmap 上未落地"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/EpicGames/raddebugger"],
+          ["README", "https://github.com/EpicGames/raddebugger#readme"],
+          ["预构建 Release", "https://github.com/EpicGames/raddebugger/releases"],
+          ["RDI 格式源码", "https://github.com/EpicGames/raddebugger/tree/main/src/librdi"],
+          ["提交 issue", "https://github.com/EpicGames/raddebugger/issues"],
+          ["贡献者", "https://github.com/EpicGames/raddebugger/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "Gaurav-Gosain/tuios": {
+    "asOf": "2026-12-11",
+    "verdict": "一个「知道你的 agent 在干嘛」的终端窗口管理器：vim 式模态界面、多窗格平铺、workspace、能扛住重启的会话，还有一个把所有 coding agent 汇总起来的 Inbox。Go 写成、基于 Charm stack，事件驱动渲染让空闲 CPU 接近零。作者 Gaurav-Gosain 一人 7,978 次提交——这是这轮榜单里最夸张的单人提交量。README 还特意声明「只在 tuios.dev 和这个仓库官方，没有 X/Twitter 账号」——被假冒搞怕了。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：用 Go 写的现代终端多路复用器和窗口管理器，跑在你现有的终端里。vim 式模态界面、多个终端窗格、workspace、BSP 平铺、kitty 图形协议支持、命令面板。一个 daemon 让会话在重启后还活着、能连到别的机器上的会话，还能让窗格里的 coding agent 上报状态、互相发消息。",
+          "它基于 Charm stack（Bubble Tea v2、Lipgloss v2），事件驱动渲染让空闲 CPU 接近零，kitty 图片透传无闪烁，键鼠交互做得很全。来源是 tmux / zellij 的替代方向，但把「agent 感知」做成了第一等公民——侧边栏（Session Rail）直接显示每个 agent 的状态，Inbox 把所有 agent 在等的东西（审批、提问、报错）汇成一个列表。",
+          "功能面很宽：9 个 workspace、命令面板（Ctrl+P）、启动器（Alt+Space，按你实际运行频率排序 $PATH 上的程序和桌面 App）、窗格缩放、设置页、hook（窗口/会话/agent 事件触发 shell 命令）、主题、tape 脚本、会话 detach/attach、跨机器、tmux shim（跑那些驱动 tmux 的工具，比如 Claude Code agent teams）、OSC 7501 程序状态协议、远程协议 TRP、JSON 控制协议。",
+          "它有个很聪明的分发策略：官网 tuios.dev/learn 提供编译成 WebAssembly 的真实 App，带练习 shell，不装也能试；装了的人跑 tuios tutor 在终端里走同样的教程，且不动你机器任何东西。README 里每张截图都是 tuios 自己截自己的——这种自证式的文档很讨喜。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Gaurav-Gosain/tuios（MIT）"],
+          ["作者", "Gaurav-Gosain"],
+          ["形态", "终端多路复用器 + 窗口管理器（agent 感知）"],
+          ["主语言 / 协议", "Go / MIT"],
+          ["Stars / Forks", "6,955 / 353"],
+          ["创建 / 最近推送", "2025-09-06 / 2026-12-11"],
+          ["技术栈", "Charm: Bubble Tea v2 + Lipgloss v2"],
+          ["构建要求", "从源码构建需 Go 1.27.3+"],
+          ["平台", "macOS/Linux/Windows/FreeBSD/OpenBSD 预构建二进制"],
+          ["官网", "tuios.dev"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "提交量极端集中——作者一人 7,978 次，第二名 340 次。这是这轮榜单里单人提交最多的项目之一。功能面如此之宽还能单人推进，要么是全职投入，要么是 AI 辅助程度很高。",
+        "items": [
+          { "name": "Gaurav-Gosain", "role": "作者 · 7,978 次提交（绝对核心）", "note": "仓库所有者，tuios 的绝对主导者。", "url": "https://github.com/Gaurav-Gosain" },
+          { "name": "abhijit-s", "role": "340 次提交", "note": "第二贡献者。", "url": "https://github.com/abhijit-s" },
+          { "name": "Gsirawan", "role": "96 次提交", "note": "", "url": "https://github.com/Gsirawan" },
+          { "name": "davidreuss", "role": "38 次提交", "note": "", "url": "https://github.com/davidreuss" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "平铺多窗格", "desc": "创建/缩放/拖拽终端窗格，9 个 workspace，BSP / master-stack / scrolling 布局，vim 式模态管理。" },
+          { "title": "agent 状态与 Inbox", "desc": "侧边栏一览每个 agent 状态；Inbox 汇总所有审批、提问、报错，集中处理。" },
+          { "title": "会话持久化", "desc": "daemon 让会话跨重启存活、detach/attach、连到其它机器，TRP 远程协议可达别的机器的 daemon。" },
+          { "title": "命令面板与启动器", "desc": "Ctrl+P 模糊搜索动作；Alt+Space 按使用频率排序启动 $PATH 程序和桌面 App，支持 kitty 图形图标。" },
+          { "title": "agent 生态集成", "desc": "tmux shim（跑 Claude Code agent teams 等）、OSC 7501 状态协议、Rex 终端集成、MCP、跨机 agent fleet。" },
+          { "title": "免安装试玩", "desc": "官网 WebAssembly 版带练习 shell；装了跑 tuios tutor 在终端走同样教程，不改机器。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "安装方式极多——Homebrew、Nix、安装脚本、go install、Docker、预构建二进制，覆盖主流平台和终端。",
+        "items": [
+          {
+            "title": "Homebrew（macOS/Linux）",
+            "desc": "最简单的方式。另有 ghostty 构建版（Linux，用 libghostty-vt 模拟器），装前要先卸普通版。",
+            "code": "brew install tuios"
+          },
+          {
+            "title": "快速安装脚本",
+            "desc": "Linux/macOS，Windows 从 Git Bash 或 PowerShell + WSL。",
+            "code": "curl -fsSL https://raw.githubusercontent.com/Gaurav-Gosain/tuios/main/install.sh | bash"
+          },
+          {
+            "title": "其它方式",
+            "desc": "Nix、go install、Docker、GitHub Releases 预构建二进制（含 checksums.txt）。",
+            "code": "go install github.com/Gaurav-Gosain/tuios/cmd/tuios@latest\ndocker run -it --rm ghcr.io/gaurav-gosain/tuios:latest"
+          },
+          {
+            "title": "Requirements 与升级", "desc": "要真彩终端，推荐 kitty 图形/sixel 支持（Ghostty/Kitty/WezTerm）。安装脚本或二进制装的用 tuios update 升级，包管理器装用对应包管理器（update 会检测并提示正确命令）。",
+            "code": "tuios update   # 脚本/二进制安装\n# 包管理器安装的用 brew/nix 等"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型 Go 工程，模块极多——从 agent 协议（acp）、控制协议、远程协议（trp）到子项目（guios、loom、sketch、plot 等），看得出作者在持续扩张边界。",
+        "tree": [
+          "tuios/",
+          "├── cmd/                 命令入口",
+          "├── internal/ / pkg/     核心实现与可复用包",
+          "├── acp/                 agent 通信协议",
+          "├── integrations/        各家 coding agent 集成",
+          "├── skills/              agent 技能",
+          "├── harness/ / clienttests/ / e2e/   测试体系",
+          "├── trp/ / control protocol  远程与控制协议",
+          "├── vt/                  终端仿真",
+          "├── guios / loom / sketch / plot / swatch / tml / shot   子工具",
+          "├── plugins/ / progresume/ / progstatus/",
+          "├── nix/ / flake.nix / tuios.nix   Nix 打包",
+          "├── Dockerfile / .goreleaser.yml / justfile",
+          "└── docs/ / spec/ / AGENTS.md"
+        ],
+        "modules": [
+          ["acp/ + integrations/", "agent 通信与集成层：agent 状态上报、Inbox、审批、fleet、MCP 都建立在这之上。"],
+          ["trp/", "远程协议——跨机器访问 daemon（实验性）。"],
+          ["vt/", "终端仿真层，kitty 图形和六线图像透传的基础。"],
+          ["harness/ + e2e/", "端到端测试，README 里的截图就是 tuios 自己截自己——自测能力内建。"]
+        ],
+        "stack": ["Go", "MIT", "Bubble Tea v2", "Lipgloss v2", "kitty graphics", "OSC 7501"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 的信息组织很现代：顶部是品牌 banner、一句定位、然后「Documentation」「Quick Links」把几十个功能按主题列成链，每件功能配一张「tuios 自己截自己」的图——截图即文档，点进去是对应文档页。",
+          "它的官方声明放在简介里很显眼：只在 tuios.dev 和这个仓库官方，tuios 没有 X/Twitter 账号。被假冒或钓鱼搞过的项目才会特意写这句——这和 ponytail 的防假冒声明是同一种「火了之后的烦恼」。",
+          "Features 部分用一张 HTML 表格做图文对照（窗格/侧边栏、Inbox、Review 视图、设置页），每格一句说明。这种排版在 README 里不多见，但很直观——终端工具本来就是视觉产品，看图胜过千言。",
+          "安装和 Windows 图像处理那段细到令人发指：Windows 控制台会吞掉 sixel，要手动把 ConPTY 的 conpty.dll 和 OpenConsole.exe 按架构拷到 tuios.exe 同目录，改完还要 tuios kill-server。这种「把最坑的环境问题写成操作手册」的内容，是决定用户能不能用起来的关键。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把 agent 感知做进终端多路复用器，Inbox/状态/fleet 是同类工具少有的差异点",
+          "基于 Charm stack，事件驱动低 CPU，kitty 图形无闪烁，交互体验好",
+          "安装方式极全、跨平台、免安装 WASM 试玩，降低上手门槛",
+          "会话持久化 + 跨机器 + tmux shim，兼容现有工作流",
+          "作者投入极猛（近 8 千次提交），迭代速度快"
+        ],
+        "watch": [
+          "作者一人提交占比极高，bus factor 是真实风险",
+          "功能面极宽、概念多（workspace/模态/BSP/hook/协议…），新手学习曲线陡",
+          "部分能力（TRP 远程协议）标注实验性，稳定性待观察",
+          "要真彩 + 推荐 kitty 图形终端，Windows 图像处理要手动配文件",
+          "8 千次提交里有多少是 AI 辅助生成值得留意，代码质量要自己评估"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Gaurav-Gosain/tuios"],
+          ["官网", "https://tuios.dev"],
+          ["免安装试玩", "https://tuios.dev/learn"],
+          ["README", "https://github.com/Gaurav-Gosain/tuios#readme"],
+          ["架构说明", "https://github.com/Gaurav-Gosain/tuios/tree/main/docs"],
+          ["贡献者", "https://github.com/Gaurav-Gosain/tuios/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

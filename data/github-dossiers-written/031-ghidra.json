@@ -1,0 +1,149 @@
+{
+  "NationalSecurityAgency/ghidra": {
+    "asOf": "2026-12-11",
+    "verdict": "美国国家安全局（NSA）研究局亲手打造并维护的开源软件逆向工程（SRE）框架——反汇编、汇编、反编译、绘图、脚本，加数百项功能，跨 Windows/macOS/Linux。为 NSA 的网络安全使命而生，用来解决复杂 SRE 工作中的规模化和团队协作问题，也用于分析恶意代码。10.3 万星，Apache-2.0，Java 编写，2019 年开源至今仍高频维护。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一套全功能、高端的软件逆向工程框架，由 NSA 研究局开发和维护，能分析 Windows、macOS、Linux 上的编译后代码，支持大量处理器指令集和可执行格式，可在交互和自动两种模式下运行。",
+          "能力包括反汇编、汇编、反编译、绘图、脚本，外加数百项其它功能；用户可以用 Java 或 Python 写自己的 Ghidra 扩展和脚本。它诞生于 NSA 的真实需求——为网络安全使命服务，解决复杂逆向工程里的规模化和团队协作难题，并提供一个可定制、可扩展的 SRE 研究平台。NSA 把它用在分析恶意代码、为分析师挖掘网络和系统中的潜在漏洞。",
+          "出身是它最特别的地方：这是极少数由情报机构开源、且真正持续维护的一线工具。2019 年 3 月开源，到 2026 年 12 月仍在高频提交，10.3 万星、1.1 万 fork。贡献者里 ryanmkurtz（7,860 次）、ghidra1（2,986）、dragonmacher 等多为 NSA 开发者账号——也就是说，维护者一开始就是全职做这个的政府工程师，不是业余社区。",
+          "技术上以 Java 为主，配 Gradle 构建、需要 JDK 25。除了 GUI（CodeBrowser），还有 PyGhidra（Python 集成）、Eclipse 插件 GhidraDev、以及 VS Code 集成。官方强调安全警告：某些版本有已知漏洞，用前要读 Security Advisories。",
+          "README 结尾直接招人：如果你是美国公民、想为 NSA 开发 Ghidra 和其他网络安全工具，考虑申请。把开源项目当 recruitment 漏斗，这也很 NSA。它和免费但闭源的 IDA、以及 radare2、Binary Ninja 一起，构成逆向工程的mainstream工具谱系。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "NationalSecurityAgency/ghidra（Apache-2.0）"],
+          ["形态", "软件逆向工程（SRE）框架"],
+          ["主语言 / 协议", "Java / Apache-2.0"],
+          ["Stars / Forks", "102,725 / 11,743"],
+          ["开放 issues", "2,259"],
+          ["创建 / 最近推送", "2019-03-01 / 2026-12-10"],
+          ["开发方", "美国国家安全局（NSA）研究局"],
+          ["核心能力", "反汇编 · 汇编 · 反编译 · 绘图 · 脚本"],
+          ["扩展语言", "Java · Python"],
+          ["构建", "Gradle 9.1.0+ · JDK 25 64-bit"],
+          ["运行模式", "交互式 GUI + 自动化批处理"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "NSA 官方项目，贡献者多为 NSA 开发者账号，提交量极大且稳定，说明是机构级全职维护而非社区志愿。ryanmkurtz 是长期核心人物。",
+        "items": [
+          { "name": "ryanmkurtz", "role": "核心 · 7,860 次提交", "note": "长期主力开发者，Ghidra 的标志性贡献者。", "url": "https://github.com/ryanmkurtz" },
+          { "name": "ghidra1", "role": "2,986 次提交", "note": "NSA 官方账号。", "url": "https://github.com/ghidra1" },
+          { "name": "dragonmacher", "role": "1,788 次提交", "note": "", "url": "https://github.com/dragonmacher" },
+          { "name": "nsadeveloper789", "role": "1,088 次提交", "note": "NSA 开发者账号。", "url": "https://github.com/nsadeveloper789" },
+          { "name": "caheckman", "role": "807 次提交", "note": "", "url": "https://github.com/caheckman" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "反汇编与反编译", "desc": "把二进制还原成汇编和伪代码，支持众多处理器指令集和可执行格式。" },
+          { "title": "恶意代码分析", "desc": "NSA 用它分析恶意代码、挖掘网络与系统潜在漏洞。" },
+          { "title": "脚本自动化", "desc": "用 Java 或 Python 写脚本和扩展，把重复分析自动化。" },
+          { "title": "绘图可视化", "desc": "控制流图等图形化视图，辅助理解程序结构。" },
+          { "title": "团队协作", "desc": "为复杂 SRE 项目的规模化和团队协作而设计。" },
+          { "title": "PyGhidra", "desc": "Python 集成，用 ./support/pyghidraRun 启动，适合脚本化工作流。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "普通用户下官方预编译包最省事——装 JDK 25、下 release zip（注意别下成 Source Code）、解压、跑 ghidraRun。要从源码构建则需 JDK + Gradle 9.1 + Python + 编译器。",
+        "items": [
+          {
+            "title": "装 JDK 25", "desc": "安装 64-bit JDK 25（官方推荐 Temurin）。",
+            "code": "# 从 adoptium.net/temurin 装 JDK 25 64-bit"
+          },
+          {
+            "title": "下 release 包", "desc": "从 Releases 下 ghidra<版本>_<release>_<日期>.zip（在 Assets 下拉里），别下 Source Code。",
+            "code": "# https://github.com/NationalSecurityAgency/ghidra/releases\n# 下 ghidra_<ver>_<release>_<date>.zip"
+          },
+          {
+            "title": "解压并启动", "desc": "解压（别覆盖已有安装），跑 ghidraRun；或跑 PyGhidra。",
+            "code": "./ghidraRun\n# PyGhidra:\n./support/pyghidraRun"
+          },
+          {
+            "title": "从源码构建（可选）", "desc": "装好 JDK/Gradle/Python/编译器，拉依赖，gradle buildGhidra，产物在 build/dist/。",
+            "code": "gradle -I gradle/support/fetchDependencies.gradle\ngradle buildGhidra"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库按功能大块组织：Ghidra/ 是主体源码，GhidraBuild/ 构建与 Eclipse 插件，GhidraDocs/ 文档，GPL/ 放 GPL 相关组件，docker/ 容器化。Gradle 是构建核心。",
+        "tree": [
+          "ghidra/",
+          "├── Ghidra/              主体源码（Features/Processors/Framework 等）",
+          "├── GhidraBuild/          构建脚本与 Eclipse 插件（GhidraDev）",
+          "├── GhidraDocs/           文档（GettingStarted 等）",
+          "├── GPL/                  GPL 授权的组件",
+          "├── docker/               容器化配置",
+          "├── eclipse/ / licenses/  Eclipse 配置与许可证",
+          "├── build.gradle / settings.gradle / gradle.properties  Gradle 构建",
+          "├── gradlew / gradlew.bat Gradle wrapper",
+          "├── DevGuide.md / CONTRIBUTING.md / DISCLAIMER.md / SECURITY.md",
+          "└── README.md / LICENSE / NOTICE"
+        ],
+        "modules": [
+          ["Ghidra/Features/", "核心功能：反汇编、反编译、脚本管理器、PyGhidra 等。"],
+          ["Ghidra/Processors/", "各处理器架构的指令集支持。"],
+          ["GhidraBuild/EclipsePlugins/GhidraDev/", "Eclipse 插件，用于开发脚本和扩展。"],
+          ["GhidraDocs/", "入门和开发者文档。"],
+          ["GPL/", "以 GPL 授权的第三方或辅助组件，与主体 Apache-2.0 分开。"]
+        ],
+        "stack": ["Java", "Apache-2.0", "Gradle", "JDK 25", "Python/PyGhidra", "Eclipse/VS Code"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇用一段正式文字介绍 Ghidra：NSA 研究局创建维护的 SRE 框架，包含一整套高端分析工具，可分析多平台编译代码，能力涵盖反汇编、汇编、反编译、绘图、脚本及数百项功能，支持大量指令集和可执行格式，交互和自动模式皆可，可用 Java/Python 写扩展。",
+          "第二段交代使命背景：为 NSA 网络安全而生，解决复杂 SRE 的规模化和团队协作问题，提供可定制可扩展的研究平台，用于分析恶意代码、帮分析师理解网络和系统漏洞。第三段直接招人——美国公民可为 NSA 开发 Ghidra 和其他工具。这种「项目介绍 + 使命 + 招聘」的结构，透着政府项目的气质。",
+          "Security Warning 很显眼：某些 Ghidra 版本有已知漏洞，用前先读 Security Advisories。把这个放在安装之前，是负责任的做法。Install 段给预编译包的步骤：装 JDK 25、下 release（特别提醒别下成 Source Code）、解压（别覆盖已有安装）、跑 ghidraRun 或 PyGhidra。Build 段则从源码构建，列全 JDK/Gradle/Python/编译器要求，给 fetchDependencies 和 buildGhidra 命令。",
+          "Develop 段讲怎么开发脚本和扩展：Eclipse 的 GhidraDev 插件、VS Code 集成、CodeBrowser 里创建 VS Code 模块项目，并提醒这些只对完整安装的 release 有效。Advanced Development 讲开发 Ghidra 本体要用 Eclipse（dev 流程高度定制），给 prepdev/eclipse/buildNatives 命令和导入步骤。结尾 Contribute 指向 Contributor's Guide，然后是一长串链接定义（reference 式脚注）。整份 README 严谨、克制、信息密度高，是典型的机构级项目文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "NSA 研究局全职维护，质量和持续性有保障，10.3 万星",
+          "功能全面：反汇编/反编译/绘图/脚本，支持众多架构和格式",
+          "免费 + Apache-2.0，可商用可定制，扩展生态活跃",
+          "机构级工程化：完整文档、安全公告、贡献指南、Eclipse/VS Code 工具链",
+          "交互与自动双模式，Python/Java 脚本满足批处理需求"
+        ],
+        "watch": [
+          "JDK 25 + Gradle 构建，环境要求较重，源码构建门槛高",
+          "某些版本有已知漏洞，用前必须读 Security Advisories",
+          "GUI 基于 Java/Swing，界面观感不如一些商业工具现代",
+          "出身 NSA，部分场景会有人出于信任/合规顾虑（尽管已开源审计）",
+          "issues 2,259 且体量大，问题排查文档要花时间读"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/NationalSecurityAgency/ghidra"],
+          ["Releases 下载", "https://github.com/NationalSecurityAgency/ghidra/releases"],
+          ["README", "https://github.com/NationalSecurityAgency/ghidra/blob/master/README.md"],
+          ["安全公告", "https://github.com/NationalSecurityAgency/ghidra/security/advisories"],
+          ["开发者指南", "https://github.com/NationalSecurityAgency/ghidra/blob/master/DevGuide.md"],
+          ["贡献者", "https://github.com/NationalSecurityAgency/ghidra/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "figma/mcp-server-guide": {
+    "asOf": "2026-12-11",
+    "verdict": "这是 Figma 官方的 Dev Mode MCP Server 使用指南仓库：把 Figma 设计文件里的 frame、variables、components、layout 和 Code Connect 信息结构化喂给 coding agent，让设计稿转代码不再靠截图猜。仓库本身 2,582 星、Python 标记、无标准许可证、18 issues，核心价值不在代码量而在官方配置、skills 和最佳实践。功能包括远程 server 写回 Figma canvas、生成占位图、从网页生成 Figma 设计（rolling out）。注意：skills 仍是 Beta，写画布未来可能按量收费，使用即同意 Figma Developer Terms。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Figma 官方 MCP server 的接入指南与 skills 包。README 定义：The Figma MCP server brings Figma directly into your workflow by providing important design information and context to AI agents generating code from Figma design files。它解决的是设计到代码链路里最老的问题：agent 只看截图时只能猜间距、颜色、组件和响应式意图；MCP 则把设计文件的结构化上下文直接给 agent。",
+          "仓库不是 Figma 产品本体，而是官方 guide：包含各 MCP 客户端配置、插件、skills、workflow skills 和最佳实践。使用 MCP server 和相关 resources（包括这些 skills）即同意 Figma Developer Terms；README 明确这些 skills 目前是 Beta。",
+          "核心能力有几类。Write to the canvas：远程 server 支持让 agent 直接在 Figma 文件里创建和修改 frames、components、variables、auto layout，以设计系统为 source of truth；当前 beta 免费，但未来会成为 usage-based paid feature。Generate placeholder images：当没有合适 source/captured/library image 时，agent 可用 Figma generateimage，并告诉用户消耗了 Figma AI credits；若 Figma AI 不可用或额度耗尽，应先询问再用其他 provider，并用 uploadassets 上传。Select frame → code：选中 Figma frame 后让 agent 实现设计。Variables/components/layout：把变量、组件和布局数据拉进 IDE，服务设计系统和组件化工作流。Code Connect：让生成代码复用真实组件，而不是临时造一套。Generate Figma designs from web pages：正在 rolling out。",
+          "安装覆盖主流 MCP 客户端。VS Code 用 MCP:Add Server → HTTP → https://mcp.figma.com/mcp，server ID 填 figma，配置会写进 mcp.json；打开 chat Agent mode 后输入 #getdesigncontext 验证工具是否可用。Cursor 推荐安装 Figma Plugin，因为它同时带 MCP server 配置和常用 skills；手动配置则加 mcpServers.figma.url。Claude Code 推荐 claude plugin install figma@claude-plugins-official，手动用 claude mcp add --transport http。Gemini CLI 用 gemini extensions install https://github.com/figma/mcp-server-guide。其它支持 Streamable HTTP 的编辑器也能手工接。",
+          "真正决定输出质量的是设计文件结构和 prompt。README 的最佳实践包括：复用元素用 components，并用 Code Connect 连到代码库；spacing/color/radius/typography 用 variables；layer 命名要语义化，比如 CardContainer 而不是 Group 5；用 Auto layout 表达响应式；用 annotations 和 dev resources 表达视觉无法传达的行为。Prompt 里应指定框架、样式系统、目录结构、新文件还是改现有文件、layout system。",
+          "工具层面，getdesigncontext 提供选中内容的 React + Tailwind 结构化表示，是翻译到任何框架的起点；getvariabledefs 抽取变量与样式，帮助模型直接使用 tokens。若结果不是 token 而是硬编码值，README 建议明确提示「Get the variable names and values used in this frame」。",
+          "截至 2026-12-11，仓库 2,582 stars、300 forks、18 issues，创建于 2025-08-05，最近推送 2026-12-09。贡献者都是 figma 员工账号：dwong-figma 17、amuttur-figma 16、mwilliams-figma 12、ebentley-figma 11 等。规模小但官方属性强。",
+          "关键判断：Figma MCP 的价值不是「一键把设计转代码」，而是把设计系统的语义传给 agent。设计文件越规范、Code Connect 越完整，输出越可用；反之只会把混乱设计更快地变成混乱代码。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "figma/mcp-server-guide"],
+          ["形态", "Figma Dev Mode MCP Server 官方指南、插件与 skills"],
+          ["主语言 / 许可证", "Python 标记 / GitHub API 未识别标准许可证"],
+          ["Stars / Forks", "2,582 / 300"],
+          ["开放 issues", "18"],
+          ["创建 / 最近推送", "2025-08-05 / 2026-12-09"],
+          ["组织", "Figma"],
+          ["MCP 地址", "https://mcp.figma.com/mcp"],
+          ["通信方式", "Streamable HTTP"],
+          ["支持客户端", "VS Code、Cursor、Claude Code、Gemini CLI 及支持 Streamable HTTP 的工具"],
+          ["核心工具", "getdesigncontext、getvariabledefs、generateimage、uploadassets"],
+          ["能力", "frame 转代码、变量/组件/布局上下文、Code Connect、写回 canvas、网页转 Figma 设计"],
+          ["Beta 状态", "skills 为 Beta；写画布未来可能按量收费"],
+          ["条款", "使用 MCP server 与相关 skills 即同意 Figma Developer Terms"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "贡献者全部是 Figma 官方账号，说明这是官方指南而非社区教程。提交量不高，仓库更像文档/配置中心，真正的 MCP server 能力在 Figma 服务端。",
+        "items": [
+          { "name": "figma", "role": "官方组织", "note": "Figma 官方组织账号。", "url": "https://github.com/figma" },
+          { "name": "dwong-figma", "role": "17 次提交", "note": "最高频维护者。", "url": "https://github.com/dwong-figma" },
+          { "name": "amuttur-figma", "role": "16 次提交", "note": "核心维护者。", "url": "https://github.com/amuttur-figma" },
+          { "name": "mwilliams-figma", "role": "12 次提交", "note": "核心维护者。", "url": "https://github.com/mwilliams-figma" },
+          { "name": "ebentley-figma", "role": "11 次提交", "note": "核心维护者。", "url": "https://github.com/ebentley-figma" },
+          { "name": "gjethwani-figma", "role": "6 次提交", "note": "维护者。", "url": "https://github.com/gjethwani-figma" },
+          { "name": "npavel-figma", "role": "5 次提交", "note": "维护者。", "url": "https://github.com/npavel-figma" },
+          { "name": "aroe-figma", "role": "4 次提交", "note": "维护者。", "url": "https://github.com/aroe-figma" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "设计稿转代码", "desc": "复制 Figma frame/layer 链接，让 agent 按该 URL 实现设计。" },
+          { "title": "设计系统对齐", "desc": "把 variables、components 和 layout 数据带进 IDE，让代码复用 token 和真实组件。" },
+          { "title": "Code Connect", "desc": "把 Figma 组件连到代码库组件，减少 agent 重新造 UI 组件。" },
+          { "title": "写回 Figma canvas", "desc": "远程 server 下由 agent 创建/修改 frames、components、variables 和 auto layout。" },
+          { "title": "占位图生成", "desc": "缺少图片素材时用 Figma generateimage，并在额度不足时先询问是否换 provider。" },
+          { "title": "网页转 Figma", "desc": "从 AI coding agent 捕获、导入或转换网页为 Figma 设计，正在 rollout。" },
+          { "title": "录屏转故事板", "desc": "workflow-skills/video-interaction-mapper 把 UI 录屏转成带注释的 Figma storyboard。" },
+          { "title": "PRD 转 FigJam 计划", "desc": "workflow-skills/generate-project-plan 把 PRD 和可选代码库上下文转成 FigJam 项目计划板。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "核心是连接 MCP server，再复制 Figma frame/layer 链接给 agent。不同客户端配置不同，但都指向同一个 HTTP endpoint。",
+        "items": [
+          {
+            "title": "VS Code 连接", "desc": "用命令面板添加 HTTP MCP server，ID 填 figma。",
+            "code": "⌘ Shift P → MCP: Add Server → HTTP\nURL: https://mcp.figma.com/mcp\nServer ID: figma"
+          },
+          {
+            "title": "验证 VS Code 配置", "desc": "打开 Agent chat，输入 #getdesigncontext；若无工具列表，重启 VS Code。",
+            "code": "{\n  \"servers\": {\n    \"figma\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.figma.com/mcp\"\n    }\n  }\n}"
+          },
+          {
+            "title": "Cursor 连接", "desc": "推荐装 Figma Plugin，它同时带 MCP 配置、skills 和 asset 处理规则；也可手动加全局 MCP server。",
+            "code": "{\n  \"mcpServers\": {\n    \"figma\": { \"url\": \"https://mcp.figma.com/mcp\" }\n  }\n}"
+          },
+          {
+            "title": "Claude Code 连接", "desc": "推荐官方插件市场安装；手动则用 HTTP transport。",
+            "code": "claude plugin install figma@claude-plugins-official\nclaude mcp add --transport http figma https://mcp.figma.com/mcp\nclaude mcp list\nclaude mcp get figma"
+          },
+          {
+            "title": "Gemini CLI 连接", "desc": "安装仓库作为 Gemini extension，再在 CLI 中登录 Figma。",
+            "code": "gemini extensions install https://github.com/figma/mcp-server-guide"
+          },
+          {
+            "title": "开始提需求", "desc": "复制 Figma 中 frame 或 layer 链接，让 agent 实现该 URL。",
+            "code": "Implement this design: <Figma frame URL>\nUse Chakra UI for this layout\nUse components from src/components/ui\nAdd this to src/components/marketing/PricingCard.tsx"
+          },
+          {
+            "title": "显式调用工具", "desc": "工具多时 agent 可能选错；结果不对就直接点名工具。",
+            "code": "Get the variable names and values used in this frame.\nUse getdesigncontext for this selected frame."
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库是配置与 skills 分发中心：根目录有多种客户端 manifest，skills/ 与 figma-power/ 承载 agent 工作流，workflow-skills/ 放未打包进插件的独立技能。",
+        "tree": [
+          "mcp-server-guide/",
+          "├── .claude-plugin/            Claude Code 插件配置",
+          "├── .cursor-plugin/            Cursor 插件配置",
+          "├── .antigravity-plugin/       Antigravity 插件配置",
+          "├── .mcp.json / mcp.json       MCP server 配置样例",
+          "├── plugin.json / server.json  插件与 server manifest",
+          "├── skills/                    Figma 官方 agent skills",
+          "├── figma-power/               Figma power/connector 相关能力",
+          "├── workflow-skills/           独立工作流技能",
+          "│   ├── video-interaction-mapper/  UI 录屏转 Figma storyboard",
+          "│   └── generate-project-plan/     PRD 转 FigJam 计划板",
+          "├── gemini-extension.json      Gemini CLI 扩展清单",
+          "├── .github/                   CI 与模板",
+          "└── README.md"
+        ],
+        "modules": [
+          ["README.md", "官方安装、配置、提示词与最佳实践入口。"],
+          ["mcp.json / .mcp.json / server.json", "给不同客户端的 MCP HTTP 连接配置。"],
+          [".claude-plugin/ 与 .cursor-plugin/", "把 MCP 配置与 skills 打包成插件，降低用户手工配置成本。"],
+          ["skills/", "设计实现、Code Connect、asset 处理等常用 agent skills。"],
+          ["figma-power/", "Figma power/connector 形态的能力集合。"],
+          ["workflow-skills/video-interaction-mapper/", "把 UI 录屏转成带注释 Figma storyboard。"],
+          ["workflow-skills/generate-project-plan/", "把 PRD 和代码库上下文转成 FigJam 项目计划板。"],
+          ["gemini-extension.json", "Gemini CLI 安装该指南为 extension 的清单。"]
+        ],
+        "stack": ["Figma Dev Mode MCP", "Streamable HTTP", "Agent Skills", "Claude Code Plugin", "Cursor Plugin", "Gemini Extension", "Code Connect", "Figma AI credits"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 一开始就把法律边界讲清：使用 Figma MCP server 和相关 skills 即同意 Developer Terms，skills 当前 Beta。随后 Features 列出能力：写回 canvas（仅 remote server）、生成占位图、frame 转代码、variables/components/layout、Code Connect、网页转 Figma 设计。每个能力都带限制，比如写画布未来付费、Figma AI credits、额度不足需先询问。",
+          "Installation & Setup 是仓库最实用的部分。它按 VS Code、Cursor、Claude Code、Gemini CLI、Other editors 分客户端写配置，给出 mcp.json 片段和验证命令。VS Code 用 #getdesigncontext 验证；Claude Code 用 claude mcp list/get/remove 管理。这个粒度让官方指南比社区博客可靠得多。",
+          "Prompting your MCP client 部分很短：复制 frame 或 layer 链接，让 client 实现该 URL。Tools and skills 部分指向开发者文档，并说明 connector、extension、power 在不同 agent 里可能叫法不同，但包含同一套 skills。README 还单独列出两个未打包进插件的 workflow skills。",
+          "MCP best practices 是全文最有价值的部分。它分 Structure your Figma file、Write effective prompts、Trigger specific tools、Add custom rules。前面提到的 components、Code Connect、variables、semantic layer names、Auto layout、annotations/dev resources，都是设计侧能被机器理解的语义。Prompt 侧则明确要求指定框架、样式、目录、是否改现有文件、layout system。",
+          "README 在「Ensure consist」处截断，但现有内容已经说明核心观点：MCP 给的是结构化上下文，最终质量取决于设计文件是否规范、prompt 是否像给同事的 brief、是否显式触发正确工具、是否有项目级 custom rules。",
+          "整体看，它是一份官方接入手册 + 质量指南，不是一个代码项目说明。无标准许可证也合理：主体是文档和配置，真正使用受 Figma Terms 约束。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Figma 官方维护，MCP endpoint、插件、skills 和配置都可信",
+          "多客户端覆盖：VS Code、Cursor、Claude Code、Gemini CLI 和通用 Streamable HTTP",
+          "getdesigncontext 与 getvariabledefs 把设计语义结构化传给 agent，明显优于截图猜测",
+          "Code Connect 让生成代码复用真实组件，适合设计系统成熟团队",
+          "写回 canvas、占位图、网页转 Figma、录屏转 storyboard 等能力扩展了设计工作流",
+          "最佳实践具体，包含 layer 命名、variables、Auto layout、annotations 与 prompt 写法"
+        ],
+        "watch": [
+          "skills 仍 Beta，功能和收费策略可能变化",
+          "写 canvas 未来会按量收费，现在免费不等于长期免费",
+          "使用即同意 Figma Developer Terms，企业法务要先确认",
+          "GitHub API 未识别标准许可证，不要把它当成可随便再分发代码的 Apache/MIT 仓库",
+          "输出质量高度依赖 Figma 文件规范度；混乱 layer 和硬编码样式会得到混乱代码",
+          "工具增多后 agent 可能选错，需要显式 prompt 或已有 custom rules"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/figma/mcp-server-guide"],
+          ["README", "https://github.com/figma/mcp-server-guide/blob/main/README.md"],
+          ["Figma Dev Mode MCP 文档", "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Dev-Mode-MCP-Server"],
+          ["MCP endpoint", "https://mcp.figma.com/mcp"],
+          ["workflow-skills", "https://github.com/figma/mcp-server-guide/tree/main/workflow-skills"],
+          ["Figma Developer Terms", "https://www.figma.com/developers/terms-of-service"]
+        ]
+      }
+    ]
+  }
+}

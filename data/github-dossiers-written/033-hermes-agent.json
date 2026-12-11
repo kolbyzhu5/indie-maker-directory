@@ -1,0 +1,152 @@
+{
+  "NousResearch/hermes-agent": {
+    "asOf": "2026-12-11",
+    "verdict": "Nous Research 出的「会随你一起成长的 agent」——号称唯一带内置学习闭环的 AI agent：从经验中造 skill、用中自我改进、主动持久化知识、搜索自己过往对话、跨 session 构建越来越深的「你是谁」模型。能跑在 5 美元 VPS 或几乎零闲置成本的 serverless 上，可从 Telegram 远程聊。27 万星、6.2 万 fork，是榜单里的超级项目。注意：主 README 是西班牙语开头（另有多语版本）。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Nous Research 做的、带自我改进闭环的 AI agent，能在几乎任何地方运行、用几乎任何模型。",
+          "它最核心的卖点是「学习闭环」：从经验中创造 skill、在使用中改进 skill、自己推动持久化知识、用 FTS5 搜索过往 session 并由 LLM 重新总结做跨会话检索、用 Honcho 做辩证式用户建模——跨 session 构建越来越深的「你是谁」。它符合 agentskills.io 开放标准。用一个词概括：agent 会越长越懂你。",
+          "运行位置极灵活：5 美元 VPS、GPU 集群、或闲置时几乎不花钱的 serverless 基础设施。六种 terminal backend——local、Docker、SSH、Singularity、Modal、Daytona；Daytona 和 Modal 提供 serverless 持久化，agent 环境闲置时休眠、按需唤醒，会话之间几乎不花钱。不绑在你的笔记本上——你在云上 VM 里跑，可以从 Telegram 跟它聊。",
+          "模型生态完全开放：Nous Portal、OpenRouter（200+ 模型）、NovitaAI、Novita NIM（Nemotron）、小米 MiMo、z.ai/GLM、Kimi/Moonshot、MiniMax、Hugging Face、OpenAI，或你自己的 endpoint；hermes model 一键切换，不改代码、无依赖。消息平台覆盖 Telegram、Discord、Slack、WhatsApp、Signal、CLI，统一在一个 gateway 进程里，支持语音转写和跨平台对话连续性。",
+          "其它能力：内置 cron 调度器（自然语言写日报/夜间备份/周审）、隔离 subagent 并行、写 Python 脚本通过 RPC 调工具把多步 pipeline 变成零上下文成本轮次、完整 TUI（多行编辑、命令补全、历史、中断重定向、流式工具输出）。还带研究向能力：批量轨迹生成、轨迹压缩用于训练下一代 tool-calling 模型。",
+          "归属 Nous Research（teknium1 是灵魂人物，33,021 次提交），27 万星、6.2 万 fork、5.5 万 issues——issues 数量异常高，说明社区极其活跃（也可能反映问题多）。它是从 OpenClaw 迁移生态里长出来的（有专门的 hermes claw migrate），还和社区做了 WeChat 桥接 HermesClaw。许可证标注 NOASSERTION（非标准），README 主版本是西班牙语，另有英语/中文/乌尔都语版本——这种多语布局说明它的用户群很国际化。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "NousResearch/hermes-agent（NOASSERTION）"],
+          ["形态", "带自我改进学习闭环的 AI agent"],
+          ["主语言 / 协议", "Python / NOASSERTION（非标准许可证）"],
+          ["Stars / Forks", "270,388 / 61,791"],
+          ["开放 issues", "55,382"],
+          ["创建 / 最近推送", "2025-07-22 / 2026-12-11"],
+          ["组织 / 主页", "NousResearch / hermesagent.com"],
+          ["核心理念", "学习闭环：造 skill、自改进、持久记忆、跨会话用户建模"],
+          ["模型支持", "OpenRouter 200+ · Nous Portal · OpenAI/Anthropic 兼容等"],
+          ["消息平台", "Telegram · Discord · Slack · WhatsApp · Signal · CLI"],
+          ["运行环境", "本地/Docker/SSH/Singularity/Modal/Daytona（六种 backend）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "teknium1（Nous Research 的灵魂人物）一人 33,021 次提交，绝对核心；kshitijk4poor、OutThisLife 等构成核心团队。贡献者页面和 CONTRIBUTING 多语版本齐全，是大型社区项目。",
+        "items": [
+          { "name": "teknium1", "role": "创始人/主力 · 33,021 次提交", "note": "Nous Research 核心人物，Hermes 系列 agent 的主导者。", "url": "https://github.com/teknium1" },
+          { "name": "kshitijk4poor", "role": "6,359 次提交", "note": "核心贡献者。", "url": "https://github.com/kshitijk4poor" },
+          { "name": "OutThisLife", "role": "4,589 次提交", "note": "", "url": "https://github.com/OutThisLife" },
+          { "name": "c2h5oh", "role": "3,022 次提交", "note": "", "url": "https://github.com/c2h5oh" },
+          { "name": "ethernet8023", "role": "2,404 次提交", "note": "", "url": "https://github.com/ethernet8023" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "学习闭环", "desc": "从经验造 skill、用中自改进、主动持久化知识、FTS5 搜历史对话、Honcho 用户建模。" },
+          { "title": "随处运行", "desc": "5 美元 VPS 到 GPU 集群到 serverless；六种 backend，闲置休眠按需唤醒。" },
+          { "title": "全模型开放", "desc": "OpenRouter 200+ 模型等任意 provider，hermes model 一键切换，不改代码。" },
+          { "title": "多平台消息", "desc": "Telegram/Discord/Slack/WhatsApp/Signal/CLI 统一 gateway，语音转写、跨平台连续对话。" },
+          { "title": "定时自动化", "desc": "内置 cron，自然语言写日报/备份/周审，自主执行推送到任意平台。" },
+          { "title": "研究与并行", "desc": "批量轨迹生成与压缩训模型；隔离 subagent 并行；RPC 脚本降上下文成本。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "一键脚本安装（Linux/macOS/WSL2 或原生 Windows PowerShell），装完 source 一下 shell、跑 hermes 开聊；hermes setup 是完整配置向导。从 OpenClaw 来的可用 hermes claw migrate 迁移。",
+        "items": [
+          {
+            "title": "安装（Linux/macOS/WSL2）", "desc": "一键脚本，装 Python 3.14、Node、npm、pnpm、ripgrep、FFmpeg 及 Python 依赖。",
+            "code": "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash"
+          },
+          {
+            "title": "安装（Windows 原生）", "desc": "PowerShell 安装；缺 Git 会下验证过的 Git for Windows，不替换系统 Git。",
+            "code": "powershell iex (irm https://hermes-agent.nousresearch.com/install.ps1)"
+          },
+          {
+            "title": "重载 shell 并开聊", "desc": "source .bashrc/.zshrc，然后 hermes 进交互。",
+            "code": "source ~/.zshrc\nhermes\nhermes setup      # 完整配置向导\nhermes doctor     # 诊断问题"
+          },
+          {
+            "title": "选模型/网关/迁移", "desc": "hermes model 选 provider，hermes gateway 起消息网关；从 OpenClaw 来用 claw migrate。",
+            "code": "hermes model\nhermes gateway\nhermes claw migrate --dry-run"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "根目录文件极多，是一个功能庞大的单体式 agent 平台：agent/、skills/、plugins/、gateway/、bots/、browser/、terminal_backends/、persistence/ 等分块，还有大量 hermes_*.py 状态/生命周期模块和多语 README。",
+        "tree": [
+          "hermes-agent/",
+          "├── agent/ / hermes_agent/       agent 核心逻辑",
+          "├── skills/ / optional-skills/   学习闭环产出与可选技能",
+          "├── plugins/ / plugin-catalog/   插件体系",
+          "├── gateway/ / bots/ / apps/     消息网关与各平台 bot",
+          "├── browser/ / terminal_backends/  浏览器与六种终端后端",
+          "├── persistence/ / evals/        持久化与评测",
+          "├── acp_adapter/ / cron/ / speech/  ACP 适配、调度、语音",
+          "├── hermes_*.py                  状态/生命周期/会话 rescue 等模块",
+          "├── README.md / README.zh-CN.md / README.es.md / README.ur-pk.md  多语文档",
+          "├── SOUL.md / AGENTS.md          agent 人格与仓库约定",
+          "└── pyproject.toml / setup.py / uv.lock / justfile"
+        ],
+        "modules": [
+          ["agent/ + hermes_agent/", "agent 主循环、工具调用、状态管理。"],
+          ["skills/", "学习闭环的核心：自动创造和改进的 skill，遵循 agentskills.io 标准。"],
+          ["gateway/ + bots/", "统一消息网关，接 Telegram/Discord/Slack/WhatsApp/Signal。"],
+          ["terminal_backends/", "local/Docker/SSH/Singularity/Modal/Daytona 六种运行环境。"],
+          ["persistence/ + hermes_state*.py", "知识持久化、会话恢复、跨会话用户建模。"],
+          ["evals/ + trajectory_compressor.py", "批量轨迹生成与压缩，研究向能力。"]
+        ],
+        "stack": ["Python", "NOASSERTION", "FTS5", "Honcho", "agentskills.io", "多消息平台"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "一个反直觉的细节：主 README 是西班牙语开的头。开篇把 Hermes 定义为 Nous Research 的持续自我改进 agent——唯一带学习闭环的 agent，会从经验造 skill、用中改进、主动持久化、搜索过往对话、跨 session 构建你的画像。并强调它不绑在笔记本上，能从 Telegram 聊云上 VM，用任意模型，5 美元 VPS/serverless 都能跑。",
+          "接下来用一张表把核心能力铺开：真 TUI、活在你在的平台（Telegram/Discord/Slack/WhatsApp/Signal/CLI）、闭环学习（策划记忆、自主造 skill、skill 自改进、FTS5 检索、Honcho 辩证用户建模、agentskills.io 兼容）、定时自动化、委托与并行、随处运行、研究就绪。信息量大但表格化后很清晰。",
+          "Instalación rápida 给 Linux/macOS/WSL2 和原生 Windows 两条安装命令，并细说源码安装器会装哪些工具、Git 怎么处理。Primeros pasos 列 hermes 全家桶命令（model/tools/config/gateway/setup/claw migrate/update/doctor）。",
+          "「Evita la colección de claves API」是产品化巧思：Nous Portal 用一个订阅覆盖模型、web 搜索、图像生成、TTS、云浏览器，OAuth 认证，但仍允许按工具用自己的 key（gateway 是 per-backend 不是全有全无）。README 还有 CLI vs 消息平台的命令对照、从 OpenClaw 迁移的完整说明（能导 SOUL.md、记忆、skill、API key、TTS 资源、工作区指令），以及社区链接（Discord、Skills Hub、computer-use-linux MCP、HermesClaw 微信桥）。整体是一个功能极其丰富、国际化、重度产品化的 agent README。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "真正的学习闭环：造 skill、自改进、持久记忆、跨会话用户建模，差异化极强",
+          "运行位置与模型选择都极度灵活，5 美元 VPS 到 serverless 全覆盖",
+          "多平台消息统一 gateway，跨平台连续对话和语音转写",
+          "cron 自动化、隔离 subagent、RPC 脚本降成本，能力全面",
+          "27 万星、多语文档、OpenClaw 迁移支持，社区和生态庞大"
+        ],
+        "watch": [
+          "issues 高达 5.5 万，项目复杂度和问题量都很大，上手排障成本高",
+          "许可证 NOASSERTION（非标准），商用/合规前必须核实授权条款",
+          "主 README 是西班牙语（虽有中文版），英文/中文用户要注意选对版本",
+          "学习闭环和自动造 skill 需谨慎审视其写操作与持久化边界",
+          "重度依赖 Nous 生态（Portal/Honcho）时才有完整体验，否则要自己配一堆 provider"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/NousResearch/hermes-agent"],
+          ["产品主页", "https://hermesagent.com"],
+          ["README 中文", "https://github.com/NousResearch/hermes-agent/blob/main/README.zh-CN.md"],
+          ["文档", "https://hermes-agent.nousresearch.com/docs"],
+          ["Skills Hub", "https://github.com/NousResearch/hermes-agent/tree/main/skills"],
+          ["贡献者", "https://github.com/NousResearch/hermes-agent/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "HunxByts/GhostTrack": {
+    "asOf": "2026-12-11",
+    "verdict": "一个印尼开发者做的 OSINT 信息收集小工具：查 IP 定位、手机号、社交媒体用户名。Python 写成，只有一个单文件脚本 GhostTR.py + 一个 requirements.txt + 一份简短 README。2.1 万星，但要注意它体积轻、无 license、最后一次推送停在 2024-01-11——这是个「上榜靠话题性、工程深度有限」的项目，精写时如实标注它的边界，不硬吹。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个命令行的 OSINT（开源情报）信息收集工具，用来追踪 IP 位置、手机号和社交媒体账号。作者把它定位为「useful tool to track location or mobile number」——可以用来追踪位置或手机号，所以归类为 osint / information gathering。在项目标签里能看到 cybersecurity、osint-python、phone-number、ip-geolocation、termux 这些关键词。",
+          "它面向的是 Termux（安卓上的终端环境）和 Linux 用户——topics 里有 termux、termux-hacks、termux-hacks，README 也专门写了 Termux 的安装方法。这说明它的目标场景是「在手机上做信息搜集」的轻量玩法。",
+          "功能分成几个菜单：IP 追踪（可以配合 thewhiteh4t/seeker 拿到目标 IP）、手机号信息查询、社交媒体用户名查询。README 把它称作 osint 或 information gathering，态度比较直白。",
+          "需要如实说清楚的是：这个仓库非常小——就一个 GhostTR.py 脚本、一个 README、一个 requirements.txt 和一张 asset 图。作者 HunxByts 只有 22 次提交，另一个贡献者 1 次。没有 license 字段（no-license），最后一次推送是 2024-01-11，已经很久没更新。2.1 万星更多反映的是话题性和 OSINT 这个关键词的流量，而不是工程复杂度。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "HunxByts/GhostTrack（无 license）"],
+          ["作者", "HunxByts（印尼开发者，社区标签 indonesia / fyp）"],
+          ["形态", "命令行 OSINT 信息收集脚本"],
+          ["主语言 / 协议", "Python / 无 license"],
+          ["Stars / Forks", "21,136 / 2,862"],
+          ["创建 / 最近推送", "2023-04-15 / 2024-01-11"],
+          ["代码规模", "极小：GhostTR.py 单脚本 + README + requirements.txt"],
+          ["目标平台", "Linux（Debian 系）/ Termux"],
+          ["贡献者", "2 人（HunxByts 22 次 + bakaemon 1 次）"],
+          ["配套工具", "可配合 thewhiteh4t/seeker 获取目标 IP"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "完全的个人小项目，只有两名贡献者，且已长期未更新。没有机器人、没有团队，维护状态基本停滞。",
+        "items": [
+          { "name": "HunxByts", "role": "作者 · 22 次提交", "note": "仓库所有者，README 里署名作者，印尼开发者。", "url": "https://github.com/HunxByts" },
+          { "name": "bakaemon", "role": "1 次提交", "note": "唯一的其他贡献者。", "url": "https://github.com/bakaemon" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "IP 定位", "desc": "IP Track 菜单，可配合 Seeker 工具生成链接拿到目标 IP，再做地理位置查询。" },
+          { "title": "手机号信息查询", "desc": "输入目标手机号搜索公开信息。" },
+          { "title": "社媒用户名查询", "desc": "按用户名在社交媒体平台上搜索目标账号。" },
+          { "title": "Termux 场景", "desc": "专为手机端 Termux 设计，可在安卓终端里跑。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 极简，只有安装依赖和运行的几行。这里如实还原，不补充它没提供的东西。",
+        "items": [
+          {
+            "title": "Linux（Debian）安装依赖",
+            "desc": "装 git 和 python3。",
+            "code": "sudo apt-get install git\nsudo apt-get install python3"
+          },
+          {
+            "title": "克隆并运行",
+            "desc": "克隆仓库、装 Python 依赖、运行主脚本。",
+            "code": "git clone https://github.com/HunxByts/GhostTrack.git\ncd GhostTrack\npip3 install -r requirements.txt\npython3 GhostTR.py"
+          },
+          {
+            "title": "IP 追踪配合 Seeker",
+            "desc": "在 IP Track 菜单里，可配合 thewhiteh4t/seeker 生成链接拿到目标 IP。",
+            "code": "# 先获取 Seeker: https://github.com/thewhiteh4t/seeker"
+          },
+          {
+            "title": "Termux 安装",
+            "desc": "README 有 Termux 安装章节，但素材里那一段是空的（折叠内容未被抓取）。",
+            "code": "# 见 README 'Instalation on Termux' 一节"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这可能是这份榜单里结构最简单的仓库之一——没有子目录分层，没有模块化，就是一个单文件脚本。",
+        "tree": [
+          "GhostTrack/",
+          "├── GhostTR.py        主脚本（全部逻辑）",
+          "├── README.md         简短说明",
+          "├── requirements.txt  Python 依赖",
+          "└── asset/            图片资源"
+        ],
+        "modules": [
+          ["GhostTR.py", "唯一的代码文件，包含所有菜单和查询逻辑。素材未展开其内部实现。"],
+          ["requirements.txt", "Python 依赖清单。"],
+          ["asset/", "README 用的图片资源（logo/截图）。"]
+        ],
+        "stack": ["Python", "无 license", "Termux", "OSINT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 短到几乎没有「解剖」空间：一句定位（追踪位置或手机号，也叫 osint / information gathering）、几行安装命令、三个菜单说明、作者署名。它更像一份随手写的用法备忘，而不是精心维护的项目文档。",
+          "它把作者和 Seeker 工具的链接用 GitHub 折叠块（<details>）包起来，算是一点排版意识。安装说明里「Instalation」拼错了（正确应为 Installation），这种小细节也印证了项目的随手性质。",
+          "值得如实指出的是：README 里没有任何伦理、法律或授权声明——对一个能查手机号和个人信息的 OSINT 工具，这是明显缺失。用它去查别人的信息可能涉及隐私和法律风险，读者必须自己意识到这一点。",
+          "所以这份档案不硬给它套「深度架构」「作者背景故事」——素材里没有的东西就不编。它的价值定位很清楚：一个话题性强、结构极简、已停更的入门级 OSINT 小工具。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "极简单文件，装依赖就能跑，上手零门槛",
+          "Termux 友好，能在手机上做轻量信息查询",
+          "IP / 手机号 / 社媒用户名三类查询，覆盖常见 OSINT 入门场景",
+          "2.1 万星说明它在 OSINT 新手圈有一定认知度"
+        ],
+        "watch": [
+          "无 license——法律上使用、修改、分发的权利都不明确",
+          "最后推送停在 2024-01-11，已长期停更，工具和依赖可能失效",
+          "只有单脚本、无测试、无文档深度，工程质量有限",
+          "查询他人手机号/IP/社媒涉及隐私与法律风险，且 README 无任何合规提醒",
+          "2.1 万星主要靠话题性，别误判成成熟工具"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/HunxByts/GhostTrack"],
+          ["README", "https://github.com/HunxByts/GhostTrack#readme"],
+          ["/ 配套 Seeker", "https://github.com/thewhiteh4t/seeker"],
+          ["作者主页", "https://github.com/HunxByts"],
+          ["贡献者", "https://github.com/HunxByts/GhostTrack/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

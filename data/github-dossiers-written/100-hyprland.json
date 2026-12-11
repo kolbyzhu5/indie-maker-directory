@@ -1,0 +1,183 @@
+{
+  "hyprwm/Hyprland": {
+    "asOf": "2026-12-11",
+    "verdict": "Hyprland 是一个 100% 独立、高度可定制的动态平铺 Wayland 合成器，主打「不牺牲颜值」——渐变边框、多种模糊、动画、辉光、阴影一应俱全。40,959 星、BSD-3-Clause、C++。它最大的技术立场是不依赖 wlroots/libweston/kwin/mutter，完全自研，并提供强大插件系统、内置插件管理器、Socket IPC、Lua 自定义布局，配置保存即时重载。vaxerski 一人近 5,000 次提交绝对主导，是 Linux 桌面圈近年最火的合成器之一。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个独立、动态平铺、高度可定制、还很好看的 Wayland 合成器。README 开篇就把定位钉死——100% independent, dynamic tiling Wayland compositor that doesn't sacrifice on its looks。",
+          "「100% independent」是它的核心立场：不用 wlroots，不用 libweston，不用 kwin，不用 mutter，完全自研。这在 Wayland 合成器生态里相当激进——大多数合成器基于 wlroots 构建，而 Hyprland 选择自己造轮子，换来的是对动画、视觉效果和特性的完全掌控。",
+          "功能密度极高：渐变边框、多种模糊、动画、辉光、阴影、自定义贝塞尔与弹簧曲线、强大插件支持与内置插件管理器、 tearing 支持（提升游戏体验）、配置保存即时重载、全局快捷键、平铺/伪平铺/浮动/全屏、特殊工作区（scratchpad）、窗口组（标签模式）、强大的窗口/显示器/图层规则、Socket IPC、原生 IME 与输入面板支持、完全动态工作区、Lua 自定义布局与每工作区布局等。",
+          "README 特别感谢了 wlroots（过去支撑 Hyprland）、Sway、Vivarium、dwl、Wayfire 等前辈，说明它站在整个平铺 Wayland 社区的肩膀上成长。",
+          "截至 2026-12-11，仓库 40,959 stars、2,229 forks、202 issues，创建于 2022-03-16，最近推送 2026-12-10。贡献榜 vaxerski 4,988 次提交一枝独秀（第二名 fufexan 383），是典型的创始人绝对主导项目。主页 hypr.land，文档在 wiki.hypr.land。",
+          "它用 C++26（TOPICS 里有 cpp26），追求「提供尖端特性、快速活跃开发、代码库易扩展易读」——这几点在 README 的 Features 里被明确列为卖点。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "hyprwm/Hyprland"],
+          ["形态", "动态平铺 Wayland 合成器"],
+          ["主语言 / 许可证", "C++（C++26）/ BSD-3-Clause"],
+          ["Stars / Forks", "40,959 / 2,229"],
+          ["开放 issues", "202"],
+          ["创建 / 最近推送", "2022-03-16 / 2026-12-10"],
+          ["核心立场", "100% 独立，不依赖 wlroots/libweston/kwin/mutter"],
+          ["视觉特性", "渐变边框、多种模糊、动画、辉光、阴影、自定义贝塞尔/弹簧曲线"],
+          ["窗口管理", "平铺/伪平铺/浮动/全屏、特殊工作区、窗口组、窗口/显示器/图层规则"],
+          ["布局", "Dwindle、Scrolling、Master、Monocle、Lua 自定义、插件自定义、每工作区布局"],
+          ["扩展", "强大插件系统 + 内置插件管理器"],
+          ["IPC", "Socket-based IPC"],
+          ["输入", "原生 IME 与输入面板支持"],
+          ["配置", "保存即时重载"],
+          ["主页 / 文档", "https://hypr.land / https://wiki.hypr.land"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "创始人绝对主导项目。vaxerski（Vaxerski / Colin Walker）提交量是第二名的 13 倍，架构与特性方向由他牢牢把控；其余贡献者多为插件、补丁与平台适配。",
+        "items": [
+          { "name": "hyprwm", "role": "官方组织", "note": "Hyprland 及相关项目（Hypr、hyprpm 等）组织账号。", "url": "https://github.com/hyprwm" },
+          { "name": "vaxerski", "role": "4,988 次提交", "note": "创始人 / 核心作者，Hyprland 架构与特性的主导者。", "url": "https://github.com/vaxerski" },
+          { "name": "fufexan", "role": "383 次提交", "note": "第二活跃贡献者，Nix 打包与生态贡献较多。", "url": "https://github.com/fufexan" },
+          { "name": "gulafaran", "role": "197 次提交", "note": "活跃贡献者。", "url": "https://github.com/gulafaran" },
+          { "name": "MightyPlaza", "role": "92 次提交", "note": "活跃贡献者。", "url": "https://github.com/MightyPlaza" },
+          { "name": "outfoxxed", "role": "48 次提交", "note": "活跃贡献者。", "url": "https://github.com/outfoxxed" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "日常桌面", "desc": "作为 Linux 桌面的 Wayland 合成器，管理窗口与显示器。" },
+          { "title": "动态平铺", "desc": "窗口自动平铺，支持伪平铺、浮动、全屏多种模式。" },
+          { "title": "视觉特效", "desc": "渐变边框、模糊、动画、辉光、阴影与自定义曲线。" },
+          { "title": "插件扩展", "desc": "强大插件系统 + 内置插件管理器 hyprpm。" },
+          { "title": "脚本控制", "desc": "Socket IPC 让外部脚本控制窗口与工作区。" },
+          { "title": "自定义布局", "desc": "Lua 或插件编写布局，或按工作区设置不同布局。" },
+          { "title": "游戏优化", "desc": "tearing 支持降低延迟，提升游戏体验。" },
+          { "title": "多语言输入", "desc": "原生 IME 与输入面板支持，适合非英语用户。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 用四个按钮引导：Install、Quick Start、Configure、Contribute，全部指向 wiki.hypr.land。安装按发行版指南，配置从 master tutorial 入手。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "按 wiki 的 installation 指南，不同发行版方式不同。",
+            "code": "# https://wiki.hypr.land/getting-started/installation/"
+          },
+          {
+            "title": "快速上手",
+            "desc": "跟随 master tutorial 完成首次配置。",
+            "code": "# https://wiki.hypr.land/getting-started/master-tutorial/"
+          },
+          {
+            "title": "配置",
+            "desc": "配置文件改完保存即重载，不必重启。",
+            "code": "# https://wiki.hypr.land/configuring/"
+          },
+          {
+            "title": "从源码构建",
+            "desc": "clone 后用 CMake/Makefile 构建；Nix 用户有 flake。",
+            "code": "git clone https://github.com/hyprwm/Hyprland.git\ncd Hyprland\n# 见 CMakeLists.txt / Makefile / flake.nix 与 wiki 构建指南"
+          },
+          {
+            "title": "装插件",
+            "desc": "用内置插件管理器 hyprpm 管理插件。",
+            "code": "# hyprpm 用法见 https://wiki.hypr.land"
+          },
+          {
+            "title": "IPC 脚本",
+            "desc": "用 hyprctl + socket IPC 编写控制脚本。",
+            "code": "hyprctl clients        # 示例：列出窗口\n# 详见 hyprctl/ 目录与 wiki"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "自研合成器的典型布局：src/ 是核心，协议、插件、控制工具、Nix 打包、文档测试分目录组织。",
+        "tree": [
+          "Hyprland/",
+          "├── src/                    合成器核心：渲染、窗口管理、动画、输入、IPC",
+          "├── protocols/              Wayland 协议与自定义协议",
+          "├── hyprctl/               命令行控制工具（走 socket IPC）",
+          "├── hyprpm/                内置插件管理器",
+          "├── hyprtester/ debug-tools/  测试与调试工具",
+          "├── example/               示例配置与插件",
+          "├── nix/ flake.nix          Nix 打包",
+          "├── systemd/                systemd 集成",
+          "├── docs/ assets/           文档与素材（含预览图）",
+          "├── subprojects/            子项目依赖",
+          "├── tests/                  测试",
+          "├── CMakeLists.txt Makefile VERSION  构建与版本",
+          "├── meta/ codeowners.toml  项目元数据与代码归属",
+          "├── CLAUDE.MD AGENTS.md    面向 AI agent 的说明",
+          "└── README.md / LICENSE（BSD-3-Clause）"
+        ],
+        "modules": [
+          ["src/", "核心：Wayland 合成、窗口/工作区管理、渲染管线、动画、输入处理、IPC socket。"],
+          ["protocols/", "实现的 Wayland 协议与 Hyprland 自定义协议，是「最新 Wayland 特性」的落地点。"],
+          ["hyprctl/", "命令行控制工具，通过 socket IPC 与运行中的合成器通信。"],
+          ["hyprpm/", "内置插件管理器，对应 README 的 powerful plugin support 卖点。"],
+          ["nix/ flake.nix", "Nix 生态的一等支持，fufexan 的主要贡献领域。"],
+          ["example/", "示例配置与插件，是学习自定义与扩展的起点。"],
+          ["docs/", "wiki.hypr.land 的源码与素材。"],
+          ["CLAUDE.MD / AGENTS.md", "面向 AI 编码 agent 的项目说明，跟上主流开源项目的治理趋势。"]
+        ],
+        "stack": ["C++26", "Wayland", "CMake", "Ninja", "Nix", "Lua（布局）", "BSD-3-Clause"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一句话 + 一句展开把定位讲清：100% 独立的动态平铺 Wayland 合成器，不牺牲颜值；提供最新 Wayland 特性、高度可定制、所有视觉效果、最强大插件、易用的 IPC，以及比其它合成器更多的 QoL 特性。",
+          "紧接着是四个醒目的按钮式链接：Install、Quick Start、Configure、Contribute，全部指向 wiki.hypr.land。和 Home Assistant 一样，README 是导航卡，深度内容在文档站。",
+          "Features 段是主体，用一长串要点密集罗列能力：所有视觉效果（渐变边框、模糊、动画、辉光、阴影）、100% 独立（不用 wlroots/libweston/kwin/mutter）、自定义贝塞尔与弹簧曲线、插件系统、内置插件管理器、tearing 支持、可扩展易读的代码库、快速活跃开发、敢上尖端特性、配置秒级重载、全局快捷键、多种窗口模式、特殊工作区、窗口组、强大规则、Socket IPC、原生 IME、动态工作区、丰富布局（Dwindle/Scrolling/Master/Monocle/Lua/插件/每工作区）。",
+          "Gallery 段放预览图（prev1/prev2/prev3），用视觉直接证明「好看」这个核心卖点——对一个主打颜值的合成器，这是必要的。",
+          "Special Thanks 段感谢 wlroots（过去的支持）、Sway、Vivarium、dwl、Wayfire，并幽默地概括各自风格（overkill / simple / hacky / graphics），体现社区的传承与作者的个性。",
+          "页脚是大量链接定义（徽章、Stars、Stars chart、PR、Issues、Todo、工作流等）。整份 README 信息密度高、个性鲜明，把「独立、好看、可玩、尖端」四个关键词贯穿到底。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "视觉效果与动画在合成器里属于顶级，且配置保存即时重载",
+          "100% 自研，特性与视觉完全可控，敢上尖端 Wayland 特性",
+          "插件系统 + 内置管理器 + Lua 布局，扩展能力极强",
+          "Socket IPC 与 hyprctl 便于脚本化控制",
+          "原生 IME 支持，对中文等非英语用户友好",
+          "4 万星、活跃开发、文档站完整"
+        ],
+        "watch": [
+          "创始人一人近 5,000 提交，bus factor 风险明显",
+          "自研路线意味着不共享 wlroots 生态的改动，兼容性要自己跟进",
+          "追求 bleeding-edge，稳定性与内核/驱动兼容性可能不如保守合成器",
+          "C++26 代码库 + 自研架构，二次开发门槛高",
+          "配置选项极多，新手调教会花不少时间",
+          "Wayland 生态本身对某些应用（屏幕共享、特定输入场景）仍有兼容问题"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/hyprwm/Hyprland"],
+          ["README", "https://github.com/hyprwm/Hyprland/blob/main/README.md"],
+          ["官网", "https://hypr.land"],
+          ["Wiki / 文档", "https://wiki.hypr.land"],
+          ["安装指南", "https://wiki.hypr.land/getting-started/installation/"],
+          ["贡献指南", "https://wiki.hypr.land/contributing-and-debugging/"]
+        ]
+      }
+    ]
+  }
+}

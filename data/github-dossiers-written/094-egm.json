@@ -1,0 +1,181 @@
+{
+  "google/elephant-goldfish-model": {
+    "asOf": "2026-12-11",
+    "verdict": "EGM（Elephant-Goldfish Model）是 Google 开源的 AI 设计审查插件，核心洞察是「起草设计的人/agent 带着先前对话的上下文，看不见自己的盲点」。它让 Elephant（记得项目上下文）起草规格，再让 Goldfish（不看先前对话、只读文档和源码）用全新视角审查，从而揪出未言明的假设与风险。26,650 星、Apache-2.0、Python。README 用真实案例佐证：一份作者和起草 agent 都认为就绪的设计，被 Goldfish 找出 11 条发现。它支持 Claude Code、Codex、Antigravity、ChatGPT 桌面等多种宿主，是 context engineering 领域很有代表性的实践。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个用「两种记忆角色」给设计文档做新鲜视角审查的开源 agent 插件。README 概括得很好——带着上下文发展想法，用全新的眼睛审查文档。Elephant 持有项目上下文并起草规格；Goldfish 审查者不看先前的对话、只读草稿和引用的源码，因此能暴露未被言明的假设与盲点；最终由人（You）做架构权衡并在实现前批准规格。",
+          "内置的工作流针对软件规格，但它不止于此：README 明确说对其它文档可以用 /egm-review-loop 自选审查者和标准；bootstrap 与 drift 报告针对软件代码库。也就是说它有三块能力：设计起草与审查、自定义审查循环、文档与代码的一致性（drift）检查。",
+          "最硬的证据是 README 的「What a review caught」段：一位 EGM 维护者写了 dashboard 功能设计（比较两周 star 增长），作者和起草 agent 都读过后认为就绪，而无先前对话的审查者在设计评审报告里记录了 11 条发现。举例：计划依赖 npm run build 验证，但那个 build 并不打包被改动的 Cloudflare Worker，读代码的审查者发现后补上了独立的 Worker 打包检查；另有一处没说明重复/无效采样时取哪个 star 数，只读文档的审查者发现后改为每天取最新有效采样。",
+          "它也很诚实：README 明确说 EGM 审查不替代代码审查和测试——后来一次自动 PR review 就发现图表丢了标准动作、代码改了受保护样式表。这种边界声明在 AI 工具里不多见。",
+          "截至 2026-12-11，仓库 26,650 stars、1,981 forks、126 issues，创建于 2026-09-13（很新但增长快），最近推送 2026-12-11。贡献榜 n3wth 158 次提交遥遥领先，dependabot 15，其余零星贡献。主页 egm.dev。",
+          "角色命名本身就是隐喻：Elephant（大象，记忆好）负责记住上下文，Goldfish（金鱼，记忆短）负责「失忆式」审查——这个命名让整个方法论一眼可懂。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "google/elephant-goldfish-model"],
+          ["简称", "EGM"],
+          ["形态", "AI 编码 agent 的设计与评审插件"],
+          ["主语言 / 许可证", "Python / Apache-2.0"],
+          ["Stars / Forks", "26,650 / 1,981"],
+          ["开放 issues", "126"],
+          ["创建 / 最近推送", "2026-09-13 / 2026-12-11"],
+          ["出品方", "Google（google 组织）"],
+          ["核心角色", "Elephant（带上下文起草）+ Goldfish（无上下文审查）+ You（决策批准）"],
+          ["内置工作流", "软件规格起草与设计审查"],
+          ["自定义审查", "/egm-review-loop 自选审查者与标准"],
+          ["代码库能力", "bootstrap 文档生成、drift 报告"],
+          ["支持宿主", "Claude Code、Codex、Antigravity、ChatGPT/Codex 桌面等"],
+          ["审查产物", "zoomoutreport.md、YYYY-MM-DD-DRIFTREPORT.md 等报告文件"],
+          ["主页", "https://egm.dev"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Google 官方开源项目，贡献高度集中在 n3wth 一人。从 README 的成熟度和多宿主支持看，背后有 Google 内部 context engineering 团队的投入，但公开贡献者面较窄。",
+        "items": [
+          { "name": "google", "role": "官方组织", "note": "EGM 出品与维护组织。", "url": "https://github.com/google" },
+          { "name": "n3wth", "role": "158 次提交", "note": "绝对主力贡献者，项目主要作者。", "url": "https://github.com/n3wth" },
+          { "name": "dependabot[bot]", "role": "15 次提交", "note": "依赖更新 bot。", "url": "https://github.com/dependabot" },
+          { "name": "atrearyan", "role": "8 次提交", "note": "贡献者。", "url": "https://github.com/atrearyan" },
+          { "name": "briansuchy", "role": "8 次提交", "note": "贡献者。", "url": "https://github.com/briansuchy" },
+          { "name": "YashDayani", "role": "6 次提交", "note": "贡献者。", "url": "https://github.com/YashDayani" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "设计评审", "desc": "让不看先前对话的 Goldfish 审查设计文档，揪出隐含假设与实现风险。" },
+          { "title": "设计起草", "desc": "Elephant 带着项目上下文把想法写成概念简报，再逐段生成设计草稿。" },
+          { "title": "解决评审发现", "desc": "用 Resolve 技能逐条处理 review findings，与 agent 商定改动。" },
+          { "title": "代码库 bootstrap", "desc": "为既有代码库生成或更新文档。" },
+          { "title": "drift 报告", "desc": "比较文档与当前源码，把差异写进 YYYY-MM-DD-DRIFTREPORT.md。" },
+          { "title": "快速迭代", "desc": "egm-lite 为小改动、规格修订、重构、bug 修复走快车道。" },
+          { "title": "自定义审查", "desc": "egm-review-loop 针对特定审查任务配置一组审查者。" },
+          { "title": "多宿主支持", "desc": "Claude Code、Codex、Antigravity、ChatGPT 桌面等，命令前缀因宿主而异。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先给编码 agent 装完整插件（这样技能能读到 reviewer 提示词和文档标准），再二选一：对已有文档做 60 秒评审，或从零起草设计。审查需要能创建全新 subagent 的会话。",
+        "items": [
+          {
+            "title": "安装（Claude Code）",
+            "desc": "用 marketplace 方式添加并安装插件。",
+            "code": "claude plugin marketplace add google/elephant-goldfish-model\nclaude plugin install egm@egm"
+          },
+          {
+            "title": "安装（Codex / Antigravity）",
+            "desc": "Codex CLI 与 Antigravity CLI 各有命令。",
+            "code": "codex plugin marketplace add google/elephant-goldfish-model\ncodex plugin add egm@egm\n# Antigravity:\nagy plugin install https://github.com/google/elephant-goldfish-model"
+          },
+          {
+            "title": "60 秒评审已有文档",
+            "desc": "对已有设计文档/README/PR 计划做评审，按阶段读报告、决定是否继续。",
+            "code": "/egm:egm-review docs/designs/webhooks.md\n# 报告从 zoomoutreport.md 开始，每阶段给出路径"
+          },
+          {
+            "title": "从零起草设计",
+            "desc": "先 brainstorm 出概念简报，确认后再逐段 draft。",
+            "code": "/egm:egm-brainstorm Add webhook delivery to this project.\n# 确认 conceptsbrief.md → 生成 design-draft.md（逐段暂停征求意见）"
+          },
+          {
+            "title": "drift 检查",
+            "desc": "比较目录内文档与当前源码，把差异写进日期命名的报告。",
+            "code": "# 产物：YYYY-MM-DD-DRIFTREPORT.md\n# 逐条决定更新文档还是改代码"
+          },
+          {
+            "title": "自定义审查循环",
+            "desc": "对非软件规格文档，自选审查者与标准。",
+            "code": "/egm-review-loop  # 配置审查任务与审查者"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库把技能（skills/）、agent 定义、各宿主插件清单、适配器、站点与测试分目录组织。多宿主插件清单（.claude-plugin/.codex-plugin/.cursor-plugin/.gemini 等）是它跨宿主分发的关键。",
+        "tree": [
+          "elephant-goldfish-model/",
+          "├── skills/                   各技能：brainstorm、draft、resolve、bootstrap、lite、review、review-loop 等",
+          "│   └── <skill>/SKILL.md       每个技能的「任务控制」定义",
+          "├── agents/                    reviewer 等 agent 定义",
+          "├── adapters/                  不同宿主的适配层",
+          "├── resources/                 审查标准与知识库",
+          "├── scripts/ tests/            脚本与测试",
+          "├── site/ docs/ assets/        文档站与素材",
+          "├── .claude-plugin/ .codex-plugin/ .cursor-plugin/  各宿主插件清单",
+          "├── .gemini/ .agents/ .plugin/ .windsurf/           其它宿主配置",
+          "├── plugin.json               通用插件清单",
+          "├── openai/ com.github.copilot/   OpenAI/Copilot 相关配置",
+          "├── pyproject.toml             Python 包配置",
+          "├── ACCESSIBILITY.md TESTING.md AI_POLICY.md  规范文档",
+          "└── README.md / LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["skills/", "七大技能的实现，每个技能有 SKILL.md 与 assets/icon.svg，是用户实际调用的能力单元。"],
+          ["agents/", "Goldfish reviewer 等审查 agent 的定义，决定「新鲜视角」如何工作。"],
+          ["resources/", "文档标准、审查清单等知识库，供 reviewer 对照。"],
+          ["adapters/", "把同一套能力适配到 Claude Code、Codex、Antigravity 等不同宿主。"],
+          [".claude-plugin/ 等多宿主清单", "插件市场分发的核心文件，决定各宿主如何发现与安装 EGM。"],
+          ["site/ docs/", "文档站与工作流指南，包括 supported environments 与 verification limits。"],
+          ["tests/ TESTING.md", "测试与验证规范，呼应「审查不替代测试」的定位。"]
+        ],
+        "stack": ["Python", "Agent Skills", "多宿主插件（Claude/Codex/Antigravity 等）", "Subagent", "Markdown 报告", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇用一句话建立方法论：带着上下文发展想法，用新鲜的眼睛审查文档。紧接着解释 Elephant 与 Goldfish 的分工——Elephant 持有项目上下文起草规格，Goldfish 不看先前对话只读草稿和源码，由此暴露隐含假设与盲点，人负责权衡与批准。这个「双记忆角色」是理解整个项目的钥匙。",
+          "「What a review caught」段是全篇最有说服力的部分：用一个真实的 11 条发现的案例，具体展示 Goldfish 如何补上 build 不打包 Worker 的检查、如何澄清重复采样的取值规则。用证据而非形容词证明价值，这比「AI 帮你审查」的空话强得多。",
+          "Install 段按宿主给命令（ChatGPT/Codex 桌面、Antigravity、Claude Code、Codex CLI），并提醒安装后要新开会话。它明确区分「已有文档想评审」和「有想法还没文档」两条路径。",
+          "「60-second review」和「first design」两段给出可复制的命令序列：egm-review、egm-brainstorm、egm-draft，并说明命令前缀在不同宿主的差异（Antigravity/Claude Code 用 /egm:，Codex 用技能选择器），还贴心指出 agy CLI 版本差异导致的前缀坑。",
+          "How it works 用表格把 Elephant / Goldfish / You 的 Context 与 Responsibility 讲清；Choose a skill 用表格列出七个技能及用途。README 明确「你不必走完整序列，每个技能可单独用」。",
+          "整份 README 的基调是严谨而非营销：反复声明 Goldfish 审查需要能创建新 subagent 的环境、审查不替代测试与人的判断、并给出 verification limits。这种克制的诚实，反而让「EGM 能抓到盲点」的主张更可信。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "「双记忆角色」方法论扎实，直击 agent 起草设计的盲点问题",
+          "有真实案例佐证（11 条发现），价值可验证而非空谈",
+          "文档边界诚实：明确审查不替代代码审查与测试",
+          "技能可单独使用，不必走完整流程，灵活度高",
+          "多宿主支持（Claude Code、Codex、Antigravity、ChatGPT 桌面等）",
+          "drift 报告能把文档与源码不一致显式化，适合长期维护的项目"
+        ],
+        "watch": [
+          "强依赖能创建全新 subagent 的会话环境，不支持时审查直接停止",
+          "项目很新（2026-09 创建），命令前缀、技能名可能随版本变动",
+          "贡献高度集中在 n3wth 一人，bus factor 风险",
+          "审查质量取决于 reviewer 提示词与文档标准，以及是否读到了正确源码",
+          "EGM 审查增加流程开销，简单变更用它属于杀鸡用牛刀",
+          "多宿主支持意味着配置碎片化，跨宿主迁移有学习成本"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/google/elephant-goldfish-model"],
+          ["README", "https://github.com/google/elephant-goldfish-model/blob/main/README.md"],
+          ["项目主页", "https://egm.dev"],
+          ["安装指南", "https://github.com/google/elephant-goldfish-model/blob/main/docs/install.md"],
+          ["工作流指南", "https://github.com/google/elephant-goldfish-model/blob/main/docs/workflow.md"],
+          ["贡献指南", "https://github.com/google/elephant-goldfish-model/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

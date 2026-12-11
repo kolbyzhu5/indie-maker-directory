@@ -1,0 +1,173 @@
+{
+  "cursor/plugins": {
+    "asOf": "2026-12-11",
+    "verdict": "Cursor 官方插件仓库，本质是一个巨大的 agent 插件市场清单：每个插件都是根目录下一个独立目录，用自己的 .cursor-plugin/plugin.json 描述能力。它不是传统 IDE 扩展市场，而是给 Cursor agent 增加技能、工具连接和工作流——从 teaching、thermos、orchestrate 到 Gmail、GitHub、Playwright、Salesforce、QuickBooks、Robinhood 等。2.3 万星、783 issues、TypeScript，仓库扩张极快，价值在「官方集成清单 + 明确 manifest 规范」，风险在数量巨大、质量参差和权限边界。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Cursor 官方维护的 agent 插件集合。README 第一句定义得很清楚：Official Cursor plugins for popular developer tools, frameworks, and SaaS products。每个插件是仓库根目录下一个独立目录，并带自己的 .cursor-plugin/plugin.json manifest。",
+          "这里的 plugin 不是 VS Code 那种 IDE 扩展，也不是普通 npm 包。它更像给 Cursor agent 装能力和工作流的模块：有的插件提供技能（Teaching、Ralph Loop、pstack），有的提供工程流程（Thermos、Orchestrate、PR Review Canvas），有的连接外部 SaaS（Gmail、Google Drive、GitHub、Salesforce、HubSpot、Slack/Teams），有的提供 SDK 与 API 规则（Cursor SDK、Origin Apps）。",
+          "README 表格给出了非常宽的能力面。Cursor 自家与核心贡献者维护的插件包括 teaching、continual-learning、cursor-team-kit、thermos、create-plugin、ralph-loop、agent-compatibility、cli-for-agent、pr-review-canvas、docs-canvas、cursor-sdk、origin-apps、orchestrate、pstack、dyl-stack、advisor、grok-voice。这些插件大多围绕「让 agent 更会干活」：学习、记忆、团队流程、深度审查、插件脚手架、兼容扫描、CLI 设计、画布渲染、SDK、并行编排、 advisor 二次判断。",
+          "third_party/ 目录则是集成矩阵：Google 全家桶、Gong、Salesforce、Playwright、GitHub、Ashby、HubSpot、Intercom、Zoom、X、Clay、Circleback、Docusign、Navan、Profound、Juicebox、Outreach、Amplemarket、Klaviyo、Customer.io、MailerLite、Brevo、Typeform、Jotform、Semrush、Ahrefs、GoDaddy、Upwork、Workable、Brex、Todoist、Calendly、Smartsheet、Wrike、Coda、Guru、Fireflies、Otter、Fathom、Craft、Mem、Readwise、Similarweb、Xero、广告平台、CRM、金融数据、交易、Shopify、QuickBooks、Workday 等。它已经从开发者工具扩展成一个覆盖办公、销售、营销、金融和生产力的 agent integration catalog。",
+          "仓库元数据显示：TypeScript、无标准 SPDX 许可证、23,162 stars、2,727 forks、783 issues，创建于 2026-01-23，最近推送 2026-12-10。issues 数量高说明使用面广、反馈活跃，也说明这类「官方集成清单」天然会承受大量兼容、权限与配置问题。",
+          "贡献榜里 poteto 180 次第一，cursoragent 148 次第二，djiang-jq 89 次、minupalaniappan 87 次、ericzakariasson 66 次、sahasravellanki1 54 次。Cursor agent 自己就是第二大提交者，说明仓库高度自动化，插件生成、校验和文档同步可能大量由 agent 完成。",
+          "关键判断：这个仓库不负责替你做鉴权，也不提供统一运行时。它提供的是「官方认可的能力描述」。真正的安全边界仍在每个插件涉及的 OAuth scope、API key、本地命令执行和 Cursor 客户端权限。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "cursor/plugins"],
+          ["形态", "Cursor 官方 agent 插件与集成清单"],
+          ["主语言 / 许可证", "TypeScript / GitHub API 未识别标准许可证"],
+          ["Stars / Forks", "23,162 / 2,727"],
+          ["开放 issues", "783"],
+          ["创建 / 最近推送", "2026-01-23 / 2026-12-10"],
+          ["组织", "Cursor"],
+          ["核心规范", "每个插件独立目录 + .cursor-plugin/plugin.json manifest"],
+          ["插件类别", "Utilities、Developer Tools、Productivity、Integrations、Finance and Legal 等"],
+          ["典型自研插件", "teaching、thermos、orchestrate、pstack、create-plugin、cursor-sdk、advisor、grok-voice"],
+          ["典型第三方集成", "Gmail、Google Drive、GitHub、Playwright、Salesforce、HubSpot、QuickBooks、Robinhood、Coinbase"],
+          ["维护特点", "cursoragent 是第二大提交者，仓库高度 agent 化维护"],
+          ["使用前提", "Cursor 客户端与对应插件所需账号/API 权限"],
+          ["风险边界", "插件会触碰外部 SaaS 数据、本地命令或交易类接口，权限需逐项审查"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Cursor 官方组织主导，核心贡献者既有 Cursor 团队成员，也有社区作者。Eric Zakariasson、Lauren Tan、Dylan Gattey 等名字直接作为插件作者出现在 README 表格里，说明仓库允许个人风格强烈的插件进入官方清单。",
+        "items": [
+          { "name": "cursor", "role": "官方组织", "note": "Cursor 官方组织账号，插件市场发布方。", "url": "https://github.com/cursor" },
+          { "name": "poteto", "role": "180 次提交", "note": "最高频贡献者，承担大量插件与清单维护。", "url": "https://github.com/poteto" },
+          { "name": "cursoragent", "role": "148 次提交", "note": "Cursor agent 账号，说明插件仓库本身由 agent 大量参与维护。", "url": "https://github.com/cursoragent" },
+          { "name": "djiang-jq", "role": "89 次提交", "note": "活跃贡献者。", "url": "https://github.com/djiang-jq" },
+          { "name": "minupalaniappan", "role": "87 次提交", "note": "活跃贡献者。", "url": "https://github.com/minupalaniappan" },
+          { "name": "ericzakariasson", "role": "66 次提交 / 插件作者", "note": "README 中 continual-learning、cursor-team-kit、cli-for-agent、grok-voice 等插件作者。", "url": "https://github.com/ericzakariasson" },
+          { "name": "Lauren Tan", "role": "pstack 插件作者", "note": "以 pstack 插件形式提供高强度 agent 工作流。", "url": "https://github.com/laurentan" },
+          { "name": "Dylan Gattey", "role": "dyl-stack 插件作者", "note": "在 pstack 之上提供个人化 agent 风格与 Figma-to-UI 流程。", "url": "https://github.com/dylan-gattey" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "扩展 Cursor agent 能力", "desc": "给 agent 装插件，让它能连接 SaaS、跑流程、调用 SDK 或遵循特定工程方法。" },
+          { "title": "深度代码审查", "desc": "thermos 提供安全/正确性审计、严格代码质量评分、并行 subagent 与可选 merge-ready PR 流程。" },
+          { "title": "并行任务编排", "desc": "orchestrate 把大任务拆给多个 cloud agent，用 planner、worker、verifier 和结构化交接。" },
+          { "title": "团队工程流程", "desc": "cursor-team-kit 覆盖 CI、code review、shipping、local automation 与 verification。" },
+          { "title": "学习辅助", "desc": "teaching 提供 skill mapping、practice plans 和 learning retrospectives。" },
+          { "title": "文档与 PR 可视化", "desc": "pr-review-canvas 按重要性分组 PR diff，docs-canvas 把文档变成可导航画布。" },
+          { "title": "办公与销售集成", "desc": "Gmail、Google Drive、Calendar、Docs、Sheets、Slides、HubSpot、Salesforce、Gong、Intercom 等。" },
+          { "title": "金融与交易接口", "desc": "QuickBooks、Xero、Webull、Coinbase、Interactive Brokers、eToro、Robinhood、S&P Global 等，但权限风险也最高。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 主要给清单，不展开每个插件的安装命令。实际使用路径是：在 Cursor 中发现/启用插件，按插件要求连接账号或本地工具，再在会话里用自然语言调用。",
+        "items": [
+          {
+            "title": "确定需要的插件", "desc": "先在 README 表格按 Category 和 description 找插件，不要一次性启用所有集成。",
+            "code": "# 看表格列：name / Plugin / Author / Category / description\n# 优先选官方 Cursor 或你信任的作者"
+          },
+          {
+            "title": "查看插件 manifest", "desc": "进入插件目录读 .cursor-plugin/plugin.json，确认名称、描述、工具、技能和依赖。",
+            "code": "cursor/plugins/\n└── <plugin-name>/\n    └── .cursor-plugin/plugin.json"
+          },
+          {
+            "title": "在 Cursor 中启用", "desc": "通过 Cursor 的插件入口启用对应插件；README 没在首页写 CLI 命令，所以以客户端 UI 和插件自身文档为准。",
+            "code": "# 以 Cursor 客户端插件市场/插件管理入口为准\n# 不要绕过客户端手工改 manifest"
+          },
+          {
+            "title": "连接账号与权限", "desc": "第三方集成通常需要 OAuth、API key 或本地工具授权。按最小权限原则只开必要 scope。",
+            "code": "# 高风险类别重点审查：\n# 金融/交易：Robinhood、Coinbase、Interactive Brokers、eToro、QuickBooks\n# 协作/邮件：Gmail、Teams、SharePoint、Zoom"
+          },
+          {
+            "title": "用自然语言调用", "desc": "插件启用后，直接让 Cursor agent 做对应任务；插件提供的 skill 会由 agent 按语义选择。",
+            "code": "Review this PR with thermos-style deep review\nCreate a learning plan for this codebase\nSearch my Gmail for design review threads"
+          },
+          {
+            "title": "自己写插件", "desc": "用 create-plugin 脚手架和 schemas/ 下的规范创建插件，再用仓库脚本校验 manifest。",
+            "code": "# 参考目录\ncreate-plugin/\nschemas/\nscripts/"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "结构非常直白：根目录每个目录就是一个插件，third_party/ 专门放外部 SaaS 集成，schemas/ 与 scripts/ 负责规范和校验，.cursor-plugin/ 与 .claude-plugin/ 说明项目同时照顾 Cursor 和 Claude 插件生态。",
+        "tree": [
+          "plugins/",
+          "├── .cursor-plugin/             仓库级 Cursor 插件配置或示例",
+          "├── .claude-plugin/             Claude 插件兼容配置或示例",
+          "├── schemas/                    plugin.json 等 manifest schema",
+          "├── scripts/                    校验、生成、维护脚本",
+          "├── teaching/ continual-learning/ create-plugin/ advisor/   Cursor 自研/核心插件",
+          "├── thermos/ orchestrate/ pstack/ dyl-stack/ agent-compatibility/   工程工作流插件",
+          "├── cursor-sdk/ origin-apps/ cli-for-agent/ grok-voice/    SDK 与能力插件",
+          "├── pr-review-canvas/ docs-canvas/ continual-learning/    内容与画布类插件",
+          "├── third_party/                Gmail、Google Drive、GitHub、Salesforce 等外部集成",
+          "├── .github/                    CI 与协作模板",
+          "└── README.md                   官方插件清单"
+        ],
+        "modules": [
+          ["<plugin>/.cursor-plugin/plugin.json", "每个插件的身份证：名称、描述、作者、技能、工具和依赖由它声明。"],
+          ["README 插件表", "真正的产品目录：name、Plugin、Author、Category、description 五列，用户按此挑选。"],
+          ["third_party/", "外部 SaaS 集成区。这里插件大多涉及 OAuth、API key、数据读写和权限边界。"],
+          ["schemas/", "清单结构约束。写新插件时应对照 schema，避免 Cursor 无法识别。"],
+          ["scripts/", "仓库维护脚本，承担 manifest 校验、清单同步或批量生成类工作。"],
+          ["create-plugin/", "官方脚手架插件，用于创建新 agent plugin。"],
+          ["cursor-sdk/ 与 origin-apps/", "面向 Cursor API/SDK 的插件，要求先拉 live spec，再按凭据、scope、webhook、分页和错误规则实现。"]
+        ],
+        "stack": ["TypeScript", "Cursor Plugin Manifest", "Agent Skills", "MCP/工具集成", "OAuth/API key 外部服务", "GitHub Actions"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 几乎就是一张大表。开头两句定义：官方插件、面向流行开发工具/框架/SaaS；每个插件独立目录，并有 .cursor-plugin/plugin.json。这两句已经交代了仓库的治理模型——中心化清单，分布式插件。",
+          "Plugins 表是关键资产。列包括 name、Plugin、Author、Category 和 from marketplace 的 description。这个设计让用户不需要读源码就能判断插件是什么、谁做的、属于工具还是集成。比如 thermos 的描述直接写明 thermo-nuclear branch review、deep security/correctness audits、harsh rubrics、parallel subagents、optional merge-ready PR flows；orchestrate 写明用 planner、worker、verifier 做并行云 agent 编排；cli-for-agent 写明 flags、help examples、pipelines、errors、idempotency、dry-run。描述本身就是微型产品文档。",
+          "表格也暴露了仓库的战略：Cursor 正在把 agent 的能力边界从代码编辑扩展到办公、销售、营销、财务、交易、招聘、设计、浏览器自动化。third_party 里出现大量 SaaS 名称，说明 Cursor 想让 agent 成为工作系统的入口，而不只是 IDE 助手。",
+          "README 的弱点是缺少架构、安装、权限和贡献说明。它假设用户已经在 Cursor 生态里，知道插件怎么启用。对于安全敏感场景，这不够——金融和交易类插件列出得很多，但 README 首页没有统一说明 scope、数据流向和审批策略。",
+          "整体看，这是一份「市场目录式 README」。它的价值在于广度和官方背书，不在于深度教程。深度要看每个插件目录自己的 manifest 和文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Cursor 官方维护，插件清单可信度和发现成本低",
+          "覆盖开发、办公、销售、营销、金融、交易等多个场景，扩展面极广",
+          "manifest 规范清晰：一插件一目录 + plugin.json，便于审计和分发",
+          "自研插件质量信号强：thermos、orchestrate、pstack、cursor-sdk、advisor 都针对真实工程痛点",
+          "README 表格含作者、分类和明确描述，选型效率高",
+          "create-plugin 与 schemas/scripts 降低了自建插件门槛"
+        ],
+        "watch": [
+          "无标准 SPDX 许可证，企业复用或二次分发前要看仓库 LICENSE 状态",
+          "783 个开放 issue 说明生态高速扩张，兼容性和配置问题不会少",
+          "第三方集成涉及大量外部账号与数据权限，金融/交易类尤其要严审",
+          "README 缺统一安装、鉴权、数据流向和权限说明，不能只看首页就上生产",
+          "插件数量巨大且作者风格不一，质量必然参差，建议逐插件试用",
+          "cursoragent 是第二大提交者，自动化程度高，版本变化可能很快"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/cursor/plugins"],
+          ["README 插件清单", "https://github.com/cursor/plugins/blob/main/README.md"],
+          ["Cursor 官网", "https://www.cursor.com/"],
+          ["create-plugin 插件", "https://github.com/cursor/plugins/tree/main/create-plugin"],
+          ["schemas 目录", "https://github.com/cursor/plugins/tree/main/schemas"],
+          ["贡献者", "https://github.com/cursor/plugins/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

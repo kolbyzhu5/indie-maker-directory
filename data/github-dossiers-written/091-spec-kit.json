@@ -1,0 +1,186 @@
+{
+  "github/spec-kit": {
+    "asOf": "2026-12-11",
+    "verdict": "Spec Kit 是 GitHub 官方的规格驱动开发（SDD, Spec-Driven Development）工具包：在写「怎么做」之前先定死「做什么、为什么」，给 AI 编码 agent 一套结构化流程、可复用模板和留痕产物。155,019 星、MIT、Python，是 GitHub 自家增长最快的项目之一。它内含三条彼此独立（不是三阶段流水线）的入口：核心的 SDD、按需安装的 bug 修复包、想法评估包，分别对应「凭规格造」「照规格修」「先判断值不值得做」。README 有多语言版，中文读者可直接读 README.zh-CN.md。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：把「先写规格、再让 AI 写代码」这件事工具化的官方套件。README 的定位是——给 AI 编码 agent 带来结构化流程、可复用模板和记录留痕的开源工具包，你可以从三条流程之一开始，按需定制，甚至带进自己的流程。",
+          "关键认知：三条流程是独立入口，不是必须顺序执行的三阶段。SDD（规格驱动开发）随核心打包；bug 修复与想法评估是按需安装的 bundle 扩展。README 特意强调了这一点，避免用户误以为是线性流水线。",
+          "SDD 流程的产物是可审计的规格与计划，而不是一堆聊完就散的对话。它把「规格」作为 agent 与人类之间的契约，代码只是规格的执行结果。",
+          "安装门槛写得很明确：Linux/macOS/Windows 上需要 Python 3.11+、uv、以及一个受支持的 AI 编码 agent。最小命令是 uv tool install specify-cli 加 specify init，并用 --integration 指定接入的 agent（默认示例是 GitHub Copilot）。",
+          "截至 2026-12-11，仓库 155,019 stars、13,915 forks、276 issues，创建于 2025-08-21（很年轻却增长惊人），最近推送 2026-12-10。贡献榜 mnriem 498、localden 361 领先，github-actions[bot] 331 说明 CI 自动化程度高。",
+          "项目自带 spec-driven.md 方法论文档、README 的日/韩/中多语言版本、以及「Spec Kit 如何用自己的流程开发自己」的说明，是典型的 dogfooding 项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "github/spec-kit"],
+          ["形态", "规格驱动开发（SDD）工具包 + CLI"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "155,019 / 13,915"],
+          ["开放 issues", "276"],
+          ["创建 / 最近推送", "2025-08-21 / 2026-12-10"],
+          ["出品方", "GitHub 官方"],
+          ["核心流程", "SDD（规格驱动开发），随核心打包"],
+          ["扩展流程", "Bug 修复、想法评估（按需 bundle 安装）"],
+          ["CLI", "specify-cli，uv tool install 安装"],
+          ["依赖", "Python 3.11+、uv、受支持的 AI 编码 agent"],
+          ["默认集成", "GitHub Copilot（可换其它 agent 的 integration key）"],
+          ["核心命令族", "/speckit-constitution、/speckit-specify、/speckit-plan、/speckit-tasks、/speckit-implement、/speckit-converge"],
+          ["定制机制", "扩展 extensions、预设 presets、工作流 workflows、bundle、项目本地 override"],
+          ["方法论文档", "spec-driven.md"],
+          ["主页", "https://github.github.com/spec-kit/"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "GitHub 官方项目，组织账号直接维护。贡献榜以 GitHub 内部工程人员为主，github-actions[bot] 提交量排第三，反映流程自动化和模板生成的深度集成。",
+        "items": [
+          { "name": "github", "role": "官方组织", "note": "GitHub 官方账号，项目出品与维护方。", "url": "https://github.com/github" },
+          { "name": "mnriem", "role": "498 次提交", "note": "最高频贡献者。", "url": "https://github.com/mnriem" },
+          { "name": "localden", "role": "361 次提交", "note": "核心贡献者。", "url": "https://github.com/localden" },
+          { "name": "github-actions[bot]", "role": "331 次提交", "note": "CI 自动化 bot，参与模板/产物生成。", "url": "https://github.com/github" },
+          { "name": "jawwad-ali", "role": "153 次提交", "note": "活跃贡献者。", "url": "https://github.com/jawwad-ali" },
+          { "name": "Quratulain-bilal", "role": "100 次提交", "note": "活跃贡献者。", "url": "https://github.com/Quratulain-bilal" },
+          { "name": "Noor-ul-ain001", "role": "73 次提交", "note": "活跃贡献者。", "url": "https://github.com/Noor-ul-ain001" },
+          { "name": "marcelsafin", "role": "54 次提交", "note": "活跃贡献者。", "url": "https://github.com/marcelsafin" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "规格驱动开发", "desc": "先把 what/why 写成规格，再由 agent 生成技术计划与任务并执行。" },
+          { "title": "立项目规则", "desc": "用 /speckit-constitution 一次性定下代码质量、测试、可维护性等项目宪法。" },
+          { "title": "Bug 修复流程", "desc": "评估→修复→测试三段分离，报告落在 .specify/bugs/， verdict 分 verified/partial/failed。" },
+          { "title": "想法评估", "desc": "接收→调研→定义→塑形→决定，输出 go/needs-clarification/kill，无需先有代码。" },
+          { "title": "多 agent 集成", "desc": "默认 Copilot，可切换到其它受支持 agent 的 integration key。" },
+          { "title": "流程定制", "desc": "extensions 加功能、presets 调行为、workflows 自动化、bundle 打包角色化配置。" },
+          { "title": "多语言文档", "desc": "README 提供日文、韩文、简体中文版本，降低非英语读者门槛。" },
+          { "title": "既有项目接入", "desc": "提供 existing-project 指南，不必从零开始。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先装 CLI 并初始化项目，然后在编码 agent 的聊天里逐个调用 /speckit-* 技能——注意它们是 agent 技能，不是终端命令，一次调一个、确认结果再往下。",
+        "items": [
+          {
+            "title": "安装 CLI 并初始化",
+            "desc": "用 uv 安装 specify-cli，specify init 建项目，--integration 指定 agent。",
+            "code": "uv tool install specify-cli\nspecify init my-project --integration copilot\ncd my-project"
+          },
+          {
+            "title": "定项目宪法",
+            "desc": "每个项目一次，聚焦代码质量、测试、可维护性。",
+            "code": "/speckit-constitution Create principles focused on code quality, testing, and maintainability."
+          },
+          {
+            "title": "写规格 / 计划 / 任务 / 实现 / 收敛",
+            "desc": "逐功能执行；implement 与 converge 反复，直到报告 Converged。",
+            "code": "/speckit-specify Build a photo organizer with albums grouped by date...\n/speckit-plan Use Vite with vanilla JavaScript. Store metadata in SQLite.\n/speckit-tasks\n/speckit-implement\n/speckit-converge"
+          },
+          {
+            "title": "Bug 修复流程",
+            "desc": "先在项目目录装 opt-in 扩展，再在 agent 里走评估→修复→测试。",
+            "code": "/speckit-bug-assess \"Submitting an empty password crashes the login form.\" slug=login-crash\n/speckit-bug-fix slug=login-crash\n/speckit-bug-test slug=login-crash"
+          },
+          {
+            "title": "想法评估流程",
+            "desc": "同样先装扩展，再走 intake→research→define→shape→decide。",
+            "code": "/speckit-assess-intake \"Let users work offline and sync when they reconnect.\" slug=offline-mode\n/speckit-assess-research slug=offline-mode\n/speckit-assess-define slug=offline-mode\n/speckit-assess-shape slug=offline-mode\n/speckit-assess-decide slug=offline-mode"
+          },
+          {
+            "title": "定制与升级",
+            "desc": "按需加扩展/预设/工作流；升级已有安装查 upgrade guide。",
+            "code": "# 定制见 customization guide；单发模板改动用项目本地 override\n# 升级见 installation / upgrade guide"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库是 CLI + 模板/流程定义 + 扩展生态 + 多语言文档的组合。真正驱动 agent 行为的是 templates/、workflows/、presets/、bundles/ 里的定义和 src/ 里的 CLI 逻辑。",
+        "tree": [
+          "spec-kit/",
+          "├── src/                        specify CLI 源码",
+          "├── templates/                 agent 技能与产物模板（核心资产）",
+          "├── workflows/                  自动化工作流定义",
+          "├── presets/                    行为预设",
+          "├── bundles/                    角色化安装 bundle",
+          "├── extensions/ integrations/  扩展与其它系统集成",
+          "├── .specify/                   项目内规格产物目录约定",
+          "├── scripts/ tests/             脚本与测试",
+          "├── docs/ design/ media/        文档、设计稿、素材",
+          "├── newsletters/                通讯/资讯内容",
+          "├── spec-driven.md              SDD 方法论全文",
+          "├── README.md / .ja/.ko/.zh-CN  多语言 README",
+          "├── pyproject.toml              Python 包与 CLI 入口",
+          "├── DEVELOPMENT.md CONTRIBUTING.md  开发与贡献指南",
+          "└── LICENSE（MIT）"
+        ],
+        "modules": [
+          ["src/", "specify CLI：init、extension 安装、集成管理等命令实现。"],
+          ["templates/", "各 /speckit-* 技能的提示词与产物模板，是工具包的实质内容。"],
+          ["workflows/ presets/ bundles/", "流程自动化、行为调整、角色化打包三层定制机制。"],
+          ["extensions/ integrations/", "扩展与其它 agent/系统的接入点。"],
+          [".specify/", "落地的规格、bug 报告、评估结果都写进项目这个目录，形成审计链。"],
+          ["spec-driven.md", "阐述 SDD 理念与完整方法论，是理解设计动机的必读文档。"],
+          ["README.zh-CN.md", "简体中文入口，国内用户友好。"],
+          ["tests/", "CLI 与模板的自动化测试，配合 github-actions bot 的高频提交。"]
+        ],
+        "stack": ["Python", "uv", "Markdown 模板", "GitHub Copilot / 多 agent", "CLI", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "当前抓取到的 README 是日语版开头（🌱 Spec Kit），中文读者建议直接看 README.zh-CN.md，结构一致。它开门见山摆出三条独立流程，并强调「不是必须顺序执行的三阶段」——这个澄清很关键，说明团队知道用户容易误解。",
+          "「はじめる（开始）」段写清前置条件（Python 3.11+、uv、受支持 agent）和最小命令 uv tool install specify-cli → specify init my-project --integration copilot，并说明如何换成其它 agent，还链接到既有项目指南、安装/升级/CI/排障文档。",
+          "SDD 段讲清 philosophy：在决定 how 之前先定义 what/why；项目级定一次 constitution，功能级走 specify→plan→tasks→implement→converge，并强调 implement 与 converge 要循环到报告 Converged 为止，可加澄清/清单/一致性分析做质量门。",
+          "Bug 修复段的价值在于「诊断、修复、验证分离」：agent 只修已评估的原因，再验证原症状是否消失；产物落在 .specify/bugs/<slug>/，最终判定 verified/partial/failed，并明确「没有验证就不算修好」。",
+          "想法评估段最有意思：它能在没有源码的项目上工作，走 intake→research→define→shape→decide，最后三选一 go/needs-clarification/kill，并明确「有理由地停止也是有用结果」，go 之后再交给 /speckit-specify。",
+          "定制段把机制分层讲清：extensions 加功能、presets 调行为、workflows 自动化、bundle 打包角色化配置、单发改动用项目本地 override。这是一份把「流程产品化」做到位的 README——它卖的不是代码，是一套可审计的开发纪律。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "GitHub 官方出品，方法论和模板质量有背书，且 dogfooding 自己用自己",
+          "三条流程覆盖从想法评估、规格开发到 bug 修复的完整生命周期",
+          "把规格变成留痕产物，agent 行为可审计、可回溯",
+          "Multi-agent 支持，默认 Copilot 且能切换到多种主流 agent",
+          "定制机制分层清晰（扩展/预设/工作流/bundle/override），可扩展性强",
+          "多语言 README + 15.5 万星，社区与文档资源丰富"
+        ],
+        "watch": [
+          "强依赖 AI 编码 agent 与 uv/Python 环境，纯手动团队用不上",
+          "流程较重，小改动或快速原型走全套 SDD 会显得繁琐（可用 lite 思路或跳过）",
+          "三条流程是独立入口，新手仍容易误当成线性流水线，需要自己判断从哪进",
+          "命令是 agent 技能而非终端命令，不同 agent/模式调用方式可能不同，有学习成本",
+          "项目很年轻（2025-08 创建），迭代快，流程和命令名可能变动",
+          "规格质量仍取决于人写的 constitution/specify 输入，工具不能替你做产品判断"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/github/spec-kit"],
+          ["README 中文", "https://github.com/github/spec-kit/blob/main/README.zh-CN.md"],
+          ["项目主页", "https://github.github.com/spec-kit/"],
+          ["SDD 方法论", "https://github.com/github/spec-kit/blob/main/spec-driven.md"],
+          ["安装指南", "https://github.com/github/spec-kit/blob/main/docs/installation.md"],
+          ["贡献指南", "https://github.com/github/spec-kit/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

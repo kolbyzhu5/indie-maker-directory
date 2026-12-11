@@ -1,0 +1,178 @@
+{
+  "thedotmack/claude-mem": {
+    "asOf": "2026-12-11",
+    "verdict": "Claude-Mem 解决一个所有编码 Agent 都有的问题：每次新会话都从零开始，重读同样的文件、重问同样的问题、重踩已经一起修过的坑。它的做法是「在 Agent 旁边跑第二个 Agent 做笔记」——把会话中每个工具调用压缩成简短 observation，下次会话开头给一个精简索引、需要时才拉取细节。12.2 万星、TypeScript、Apache-2.0，支持 Claude Code、OpenClaw、Codex、Gemini、Hermes、Copilot 等十多个 Agent。它还带一套 My Work 工作台（focus areas、requests、review stack、规则学习），本质上是「给编码 Agent 的长期记忆 + 任务管理层」。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给编码 Agent 的跨会话持久记忆。README 的痛点描述很传神——每个新会话 Agent 都从零开始，重读同样的文件、重问同样的问题、又走进你们已经一起修过的错误里。",
+          "核心机制：Claude-Mem 在 Agent 旁边跑第二个 Agent（observer），在它工作时做笔记；下次会话以一个「重要的内容精简索引」开场，只在需要时才拉取细节。支持 Claude Code、Codex、Cursor、OpenCode 等（能完整记录）；Copilot CLI、Goose、Roo Code、Warp、Zed、Amp 等只能搜索记忆、不记录会话。",
+          "安装体验被精心设计：npx claude-mem install，自动发现机器上的 Agent 并询问要配哪些；交互式终端可填邮箱、--setup defer 适合无人值守（留链接给用户首次访问）；可以从 Claude Code 插件市场装。内存数据默认存在本机的 ~/.claude-mem，云同步是可选（opt-in）。",
+          "记忆提供者有选择：claude-mem observer（默认，30 天免费试用后回落到 Anthropic plan）、自己的 OpenRouter/Gemini key、或直接用 Anthropic plan。README 明确隐私细节：<private> 块在存储/搜索/云同步前会被移除；截图默认保留本地、只在云同步开时上传、图像推单独启用才发给 observer 模型；匿名使用分析默认开启、可用 telemetry disable 关闭。",
+          "除了记忆，还有一套 My Work 工作台：Focus areas（按目标分组请求）、Requests（每个请求一行，按 Needs you/Working/Idle/Shipped 分类）、Review Stack（卡片式审阅）、My Rules（从你的工作方式里学规则，批准后进 MY-RULES.md）、Find work（Cmd/Ctrl K 搜索）、Workspace（主题/语言/团队）、Machine and sync（云同步、worker 版本、学习运行）。",
+          "架构上（README Architecture 段）：hooks 把每次工具调用交给本地 worker → observer agent 把活动变成 observation、会话结束写摘要 → 下次会话注入精简索引。数据库用 SQLite + FTS5，混合搜索用 Chroma 向量库，v3→v5 演进。",
+          "截至 2026-12-11，约 12.25 万星、1.07 万 fork、91 个开放 issue，2025-08-31 创建、最近推送当天。主语言 TypeScript，Apache-2.0。贡献者 thedotmack（2,951）、Afloat16（508）、rudycelekli（260）领先，也有 Copilot/claude 等 AI 账号，是个人主导 + 社区 + AI 辅助的项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "thedotmack/claude-mem"],
+          ["形态", "编码 Agent 的跨会话持久记忆 + 工作台"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "122,535 / 10,711"],
+          ["开放 issues", "91"],
+          ["创建 / 最近推送", "2025-08-31 / 2026-12-11"],
+          ["核心机制", "第二个 observer agent 做笔记，下次会话注入精简索引、按需拉细节"],
+          ["支持的 Agent", "Claude Code、OpenClaw、Codex、Gemini、Hermes、Copilot、OpenCode、Cursor 等十多个"],
+          ["仅搜索不记录", "Copilot CLI、Goose、Roo Code、Warp、Zed、Amp"],
+          ["安装", "npx claude-mem install / Claude Code 插件市场 / 各 IDE 的 --ide 参数"],
+          ["记忆存储", "本机 ~/.claude-mem，云同步 opt-in"],
+          ["记忆提供者", "claude-mem observer / 自带 OpenRouter/Gemini key / Anthropic plan"],
+          ["技术栈", "SQLite + FTS5、Chroma 向量库、Bun worker、hybrid search"],
+          ["工作台", "Focus areas、Requests、Review Stack、My Rules、Find work、TeamBrain"],
+          ["隐私", "<private> 块移除、截图默认本地、分析可关闭"],
+          ["官网", "https://claude-mem.ai"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人主导项目，创始人 thedotmack 提交量断层领先；贡献者里有 Copilot、claude 等 AI 账号，反映 AI 辅助开发。91 个开放 issue 相对 star 数很低，维护压力可控。",
+        "items": [
+          { "name": "thedotmack", "role": "2,951 次提交 / 创始人", "note": "项目发起与核心维护者。", "url": "https://github.com/thedotmack" },
+          { "name": "Afloat16", "role": "508 次提交", "note": "核心贡献者。", "url": "https://github.com/Afloat16" },
+          { "name": "rudycelekli", "role": "260 次提交", "note": "核心贡献者。", "url": "https://github.com/rudycelekli" },
+          { "name": "DeryFerd", "role": "161 次提交", "note": "活跃贡献者。", "url": "https://github.com/DeryFerd" },
+          { "name": "Copilot", "role": "61 次提交", "note": "AI 账号贡献。", "url": "https://github.com/Copilot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "跨会话记忆", "desc": "下次会话从上次停下的地方继续，不再重读重问。" },
+          { "title": "渐进式披露", "desc": "开头给精简索引，按需拉细节，header 显示每层 token 成本。" },
+          { "title": "搜索历史", "desc": "mem-search skill 三步（索引/时间线/细节）搜项目历史。" },
+          { "title": "My Work 工作台", "desc": "focus/requests/review/rules 一屏看清 Agent 做了什么、等你做什么。" },
+          { "title": "学习规则", "desc": "从你的工作方式提规则，批准后让 Agent 遵守。" },
+          { "title": "团队协作", "desc": "TeamBrain 可选共享工作区，成员归属与发现链接。" },
+          { "title": "隐私控制", "desc": "<private> 块移除、截图本地、云同步可选。" },
+          { "title": "多 Agent 支持", "desc": "一套记忆接十多个编码 Agent 与 OpenClaw 网关。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "npx 安装最简单，自动发现并配置 Agent。装完正常干活，第二个会话就有记忆；云同步与记忆提供者按需选择。",
+        "items": [
+          {
+            "title": "快速安装",
+            "desc": "npx 安装，交互式选 Agent 与配置；无人值守用 --setup defer。",
+            "code": "npx claude-mem install --setup browser\n# 无人值守：npx claude-mem install --setup defer\n# 跳过登录：--provider 或 CLAUDEMEMONLINEOPTIN=false"
+          },
+          {
+            "title": "插件市场安装",
+            "desc": "在 Claude Code 里装，重启即生效。",
+            "code": "/plugin marketplace add thedotmack/claude-mem\n# 重启 Claude Code，新会话自动带记忆"
+          },
+          {
+            "title": "装到单个 Agent",
+            "desc": "用 --ide 指定具体 Agent。",
+            "code": "npx claude-mem install --ide opencode\n# --ide pi / --ide dsh / --ide grok-bot 等\n# 完整列表见 npx claude-mem --help"
+          },
+          {
+            "title": "OpenClaw 网关",
+            "desc": "一条命令装成持久记忆插件，可选推送到 IM。",
+            "code": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash"
+          },
+          {
+            "title": "查看工作台",
+            "desc": "启动 worker，浏览器打开 My Work。",
+            "code": "npx claude-mem start\nnpx claude-mem status   # 看端口\n# 打开 http://localhost:<port>/"
+          },
+          {
+            "title": "隐私与分析",
+            "desc": "关分析、控制云同步与截图。",
+            "code": "npx claude-mem telemetry disable\n# 用 <private> 块包住敏感信息\n# Settings 里关「Keep images」"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript monorepo，主体在 src/（CLI、hooks、adapters），claude-mem command 是入口；还有大量 Agent/平台适配目录（openclaw、hermes、cursor、grok-bot 等）与云/服务端。",
+        "tree": [
+          "claude-mem/",
+          "├── src/npx-cli/index.ts   claude-mem 命令（install/start/search/doctor 等）",
+          "├── src/cli/hook-command.ts  hooks 入口（每 Agent 一个 adapter）",
+          "├── src/cli/adapters/       各 Agent 的事件适配器",
+          "├── services/ worker 服务（HTTP API + Bun 管理）",
+          "├── plugin/ .claude-plugin/ .codex-plugin/ .cursor-plugin/ 等  各平台插件",
+          "├── openclaw/ hermes/ claude-mem-cursor/ claude-mem-grok-bot/  集成",
+          "├── claude-mem-cloud/       云同步",
+          "├── install/ scripts/       安装与脚本",
+          "├── docs/ examples/ tests/  文档、示例、测试",
+          "├── docker-compose.yml docker/  容器部署",
+          "└── LICENSE NOTICE AGENTS.md CLAUDE.md"
+        ],
+        "modules": [
+          ["src/npx-cli/index.ts", "CLI 入口：安装、修复、doctor、start、search 等。"],
+          ["src/cli/hook-command.ts + adapters/", "各 Agent 生命周期 hook，把工具调用交给本地 worker。"],
+          ["services/", "worker 服务：HTTP API、observation 处理、摘要、记忆注入。"],
+          ["plugin/ 各 *-plugin/", "Claude/Codex/Cursor/Grok/Qoder 等平台的插件适配。"],
+          ["claude-mem-cloud/", "云同步（opt-in），写时同步。"],
+          ["docs/", "架构、hooks、worker、数据库、搜索、配置等文档。"]
+        ],
+        "stack": ["TypeScript", "Bun", "SQLite + FTS5", "Chroma 向量库", "hybrid search", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一句 slogan 直击痛点：「Your coding agent forgets everything between sessions. Claude-Mem remembers for it.」然后是 preview GIF 与 star-history 图。",
+          "接着用一段话讲清痛点与解法：新会话从零开始、重读重问重踩坑；Claude-Mem 在 Agent 旁边跑第二个 Agent 做笔记，下次会话给精简索引、按需拉细节；并列出支持的 Agent 与「仅搜索不记录」的那批。",
+          "Quick Start 写得极其细致，甚至区分「给 AI agent 安装」的场景：如果用户在场就 --setup browser 并让它保持运行；无人值守终端用 --setup defer；强调「Don't make their choices for them」（别替用户做选择）。这种对自动化安装伦理的关注很少见。",
+          "安装章节讲了记忆提供者的选择（observer 30 天试用、自带 key、Anthropic plan）、跳过登录的方式、数据位置（~/.claude-mem）、云同步 opt-in、分析默认开启可关闭——把商业模式的触点（试用、订阅、checkout）都摊开说明，透明度高。",
+          "「What You Get」详述 My Work 工作台的每个视图（Focus、Requests、Review Stack、My Rules、Find work、Workspace、Machine），「Memory that runs on its own」讲渐进式披露、mem-search、TeamBrain、secret 保护、截图策略。这部分占了很大篇幅，说明它已超出「记忆插件」，在做 Agent 任务管理。",
+          "文档与架构段把内部讲得很清楚：How It Works 三步（hooks 交工具调用 → observer 做笔记 → 下次注入索引）、Architecture（v3→v5 演进、hooks、worker、SQLite+FTS5、Chroma 混合搜索）。结尾的 Best Practices（Context Engineering、Progressive Disclosure）表明它有明确的方法论主张。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "直击编码 Agent 跨会话失忆的普遍痛点，价值明确",
+          "observer 双 Agent 做笔记 + 渐进式披露，token 效率高",
+          "支持十多个主流编码 Agent 与 OpenClaw 网关",
+          "My Work 工作台与规则学习，超出纯记忆插件",
+          "隐私设计细（<private>、截图本地、云同步 opt-in）",
+          "Apache-2.0 + 12 万星，社区认可度高，issue 少维护可控"
+        ],
+        "watch": [
+          "依赖 hook 机制，部分 Agent 只能搜索记忆、无法记录会话",
+          "observer 是额外 Agent，会产生 token/费用（有试用与订阅）",
+          "记忆质量依赖 observer 判断，可能记错或漏记",
+          "云同步与商业功能（TeamBrain、observer）有订阅成本",
+          "本人主导项目，bus factor 风险存在",
+          "数据默认本地但分析默认开启，隐私设置需主动了解"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/thedotmack/claude-mem"],
+          ["官网", "https://claude-mem.ai"],
+          ["文档", "https://docs.claude-mem.ai"],
+          ["安装指南", "https://docs.claude-mem.ai/docs/installation"],
+          ["架构说明", "https://github.com/thedotmack/claude-mem/tree/main/docs"],
+          ["OpenClaw 集成", "https://docs.claude-mem.ai/docs/integrations/openclaw"]
+        ]
+      }
+    ]
+  }
+}

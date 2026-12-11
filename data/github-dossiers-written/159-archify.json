@@ -1,0 +1,167 @@
+{
+  "tt-a1i/archify": {
+    "asOf": "2026-12-11",
+    "verdict": "Archify 是一个 Agent Skill：把任何你想理解、规划或分享的东西变成交互可视化——一句话就能把仓库画成图，也能把复杂问题答成「一页纸」。10 种图、Architecture Diagnosis（依赖环/耦合/热点/分层违规，都链到源码）、Story 视频（1080p/60fps）、PR walkthrough（变更直接标在图上，可挂到 GitHub PR/GitLab MR）。输出是自包含 HTML，离线可看、可交互、可分享。支持 Claude Code、Codex、Cursor、OpenCode、Copilot、Devin。JavaScript、Apache-2.0、107,600 星，曾登 GitHub Trending 周榜全语言第一。注意素材 README 在末尾被截断。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：把任何你想理解、规划或分享的东西变成交互式视觉——「Turn anything you want to understand, plan, or share into an interactive visual」。一句「帮我画图：Browser → API → Redis cache → PostgreSQL fallback」就能出图；也可以让 agent 读仓库，生成有源码依据的架构图。",
+          "两种输出形态。其一是图：10 种图类型，支持在对话里持续精修（「加 Redis」「把认证移到左边」「高亮回滚路径」），保留 typed source 便于定点迭代。其二是 Explainer「一页纸答案」：不是每个问题都适合一张图，问一个复杂问题，Archify 给「结论先行 + 每个问题一块面板」的页面，含表格、步骤、图表、代码和经过校验的图；声明带编号来源、仓库摘录钉到某个 commit、点节点开完整交互视图；一个 HTML 文件、四种样式、明暗主题，可导出 PNG/WebP/JPG 长图或打印 PDF。",
+          "Explainer 有三种模式，可在对话里说或写进 agent 全局规则文件（如 ~/.codex/AGENTS.md、~/.claude/CLAUDE.md）切换：[archify explainer: on-demand] 关闭主动提议、[archify explainer: proactive] 对符合条件的复杂答案自动出页、[archify explainer: always-on] 每 eligible 回复都附一页。默认是 offer 模式：先在聊天里答，每段对话最多提议一次 Explainer。",
+          "Architecture Diagnosis 是硬核能力：读仓库、展示它实际怎么咬合——依赖环、紧耦合模块、复杂度热点、分层规则破坏，每条都链到背后的源码，并附一个可交给 agent 的修复任务；与架构图配合时，每个组件显示 issue 数。支持 JS/TS、Python、Java、Go、Rust、C、C++，结果是一个离线 HTML 文件。它把仓库依赖画成径向星图和可旋转 3D 模型，但「Diagnosis 只在你同意后启动」，从已装 Skill 运行、无需额外安装。",
+          "另外两个亮点：Story video——给任意图加引导式故事，页面多出带时间轴和字幕的 Story 模式，Export → Story video 以 1080p/60fps 录成 WebM/MP4，多张图还能编排成一个 stage 页面或视频；PR walkthrough——让 agent 解释一个 PR 或分支，变更直接标在图上，明暗两张图可挂到 GitHub PR/GitLab MR；默认安装带 archify-pr 伴随 Skill，只在准备 PR 且 diff 较大时才提议，文档、lockfile、格式化等小改动保持静默。",
+          "安装与隐私：一句「Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt」让 agent 自装，或 npx skills add 指定 agent（cursor/codex/claude-code/opencode/github-copilot/devin）与 --global --copy。更新检查只 GET 固定 manifest 显示可选提醒，绝不下载安装更新；服务端只看到 IP 与时间，收不到版本、agent、项目数据、prompt、账号/设备 ID 或 ETag；可用 ARCHIFYUPDATECHECKDISABLED=1 彻底断网，ARCHIFYUPDATENOTICEDISABLED=1 或 --no-update-notice 去掉提醒。",
+          "截至 2026-12-11，约 107,600 星、7,447 fork、383 个开放 issue，2026-04-15 创建、最近推送 2026-12-11。主语言 JavaScript，Apache-2.0（另有 LICENSE-MIT），tt-a1i（2,072 次提交）主导。仓库含 archify/、archify-pr/、viewer/、website/、benchmarks/、examples/、llms.txt 等，README 有英/中/日/韩多版。曾获 GitHub Trending 周榜全语言第一（作者 2026-09-01 截图）、被 QbitAI 报道。",
+          "来源边界：素材 README 在末尾「DeepSeek Harness」段落被截断（DSH 插件细节未读完）；赞助商表格是 HTML 且在清洗后有残留，本文不展开商业推广内容；社区案例、Proof Lab 场景、交互示例等以 README 文字为准，未在缓存中逐一验证。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "tt-a1i/archify"],
+          ["形态", "把任意想法/仓库变成交互图的 Agent Skill"],
+          ["主语言 / 许可证", "JavaScript / Apache-2.0（另含 MIT）"],
+          ["Stars / Forks", "107,600 / 7,447"],
+          ["开放 issues", "383"],
+          ["创建 / 最近推送", "2026-04-15 / 2026-12-11"],
+          ["定位", "交互可视化：图、一页纸 Explainer、架构诊断、故事视频、PR walkthrough"],
+          ["图类型", "10 种，可在对话里持续精修"],
+          ["Explainer", "结论先行 + 一问一面板；带来源、钉 commit；单 HTML 四样式明暗主题"],
+          ["Architecture Diagnosis", "依赖环/耦合/热点/分层违规，链源码 + 修复任务；7 种语言；经同意才启动"],
+          ["Story video", "1080p/60fps WebM/MP4；多图可编排成 stage"],
+          ["PR walkthrough", "变更标在图上，挂 GitHub PR / GitLab MR；archify-pr 伴随 Skill"],
+          ["输出", "自包含单文件 HTML，离线交互，导出 PNG/WebP/JPG/PDF"],
+          ["支持 agent", "Claude Code、Codex、Cursor、OpenCode、Copilot、Devin（+ DSH 社区插件）"],
+          ["稳定版本", "v3.3.5"],
+          ["官网", "archify.si"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 tt-a1i 绝对主导；贡献者数据依据缓存（赞助与开发由 Devin 参与自动 PR 审查）。",
+        "items": [
+          { "name": "tt-a1i", "role": "2,072 次提交 / 作者", "note": "作者与核心维护者。", "url": "https://github.com/tt-a1i" },
+          { "name": "outlier27-cell", "role": "411 次提交", "note": "主要贡献者。", "url": "https://github.com/outlier27-cell" },
+          { "name": "sunsunsun-java", "role": "95 次提交", "note": "贡献者。", "url": "https://github.com/sunsunsun-java" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "一句话画图", "desc": "描述一个流程或让 agent 读仓库，生成有源码依据的交互架构图。" },
+          { "title": "一页纸答案", "desc": "复杂问题答成结论先行的 Explainer：表格/步骤/图表/代码/校验图。" },
+          { "title": "源码可核验", "desc": "声明带编号来源，仓库摘录钉到 commit，点节点开完整视图。" },
+          { "title": "架构诊断", "desc": "找依赖环、耦合、热点、分层违规，链源码并给可交付 agent 的修复任务。" },
+          { "title": "故事视频", "desc": "给图加时间轴与字幕，导出 1080p/60fps 视频。" },
+          { "title": "PR 讲解", "desc": "把变更直接标在图上，挂到 GitHub PR / GitLab MR。" },
+          { "title": "离线自包含", "desc": "输出单文件 HTML，离线可交互，导出长图或 PDF。" },
+          { "title": "持续精修", "desc": "保留 typed source，「加 Redis」「高亮回滚路径」都能增量改。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "让 agent 读 llms.txt 自装，或用 npx 指定 agent 安装；然后一句话画图或直接问问题。",
+        "items": [
+          {
+            "title": "让 agent 自装",
+            "desc": "把这句贴给 Cursor/Claude Code/Codex/OpenCode。",
+            "code": "Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt"
+          },
+          {
+            "title": "或命令行装",
+            "desc": "npx skills add 指定 agent；--copy 复制而非软链。",
+            "code": "npx -y skills@latest add https://archify.si --skill archify --skill archify-pr \\\n  --agent cursor --agent codex --agent claude-code --agent opencode \\\n  --agent github-copilot --agent devin --global --copy --yes"
+          },
+          {
+            "title": "一句话画图",
+            "desc": "无需仓库，直接描述；有仓库可让 agent 读后画源码支撑图。",
+            "code": "Use Archify to draw: Browser -> API -> Redis cache -> PostgreSQL fallback.\n# 有仓库：Analyze this repository, then use archify to create a high-level runtime architecture diagram."
+          },
+          {
+            "title": "问一页纸答案",
+            "desc": "复杂问题直接用 answer as one page。",
+            "code": "Use Archify to answer as one page: our API's P99 went from 80 ms to 600 ms while the mean barely moved. What is the likely cause?"
+          },
+          {
+            "title": "诊断 / 故事 / PR",
+            "desc": "诊断需同意后启动；故事与 PR 讲解按需触发。",
+            "code": "Use archify Code Analysis on this repository: show module coupling, dependency cycles and hotspots.\nUse archify to add a guided story to this diagram and export it as a video."
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：主 Skill、PR 伴随、查看器、站点与基准测试分居各目录。",
+        "tree": [
+          "archify/",
+          "├── archify/ archify-pr/      主 Skill 与 PR 伴随 Skill",
+          "├── viewer/                   自包含 HTML 查看器",
+          "├── website/ docs/             站点与文档",
+          "├── examples/ benchmarks/ experiments/  示例、基准、实验",
+          "├── integrations/ tools/      集成与工具",
+          "├── community/ journal/        社区案例与日志",
+          "├── llms.txt                   agent 自装入口",
+          "├── archify.zip                预打包 Skill",
+          "├── DESIGN.md PRODUCT.md REVIEWING.md ROADMAP.md  设计/产品/评审/路线",
+          "└── package.json pnpm-workspace.yaml test/  JS 工作区与测试"
+        ],
+        "modules": [
+          ["archify/", "主 Skill：图生成、Explainer、Diagnosis、Story 能力。"],
+          ["archify-pr/", "PR walkthrough 伴随 Skill，仅在较大 diff 时提议。"],
+          ["viewer/", "自包含 HTML 查看器，离线交互与导出。"],
+          ["llms.txt", "agent 自装的入口说明文件。"]
+        ],
+        "stack": ["JavaScript", "Mermaid / diagrams-as-code", "单文件 HTML", "MCP（DSH 社区插件）", "pnpm workspace", "WebM/MP4 导出"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句 headline（把任何想理解/计划/分享的东西变成交互视觉）加一段 60 秒演示视频开场，演示「画整仓库→把发现标到图→讲解真实 PR→导出视频」的完整链路，然后给两条安装与使用命令：让 agent 读 llms.txt 自装，和一句话画图。",
+          "「Ask a question, get a one-page answer」是新形态的重头：明确「不是每个答案都是一张图」，给 Explainer 的四条价值（结论先行、解释性图、易核验、易分享），再用一个 P99 从 80ms 到 600ms 的诊断提问做示例；随后详述三种模式与全局规则写法，把「默认 offer、每段对话最多提议一次」的克制策略写明。",
+          "Diagnosis、Story、PR walkthrough 三节各自独立且给触发话术；Diagnosis 特别强调「经你同意才启动」并列出支持的 7 种语言，PR 节说明伴随 Skill 对小改动静默。",
+          "「Easy to extend」用社区真实案例（多 agent 架构 + Kimi 执行池、上海 CityWalk 四日行程、把架构图带进飞书/钉钉讨论）展示「输出是独立 HTML、可继续改」的开放性；「Download it. Open it.」强调整体自包含、离线可交互、分享即带走交互（外链需联网）。",
+          "安装与更新检查一节把隐私边界写得极细：检查只 GET 固定 manifest、服务端只见 IP/时间、不收版本/agent/项目数据/prompt/设备 ID/ETag、可用两个环境变量分别关断网与提醒、提醒本身离线零请求。这种透明度在带「自动检查更新」的工具里少见。",
+          "来源边界：素材 README 在末尾 DSH 段落被截断，DeepSeek Harness 插件细节未读完；赞助商 HTML 表格含商业推广，本文不展开；Proof Lab、交互示例、社区作品以文字为准，未在缓存中逐一验证；所有「截图/视频」类证据无法在缓存中观看。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把「理解/规划/分享」统一成交互可视化，图 + 一页纸 + 诊断 + 视频 + PR 覆盖广",
+          "声明带编号来源、摘录钉 commit，图不是拍脑袋，可核验",
+          "输出自包含 HTML，离线可看、单文件可分享、导出格式全",
+          "Diagnosis 找依赖环/耦合/热点并给修复任务，经同意才启动，边界清楚",
+          "更新检查的隐私设计透明，可彻底断网",
+          "107,600 星、周榜第一、多语言文档、社区案例活跃"
+        ],
+        "watch": [
+          "383 个开放 issue，功能面广，各能力的稳定性需分别验证",
+          "依赖 coding agent 生成，输出质量受所用模型影响",
+          "README 素材末尾被截断，DSH 等部分集成细节未覆盖",
+          "含赞助商推广与商业模型链接，阅读文档时需甄别",
+          "Explainer/Diagnosis 等高级能力有「模式/同意/规则」概念，新手有学习成本",
+          "交互示例多为社区自制，通用性与可复现性需自行判断"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/tt-a1i/archify"],
+          ["官网", "https://archify.si"],
+          ["README（中文）", "https://github.com/tt-a1i/archify/blob/main/README_ZH.md"],
+          ["llms.txt（自装入口）", "https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt"]
+        ]
+      }
+    ]
+  }
+}

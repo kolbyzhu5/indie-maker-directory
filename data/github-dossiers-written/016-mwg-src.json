@@ -1,0 +1,148 @@
+{
+  "GoogleChrome/modern-web-guidance-src": {
+    "asOf": "2026-12-11",
+    "verdict": "四大浏览器厂商联手给 AI 编程 agent 补的一堂课：把 web 平台的最新能力、最佳实践和兼容性数据直接塞进 agent 的上下文，让它别再生成过时的老代码。由 Google Chrome、Microsoft Edge、Mozilla Firefox 和 MDN 团队共同维护。核心洞察很准——LLM 训练数据里全是遗留代码，所以 agent 默认写老模式。280 个现代 web 特性 + 210 个真实用例，还用 eval 剪掉模型本来就会的低价值内容。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一组给 coding agent 用的「现代 web 开发技能」，把平台能力、最佳实践和浏览器兼容性数据直接注入 agent 上下文，引导它远离遗留模式、用上现代 web 平台的能力。由 Google Chrome、Microsoft Edge、Mozilla Firefox、MDN 团队连同 web 开发社区共同管理——这种跨厂商阵容在 web 工具里非常罕见。",
+          "这个仓库是 GoogleChrome/modern-web-guidance 的源码库，放的是编写、校准、评估内容的代码和文档；真正给用户用的是另一边的技能包。README 把「为什么」讲得很透：coding agent 常默认用老模式，因为 LLM 训练数据里有海量遗留代码，导致它为本可以用原生高性能 web 方案的任务生成臃肿的 JS；即使模型知道某个 API 存在，也往往缺少写出生产级代码所需的真实实现模式密度。",
+          "它的做法是把专家整理的指南按 ID 精准返回到 agent 的上下文窗口，聚焦三件事：现代浏览器 API（模型常误用的，帮它正确结构化）、性能与可访问性（优先用浏览器能优化、自带可访问性的平台级 API）、合理的降级方案（用轻量 fallback 而不是沉重的 polyfill 或遗留库）。",
+          "内容广度和 token 效率是它的两大设计目标：覆盖过去几年到最前沿的 web 特性（280 个特性、210 个真实用例），同时刻意做成 token-efficient——用 eval 剪掉「模型本来就知道的最低-common-denominator 内容」，只留下真正能改变输出的部分。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "GoogleChrome/modern-web-guidance-src（Apache-2.0）"],
+          ["维护方", "Google Chrome、Microsoft Edge、Mozilla Firefox、MDN 团队 + 社区"],
+          ["形态", "Skills 源码库（内容编写/校准/评估）"],
+          ["主语言 / 协议", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "12,849 / 764"],
+          ["创建 / 最近推送", "2026-01-27 / 2026-12-11"],
+          ["内容规模", "280 个 web 特性 + 210 个真实用例"],
+          ["分类", "CSS 布局 147 / HTML-DOM 38 / JS-API 95 特性"],
+          ["运行要求", "Node.js 22+"],
+          ["官网", "goo.gle/modern-web-guidance"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "贡献者是 web 平台领域的知名人物——paulirish（Chrome 开发者的老面孔）、rviscomi（Web Almanac 作者）、LeaVerou（CSS 专家）、philipwalton（web 性能专家）。这是「各路 web 平台权威一起维护一份 agent 指南」的阵容。",
+        "items": [
+          { "name": "paulirish", "role": "核心贡献者 · 421 次提交", "note": "Chrome 开发者关系/性能领域知名人物。", "url": "https://github.com/paulirish" },
+          { "name": "micahjo7", "role": "309 次提交", "note": "", "url": "https://github.com/micahjo7" },
+          { "name": "rviscomi", "role": "254 次提交", "note": "Web Almanac 作者，web 平台数据分析专家。", "url": "https://github.com/rviscomi" },
+          { "name": "LeaVerou", "role": "46 次提交", "note": "CSS 专家、MDN 贡献者。", "url": "https://github.com/LeaVerou" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "安装技能", "desc": "npx modern-web-guidance@latest install，交互向导帮你把它装进 coding agent。" },
+          { "title": "搜索指南", "desc": "search 命令按自然语言找相关指南，比如「animate a dialog modal backdrop」。" },
+          { "title": "按 ID 取指南", "desc": "retrieve 按 ID 精确取一份指南，精准注入 agent 上下文。" },
+          { "title": "遗留模式扫描", "desc": "legacy-scan 扫你的代码库，找出可以现代化的老模式。" },
+          { "title": "六大领域", "desc": "用户体验、CSS 布局、性能、表单与 UI、可访问性、内置 AI（Prompt/Summarizer/Translator API 等）。" },
+          { "title": "跨浏览器背书", "desc": "Chrome/Edge/Firefox/MDN 联合维护，兼容性数据权威，不是某一家之言。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 的 quickstart 极简：一条 npx 命令跑交互向导安装，另给三条「不装也能试」的命令。",
+        "items": [
+          {
+            "title": "安装（需 Node.js 22+）",
+            "desc": "跑交互向导安装 Modern Web Guidance。",
+            "code": "npx modern-web-guidance@latest install"
+          },
+          {
+            "title": "不安装先试",
+            "desc": "搜指南、按 ID 取指南、扫代码库三连。",
+            "code": "npx modern-web-guidance@latest search \"animate a dialog modal backdrop\"\nnpx modern-web-guidance@latest retrieve \"animate-to-from-top-layer\"\nnpx modern-web-guidance@latest legacy-scan ."
+          },
+          {
+            "title": "在 agent 里用", "desc": "装好后技能挂到你的 coding agent，它会自动按任务检索相关指南注入上下文。",
+            "code": "# 技能会自动在 agent 需要时被调用"
+          },
+          {
+            "title": "参与贡献", "desc": "这是源码库，内容编写/校准/评估流程见 CONTRIBUTING.md 和 GOVERNANCE.md。",
+            "code": "# CONTRIBUTING.md / GOVERNANCE.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript + pnpm 工程，源码和内容分离：src/ 是代码，features/ 和 guides/ 是特性与指南数据，skills-src/ 是技能源，bin/ 是 CLI。",
+        "tree": [
+          "modern-web-guidance-src/",
+          "├── src/                  核心代码",
+          "├── bin/                  CLI 入口（install/search/retrieve/legacy-scan）",
+          "├── features/             web 特性定义",
+          "├── guides/               指南内容",
+          "├── skills-src/           技能源码（编译成用户侧 skill）",
+          "├── docs/                 文档",
+          "├── config.ts.example    配置示例",
+          "├── .agents/             agent 相关配置",
+          "├── GOVERNANCE.md / CONTRIBUTING.md   治理与贡献流程",
+          "├── pnpm-workspace.yaml / pnpm-lock.yaml",
+          "└── oxlint 配置 / tsconfig.json"
+        ],
+        "modules": [
+          ["features/ + guides/", "280 特性 + 210 用例的内容源，按 CSS/HTML/JS 分类，指南做成 token-efficient。"],
+          ["skills-src/", "技能源码，构建后成为用户安装的 skill，负责把指南注入 agent 上下文。"],
+          ["bin/", "CLI 命令：安装向导、搜索、按 ID 取、遗留模式扫描。"],
+          ["eval（评估体系）", "README 提到用 eval 剪掉模型已知内容、做校准——评估是内容质量的核心环节。"]
+        ],
+        "stack": ["TypeScript", "Apache-2.0", "pnpm", "oxlint", "Skills", "Eval"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一个朴素但尖锐的「Why?」立论：LLM 训练数据里遗留代码太多，所以 agent 默认写老代码；就算它知道新 API，也缺真实实现模式的密度。这两句话把问题定位得极准——不是模型笨，是数据和上下文的问题，而这正是可以通过「按需注入专家指南」解决的。",
+          "Quickstart 简洁到极致：一条 npx install 命令。然后三个「不安装也能试」的命令（search/retrieve/legacy-scan）让你先看到价值再决定装不装。这种 try-before-install 的设计，对工具型产品是很聪明的降低门槛。",
+          "「What's Included」用一张六领域表（用户体验/CSS 布局/性能/表单UI/可访问性/内置AI）+ 两个折叠清单（280 特性、210 用例）展示内容规模，既不过度占据版面，又让想知道细节的人能展开看。展开的用例名（accessible-error-announcement、language-model、animate-to-intrinsic-sizes 等）本身就是专业度的证明。",
+          "跨厂商联合维护（Chrome/Edge/Firefox/MDN）这句话的分量很重——它意味着这份指南不是某家浏览器的宣传，而是整个 web 平台阵营的共识。对一个要以「最佳实践」自居的项目，这个治理结构就是最强的可信背书。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "四大浏览器厂商 + MDN 联合维护，权威性和兼容性数据无可匹敌",
+          "精准定位「agent 写老代码」的真实痛点，方案（精准注入指南）对症",
+          "280 特性 + 210 用例覆盖广，且用 eval 做 token 效率优化",
+          "一条命令安装，不装也能试，上手门槛低",
+          "聚焦平台级 API、性能和可访问性，引导方向正确"
+        ],
+        "watch": [
+          "需要 Node.js 22+，老环境要先升级",
+          "本质是「指南注入」，效果取决于你的 agent 会不会正确调用 skill",
+          "这是源码库，普通用户应该用另一边的 modern-web-guidance 技能包",
+          "贡献者里有不少机器人（dependabot/github-actions），看活跃度要剔除",
+          "指南覆盖面广但深度不一，复杂场景仍需你自己判断"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/GoogleChrome/modern-web-guidance-src"],
+          ["用户侧项目", "https://github.com/GoogleChrome/modern-web-guidance"],
+          ["官网", "https://goo.gle/modern-web-guidance"],
+          ["README", "https://github.com/GoogleChrome/modern-web-guidance-src#readme"],
+          ["贡献指南", "https://github.com/GoogleChrome/modern-web-guidance-src/blob/main/CONTRIBUTING.md"],
+          ["Eval Dashboard", "https://github.com/GoogleChrome/modern-web-guidance-src#readme"]
+        ]
+      }
+    ]
+  }
+}

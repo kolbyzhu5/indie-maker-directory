@@ -1,0 +1,184 @@
+{
+  "elastic/elasticsearch": {
+    "asOf": "2026-12-11",
+    "verdict": "Elasticsearch 是生产级分布式搜索与分析引擎，也是 Elastic Stack 的地基：全文搜索、日志、指标、APM、安全日志、向量搜索、RAG 都跑在它上面。79,462 星、26,250 forks、6,821 issues，从 2010 年活到现在仍是搜索基础设施标杆。README 很短但极实用：本地开发用 start-local 脚本起 ES+Kibana，明确警告不能用于生产，给出 REST API、bulk NDJSON、Python client、Kibana Dev Tools 和 Gradle 构建命令。要警惕的是许可证不是简单「开源随便用」，GitHub API 显示 NOASSERTION，商业使用要读 LICENSE.txt 与 Elastic 订阅规则。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：分布式搜索和分析引擎。README 定义：Elasticsearch is a distributed search and analytics engine, scalable data store and vector database optimized for speed and relevance on production-scale workloads。它是 Elastic open Stack 平台的基础，支持近实时搜索海量数据、向量搜索、生成式 AI 应用集成。",
+          "它覆盖的用途非常宽：RAG、vector search、full-text search、logs、metrics、APM、security logs。今天它不只是「Lucene 的分布式封装」，而是把搜索、数据分析、可观测性、安全和 AI 检索统一到一个数据平台里。",
+          "README 把上手路径分成两类。最简单是用 Elastic Cloud 的托管部署；想自己装就从 elastic.co/downloads 下载。本地开发/测试则用 elastic/start-local 脚本，Docker 起 Elasticsearch 与 Kibana，端点分别是 http://localhost:9200 和 http://localhost:5601。README 特别警告：DO NOT USE THESE INSTRUCTIONS FOR PRODUCTION DEPLOYMENTS，本地脚本关闭 HTTPS，用 Basic auth，只监听 localhost。",
+          "start-local 会给 elastic 用户生成随机密码，并把 API key 写入 .env。连接时 source .env 后可用 ES_LOCAL_API_KEY 或 ES_LOCAL_PASSWORD。Python client 示例用 basic_auth=(username, password)，REST 示例用 curl -u elastic:$ES_LOCAL_PASSWORD。这个流程对开发者很友好，但也刻意把生产安全边界划清。",
+          "数据模型上，Elasticsearch 通过 REST API 接收 JSON 文档。单条文档 POST 到索引会自动创建索引并立即从任意节点可查；批量写入用 bulk API，要求是 NDJSON，每行都必须以换行结尾，包括最后一行。带时间戳的日志和指标通常写入 data stream，由多个自动生成的 backing indices 组成。文档写入后近实时可搜索。",
+          "查询侧可以用 Kibana Discover 交互式搜索过滤，再创建 visualizations 和 dashboards；也可以用 REST query DSL，例如 GET customer/search 加 match 查询。Kibana 的 Dev Tools 是实验 REST 请求最方便的入口。",
+          "工程侧，Elasticsearch 用 Gradle 构建。./gradlew localDistro 构建本地 OS 发行版；也可以单独构建 linux-tar、darwin-tar、windows-zip，输出在 distribution/archives。测试看 TESTING.asciidoc，完整文档在 elastic.co，贡献看 CONTRIBUTING。",
+          "截至 2026-12-11，仓库 79,462 stars、26,250 forks、6,821 issues，2010-02-08 创建，最近推送 2026-12-11。贡献榜前排是 elasticsearchmachine 5,663、kimchy 4,781、martijnvg 3,508、nik9000 3,463、s1monw 3,182 等，既有机器人也有 Elastic 核心工程师。许可证字段为 NOASSERTION，仓库有 LICENSE.txt、NOTICE.txt 与订阅说明，商业使用前必须核实。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "elastic/elasticsearch"],
+          ["形态", "分布式搜索、分析与向量数据库引擎"],
+          ["主语言 / 许可证", "Java / GitHub API 显示 NOASSERTION；详见 LICENSE.txt 与 Elastic 订阅"],
+          ["Stars / Forks", "79,462 / 26,250"],
+          ["开放 issues", "6,821"],
+          ["创建 / 最近推送", "2010-02-08 / 2026-12-11"],
+          ["组织", "Elastic"],
+          ["核心用途", "RAG、vector search、全文搜索、日志、指标、APM、安全日志"],
+          ["本地开发", "elastic/start-local 脚本，Docker 起 ES + Kibana"],
+          ["本地端点", "Elasticsearch http://localhost:9200；Kibana http://localhost:5601"],
+          ["数据接口", "REST API、JSON 文档、bulk NDJSON、data streams、language clients"],
+          ["查询体验", "REST query DSL、Kibana Discover、visualizations、dashboards"],
+          ["构建系统", "Gradle；localDistro 与各平台 archive 构建"],
+          ["生产提醒", "start-local 仅开发测试：HTTPS off、Basic auth、localhost only"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "这是一个跨越十余年的大型基础设施项目，贡献模型是机器人 + 核心工程师 + 广泛社区。elasticsearchmachine 提交量第一，说明大量自动提交、同步或 backport；kimchy 是 Elasticsearch 创始人级人物。",
+        "items": [
+          { "name": "elastic", "role": "官方组织", "note": "Elastic 公司组织账号。", "url": "https://github.com/elastic" },
+          { "name": "elasticsearchmachine", "role": "5,663 次提交", "note": "自动化维护账号，承担大量机器提交。", "url": "https://github.com/elastic" },
+          { "name": "kimchy", "role": "4,781 次提交", "note": "Elasticsearch 创始人 Shay Banon 的 GitHub 账号。", "url": "https://github.com/kimchy" },
+          { "name": "martijnvg", "role": "3,508 次提交", "note": "长期核心工程师。", "url": "https://github.com/martijnvg" },
+          { "name": "nik9000", "role": "3,463 次提交", "note": "核心维护者。", "url": "https://github.com/nik9000" },
+          { "name": "s1monw", "role": "3,182 次提交", "note": "核心维护者。", "url": "https://github.com/s1monw" },
+          { "name": "DaveCTurner", "role": "3,040 次提交", "note": "核心维护者，参与分布式与集群协调等领域。", "url": "https://github.com/DaveCTurner" },
+          { "name": "jasontedor", "role": "2,858 次提交", "note": "长期核心贡献者。", "url": "https://github.com/jasontedor" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "全文搜索", "desc": "对大规模文本建立倒排索引，支持近实时 match 查询和相关性排序。" },
+          { "title": "日志与指标分析", "desc": "用 data stream 承接时序数据，配合 Kibana 做 Discover、可视化和仪表盘。" },
+          { "title": "APM 与安全日志", "desc": "作为 Elastic Observability 与 Security 的底层存储和分析引擎。" },
+          { "title": "向量搜索", "desc": "存储向量并执行近似最近邻搜索，服务 RAG 与语义检索。" },
+          { "title": "RAG 检索层", "desc": "把网页、文档、日志和企业数据检索结果喂给生成式 AI 应用。" },
+          { "title": "结构化与非结构化数据", "desc": "JSON 文档、数值、文本、地理空间数据都能索引和查询。" },
+          { "title": "批量数据摄入", "desc": "bulk API 用 NDJSON 高吞吐写入，适合日志和数据集导入。" },
+          { "title": "本地开发验证", "desc": "start-local 脚本一键起 ES+Kibana，附 API key 与密码供客户端连接。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "生产建议用 Elastic Cloud 或正式部署；本地学习和开发用 start-local，千万别把 start-local 当生产配置。",
+        "items": [
+          {
+            "title": "本地启动 ES + Kibana", "desc": "需要 Docker；Windows 还要 WSL。脚本创建 elastic-start-local 目录并启动两个服务。",
+            "code": "curl -fsSL https://elastic.co/start-local | sh"
+          },
+          {
+            "title": "确认连接信息", "desc": "ES 在 9200，Kibana 在 5601；密码和 API key 存在 .env。",
+            "code": "source .env\ncurl $ES_LOCAL_URL -H \"Authorization: ApiKey ${ES_LOCAL_API_KEY}\""
+          },
+          {
+            "title": "创建索引与写入文档", "desc": "PUT 创建索引，POST 写单条文档；文档会近实时可查。",
+            "code": "curl -u elastic:$ES_LOCAL_PASSWORD \\\n  -X PUT http://localhost:9200/my-new-index \\\n  -H 'Content-Type: application/json'"
+          },
+          {
+            "title": "批量写入", "desc": "bulk API 要求 NDJSON，每行必须换行结尾。",
+            "code": "PUT customer/bulk\n{ \"create\": { } }\n{ \"firstname\": \"Monica\", \"lastname\": \"Rambeau\" }\n{ \"create\": { } }\n{ \"firstname\": \"Carol\", \"lastname\": \"Danvers\" }"
+          },
+          {
+            "title": "查询", "desc": "用 REST query DSL 或 Kibana Dev Tools。",
+            "code": "GET customer/search\n{ \"query\": { \"match\": { \"firstname\": \"Jennifer\" } } }"
+          },
+          {
+            "title": "Python client", "desc": "用 basic_auth 连接本地开发集群。",
+            "code": "import os\nfrom elasticsearch import Elasticsearch\nclient = Elasticsearch(\n    \"http://localhost:9200\",\n    basic_auth=(\"elastic\", os.getenv(\"ES_LOCAL_PASSWORD\"))\n)"
+          },
+          {
+            "title": "构建发行版", "desc": "用 Gradle 构建本地或跨平台发行包。",
+            "code": "./gradlew localDistro\n./gradlew :distribution:archives:linux-tar:assemble\n./gradlew :distribution:archives:darwin-tar:assemble\n./gradlew :distribution:archives:windows-zip:assemble"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个超大型 Java monorepo：server 是核心引擎，libs 是基础库，modules/plugins/x-pack 承载扩展与商业特性，rest-api-spec 定义 API 契约，qa 和 test 是庞大测试体系，build-tools 与 .ci 支撑复杂构建。",
+        "tree": [
+          "elasticsearch/",
+          "├── server/                   核心节点、集群、索引、搜索、分析、REST 层",
+          "├── libs/                     共享基础库",
+          "├── modules/                  内置模块",
+          "├── plugins/                  可插拔插件",
+          "├── x-pack/                   Elastic 扩展包，包含安全、ML、监控等大量能力",
+          "├── client/                   客户端相关代码",
+          "├── rest-api-spec/            REST API 规范与 YAML 测试",
+          "├── distribution/             各平台发行包构建",
+          "├── build-tools/ build-tools-internal/ build-conventions/   Gradle 构建体系",
+          "├── qa/ test/ benchmarks/      质量测试、集成测试与基准",
+          "├── docs/ README.asciidoc / TESTING.asciidoc / CONTRIBUTING.md",
+          "├── .ci/ .buildkite/ .github/   CI 与流水线",
+          "├── gradle/ gradlew / settings.gradle / build.gradle",
+          "└── LICENSE.txt / NOTICE.txt / REST_API_COMPATIBILITY.md"
+        ],
+        "modules": [
+          ["server/", "核心引擎：集群管理、分片、索引、Lucene 集成、搜索执行和 REST 层。"],
+          ["libs/", "被核心与插件复用的基础库，控制依赖方向和构建边界。"],
+          ["modules/ 与 plugins/", "内置模块与可插拔能力，体现 Elasticsearch 的扩展模型。"],
+          ["x-pack/", "Elastic 扩展与商业特性集中区，理解许可证边界时必须看这里。"],
+          ["rest-api-spec/", "REST API 契约与兼容性测试，保障客户端和集群之间的协议稳定。"],
+          ["qa/ 与 test/", "庞大测试矩阵，对应 6,821 issues 与超大规模系统的质量需求。"],
+          ["build-tools-internal/", "内部 Gradle 插件与约定，解释为什么仓库构建体系如此复杂。"],
+          ["distribution/", "生成 linux-tar、darwin-tar、windows-zip 等发行包。"]
+        ],
+        "stack": ["Java", "Lucene", "Gradle", "REST API", "JSON/NDJSON", "Docker", "Kibana", "Vector search", "Elastic Stack", "Apache/Elastic license boundaries"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是 AsciiDoc 风格，非常短。开头一段定义产品：distributed search and analytics engine、scalable data store、vector database，强调 speed、relevance、production-scale workloads，以及它是 Elastic open Stack 的 foundation。几句话就把 Elasticsearch 从搜索工具扩展到 AI 数据平台。",
+          "Use cases 列出 RAG、vector search、full-text search、logs、metrics、APM、security logs，并链接 Search Labs 上的 ML 创新与 Lucene 贡献文章。这一段是产品导向，告诉读者它现在为什么值得关注。",
+          "上手部分先给托管 Cloud，再给下载安装，最后给本地 start-local。README 对 start-local 的警告非常醒目：仅本地开发测试，不要用于生产；一个月 trial license 到期后回到 Basic；HTTPS disabled、Basic auth、localhost only。这种诚实比「一键启动就能上生产」靠谱得多。",
+          "接下来是大量 REST 操作示例：创建索引、写单条文档、bulk NDJSON、match 查询、Python client、Kibana Discover 和 Data View。它们不是完整教程，而是让新手马上能验证集群可用。",
+          "构建与文档部分极简：Gradle 命令、测试文档链接、完整文档链接、elasticsearch-labs 示例仓库、贡献指南。README 没有展开架构，也不试图解释集群原理；它是入口，不是教材。",
+          "最大缺口是许可证说明。README 只链接 subscriptions，但 GitHub API 字段是 NOASSERTION，仓库有 LICENSE.txt 与 x-pack。任何企业采用都要单独核实版本与功能对应的许可，不要凭「Elastic 以前是 Apache」的旧印象判断。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "生产级分布式搜索与分析能力，生态和文档极其成熟",
+          "全文搜索、日志、指标、APM、安全日志、向量搜索和 RAG 统一在一个平台",
+          "REST API + 多语言 client + Kibana Dev Tools，开发体验完整",
+          "start-local 一键起 ES + Kibana，带 API key 和密码，适合快速验证",
+          "bulk API、data streams、近实时查询适配大规模数据摄入",
+          "Gradle 构建体系与 rest-api-spec/QA 测试体系支撑超大规模工程维护"
+        ],
+        "watch": [
+          "许可证不是简单的 Apache-2.0；GitHub 显示 NOASSERTION，商业使用必须读 LICENSE.txt 和订阅政策",
+          "6,821 issues 反映系统复杂度和用户规模，也意味着运维排障成本高",
+          "start-local 明确不能用于生产，HTTPS/Basic auth/localhost 限制必须重视",
+          "集群、分片、映射、相关性、JVM、容量规划都有学习曲线",
+          "x-pack 与商业特性边界复杂，免费 Basic 和付费功能要分清",
+          "本地 Docker 体验不等于生产部署，正式环境要单独设计安全、备份、升级和容量"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/elastic/elasticsearch"],
+          ["README", "https://github.com/elastic/elasticsearch/blob/main/README.asciidoc"],
+          ["产品页", "https://www.elastic.co/products/elasticsearch"],
+          ["官方文档", "https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html"],
+          ["start-local", "https://github.com/elastic/start-local"],
+          ["Search Labs", "https://www.elastic.co/search-labs"],
+          ["订阅与许可", "https://www.elastic.co/subscriptions"]
+        ]
+      }
+    ]
+  }
+}

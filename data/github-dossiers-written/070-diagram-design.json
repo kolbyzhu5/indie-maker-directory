@@ -1,0 +1,153 @@
+{
+  "cathrynlavery/diagram-design": {
+    "asOf": "2026-12-11",
+    "verdict": "一个「按你的品牌画图表」的 agent 技能——把架构图、象限图、时序图等画成单个自包含的 HTML + SVG 文件，54 种图表类型，无阴影、无 Mermaid slop。8.1 万星，MIT，HTML，作者 cathrynlavery（她的公司 LittleMight 发布插件目录）。支持 Claude Code、Codex、GitHub Copilot、Cursor、Factory Droid、Qoder、Pi 等几乎所有支持 Agent Skills 的宿主。核心理念：agent 自动选图类型、说明计划、写出一个双击就能打开的 .html 文件；还能「Onboard diagram-design to 你的网站」拉你的调色板和字体，让之后每张图都匹配你的品牌。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个 agent 技能，把图表画成单个自包含的 HTML + SVG 文件，用你的品牌配色——54 种图表类型，无阴影，无 Mermaid slop。8.1 万星，MIT。",
+          "它解决了 AI 画图的一个具体痛点：Mermaid 之类的文本图表又丑又千篇一律，而它输出的是精心设计的、双击就能打开的 .html 文件。README 给的例子很直观：「给我画个 app 架构图：前端、后端、数据库、Redis 缓存」「画个 Q2 项目影响力 vs 投入的象限图」「画个 bearer 调用在 401 时刷新 token 的时序图」「Onboard diagram-design to https://yoursite.com（拉你的调色板和字体，之后每张图都匹配你的站点）」。agent 自动选图类型、说明计划、写出文件。",
+          "品牌化是核心卖点——Match your brand 让你把站点 URL 交给它，它拉取调色板和字体，从此每张图风格统一。Import 支持 Mermaid、PlantUML、Excalidraw 导入；Export 支持 PNG（需 Python + Playwright + Chromium，doctor 命令可诊断）。",
+          "安装覆盖极广，README 为每个宿主写了专门段落：通用是 npx skills add cathrynlavery/diagram-design；Claude Code 用 marketplace（可开 auto-update，第三方市场默认关闭自动更新）；Codex、Qoder、GitHub Copilot、Factory Droid、Pi 各有 plugin marketplace 命令；Cursor/Cline/Gemini CLI/Windsurf/Amp/Zed/Warp/Roo/Kilo 用 skills CLI（多目录时推荐 Symlink 方式，一处更新处处生效，Windows 无开发者模式则回退拷贝）；Claude Desktop 因上传 ZIP 不能超 200 文件，要用 build-claude-skill-zip.py 打一个有界包；Claude Cowork（组织市场）需先把公开仓库镜像到组织私有仓库再配同步；OpenCode/Kiro 用拷贝或导入子目录 URL。",
+          "官方声明很重要：官方构建只来自本仓库，LittleMight（Cathryn Lavery 的公司）发布插件目录，任何其它名字的列表都是非官方副本；PRIVACY.md 列出技能会往网络发什么。Troubleshooting 有 host-aware 的 doctor 命令（/diagram-design:doctor、/doctor 或直接要求），只读、不装包不改文件，能检测安装方式（marketplace/git/copied）并给出对应的更新/重装指引。",
+          "贡献者以 github-actions[bot]（223）和 cathrynlavery（147）为主，mvanhorn、rudycelekli 等跟进。官网 diagramdesign.dev。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "cathrynlavery/diagram-design（MIT）"],
+          ["形态", "图表绘制 agent skill（自包含 HTML + SVG）"],
+          ["主语言 / 协议", "HTML / MIT"],
+          ["Stars / Forks", "81,402 / 5,587"],
+          ["开放 issues", "35"],
+          ["创建 / 最近推送", "2026-04-16 / 2026-12-10"],
+          ["作者 / 主页", "cathrynlavery（LittleMight 公司）/ diagramdesign.dev"],
+          ["图表类型", "54 种；无阴影、无 Mermaid slop"],
+          ["输出", "单个自包含 .html（HTML + SVG，双击打开）"],
+          ["品牌化", "从网站 URL 拉调色板与字体，统一风格"],
+          ["导入/导出", "Mermaid/PlantUML/Excalidraw 导入；PNG 导出需 Playwright+Chromium"],
+          ["宿主", "Claude Code/Codex/Copilot/Cursor/Droid/Qoder/Pi 等十余种"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 cathrynlavery 创建，其公司 LittleMight 负责插件目录发布与官方构建。github-actions[bot] 承担大量提交（同步多宿主适配），社区贡献者不少。",
+        "items": [
+          { "name": "cathrynlavery", "role": "作者 · 147 次提交", "note": "项目主导者，LittleMight 公司创始人。", "url": "https://github.com/cathrynlavery" },
+          { "name": "github-actions[bot]", "role": "223 次提交", "note": "自动化同步/检查。", "url": "https://github.com/github-actions" },
+          { "name": "mvanhorn", "role": "49 次提交", "note": "主要贡献者（也参与 humanizer）。", "url": "https://github.com/mvanhorn" },
+          { "name": "rudycelekli", "role": "27 次提交", "note": "", "url": "https://github.com/rudycelekli" },
+          { "name": "parveen0029", "role": "16 次提交", "note": "", "url": "https://github.com/parveen0029" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "54 种图表", "desc": "架构图/象限图/时序图等，agent 自动选型、说明计划、输出一个可双击打开的 HTML。" },
+          { "title": "品牌统一", "desc": "从你的站点拉调色板与字体，之后每张图都匹配品牌风格。" },
+          { "title": "自包含输出", "desc": "单个 HTML + SVG 文件，无需外部依赖即可打开分享。" },
+          { "title": "导入转换", "desc": "Mermaid/PlantUML/Excalidraw 导入，把已有图转成精致版本。" },
+          { "title": "PNG 导出", "desc": "需 Python + Playwright + Chromium，doctor 命令诊断导出问题。" },
+          { "title": "十宿主安装", "desc": "marketplace/skills CLI/拷贝多路径，Symlink 方式一处更新处处生效。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "通用一行 npx 装；有市场的宿主优先用市场（能自动更新）；装完用自然语言要求画图，或先 onboard 你的品牌。",
+        "items": [
+          {
+            "title": "通用安装（skills CLI）", "desc": "一行装到所有选中宿主；多目录时 CLI 推荐 Symlink。",
+            "code": "npx skills add cathrynlavery/diagram-design\n# 更新：npx skills update diagram-design"
+          },
+          {
+            "title": "Claude Code 市场", "desc": "marketplace 安装并开启 auto-update（第三方市场默认关闭）。",
+            "code": "/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design\n# /plugin → Marketplaces → diagram-design → Enable auto-update"
+          },
+          {
+            "title": "其它市场宿主", "desc": "Codex/Copilot/Droid/Pi 等各有 marketplace 命令。",
+            "code": "codex plugin marketplace add cathrynlavery/diagram-design && codex plugin add diagram-design@diagram-design\ncopilot plugin marketplace add cathrynlavery/diagram-design && copilot plugin install diagram-design@diagram-design\npi install https://github.com/cathrynlavery/diagram-design"
+          },
+          {
+            "title": "画一张图", "desc": "自然语言描述，agent 选型并生成 HTML。",
+            "code": "# Make me an architecture diagram of my app: frontend, backend, database, Redis cache.\n# I need a quadrant showing Q2 projects by impact vs effort."
+          },
+          {
+            "title": "Onboard 品牌 + 诊断", "desc": "先喂站点 URL 统一风格；出问题跑 doctor。",
+            "code": "# Onboard diagram-design to https://yoursite.com\n/diagram-design:doctor   # Claude Code/Codex；Pi 用 /doctor"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "以 skills/diagram-design 技能树为核心，配多宿主插件清单、共享命令、脚本与 CI，官方构建只来自本仓库。",
+        "tree": [
+          "diagram-design/",
+          "├── skills/diagram-design/   技能本体（SKILL.md + references/ + assets/ + scripts/ + templates/）",
+          "├── commands/                共享命令（export-diagram/import-mermaid/profile/doctor 等）",
+          "├── prompts/                 prompt 模板",
+          "├── scripts/                 构建/诊断脚本（build-claude-skill-zip.py 等）",
+          "├── .claude-plugin/ / .codex-plugin/ / .factory-plugin/ / .qoder-plugin/ / .agents/  宿主适配",
+          "├── action.yml / ci/         GitHub Action 与 CI",
+          "├── docs/                   文档与 hero/demo 素材",
+          "├── assets/ / PRIVACY.md / SECURITY.md / THIRD_PARTY_LICENSES.md",
+          "└── README.md / LICENSE（MIT）/ CHANGELOG.md"
+        ],
+        "modules": [
+          ["skills/diagram-design/", "核心：SKILL.md + 54 种图表规范/模板 + 品牌分析 + 参考文件。"],
+          ["commands/", "export/import/profile/doctor 等共享命令，随各宿主市场包分发。"],
+          ["scripts/", "有界 ZIP 构建、doctor 诊断等；PNG 导出依赖 Playwright。"],
+          ["多宿主插件目录", "每个宿主一份清单/适配，保证一处核心多处安装。"],
+          ["PRIVACY.md", "列出技能网络请求边界，官方构建来源声明。"]
+        ],
+        "stack": ["HTML", "SVG", "MIT", "Agent Skills", "Playwright/Chromium（PNG）", "多宿主插件"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇一句定位（自包含 HTML+SVG 按品牌画图，54 类型，无阴影无 Mermaid slop）+ 一行安装命令 + 四个示例提示词，把「能干嘛、怎么装、怎么用」压缩到最前。Install 段极长，为十余个宿主逐一写命令与更新方式——这种「一个技能、处处可装」的覆盖是它的重要工程量和卖点。",
+          "官方构建来源与 LittleMight 声明、PRIVACY.md 提示出现在安装段，是对品牌和隐私的保护。Claude Desktop 的 200 文件限制、组织市场需私有镜像、Symlink vs Copy 的取舍、Windows 无开发者模式的回退——这些细节体现作者对各宿主差异的熟悉。",
+          "Troubleshooting 的 doctor 机制讲得很实用：只读、host-aware、能识别安装方式并给对应更新配方。整体 README 是「定位 + 全宿主安装手册 + 品牌/导入导出 + 诊断」的说明书型文档，安装内容占了绝大多数篇幅——这恰好反映这类技能的真正门槛不在功能，而在「装到各个 agent 里」的碎片化。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "输出精致的自包含 HTML+SVG，明确拒绝 Mermaid slop，视觉质量高",
+          "54 种图表类型 + 品牌化（拉站点配色字体），风格统一",
+          "十余宿主全覆盖，Symlink 更新机制省事",
+          "导入 Mermaid/PlantUML/Excalidraw，迁移成本低",
+          "doctor 诊断 + PRIVACY 声明，工程细节到位"
+        ],
+        "watch": [
+          "PNG 导出依赖 Python + Playwright + Chromium，环境配置有门槛",
+          "安装说明极长（十余宿主各自命令/更新路径），新手容易迷路",
+          "第三方市场默认关闭 auto-update，需手动开启",
+          "官方构建只认本仓库，需警惕同名非官方副本",
+          "核心作者一人 + 机器人，bus factor 集中"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/cathrynlavery/diagram-design"],
+          ["官网", "https://diagramdesign.dev"],
+          ["README", "https://github.com/cathrynlavery/diagram-design/blob/main/README.md"],
+          ["技能本体", "https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design"],
+          ["隐私说明", "https://github.com/cathrynlavery/diagram-design/blob/main/PRIVACY.md"],
+          ["贡献者", "https://github.com/cathrynlavery/diagram-design/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

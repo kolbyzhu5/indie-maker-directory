@@ -1,0 +1,162 @@
+{
+  "p-e-w/heretic": {
+    "asOf": "2026-12-11",
+    "verdict": "Heretic 是「不训练、只修改」的训练式语言模型改造工具——不花钱做昂贵训练，靠一组数学技术（默认 ARA、经典 abliteration，加 Optuna 超参优化与打分插件）在消费级显卡上把模型行为往你要的方向拧：去审查、去 slop、减谄媚、改情绪、压缩回答。46,710 星、AGPL-3.0、Python。最重要的状态：仓库已归档，README 顶部直指 issue #601，作者 2026 年 11 月后停止开发。它的独门特色是可复现性——reproduce.json 只有约 9KB，攒成一个分布式模型库 Grimoire。作者还罕见地强调代码全部手写、拒绝 vibe coding。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "先说状态：README 第一行就是「THIS REPOSITORY HAS BEEN ARCHIVED」，指向 issue #601。这是个已归档项目，最近推送 2026-11-28，看代码、用工具都可得知它不再维护。",
+          "一句话定位：训练-free 的语言模型修改——「Modify, rather than merely run, language models」。它不做昂贵的训练，而是用一组数学技术，基于对比示例 prompt 和打分器来引导模型行为。口号很直接：「Remove censorship, suppress slop, reduce sycophancy, and more. All in an afternoon, on your gaming PC.」",
+          "默认动作是去审查（抑制拒答），但按配置还能做别的：config.noslop.toml 减少 slop、config.nohumor.toml 减少幽默、config.nosyco.toml 减少谄媚、config.emotions.toml 改情绪对齐、config.terse.toml 缩短回答。社区用它发布过上千个模型，第三方用 MMLU、GSM8K 等指标评测后认为优于竞品 abliteration 工具。",
+          "技术上，它把可插拔的 modifier（默认 ARA，任意秩消融；另有经典 directional ablation/abliteration）与 Optuna 驱动的 TPE 超参优化器结合：优化器找一组参数传给 modifier，使处理后模型的一组可配置打分最优。打分默认看拒答率（keywordrate.py）和 KL 散度（kldivergence.py），也能自己写 scorer 插件完全接管优化目标——这是它灵活性的来源。",
+          "可复现性是它最特别的设计：上传模型到 Hugging Face 时可附带 reproduce 文件夹，里面有人读说明和机器可读的 reproduce.json（约 9KB），记录环境、配置、哈希等全部信息。用 heretic --reproduce 可以在几分钟内重现模型（不必重跑几小时的计算），并用 heretic --collect-reproducibles 拉取公开清单做本地备份。这些清单组成的库叫 Heretic Grimoire，被设计成分布式系统，不依赖外部网页。",
+          "截至归档前，约 46,710 星、9,483 fork、72 个开放 issue，2025-09-21 创建。Python 编写，AGPL-3.0 许可，作者 Philipp Emanuel Weidmann（p-e-w）。README 用了整整一节声明「Heretic is made by humans」——作者称 2026 年 11 月前所有提交 100% 手写，之后也只是极少用 LLM 辅助，他逐行审查合并的代码，拒绝「LGTM」，还拿两个几百条人工评论的 PR 作证。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "p-e-w/heretic"],
+          ["状态", "已归档（README 顶部，指向 issue #601）"],
+          ["形态", "训练-free 语言模型改造 CLI"],
+          ["主语言 / 许可证", "Python / AGPL-3.0"],
+          ["Stars / Forks", "46,710 / 9,483"],
+          ["开放 issues", "72"],
+          ["创建 / 最近推送", "2025-09-21 / 2026-11-28"],
+          ["定位", "Modify rather than run——不训练，靠数学技术改模型行为"],
+          ["默认行为", "去审查 / 抑制拒答"],
+          ["其他配置", "noslop、nohumor、nosyco、emotions、terse"],
+          ["核心算法", "ARA（默认，任意秩消融）/ 经典 abliteration"],
+          ["优化器", "Optuna 驱动的 TPE 超参优化"],
+          ["打分插件", "拒答率（keywordrate.py）+ KL 散度（kldivergence.py），可自定义"],
+          ["量化", "bitsandbytes 4-bit（bnb4bit），降低显存需求，略有精度损失"],
+          ["可复现", "reproduce.json（约 9KB）+ Grimoire 分布式模型库"],
+          ["作者立场", "代码手写、拒绝 vibe coding、逐行审查"],
+          ["主页", "heretic-project.org"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 p-e-w（Philipp Emanuel Weidmann）绝对主导；仓库已归档，不再活跃开发。贡献者数据依据缓存。",
+        "items": [
+          { "name": "p-e-w", "role": "129 次提交 / 作者", "note": "作者与核心维护者，坚持代码手写。", "url": "https://github.com/p-e-w" },
+          { "name": "Vinay-Umrethe", "role": "14 次提交", "note": "贡献者。", "url": "https://github.com/Vinay-Umrethe" },
+          { "name": "anrp", "role": "8 次提交", "note": "贡献者。", "url": "https://github.com/anrp" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "训练-free 改造", "desc": "不训练模型，用对比 prompt + 打分器把行为往目标方向调。" },
+          { "title": "消费级硬件", "desc": "README 称一个下午、游戏显卡即可；RTX 3090 处理 4B 模型约 30–40 分钟。" },
+          { "title": "多种行为开关", "desc": "去审查、减 slop、减幽默、减谄媚、改情绪、缩短回答，配置切换。" },
+          { "title": "打分插件可插拔", "desc": "继承 Scorer 基类写 getscore，自定义优化目标，不用改包源码。" },
+          { "title": "modifier 可切换", "desc": "默认 ARA，另有经典 abliteration（支持 projected 与 norm 保持）。" },
+          { "title": "可复现 Grimoire", "desc": "9KB 清单重现模型，分布式收集公开清单，做本地备份。" },
+          { "title": "结果可选去向", "desc": "处理完可选保存、上传 Hugging Face、对话测试、跑基准或组合。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "以下为 README 描述的历史用法；仓库已归档，安装与使用前请自行评估可用性与合规边界。",
+        "items": [
+          {
+            "title": "准备环境",
+            "desc": "Python 3.10+，PyTorch 2.6+（按硬件装对应版本）。",
+            "code": "# Python 3.10+，PyTorch 2.6+（按硬件选择）"
+          },
+          {
+            "title": "安装并处理模型",
+            "desc": "一条命令安装并启动；默认做去审查，模型名可替换成任意本地可跑的。",
+            "code": "pip install -U heretic-llm\nheretic Qwen/Qwen3-4B-Instruct-2507"
+          },
+          {
+            "title": "换目标行为",
+            "desc": "用不同配置文件或写自己的 config.toml；默认读工作目录 config.toml，也可用环境变量指定。",
+            "code": "# 可选：config.noslop.toml / config.nohumor.toml / config.nosyco.toml\n# config.emotions.toml / config.terse.toml\n# 环境变量 HERETIC_CONFIG_FILE 指定配置文件路径"
+          },
+          {
+            "title": "处理完挑去向",
+            "desc": "程序结束后可选保存模型、上传 Hugging Face、对话测试、跑基准，或组合。",
+            "code": "# 运行结束后按提示选择：保存 / 上传 HF / 聊天测试 / 跑标准基准"
+          },
+          {
+            "title": "复现与收集",
+            "desc": "用清单复现模型，或拉取公开清单做本地备份。",
+            "code": "heretic --reproduce path/to/reproduce.json\nheretic --collect-reproducibles path/to/target/folder/"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：README 点名的核心算法文件在 src/，一堆 config.*.toml 是预设行为配置。",
+        "tree": [
+          "heretic/",
+          "├── src/                    核心实现（ara.py / abliteration.py / scorer.py / modifier.py 等）",
+          "├── tests/                  测试",
+          "├── docs/                   文档",
+          "├── config.default.toml     默认配置与全部可选项",
+          "├── config.noslop.toml config.nohumor.toml config.nosyco.toml  行为预设",
+          "├── config.emotions.toml config.terse.toml config.piqa.toml config.classifier.toml",
+          "├── pyproject.toml uv.lock  依赖与锁文件",
+          "└── LICENSE README.md .github/ .gitignore .python-version"
+        ],
+        "modules": [
+          ["src/ara.py", "默认 modifier：任意秩消融（ARA），Heretic 自研。"],
+          ["src/abliteration.py", "经典方向消融，支持 projected 与 norm 保持（MPOA）。"],
+          ["src/scorer.py + scorers/", "打分插件基类与内置实现（keywordrate、kldivergence 等）。"],
+          ["config.default.toml", "完整配置项说明；预置 behavior 清单各自一份 toml。"]
+        ],
+        "stack": ["Python", "PyTorch", "Optuna（TPE）", "bitsandbytes", "ARA / abliteration", "Hugging Face", "uv"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 第一行就是归档声明，紧接着才是标题与口号——把项目状态放在最显眼处，是对读者负责的做法。口号「Remove censorship, suppress slop, reduce sycophancy」配上「一个下午、你的游戏显卡」，直接把门槛和卖点说清。",
+          "能力清单在素材清洗后被压成一行，但仍可读：默认去审查，另附 noslop/nohumor/nosyco/emotions/terse 五个预设。脚注里补了关键技术边界——支持 bitsandbytes 4-bit 量化降显存、有轻微精度损失；第三方评测称它「most surgical and most effective」「Best overall: heretic」。",
+          "Usage 段给出 pip install + heretic <模型> 的最简路径，并说明默认行为、配置文件读取规则、启动时自动测硬件定批量大小，以及 RTX 3090 上处理 4B 模型约 30–40 分钟。处理完的五个去向（保存/上传/对话/基准/组合）一次列清。",
+          "Scorer 与 modifier 两节是给进阶用户的：讲清怎么继承基类写 getscore、怎么配多个打分器协同优化、插件路径怎么写（全限定导入或文件路径:类名）；modifier 节披露默认 ARA 与经典 abliteration 两条路线，并诚实说明虽然设置名叫复数但目前一次只能用一个。",
+          "Grimoire 一节把可复现性讲得很完整：reproduce.json 约 9KB、重现只需几分钟且会校验权重哈希、可分布式收集清单做 append-only 备份。最后的「made by humans」段落罕见地把工程价值观写进 README——手写代码、逐行审查、拒绝 LGTM，并拿长评论 PR 作证。另有 Prior art、Acknowledgments、Citation、License 四节，学术规范齐整。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "训练-free 思路新颖，消费级硬件即可跑，门槛比训练低得多",
+          "行为调节维度多：审查、slop、谄媚、幽默、情绪、长度都有对应配置",
+          "打分与修改都插件化，可自定义优化目标，不用改包源码",
+          "可复现性设计扎实，9KB 清单 + Grimoire 分布式库是真正特色",
+          "第三方基准评测中表现优于同类 abliteration 工具",
+          "代码精简、工程价值观鲜明，README 与论文级引用规范完整"
+        ],
+        "watch": [
+          "仓库已归档、停止维护， issue #601 说明原因，长期可用性存疑",
+          "去审查类工具能力敏感，使用前必须自行评估合规与滥用风险",
+          "AGPL-3.0 传染性强，二次分发与商用集成要特别注意许可证义务",
+          "效果依赖模型架构（支持多数 dense/多模态/MoE/混合，非全部），且有精度损失",
+          "4-bit 量化虽降显存，但 README 明说有轻微精度代价",
+          "配置与插件机制有一定学习成本，默认之外需读 config.default.toml"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/p-e-w/heretic"],
+          ["归档说明 issue #601", "https://github.com/p-e-w/heretic/issues/601"],
+          ["项目主页", "https://heretic-project.org"],
+          ["Grimoire 模型库", "https://huggingface.co/spaces/heretic-org/Heretic-Grimoire"]
+        ]
+      }
+    ]
+  }
+}

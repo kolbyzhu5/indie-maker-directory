@@ -1,0 +1,155 @@
+{
+  "bilawalsidhu/gods-eye-view": {
+    "asOf": "2026-12-11",
+    "verdict": "浏览器里的「间谍卫星模拟器」，但数据是真实的——把公开信号（航班应答机、船只信标、轨道要素、地震仪、公共摄像头）融合到一个照片级 3D 地球上，可以点击任意卫星/飞机/船/摄像头追踪，开 FLIR 热成像模式。6.9 万星，JavaScript。官方网站 godseyeview.ai。来自曾做过 YouTube 系列（原 WorldView，2500 万+ 观看）的团队，曾登 GitHub Trending 日榜/周榜第一、Product Hunt 当日产品第八，Brendan Eich 评价「pretty cool」。本地运行、开源、大部分数据源无需 API key。注意商标归 Metaversity LLC，代码许可证为 NOASSERTION。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：浏览器里的间谍卫星模拟器，但数据是真实的——你透过它看这个世界。点击任意卫星、飞机、船或公共摄像头就能追踪；打开 FLIR 模式你会忍不住问「这玩意居然是真的？」而且免费、开源。",
+          "官方站 godseyeview.ai。战绩很亮眼：GitHub Trending 日榜和周榜第一、Product Hunt 当日产品第八（Chris Messina hunt）、JavaScript 之父 Brendan Eich 说「pretty cool」、Pinokio 精选。来自做 God's Eye View 系列（原名 WorldView，YouTube 2500 万+ 观看）的团队，被 Matt Wolfe、Riley Brown、Digg、Al Jazeera、NDTV 等媒体报道。商标 God's Eye View™ 属 Metaversity LLC，由 Halfpixel 公司授权使用。许可证标注 NOASSERTION，要注意授权细节。",
+          "Why This Exists 讲得很清楚：航班应答机、船只信标、轨道要素、地震仪、公共摄像头本来就在广播世界的信息，God's Eye View 把它们放到同一个地方，让你在全球视角和单个飞机/船/街道之间自由切换。它在你本地浏览器里跑，源码可检查可扩展。README 很诚实地标注数据性质：多数数据源是实时或定期刷新的；交通流是用聚合位置数据沿真实道路模拟的；CCTV 摄像头姿态和火箭发射轨迹是粗略估算——APP 会明确告诉你哪些是估算。",
+          "功能极其丰富，README 用了大量表格和 gif 展示。核心能力：Ask the planet（语音自然语言提问，用答案标注 3D 地球）、追踪航班船只卫星（GPS 到 Starlink 各类卫星可切换）、公共摄像头、Cockpit 第三人称/座舱视角、天气（云、雨雷达、闪电密度、气旋轨迹与预报锥，还能把云图往回拖做 4D）、图像（框选火点自动取 Sentinel-2 影像贴到 3D 地形，全 keyless）、公交追踪、SDR/RF 支持（连自己的 SDR 可视化探测信号）、世界电台（750 个台拖动调谐）、MCP Server（让 agent 查同一幅图并加到共享画布）、Director Mode（画轮廓/路径/标注）。",
+          "其它还有：Nearby（选中目标后按 25-1000 公里半径探索附近接触）、点击追踪（相机锁定+渐隐轨迹+完整元数据+一键转到最近摄像头）、语音白板（说出标注变成真实边界多边形/标记/路线）、3D 机队（125 个按类型绘制的程序化模型，实际尺寸，相机 3 公里内的接触从图标切成 3D 模型）、GLSL 传感器外观（CRT/NVG/FLIR 热成像/Noir）、检测叠加框、军事 HUD、场景导演（录制电影级相机巡游）、分享链接（相机/样式/图层/追踪目标序列化进 URL，活目标是交接而非书签）。",
+          "Quick Start 强调本地设置无需账号或 API key——默认开 Esri 卫星影像和无 key 地形（Esri 不可达则用 OSM 回退），航班/军机/卫星/地震/公共摄像头/电台/发射都无需 key；要照片级 3D 可加 Cesium ion token（个人非商用）或 Google Maps key。可用 Pinokio 一键安装或终端运行。核心贡献者是 samehkhamis（3362）、gekh（1155）、ZloyS（675）等，作者 bilawalsidhu 本人 354 次。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "bilawalsidhu/gods-eye-view（NOASSERTION）"],
+          ["形态", "浏览器本地运行的 3D 地球 OSINT/空间情报可视化"],
+          ["主语言 / 协议", "JavaScript / NOASSERTION（商标属 Metaversity LLC）"],
+          ["Stars / Forks", "68,983 / 13,742"],
+          ["开放 issues", "433"],
+          ["创建 / 最近推送", "2026-06-22 / 2026-12-11"],
+          ["作者 / 主页", "bilawalsidhu / godseyeview.ai"],
+          ["荣誉", "GitHub Trending 日/周榜 #1 · Product Hunt 当日 #8"],
+          ["数据源", "航班/船只/卫星/地震/公共摄像头/天气/电台/发射（多数免 key）"],
+          ["特色模式", "FLIR 热成像 · 军事 HUD · Cockpit · 语音白板 · 4D 天气"],
+          ["集成", "MCP Server（agent 共享画布）· SDR/RF · Sentinel-2 影像"],
+          ["安装", "Pinokio 一键 · 终端运行 · 托管版等候名单"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 bilawalsidhu 发起，但贡献主力是 samehkhamis、gekh、ZloyS、asturksever 等——这是一个社区快速壮大的项目。背后团队此前做过 YouTube 系列 WorldView（2500 万+ 观看）。",
+        "items": [
+          { "name": "bilawalsidhu", "role": "作者 · 354 次提交", "note": "项目发起人。", "url": "https://github.com/bilawalsidhu" },
+          { "name": "samehkhamis", "role": "3362 次提交", "note": "第一主力贡献者。", "url": "https://github.com/samehkhamis" },
+          { "name": "gekh", "role": "1155 次提交", "note": "核心贡献者。", "url": "https://github.com/gekh" },
+          { "name": "ZloyS", "role": "675 次提交", "note": "", "url": "https://github.com/ZloyS" },
+          { "name": "asturksever", "role": "643 次提交", "note": "", "url": "https://github.com/asturksever" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "全球实时追踪", "desc": "点击任意卫星/飞机/船/公共摄像头追踪，锁定相机+渐隐轨迹+完整元数据+附近接触探索。" },
+          { "title": "问这个世界", "desc": "语音自然语言提问，APP 用答案标注 3D 地球。" },
+          { "title": "传感器外观", "desc": "FLIR 热成像、NVG、CRT、Noir 等 GLSL 滤镜叠加，配军事 HUD 与检测框。" },
+          { "title": "4D 天气与影像", "desc": "云/雨/闪电/气旋时间轴回放；框选火点取 Sentinel-2 影像贴地形，全 keyless。" },
+          { "title": "SDR 与电台", "desc": "连自己的 SDR 可视化探测信号；世界电台拖动调谐最多 750 个台。" },
+          { "title": "MCP + 分享", "desc": "MCP Server 让 agent 查同一幅图并加到共享画布；相机/图层/目标序列化进分享链接。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "本地运行无需账号或 API key，默认用 Esri 影像与无 key 地形；要照片级 3D 再按需加 Cesium/Google key。",
+        "items": [
+          {
+            "title": "Pinokio 一键安装", "desc": "官方推荐的最简单方式（Pinokio 精选）。",
+            "code": "# 官方站 godseyeview.ai 下载 / Pinokio 一键安装"
+          },
+          {
+            "title": "终端运行", "desc": "clone 后按 README 起本地服务；默认 Esri 影像 + keyless 地形，OSM 作回退。",
+            "code": "git clone https://github.com/bilawalsidhu/gods-eye-view.git\n# 见 README Quick Start / TESTING.md"
+          },
+          {
+            "title": "可选加 key", "desc": "照片级 3D 加 Cesium ion token（个人非商用）或 Google Maps key（按量计费 + 地点搜索）。",
+            "code": "# 参考 .env.example / config/ 配置 Cesium ion token 或 Google Maps key"
+          },
+          {
+            "title": "开始探索", "desc": "点目标追踪、开 FLIR、语音提问、拖 4D 天气时间轴。",
+            "code": "# 点击卫星/飞机/船/摄像头 → 卡片与 Nearby 半径探索\n# Toggle FLIR / Cockpit / Director Mode"
+          },
+          {
+            "title": "接 agent", "desc": "启用 MCP Server，让编码 agent 查同一幅图并向共享画布加发现。",
+            "code": "# 见 README 的 MCP server 段落"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Vite 前端 + Node 服务端，按数据源分模块（每层一个模块），server/ 与 src/ 分离，配 Docker、Pinokio 与丰富文档。",
+        "tree": [
+          "gods-eye-view/",
+          "├── src/                 前端（3D 地球、图层、GLSL 传感器、语音、UI）",
+          "├── server/              后端服务与数据源聚合",
+          "├── config/              配置与数据源定义",
+          "├── tools/ / scripts/    工具与脚本",
+          "├── public/ / assets 相关  静态资源",
+          "├── pinokio/             Pinokio 一键安装配置",
+          "├── dev/ / build/        开发与构建",
+          "├── docs/                文档与媒体素材",
+          "├── Dockerfile / compose.yaml  容器部署",
+          "├── DATA_SOURCES.md / TESTING.md / SECURITY.md / THIRD_PARTY_NOTICES.md",
+          "└── README.md / LICENSE / CHANGELOG.md"
+        ],
+        "modules": [
+          ["src/", "前端核心：Cesium/WebGL 3D 地球、各数据图层、FLIR 等 GLSL 外观、语音交互、分享链接。"],
+          ["server/", "后端聚合：把航班/船只/卫星/地震/摄像头/天气等公开源统一成可查询的接口。"],
+          ["config/ + DATA_SOURCES.md", "数据源清单与密钥要求，README 明确多数免 key。"],
+          ["pinokio/", "一键安装脚本，降低非技术用户体验门槛。"],
+          ["MCP 相关", "内置 MCP server，让 agent 查询地球并写共享画布。"]
+        ],
+        "stack": ["JavaScript", "Vite", "Cesium/WebGL", "GLSL", "Node.js", "MCP", "SDR", "Docker/Pinokio"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 极有传播感：一句话定位（间谍卫星模拟器但数据是真的）后，堆战绩（Trending #1、Product Hunt #8、Brendan Eich 评价、2500 万观看、媒体报道），把社会证明拉满。Why This Exists 讲清理念——把世界本就在广播的公开信号聚到一个地球，且诚实标注哪些是估算。",
+          "What This Thing Does 用 3x4 的卡片表格展示十二大能力（提问地球、航班船只、卫星、摄像头、Cockpit、天气、影像、公交、SDR、电台、MCP、导演模式），每个配 gif 与一句话，视觉冲击强。Everything else it does 折叠块列出二十多项细功能（Nearby、点击追踪、语音白板、3D 机队、传感器外观、军事 HUD、分享链接等），信息密度极高。",
+          "Quick Start 强调免 key 起步和 Pinokio 一键；Keys & Costs 段讲清哪些功能要 key（照片级 3D 需 Cesium/Google）。Talk to It、What's Live、Contributing 等锚点对应后续章节。整体 README 是「传播钩子 + 理念 + 功能全景 + 上手 + 数据透明」的产品营销型文档，和它的 Viral 传播属性高度匹配。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把大量公开 OSINT 数据融进一个照片级 3D 地球，视觉与信息冲击极强",
+          "本地运行、开源、多数数据源免 key，隐私与门槛都友好",
+          "功能极其丰富（追踪/FLIR/4D 天气/SDR/语音/MCP/分享），可持续探索",
+          "诚实标注估算数据与 keyless 范围，数据边界透明",
+          "社区增长快，名人背书与媒体曝光多，生态活跃"
+        ],
+        "watch": [
+          "NOASSERTION 许可证 + 商标授权，商用/再分发前须厘清授权",
+          "部分数据（交通流/摄像头姿态/发射轨迹）是估算或模拟，不能当精确情报",
+          "照片级 3D 要 Cesium/Google key，有配额与成本",
+          "项目新（2026-06）且功能庞杂，稳定性与性能梯度大",
+          "OSINT 能力强大，使用时须遵守数据 sources 条款与当地法律"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/bilawalsidhu/gods-eye-view"],
+          ["官方网站", "https://godseyeview.ai"],
+          ["README", "https://github.com/bilawalsidhu/gods-eye-view/blob/main/README.md"],
+          ["数据源说明", "https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md"],
+          ["测试文档", "https://github.com/bilawalsidhu/gods-eye-view/blob/main/TESTING.md"],
+          ["贡献者", "https://github.com/bilawalsidhu/gods-eye-view/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

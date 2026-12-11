@@ -1,0 +1,154 @@
+{
+  "Comfy-Org/ComfyUI": {
+    "asOf": "2026-12-11",
+    "verdict": "AI 生成内容领域的「节点图操作系统」，15 万星，是本地跑 diffusion 模型公认最快、最可控的引擎。它不是一个出图按钮，而是一张可视化节点图——每个模型、每个参数、每个输出都摊开给你调。最硬的技术底牌是异步权重流式加载，让几十 GB 的大模型能在 4GB 显存 + 8GB 内存的消费级机器上跑。核心作者 comfyanonymous 一人 3,476 次提交，是这轮榜单里最夸张的单人主导项目之一。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给视觉创作者的可视化节点图 AI 创作引擎。图像、视频、3D、音频、文本生成都能搭成工作流，不写代码——把模型、采样器、ControlNet、LoRA 这些组件拖成一张图，连线即流程。它面向的是「要控制每一个模型、每一个参数、每一个输出」的专业用户，而不是想要一个输入框就出图的小白。",
+          "它最强的叙事是性能和可控。README 自称是世界上针对 diffusion 模型优化得最狠的推理引擎，聚焦本地消费硬件：靠异步权重流式加载，4GB 显存 + 8GB 内存的机器也能相对快速地跑最大的开源模型。它还做异步队列、部分图重执行（改一个节点不用整图重跑）、智能显存/内存管理、模型卸载、量化支持——这些是「为什么本地跑 ComfyUI 比别的快」的真相。",
+          "模型支持广度是另一个护城河：图像（SD1.5、SDXL、SD3.5、Flux.1/2、Qwen Image、Hunyuan Image 2.1、Ideogram 4 等几十个）、视频（Wan 2.1/2.2、LTX-Video、HunyuanVideo、CogVideoX 等）、音频、3D、文本全都原生支持，还有 partner nodes 接闭源模型（Nano Banana、Seedance、Hunyuan3D）。",
+          "有个很妙的功能叫 workflow 反推：把任何用 ComfyUI 生成的图片/视频/音频/3D 文件拖到画布上，它能还原出生成它的完整工作流，连 seed 都在。这等于让作品自带「配方」，分享和复现成本骤降。加上 App Mode（把复杂工作流包成简单界面）和本地 API，它能从玩具一路接到生产流水线。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Comfy-Org/ComfyUI（GPL-3.0）"],
+          ["核心作者", "comfyanonymous（匿名/化名开发者）"],
+          ["形态", "可视化节点图 AI 创作引擎（GUI + API + backend）"],
+          ["主语言 / 协议", "Python / GPL-3.0"],
+          ["Stars / Forks", "150,834 / 18,088"],
+          ["创建 / 最近推送", "2023-01-17 / 2026-12-11"],
+          ["Open Issues", "5,807（体量巨大，说明活跃度极高）"],
+          ["Python 版本", "推荐 3.12–3.14；3.15 可用但有依赖风险"],
+          ["PyTorch 要求", "最低 2.7；NVIDIA 20 系及以上需 cu130+"],
+          ["官网", "comfy.org"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "单人主导到惊人的程度——核心作者一人 3,476 次提交，是第二名的 6 倍多。这是「一个天才核心 + 公司化外围」的典型结构：后来成立 Comfy Org 做商业化（Desktop / Cloud / 开发者平台），但主仓库代码仍高度集中在最初作者手里。",
+        "items": [
+          { "name": "comfyanonymous", "role": "核心作者 · 3,476 次提交", "note": "匿名的原始作者，ComfyUI 的灵魂人物，架构与核心优化出自其手。", "url": "https://github.com/comfyanonymous" },
+          { "name": "bigcat88", "role": "550 次提交", "note": "第二贡献者。", "url": "https://github.com/bigcat88" },
+          { "name": "comfyui-wiki", "role": "240 次提交", "note": "文档/wiki 贡献。", "url": "https://github.com/comfyui-wiki" },
+          { "name": "pythongosssss", "role": "232 次提交", "note": "知名自定义节点作者。", "url": "https://github.com/pythongosssss" },
+          { "name": "kijai", "role": "181 次提交", "note": "视频/模型节点贡献者。", "url": "https://github.com/kijai" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "节点图工作流", "desc": "图像/视频/音频/3D/文本生成都搭成可复用的节点图，不写代码，连线即流程。" },
+          { "title": "本地高效推理", "desc": "异步权重流式加载、部分图重执行、智能显存管理、量化支持——消费级硬件跑大模型。" },
+          { "title": "全模型支持", "desc": "SD/Flux/Qwen/Hunyuan/Wan/LTX 等几十种开源模型原生支持，partner nodes 还能接闭源模型。" },
+          { "title": "工作流反推", "desc": "把生成的媒体文件拖回画布，还原完整工作流含 seed，作品自带配方。" },
+          { "title": "App Mode", "desc": "把复杂工作流包成简单 UI 给非专业用户用；本地 API 接生产流水线。" },
+          { "title": "内置工具链", "desc": "inpainting、outpainting、参考条件、遮罩合成、模型合并、超分、插帧、分割、深度估计等。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "官方最推荐 Comfy Desktop（Windows/macOS 一键装）。想要控制 Python/Torch 版本才走手动安装。README 还专门给了一段「排障反直觉建议」——很多人以为能加速的 flag 其实在拖后腿。",
+        "items": [
+          {
+            "title": "Desktop（推荐）",
+            "desc": "comfy.org/download 下 Comfy Desktop，是最简单、体验最好的入门方式；另有 Windows Portable 解压即用版和 Comfy Cloud。",
+            "code": "# 下载 Comfy Desktop: https://www.comfy.org/download"
+          },
+          {
+            "title": "comfy-cli",
+            "desc": "喜欢命令行就用 comfy-cli。",
+            "code": "pip install comfy-cli && comfy install"
+          },
+          {
+            "title": "手动安装",
+            "desc": "需要有可用 PyTorch 的 Python 环境；推荐 Python 3.12–3.14，torch 2.7 起。模型文件放到对应目录。",
+            "code": "git clone https://github.com/Comfy-Org/ComfyUI.git\ncd ComfyUI\npip install -r requirements.txt\npython main.py\n# checkpoint 放 models/checkpoints，VAE 放 models/vae"
+          },
+          {
+            "title": "性能排障（反直觉）",
+            "desc": "README 明确说：删掉所有 GGUF 相关节点和模型、用原生 int8/w6a8 格式（快 2 倍以上）、用 --disable-all-custom-nodes 排查、删掉所有命令行 flag——人们以为加速的 flag 全在帮倒忙。",
+            "code": "python main.py --disable-all-custom-nodes"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "结构清晰：核心引擎、节点定义、API server、前端、模型目录各司其职。execution.py 是执行引擎，nodes.py / comfy_extras/ 是节点实现，comfy/ 是核心模块。",
+        "tree": [
+          "ComfyUI/",
+          "├── main.py / server.py     入口与 API server",
+          "├── execution.py            执行引擎（队列、部分图重执行）",
+          "├── nodes.py / node_helpers.py   内置节点定义",
+          "├── comfy/                  核心模块（模型加载、采样、显存管理）",
+          "├── comfy_extras/           扩展节点",
+          "├── comfy_api/ / comfy_api_nodes/   API 与 partner 节点",
+          "├── comfy_execution/        执行相关（子图、缓存）",
+          "├── custom_nodes/           第三方自定义节点目录",
+          "├── app/ / middleware/      前端应用与中间件",
+          "├── models/ / input/ / output/   模型与输入输出目录",
+          "├── alembic_db/             数据库迁移",
+          "├── comfyui_version.py / cuda_malloc.py   版本与 CUDA 内存优化",
+          "├── default_workflow.json  默认工作流",
+          "└── tests/ / tests-unit/    测试"
+        ],
+        "modules": [
+          ["execution.py", "心脏：异步队列、部分图重执行、智能内存管理都在这里，是性能优势的来源。"],
+          ["comfy/", "核心模型加载与采样逻辑，异步权重流式加载（低显存跑大模型）的实现所在。"],
+          ["nodes.py + comfy_extras/", "节点定义，生态里海量自定义节点就是围绕这套接口扩展的。"],
+          ["comfy_api_nodes/", "partner nodes 接闭源模型（Nano Banana、Seedance、Hunyuan3D 等）的入口。"]
+        ],
+        "stack": ["Python", "GPL-3.0", "PyTorch", "CUDA/ROCm", "节点图", "ComfyUI API"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是一份「能力清单」式文档：开头用一段话覆盖定位（most powerful and modular AI engine），紧接着用项目符号把模型支持列表铺满——光图像模型就列了二十多个，这既是文档也是 SEO/宣传，告诉创作者「你想用的模型这里都有」。",
+          "它很强调「control」这个词：for visual professionals who demand control over every model, every parameter, and every output。这不是面向小白的分布式叙事，而是明确切割出专业用户群——节点图的意义就在于把黑盒摊开。",
+          "安装分了清晰的层级：Desktop 推荐、Portable、Cloud、comfy-cli、Developer Platform、手动安装，按「你要多少控制权」排序。手动安装段还标注了 Python 和 torch 的具体版本要求、各硬件（NVIDIA/AMD/Intel/Apple/华为昇腾）的文档入口。",
+          "最反常识的是 Troubleshooting 段：直接告诉用户删掉所有命令行 flag（「人们说能加速的 flag 全在帮倒忙」）、删 GGUF 换原生格式。这种「否定社区偏方」的坦率，只有对自己性能有底气的团队才写得出来。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "本地推理性能公认第一梯队，4GB 显存跑大模型是硬实力",
+          "节点图把控制权交给用户，专业创作者的上限极高",
+          "模型支持广度惊人，几乎每个新开源模型第一时间就能用",
+          "工作流可保存/反推/分享，作品自带配方，生态复利强",
+          "App Mode + API 让它能从个人玩具接到生产流水线"
+        ],
+        "watch": [
+          "学习曲线陡：节点图对小白不友好，得理解模型/采样/参数的含义",
+          "5,807 个 open issue，说明问题面广，遇到 bug 要有自己排查的准备",
+          "自定义节点生态庞大但质量参差，官方明确建议出问题时先全禁用排查",
+          "核心作者一人主导（3,476 次提交），bus factor 是真实风险",
+          "GPL-3.0 + 商业化（Desktop/Cloud）并行，二次分发的协议边界要看清"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Comfy-Org/ComfyUI"],
+          ["官网", "https://www.comfy.org"],
+          ["下载 Desktop", "https://www.comfy.org/download"],
+          ["安装文档", "https://github.com/Comfy-Org/ComfyUI/blob/master/docs/installation.md"],
+          ["README", "https://github.com/Comfy-Org/ComfyUI#readme"],
+          ["贡献者", "https://github.com/Comfy-Org/ComfyUI/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "Nutlope/hallmark": {
+    "asOf": "2026-12-11",
+    "verdict": "给 Claude Code / Cursor / Codex / OpenCode 用的「反 AI 味」设计 skill——拒绝看上去像 AI 生成的页面。v2 有 50 套「材料主题」、755 张开放授权真实照片，构建时在真浏览器里按一堆「机器味」特征做 lint，还有一个全新上下文的 reviewer 做最终裁决。6.9 万星，MIT。作者贡献者列表很有意思——Luffixos 312 次提交远超 Nutlope 本人 12 次。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个让页面「不像 AI 做的」的设计 skill，给 Claude Code、Codex、Cursor、OpenCode 用。",
+          "它的做法是「先立一个硬地板，然后让开」。从 50 套材料主题里发三套，围绕访客来做的事来搭页面，然后在真浏览器里 lint 那些一眼看上去像机器生成的特征：每个标题上面都要有个 eyebrow、 Tracking 过的大写标签、标题里染色的一个词、整页空框或全是照片、没占满屏幕的 hero、每页结尾都来个邮件订阅、一个说了谢谢却什么都没发送的表单。最后交给一个全新上下文的 reviewer 拍板。",
+          "门禁分层：Floor（对比度、焦点、减少动态、编造事实、手机布局坏了）永不放行；Reflex 是模型容易掉进去的默认套路，有理由可以记录在案后推翻；Finish 是工艺细节，不阻塞发布。这种分层避免了「一刀切」的僵化。",
+          "v2 的新东西很实在：50 套主题——每套是一种材料（纸、字、颜色、表面、自己的组件和纹理）配一张成品页效果图，构建时按主题排自己的页；从「活儿」出发搭页面——预订页就预订、商店就卖、订阅就订阅，动作放在该在的位置，页面就结束在那；Custom 模式丢掉主题，只凭你的 prompt 找一个只有这个客户才有的点子；对准一个 URL/dev server/app 自己截真产品的图；755 张开放授权照片按题材挑并在页面上署名；/hallmark redesign 保留内容和接线重做设计，/hallmark audit 只报告不改。",
+          "主题被明确定义为「材料，不是方案」——它从不说页面包含什么、按什么顺序，所以同一个主题、两个 prompt 会做出两个不同的页面。每套主题只是一个不超过 8KB 的文件加一张效果图，构建时恰好读一个。",
+          "作者归属有个细节：仓库所有者是 Nutlope（知名独立开发者），但贡献榜第一是 Luffixos（312 次提交），Nutlope 本人只有 12 次——实际主力开发是 Luffixos。项目靠 usehallmark.com 提供主题展示和定制，有 ROADMAP 和 eval/ 目录。它明确站在 taste-skill 等一批「反 AI 味」skill 的潮流里（README 的 Inspired by 列了一串）。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Nutlope/hallmark（MIT）"],
+          ["形态", "反 AI 味设计 skill（Claude Code/Codex/Cursor/OpenCode）"],
+          ["主语言 / 协议", "CSS / MIT"],
+          ["Stars / Forks", "69,309 / 3,906"],
+          ["开放 issues", "89"],
+          ["创建 / 最近推送", "2026-04-27 / 2026-11-11"],
+          ["作者 / 主页", "Nutlope / usehallmark.com"],
+          ["主题数", "50 套材料主题（每套 ≤8KB）"],
+          ["照片库", "755 张开放授权照片（Wikimedia Commons）"],
+          ["核心机制", "发主题 → 按活儿搭页 → 真浏览器 slop lint → 新上下文 reviewer"],
+          ["门禁分层", "Floor（硬性）/ Reflex（默认套路）/ Finish（工艺细节）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "有意思的是实际主力不是仓库所有者：Luffixos 贡献 312 次远超 Nutlope 本人的 12 次。Nutlope 是知名独立开发者（仓库所有者/发布者），Luffixos 是实际开发主力。",
+        "items": [
+          { "name": "Luffixos", "role": "实际主力 · 312 次提交", "note": "贡献量占绝对多数，核心开发者。", "url": "https://github.com/Luffixos" },
+          { "name": "Nutlope", "role": "仓库所有者 · 12 次提交", "note": "知名独立开发者，项目发布者与品牌方。", "url": "https://github.com/Nutlope" },
+          { "name": "rudycelekli", "role": "10 次提交", "note": "", "url": "https://github.com/rudycelekli" },
+          { "name": "xunguangzlj-cloud", "role": "5 次提交", "note": "", "url": "https://github.com/xunguangzlj-cloud" },
+          { "name": "Bortlesboat", "role": "3 次提交", "note": "", "url": "https://github.com/Bortlesboat" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "发主题建页", "desc": "从 50 套材料主题里发三套，围绕访客要做的事搭页面，同一个主题两个 prompt 两个结果。" },
+          { "title": "反 AI 味 lint", "desc": "sloplint 在真浏览器里按 8 种宽度检查机器味特征，再由全新上下文的 subagent 终审。" },
+          { "title": "Custom 定制", "desc": "丢掉主题和组件，只守 Floor 和门禁，从你的 prompt 里找一个独有的点子撑起整页。" },
+          { "title": "真产品截图", "desc": "对准 URL/dev server/app，skill 自己截图，用真实产品 UI 而不是编的。" },
+          { "title": "重设计与审计", "desc": "redesign 保留内容和接线重做设计，audit 只出报告；sloplint --before/--kept 确保链接字段没丢。" },
+          { "title": "755 张真实照片", "desc": "开放授权照片按题材挑、在页面署名；不用 Unsplash/Pexels 等禁止 AI 挑图的图库。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Node 18+。浏览器检查需额外装 puppeteer-core 和 Chrome（没有的话静态检查仍可跑）。装一个 harness 即可，不自动触发就明说 use hallmark。",
+        "items": [
+          {
+            "title": "装 skill（单 harness）", "desc": "用 npx skills add 装到指定 agent；-g 全局装，省略则装到当前项目。",
+            "code": "npx skills add nutlope/hallmark -g --agent claude-code\n# 或 codex / opencode / cursor / github-copilot"
+          },
+          {
+            "title": "装成插件（可选）", "desc": "Claude Code 里用 marketplace + install，调用时是 /hallmark:hallmark。",
+            "code": "/plugin marketplace add nutlope/hallmark\n/plugin install hallmark@hallmark"
+          },
+          {
+            "title": "装浏览器检查依赖", "desc": "sloplint --render 和截图需要，静态检查不需要。",
+            "code": "npm i -g puppeteer-core   # 并装好 Chrome"
+          },
+          {
+            "title": "用起来", "desc": "让 agent 建页；重设计/审计直接点名；也可手动 lint 任意页。",
+            "code": "use hallmark to build ...\n/hallmark redesign ./src/app\n/hallmark audit ./index.html\nnode skills/hallmark/scripts/sloplint.mjs <file-or-dir> --render"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "核心是 skills/ 下的主题库、脚本和参考；eval/ 做评估，site/ 是官网，docs/ 有截图和文档，.claude-plugin/ 是插件清单。50 套主题就是 references/themes/ 里的 50 个小文件。",
+        "tree": [
+          "hallmark/",
+          "├── skills/               skill 主体（hallmark/scripts/、references/themes/ 等）",
+          "├── references/themes/    50 套材料主题（每套 ≤8KB + 一张效果图）",
+          "├── scripts/               theme.mjs（发主题）、sloplint.mjs（检查）、install.mjs",
+          "├── eval/                 评估",
+          "├── site/                 官网 usehallmark.com",
+          "├── docs/                 文档与主题截图",
+          "├── .claude-plugin/       Claude Code 插件清单",
+          "├── direction.md          Custom 模式的短方向指引",
+          "├── ROADMAP.md / AGENTS.md / CONTRIBUTING.md",
+          "└── README.md / LICENSE / package.json"
+        ],
+        "modules": [
+          ["references/themes/", "50 套材料主题，构建时恰好读一个。"],
+          ["scripts/theme.mjs", "发牌：按 prompt 挑三套合适主题，draw 从活儿里排页面结构。"],
+          ["scripts/sloplint.mjs", "真浏览器 8 宽度 lint；--before/--kept 保证重设计不丢字段。"],
+          ["scripts/photos.json", "755 张 Wikimedia Commons 照片清单（不存图片文件），逐张署名。"],
+          ["scripts/install.mjs", "复制前校验每个主题和参考；install-hook.mjs 加编辑时 Floor 检查。"]
+        ],
+        "stack": ["CSS", "MIT", "Node 18+", "puppeteer-core", "subagent 复审", "Wikimedia Commons"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇一句话定位：一个拒绝看起来像 AI 生成的设计 skill。紧跟 usehallmark.com、50 套主题、可定制、可按名字重设计和审计几个关键词。",
+          "介绍段很见功力：Hallmark 先立硬地板再让开——从 50 套材料里发三套，围绕访客目的搭页，在真浏览器里 lint 机器味特征，最后交给全新上下文的 reviewer。它把「机器味」具体列成一串（eyebrow、tracking 大写标签、染色词、空框/纯照片、hero 没满屏、页尾订阅、假感谢表单），非常可操作。门禁分三层，Floor 永不放行、Reflex 可记录理由推翻、Finish 不阻塞。",
+          "New in v2 用要点列出 50 套主题、按活儿搭页、Custom、真产品截图、755 张照片、redesign/audit。Themes 段用两行十张缩略图展示主题，并强调「主题是材料不是方案」——这点是它和模板类工具的本质区别。Custom、How a build runs（预读项目→发主题→单独搭 hero→sloplint 8 宽度 + 新上下文复审）、Redesign（sloplint --before/--kept 保证不丢链接字段）、Install（单 harness/插件/源码/lint 四种方式）依次展开。",
+          "结尾两处很值得注意：Inspired by 列了一串同类（Impeccable、frontend-design、taste-skill、Web Interface Guidelines 等），坦白自己站在潮流里；Licence 段说明照片库只是 Wikimedia Commons 清单、逐张按各自 CC0/公有领域/CC BY 署名，且明确不用 Unsplash/Pexels/Pixabay——因为它们的条款禁止 AI 工具挑图。这种对素材授权的较真，是这类工具容易被忽略却很关键的一环。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把「反 AI 味」拆成可 lint 的具体特征 + 分层门禁 + 新上下文复审，方法系统",
+          "50 套材料主题 + 755 张署名照片，素材库扎实",
+          "主题是材料不是模板，同主题不同 prompt 出不同页面，避免千篇一律",
+          "redesign/audit 双命令 + --before/--kept 保证重设计不丢内容接线",
+          "对照片授权较真，避开禁止 AI 挑图的图库"
+        ],
+        "watch": [
+          "浏览器检查要额外装 puppeteer-core + Chrome，静态检查能力有限",
+          "只装一个 harness、不自动触发要点名，接入有一点摩擦",
+          "强约束可能压抑真正想要的个性（有理由可推翻 Reflex，但要自己把关）",
+          "主力开发者与仓库所有者不同，跟进维护要看 Luffixos 的活跃度",
+          "6.9 万星但最近推送 2026-11-11，节奏比同类工具略慢"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Nutlope/hallmark"],
+          ["官网", "https://www.usehallmark.com/"],
+          ["README", "https://github.com/Nutlope/hallmark/blob/main/README.md"],
+          ["主题展示", "https://www.usehallmark.com/themes"],
+          ["路线图", "https://github.com/Nutlope/hallmark/blob/main/ROADMAP.md"],
+          ["贡献者", "https://github.com/Nutlope/hallmark/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

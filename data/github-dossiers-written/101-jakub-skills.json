@@ -1,0 +1,173 @@
+{
+  "jakubkrehel/skills": {
+    "asOf": "2026-12-11",
+    "verdict": "这是设计师/设计工程师 Jakub Krehel 出的一组 agent skills，专攻「把界面做好」：覆盖 UI、动效、排版、颜色、无障碍、布局、产品文案，共约 18 个技能。13,971 星、MIT、Markdown。技能分两类——自动审查/修复类（better-* 系列，给出精确数值与排名报告）和用户主动调用类（interface-review、explain-interface、break、state-machine、viewport-audit、afk、upskill 等）。它是「设计工程 magazine《Interfaces》」作者的经验沉淀，把专业的界面打磨方法变成 agent 可执行的技能。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一组帮你做好界面的 agent skills。README 开篇定位——覆盖 UI、motion、typography、colors、accessibility、layout、product writing 的技能，帮你构建出色的界面；这些技能对应作者在个人网站和设计工程杂志《Interfaces》上写的主题。",
+          "技能分成明显的两组：better-* 系列是「自动审查/打磨」类，对某个界面维度做专业检查并给出精确数值；另一类是 user-invoked（用户主动调用）的 Workflow 技能，做审查、讲解、压力测试、变体迭代、跨视口审计、甚至「你离开时它继续干活」。",
+          "better-* 系列的专业度体现在「给精确值」：better-ui 用确切的圆角、光学对齐、阴影、图标状态数值打磨表面与图标；better-motion 决定什么该动、并给出 duration/easing/scale/distance 的精确值和入场/退场/图标切换/共享布局/拖拽的配方；better-colors 生成调色板、命名语义 token、格式转换、测量对比度。",
+          "无障碍是重点：better-accessibility 按 WCAG 2.2 检查并修复键盘/焦点行为、ARIA、可访问名称、表单、读屏播报、动效、缩放；better-layout 保证布局在缩放、翻译、镜像（RTL）时依然成立，并为译文预留空间。",
+          "最后是几个很有想象力的技能：afk 在你离开时自己找改进点、在本地分支上实现最好的那些、回来给你一份报告；upskill 研究项目与过往 agent 会话，提议最省时间的 skills/hooks/automation 并帮你搭好。",
+          "截至 2026-12-11，仓库 13,971 stars、566 forks、5 issues，创建于 2026-07-10（很新但增长快），最近推送 2026-12-11。贡献榜 jakubkrehel 191 次提交绝对主导，claude 13、dependabot 1。主页 jakub.kr/skills。",
+          "值得注意：作者把博客/杂志里的设计方法论产品化为 agent skills，这是「设计工程」内容与 AI 技能生态结合的典型案例。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "jakubkrehel/skills"],
+          ["形态", "界面设计 agent skills 集合"],
+          ["主语言 / 许可证", "Markdown / MIT"],
+          ["Stars / Forks", "13,971 / 566"],
+          ["开放 issues", "5"],
+          ["创建 / 最近推送", "2026-07-10 / 2026-12-11"],
+          ["作者", "Jakub Krehel（设计工程师，杂志《Interfaces》作者）"],
+          ["技能数量", "约 18 个"],
+          ["覆盖维度", "UI、motion、typography、colors、accessibility、layout、product writing"],
+          ["代表技能", "better-interface、better-ui、better-motion、better-typography、better-colors、better-accessibility、better-layout、better-writing"],
+          ["工作流技能", "interface-review、explain-interface、break、build-design、state-machine、variant、viewport-audit、afk、upskill"],
+          ["无障碍标准", "WCAG 2.2"],
+          ["主页", "https://jakub.kr/skills"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，Jakub Krehel 一人绝对主导。其技能设计明显来自作者作为设计工程师与《Interfaces》杂志作者的深厚积累。",
+        "items": [
+          { "name": "jakubkrehel", "role": "作者 / 191 次提交", "note": "设计工程师，个人网站与《Interfaces》杂志作者，技能方法论的来源。", "url": "https://github.com/jakubkrehel" },
+          { "name": "claude", "role": "13 次提交", "note": "Claude agent 参与提交的痕迹。", "url": "https://github.com/jakubkrehel" },
+          { "name": "dependabot[bot]", "role": "1 次提交", "note": "依赖更新 bot。", "url": "https://github.com/dependabot" },
+          { "name": "Ethereal49", "role": "1 次提交", "note": "贡献者。", "url": "https://github.com/Ethereal49" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "整体界面审查", "desc": "better-interface 跨无障碍、布局、文案、排版、颜色、UI、动效给一份排名报告。" },
+          { "title": "打磨表面与图标", "desc": "better-ui 用精确圆角、光学对齐、阴影与图标状态提升精致度。" },
+          { "title": "设计动效", "desc": "better-motion 决定什么该动并给出时长/缓动/缩放/位移精确值与配方。" },
+          { "title": "排版检查", "desc": "better-typography 检查字阶、间距、字体特性、换行、截断、标点。" },
+          { "title": "色彩系统", "desc": "better-colors 生成调色板、命名语义 token、转换格式、测对比度。" },
+          { "title": "无障碍修复", "desc": "better-accessibility 按 WCAG 2.2 修复键盘/焦点、ARIA、读屏、缩放问题。" },
+          { "title": "布局健壮性", "desc": "better-layout 保证缩放/翻译/镜像时布局不崩。" },
+          { "title": "离开时自动干活", "desc": "afk 在你离开时找改进、在本地分支实现最好的、留报告。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "按 Agent Skills 标准安装（仓库提供 .claude-plugin 与 opencode.json 配置），然后在 agent 里调用对应技能名；better-* 多为自动审查，其余 user-invoked 技能按需主动触发。",
+        "items": [
+          {
+            "title": "安装技能集",
+            "desc": "仓库提供 Claude 插件清单与 OpenCode 配置，按 Agent Skills 方式安装。",
+            "code": "# 见仓库 .claude-plugin/ 与 opencode.json\n# 可让 agent 从 https://github.com/jakubkrehel/skills 安装"
+          },
+          {
+            "title": "整体审查",
+            "desc": "对一个界面/流程调用 better-interface 得到排名报告。",
+            "code": "# 调用 better-interface：审查 screen / flow / 整个界面"
+          },
+          {
+            "title": "专项打磨",
+            "desc": "按需调用 better-ui / better-motion / better-typography / better-colors 等。",
+            "code": "# better-ui、better-motion、better-colors、better-accessibility…"
+          },
+          {
+            "title": "从设计稿建 UI",
+            "desc": "build-design 用项目现有 token 和组件，按 Figma 文件或设计图还原界面。",
+            "code": "# 调用 build-design，提供 Figma 文件或设计图"
+          },
+          {
+            "title": "压力测试组件",
+            "desc": "break 在临时页渲染组件的所有可达状态做压力测试；state-machine 逐状态渲染。",
+            "code": "# 调用 break / state-machine，指定组件"
+          },
+          {
+            "title": "跨视口审计 / 自动改进",
+            "desc": "viewport-audit 审计手机到桌面各宽度并保存前后截图；afk 离开时自动改进。",
+            "code": "# 调用 viewport-audit / afk / upskill"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个基于 Agent Skills 标准的轻量技能库，技能以 Markdown 定义，配多平台插件配置与辅助脚本。",
+        "tree": [
+          "skills/",
+          "├── skills/                  各技能目录（better-*、interface-review、afk 等）",
+          "│   └── <skill>/SKILL.md      技能定义",
+          "├── .claude-plugin/           Claude 插件清单",
+          "├── opencode.json             OpenCode 配置",
+          "├── scripts/                 辅助脚本",
+          "├── AGENTS.md CLAUDE.md      面向 agent 的项目说明",
+          "├── README.md                技能清单与定位",
+          "└── LICENSE（MIT）"
+        ],
+        "modules": [
+          ["skills/better-*/", "自动审查与打磨技能：interface、ui、motion、typography、colors、accessibility、layout、writing。"],
+          ["skills/interface-review/", "审查分支/PR/未提交改动引入或退化的界面问题，用户主动调用。"],
+          ["skills/explain-interface/", "从在线 URL 或截图讲解网站/视觉效果/动画是如何做出来的。"],
+          ["skills/break/ state-machine/ variant/", "组件压力测试、逐状态渲染、多变体迭代，用户主动调用。"],
+          ["skills/build-design/", "用现有 token/组件从 Figma 或设计图还原 UI。"],
+          ["skills/viewport-audit/", "跨手机到桌面宽度审计并保存带标注的前后截图。"],
+          ["skills/afk/ upskill/", "离开时自动改进并留报告；研究会话提议并搭建省时的 skills/hooks/automation。"],
+          [".claude-plugin/ opencode.json", "跨 agent 平台的插件分发配置。"]
+        ],
+        "stack": ["Markdown", "Agent Skills", "Claude Code / OpenCode", "WCAG 2.2", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 很短：一段定位（帮你做好界面的 agent skills，覆盖 UI、motion、typography、colors、accessibility、layout、product writing），加一句说明这些技能对应作者在个人网站和设计工程杂志《Interfaces》上写的主题。然后是 Install 标题（把安装细节交给插件机制）。",
+          "主体是「Skills that help build great interfaces」的清单，每条技能一句话说明职责。better-interface 跨七个维度审查并返回一份排名报告；better-ui 用精确数值打磨表面与图标；better-motion 给出动效的精确值和配方；better-typography/colors/accessibility/layout/writing 各司其职。",
+          "user-invoked 技能各有鲜明定位：interface-review 审查改动引入的界面回归；explain-interface 从 URL 或截图讲解实现；break 把组件在所有可达状态下压力测试；build-design 从设计稿还原 UI；state-machine 逐状态渲染；variant 构建多个变体帮你挑；viewport-audit 跨视口审计并保存前后截图；afk 离开时自动改进；upskill 提议并搭建省时的自动化。",
+          "README 特别标注了哪些是 user-invoked（用户主动调用），哪些是自动触发——这种区分对使用者很重要，避免误以为技能会自动跑。",
+          "整份 README 是「技能目录」型文档：不解释每个技能的原理，而是用一句话让你知道该在什么时候用哪个。技能的深度在 SKILL.md 里，README 只负责索引。",
+          "13,971 星、创建半年，说明「把设计专业知识做成 agent skills」这个方向很受欢迎。作者用杂志内容反哺技能库，形成内容与工具的双轮。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "覆盖界面设计全维度：UI、动效、排版、颜色、无障碍、布局、文案",
+          "better-* 技能给出精确数值（圆角、时长、对比度等），不停留在空泛建议",
+          "无障碍按 WCAG 2.2 标准检查，专业度高",
+          "user-invoked 与自动技能区分清晰，使用边界明确",
+          "afk/upskill 等技能把 agent 的「离线工作能力」产品化，想象力强",
+          "作者有设计工程内容沉淀，技能方法论有来源"
+        ],
+        "watch": [
+          "项目很新（2026-07 创建），技能质量与稳定性仍在打磨",
+          "作者一人主导（191 次提交），社区参与少",
+          "技能效果依赖 agent 对视觉的理解，纯文本 agent 看不到渲染结果时价值受限",
+          "better-* 的精确数值建议需人工判断适配具体设计系统，不能照抄",
+          "afk 自动改代码有风险，建议在分支上跑并审查报告",
+          "无障碍检查不能替代真实读屏器与真人测试"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/jakubkrehel/skills"],
+          ["README", "https://github.com/jakubkrehel/skills/blob/main/README.md"],
+          ["技能主页", "https://jakub.kr/skills"],
+          ["作者网站", "https://jakub.kr"],
+          ["Interfaces 杂志", "https://interfaces.design"],
+          ["贡献指南", "https://github.com/jakubkrehel/skills/blob/main/AGENTS.md"]
+        ]
+      }
+    ]
+  }
+}

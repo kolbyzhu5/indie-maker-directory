@@ -1,0 +1,153 @@
+{
+  "magnitudedev/magnitude": {
+    "asOf": "2026-12-11",
+    "verdict": "Magnitude 是一个开源本地推理引擎，专治「模型太大装不下」：把稀疏 MoE 模型分层摊到 GPU 显存、系统内存和 NVMe SSD 三级，逐 token 预测并预取即将用到的专家权重，让几十上百 B 的大模型跑在普通 Mac/PC 上。Rust、Apache-2.0、16,823 星，2026-06 建仓半年冲到近 1.7 万星。它踩中的点是「零 token 成本、数据不出机器、自动调优免折腾」，一键接 Pi/OpenCode/Codex/Claude Code 等 agent——本地推理的「平民化」路线。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：让大模型跑在日常电脑上的开源推理引擎。README 定义——把模型摊到你的 GPU、RAM 和 SSD 上运行，支持 Apple Silicon、NVIDIA、AMD、Intel 甚至纯 CPU；一键接上你已经在用的 agent（Pi、OpenCode、Hermes、Codex 等）。",
+          "核心难题是「模型比内存大怎么办」。README 的 FAQ 讲透了原理：今天大多数大型开源模型是超稀疏 MoE（mixture of experts），切成几百个小专家、每个 token 只激活约 5%。Magnitude 把模型分三层存放——GPU 显存放共享层和最常用专家，系统 RAM 放次常用专家，NVMe SSD 放其余；每个 token 都提前预测并预取即将用到的专家，从 SSD→RAM→VRAM 逐级搬到 GPU 需要之前。",
+          "它自称比其他本地引擎快，理由是别家发货的是「一刀切」kernel，而 Magnitude 在下载模型时就针对你的具体芯片自动编译优化 kernel，给每个模型配最合适的 speculative decoding 草稿模型，并提前预取流式专家。也就是把「手工逐模型逐芯片调优」这件事自动化了。",
+          "定位强调开箱即用与隐私：自动探测机器配置、推荐合适模型，无需手动调参；100% 开源 Apache-2.0，prompt、文件、模型都不出本机，模型下载后不需要联网、没有 token 成本、不需要 API key。SSD 流式读取是只读的，不造成闪存磨损；用 direct uncached reads 而非系统 swap，会话空闲时动态收缩 KV 缓存保持机器流畅。",
+          "截至 2026-12-11，约 16,823 星、1,436 fork、141 个开放 issue，2026-06-12 创建、最近推送 2026-12-11。主语言 Rust，Apache-2.0。贡献者 magnitudedev 组织相关账号之外，提交集中在少数核心成员（此处以缓存贡献者列表为准），是早期高速成长的项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "magnitudedev/magnitude"],
+          ["形态", "本地大模型推理引擎（GPU/RAM/SSD 三级分层）"],
+          ["主语言 / 许可证", "Rust / Apache-2.0"],
+          ["Stars / Forks", "16,823 / 1,436"],
+          ["开放 issues", "141"],
+          ["创建 / 最近推送", "2026-06-12 / 2026-12-11"],
+          ["定位", "让大模型跑在日常 Mac/PC，零 token 成本、数据不出机器"],
+          ["硬件支持", "Apple Silicon / NVIDIA / AMD / Intel GPU 或纯 CPU；macOS/Linux/Windows"],
+          ["分层机制", "GPU 显存→系统 RAM→NVMe SSD，逐 token 预测预取专家"],
+          ["模型格式", "GGUF（Hugging Face 支持系列的微调与量化版）"],
+          ["自动调优", "按芯片自动编译 kernel + 自动配 speculative decoding 草稿模型"],
+          ["一键接入", "Pi / OpenCode / Hermes / OpenClaw / Codex / Claude Code / Cline / 任意 OpenAI 兼容 API"],
+          ["隐私", "本地运行，无需联网/API key，SSD 只读流式不磨损"],
+          ["官网", "magnitude.dev"],
+          ["形态", "桌面 App / headless CLI / Docker"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "由 magnitudedev 组织主导的底层系统项目，专注推理引擎与 kernel 优化。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "magnitudedev", "role": "组织 / 核心团队", "note": "项目所属组织，主导推理引擎研发。", "url": "https://github.com/magnitudedev" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "跑超内存大模型", "desc": "借 SSD + RAM 分层，让超过显存甚至内存的 MoE 模型在日常电脑上跑起来。" },
+          { "title": "零成本本地推理", "desc": "模型下载后离线可用，没有 token 费用、不传数据、不需 API key。" },
+          { "title": "一键接 coding agent", "desc": "Pi/OpenCode/Codex/Claude Code/Cline 等一键连，或走 OpenAI 兼容 API。" },
+          { "title": "自动调优免折腾", "desc": "按你的芯片自动编译 kernel、配草稿模型、探测机器推荐模型，不用手调参数。" },
+          { "title": "多并发 agent", "desc": "弹性 KV 内存 + 共享前缀缓存，为并行 agent 优化。" },
+          { "title": "跨硬件跨平台", "desc": "Apple/ NVIDIA/AMD/Intel/纯 CPU，桌面/CLI/Docker 三种形态。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "按平台安装桌面 App、CLI 或 Docker；Magnitude 自动探测机器并推荐模型，选一个下载即可开跑。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "从官网或仓库下载对应平台桌面 App；headless 用 CLI，服务端用 Docker。",
+            "code": "# 桌面 App：magnitude.dev/download\n# CLI / Docker：见仓库 README 与文档"
+          },
+          {
+            "title": "选模型",
+            "desc": "Magnitude 会 profile 你的机器并推荐合适模型，再从 Hugging Face 拉受支持系列的 GGUF（含微调/量化版）。",
+            "code": "# 模型清单与推荐见 magnitude.dev/models"
+          },
+          {
+            "title": "一键连 agent",
+            "desc": "在 App 里一键连接 Pi/OpenCode/Codex/Claude Code 等，或暴露 OpenAI 兼容 API 给其他客户端。",
+            "code": "# 其他任意 OpenAI 兼容客户端也可接入"
+          },
+          {
+            "title": "硬件建议",
+            "desc": "显存至少装得下活跃专家；缓存进 VRAM/RAM 的专家越多越快；更快的 NVMe（如 PCIe 5.0）能加速落盘部分。",
+            "code": "# 纯 CPU 也能跑，只是更慢"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个多包 monorepo（bun + turbo）：inference/ 是推理引擎，cli/ desktop/ web/ 是三种交付形态，design/ integrations/ packages/ 是配套。按缓存目录树拆解。",
+        "tree": [
+          "magnitude/",
+          "├── inference/            推理引擎核心（MoE 分层/预取/kernel 调优）",
+          "├── cli/                  命令行工具（headless/服务器安装）",
+          "├── desktop/              桌面 App",
+          "├── web/                  Web 端",
+          "├── design/               设计与视觉资源",
+          "├── integrations/         agent/第三方集成",
+          "├── packages/             共享包",
+          "├── packaging/            打包分发",
+          "├── assets/ docs/         资源与文档",
+          "├── bun.lock turbo.json   包管理与构建编排",
+          "├── rust-toolchain.toml   Rust 工具链版本",
+          "└── AGENTS.md CLAUDE.md   给 AI Agent 的开发约定"
+        ],
+        "modules": [
+          ["inference/", "推理引擎核心：MoE 专家分层、预取、kernel 自动调优、KV/前缀缓存。"],
+          ["cli/ desktop/ web/", "命令行、桌面 App、Web 三种交付形态。"],
+          ["integrations/ packages/", "agent 一键接入与共享包。"],
+          ["packaging/ bun.lock turbo.json", "多包 monorepo 的打包与构建编排。"]
+        ],
+        "stack": ["Rust", "Bun", "Turbo", "GGUF", "MoE 专家分层", "speculative decoding", "NVMe 流式"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是「问题驱动」写法：开头一句话说清能干什么（把模型摊到 GPU/RAM/SSD 跑在日常电脑上），紧接着用一张硬件支持说明覆盖 Apple/NVIDIA/AMD/Intel/CPU。",
+          "Why it runs on everyday hardware 段用一张 benchmark 图承接，把「快」落到具体机器条件上。真正的信息密度在 FAQ：How does it run models bigger than my memory（MoE 分层 + 预取原理）、Why is it faster（自动 kernel 调优 + 草稿模型 + 预取）、What hardware do I need（显存/内存/SSD 的量化建议）、Which models（GGUF 与系列支持）、Which agents（一键接入清单）。",
+          "FAQ 里两处打消顾虑写得很聪明：一是 SSD 流式只读、不造成闪存磨损、用 direct uncached reads 而非 swap；二是 free & private——模型下载后离线、无 token/API key。这恰好回应了本地推理用户最关心的「伤不伤机器」和「数据/费用」。",
+          "整份 README 面向「想在自己机器上跑大模型、又不想折腾调参」的用户，用 FAQ 把技术原理讲成可理解的因果链，是一种务实的科普式产品文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "让超过显存/内存的大模型跑在日常电脑，门槛大幅降低",
+          "零 token 成本、离线可用、数据不出机器",
+          "自动探测与调优，免手动配 kernel 和参数",
+          "一键接主流 coding agent，或走 OpenAI 兼容 API",
+          "SSD 只读流式、空闲收缩 KV，兼顾机器响应与硬件寿命",
+          "Apache-2.0 开源，跨硬件跨平台"
+        ],
+        "watch": [
+          "2026-06 才建仓，很新，141 个开放 issue，稳定性待观察",
+          "性能高度依赖硬件配置——显存/RAM 容量与 SSD 速度决定体验",
+          "只支持受支持系列的 GGUF，冷门模型/新架构未必能用",
+          "分层预取虽好，复杂模型的速度与纯 VRAM 推理仍有差距",
+          "benchmark 为官方数据，具体收益取决于你的模型与硬件",
+          "从 SSD 流式加载仍需足够快的 NVMe，机械盘体验会差"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/magnitudedev/magnitude"],
+          ["官网", "https://magnitude.dev"],
+          ["模型清单", "https://magnitude.dev/models"]
+        ]
+      }
+    ]
+  }
+}

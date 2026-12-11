@@ -1,0 +1,172 @@
+{
+  "humanlayer/skills": {
+    "asOf": "2026-12-11",
+    "verdict": "HumanLayer skills 是 HumanLayer 团队出的一组 Claude Code 风格 agent skills，围绕「让 agent 工作更可控、更可审查」设计：明星技能 rpi 把改动拆成研究→PRD/TDD→实现，并默认每个阶段用全新会话；其余覆盖用图讲解、可视化 PR、改进 CLAUDE.md、收窄 React prop 类型、构建迭代式 agentic loop、设计控制回路等。6,103 星、MIT、TypeScript。它延续了 HumanLayer 一贯的「human-in-the-loop」理念——把人的判断嵌进 agent 工作流，而不是让 agent 一把梭。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一组让编码 agent 工作更有章法、更可审查的技能包，核心是 rpi（Research / PRD / Implement 的规格化改动流程）。README 没有一句话总述，直接用「skills」作标题，列出可用技能与安装命令。",
+          "rpi 是重头戏：它研究一个改动、和你一起过设计选择、然后从本地文档实现它。你可以选「设计讨论」「PRD 然后 TDD」「技术设计」「研究然后实现」几种模式，且每个阶段默认在全新会话（fresh session）中进行——这与 HumanLayer 的哲学一致：每个阶段用干净的上下文，减少污染和幻觉。",
+          "rpi 的用法很具体：/rpi research ... 研究、/rpi make a PRD 出规格、/rpi what's next <artifact 目录> 问下一步、/rpi implement <artifact 目录> 实现。产物落在 .agents/artifacts/ 下。Codex 里用 $rpi 前缀；由于 Codex 默认沙箱可能把 .agents 设成只读，README 特别提醒要给 .agents/artifacts 写权限，或传一个可写的任务目录。",
+          "其它技能各有明确职责：show-me 用简洁图示/代码草图/HTML 产物讲解当前主题；visual-pr 创建或更新带可视化大纲的 PR；improve-claude-md 用 <important if> 块重写你的 CLAUDE.md 以提高指令遵循度；narrow-react-prop-types 把 React 组件的 prop 类型收窄到真实代码路径（而非 Storybook/test/mock 专属状态）。",
+          "更高级的两个技能体现 agentic 工程化：build-iterated-agentic-loop 构建仓库本地技能 + 迭代式 coding-agent GitHub Actions workflow、prompt、memory 文件和参考模板；design-control-loop 通过访谈为你设计一个 agentic 控制回路（传感器/控制器/执行器/扰动），再把它建成可本地运行的组件和定时 workflow。",
+          "截至 2026-12-11，仓库 6,103 stars、236 forks、11 issues，创建于 2026-03-18，最近推送 2026-11-01。贡献榜 dexhorthy 27 次提交绝对主导，K-Mistele 4、LuisGot 1——是个小而精的团队项目。dexhorthy 即 HumanLayer 的创始人。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "humanlayer/skills"],
+          ["形态", "Claude Code 风格 agent skills 集合"],
+          ["主语言 / 许可证", "TypeScript / MIT"],
+          ["Stars / Forks", "6,103 / 236"],
+          ["开放 issues", "11"],
+          ["创建 / 最近推送", "2026-03-18 / 2026-11-01"],
+          ["出品方", "HumanLayer（团队）"],
+          ["核心理念", "human-in-the-loop，让 agent 工作可审查、分阶段"],
+          ["明星技能", "rpi（research / PRD / implement）"],
+          ["安装", "npx skills add humanlayer/skills --skill SKILLNAME"],
+          ["rpi 模式", "设计讨论、PRD+TDD、技术设计、研究+实现"],
+          ["产物目录", ".agents/artifacts/"],
+          ["Codex 用法", "$rpi 前缀，需注意 .agents 写权限"],
+          ["技能数", "7 个（rpi、show-me、visual-pr、improve-claude-md、narrow-react-prop-types、build-iterated-agentic-loop、design-control-loop）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "HumanLayer 团队的小而精项目，dexhorthy（HumanLayer 创始人）绝对主导。项目风格鲜明地体现了团队在 human-in-the-loop agent 工程上的理念。",
+        "items": [
+          { "name": "humanlayer", "role": "官方组织", "note": "HumanLayer 组织，专注 human-in-the-loop agent 基础设施。", "url": "https://github.com/humanlayer" },
+          { "name": "dexhorthy", "role": "27 次提交", "note": "HumanLayer 创始人，项目主要作者。", "url": "https://github.com/dexhorthy" },
+          { "name": "K-Mistele", "role": "4 次提交", "note": "贡献者。", "url": "https://github.com/K-Mistele" },
+          { "name": "LuisGot", "role": "1 次提交", "note": "贡献者。", "url": "https://github.com/LuisGot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "规格化改动（rpi）", "desc": "研究→PRD/TDD→实现，分阶段、每阶段干净上下文。" },
+          { "title": "设计讨论", "desc": "和 agent 一起过设计选择再动手。" },
+          { "title": "可视化讲解（show-me）", "desc": "用图示、代码草图、HTML 产物解释当前主题。" },
+          { "title": "可视化 PR（visual-pr）", "desc": "给 PR 加简洁可视化大纲，帮 reviewer 理解改动。" },
+          { "title": "改进 CLAUDE.md", "desc": "用 <important if> 块重写指令文件，提高遵循度。" },
+          { "title": "收窄 React 类型", "desc": "让 prop 类型匹配真实代码路径，去掉 mock 专属状态。" },
+          { "title": "构建迭代式 agentic loop", "desc": "生成仓库本地技能 + GitHub Actions workflow + prompt + memory。" },
+          { "title": "设计控制回路", "desc": "访谈式设计 sensor/controller/actuator 回路并落地成可运行组件。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "用 npx skills add 按名字装单个技能，然后在 agent 里用 /技能名 调用（Codex 用 $）。rpi 的产物落在 .agents/artifacts/，注意写权限。",
+        "items": [
+          {
+            "title": "安装技能",
+            "desc": "按 SKILLNAME 安装，例如 rpi。",
+            "code": "npx skills add humanlayer/skills --skill rpi\n# 其它：show-me、visual-pr、improve-claude-md 等"
+          },
+          {
+            "title": "研究阶段",
+            "desc": "让 rpi 研究一个改动。",
+            "code": "/rpi research how the collections connect to the database"
+          },
+          {
+            "title": "出 PRD / 技术设计",
+            "desc": "根据研究产物写规格。",
+            "code": "/rpi make a PRD"
+          },
+          {
+            "title": "问下一步 / 实现",
+            "desc": "产物在 .agents/artifacts/ 下；实现前确认下一步。",
+            "code": "/rpi what's next .agents/artifacts/my-change\n/rpi implement .agents/artifacts/my-change"
+          },
+          {
+            "title": "Codex 用户注意",
+            "desc": "用 $rpi，且默认沙箱可能让 .agents 只读。",
+            "code": "$rpi research how the collections connect to the database\n# 给 .agents/artifacts 写权限，或传可写目录如 artifacts/my-change"
+          },
+          {
+            "title": "其它技能",
+            "desc": "/show-me 讲解、/visual-pr 可视化 PR、/improve-claude-md 改进指令文件。",
+            "code": "/show-me\n/visual-pr\n/improve-claude-md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个轻量的 skills 分发仓库：技能定义在 plugins/ 下，配 Claude 插件清单与安装/辅助脚本。",
+        "tree": [
+          "skills/",
+          "├── plugins/                技能插件（每个技能一个目录）",
+          "│   └── <skill>/             rpi、show-me、visual-pr、improve-claude-md 等",
+          "├── .claude-plugin/          Claude 插件清单",
+          "├── scripts/                安装/辅助脚本",
+          "├── README.md               技能说明与安装命令",
+          "├── LICENSE（MIT）",
+          "└── .gitignore"
+        ],
+        "modules": [
+          ["plugins/rpi/", "明星技能：研究→设计→实现的多阶段工作流，默认每阶段用全新会话。"],
+          ["plugins/show-me/", "用图表、代码形状草图与 HTML 产物讲解主题。"],
+          ["plugins/visual-pr/", "为 PR 生成可视化大纲，辅助审查。"],
+          ["plugins/improve-claude-md/", "用 <important if> 块重写 CLAUDE.md 提升指令遵循。"],
+          ["plugins/narrow-react-prop-types/", "把 React prop 类型收窄到真实代码路径。"],
+          ["plugins/build-iterated-agentic-loop/", "构建仓库本地技能 + 迭代式编码 agent 的 GitHub Actions 工作流。"],
+          ["plugins/design-control-loop/", "访谈式设计 agentic 控制回路并落地成可运行组件。"],
+          [".claude-plugin/", " Claude 插件市场分发清单。"]
+        ],
+        "stack": ["TypeScript", "Markdown", "Claude Code Skills", "npx skills", "GitHub Actions", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 短小精悍，开头是 Installation 一行：npx skills add humanlayer/skills --skill SKILLNAME。然后 Available Skills 逐个介绍技能，每个技能给一句定位 + 安装命令 + 调用示例。",
+          "rpi 是篇幅最多的技能：它研究一个改动、和你一起过设计选择、从本地文档实现；可选设计讨论、PRD 后接 TDD、技术设计、研究后实现；每阶段默认用全新会话。README 给了完整命令串，并特别提醒 Codex 用 $rpi 而非 /rpi，且默认 sandbox 可能让 .agents 只读，要给 .agents/artifacts 写权限或传可写目录。这种「提前踩坑提醒」很实用。",
+          "show-me 用简洁图表、代码形状草图、聚焦的 HTML 产物解释当前主题；visual-pr 给 PR 加可视化大纲帮 reviewer 理解改动；improve-claude-md 用 <important if> 块重写 CLAUDE.md 提升指令遵循度；narrow-react-prop-types 把 React prop 类型收窄到真实代码路径而非 Storybook/test/mock 状态。",
+          "build-iterated-agentic-loop 与 design-control-loop 是两个更「元」的技能：前者构建仓库本地技能 + 迭代式编码 agent 的 GitHub Actions 工作流、prompt、memory 文件与模板；后者通过访谈为你设计 agentic 控制回路（sensor、controller、actuator、干扰），再落地成本地可运行组件 + 定时编码 agent 工作流。",
+          "整份 README 透露 HumanLayer 的核心理念：让 agent 的工作分阶段、可审查、可控。rpi 的「每阶段全新会话」与 EGM 的「Goldfish 新鲜视角」异曲同工，都是用上下文隔离来提升质量——这是 agent 工程的一个正在形成的共识。",
+          "作为技能库文档，它不做概念铺陈，只给「这是什么、怎么装、怎么调」。6,103 星在 skills 类项目里属中上，dexhorthy 一人 27 次提交主导，仍是早期项目。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "rpi 技能把改动拆成研究/设计/实现，分阶段可控可审查",
+          "每阶段默认全新会话，用上下文隔离提升质量",
+          "技能覆盖面广：讲解、PR、指令文件、类型收窄、agentic loop 设计",
+          "延续 HumanLayer 的 human-in-the-loop 理念，工程纪律性强",
+          "Codex/Cursor 兼容性有说明，踩坑点提前提醒",
+          "MIT 许可，npx 安装便捷"
+        ],
+        "watch": [
+          "项目很新（2026-03 创建），技能数量与文档仍在早期",
+          "贡献集中在 dexhorthy 一人，社区规模小",
+          "rpi 的多阶段 + 新会话机制会增加交互轮次与时间成本",
+          "Codex 的 .agents 只读 sandbox 需手动授权，配置不当会卡住",
+          "技能效果依赖底层 agent 能力与本地文档质量",
+          "部分技能（如 control-loop）较前沿，成熟度与适用场景需自行验证"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/humanlayer/skills"],
+          ["README", "https://github.com/humanlayer/skills/blob/main/README.md"],
+          ["HumanLayer 官网", "https://humanlayer.dev"],
+          ["rpi 技能", "https://github.com/humanlayer/skills/tree/main/plugins/rpi"],
+          ["贡献指南", "https://github.com/humanlayer/skills/blob/main/CONTRIBUTING.md"],
+          ["npx skills", "https://www.npmjs.com/package/skills"]
+        ]
+      }
+    ]
+  }
+}

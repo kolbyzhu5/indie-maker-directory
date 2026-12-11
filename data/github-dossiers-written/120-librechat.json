@@ -1,0 +1,178 @@
+{
+  "danny-avila/LibreChat": {
+    "asOf": "2026-12-11",
+    "verdict": "LibreChat 是自托管的开源 AI 对话平台，一句话定位「Every AI for Everyone」：把 OpenAI、Claude、Gemini、DeepSeek、本地模型等统一到一个 ChatGPT 式界面里，再堆上 Agents、Subagents、MCP、Skills、Artifacts、代码解释器、联网搜索、记忆、多用户与权限管理。4.8 万星、TypeScript、MIT。它本质上是「私有部署的 ChatGPT Plus + Agent 平台」——你要么不想把数据交给闭源服务，要么想把几十个模型/供应商收敛到一个可控入口，LibreChat 就是那个入口。README 的 v0.8.9 更新日志显示它迭代极快，紧追前沿模型与 Agent 能力。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：开源、自托管的 AI 平台，把几乎所有主流模型和 AI 能力统一进一个界面。仓库描述列得很全——统一访问 OpenAI、Claude、Gemini、DeepSeek、本地模型等，带 Agents、Subagents、MCP、Skills、Artifacts、代码解释器、联网搜索、记忆、Projects、定时对话、Agent Channels、多模态、语音与图像生成、安全多用户访问。",
+          "模型覆盖是它的第一卖点：Anthropic（Claude）、AWS Bedrock、OpenAI、Azure OpenAI、Google、Vertex AI、OpenAI Responses API，以及任意 OpenAI 兼容端点（无需代理）；本地与远程供应商也接了一大串——Ollama、AMD Lemonade、groq、Cohere、Mistral、Apple MLX、koboldcpp、together.ai、OpenRouter、Perplexity、DeepSeek、Qwen 等。",
+          "Agents 体系是第二卖点：无代码 Agent 构建器、Agent 市场、按用户/组共享、MCP 服务器与工具、文件搜索、代码执行；Skills 是可复用的 SKILL.md 指令包（手动/自动/常开）；Subagents 把任务交给有独立上下文的子 Agent；Agent 管理 API 用 OIDC 客户端自动化管理；还能让 Agent 在受管工作区里检查、搜索、编辑、跑命令（高度实验性）。",
+          "工程能力也不弱：代码解释器基于 ClickHouse/code-interpreter，沙箱执行 Python、Node.js、Go、C/C++、Java、PHP、Rust、Fortran；联网搜索结合搜索供应商、内容抓取与结果重排（可配 Jina Reranking）；Artifacts 在聊天里生成 React/HTML/Mermaid 并可全屏预览、导出 SVG/PNG；可恢复的流（断线自动重连）、多标签与多设备同步、水平扩展（Redis）。",
+          "安全与运维面向生产：多用户登录（OAuth2/LDAP/邮箱）、内置审核与额度工具、管理面板（用户/组/角色/配置实时改，无需重新部署）、OpenTelemetry + Langfuse 可观测、S3 + CloudFront 媒体分发。README 的多语言 UI 列表覆盖 30+ 语言，包括简繁中文。",
+          "截至 2026-12-11，约 4.81 万星、9,922 fork、1,017 个开放 issue，2023-02-12 创建、最近推送当天。主语言 TypeScript，MIT。贡献者 danny-avila（4,360）、berry-13（1,531）领先，还有 lia-by-librechat[bot]、github-actions[bot] 等自动化账号，是团队 + 社区 + 自动化协作的成熟项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "danny-avila/LibreChat"],
+          ["形态", "自托管开源 AI 对话与 Agent 平台"],
+          ["主语言 / 许可证", "TypeScript / MIT"],
+          ["Stars / Forks", "48,087 / 9,922"],
+          ["开放 issues", "1,017"],
+          ["创建 / 最近推送", "2023-02-12 / 2026-12-11"],
+          ["定位", "Every AI for Everyone——统一所有模型与 AI 能力"],
+          ["模型接入", "OpenAI/Claude/Gemini/DeepSeek/Bedrock/Azure/Vertex/Responses API + 任意 OpenAI 兼容端点 + Ollama 等本地/远程"],
+          ["Agents", "无代码构建器、市场、MCP、Skills(SKILL.md)、Subagents、管理 API、附加工作区"],
+          ["代码解释器", "基于 ClickHouse/code-interpreter，沙箱执行多语言，文件上传下载"],
+          ["联网搜索", "搜索供应商 + 抓取 + 重排，可配 Jina Reranking"],
+          ["Artifacts", "聊天内生成 React/HTML/Mermaid，全屏预览、SVG/PNG 导出"],
+          ["记忆与上下文", "Projects、预设、对话分支、按需压缩长对话"],
+          ["多用户安全", "OAuth2/LDAP/邮箱登录、审核、额度工具、管理面板"],
+          ["可观测", "OpenTelemetry、Langfuse"],
+          ["部署", "Docker Compose、Helm、S3+CloudFront、Redis 水平扩展"],
+          ["多语言", "30+ 语言 UI（含简繁中文）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "团队 + 社区 + 自动化协作的成熟开源项目，创始人 danny-avila 贡献量最高，bot 账号参与说明 CI 与 AI 辅助流程成熟。",
+        "items": [
+          { "name": "danny-avila", "role": "4,360 次提交 / 创始人", "note": "项目发起与核心维护者。", "url": "https://github.com/danny-avila" },
+          { "name": "berry-13", "role": "1,531 次提交", "note": "核心贡献者。", "url": "https://github.com/berry-13" },
+          { "name": "lia-by-librechat[bot]", "role": "451 次提交", "note": "自动化账号（AI 辅助/本地化）。", "url": "https://github.com/LibreChat-AI" },
+          { "name": "dustinhealy", "role": "225 次提交", "note": "核心贡献者。", "url": "https://github.com/dustinhealy" },
+          { "name": "wtlyu", "role": "159 次提交", "note": "活跃贡献者。", "url": "https://github.com/wtlyu" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "统一模型入口", "desc": "一个界面切换 OpenAI/Claude/Gemini/DeepSeek/本地模型，不用多套账号。" },
+          { "title": "私有部署", "desc": "自托管，数据不出自己的服务器，替代闭源聊天服务。" },
+          { "title": "搭 Agent", "desc": "无代码构建器 + MCP + Skills + Subagents，做专用助手。" },
+          { "title": "代码解释器", "desc": "沙箱跑多语言代码、上传处理下载文件。" },
+          { "title": "联网搜索", "desc": "搜索 + 抓取 + 重排，给模型补实时信息。" },
+          { "title": "Artifacts", "desc": "聊天里生成 React/HTML/Mermaid 并预览导出。" },
+          { "title": "多用户团队用", "desc": "登录、分组、角色权限、额度、管理面板，适合团队共享。" },
+          { "title": "多模态", "desc": "图像分析、图像生成、语音输入输出、文件对话。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是 Docker Compose 一键起；生产用 Helm/Redis 扩展。装完在管理面板配置模型端点与密钥。",
+        "items": [
+          {
+            "title": "Docker Compose 启动",
+            "desc": "仓库自带多套 compose 文件，从单机到分流都有。",
+            "code": "git clone https://github.com/LibreChat-AI/LibreChat.git\ncd LibreChat\ncp .env.example .env\ndocker compose up -d"
+          },
+          {
+            "title": "配置模型端点",
+            "desc": "在 librechat.yaml 或 .env 里填 API Key，可配多个供应商。",
+            "code": "# librechat.example.yaml 是模板\n# 支持 OpenAI/Azure/Anthropic/Bedrock/自定义端点"
+          },
+          {
+            "title": "登录与初始管理员",
+            "desc": "按文档注册首个账号成为管理员，在管理面板配权限。",
+            "code": "# 管理面板：用户/组/角色/配置覆盖实时生效\n# 无需重新部署"
+          },
+          {
+            "title": "建一个 Agent",
+            "desc": "用无代码构建器，挂 MCP 工具与 Skills。",
+            "code": "# Agent：指令 + 模型 + 工具(MCP) + Skills\n# 可分享给指定用户/组"
+          },
+          {
+            "title": "用代码解释器与搜索",
+            "desc": "在对话里上传文件跑代码，或开启联网搜索。",
+            "code": "# 代码解释器：Python/Node/Go/Rust 等沙箱执行\n# 搜索：可配 Jina Reranking 优化结果"
+          },
+          {
+            "title": "生产扩展",
+            "desc": "多实例 + Redis + Langfuse 可观测。",
+            "code": "# Docker Compose + Redis 水平扩展\n# OpenTelemetry 导出 trace，接 Langfuse 看 Agent/模型洞察"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型 TypeScript monorepo：api/ 后端、client/ 前端、packages/ 共享包，还有大量部署编排文件（docker-compose、helm、rag.yml）与 Agent/Skill 相关目录。",
+        "tree": [
+          "LibreChat/",
+          "├── api/                 后端服务（模型路由、Agent、工具、数据库）",
+          "├── client/              前端 UI（ChatGPT 式界面）",
+          "├── packages/            共享包",
+          "├── rag.yml search/      RAG 与搜索",
+          "├── skill/ tool-intent-spec.md  Skills 与工具意图",
+          "├── config/              配置与示例",
+          "├── docs/ examples/      文档与示例",
+          "├── deploy-compose*.yml helm/  Docker/Helm 部署编排",
+          "├── e2e/ tests/          端到端与测试",
+          "├── Dockerfile(.multi)   容器构建",
+          "├── librechat.example.yaml .env.example  配置模板",
+          "└── AGENTS.md CONTEXT.md CLAUDE.md LICENSE(MIT)"
+        ],
+        "modules": [
+          ["api/", "后端核心：多模型路由、Agent 执行、MCP/Skills 工具、权限与数据。"],
+          ["client/", "前端：多语言 UI、Artifacts、Reasoning UI、多标签同步。"],
+          ["skill/ tool-intent-spec.md", "Skills（SKILL.md）与工具意图规范，呼应 Agent 能力。"],
+          ["deploy-compose*.yml helm/", "从单机 Compose 到 K8s Helm 的完整部署方案。"],
+          ["rag.yml search/", "RAG 与联网搜索（供应商 + 抓取 + 重排）。"],
+          ["packages/", "前后端共享类型与工具。"]
+        ],
+        "stack": ["TypeScript", "React", "Node.js", "Docker/Helm", "Redis", "MongoDB", "MCP", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是一排徽章（Discord、YouTube、Docs、Sponsors、翻译进度），然后立刻放「What's New in v0.8.9」——这是理解项目节奏的窗口：一次更新就塞进了 Chat Projects、passkey 账号保护、Agent Channels（beta）、后台响应、SDK-backed Agents、MCP Apps、BYOM（自带机器）、Gemini 4 Hydrogen/GPT-6.1 Terra/Claude Fable 5.2 等新模型，以及性能安全加固。迭代速度极快，且直接跟进前沿模型名（这些是项目自述）。",
+          "Features 段是主体，按能力分组罗列：UI 体验、模型选择（含任意 OpenAI 兼容端点）、代码解释器、Agents & Tools、联网搜索、Generative UI/Artifacts、图像生成、预设与上下文管理、多模态文件交互、多语言 UI、Reasoning UI、可定制界面、可观测、可恢复流、语音音频、导入导出、搜索、多用户安全、管理面板、配置部署、开源社区。几乎是一份「AI 平台功能清单百科」。",
+          "Agents 部分信息量最大：无代码构建器、市场、协作共享、MCP 服务器、Skills（SKILL.md 指令包，手动/自动/常开）、Agent Plugins、Subagents（独立上下文的子 Agent）、管理 API（OIDC）、附加代码工作区（高度实验性）。这说明 LibreChat 已不只是聊天 UI，而是 Agent 运行平台。",
+          "模型与部署部分强调「无需代理的 OpenAI 兼容端点」和本地供应商（Ollama、MLX 等），再配合自托管、S3+CloudFront、Redis 扩展——这条线服务的是「想把 AI 能力留在自己基础设施里」的用户。",
+          "整体看，README 是「功能全景 + 版本速递 + 部署指引」三合一，用 emoji 分组让长清单可读。它面向的是要自建 AI 平台的团队，而非只想聊天的个人。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "统一接入几乎所有主流与本地模型，避免多套账号与工具",
+          "自托管、数据可控，适合隐私与合规要求高的团队",
+          "Agent/Skills/Subagents/MCP 体系完整，是平台而非单纯聊天 UI",
+          "代码解释器、联网搜索、Artifacts、多模态等功能齐全",
+          "多用户、权限、额度、管理面板、可观测，生产就绪",
+          "MIT + 社区活跃 + 迭代快，紧追前沿模型"
+        ],
+        "watch": [
+          "1,017 个开放 issue，功能面极广，问题面也广",
+          "部署与配置复杂（多 compose 文件、模型端点、权限），非小白友好",
+          "README 里的模型名与版本号为项目自述，实际支持需以官方最新为准",
+          "迭代极快意味着升级可能带来破坏性变更，需看 UPGRADING.md",
+          "部分能力（附加工作区、BYOM、SDK-backed Agents）标注为高度实验性",
+          "Agent 自动执行的安全边界需自行配置与审核"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/LibreChat-AI/LibreChat"],
+          ["官网", "https://librechat.ai"],
+          ["文档", "https://www.librechat.ai/docs"],
+          ["中文 README", "https://github.com/LibreChat-AI/LibreChat/blob/main/README.zh.md"],
+          ["升级指南", "https://github.com/LibreChat-AI/LibreChat/blob/main/UPGRADING.md"],
+          ["Docker 部署", "https://www.librechat.ai/docs/quick_start/docker"]
+        ]
+      }
+    ]
+  }
+}

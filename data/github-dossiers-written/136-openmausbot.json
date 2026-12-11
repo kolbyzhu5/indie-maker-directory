@@ -1,0 +1,165 @@
+{
+  "milind-soni/OpenMausBot": {
+    "asOf": "2026-12-11",
+    "verdict": "OpenMausBot 是开源的 Grok Bot 替代品——把「一组 AI bot 待在聊天应用里」这个形态用本地优先、开源的方式重建：侧边栏每个 bot 都是真 agent（底层跑你机器上的 Claude/Codex CLI，或随应用附带的 Grok Build），各有性格、模型、云端电脑和已连接的应用，像联系人一样跟它们聊天、看它们干活、批准关键动作。TypeScript、Apache-2.0、31,784 星，2026-08 建仓四个月冲到 3 万+。它踩的点是 2026 年密集出现的闭源个人 agent 产品（Grok Bot/Muse/dots/Cue）的开源版，本地优先 + 自带 VM + 权限代理是它的核心卖点——但 1,532 个 open issues 说明迭代很猛、问题也不少。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：开源版的 Grok Bot——你自己拥有一队 AI bot，待在聊天应用里。README 把概念讲得很清楚：侧边栏里每个 bot 都是真 agent（底层是你机器上运行的 Claude 或 Codex），各有自己的性格、模型、云端电脑和连接的应用；像跟联系人聊天一样跟它们说话、看它们工作、批准重要的事。",
+          "它的立场写在 Why 段：一个 assistant 待在一个盒子里是错的形状。OpenMausBot 受 Grok Bot 启发（AI as a messaging app——一列你能聊天的 bot，每个有自己的性格、线程记忆、模型、电脑和应用），但用开源、本地优先、跑在你已有 agent 上的方式重建。它直接对标 2026 年七周内密集发布的四款闭源个人 agent 产品（Grok Bot、Muse、dots、Cue），主打「开源版的那一个」。",
+          "三个设计支柱：① Bring your own agents——bot 跑在你机器上已安装的 Claude/Codex CLI，或随应用附带的 Grok Build，用你已有的登录和订阅，不另开账号、中间不代理；任何引擎也能在 Settings → Engines 指向自定义 CLI 二进制。② Local first——一个跑在 127.0.0.1 的小 harness server 管所有 agent 进程，transcript、key、事件都在 ~/.openmausbot，不在云上。③ Agents with hands——每个 bot 能用云端 Linux 桌面、隔离的 Local VM，或在平台安全边界已认证的机器上用你自己的电脑，还能通过 Composio 用 500+ 应用。",
+          "架构是两进程：app（React + Tailwind，端口 5199）不持有任何传输，只发 HTTP 命令、折叠一条 SSE 事件流；harness server（127.0.0.1:8799）拥有所有 agent 进程，把各家原生协议归一化成一条 canonical 运行时事件流（按线程记 NDJSON）。有 driver registry、event bus、permission broker；agent 侧是 claude CLI / codex CLI / Grok Build SDK；再通过 Boat API 连云端电脑、通过 Composio Session 连 Gmail/Slack/GitHub 等。",
+          "截至 2026-12-11，约 31,784 星、4,543 fork、1,532 个开放 issue，2026-08-11 创建、最近推送 2026-12-11。主语言 TypeScript，Apache-2.0。贡献者 milind-soni（9,151）绝对主导，AdityaUmale（1,146）次之，还有 claude、github-actions[bot] 等自动化账号。仓库是庞大的 pnpm monorepo（apps/ packages/ electron/ server/ companion/ relay/ 等），功能面非常宽。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "milind-soni/OpenMausBot"],
+          ["形态", "开源个人 agent 聊天应用（桌面 + 云端电脑）"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "31,784 / 4,543"],
+          ["开放 issues", "1,532"],
+          ["创建 / 最近推送", "2026-08-11 / 2026-12-11"],
+          ["定位", "开源 Grok Bot 替代品：聊天应用里的一队 AI bot"],
+          ["自带引擎", "你机器上的 Claude/Codex CLI，或随应用附带的 Grok Build"],
+          ["本地优先", "harness server 127.0.0.1:8799；数据在 ~/.openmausbot"],
+          ["手（执行能力）", "云端 Linux 桌面 / 隔离 Local VM / 本机（认证后）/ 500+ Composio 应用"],
+          ["权限", "permission broker：shell 命令/文件编辑/提问以卡片形式 Allow/Deny"],
+          ["渠道", "Work/Personal/项目分 channel，各有 transcript/指令/工作目录/成员"],
+          ["语音", "ElevenLabs / Fish Audio / Grok(xAI) / Mac 内置 / 本地 Chatterbox；语音通话"],
+          ["MCP", "stdio MCP server，暴露受限的团队控制面板"],
+          ["自动化", "triggers：定时（routine）/ webhook / app 事件"],
+          ["平台", "macOS / Windows / Ubuntu 24.04 x64；Node 24+ / pnpm"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 milind-soni 主导，多名核心贡献者与自动化账号协作。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "milind-soni", "role": "9,151 次提交 / 作者", "note": "项目作者与核心维护者。", "url": "https://github.com/milind-soni" },
+          { "name": "AdityaUmale", "role": "1,146 次提交 / 核心", "note": "核心贡献者。", "url": "https://github.com/AdityaUmale" },
+          { "name": "aivsomkar", "role": "882 次提交", "note": "核心贡献者。", "url": "https://github.com/aivsomkar" },
+          { "name": "claude", "role": "363 次提交 / 自动化", "note": "AI 辅助提交账号。", "url": "https://github.com/milind-soni/OpenMausBot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "一队 bot 像联系人", "desc": "侧边栏每个 bot 有性格/模型/电脑/应用，右键可 pin、复制、隐藏、删除，像管理聊天一样管理 agent。" },
+          { "title": "每个 bot 一台电脑", "desc": "打开 Computer 面板云端桌面自动起，实时预览、浏览器接管，或指向这台 Mac。" },
+          { "title": "动手前先问", "desc": "shell 命令、文件编辑、提问都以内联卡片出现，Allow/Deny/回答，权限代理把关每个风险动作。" },
+          { "title": "500+ 应用接入", "desc": "基于 Composio Sessions 的一键市场：Gmail/Slack/GitHub/Notion/Linear 等，OAuth 一次全员可用。" },
+          { "title": "一个 md 文件装一队", "desc": "从 BotMRR 挑团队 Add to OpenMausBot，或导入本地/公开 URL 的 .md，审阅后再建 bot。" },
+          { "title": "语音与通话", "desc": "朗读回复、点 call 直接对话，多种声音可选，听一夜跑完的活。" },
+          { "title": "触发与自动化", "desc": "定时（每天9点发摘要）/ webhook / app 事件（收到某封邮件就起草回复），bot 自己设。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "发布版内嵌 harness server，无需单独配服务；源码运行要 Node 24+/pnpm + 至少一个引擎（claude/codex 已登录或 Grok Build）。",
+        "items": [
+          {
+            "title": "发布版 / 源码启动",
+            "desc": "下载发布版最快；源码运行要起 harness server 和 app 两个进程。",
+            "code": "git clone https://github.com/milind-soni/OpenMausBot && cd OpenMausBot\npnpm install\npnpm dev:server   # harness → 127.0.0.1:8799\npnpm dev          # app → http://127.0.0.1:5199\npnpm dev:desktop  # Electron 外壳（保持上面两个在跑）"
+          },
+          {
+            "title": "准备引擎",
+            "desc": "装好并登录 claude 或 codex CLI，或用随应用附带的 Grok Build；它们会自动出现在模型选择器。",
+            "code": "# 凭证可选：本地聊天不需要；用到某集成时再在 App Settings 填 key\n# secret 只写：UI 只看得到 \"configured\" 标志"
+          },
+          {
+            "title": "建 bot、给电脑、接应用",
+            "desc": "每个 bot 选模型、开 Computer 面板起云端桌面或指向本机、在应用市场 OAuth 接 Gmail/Slack/GitHub 等。",
+            "code": "# 风险动作会在聊天里出 Allow/Deny 卡片"
+          },
+          {
+            "title": "用 MCP / CLI 编排",
+            "desc": "stdio MCP server 给 Claude Desktop/Cursor 等外部客户端；openmausbot 命令可无界面驱动工作区、导出结果。",
+            "code": "openmausbot team apply team.yaml\nopenmausbot run \"Room Lead\" \"Rehearse the launch\" --export ./out"
+          },
+          {
+            "title": "打包（可选）",
+            "desc": "macOS DMG+ZIP（需 Swift/Xcode）、Windows installer+ZIP、Linux .deb/.rpm/AppImage。",
+            "code": "pnpm package:mac   # 需 Swift/Xcode\npnpm package:win\npnpm package:linux # 含已验证的 CUA runtime"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "庞大的 pnpm monorepo：app（React+Tailwind）、server（harness）、electron/desktop、companion、relay、connector 等并存，还有大量预览 HTML 页面。按缓存目录树拆解。",
+        "tree": [
+          "OpenMausBot/",
+          "├── apps/ packages/          app 与共享包（pnpm workspace）",
+          "├── src/                     前端主源码（React + Tailwind，端口 5199）",
+          "├── server/                  harness server（127.0.0.1:8799，事件总线/权限代理）",
+          "├── electron/ desktop 相关    Electron 桌面外壳与打包",
+          "├── companion/ relay/ connector/ 配套组件与中继",
+          "├── skills/ shared/         技能与共享代码",
+          "├── cloudflare/ enterprise/ deploy/ 云与部署",
+          "├── evals/                   评估",
+          "├── docs/ DESIGN.md         文档与设计",
+          "├── 大量 *-preview.html      功能预览页",
+          "└── AGENTS.md CLAUDE.md CONTRIBUTING.md"
+        ],
+        "modules": [
+          ["src/ + apps/packages/", "React+Tailwind 聊天 UI、模型选择器、Computer 面板。"],
+          ["server/", "harness server：driver registry、event bus→SSE、permission broker。"],
+          ["electron/ + 打包配置", "桌面客户端与跨平台打包。"],
+          ["skills/ companion/ relay/", "技能、配套与中继能力。"]
+        ],
+        "stack": ["TypeScript", "React", "Tailwind", "Electron", "pnpm", "SSE", "MCP", "Composio", "Docker"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇就用一句话定调——「open-source Grok Bot alternative: your own team of AI bots, in a chat app」，紧接着解释每个 bot 是真 agent、有性格/模型/电脑/应用，像联系人一样对待。开头把「为什么是这个形态」讲透。",
+          "Why 段是产品哲学：一个 assistant 一个盒子是错的形状；然后三个加粗原则（Bring your own agents / Local first / Agents with hands）逐条展开，并在 Computer use 上明确安全边界——macOS 和 Ubuntu Xorg 需显式 opt-in 才能控制本机，Ubuntu Wayland 因 issue #345 仍禁用主机控制。把安全边界写在卖点旁边，是诚实也是必要。",
+          "「The open-source alternative to Grok Bot, Muse, dots and Cue」段直接点名四款闭源竞品，说清自己就是它们的开源版——这种正面卡位的 SEO 式写法很直白，也在回应「open Muse/open dots/open Grok Bot」这类搜索意图。",
+          "Features 是一长串带 emoji 的小节（每个 bot 选脑子 / 每台 bot 一台电脑 / 动手前先问 / 连接应用 / 像聊天一样管 bot / key 填一次全亮 / channel / Jev 快速决策 / 一个 md 装一队 / 分享 bot / 会说话的 bot），每节都把「用户能干什么」讲清楚，是典型的产品功能全景。",
+          "How it works 用一张 mermaid 图把两进程架构画出来，并说明 app 不持有传输、只发 HTTP 命令收 SSE，harness 归一协议、权限代理把关。Orchestrate over MCP 段强调暴露的是「刻意受限的团队控制面板」——不暴露批准授予、删除、凭证、电脑生命周期——把安全边界落在接口设计上。",
+          "Quick start 与 Desktop capability status 段非常工程化：给全平台的启动/打包命令、明确各平台 CUA（computer use）能力的差异与未解决问题（#29/#345/#113）、讲清 Linux 打包只下载 tag 固定的上游归档并校验 SHA-256/成员白名单/可执行哈希。整份 README 是「产品叙事 + 安全透明 + 工程诚实」的混合，既卖愿景也讲边界。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "本地优先 + 自带引擎（Claude/Codex/Grok），用已有订阅、无中间代理、数据在本地",
+          "「一队 bot 在聊天应用里」的形态完整，含模型/记忆/电脑/应用/语音",
+          "权限代理把风险动作变成 Allow/Deny 卡片，云端和本机一致",
+          "500+ Composio 应用 + 一个 md 文件装一队团队，扩展与分享便捷",
+          "MCP 控制面板刻意受限，CLI 可无界面编排，适合自动化",
+          "Apache-2.0 开源，功能覆盖极广"
+        ],
+        "watch": [
+          "1,532 个开放 issue——功能铺得极快，稳定性与成熟度存疑",
+          "本机控制有平台限制：Ubuntu Wayland 仍禁用，Xorg 需显式 opt-in",
+          "云端电脑（Boat）试用后收费，Composio/Boat 是第三方服务、各有条款",
+          "系统庞大（monorepo + 两进程 + 多预览页），自托管与排障复杂",
+          "语音/决策模型等能力依赖第三方 key（ElevenLabs/Grok/OpenRouter 等）",
+          "2026-08 才建仓，很新，形态与 API 仍在快速变动"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/milind-soni/OpenMausBot"],
+          ["官网", "https://www.mausbot.com/"],
+          ["贡献指南", "https://github.com/milind-soni/OpenMausBot/blob/main/CONTRIBUTING.md"],
+          ["设计文档", "https://github.com/milind-soni/OpenMausBot/blob/main/DESIGN.md"]
+        ]
+      }
+    ]
+  }
+}

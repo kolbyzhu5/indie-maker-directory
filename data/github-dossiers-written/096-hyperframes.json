@@ -1,0 +1,182 @@
+{
+  "heygen-com/hyperframes": {
+    "asOf": "2026-12-11",
+    "verdict": "HyperFrames 是 HeyGen 开源的 AI 视频编辑器：写 HTML/CSS/JS，渲染出确定性的 MP4——把网页动画、字幕、媒体和可寻址动画（seekable animations）变成可逐帧修改的真实视频工程。98,473 星、Apache-2.0、TypeScript。它有四种用法：浏览器/桌面端的 Studio（免费档含 agent，Pro $25/月）、CLI 本地渲染、Claude Code/Codex/Cursor 等编码 agent 通过 skills 驱动、以及作为托管创作工作流的渲染内核。它不要求 React，核心是把「编辑视频」变成「编辑代码」，对应于熟悉的 agent 工作流。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个 Humans 和 agent 都能用的 AI 视频编辑器——描述视频、带自己的素材、或翻拍喜欢的视频，得到一个能改到每一帧的真实工程；底层是把 HTML/CSS/JS/媒体/可寻址动画转成确定性 MP4 的开源框架（Apache 2.0）。",
+          "它的核心理念是「编辑视频就像编辑代码」：想让标题变大、剪辑更快、字幕换新，就改对应的代码/脚本，而不是在时间轴上拖拽。README 的 Made with HyperFrames 展示了 script-based editing（改对话脚本就能改口播视频）、编辑自己的手机素材、加动态字幕、翻拍任意视频、从公司网站生成发布视频、faceless explainer 等场景。",
+          "产品形态分成两条：一是 HyperFrames Studio（浏览器 + 桌面应用），免费档含 HyperFrames agent，新账号一次性给最多 20,000 credits；Pro 每月 $25，加入顶级视频/图像/语音/音乐模型（HeyGen Video 1、Seedance 2.5、Lyria 3 Pro 等）和每月 25,000 credits。二是开源框架本身，可本地 CLI 用、agent 用、或作为渲染内核。",
+          "开发者接入有两条主路：给 agent 装 skills（npx skills add heygen-com/hyperframes，选 Core Skills），然后用 /hyperframes 让 agent 做视频；或纯 CLI：npx hyperframes init/preview/render。要求 Node.js 22.19+ 和 FFmpeg，也可 hyperframes cloud render 云端渲染或自建 AWS Lambda。",
+          "截至 2026-12-11，仓库 98,473 stars、9,437 forks、308 issues，创建于 2026-03-10（半年多就逼近十万星），最近推送 2026-12-11。贡献榜 miguel-heygen 4,938 次提交绝对主导，vanceingalls 1,225、jrusso1020 1,200——是 HeyGen 公司级投入的项目。主页 hyperframes.studio。",
+          "它把 Remotion 式的「代码生成视频」思路与 agent skills 结合，踩中了两个热点：AI 视频与 coding agent 生态，因此增长极快。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "heygen-com/hyperframes"],
+          ["形态", "AI 视频编辑器 + HTML→MP4 渲染框架"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "98,473 / 9,437"],
+          ["开放 issues", "308"],
+          ["创建 / 最近推送", "2026-03-10 / 2026-12-11"],
+          ["出品方", "HeyGen（heygen-com）"],
+          ["核心理念", "写 HTML/CSS/JS，渲染确定性 MP4；像改代码一样逐帧改视频"],
+          ["使用方式", "Studio（浏览器/桌面）、CLI、agent skills、渲染内核"],
+          ["Studio 定价", "免费档含 agent，新账号最多 20,000 credits；Pro $25/月 + 25,000 credits/月"],
+          ["CLI 要求", "Node.js 22.19+、FFmpeg"],
+          ["渲染选项", "本地、hyperframes cloud render、自建 AWS Lambda"],
+          ["不需要", "React（No React required）"],
+          ["主页", "https://hyperframes.studio"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "HeyGen 公司级项目，核心由 miguel-heygen 主导（近 5,000 次提交），是公司内部重点投入的产品，而非松散社区项目。",
+        "items": [
+          { "name": "heygen-com", "role": "官方组织", "note": "HeyGen 官方组织，HyperFrames 出品与维护方。", "url": "https://github.com/heygen-com" },
+          { "name": "miguel-heygen", "role": "4,938 次提交", "note": "绝对主力，项目核心作者。", "url": "https://github.com/miguel-heygen" },
+          { "name": "vanceingalls", "role": "1,225 次提交", "note": "核心贡献者。", "url": "https://github.com/vanceingalls" },
+          { "name": "jrusso1020", "role": "1,200 次提交", "note": "核心贡献者。", "url": "https://github.com/jrusso1020" },
+          { "name": "ukimsanov", "role": "333 次提交", "note": "活跃贡献者。", "url": "https://github.com/ukimsanov" },
+          { "name": "michaelwang11394", "role": "197 次提交", "note": "活跃贡献者。", "url": "https://github.com/michaelwang11394" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "脚本式剪辑", "desc": "改视频脚本就能改口播视频，不必碰时间轴。" },
+          { "title": "编辑自己的素材", "desc": "把手机拍摄的素材剪成完整的社交视频。" },
+          { "title": "动态字幕", "desc": "为视频加动画字幕，社区还有 3D 环绕字幕等技能。" },
+          { "title": "翻拍任意视频", "desc": "把喜欢的视频重建为可编辑工程再修改。" },
+          { "title": "从网站生成发布视频", "desc": "基于公司网站内容产出产品发布视频。" },
+          { "title": "HTML/CSS/JS 转 MP4", "desc": "把网页动画、Lottie、SVG、可寻址动画渲染成确定性视频。" },
+          { "title": "agent 驱动创作", "desc": "用 /hyperframes 让 Claude Code/Codex/Cursor 做视频。" },
+          { "title": "社区技能", "desc": "community skills 覆盖 p5 手绘动画、现场编程音乐视频、session story 等玩法。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "开发者最快是给 agent 装 skills 后用自然语言做视频；或直接 CLI 三步 init/preview/render。都要求 Node.js 22.19+ 和 FFmpeg。",
+        "items": [
+          {
+            "title": "装 Node 与 FFmpeg",
+            "desc": "本地 CLI 渲染的前置依赖。",
+            "code": "# Node.js 22.19+ 与 FFmpeg"
+          },
+          {
+            "title": "给 agent 装技能（推荐）",
+            "desc": "npx skills 安装 Core Skills，然后让 agent 做视频。",
+            "code": "npx skills add heygen-com/hyperframes   # 选择 Core Skills\n# 然后：Using /hyperframes, create a 10-second product intro with a fade-in title..."
+          },
+          {
+            "title": "通过插件市场安装",
+            "desc": "把 hyperframes 作为 marketplace 加到 Claude Code/Codex。",
+            "code": "claude plugin marketplace add heygen-com/hyperframes\nclaude plugin install hyperframes@hyperframes\n# Codex:\ncodex plugin marketplace add heygen-com/hyperframes\ncodex plugin add hyperframes@hyperframes"
+          },
+          {
+            "title": "纯 CLI 用法",
+            "desc": "初始化项目、浏览器实时预览、渲染 MP4。",
+            "code": "npx hyperframes init my-video\ncd my-video\nnpx hyperframes preview   # 浏览器实时预览\nnpx hyperframes render    # 渲染 MP4"
+          },
+          {
+            "title": "云端/自建渲染",
+            "desc": "本地 inconvenience 时可云端渲染或自建 Lambda。",
+            "code": "npx hyperframes cloud render\n# 或部署到自己的 AWS Lambda"
+          },
+          {
+            "title": "分享评审",
+            "desc": "登录后可分享渲染结果给指定人评审，编辑可生成新版本。",
+            "code": "npx hyperframes auth login\nnpx hyperframes share        # 选择可访问者\nnpx hyperframes share --update / --manage"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个大型 TypeScript monorepo：渲染核心、skills、themes、registry、packages、docs 等分目录组织，同时为多家 agent 提供插件清单。",
+        "tree": [
+          "hyperframes/",
+          "├── packages/               渲染核心与各子包（monorepo）",
+          "├── skills/                 核心 agent skills",
+          "├── themes/                 视频主题/模板",
+          "├── registry/               组件/模板注册表",
+          "├── examples/               示例项目",
+          "├── docs/                   文档与设计规范（DESIGN.md、DOCS_GUIDELINES.md）",
+          "├── plans/ releases/ updates/  规划、发布、更新说明",
+          "├── .agents/ .claude/ .claude-plugin/  通用/Claude agent 配置",
+          "├── .codex-plugin/ .cursor-plugin/  Codex/Cursor 插件清单",
+          "├── .oxfmtrc.json .oxlintrc.json  Oxc 格式化/lint 配置",
+          "├── plugin.json skills-manifest.json server.json  插件与技能清单",
+          "├── ADOPTERS.md CREDITS.md CONTRIBUTING.md TRIAGE.md  社区治理文档",
+          "├── bun.lock package.json    依赖（bun）",
+          "├── Dockerfile.test          测试容器",
+          "└── README.md / LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["packages/", "渲染框架核心：把 HTML/CSS/JS + 可寻址动画确定性地渲染成 MP4。"],
+          ["skills/", "教 agent 生产视频的完整循环：规划、写有效 HTML、接动画、加媒体、lint、preview、render。"],
+          ["themes/ registry/", "主题模板与组件注册表，支撑「描述即视频」的复用能力。"],
+          ["examples/", "可运行示例，是学习视频项目写法的最短路径。"],
+          [".claude-plugin/ .codex-plugin/ 等", "多 agent 插件清单，让各 agent 通过 marketplace 发现并安装 HyperFrames。"],
+          ["docs/ DESIGN.md", "渲染设计哲学与文档规范。"],
+          ["ADOPTERS.md TRIAGE.md", "采用者名单与问题分流治理，反映项目已进入产品化运营。"],
+          ["plugin.json skills-manifest.json", "插件与技能的机器可读清单，供 npx skills/plugins 分发使用。"]
+        ],
+        "stack": ["TypeScript", "HTML/CSS/JS", "Puppeteer/浏览器渲染", "FFmpeg", "GSAP", "Lottie/SVG", "bun", "MCP", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头把双重身份讲清：一方面是 HeyGen 给人和 agent 用的 AI 视频编辑器（描述视频、带素材、翻拍视频，得到能改到每帧的真实工程）；另一方面是免费开源框架（Apache 2.0），把 HTML/CSS/JS/媒体/可寻址动画转成确定性 MP4，可本地 CLI、agent skills 用，或作渲染内核，且不需要 React。",
+          "四种用法段先讲 Studio 定价：免费档（浏览器/桌面，含 agent，新账号最多 20,000 credits）与 Pro（$25/月，顶级模型 + 25,000 credits/月）。把商业模式直接摆在前台，说明它是「开源框架 + 托管服务」的双轮模式。",
+          "Made with HyperFrames 用可视化网格展示能力：脚本式剪辑、编辑自己的素材、加字幕、翻拍视频、从网站生成发布视频、faceless explainer 等，比文字更有说服力。What you can make 按 job 列出 AI 视频编辑、动态字幕、HTML/Lottie/SVG 转 MP4 等。",
+          "Quick start for developers 分两路：给 agent 装 skills（npx skills add，选 Core Skills）后用 /hyperframes 自然语言做视频；或 CLI 三步 init/preview/render，并给出 Node.js 22.19+、FFmpeg 要求和云端/Lambda 渲染选项。",
+          "Skills 段说明 HyperFrames 自带 9 个技能，/hyperframes 是 carrying the contract 的入口技能，附带 film、captions、overlays、motion、look 等参考；社区技能（community-maintained，用前需审查）覆盖 3D 环绕字幕、p5 手绘动画、现场编程音乐视频等。",
+          "整体看，这份 README 是「产品 + 开源」的双面文档：既卖 Studio 服务，又给开发者足够的上手路径。它把「编辑视频=编辑代码」这个核心隐喻贯穿始终，对 coding agent 用户尤其友好。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把视频编辑变成写代码，天然契合 agent 工作流和版本控制",
+          "HTML→MP4 渲染确定性强，可逐帧修改，适合可复现生产",
+          "四种用法覆盖从免费个人到付费托管到自建渲染的全场景",
+          "不强制 React，接入方式灵活；skills 覆盖主流编码 agent",
+          "9 个核心技能 + 活跃社区技能，玩法丰富",
+          "Apache-2.0，半年逼近十万星，HeyGen 公司级投入"
+        ],
+        "watch": [
+          "免费档 credits 有限，重度使用或顶级模型要上 Pro 或自备模型",
+          "要求 Node.js 22.19+ 与 FFmpeg，环境配置有门槛",
+          "项目很新（2026-03 创建），API 与技能结构可能快速变动",
+          "社区技能需自行审查，质量与安全无官方保证",
+          "渲染复杂网页动画对性能有要求，长视频/高分辨率成本上升",
+          "公司主导（miguel-heygen 近 5,000 提交），路线随 HeyGen 商业策略调整"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/heygen-com/hyperframes"],
+          ["README", "https://github.com/heygen-com/hyperframes/blob/main/README.md"],
+          ["Studio 主页", "https://hyperframes.studio"],
+          ["文档", "https://github.com/heygen-com/hyperframes/tree/main/docs"],
+          ["贡献指南", "https://github.com/heygen-com/hyperframes/blob/main/CONTRIBUTING.md"],
+          ["采用者名单", "https://github.com/heygen-com/hyperframes/blob/main/ADOPTERS.md"]
+        ]
+      }
+    ]
+  }
+}

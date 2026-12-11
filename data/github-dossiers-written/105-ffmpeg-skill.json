@@ -1,0 +1,180 @@
+{
+  "kajisho5/ffmpeg-skill": {
+    "asOf": "2026-12-11",
+    "verdict": "ffmpeg-skill 是一个给 Claude Code/Cursor/Codex 等 MCP 客户端用的 Agent Skill：教 agent 用本地 FFmpeg 可靠地剪辑视频并自己验证结果——云端不要、API Key 不要、Python 标准库足矣。它内置 41 个类型化工具（剪切、合并、去静音、尺寸/宽高比、字幕/KTV、叠层与动效、HDR→SDR/LUT、音频清理与动态处理、同步、多机位、响度、交付检查、项目导出、批量处理），全程「先探测→最小损伤编辑→检查→目视验证」。核心理念来自作者的「验证驱动编码」论文：不让 agent 猜。README 有多语言版（抓取到日语版，含中日韩英）。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：让编码 agent 用手头 FFmpeg 剪视频、并自己检查成片的 Agent Skill。README 把它定位为「给能读 SKILL.md 的 agent（Claude Code、Cursor、Codex 等）的技能」，教会一套固定流程——调查→尽量无损地编辑→检查→确认，并附带 41 个用 ffmpeg/ffprobe 实际干活的工具。",
+          "最鲜明的三个卖点：云端不要、API Key 不要、只要 Python 标准库。只要有 ffmpeg 和 python3 在 PATH 上就能跑，离线可用，适合不想上传的视频。这与 hyperframes、MoneyPrinterTurbo 等云端/API 方案形成鲜明对比。",
+          "它解决的核心问题是「agent 会猜」：README 直言——即使一个「懂 FFmpeg」的 agent 也会臆测：武断决定帧率、选容器不支持的编码器、本可 stream copy 的却重新编码、不打开结果就说「做好了」。这个技能用类型化工具 + 机器可读契约 + 执行后验证，把猜测排除掉。",
+          "能力覆盖极广：剪切/合并/去静音、时长与宽高比调整（含 16:9→9:16）、字幕与卡拉OK动画、叠层与运动图形、HDR→SDR 与 LUT、音频清理与类型化动态处理（compressor/limiter/gate）、带漂移校正的同步、多机位、响度归一化、交付检查、把整个编辑导出为 project、文件夹批量处理。还有面向 TikTok/Reels/Shorts/YouTube/X/LinkedIn/Facebook/Podcast 等平台的模板（含安全区、字幕位置、−14 LUFS、平台导出预设）。",
+          "「评审页面」是一大特色：编辑后 agent 可生成本地 HTML 评审页，叠加素材、每步及其检查、平台安全区的手机框内成片、时间线；点击片段或字幕编号写下想改的，就生成给 agent 的指示文本，复制回去即可。什么都不上传，支持英/日/韩/中。",
+          "截至 2026-12-11，仓库数据以抓取素材为准（日语版 README 详尽到工具级）。项目作者 kajisho5 围绕它构建了一整套视频制作生态（media-analysis-skill、transcription-skill、subtitle-skill、thumbnail-skill、color-grading-skill、motion-graphics-skill、qc-skill），ffmpeg-skill 是其中的「手」——负责切、测、导出、返回结构化 JSON，而「决定切哪里、能否交付、字幕写什么」由前面的「大脑」负责，依赖是单向的。作者还发了位置论文《What Is Verification-Driven Coding?》（Zenodo, 2026）。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "kajisho5/ffmpeg-skill"],
+          ["形态", "本地 FFmpeg 视频编辑 Agent Skill + MCP Server"],
+          ["主语言 / 许可证", "Python（标准库为主）/ 见仓库 LICENSE"],
+          ["工具数量", "41 个（MCP tools/list 默认显示核心 12 个，FFMPEG_SKILL_MCP_FULL=1 显示全部）"],
+          ["核心流程", "先探测→尽量无损编辑→执行后检查→目视验证"],
+          ["依赖", "ffmpeg、ffprobe、python3（3.10+）、Node 16+（npx 安装）"],
+          ["云端 / Key", "都不需要，离线可用"],
+          ["契约", "contract --json 机器可读契约；SPEC（Self-Producing Execution Contract）"],
+          ["MCP 契约生成", "mcp/server.py 的 tools/list 从契约生成，与脚本逐字节一致"],
+          ["平台模板", "tiktok、reels、shorts、youtube-shorts、youtube、x、linkedin、facebook、podcast、audiogram"],
+          ["安装", "npx ffmpeg-skill setup（装技能+FFmpeg+doctor 自检）"],
+          ["评审页面", "npx ffmpeg-skill review project.json --result run.json，本地 HTML，四语言"],
+          ["多语言 README", "英/日/韩/中（tests/test_contract.py 保证标题、命令、工具数一致）"],
+          ["安全", "保护原文件、同名输出拒绝、--overwrite 才覆盖、--dry-run/--plan 先规划"],
+          ["npm 包", "npx ffmpeg-skill"],
+          ["理论基础", "Kajiyama, S. (2026) What Is Verification-Driven Coding? — Zenodo"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "作者 kajisho5（Kajiyama, S.）围绕 ffmpeg-skill 构建了一整套 agent 视频制作生态，并把背后的工程方法写成学术论文。项目强依赖一人对「验证驱动编码」理念的持续投入。",
+        "items": [
+          { "name": "kajisho5", "role": "作者 / 核心维护者", "note": "项目作者，视频制作 agent 生态（media-analysis、transcription、subtitle、qc 等 skills）的构建者，Verification-Driven Coding 论文作者。", "url": "https://github.com/kajisho5" },
+          { "name": "gezerui888", "role": "贡献者", "note": "社区贡献者（抓取片段中可见）。", "url": "https://github.com/gezerui888" },
+          { "name": "Sinfinal", "role": "贡献者", "note": "社区贡献者（抓取片段中可见）。", "url": "https://github.com/Sinfinal" },
+          { "name": "rymalia", "role": "贡献者", "note": "社区贡献者（抓取片段中可见）。", "url": "https://github.com/rymalia" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "精确剪切与合并", "desc": "帧级精确剪切、stream copy 优先、交叉淡入淡出合并。" },
+          { "title": "竖屏重制", "desc": "16:9→9:16，crop/pad，配平台安全区。" },
+          { "title": "字幕与卡拉OK", "desc": "加字幕、pop 动画、 Karaoke 变色；可选本地语音识别转写。" },
+          { "title": "去静音与清理", "desc": "按阈值去静音、音频清理、类型化压缩/限制/门控。" },
+          { "title": "响度归一化", "desc": "loudness.py -I -14 --tp -1 对齐播客/平台响度。" },
+          { "title": "HDR→SDR 与 LUT", "desc": "色彩处理、look、HDR10 转换。" },
+          { "title": "多机位与同步", "desc": "多机位处理与带漂移校正的同步。" },
+          { "title": "交付检查与平台模板", "desc": "check.py 按平台检查；render.py 一键产出 TikTok/Reels/Shorts 等 7 个版本。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是 npx ffmpeg-skill setup 一条命令：给所有检测到的 agent 装技能、必要时装 FFmpeg、最后跑 doctor 自检。之后 agent 按 SKILL.md 走探测→编辑→验证流程。",
+        "items": [
+          {
+            "title": "一条命令安装",
+            "desc": "装技能到 ~/.claude/~/.cursor/~/.codex 或 ~/.agents（都没有就 Claude Code），必要时装 FFmpeg，再跑 doctor。",
+            "code": "npx ffmpeg-skill setup\n# --no-ffmpeg 可完全不让包管理器动；需要 Node 16+、Python 3.10+"
+          },
+          {
+            "title": "自检环境",
+            "desc": "doctor 读 ffmpeg 的 encoders/decoders/filters/bsfs，报告各工具所需部件是否齐全。",
+            "code": "npx ffmpeg-skill doctor\nnpx ffmpeg-skill contract --json | head -40   # 读机器可读契约"
+          },
+          {
+            "title": "agent 探测素材",
+            "desc": "任何编辑都从 probe.py 开始：测时长、fps（含可变帧率检测）、分辨率、旋转、位深、HDR/Dolby Vision、色彩标签、音轨。",
+            "code": "python3 $S/probe.py input.mp4 --compact"
+          },
+          {
+            "title": "规划再执行",
+            "desc": "用 --dry-run 看命令不写文件；--plan FILE 存成带输入指纹的计划，render.py 后续执行（输入变了就拒绝）。",
+            "code": "python3 $S/fit.py input.mp4 --duration 60 --method trim --aspect 9:16 --dry-run"
+          },
+          {
+            "title": "平台化产出",
+            "desc": "render.py 用模板填出 9:16 裁剪、字幕位置、−14 LUFS、导出预设与 check 检查。",
+            "code": "python3 $S/render.py talk.mp4 --template tiktok --cues cues.txt\n# --template all 一次产出 7 个平台版本；--list-templates 查看详情"
+          },
+          {
+            "title": "生成评审页面",
+            "desc": "编辑后出本地 HTML 评审页，点击片段/字幕写意见，生成给 agent 的指示文本。",
+            "code": "npx ffmpeg-skill review project.json --result run.json\n# 或 checkout 里：python3 scripts/review.py"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库是一个有严格契约驱动的工程：SKILL.md 分两层（常读的流程 + 按需读的 references），41 个 Python 工具，契约/文档/MCP 由同一份真实 parser 生成并用测试锁死一致性。",
+        "tree": [
+          "ffmpeg-skill/",
+          "├── SKILL.md                常读的两层技能说明（流程 + 请求→脚本表 + 注意点）",
+          "├── scripts/                41 个工具脚本（probe/cut/fit/export/check/look/...，Python 3.10 标准库）",
+          "│   └── contract.py         contract --json、doctor；capture_parser() 从 argparse 抓 inputSchema",
+          "├── mcp/server.py           MCP server，tools/list 从契约生成",
+          "├── references/            gotchas.md 等按需阅读的详细文档",
+          "├── templates/             平台模板（tiktok.json 等）",
+          "├── docs/                  contract.md、use-cases、demos 图库",
+          "├── evals/ benchmarks/ fuzz/  评估、基准、模糊测试",
+          "├── tests/test_contract.py  CI 校验契约/文档/CLI 一致，漂移即失败",
+          "├── bin/                   setup/install.js、npx 入口",
+          "├── .claude-plugin/ .codex-plugin/ .cursor-plugin/  多 agent 插件清单",
+          "├── demos/                 全部 demo 的构建脚本与素材",
+          "└── README.md（多语言）/ PRIVACY.md / SECURITY.md"
+        ],
+        "modules": [
+          ["scripts/", "41 个类型化工具：probe、cut、join、fit、caption、overlay、graphics、color、look、export、check、render、batch、audio、loudness、sync 等，每个都有 --help/--dry-run/--json/--plan。"],
+          ["scripts/contract.py", "capture_parser() 拦截各脚本的 parse_args() 拿到「活着」的 argparse parser，inputSchema 直接从它生成——这就是作者命名的 SPEC（Self-Producing Execution Contract）。"],
+          ["mcp/server.py", "MCP 传输层，没有自己的工具表：tools/list 从契约转换，测试保证与脚本逐字节一致。"],
+          ["SKILL.md + references/", "两层结构：agent 每次读精简流程，长说明放 references/，需要时才读，控制上下文成本。"],
+          ["tests/test_contract.py", "验证契约、文档、CLI 三者一致；漂移让构建失败（只发现不自动修），也验证 --dry-run 真的不调用 ffmpeg。"],
+          ["templates/", "平台模板含帧率、限制、安全区、fitsize 等，render.py 填模板产出多平台视频。"],
+          ["docs/demos/", "所有前后对比 demo 都由 demos/build.py 生成，可自行复现每一帧。"],
+          ["bin/install.js", "setup 的安装逻辑：探测 agent、装 FFmpeg（显示命令后再执行）、跑 doctor 并返回退出码。"]
+        ],
+        "stack": ["Python 3.10 标准库", "FFmpeg/ffprobe", "MCP", "Agent Skill", "argparse 自生产契约", "npx", "本地 HTML 评审页"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "抓取到的是日语版 README，它声明是英文版的译文，标题/命令/工具数由 tests/test_contract.py 与英文版对照，出入以英文为准——把文档一致性做进 CI，是这个项目工程严谨度的缩影。",
+          "开头用四个 GIF demo（卡拉OK字幕、16:9→9:16、去静音、响度对齐）直观展示能力，每个都标注实际命令（caption.py --animate pop --karaoke、fit.py --aspect 9:16 --fit crop、silence.py --threshold -35、loudness.py -I -14 --tp -1），并由 demos/build.py 生成、可自行复现。",
+          "「为什么」段是全篇灵魂：即使懂 FFmpeg 的 agent 也会猜——臆断帧率、选不兼容编码器、本可 stream copy 却重编码、不开结果就说完成。技能用三条纪律消除猜测：先看真实文件（一切从 probe.py 开始）、用结构化工具而非 shell 字符串、给 agent 一份机器可读契约（contract --json），执行后再检查、必要时目视确认（look.py 看 contact sheet）。",
+          "「单机与生态」段把定位讲清：单机上它是手边的 FFmpeg 引擎（npx ffmpeg-skill 即可，无 Key 无账号）；在 kajisho5 的视频生态里它是「手」——切、测、导出、返回结构化 JSON，但不决定切哪里、字幕写什么、能否交付，那是前面「大脑」的事。其它 skill 通过读本仓库的 contract --json、各工具 --json、doctor 来对接，依赖单向。",
+          "「设计原则」段极详尽：先探测、最小损伤（stream copy 优先）、导出前规划（--dry-run/--plan/--json/--fast/--progress/--timeout/--overwrite）、机器可读契约、MCP 从契约生成、功能检测（doctor）、「不知道不等于没有」（解析失败标 unknown 而非 missing 或 available）、结果验证。还强调保护原文件（同名输出拒绝、--overwrite 才覆盖）。",
+          "「SPEC」段解释核心创新：inputSchema 不在代码旁手写，而是从脚本自己的 argparse parser 在运行时生成（capture_parser 拦截 parse_args），保证契约与 CLI 逐字一致；SKILL.md 两层、MCP 从契约生成、文档同形、test_contract.py 在 CI 锁死一致性。README 还附了作者的位置论文，坦承 ffmpeg-skill 自身只部分符合论文定义的纪律——这种自我批评式诚实很少见。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "本地、离线、无 API Key、只用 Python 标准库，隐私与成本友好",
+          "41 个类型化工具 + 机器可读契约，把 agent 的「猜测」变成确定性操作",
+          "先探测后编辑、stream copy 优先、dry-run/plan、执行后验证，工程纪律极强",
+          "契约/文档/MCP/CLI 由同一 parser 生成并用 CI 锁死一致性",
+          "平台模板一键产出 TikTok/Reels/Shorts 等多平台版本，含安全区与响度",
+          "多语言 README、本地 HTML 评审页、可复现 demo、配套学术论文"
+        ],
+        "watch": [
+          "依赖 ffmpeg/ffprobe 的编译特性（libx264、libass、zscale、loudnorm 等），原生 Homebrew ffmpeg 可能缺部件导致 doctor 的 ok 为 false",
+          "工具多（41 个）、概念密（契约/SPEC/验证驱动），上手需要读不少文档",
+          "作者一人主导 + 生态多仓库，长期维护节奏看个人投入",
+          "字幕/卡拉OK/转写依赖本地 ASR 引擎（faster-whisper 等，首次要下模型），无引擎则相关功能不可用",
+          "agent 仍需正确理解契约与流程，工具再稳也依赖上层决策质量",
+          "README 抓取为日语版，英文版才是权威，细节需以英文为准"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/kajisho5/ffmpeg-skill"],
+          ["README", "https://github.com/kajisho5/ffmpeg-skill/blob/main/README.md"],
+          ["契约文档", "https://github.com/kajisho5/ffmpeg-skill/blob/main/docs/contract.md"],
+          ["工具脚本目录", "https://github.com/kajisho5/ffmpeg-skill/tree/main/scripts"],
+          ["验证驱动编码论文", "https://doi.org/10.5281/zenodo.23720216"],
+          ["Demo 图库", "https://github.com/kajisho5/ffmpeg-skill/tree/main/docs/demos"]
+        ]
+      }
+    ]
+  }
+}

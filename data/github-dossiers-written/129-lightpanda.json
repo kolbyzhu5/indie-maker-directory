@@ -1,0 +1,175 @@
+{
+  "lightpanda-io/browser": {
+    "asOf": "2026-12-11",
+    "verdict": "Lightpanda 是专为 AI Agent 和自动化从头写的无头浏览器：不是 Chromium 分支、不是 WebKit 补丁，而是用 Zig 写的全新浏览器，官方称比 Chromium 轻 16 倍、快 9 倍。43,109 星、Zig、AGPL-3.0，原生实现 CDP 与 WebDriver BiDi，Puppeteer/Playwright 直接连；再往上叠了 agent 模式、原生 MCP server 和 PandaScript（把 LLM 原型导出成无需模型、可重放的纯 JS 脚本）。它是「给机器上网」这条赛道里最激进的重写派，代价是 Web 平台兼容仍在追赶、无原生 Windows 二进制。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：为 AI Agent 与自动化从头打造的无头浏览器。README 标语很硬——「Not a Chromium fork. Not a WebKit patch. A new browser, written in Zig.」官方 benchmark 在 AWS EC2 m5.large 上请求 933 个真实网页，宣称执行时间比 headless Chrome 快 9 倍、峰值内存少 16 倍。",
+          "它不是浏览器外壳，而是自己实现了整套栈：HTTP loader（Libcurl）、HTML parser（html5ever）、DOM tree、JS 引擎（V8）、DOM APIs、Ajax/XHR/Fetch、CDP/websocket server、点击、表单输入、cookie、自定义头、代理、网络拦截、robots.txt 遵守、广告拦截，还有面向 agent 的 layout。用 Zig 0.17.0 编写，依赖 V8、Libcurl、html5ever。",
+          "对现有自动化生态兼容是它落地的关键：实现 CDP 和 WebDriver BiDi，Puppeteer 通过 browserWSEndpoint 连上就能用，原脚本几乎不改；也支持 Playwright。提供两种用法——`fetch` 直接抓单页（dump html/markdown/png/pdf/结构化的 JSON-LD 等），`serve` 起 CDP/BiDi server 给自动化客户端连。",
+          "真正拉开差距的是 agent 层：`lightpanda agent` 用原生 agent 驱动浏览器，说自然语言或 slash 命令就能导航、点击、填表、抽结构化数据。因为 agent 和浏览器同进程，每次工具调用都是直接操作，保留速度与内存优势。agent 会话的产物是 PandaScript—— vanilla JS + 内置浏览器原语，`/save` 导出、`lightpanda run` 重放；脚本确定性、不耗 token，于是「用 LLM 做原型、把结果拿去生产跑，运行时不需要模型」。",
+          "模型接入很宽：Anthropic、OpenAI、Gemini、Vertex、Mistral、Hugging Face、Vercel AI Gateway、OpenRouter（一把 key 接几百个模型）、任意 OpenAI 兼容端点、Ollama/llama.cpp/LLMLD 本地模型，甚至能用 ChatGPT 订阅的 Codex（`/provider codex` 登录，不用 API key）。也能 `--no-llm` 纯 REPL。原生 MCP server 走 stdio 或 HTTP，HTTP 模式下每个连接独立浏览会话（自己的页面/cookie/内存），多 agent 不再互相踩页面。",
+          "截至 2026-12-11，约 43,109 星、2,191 fork、91 个开放 issue，2023-02-07 创建、最近推送 2026-12-11。主语言 Zig，AGPL-3.0（另有商业授权 LICENSING.md）。贡献者 karlseguin（5,825）断层领先，krichprollsch（2,405）、arrufat（1,875）次之——核心团队驱动的底层系统项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "lightpanda-io/browser"],
+          ["形态", "AI/自动化专用无头浏览器（Zig 从头实现）"],
+          ["主语言 / 许可证", "Zig / AGPL-3.0（另有商业授权）"],
+          ["Stars / Forks", "43,109 / 2,191"],
+          ["开放 issues", "91"],
+          ["创建 / 最近推送", "2023-02-07 / 2026-12-11"],
+          ["定位", "比 Chromium 轻 16×、快 9× 的 AI 专用无头浏览器"],
+          ["官方基准", "AWS m5.large 请求 933 个真实网页，9× 快 / 16× 省内存"],
+          ["技术栈", "Zig 0.17 + V8 + Libcurl + html5ever"],
+          ["协议", "CDP、WebDriver BiDi、MCP（stdio/HTTP）"],
+          ["兼容客户端", "Puppeteer、Playwright（换 browserWSEndpoint 即可）"],
+          ["核心用法", "fetch 抓单页 / serve 起服务 / agent 原生代理 / run 重放脚本"],
+          ["PandaScript", "原生 JS + 浏览器原语，确定性、零 token、可重放"],
+          ["模型支持", "Anthropic/OpenAI/Gemini/Vertex/Mistral/HF/Vercel/OpenRouter/Ollama/Codex"],
+          ["平台", "Linux、macOS（x86_64 + aarch64）；无原生 Windows，走 WSL"],
+          ["官网", "lightpanda.io"],
+          ["核心贡献者", "karlseguin（5,825）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "底层系统项目，由核心团队高强度驱动，karlseguin 一人提交量断层领先。github-actions[bot] 也在贡献者之列，反映 CI/生成流程活跃。",
+        "items": [
+          { "name": "karlseguin", "role": "5,825 次提交 / 核心", "note": "项目主导者，绝大部分实现出自此人。", "url": "https://github.com/karlseguin" },
+          { "name": "krichprollsch", "role": "2,405 次提交", "note": "核心贡献者。", "url": "https://github.com/krichprollsch" },
+          { "name": "arrufat", "role": "1,875 次提交", "note": "核心贡献者。", "url": "https://github.com/arrufat" },
+          { "name": "mookums", "role": "709 次提交", "note": "贡献者。", "url": "https://github.com/mookums" },
+          { "name": "nikneym", "role": "631 次提交", "note": "贡献者。", "url": "https://github.com/nikneym" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "替代 Chromium 做抓取", "desc": "fetch 一条命令 dump 成 html/markdown/png/pdf，或抽 JSON-LD/OpenGraph 等结构化数据。" },
+          { "title": "接上 Puppeteer/Playwright", "desc": "serve 起 CDP，换 browserWSEndpoint 就连上，原脚本基本不改，还快 9 倍省 16 倍内存。" },
+          { "title": "原生 agent 上网", "desc": "说一句话让 agent 导航、点击、填表、抽数据，和浏览器同进程、保留速度优势。" },
+          { "title": "PandaScript 可重放", "desc": "/save 把会话导出成纯 JS，run 重放，确定性、零 token，原型直接变生产。" },
+          { "title": "原生 MCP", "desc": "stdio 或 HTTP 接 MCP；HTTP 模式每连接独立会话，多 agent 互不干扰。" },
+          { "title": "一把 key 接多模型", "desc": "OpenRouter/Vercel AI Gateway 一个 key 接几百模型，也能用本地模型或 Codex 订阅。" },
+          { "title": "遵守 robots.txt", "desc": "--obey-robots 开关，配合广告拦截、代理、网络拦截。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "装 nightly 二进制或走 Homebrew/AUR/Docker/Nix，先验证版本，再选 fetch / serve / agent 三种模式之一。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "Homebrew（brew install lightpanda-io/browser/lightpanda）、AUR、nightly 二进制、Nix flake 或 Docker 都行；无原生 Windows，走 WSL。",
+            "code": "brew install lightpanda-io/browser/lightpanda\n# Linux 二进制\ncurl -L -o lightpanda https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x8664-linux\nchmod a+x ./lightpanda && ./lightpanda version\n# Docker\ndocker run -d --name lightpanda -p 127.0.0.1:9222:9222 lightpanda/browser:latest"
+          },
+          {
+            "title": "抓一个页面",
+            "desc": "fetch 直接 dump，支持 markdown/png/pdf/结构化数据，可用 --wait-* 调等待。",
+            "code": "./lightpanda fetch --obey-robots --dump html \\\n  --log-format pretty --log-level info https://example.com/\n# --dump markdown / png / pdf / structureddata"
+          },
+          {
+            "title": "起 CDP server 给 Puppeteer",
+            "desc": "serve 起服务，Puppeteer 用 browserWSEndpoint 连，其余脚本不变。",
+            "code": "./lightpanda serve --obey-robots --host 127.0.0.1 --port 9222\n# Puppeteer:\nconst browser = await puppeteer.connect({ browserWSEndpoint: \"ws://127.0.0.1:9222\" });"
+          },
+          {
+            "title": "用 agent 或 MCP",
+            "desc": "agent 自动读环境变量里的 API key；MCP 配到客户端，可 --tools 限定暴露的工具。",
+            "code": "./lightpanda agent --task \"top story on news.ycombinator.com?\"\n./lightpanda agent --no-llm   # 纯 REPL\n# MCP 客户端配置\n{ \"mcpServers\": { \"lightpanda\": { \"command\": \"/path/to/lightpanda\", \"args\": [\"mcp\"] } } }"
+          },
+          {
+            "title": "保存并重放脚本",
+            "desc": "agent 会话里 /save 导出 PandaScript，之后用 run 重放，不耗 token。",
+            "code": "./lightpanda run session.js\ncat session.js | ./lightpanda run -"
+          },
+          {
+            "title": "关掉遥测（可选）",
+            "desc": "默认收集并发送使用遥测，设环境变量关闭。",
+            "code": "export LIGHTPANDADISABLETELEMETRY=true\n# 源码崩溃 core dump 可用 LIGHTPANDADISABLECOREDUMP 关闭"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Zig 项目：build.zig + src/ 是浏览器本体，tests/ 含单元与端到端测试，nix/ 与各清单文件管构建与分发。按真实目录树拆解。",
+        "tree": [
+          "browser/",
+          "├── src/                 浏览器本体（Zig：网络、DOM、JS 绑定、CDP/BiDi server、agent、MCP）",
+          "├── tests/               测试",
+          "├── nix/ flake.lock flake.nix  Nix 构建与 devShell",
+          "├── orderfile/           链接顺序优化",
+          "├── scripts/             辅助脚本",
+          "├── .plumber.yaml         CI/任务配置",
+          "├── build.zig build.zig.zon  Zig 构建清单",
+          "├── Makefile             下载 V8 / build / test 入口",
+          "├── Dockerfile CLA.md LICENSING.md SECURITY.md  分发与授权",
+          "├── AGENTS.md CLAUDE.md CONTRIBUTING.md",
+          "└── README.md"
+        ],
+        "modules": [
+          ["src/", "浏览器核心：HTTP/HTML 解析、DOM、V8 JS、CDP/BiDi、agent、MCP、PandaScript。"],
+          ["build.zig + Makefile", "构建系统；make download-v8 先取预编译 V8，否则从源码编译（数分钟）。"],
+          ["tests/", "单元测试（make test，可按子串过滤）与端到端测试（依赖 demo 仓库）。"],
+          ["nix/ flake.nix", "Nix devShell 与开箱运行。"],
+          ["Web Platform Tests", "用自定义 fork + 外部 Go runner（demo/wptrunner）跑标准化测试，结果每日发布。"]
+        ],
+        "stack": ["Zig 0.17", "V8", "Libcurl", "html5ever", "CDP", "WebDriver BiDi", "MCP", "Nix"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头就是产品宣言 + 两张 benchmark 图（执行时间 9×、内存 16×），第一屏把「为什么不用 Chromium」讲完。接着 Benchmarks 交代测试条件（AWS m5.large、933 个真实网页），把夸张数字落到可复核的场景。",
+          "Quick start 按平台给安装：Homebrew、AUR、nightly 二进制（Linux/macOS、x86_64/aarch64）、Nix flake、Docker。特别诚实地写明「无原生 Windows 二进制，走 WSL」，还给了 WSL 安装指引和 localhost:9222 自动转发的提示——这种把平台边界讲清楚的写法很实用。",
+          "主体按能力分块：Dump a URL（fetch 的各类 dump）、Start a CDP server（附完整 Puppeteer 脚本）、Webdriver Bidi、Agent mode（大段，列全部 provider 与命令）、Native MCP and skill、HTTP transport and independent sessions（讲清会话隔离/共享、session 管理工具、run 工具）、Shell completion、Telemetry、Core dumps。每一块都是「概念 + 可直接复制的命令」。",
+          "Agent mode 是 README 的重心：不仅给命令，还解释「agent 与浏览器同进程所以快」的原理和「PandaScript 让 LLM 原型零 token 上生产」的哲学，再把十几种 provider 的调用方式铺开。这已经不是工具文档，是在推销一种新的 agent 架构。",
+          "Status 段用 checkbox 列出已实现能力（CORS、HTTP loader、HTML parser、DOM、V8、Fetch API、dump、CDP、点击、表单、cookie、代理、网络拦截、robots.txt、广告拦截、面向 agent 的 layout），并坦承 layout「still improving」。Build/Test 段细到 V8 快照、WPT 配置 /etc/hosts、Go runner——面向愿意深挖的开发者。整份 README 的风格是：快、狠、透明，把性能数字和未完工的地方一起摆出来。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "轻 16×、快 9×（官方基准），大规模抓取/自动化能显著省资源",
+          "兼容 CDP/BiDi，Puppeteer/Playwright 换端点即用，迁移成本低",
+          "agent 模式 + 原生 MCP + PandaScript，从原型到生产闭环完整",
+          "模型接入极宽，含本地模型与 Codex 订阅，不被单一厂商绑定",
+          "HTTP MCP 的会话隔离设计，适合多 agent 并发",
+          "AGPL-3.0 开源，另有商业授权可选"
+        ],
+        "watch": [
+          "Web 平台兼容仍在追赶（layout 官方标注 still improving），复杂站点可能翻车",
+          "无原生 Windows 二进制，必须走 WSL",
+          "AGPL-3.0 对闭源商用有传染性，商用需看 LICENSING.md 的授权条款",
+          "源码构建门槛高：Zig 0.17 + V8（预编译下载或源码编译数分钟）+ Rust + html5ever",
+          "遥测默认开启，需注意隐私合规（可用环境变量关闭）",
+          "benchmark 为官方自测，条件特定，实际收益取决于你的页面与网络"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/lightpanda-io/browser"],
+          ["官网", "https://lightpanda.io"],
+          ["nightly 下载", "https://github.com/lightpanda-io/browser/releases/tag/nightly"],
+          ["Demo / 基准仓库", "https://github.com/lightpanda-io/demo"],
+          ["Docker Hub", "https://hub.docker.com/r/lightpanda/browser"],
+          ["隐私政策", "https://lightpanda.io/privacy-policy"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "JetBrains/thinkrail": {
+    "asOf": "2026-12-11",
+    "verdict": "JetBrains 出的 agentic IDE，slogan 是「越用越聪明」。它把 worktree 隔离、spec-driven 开发、PR 审查全做进 IDE：agent 在独立 worktree 里并行干活不碰你的主代码，还能自己审别人的 PR——把 PR 代码放进新 workspace，量变化、找缺陷、试着复现或反驳，最后给你一页简报。8,590 星。用 Monaco 编辑器 + 一整套 JetBrains 式键盘流，围绕 pi coding agent 构建。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个围绕 agent 构建的 IDE，每次使用都会变得更好。它基于 pi coding agent，提供隔离 workspace、work session、spec tree，以及一套完整的 IDE 体验（Monaco 编辑器、集成 git 的文件树、终端、文档）。核心理念是 Spec-Driven Development——随着你工作，它把项目知识沉淀成 spec graph 和可复用技能，agent 因此越来越懂你的项目。",
+          "最有价值的是隔离 workspace：把任意 git 仓库开成项目，从中创建 git worktree workspace，每个有自己的分支和工作目录。agent 在并行工作时不碰你的原始代码库；完成后合并你要的、删掉其余的。你甚至可以让 chat「在旁支 workspace 里做某件事」，agent 自己起 workspace、起 chat、盯着它们的 chat 和 PR 状态。",
+          "它把 PR 生命周期做进 IDE：topbar 显示当前分支相对 origin 的状态和 PR 状态，能发布、push、开 PR；PR 开着后显示 CI 检查和 review decision，能标记 ready、merge、reopen、删远程分支。审别人的 PR 也有专门 skill（/skill:reviewing-a-pr）——agent 把 PR 代码放进新 workspace，测量、映射变化、找缺陷并尝试复现或反驳，然后给一页简报让你决策，确认后才通过你的 gh 发 review。",
+          "键盘交互做得极细，是 JetBrains 老本行：F6 在面板间跳、⌘L 跳聊天输入、⌘1–9 跳编辑器组、⌃跳终端、⌘\\ 分屏、⇧⌘F12 隐藏所有侧边/底部面板再恢复；chat 里 ⌘↑ 从输入进入对话、方向键或 j/k 遍历消息、空格翻页、C 复制、O 打开工具碰过的文件。这种密度是给重度用户的。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "JetBrains/thinkrail（Apache-2.0）"],
+          ["作者", "JetBrains"],
+          ["形态", "agentic IDE（桌面安装器 + CLI）"],
+          ["主语言 / 协议", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "8,590 / 561"],
+          ["创建 / 最近推送", "2026-07-08 / 2026-12-11"],
+          ["底层 agent", "pi coding agent"],
+          ["编辑器", "Monaco"],
+          ["安装", "原生桌面安装器 + 自包含 thinkrail CLI"],
+          ["官网", "thinkrail.ai"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "两名核心贡献者提交量接近（rs 与另一位），是 JetBrains 内部小团队 tight-knit 开发。cursoragent 类的 AI 辅助未在这批素材里出现，人力为主。",
+        "items": [
+          { "name": "rs", "role": "核心贡献者 · 高提交量", "note": "thinkrail 的主要开发者之一。", "url": "https://github.com/rs" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "隔离 worktree workspace", "desc": "每个 workspace 有自己的分支和目录，agent 并行工作不碰主代码；完成后合并或删除，dormant workspace 自动沉降。" },
+          { "title": "完整 PR 流程", "desc": "从分支状态、开 PR、看 CI 和 review decision，到 merge/删除远程分支，全在 IDE 内。" },
+          { "title": "AI 审 PR", "desc": "/skill:reviewing-a-pr 把 PR 放进新 workspace，量变化、找缺陷、尝试复现，出一页简报，确认后才发 review。" },
+          { "title": "IDE 体验", "desc": "Monaco 编辑器标签、集成 git 的文件树、终端、Markdown 预览大纲，以及全套 JetBrains 式快捷键。" },
+          { "title": "Spec graph + 技能", "desc": "项目知识沉淀成 spec graph 和可复用技能，支持 spec-driven 开发，越用越懂项目。" },
+          { "title": "并发 session", "desc": "一个 workspace 可开多个并发 work session，各用各的模型；支持排队、委托子 agent、共享计划协作。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "两种形态：原生桌面安装器，或自包含的 thinkrail CLI。从官网/landing page 安装，最新版看 Releases。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "从 thinkrail.ai 的 landing page 或 GitHub Releases 装桌面版或 CLI。",
+            "code": "# 见 https://thinkrail.ai 或 GitHub Releases"
+          },
+          {
+            "title": "开一个项目",
+            "desc": "把任意 git 仓库开成项目，从中创建 worktree workspace。",
+            "code": "# File → Open project → Create worktree workspace"
+          },
+          {
+            "title": "起一个并行任务",
+            "desc": "在 New Workspace prompt（⌘N）里说「在 side workspace 里做某事」，agent 自己起 workspace、chat 并跟进 PR。",
+            "code": "# ⌘N 输入: do X in a side workspace"
+          },
+          {
+            "title": "审一个 PR",
+            "desc": "在 prompt 里输 /skill:reviewing-a-pr，选 PR（可按待审/自己/草稿/作者过滤），加可选关注点，发送。",
+            "code": "/skill:reviewing-a-pr"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript 工程，围绕 pi agent、Monaco 编辑器、spec 系统构建；README 里的架构细节主要讲产品行为，源码结构素材未完全展开。",
+        "tree": [
+          "thinkrail/",
+          "├── (编辑器 / workspace 管理)",
+          "├── (spec graph / 技能系统)",
+          "├── (git / PR 集成)",
+          "├── (chat / session 管理)",
+          "├── .github/",
+          "└── README.md"
+        ],
+        "modules": [
+          ["workspace 管理", "git worktree 的创建、沉降、清理，以及 PR 生命周期集成。"],
+          ["spec graph", "spec-driven 开发的项目知识沉淀层。"],
+          ["编辑器层", "Monaco 标签、集成 git 的文件树、终端、diff 视图。"],
+          ["agent 层", "围绕 pi coding agent 的 chat session、子 agent、共享计划。"]
+        ],
+        "stack": ["TypeScript", "Apache-2.0", "pi coding agent", "Monaco", "git worktree"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句定位（agentic IDE that gets better every time you use it）加一段说明开篇，把「隔离 workspace + spec-driven + 越用越聪明」三个卖点一句话讲清。紧接着放一张工作台截图，从左到右标注隔离 workspace、work session、代码改动、spec tree。",
+          "整个 README 的重心是「What you get」——用极长的篇幅、极其具体的细节描述产品行为：workspace 何时沉降、什么条件才删除（只有干净且 push 过的）、PR 从哪几个来源生成描述、审 PR 时 agent 具体做哪几步、编辑器里每个快捷键是什么。这种「行为级文档」在 README 里少见，但对你判断「这 IDE 到底好不好用」极有价值。",
+          "它把安全边界写进流程：审 PR 生成的 review 文案要经过你确认才通过你的 gh 发出；clone 未知仓库前要你批准；只删除干净且 push 过的 workspace。这些「agent 不擅自行动」的设计，是 agentic IDE 建立信任的关键。",
+          "键盘交互那段详细到令人发指（F6/⌘L/⌘1-9/⇧⌘F12/j-k/空格/C/O…），这是 JetBrains 的传统——把重度用户的效率刻进 DNA。对习惯鼠标的轻度用户，这可能既是卖点也是门槛。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "worktree 隔离 + 并行 agent，多人协作和任务并行体验好",
+          "PR 全流程内建，AI 审 PR 有实测流程且需人工确认，安全边界清楚",
+          "spec-driven + 可复用技能，项目知识能沉淀，越用越聪明",
+          "JetBrains 式键盘流 + Monaco 编辑器，重度用户体验强",
+          "Apache-2.0 协议，商业友好"
+        ],
+        "watch": [
+          "很新（2026-07 创建），生态和稳定性还需观察",
+          "围绕 pi coding agent 构建，换其他 agent 可能要适配",
+          "键盘快捷键密集，轻度用户学习曲线陡",
+          "核心贡献者数量少，bus factor 值得留意",
+          "8,590 星说明还在早期，社区资料和插件生态有限"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/JetBrains/thinkrail"],
+          ["官网", "https://thinkrail.ai"],
+          ["博客", "https://thinkrail.ai/blog"],
+          ["README", "https://github.com/JetBrains/thinkrail#readme"],
+          ["Releases", "https://github.com/JetBrains/thinkrail/releases"],
+          ["贡献者", "https://github.com/JetBrains/thinkrail/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

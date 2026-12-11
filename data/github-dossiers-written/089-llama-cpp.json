@@ -1,0 +1,185 @@
+{
+  "ggml-org/llama.cpp": {
+    "asOf": "2026-12-11",
+    "verdict": "llama.cpp 是把大模型跑在几乎所有硬件上的 C/C++ 推理引擎：目标是用最少设置在本地和云端实现尽可能好的 LLM/MLLM 推理性能，底层是 ggml。138,695 星、MIT、26,987 forks、3,017 issues。它早已不只是命令行 demo：现在有 llama serve OpenAI-compatible API、内置 Llama Chat、GGUF 转换工具、CLI/completion/TTS/GBNF grammars、多 GPU、Android、Docker 和 XCFramework。README 极短，但一句 curl 安装和 llama serve -hf 就能把 Hugging Face 上的 GGUF 模型跑起来。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：用 C/C++ 做 LLM/MLLM 推理的引擎。README 的目标写得很清楚：enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware — locally and in the cloud。它建立在 ggml 库之上。",
+          "它的核心是「让模型跑起来」这件事做到极致：少依赖、跨平台、量化格式 GGUF、CPU/GPU 后端、服务器 API、工具链齐备。llama.cpp 不是训练框架，也不是 agent framework；它解决的是推理层的可移植性和性能。",
+          "快速开始给多种安装方式：curl -LsSf https://llama.app/install.sh | sh；访问 llama.app 按机器系统安装；Docker；GitHub Releases 预编译二进制；或者 clone 源码构建。README 还明确可从 Hugging Face 直接下载并运行模型，示例是 llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF。",
+          "llama serve 启动的是 OpenAI-compatible API server，这意味着大量已有 OpenAI 客户端只需改 base URL 就能接本地模型。内置 Llama Chat app 可对 llama serve 聊天，README 截图展示了这一点。",
+          "Tools 部分列出 cli、completion、server、Text-to-speech（TTS）models、GBNF grammars。GBNF grammar 是 llama.cpp 的一个实用能力：用语法约束模型输出格式，适合结构化生成。Development 文档覆盖 build、Docker、Android、multi-GPU、performance troubleshooting、GGML tips、XCFramework、completions、models 和 release process。",
+          "贡献治理很开放：contributors 可以开 PR；collaborators 基于贡献被邀请；maintainers 能 push 分支并 merge PR 到 master；管理 issues、PR 和项目也非常欢迎。这种渐进式权限模型解释了为什么它有 2 万多 fork 和大量硬件后端贡献。",
+          "截至 2026-12-11，仓库 138,695 stars、26,987 forks、3,017 issues，创建于 2023-03-10，最近推送 2026-12-11。贡献榜 ggerganov 2,137、ngxson 725、JohannesGaessler 413、CISC 411、slaren 362、jeffbolznv 335，明显由创始人 + 核心维护者 + 大量硬件/后端贡献者组成。",
+          "README 最后的 Acknowledgements 列出关键单头文件依赖：cpp-httplib（llama-server HTTP server，MIT）、stb（多模态图像解码，public domain）、nlohmann/json（MIT）、miniaudio（音频解码，public domain）、subprocess.h（public domain）。这反映项目偏好轻量、可嵌入、少依赖的工程风格。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ggml-org/llama.cpp"],
+          ["形态", "C/C++ LLM/MLLM 推理引擎"],
+          ["主语言 / 许可证", "C++ / MIT"],
+          ["Stars / Forks", "138,695 / 26,987"],
+          ["开放 issues", "3,017"],
+          ["创建 / 最近推送", "2023-03-10 / 2026-12-11"],
+          ["底层库", "ggml"],
+          ["核心目标", "最少设置、广泛硬件、本地与云端的高效推理"],
+          ["模型格式", "GGUF"],
+          ["运行入口", "llama serve、CLI、completion、内置 Llama Chat"],
+          ["API", "OpenAI-compatible REST API"],
+          ["能力", "多 GPU、Docker、Android、TTS、GBNF grammars、XCFramework"],
+          ["治理", "contributors → collaborators → maintainers 的渐进式权限模型"],
+          ["关键依赖", "cpp-httplib、stb、nlohmann/json、miniaudio、subprocess.h"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "llama.cpp 是典型的创始人驱动 + 全球硬件后端贡献者项目。ggerganov 提交量远超其他人，是项目方向与架构核心；其他高频贡献者多围绕后端、量化、平台适配和工具链。",
+        "items": [
+          { "name": "ggml-org", "role": "官方组织", "note": "ggml/llama.cpp 项目组织账号。", "url": "https://github.com/ggml-org" },
+          { "name": "ggerganov", "role": "创始人 / 2,137 次提交", "note": "llama.cpp 与 ggml 核心作者，项目方向主导者。", "url": "https://github.com/ggerganov" },
+          { "name": "ngxson", "role": "725 次提交", "note": "核心维护者。", "url": "https://github.com/ngxson" },
+          { "name": "JohannesGaessler", "role": "413 次提交", "note": "核心贡献者。", "url": "https://github.com/JohannesGaessler" },
+          { "name": "CISC", "role": "411 次提交", "note": "核心贡献者。", "url": "https://github.com/CISC" },
+          { "name": "slaren", "role": "362 次提交", "note": "核心贡献者。", "url": "https://github.com/slaren" },
+          { "name": "jeffbolznv", "role": "335 次提交", "note": "核心贡献者。", "url": "https://github.com/jeffbolznv" },
+          { "name": "danbev", "role": "302 次提交", "note": "活跃贡献者。", "url": "https://github.com/danbev" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "本地跑大模型", "desc": "在个人设备上用 GGUF 量化模型做 LLM/MLLM 推理。" },
+          { "title": "OpenAI-compatible 服务", "desc": "llama serve 暴露兼容 API，让现有 OpenAI 客户端接本地模型。" },
+          { "title": "内置聊天", "desc": "Llama Chat app 连到 llama serve，快速验证模型效果。" },
+          { "title": "命令行补全", "desc": "cli 与 completion 工具适合脚本和终端场景。" },
+          { "title": "结构化输出", "desc": "GBNF grammars 约束生成结果格式。" },
+          { "title": "多模态与音频", "desc": "stb/miniaudio 支撑图像和音频解码，支持 TTS 模型与多模态子系统。" },
+          { "title": "跨平台部署", "desc": "Docker、Android、XCFramework、多 GPU 与各类硬件后端。" },
+          { "title": "模型转换", "desc": "convert_hf_to_gguf.py 等脚本把 Hugging Face / LoRA / 老格式模型转成 GGUF。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是安装脚本 + llama serve 直接拉 Hugging Face 模型；生产或深度优化再研究构建、量化、后端和性能文档。",
+        "items": [
+          {
+            "title": "一键安装", "desc": "Linux/macOS 用安装脚本；其它平台去 llama.app、Releases 或源码构建。",
+            "code": "curl -LsSf https://llama.app/install.sh | sh"
+          },
+          {
+            "title": "直接运行 HF 模型", "desc": "llama serve -hf 直接从 Hugging Face 拉 GGUF 模型并启动服务。",
+            "code": "llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF"
+          },
+          {
+            "title": "接 OpenAI 客户端", "desc": "把客户端 base URL 指向 llama serve，复用 OpenAI API 调用方式。",
+            "code": "# OpenAI-compatible API server\n# 使用 llama-server REST API 文档对接"
+          },
+          {
+            "title": "用 Llama Chat", "desc": "启动 llama serve 后打开内置 Llama Chat app 聊天验证。",
+            "code": "# Llama Chat, the built-in chat app, against llama serve"
+          },
+          {
+            "title": "运行 CLI / completion", "desc": "终端场景用 cli 和 completion 工具。",
+            "code": "# Tools: cli / completion / server / TTS / GBNF grammars"
+          },
+          {
+            "title": "源码构建", "desc": "需要自定义后端或平台时 clone 源码，按 build guide 构建。",
+            "code": "git clone https://github.com/ggml-org/llama.cpp.git\ncd llama.cpp\n# 按 docs 里的 build guide 构建"
+          },
+          {
+            "title": "模型转换与优化", "desc": "用转换脚本生成 GGUF；性能问题查 troubleshooting 与 GGML tips。",
+            "code": "convert_hf_to_gguf.py\nconvert_lora_to_gguf.py\nconvert_llama_ggml_to_gguf.py"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库分成 ggml 底层张量库、llama.cpp 核心推理、工具/示例、模型格式转换、文档与测试几大部分。大量 convert_*.py 说明 GGUF 生态是它的重要入口。",
+        "tree": [
+          "llama.cpp/",
+          "├── ggml/                       底层张量库与后端",
+          "├── src/                        llama.cpp 核心推理实现",
+          "├── include/                    公共头文件与 lib llama API",
+          "├── common/                     工具共享代码",
+          "├── tools/                      cli、server、completion、TTS 等工具",
+          "├── app/                        内置 Llama Chat 应用",
+          "├── ui/                         UI 相关代码",
+          "├── examples/                   各语言/平台示例",
+          "├── conversion/ convert_hf_to_gguf.py convert_lora_to_gguf.py  模型转换",
+          "├── gguf-py/                    GGUF Python 工具",
+          "├── models/                     模型配置与模板",
+          "├── grammars/                   GBNF grammar 样例",
+          "├── docs/                       构建、Docker、Android、Multi-GPU、性能文档",
+          "├── benches/ tests/             基准与测试",
+          "├── vendor/ third_party 依赖  单头文件库",
+          "└── README.md / CONTRIBUTING.md / SECURITY.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["ggml/", "张量计算、量化、后端抽象，是 llama.cpp 跨平台性能的基础。"],
+          ["src/", "LLM 推理核心：模型加载、KV cache、采样、图执行、多模态支持等。"],
+          ["include/", "lib llama API；README 顶部链接到官方 API 文档。"],
+          ["tools/server", "llama-server REST API；README 链接到 OpenAI-compatible server 文档。"],
+          ["app/", "Llama Chat 内置聊天 app，降低本地模型验证门槛。"],
+          ["conversion/ 与 convert_*.py", "把 Hugging Face、LoRA、旧 ggml 格式转成 GGUF。"],
+          ["gguf-py/", "GGUF 格式读写工具，支撑模型生态。"],
+          ["docs/", "构建、Docker、Android、多 GPU、性能排障、GGML tips、release process。"]
+        ],
+        "stack": ["C/C++", "ggml", "GGUF", "CUDA/Metal/Vulkan/CPU 等多后端", "Python conversion tools", "OpenAI-compatible REST API", "GBNF grammars", "Docker", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 极短，开头是版本、ggml、ops、maintainer PRs、dev stats、lib llama API、llama-server REST API 等链接。它假定读者知道去哪里找细节，首页只负责指路。",
+          "Description 只有两句：目标是最少设置和广泛硬件上的先进 LLM/MLLM 推理；项目基于 ggml。这两句概括了整个项目十多万星的原因。",
+          "Quick start 给安装脚本、llama.app、Docker、Releases、源码构建多条路径；随后直接展示从 Hugging Face 拉模型并启动 OpenAI-compatible API：llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF。这个例子把「安装→拉模型→服务化」压缩到一行命令。",
+          "Documentation 分成 Tools 与 Development。Tools 列出 cli、completion、server、TTS、GBNF grammars；Development 列出 build、Docker、Android、multi-GPU、性能排障、GGML tips、XCFramework、completions、models、release process。它不写教程，而是把读者导向正确文档。",
+          "Contributing 段很开放： contributors 开 PR，collaborators 按贡献邀请，maintainers 可 push/merge，任何 issue/PR/project 管理帮助都欢迎。Acks 列出单头文件依赖和许可证，体现项目对轻量依赖与来源透明的重视。",
+          "整体看，这份 README 是「极简入口型」：不解释 ggml 架构，不做性能广告，不列全部模型。它的价值是让你在 30 秒内跑起来，然后把深度内容交给 docs。对基础设施项目来说，这种克制是优点。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "本地推理生态事实标准之一，跨平台与硬件后端覆盖极广",
+          "install 脚本和 llama serve -hf 让首次运行门槛很低",
+          "OpenAI-compatible API 能复用现有客户端生态",
+          "GGUF 量化模型生态庞大，适合消费级硬件",
+          "工具链完整：CLI、completion、server、TTS、GBNF grammars、Llama Chat",
+          "MIT 许可、轻量依赖、治理开放，适合嵌入与二次开发"
+        ],
+        "watch": [
+          "3,017 issues 反映硬件与模型兼容矩阵极其复杂",
+          "README 极简，深入使用必须读大量 docs，新手容易被抛出",
+          "量化、后端、KV cache、上下文长度等参数会显著影响质量与性能，需要实测",
+          "从 Hugging Face 拉模型要注意模型许可，不等于代码 MIT 就可以随便用",
+          "多 GPU 与 Android/Apple/Windows 等平台优化各有坑",
+          "版本更新快，生产环境应锁版本并建立回归测试"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ggml-org/llama.cpp"],
+          ["README", "https://github.com/ggml-org/llama.cpp/blob/master/README.md"],
+          ["llama.app", "https://llama.app"],
+          ["ggml", "https://github.com/ggml-org/ggml"],
+          ["lib llama API", "https://github.com/ggml-org/llama.cpp/blob/master/docs/api.md"],
+          ["贡献指南", "https://github.com/ggml-org/llama.cpp/blob/master/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

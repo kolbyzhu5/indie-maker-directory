@@ -1,0 +1,152 @@
+{
+  "boykopovar/AnyPS5": {
+    "asOf": "2026-12-11",
+    "verdict": "把 PS5 可执行文件自动移植到 Linux 和 Windows 的工具——包含一个重链接器（把可执行文件转成目标系统原生格式）和适合动态链接的系统 PRX 库实现，不用模拟、不用单独运行时进程。6.4 万星，GPL-2.0，C++，作者 boykopovar。有网页版转换器（文件留在你设备上）、relinker-only 构建可在 macOS（含 Apple Silicon）跑、着色器重编译器能产出有效 SPIR-V。定位是互操作/研究/保存/兼容用途，明确不含也不要求任何版权软件、固件、密钥或专有库，且与索尼无关。注意 issues 高达 1400，是活跃但棘手的项目。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：把 PS5 可执行文件移植到 Linux 和 Windows 的工具。6.4 万星，GPL-2.0，C++。",
+          "技术路线很关键：它包含一个重链接器（relinker），把可执行文件转换成目标系统的原生格式，加上适合动态链接的系统 PRX 库实现——没有模拟，也不需要单独的运行时进程。这是「移植/重链接」而非「仿真」的路线，理解这一点才知道它为什么受关注。",
+          "几个实用形态：网页版转换器（文件留在你设备上，不上传）；relinker-only 构建可在 macOS 上跑，包括 Apple Silicon；着色器重编译器成功产出 SPIR-V（用 ANYPS5_ENABLE_SPIRV_TOOLS 构建时经 Spirv-Tools 验证）。状态说明：不支持或意外状态会抛 C++ 异常（一般是 std::runtime_error），无人捕获的异常把 what() 打到 stderr 并结束进程。",
+          "兼容性按游戏逐个处理——每个游戏的 bring-up 状态和测试报告放在 Game bring-up discussions，一标题一个线程。输入方面支持 SDL 映射的游戏手柄（含摇杆和扳机），键鼠控制可用 anyps5-input.ini 配置。README 有 17 种语言版本（含简中），说明社区国际化程度高。",
+          "免责声明写得很清楚：项目仅用于互操作、研究、保存和兼容目的；不包含、不分发、不要求版权软件、固件、加密密钥或专有库；用户负责确保使用的二进制文件符合适用法律和许可条款；AnyPS5 是独立项目，与索尼互动娱乐无关联、未获授权或背书，「PlayStation」「PS5」是索尼商标。",
+          "贡献者众多且提交量很大——oneandonlydean（15786）、adriadam10（5502）、MarcZX10（3126）是主力，作者 boykopovar 反而只有 1284 次。1400 个开放 issues 说明它极活跃但也问题成堆。README 链到 Discord、Usage、Build instructions、Architecture、技术债说明、代码风格和贡献指南。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "boykopovar/AnyPS5（GPL-2.0）"],
+          ["形态", "PS5 可执行文件跨平台移植工具（重链接 + 系统 PRX 库）"],
+          ["主语言 / 协议", "C++ / GPL-2.0（仅版本 2）"],
+          ["Stars / Forks", "63,882 / 6,222"],
+          ["开放 issues", "1,400"],
+          ["创建 / 最近推送", "2026-08-03 / 2026-12-11"],
+          ["作者 / 主页", "boykopovar / boykopovar.github.io/AnyPS5"],
+          ["技术路线", "重链接为原生格式 + 动态链接系统 PRX 库，非模拟、无独立运行时"],
+          ["形态", "网页转换器（本地处理）· relinker-only（macOS/Apple Silicon）"],
+          ["着色器", "重编译器产出 SPIR-V（Spirv-Tools 验证）"],
+          ["输入", "SDL 手柄（摇杆/扳机）+ anyps5-input.ini 键鼠配置"],
+          ["法律边界", "仅互操作/研究/保存/兼容；与索尼无关联"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 boykopovar 发起，但提交主力是 oneandonlydean、adriadam10、MarcZX10 等——社区协作极重，1400 issues 与大量提交说明项目非常活跃。",
+        "items": [
+          { "name": "boykopovar", "role": "作者 · 1284 次提交", "note": "项目发起人。", "url": "https://github.com/boykopovar" },
+          { "name": "oneandonlydean", "role": "15786 次提交", "note": "第一主力贡献者。", "url": "https://github.com/oneandonlydean" },
+          { "name": "adriadam10", "role": "5502 次提交", "note": "核心贡献者。", "url": "https://github.com/adriadam10" },
+          { "name": "MarcZX10", "role": "3126 次提交", "note": "", "url": "https://github.com/MarcZX10" },
+          { "name": "EagleBearerYS", "role": "1279 次提交", "note": "", "url": "https://github.com/EagleBearerYS" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "可执行文件移植", "desc": "重链接器把 PS5 可执行文件转成 Linux/Windows 原生格式，无模拟、无独立运行时进程。" },
+          { "title": "网页转换器", "desc": "在线转换但文件留在你自己设备上，不上传。" },
+          { "title": "macOS 支持", "desc": "relinker-only 构建可在 macOS（含 Apple Silicon）运行。" },
+          { "title": "着色器重编译", "desc": "产出 SPIR-V，可用 Spirv-Tools 验证（ANYPS5_ENABLE_SPIRV_TOOLS）。" },
+          { "title": "输入映射", "desc": "SDL 手柄（摇杆/扳机）+ anyps5-input.ini 自定义键鼠。" },
+          { "title": "按游戏 bring-up", "desc": "每个游戏的兼容状态与测试报告在独立讨论线程，便于查具体游戏。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最省事用网页转换器；要本地构建看 Build instructions，需 CMake + 3rdparty 子模块。注意法律与版权边界。",
+        "items": [
+          {
+            "title": "网页转换器", "desc": "访问官网网页版，文件留本地处理。",
+            "code": "# https://boykopovar.github.io/AnyPS5/ 的 Web converter"
+          },
+          {
+            "title": "本地构建", "desc": "clone（含子模块）后用 CMake 构建；详见 README 的 Build instructions。",
+            "code": "git clone --recurse-submodules https://github.com/boykopovar/AnyPS5.git\n# cmake -S . -B build && cmake --build build（详见 README）"
+          },
+          {
+            "title": "macOS relinker-only", "desc": "只构建重链接器，支持 Apple Silicon。",
+            "code": "# 按 README 构建 relinker-only target"
+          },
+          {
+            "title": "配输入", "desc": "用 anyps5-input.ini 配置键鼠；手柄走 SDL 映射。",
+            "code": "# 写 anyps5-input.ini（格式见 input mapping 文档）"
+          },
+          {
+            "title": "查游戏兼容", "desc": "到 Game bring-up discussions 找对应游戏的线程。",
+            "code": "# GitHub Discussions → Game bring-up，一游戏一线程"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "CMake C++ 工程，core 是重链接核心，3rdparty 放第三方依赖（子模块），tools/demo/docs 配套。",
+        "tree": [
+          "AnyPS5/",
+          "├── core/               重链接器核心与系统 PRX 库实现",
+          "├── 3rdparty/           第三方依赖（git 子模块）",
+          "├── tools/              配套工具（含着色器重编译相关）",
+          "├── demo/               演示",
+          "├── cmake/              CMake 模块",
+          "├── docs/               构建/架构/输入映射/技术债文档",
+          "├── CMakeLists.txt / .gitmodules / .gitattributes",
+          "├── AGENTS.md / CONTRIBUTING.md",
+          "└── README.md（17 语言）/ LICENSE（GPL-2.0）"
+        ],
+        "modules": [
+          ["core/", "重链接器与系统 PRX 库——把可执行文件转成目标平台原生格式的核心逻辑。"],
+          ["3rdparty/", "第三方依赖（含着色器工具，子模块管理）。"],
+          ["tools/", "命令行工具与着色器重编译（产出 SPIR-V）。"],
+          ["docs/", "Usage、Build instructions、Architecture、技术债与代码风格说明。"]
+        ],
+        "stack": ["C++", "GPL-2.0", "CMake", "SPIR-V / Vulkan", "SDL", "git 子模块"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是多语言并列的（17 种，含简中）。About 一句话定位（自动移植 PS5 可执行文件到 Linux/Windows），并点出两个关键事实：relinker-only 构建可在 macOS（含 Apple Silicon）跑；网页版转换器文件留本地。核心卖点是重链接器 + 系统 PRX 库实现，明确「无模拟、无独立运行时」。",
+          "Status 段讲错误处理（异常/运行时错误怎么表现）和着色器重编译进展（SPIR-V 产出并经 Spirv-Tools 验证）。Compatibility 把每个游戏的兼容状态甩给 Game bring-up discussions（一游戏一线程），这是务实的做法——兼容矩阵太大放不下。Input mapping 讲 SDL 手柄与 ini 配置。",
+          "Disclaimer 是法律护城河：仅互操作/研究/保存/兼容；不含不要求版权材料；用户自负合规责任；与索尼无关联。GPL-2.0 only 也很明确。整份 README 短而克制，把「是什么、技术路线、能跑什么、法律边界」讲完即止，剩下细节丢给 Discord 与文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "重链接而非模拟的技术路线，原生格式 + 无独立运行时，思路独特",
+          "网页转换器文件本地处理，隐私友好；macOS/Apple Silicon 也支持",
+          "着色器重编译产出有效 SPIR-V，技术进展有验证",
+          "社区巨大、提交活跃、17 语言文档，兼容性按游戏逐个跟踪",
+          "GPL-2.0 + 明确法律免责，边界清楚"
+        ],
+        "watch": [
+          "1400 个开放 issues，项目活跃但明显棘手，稳定性与完成度有限",
+          "兼容性按游戏逐个 bring-up，多数游戏可能无法正常运行",
+          "法律与版权边界敏感：用户须自担二进制来源合规责任",
+          "GPL-2.0 only，集成/再分发要遵守强 copyleft",
+          "错误信息用 C++ 异常直接打 stderr，对普通用户不够友好"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/boykopovar/AnyPS5"],
+          ["官网/网页转换器", "https://boykopovar.github.io/AnyPS5/"],
+          ["README", "https://github.com/boykopovar/AnyPS5/blob/main/README.md"],
+          ["兼容讨论", "https://github.com/boykopovar/AnyPS5/discussions"],
+          ["贡献指南", "https://github.com/boykopovar/AnyPS5/blob/main/CONTRIBUTING.md"],
+          ["贡献者", "https://github.com/boykopovar/AnyPS5/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

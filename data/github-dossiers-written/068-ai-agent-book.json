@@ -1,0 +1,157 @@
+{
+  "bojieli/ai-agent-book": {
+    "asOf": "2026-12-11",
+    "verdict": "李博杰（Bo Li）著的《深入理解 AI Agent：设计原理与工程实践》开源主仓库——6.1 万星，Apache-2.0，Python。全书围绕核心公式「Agent = LLM + 上下文 + 工具」，用 10 章把 AI Agent 从原理讲到工程实战，全书正文、配图、111 个配套实验全部开源。已迭代到 3.0 版（几乎每节重写、115 幅插图重绘）。有 15 种语言版本，姊妹篇是《深入理解 AI Infra》。核心观点很务实：Harness 工程才是竞争力；配套代码全由 coding agent 按书稿生成，人负责最初设计和最终验收，不必逐行读代码。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一本开源的 AI Agent 系统教程——围绕「Agent = LLM + 上下文 + 工具」这个核心公式，10 章从原理讲到生产实践，正文、配图和 111 个实验全部开源。6.1 万星，Apache-2.0，作者李博杰。",
+          "README 已迁到 docs/en/README.md，中文 README 在主分支。核心公式贯穿全书：Agent = LLM + 上下文 + 工具；作者强调「Harness 工程才是竞争力」——这决定了本书不是讲模型原理，而是讲怎么把模型包成一个真正能干活的 agent。",
+          "版本演进很认真：从 1.4 升到 2.0、3.0。2.0 把原第四章「异步交互」与第九章「多模态 Agent」合并重组为新的第六章「交互：观察与动作空间的扩展」，后续章节顺移；3.0 沿用十章框架但几乎每节重写、技术事实与实验重新核对、115 幅插图重绘，并给了「3.0 变更清单」供老读者决定重读哪些小节。作者明确建议看到旧版 PDF 就下最新版。",
+          "十章结构层层递进：①AI Agent 入门（Agent=LLM+上下文+工具，Harness 工程）②上下文工程（KV Cache、提示工程、Agent Skills、上下文压缩，决定能力上限）③用户记忆和知识库（用户记忆、RAG、结构化索引、知识图谱）④工具（MCP 协议，感知/执行/协作三类工具与主动工具发现）⑤Coding Agent 与通用 Agent（代码是「能创造新工具的工具」，生产级全景）⑥交互：观察与动作空间的扩展（异步事件驱动、语音、Computer Use、机器人操作）⑦Agent 的评估（评估环境、指标、统计显著性、评估驱动选型）⑧模型后训练（预训练/SFT/RL 三阶段、何时选 SFT 何时选 RL、工具调用内化）⑨Agent 的持续进化（从运行轨迹获得学习信号，更新知识/指令/程序/参数）⑩多 Agent 协作（协作框架、上下文共享/隔离、涌现的 Agent 社会）。每章都配实验，第 5 章 17 个、第 8 章 19 个最多。",
+          "阅读与实验方法很具体：实验按章节放在 chapter1/ 到 chapter10/，统一支持 Python 3.11-3.13，用 uv sync --locked --extra chN 获得可复现环境。FAQ 里几个观点特别值得记——前置知识只要能改中等复杂度 Python、用过 LLM 产品、熟悉一款 AI 编程工具、懂命令行/Git/JSON/REST，除第八章外数学要求很低；「配套代码全由 coding agent 根据书稿生成，作者也不逐行读，关键是想清架构和原则，让 AI 写代码跑测试修 bug，人负责最初设计和最终验收」；推荐落地路径是从头做一个像 Claude Code/Codex 的 coding agent（1-5 章够做可用版本，7、9 章建评估持续改进）。",
+          "有姊妹篇《深入理解 AI Infra：量化分析与系统设计》，讲支撑模型训练与推理的基础设施（参数/上下文状态存哪、计算怎么执行、多加速器协作）。15 种语言（中英西印尼阿繁俄泰米尔越日土韩匈希伯来葡等），多数为社区贡献。赞助商 Krill AI 提供模型 API 中转。作者李博杰以 998 次提交主导，whanyu1212（155）、thejesh23（113）等参与翻译与实验。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "bojieli/ai-agent-book（Apache-2.0）"],
+          ["形态", "开源 AI Agent 系统教程（书稿 + PDF/EPUB + 111 实验）"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "61,287 / 7,223"],
+          ["开放 issues", "9"],
+          ["创建 / 最近推送", "2025-09-09 / 2026-12-10"],
+          ["作者", "李博杰（bojieli）"],
+          ["核心公式", "Agent = LLM + 上下文 + 工具；Harness 工程是竞争力"],
+          ["内容规模", "10 章正文 · 111 实验 · 115 插图（3.0 版）"],
+          ["版本", "3.0（几乎每节重写，技术事实与实验重核）"],
+          ["语言", "15 种（中文为正本，其余社区贡献）"],
+          ["姊妹篇", "《深入理解 AI Infra：量化分析与系统设计》"],
+          ["阅读形态", "PDF/EPUB 离线（推荐）· 在线阅读站 · GitHub 网页"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "作者李博杰（bojieli），998 次提交主导全书。whanyu1212、thejesh23 等贡献实验与多语言翻译，github-actions 承担自动构建。中文版 book/ 是正本，其它语言由中文同步。",
+        "items": [
+          { "name": "bojieli", "role": "作者 · 998 次提交", "note": "李博杰，本书作者与主导者。", "url": "https://github.com/bojieli" },
+          { "name": "whanyu1212", "role": "155 次提交", "note": "主要贡献者。", "url": "https://github.com/whanyu1212" },
+          { "name": "thejesh23", "role": "113 次提交", "note": "翻译/实验贡献者（也参与 i-have-adhd）。", "url": "https://github.com/thejesh23" },
+          { "name": "github-actions[bot]", "role": "79 次提交", "note": "自动构建（PDF/EPUB/在线站）。", "url": "https://github.com/github-actions" },
+          { "name": "jojixyz666", "role": "31 次提交", "note": "", "url": "https://github.com/jojixyz666" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "系统学 Agent", "desc": "10 章从入门到生产，覆盖上下文工程、记忆/RAG、工具/MCP、评估、后训练、持续进化、多 Agent。" },
+          { "title": "111 个实验", "desc": "每章配套实验，按章组织，uv 锁环境可复现，边读边跑。" },
+          { "title": "做自己的 coding agent", "desc": "官方推荐路径：1-5 章做出可用版本，7/9 章建评估并持续改进，6/10 章加语音/Computer Use/多 Agent。" },
+          { "title": "掌握评估方法", "desc": "第 7 章教你为 agent 建十几条任务的小评估集，围绕失败用例迭代。" },
+          { "title": "多语言阅读", "desc": "15 种语言 PDF/EPUB 与在线阅读站，推送自动更新，中文为正本。" },
+          { "title": "姊妹篇进阶", "desc": "《深入理解 AI Infra》补上模型训练/推理基础设施这块拼图。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先下 PDF/EPUB 或在线读正文，再按章跑实验；不要只读，结合实验用 coding agent 从头实现。",
+        "items": [
+          {
+            "title": "获取书稿", "desc": "电子书一节列 15 语言 PDF/EPUB 链接（指向 main 最新构建），或读在线站/GitHub 网页。",
+            "code": "# 在线阅读：bojieli.github.io/ai-agent-book/astro/\n# PDF/EPUB：README「电子书」节的下载链接"
+          },
+          {
+            "title": "clone + 装环境", "desc": "统一 Python 3.11-3.13，用 uv 锁文件按章装依赖。",
+            "code": "git clone https://github.com/bojieli/ai-agent-book.git && cd ai-agent-book\nuv sync --locked --extra ch1   # ch2~ch10 换章\n# 无 uv：python -m pip install -e \".[ch1]\""
+          },
+          {
+            "title": "跑实验", "desc": "打开对应 chapterX/README.md，按实验编号进项目，按 README 配置运行。",
+            "code": "# chapter1/ ~ chapter10/ 按章组织\n# 外部复现仓库由各 README 列出"
+          },
+          {
+            "title": "高效消化", "desc": "读懂设计原则后借 coding agent 从头实现，观察输出、排查异常；每章思考题自测。",
+            "code": "# 先看 book/reference-answers.md 的对参考答，再到 Discussions 讨论"
+          },
+          {
+            "title": "参与贡献", "desc": "勘误/实验 bug/翻译问题开 Issue（注明章节小节原文）；想改就提 PR，只改中文正本。",
+            "code": "# 勘误 → Issue；疑问/经验 → GitHub Discussions；改稿 → PR（改 book/ 中文正本）"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "书稿（中文正本 + 15 语言译文）、10 章实验、多形态电子书构建与在线站共存。",
+        "tree": [
+          "ai-agent-book/",
+          "├── book/                 中文正文正本（introduction + chapter1-10 + afterword）",
+          "├── book-en/ / book-es/ / book-ja/ / book-ko/ / book-ru/ …  15 语言译文",
+          "├── chapter1/ ~ chapter10/  各章配套实验（111 个）",
+          "├── skills/               配套 agent skills",
+          "├── slides/               幻灯片",
+          "├── web-astro/            在线阅读站",
+          "├── docs/                 学习建议/实验状态/贡献指南等",
+          "├── book_chapter_links.lua / epub.css / build_epub.sh / flatten_epub_toc.py  EPUB 构建",
+          "├── mkdocs.yml / pyproject.toml / uv.lock / requirements-docs.txt",
+          "├── README.md + README.*  多语言入口（英文已迁 docs/en/README.md）",
+          "└── LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["book/", "中文书稿正本：introduction.md + chapter1-10.md + afterword.md + 参考答；其它语言由它同步。"],
+          ["chapterN/", "每章实验项目，配 README 说明复现；统一 Python 3.11-3.13 + uv 锁环境。"],
+          ["web-astro/ + 构建脚本", "在线阅读站与 PDF/EPUB 自动生成，推送时更新。"],
+          ["skills/ + slides/", "配套技能与演讲材料，延伸书的内容。"],
+          ["docs/EXPERIMENT_STATUS.md", "单独记录实验执行状态/证据/未完成门禁——克隆不等于实验完成。"]
+        ],
+        "stack": ["Python 3.11-3.13", "Apache-2.0", "pandoc/xelatex/ElegantBook", "Astro", "uv", "多语言书稿"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "中文 README 开头就是核心公式（Agent = LLM + 上下文 + 工具）和「全书正文、配图、111 个实验全部开源，欢迎亲手跑一遍」。接着放姊妹篇开源公告、2.0/3.0 变更说明（章节重组、每节重写、115 图重绘、老读者重读指引），把版本演进讲得很负责。",
+          "三个数字框概括规模：10 章正文、111 实验、15 种语言；电子书节给 PDF/EPUB/在线阅读三种方式，并说明自行编译需要 pandoc/xelatex/ElegantBook 和字体。内容速览用表格逐章列出主题、一句话核心、正文链接、实验数——这张表是全篇信息密度最高的部分，读一遍就知道整本书的骨架。",
+          "运行配套实验给 clone、uv sync --locked --extra chN 的具体命令。FAQ 段最有价值：前置知识低门槛、除第八章外数学要求低、配套代码全由 coding agent 生成不必逐行读（人负责设计与验收）、推荐落地路径是做一个自己的 coding agent、勘误开 Issue 疑问去 Discussions。赞助商段落标明 Krill AI。",
+          "整体 README 是「公式 + 版本公告 + 规模展示 + 章节速览 + 实验上手 + FAQ + 赞助」的完整产品型开源书文档，把「边读边做、以工程为主」的理念贯穿始终。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "系统性极强：10 章覆盖 Agent 工程全栈，核心公式统一，3.0 版内容扎实",
+          "111 个实验 + 可复现 uv 环境，边读边做，不是空谈",
+          "明确「Harness 工程是竞争力」「代码让 AI 写、人管设计与验收」，理念务实",
+          "15 语言、PDF/EPUB/在线站多形态，中文正本持续同步",
+          "Apache-2.0 全开源，有姊妹篇补齐 AI Infra，学习路径完整"
+        ],
+        "watch": [
+          "内容量大（10 章 + 111 实验），读完需要持续投入，官方也建议「把书看薄再看厚」",
+          "第八章模型后训练对数学/机器学习要求较高，是门槛最高的一章",
+          "实验由 coding agent 生成，评论指出不必逐行读——想深究代码细节的人会不满足",
+          "多数译文由社区贡献、可能滞后于中文原版",
+          "项目迭代快（1.4→3.0 大改），旧版资料易过时，要看最新版"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/bojieli/ai-agent-book"],
+          ["在线阅读", "https://bojieli.github.io/ai-agent-book/astro/"],
+          ["README", "https://github.com/bojieli/ai-agent-book/blob/main/README.md"],
+          ["姊妹篇 AI Infra", "https://github.com/bojieli/ai-infra-book"],
+          ["实验状态", "https://github.com/bojieli/ai-agent-book/blob/main/docs/EXPERIMENT_STATUS.md"],
+          ["贡献者", "https://github.com/bojieli/ai-agent-book/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

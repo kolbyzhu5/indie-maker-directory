@@ -1,0 +1,145 @@
+{
+  "Effect-TS/effect": {
+    "asOf": "2026-12-11",
+    "verdict": "TypeScript 里做「生产级应用」的函数式基础设施：类型化错误、依赖注入、结构化并发、统一 schema 校验、可观测性，全在一套类型系统里。1.8 万星、2019 年至今的老牌项目，Effect 4.x 是 LTS（至少三年支持）。贡献者阵容是它的隐藏背书——gcanti（fp-ts 作者）、tim-smart、mikearnaldi 都是 TypeScript 函数式生态的核心人物。这是给愿意投入学习成本的团队用的硬核库。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个让你用 TypeScript 写生产级应用的库。它把函数式编程里最实用的几件事——类型化错误处理、依赖注入、结构化并发、调度重试、分布式追踪、统一 schema 校验——收拢成一套彼此咬合的抽象，核心是「Effect」这个数据类型：一个描述了「需要什么环境、可能产生什么错误、最终产出什么值」的计算。",
+          "它解决的是规模化之后 TypeScript 项目的真实痛点：异常不受类型约束、依赖靠手工传递、异步取消和资源清理容易出错、并发靠 Promise 裸奔。Effect 用类型系统把这些都变成可推理、可组合的东西。README 里的一句话定位很克制——Build production-ready applications in TypeScript，不夸大，因为它的目标用户本来就清楚自己要什么。",
+          "它的成熟度体现在工程承诺上：Effect 4.x 是 LTS 版本，明确承诺至少三年支持；所有 package 同步版本发布。对那种「一用就是几年、不敢随便 breaking change」的企业项目，这种承诺比功能列表更重要。",
+          "值得点出的是作者阵容。gcanti 是 fp-ts 的作者（TypeScript 函数式生态的奠基者之一），tim-smart 和 mikearnaldi 也是核心人物。这个项目的可信度很大程度来自这群人——他们不是在玩票，是把多年函数式 TypeScript 的经验固化成了一个库。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Effect-TS/effect（MIT）"],
+          ["组织", "Effect-TS"],
+          ["形态", "TypeScript 函数式编程库 / 应用框架"],
+          ["主语言 / 协议", "TypeScript / MIT"],
+          ["Stars / Forks", "17,921 / 995"],
+          ["创建 / 最近推送", "2019-11-13 / 2026-12-11"],
+          ["版本策略", "Effect 4.x = LTS，至少三年支持，package 同步发版"],
+          ["运行环境", "Node.js（README 未在素材中给具体版本）"],
+          ["官网", "effect.website"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "这是一个由明星贡献者组成的核心团队项目，不是一人独角戏。fp-ts 作者 gcanti 的加入是分量很重的背书。",
+        "items": [
+          { "name": "tim-smart", "role": "核心贡献者 · 高提交量", "note": "Effect 生态的核心维护者之一。", "url": "https://github.com/tim-smart" },
+          { "name": "mikearnaldi", "role": "核心贡献者", "note": "Effect 核心团队，多处 Effect 生态项目的主力。", "url": "https://github.com/mikearnaldi" },
+          { "name": "gcanti", "role": "核心贡献者", "note": "fp-ts 作者，TypeScript 函数式生态奠基者之一。", "url": "https://github.com/gcanti" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "类型化错误", "desc": "错误进类型系统，编译期就知道一个计算可能失败成什么样，不再靠 try/catch 碰运气。" },
+          { "title": "依赖注入", "desc": "用 Layer/Context 管理依赖，测试时替换实现干净，生产时组合装配。" },
+          { "title": "结构化并发", "desc": "fork/join、取消、超时、资源安全释放都有明确语义，告别裸 Promise 的失控并发。" },
+          { "title": "调度与重试", "desc": "内建 schedule 原语，做重试、退避、限流、定时，声明式且可组合。" },
+          { "title": "统一 schema 校验", "desc": "一份 schema 同时管运行时校验、类型推导和编解码，边界数据不再各写一套。" },
+          { "title": "可观测性", "desc": "追踪、日志、指标内建，配合 OpenTelemetry 等做生产诊断。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 本身极简（这份素材里没有展开安装命令），把细节都导向官网。它属于「文档在官网、仓库做源码」的项目，正式接入前建议先读 effect.website 的 Getting Started。",
+        "items": [
+          {
+            "title": "安装包",
+            "desc": "核心库是 effect，按需再装 @effect/* 系列包；所有包同步版本发布。",
+            "code": "npm install effect"
+          },
+          {
+            "title": "一个最小 Effect",
+            "desc": "Effect 值是惰性的描述，要用 Effect.runPromise 执行。",
+            "code": "import { Effect, Console } from \"effect\"\nconst program = Console.log(\"hello\")\nEffect.runPromise(program)"
+          },
+          {
+            "title": "读官方文档", "desc": "概念较多（Effect、Layer、Schema、Stream 等），官网的文档和指南是主要学习入口。",
+            "code": "# https://effect.website"
+          },
+          {
+            "title": "升级注意", "desc": "v3 的源码和 PR 走 v3 分支；从旧版升级看 MIGRATION.md。4.x 是 LTS。",
+            "code": "# v3: v3 branch；升级见 MIGRATION.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "一个用 pnpm 管理的 TypeScript monorepo，核心 effect 包 + 一系列 @effect/* 集成包，配合大量现代工具（dprint、oxlint、vitest、tstyche、Nix flake）。",
+        "tree": [
+          "effect/",
+          "├── packages/             core effect 包 + 各 @effect/* 集成包",
+          "├── examples/            示例",
+          "├── docs/ / ai-docs/     文档（含给 AI 用的 LLMS.md）",
+          "├── migration/ / MIGRATION.md   升级迁移",
+          "├── scripts/ / scratchpad/",
+          "├── tests-ui / vitest.config.ts / vitest.docs.ts   测试体系",
+          "├── tstyche.json         类型测试",
+          "├── pnpm-workspace.yaml / pnpm-lock.yaml   monorepo 管理",
+          "├── flake.nix / .envrc   Nix 开发环境",
+          "└── tsconfig.*.json      分场景 TS 配置"
+        ],
+        "modules": [
+          ["packages/", "核心与各集成包（platform、schema、cli、cluster、opentelemetry 等），同步版本发布。"],
+          ["LLMS.md / ai-docs/", "专门为 AI 助手准备的文档，方便 agent 正确生成 Effect 代码。"],
+          ["migration/", "版本迁移工具与说明，配合 LTS 承诺降低升级成本。"],
+          ["tstyche.json + vitest", "类型测试与运行时测试并重——对类型密集库，类型测试是一等公民。"]
+        ],
+        "stack": ["TypeScript", "MIT", "pnpm monorepo", "Vitest", "OpenTelemetry"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "这份 README 极简，甚至可以说是「冷」：一句定位、一段能力清单（类型化错误、依赖注入、结构化并发、调度、追踪、schema）、安装、要求、链接。没有花哨的 demo 和截图——它面向的是已经知道自己在找什么的工程师。",
+          "最有信息量的是「Requirements」和几个承诺段落：TypeScript 5.9+、推荐 7、必须开 strict；Effect 4.x 的 LTS 三年支持（bug 修复一年、安全修复两年，stable API 只在主版本破坏性变更，unstable/experimental API 分别允许 minor/patch 变化）。这些是把「生产级」落到实处的具体承诺，比任何营销话术都硬。",
+          "「Let's talk」一段展现了它的商业化路径：可以直接和 maintainer 聊、有 adoption partners 提供实施/咨询/培训/商业支持、在探索生产支持方案。这说明它已经形成了围绕开源核心的服务生态——企业采用的常见模式。",
+          "README 末尾的注释（用静态 badge 因为 pkg.pr.new 的动态 badge 数版本数会超时）是个小但有意思的细节：连 badge 都较真的项目，工程严谨度可见一斑。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把错误处理、依赖注入、并发、schema、追踪统一进一套类型系统，规模化后收益明显",
+          "LTS 承诺（四年周期、三年支持）+ 同步发版，适合长期生产项目",
+          "核心贡献者阵容强（fp-ts 作者等），社区与商业支持生态成熟",
+          "类型测试与运行时测试并重，LLMS.md 照顾 AI 时代的代码生成",
+          "MIT 协议，商业友好"
+        ],
+        "watch": [
+          "学习曲线陡：函数式 + 类型体操，团队要投入真实学习成本",
+          "要求 TypeScript strict + 高版本，老项目接入成本高",
+          "一旦深入会形成强依赖，抽象层多，调试时要理解 Effect 运行时",
+          "README 极简，细节全在官网，新手容易一开始找不到北",
+          "小项目用它可能是杀鸡用牛刀，收益覆盖不了复杂度"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Effect-TS/effect"],
+          ["官网", "https://effect.website"],
+          ["README", "https://github.com/Effect-TS/effect#readme"],
+          ["迁移指南", "https://github.com/Effect-TS/effect/blob/main/MIGRATION.md"],
+          ["给 AI 的文档", "https://github.com/Effect-TS/effect/blob/main/LLMS.md"],
+          ["贡献者", "https://github.com/Effect-TS/effect/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "HKUDS/CLI-Anything": {
+    "asOf": "2026-12-11",
+    "verdict": "一个激进的命题：今天的软件服务人类，明天的用户是 agent——CLI-Anything 要给全世界每一个软件做一条命令行，让 agent 能直接操作。从 Blender、GIMP、Godot 到 Zotero、Obsidian、Rekordbox，仓库里躺着上百个软件的 harness。7.2 万星，HKUDS（港大团队）出品。配套的 CLI-Hub 让你 pip install 一条命令装遍所有社区做的 CLI。这是一个「把 GUI 软件 agent 化」的规模化工程。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给几乎任何桌面/软件做一个 agent 能用的命令行接口。它的 slogan 直白得有点狂——Today's Software Serves Humans, Tomorrow's Users will be Agents。做法是给每个软件（Blender、GIMP、Inkscape、Godot、LibreOffice、OBS、Obsidian、Zotero、Calibre、甚至游戏 Slay the Spire II）写一个 CLI harness，让 Pi、OpenClaw、Cursor、Claude Code 等 agent 能通过命令行驱动它们产出真实产物。",
+          "仓库本身是这些 harness 的集合——根目录一列就是几十个软件目录（3MF、QGIS、audacity、blender、calibre、comfyui、drawio、gimp、godot、inkscape、kdenlive、krita、libreoffice、n8n、obs-studio、obsidian、ollama、safari、shotcut、unrealinsights、zoom、zotero……），加一个 cli-hub 包管理器。",
+          "CLI-Hub 是它的分发层：pip install cli-anything-hub 后 cli-hub install <name> 就能浏览、安装、管理所有社区构建的 CLI；想加自己的就提 PR，hub 即时更新。它支持从 PyPI 到 npm、brew、系统工具等多种安装源，web hub 分成 CLI-Anything CLIs 和 Public CLIs 两副牌。",
+          "它很强调「真产物 + 可视验证」：README 鼓励看 demo——agent 用生成的 CLI，配合 preview / live preview / trajectory loops 产出 CAD 模型、3D 场景、图表、游戏玩法、字幕等真实工件。而 News 那一长串更新记录，基本是「某某 CLI 合并了（带多少个单测、E2E 证据、安全加固）」，看得出它在用工程标准批量生产这些 harness。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "HKUDS/CLI-Anything（Apache-2.0）"],
+          ["组织", "HKUDS（香港大学团队）"],
+          ["形态", "软件 agent 化 CLI 集合 + CLI-Hub 包管理器"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "72,594 / 6,697"],
+          ["创建 / 最近推送", "2026-03-08 / 2026-11-20"],
+          ["规模", "上百个软件 harness（Blender/GIMP/Godot/Zotero…）"],
+          ["支持 agent", "Pi、OpenClaw、nanobot、Cursor、Claude Code 等"],
+          ["文档语言", "英文 / 中文 / 日文 / 德文"],
+          ["官网", "clianything.cc"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "核心作者 yuh-yang 一人贡献 290 次，后面是一长串按软件分工的贡献者。这类项目的贡献模式是「一个总架构 + 很多软件专项作者」——每个 harness 由熟悉那个软件的人来写。",
+        "items": [
+          { "name": "yuh-yang", "role": "核心作者 · 290 次提交", "note": "项目主导者，整体架构与批量 harness 范式的建立者。", "url": "https://github.com/yuh-yang" },
+          { "name": "AiMiDi", "role": "43 次提交", "note": "", "url": "https://github.com/AiMiDi" },
+          { "name": "omerarslan0", "role": "33 次提交", "note": "", "url": "https://github.com/omerarslan0" },
+          { "name": "furkankoykiran", "role": "31 次提交", "note": "", "url": "https://github.com/furkankoykiran" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "用 CLI 驱动设计软件", "desc": "让 agent 通过命令行操作 Blender / GIMP / Inkscape / Krita / QGIS 等，产出 3D、图像、地图等真实文件。" },
+          { "title": "办公与知识管理", "desc": "LibreOffice、Obsidian、Joplin、Zotero、Calibre、NotebookLM——文档、笔记、文献、电子书都能 agent 化。" },
+          { "title": "开发与自动化", "desc": "Godot、n8n、WireMock、Exa、ChromaDB 等，覆盖游戏引擎、工作流、API mock、搜索、向量库。" },
+          { "title": "CLI-Hub 包管理", "desc": "pip install cli-anything-hub，然后 cli-hub install <name> 浏览安装所有社区 CLI。" },
+          { "title": "统一技能安装", "desc": "所有 SKILL.md 统一到 skills/ 目录，npx skills add 一条命令装任意技能。" },
+          { "title": "贡献新 harness", "desc": "注册贡献者来构建任意软件的 CLI，审查合并后加入社区。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "两条主线：装 CLI-Hub 浏览安装现成 harness，或直接用某个软件的 CLI。README 的 News 里散落着大量具体的安装/命令示例。",
+        "items": [
+          {
+            "title": "装 CLI-Hub",
+            "desc": "pip 装 hub，然后用 cli-hub install 装你需要的软件 CLI。",
+            "code": "pip install cli-anything-hub\ncli-hub install <name>"
+          },
+          {
+            "title": "装单个技能",
+            "desc": "SKILL.md 已统一到 skills/ 目录，用 npx skills add 安装到任意 agent。",
+            "code": "npx skills add HKUDS/CLI-Anything --skill <skill-name> -g -y"
+          },
+          {
+            "title": "在 agent 里调用",
+            "desc": "装好后 agent 通过 /cli-anything 或直接命令调用对应软件的 CLI 产出工件。",
+            "code": "# 在你的 coding agent (Claude Code / Cursor / Pi…) 里描述需求"
+          },
+          {
+            "title": "贡献自己的 CLI",
+            "desc": "想支持某个软件，按贡献文档写 harness、提 PR；合并后即时进入 hub。",
+            "code": "# 见 CONTRIBUTING.md，提交 wishlist 或 harness PR"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库结构是「一个软件一个目录」的扁平大集合，外加 hub、registry 和技能生成/插件适配层。这种结构便于按软件分工与独立测试。",
+        "tree": [
+          "CLI-Anything/",
+          "├── <software>/         每个软件一个 harness 目录（blender/gimp/godot/zotero…）",
+          "├── cli-hub/            CLI-Hub 包管理器（浏览/安装/更新/卸载）",
+          "├── cli-hub-meta-skill/ / cli-hub-matrix/",
+          "├── cli-anything-plugin/ / codex-skill/ / hermes-skill/  各家 agent 适配",
+          "├── skill_generation/   技能生成器",
+          "├── skills/             统一的所有 SKILL.md（单一 canonical 源）",
+          "├── registry.json / public_registry.json / matrix_registry.json  注册表",
+          "├── docs/ / anygen/",
+          "├── README_CN.md / README_DE.md / README_JA.md",
+          "└── CONTRIBUTING.md / SECURITY.md"
+        ],
+        "modules": [
+          ["<software>/", "每个目录是一个软件的 agent CLI harness，含命令定义、测试、文档和 E2E 证据。"],
+          ["cli-hub/", "包管理器核心，支持 pip/npm/brew/系统工具多安装源，public_registry.json 管公共 CLI。"],
+          ["skills/", "所有 SKILL.md 的统一来源，可用 npx skills add 单点安装。"],
+          ["skill_generation/", "技能生成与安全加固（如 defusedxml 处理不可信输入）。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "CLI-Hub", "Skills", "多 agent 适配"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 的开头是一个大胆的时代判断（软件的服务对象从人转向 agent），把整个项目的动机一句话立住。然后直接给 CLI-Hub 的安装命令和「看 demo」「成为贡献者/许愿 CLI」的入口——理念、产品、参与路径三段式，很完整。",
+          "最占篇幅的是 News 时间线，从 5 月倒推到 3 月，每条都是具体 PR 编号 + 做了什么 + 质量证据（多少单测、E2E、安全加固）。比如 Sketch CLI 的 token 处理防路径穿越、Joplin CLI 带 134 个测试的验证基线、LibreOffice headless 转换在 macOS 上更稳。这条时间线既是 changelog，也是「我们如何用工程标准造 harness」的公开演示。",
+          "它把多语言文档（中/日/德）放在显眼的开头，对一个想让全球软件都 agent 化的项目，这是必要的国际化姿态。",
+          "News 里反复出现的安全加固（defusedxml 处理不可信 XML、token 文件防 symlink 逃逸、URL 校验与 DOM 净化）很关键——给 agent 开放的 CLI 一旦能操作真实软件，输入验证就是生命线。README 把这些和「新 CLI 合并」并列展示，说明安全是常态化流程而不是事后补丁。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "命题宏大且落地：上百个软件 harness 是真的在批量产出，不是概念",
+          "CLI-Hub 统一分发，pip 一条命令装遍所有社区 CLI，体验完整",
+          "每个 harness 带单测/E2E/安全加固的工程标准，质量有基线",
+          "覆盖设计、办公、开发、娱乐多个领域，场景广",
+          "多 agent、多语言、贡献流程开放，生态在滚雪球"
+        ],
+        "watch": [
+          "最近推送 2026-11-20，相比榜单里其它活跃项目略早，留意更新节奏",
+          "harness 质量依赖各软件专项作者，深浅可能不一",
+          "给 agent 开放操作真实软件的能力，安全边界和授权要自己把控",
+          "上百个目录的仓库很重，全 clone 成本高，建议按需装 CLI",
+          "「让所有软件 agent 化」的愿景很大，实际能稳定产出的软件清单要看 registry"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/HKUDS/CLI-Anything"],
+          ["CLI-Hub 官网", "https://clianything.cc"],
+          ["README", "https://github.com/HKUDS/CLI-Anything#readme"],
+          ["中文文档", "https://github.com/HKUDS/CLI-Anything/blob/main/README_CN.md"],
+          ["贡献指南", "https://github.com/HKUDS/CLI-Anything/blob/main/CONTRIBUTING.md"],
+          ["贡献者", "https://github.com/HKUDS/CLI-Anything/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

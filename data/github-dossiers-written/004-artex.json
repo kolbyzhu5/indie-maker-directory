@@ -1,0 +1,158 @@
+{
+  "BaaRai/ARTEX": {
+    "asOf": "2026-12-11",
+    "verdict": "会自己挖洞、还留证据的自主渗透测试系统。它不是给扫描器套个 chat 外壳，而是 planner 拆目标、worker 用真工具执行、每条发现都绑死到具体资产和那段 HTTP 流量。最特别的是它的身世：这是 Autumn-27/ARTEX 被下架/停更后的社区续作，原作者 Autumn-27 仍在贡献者榜第二位（381 次提交），BaaRai 接棒维护。一个 Go 二进制内嵌 Next.js UI，自托管、模型无关。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：自托管、LLM 驱动的自主渗透测试平台。README 的宣传语很硬——Autonomous penetration testing that keeps its receipts（会留收据的自主渗透）。意思是它挖出的每条漏洞都不是一句「这里可能有 XSS」，而是能贴出捕获到的请求/响应作为证据。",
+          "架构上它明确拒绝「chat 包扫描器」那条路：一个 planner 把目标拆成 intent，worker 用真实工具（Kali / Bash / HTTP）执行，结果写回两张互相锚定的图——一张记「目标世界里有什么」（资产图，全局共享），一张记「这次测试做到哪了」（探索图，每任务独立）。每个发现都能挂上捕获的 request/response，每次自主行动都要过 scope 规则、审批门和预算限制。",
+          "它有个很工程化的设计叫「durable attack chains」：真实攻击链是多步有序的（找到注入点→拿凭据→横向移动），planner 会为每个任务保留一份 todolist，记录整条链，只有前置步骤被事实满足才派发下一步。worker 之间还能互相搜执行轨迹——那些没 Formal 化成「事实」的报错、响应片段、隐藏参数，下一个 worker 还能捡起来用。",
+          "身世值得单说：仓库描述里写自己是 Community continuation of Autumn-27/ARTEX。原项目由 Autumn-27 发起，现在由 BaaRai 社区续作维护，贡献者榜上 BaaRai 1,378 次、Autumn-27 381 次——原作者没走远。这类「续作」项目在安全工具里很常见（原仓库因压力或合规停更，社区 fork 接着做），AGPL-3.0 也保证了它必须继续开源。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "BaaRai/ARTEX（AGPL-3.0）"],
+          ["身世", "Autumn-27/ARTEX 的社区续作（community continuation）"],
+          ["形态", "自托管多 agent 渗透测试平台（一个 Go 二进制内嵌 Next.js UI）"],
+          ["主语言 / 协议", "Go / AGPL-3.0"],
+          ["Stars / Forks", "37,051 / 13,431"],
+          ["创建 / 最近推送", "2026-10-08 / 2026-12-10"],
+          ["核心架构", "双图（资产图 + 探索图）+ planner/worker 事件循环"],
+          ["模型接入", "自带 Anthropic/OpenAI 兼容端点，或本地 Ollama"],
+          ["数据存储", "PostgreSQL（另有 SQLite 相关配置文件）"],
+          ["协议", "模型无关（model-agnostic）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "典型的「社区续作」贡献结构：接棒人 BaaRai + 原作者 Autumn-27 双核，后面跟着一群活跃安全研究者。没有机器人霸榜，人力含量高。",
+        "items": [
+          { "name": "BaaRai", "role": "接棒维护者 · 1,378 次提交", "note": "当前仓库所有者，社区续作的主导者。", "url": "https://github.com/BaaRai" },
+          { "name": "Autumn-27", "role": "原作者 · 381 次提交", "note": "原 ARTEX 发起者，续作里仍是第二贡献者。", "url": "https://github.com/Autumn-27" },
+          { "name": "Coff0xc", "role": "60 次提交", "note": "核心社区贡献者。", "url": "https://github.com/Coff0xc" },
+          { "name": "neouks", "role": "44 次提交", "note": "", "url": "https://github.com/neouks" },
+          { "name": "renaesop", "role": "40 次提交", "note": "", "url": "https://github.com/renaesop" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "自主探索而非问答", "desc": "目标分解 → intent 派发 → worker 执行 → 写回闭环，一直推进到目标被证明，不是一问一答。" },
+          { "title": "带证据的发现", "desc": "录制型 MITM 代理（:8788）+ 浏览器扩展抓真实流量，发现、证据引用、复测都绑到具体请求/响应。" },
+          { "title": "多模型 worker 轮换", "desc": "可配多个 LLM profile，A/B 轮换执行不同 intent，失败自动 failover，planner 等角色仍用任务主 profile。" },
+          { "title": "有刹车的自制力", "desc": "人在环审批、argv 前缀规则、scope/deny 门、token 和轮次预算、目标噪声治理、对工具输出做 prompt-injection 隔离。" },
+          { "title": "浏览器会话接管", "desc": "可选共享浏览器（默认关），遇到 CAPTCHA/OTP/2FA 时 agent 停下交人工接管，完成后在同一标签页继续。" },
+          { "title": "持久化攻击链", "desc": "planner 维护跨唤醒的任务清单，worker 可搜索彼此的执行轨迹，保留未成事实的线索。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 的 Quick start 走 Docker Compose。有个官方自己点名的坑：worker 和 egress-proxy 是 build-only 服务，普通 docker compose up 不会构建它们，首次任务会报 No such image。",
+        "items": [
+          {
+            "title": "克隆并配置",
+            "desc": "拷 .env.example 为 .env，设置 POSTGRES_PASSWORD 和 ARTEX_RUNNER_TOKEN（LLM key 可选）。",
+            "code": "git clone https://github.com/BaaRai/ARTEX.git\ncd ARTEX\ncp .env.example .env\n# 设置 POSTGRESPASSWORD, ARTEXRUNNERTOKEN（可选 LLM key）"
+          },
+          {
+            "title": "构建（含 build-only 服务）",
+            "desc": "必须显式构建 worker 和 egress-proxy，否则首次任务会因镜像不存在失败（issue #900）。",
+            "code": "docker compose build artex artex-runner\ndocker compose --profile build-only build artex-worker artex-egress-proxy\ndocker compose up -d"
+          },
+          {
+            "title": "拿 setup token 进面板",
+            "desc": "打开 localhost:8787，首次访问 /setup 要输入启动时打印的一次性 setup token。",
+            "code": "docker compose logs artex | grep \"Setup token\""
+          },
+          {
+            "title": "配置模型与并发",
+            "desc": "System → LLM 配 profile；System → Settings 把并发 worker 数设为至少 2；建任务时选 profile、排顺序、开 multi-LLM rotation。",
+            "code": "# 建任务 API / PUT 支持 llm_rotate: true + 有序 llm_profile_ids"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是个大型工程，目录多得惊人——几十个功能模块 + 十几个 docker-compose 变体，说明它把部署场景（桌面、沙箱、SELinux、Ghidra、egress 代理）都做成了独立编排文件。",
+        "tree": [
+          "ARTEX/",
+          "├── agent/            agent 逻辑",
+          "├── cmd/              Go 命令入口",
+          "├── server/           服务端",
+          "├── config/           配置",
+          "├── db/               数据库层（PostgreSQL）",
+          "├── evidence/         证据绑定（findings ↔ 流量）",
+          "├── intercept/        MITM 代理：8788 录制流量",
+          "├── traffic/          流量存储与摄取 API",
+          "├── knowledge/        资产图 / 探索图双图",
+          "├── llmpool/ / llmpolicy/ / llmrec/   LLM 池、策略、推荐",
+          "├── guard/ / egress-guard/ / hardening/ / sandbox/   安全门与隔离",
+          "├── ghidra/ / enrich/ / report/ / notify/   专项能力",
+          "├── mcphttp/          MCP over HTTP",
+          "├── extension/        浏览器抓包扩展",
+          "├── web/              内嵌 Next.js UI",
+          "├── skills/           agent 技能定义",
+          "├── deploy/ / Dockerfile.* / docker-compose.*.yml   多场景部署",
+          "└── wordlists/        字典"
+        ],
+        "modules": [
+          ["knowledge/", "双图核心：资产图（全局共享、去重、父子关系由程序算）与探索图（每任务的 goal/intent/fact/finding 谱系链），anchors 把两者锚定。"],
+          ["intercept/ + traffic/", "录制型 MITM 代理与流量存储，是「findings with evidence」这条承诺的技术底座。"],
+          ["guard/ + sandbox/ + egress-guard/", "scope/deny 门、审批、预算、Kali 沙箱隔离——「有刹车的自制力」的实现。"],
+          ["llmpool/ + llmpolicy/", "多 provider profile、轮换、failover 的调度层。"]
+        ],
+        "stack": ["Go", "AGPL-3.0", "Next.js", "PostgreSQL", "Docker", "LLM（模型无关）"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 一开篇就用一句话立住差异：「It is not a chat wrapper around a scanner」——先划清自己不是什么，再讲自己是什么。这种写法直接瞄准了当时一堆「AI + nmap 出报告」的Demo 竞品。",
+          "它给了大段 mermaid 图讲双图架构和 engine loop（graph-change debounce → planner → intent queue → worker → 录制代理 → 写回 → 再次唤醒），技术读者能一眼看懂数据流。这在安全工具 README 里算很舍得下功夫的。",
+          "Quick start 里难得地把官方已知的坑写进正文（build-only 服务不会被普通 up 构建，首次任务会失败，附 issue #900）——把「第一次一定会踩的坑」前置说明，是维护者被问烦了之后的务实做法，对新手极其友好。",
+          "功能说明里有大量「默认关、可 opt-in」的强调：共享浏览器默认关、写入 MCP 默认关、live view 默认关。这种对「自主能力默认收紧」的反复声明，反映它是一个对安全边界有自觉的攻击工具。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "findings 绑真实流量证据，不是空口结论，可复核",
+          "双图架构 + 持久攻击链，比单轮扫描器更接近真实渗透思路",
+          "模型无关、自托管，可接本地 Ollama，数据不出内网",
+          "审批门、scope 规则、预算、prompt-injection 隔离，安全边界设计自觉",
+          "原作者 + 接棒人双核维护，社区活跃，AGPL 保证持续开源"
+        ],
+        "watch": [
+          "部署复杂：一堆 docker-compose 变体 + build-only 服务的坑，上手门槛不低",
+          "自主攻击工具——必须在明确授权范围内用，README 和免责声明都说得很重",
+          "LLM 调用成本和 token 预算要自己盯着，多 agent 轮换会放大消耗",
+          "社区续作项目，原仓库为何停更值得先搞清楚（稳定性/合规风险）",
+          "AGPL-3.0 有强传染性，二次集成进闭源产品前先看协议"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/BaaRai/ARTEX"],
+          ["原项目", "https://github.com/Autumn-27/ARTEX"],
+          ["安装指南", "https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md"],
+          ["README", "https://github.com/BaaRai/ARTEX#readme"],
+          ["已知坑 issue #900", "https://github.com/BaaRai/ARTEX/issues/900"],
+          ["贡献者", "https://github.com/BaaRai/ARTEX/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

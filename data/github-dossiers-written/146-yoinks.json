@@ -1,0 +1,154 @@
+{
+  "pablostanley/yoinks": {
+    "asOf": "2026-12-11",
+    "verdict": "yoinks 是把「视频下载站」搬回终端的小工具：贴个 URL，选分辨率（或纯 mp3），完事——没有弹窗、假下载按钮和乱跳转。TypeScript + MIT，7,491 星，底层是 yt-dlp（首次运行自动下载、免 Python），界面用 Ink（终端里的 React），全屏居中还会在退出时恢复终端回滚内容。单人项目（pablostanley 29 次提交），README 特意加了一段 fair use 声明：只下载你有权保存的内容，对创作者好一点。注意最近推送停在 2026-07-17，项目有几个月没动了。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：从终端下载视频，不打广告——「yoink any video from your terminal. no shady ads.」支持 YouTube、X/Twitter、Instagram、Threads、TikTok 等 1,800+ 站点。贴 URL、选分辨率（或音频 mp3）、完成，没有弹窗、假下载按钮和可疑跳转。",
+          "交互是它的亮点：全屏居中接管终端，退出时恢复你的 scrollback（终端回滚内容）。用 ↑/↓（或 j/k、数字键）选格式回车确认，esc 返回、^c 退出；也能用鼠标——yoink 按钮、格式列表、底部提示都可点，点 logo 回首页。文件存到 ~/Downloads，结束时打印路径。",
+          "主题系统做了细节：默认 auto 主题直接取终端自己的前景/背景色，自动跟随明暗主题不靠猜；按 ^t 或点底部主题控件可在 auto/light/dark 间循环（仅当前会话）；也可用 --theme auto|light|dark 指定本次启动的起始主题。",
+          "技术实现清楚：基于 yt-dlp，首次运行下载独立二进制到 ~/.yoinks/bin（不需要 Python），已装 yt-dlp 则直接用你的；ffmpeg（合并高分辨率流、提取 mp3 用）从 PATH 找，找不到就用打包的 ffmpeg-static 兜底；UI 是 Ink——「React for the terminal」。",
+          "截至 2026-12-11，约 7,491 星、618 fork、45 个开放 issue，2026-07-16 创建、最近推送 2026-07-17——几乎是建仓第二天的内容，此后约五个月无更新。主语言 TypeScript，MIT 许可，唯一贡献者 pablostanley（29 次提交）。目录轻：src/、assets/、package.json、tsconfig.json、tsup.config.ts。",
+          "README 末尾的 fair use 声明值得单列：yoinks 是个人归档工具，下载内容可能违反平台服务条款——只下载你有权保存的，善待创作者。Roadmap 里还有脚本化模式、输出目录、播放列表、剪贴板检测、yt-dlp 自更新等未实现项，可见是早期项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "pablostanley/yoinks"],
+          ["形态", "终端视频下载器（TUI）"],
+          ["主语言 / 许可证", "TypeScript / MIT"],
+          ["Stars / Forks", "7,491 / 618"],
+          ["开放 issues", "45"],
+          ["创建 / 最近推送", "2026-07-16 / 2026-07-17"],
+          ["定位", "从终端下载视频，无广告、无假按钮、无乱跳转"],
+          ["支持站点", "YouTube、X/Twitter、Instagram、Threads、TikTok 等 1,800+"],
+          ["底层", "yt-dlp（自动下载，无需 Python）+ ffmpeg-static 兜底"],
+          ["UI", "Ink（终端 React），全屏居中、鼠标可点、退出恢复 scrollback"],
+          ["主题", "auto（跟随终端）/ light / dark，^t 循环，--theme 指定起始"],
+          ["输出", "默认 ~/Downloads，结束打印文件路径"],
+          ["依赖", "Node 18+"],
+          ["贡献者", "pablostanley 单人（29 次提交）"],
+          ["合规声明", "个人归档工具，只下载有权保存的内容"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "单人项目，pablostanley 贡献全部提交。贡献者数据依据缓存。",
+        "items": [
+          { "name": "pablostanley", "role": "29 次提交 / 唯一贡献者", "note": "作者与维护者。", "url": "https://github.com/pablostanley" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "终端一站式下载", "desc": "1,800+ 站点，贴 URL 选格式即可，绕过网页广告与假按钮。" },
+          { "title": "纯音频 mp3", "desc": "选 audio-only 直接抽 mp3，ffmpeg 负责流合并与提取。" },
+          { "title": "全屏 TUI", "desc": "Ink 做的居中界面，键盘鼠标都能操作，退出恢复终端回滚。" },
+          { "title": "自动跟随明暗", "desc": "auto 主题取终端前景背景色，明暗切换自动适配。" },
+          { "title": "零外部依赖安装", "desc": "只需 Node 18+，yt-dlp/ffmpeg 自动获取或打包。" },
+          { "title": "npm 全局可用", "desc": "计划与现状都支持 npm i -g yoinks / npx yoinks。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "只需 Node 18+，yt-dlp 与 ffmpeg 会自动处理；下面是 README 给出的典型路径。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "全局装或用 npx 直接跑。",
+            "code": "npm i -g yoinks\n# 或 npx yoinks"
+          },
+          {
+            "title": "带 URL 启动",
+            "desc": "直接进格式选择器。",
+            "code": "yoinks https://youtu.be/dQw4w9WgXcQ"
+          },
+          {
+            "title": "裸启动",
+            "desc": "会提示你粘贴 URL。",
+            "code": "yoinks"
+          },
+          {
+            "title": "选主题",
+            "desc": "启动时指定，运行中按 ^t 循环。",
+            "code": "yoinks --theme light\n# 运行中按 ^t 在 auto/light/dark 间切换"
+          },
+          {
+            "title": "选格式并操作",
+            "desc": "↑/↓ 或 j/k 或数字键选，回车确认；esc 返回，^c 退出；鼠标也可点。",
+            "code": "# ↑/↓ 或 j/k 或数字键 → 回车\n# esc 返回，^c 退出\n# 文件存到 ~/Downloads，结束打印路径"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "典型 TypeScript CLI 小仓库，按缓存目录树拆解。",
+        "tree": [
+          "yoinks/",
+          "├── src/                CLI 与 TUI 实现（Ink）",
+          "├── assets/             logo 等静态资源（含暗色版 SVG）",
+          "├── package.json tsup.config.ts  依赖与打包配置",
+          "├── tsconfig.json       TypeScript 配置",
+          "├── package.json        npm 包与 bin 入口",
+          "└── README.md LICENSE .gitignore"
+        ],
+        "modules": [
+          ["src/", "命令行入口与 Ink 界面：格式选择、主题切换、下载调用与回滚恢复。"],
+          ["assets/", "logo-dark.svg 等主题资源。"],
+          ["tsup.config.ts", "用 tsup 打包，npm run build 输出到 dist/。"],
+          ["package.json", "声明 bin 入口，支持 npm i -g / npx 调用。"]
+        ],
+        "stack": ["TypeScript", "Ink（React for terminal）", "yt-dlp", "ffmpeg / ffmpeg-static", "Node 18+", "tsup"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 很短，结构标准：标题 + 暗色 logo（用 source media 做明暗切换）+ 一句话卖点（1,800+ 站点、贴 URL 选格式、无广告无假按钮），接着 Install、Usage、How it works、Development、Roadmap、fair use、License。",
+          "Usage 段把交互讲得很细：全屏居中、退出恢复 scrollback、键盘三套操作方式（方向键/jk/数字键）、鼠标可点区域、文件默认存到 ~/Downloads 并打印路径。主题段区分 auto（取终端前景背景色、跟随明暗）、手动循环（^t）、启动参数（--theme）三种层次，细节到位。",
+          "How it works 三行讲清依赖：yt-dlp 首次下载到 ~/.yoinks/bin 且免 Python；ffmpeg 从 PATH 找、ffmpeg-static 兜底；UI 是 Ink。Development 给了 npm install/build/dev/typecheck 和 npm link 的本地全局试法。",
+          "Roadmap 用复选框列出未完成项：--best/--mp3 跳过选择器（脚本化）、-o 指定输出目录、播放列表、剪贴板检测、yt-dlp 自更新、curl 安装脚本；已完成项只有发布到 npm。fair use 段只有两句但立场清楚：只下载有权保存的内容，善待创作者。",
+          "来源边界：README 把大多数工作留给 CLI 实操，没有截图演示；缓存里 License 一节标题后无正文（仓库根目录有 LICENSE 文件、元数据为 MIT）。项目最近推送停在 2026-07-17，Roadmap 多项未实现，判断成熟度时要把这两点算进去。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把网页下载的广告与假按钮问题用终端解决，思路直接",
+          "1,800+ 站点覆盖广，视频与纯音频都支持",
+          "TUI 交互打磨细：键盘鼠标、主题跟随、退出恢复回滚",
+          "安装门槛低，只需 Node 18+，yt-dlp/ffmpeg 自动处理",
+          "代码精简，MIT 许可，单人项目结构清晰易读"
+        ],
+        "watch": [
+          "最近推送停在 2026-07-17，约五个月无更新，早期项目",
+          "45 个开放 issue 对单人项目不算少，维护带宽有限",
+          "Roadmap 多项未实现：脚本化、输出目录、播放列表、自更新等",
+          "依赖 yt-dlp，站点规则变动会导致下载失效，需等上游更新",
+          "下载行为有合规风险，README 自己提醒只下载有权保存的内容",
+          "MIT 许可但 README 的 License 节在缓存中为空，细节看 LICENSE 文件"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/pablostanley/yoinks"],
+          ["README", "https://github.com/pablostanley/yoinks/blob/main/README.md"],
+          ["npm 包", "https://www.npmjs.com/package/yoinks"],
+          ["Ink（UI 框架）", "https://github.com/vadimdemedes/ink"]
+        ]
+      }
+    ]
+  }
+}

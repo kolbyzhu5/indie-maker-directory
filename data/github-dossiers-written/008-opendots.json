@@ -1,0 +1,143 @@
+{
+  "CopilotKit/OpenDots": {
+    "asOf": "2026-12-11",
+    "verdict": "CopilotKit 出的「常在线 AI 同事」模板——每个 Dot 有自己的电脑、能上网、能在文字/语音通话/Slack 之间切换。但最关键的一句话在 README 顶部：This repository is no longer maintained, and new work happens in OpenBot。它已经变成一个皮肤（skin），并入 CopilotKit 的开源 agent 平台 OpenBot。所以它现在的价值是「历史参考 + 迁移路标」，不是「拿来就用的活跃项目」。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一套「常在线 AI 同事」的开源模板。每个 Dot 有名字、角色、指令、允许的工具，甚至可以拥有一台自己的电脑——独立的浏览器 profile 和工作区文件，跨停止/启动保持持久。你可以在网页里跟它文字聊天、语音通话，也能在 Slack 里 @ 它接着聊。",
+          "它的核心交互循环是 Ask → browse → approve → save：让 Dot 去浏览网页、总结、存笔记，任何写操作都会弹一张 human-in-the-loop 卡片等你 Approve & run 或 Decline，批准后才真正执行。工具来自任意 MCP server（邮件、日历、GitHub、你自己的服务），只读工具自动跑，其它都要审批。",
+          "「Spaces」是它管理文档的地方：页面存在本地 workspace database，每个 page 和 specialist 有独立的 CopilotKit Threads 对话，支持自动保存、版本校验（防止过期编辑覆盖新内容）、Markdown 源码模式和把对话存成页面。 assistants 可以帮你创建和修改内容。",
+          "但最重要的事实得先说：README 开宗明义写着仓库已不再维护，新开发都转到 OpenBot。OpenDots 现在是 OpenBot 的一个 skin——在 OpenBot 里选 OpenDots 皮肤，你得到它的外观，底层跑的是 OpenBot（带登录、按 Bot 权限、审计轨迹，CopilotKit 团队维护）。这份仓库更像一份保留的参考实现，而不是活跃产品。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "CopilotKit/OpenDots（MIT）"],
+          ["作者", "CopilotKit（组织）"],
+          ["当前状态", "已停止维护，转为 OpenBot 的一个 skin"],
+          ["形态", "持久化 AI agent 工作区模板（Web + Mobile）"],
+          ["主语言 / 协议", "TypeScript / MIT"],
+          ["Stars / Forks", "6,923 / 1,014"],
+          ["创建 / 最近推送", "2026-09-29 / 2026-12-11"],
+          ["后继项目", "OpenBot（open.bot）"],
+          ["核心依赖", "CopilotKit React SDK / AG-UI / TanStack AI / Channels SDK"],
+          ["官网", "open.bot"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 CopilotKit 公司的工程师维护，提交分散在多个人手里，没有单一的超级核心——典型的产品团队开源模板。注意：团队已把主力转到 OpenBot，这里的提交活跃度不代表项目未来。",
+        "items": [
+          { "name": "jerelvelarde", "role": "22 次提交（最多）", "note": "主要贡献者。", "url": "https://github.com/jerelvelarde" },
+          { "name": "charan-rathore", "role": "15 次提交", "note": "", "url": "https://github.com/charan-rathore" },
+          { "name": "NathanTarbert", "role": "7 次提交", "note": "", "url": "https://github.com/NathanTarbert" },
+          { "name": "renovate[bot]", "role": "5 次提交（自动化）", "note": "依赖更新机器人，不算人力。", "url": "https://github.com/renovatebot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么（设计意图）",
+        "items": [
+          { "title": "专属 AI 同事", "desc": "每个 Dot 有名字、角色、指令和工具权限；researcher 查资料、writer 写草稿，各司其职。" },
+          { "title": "Dot 的电脑", "desc": "独立浏览器 profile + 工作区，浏览器控制、人工接管、文件、终端输出一应俱全，权限按 Dot 设置。" },
+          { "title": "先审后存", "desc": "human-in-the-loop 卡片暂停工具调用，Approve & save 才创建页面；同草稿重试能找回已存页面。" },
+          { "title": "MCP 连接", "desc": "任意 MCP server 给 Dot 加工具，只读自动跑、写操作要审批，可按 Dot 开关。" },
+          { "title": "文字与通话", "desc": "连续对话带头像/状态和通话控件；通话用实时语音 + 独立 compute agent，共享同一上下文。" },
+          { "title": "Slack 集成", "desc": "通过 Channels SDK 的托管连接在 Slack 里 @ Dot，带明确的 workspace/user 白名单。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来（历史路径）",
+        "intro": "以下是 README 保留的原始启动步骤，仅供研究参考——官方已明确说新工作转到 OpenBot，要实际部署请用 OpenBot。",
+        "items": [
+          {
+            "title": "本地启动旧模板",
+            "desc": "克隆、装依赖、拷环境变量，跑 dev server。",
+            "code": "git clone https://github.com/CopilotKit/OpenDots.git\ncd OpenDots\nnpm ci\ncp .env.example .env\nnpm run dev"
+          },
+          {
+            "title": "访问并配置",
+            "desc": "打开 127.0.0.1:5173，未连服务前也能创建 Space、写页面、配 Dot；要聊天得先连 Intelligence 项目和模型。",
+            "code": "# http://127.0.0.1:5173"
+          },
+          {
+            "title": "真正该走的路：OpenBot",
+            "desc": "去 open.bot 拿 OpenBot，在 Settings → Skin 里选 OpenDots，得到相同外观 + OpenBot 的登录、权限、审计能力，由 CopilotKit 团队持续维护。",
+            "code": "# 1. 获取 OpenBot: https://open.bot\n# 2. Settings → Skin → OpenDots"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 Vite + React + TypeScript 前后端工程，带完整的容器编排（区分普通、computer、computer-app 三种 compose）。架构说明用一张 mermaid 图把 AG-UI、CopilotKit runtime、Intelligence、Channels SDK 的关系画得很清楚。",
+        "tree": [
+          "OpenDots/",
+          "├── src/                  应用源码（Web 页面、Spaces、Dots、聊天）",
+          "├── tests/                测试",
+          "├── deployment/           部署配置",
+          "├── compose.yml           基础编排",
+          "├── compose.computers.yml / compose.computers-app.yml   Dot 电脑服务编排",
+          "├── Dockerfile            容器定义",
+          "├── .env.example          环境变量模板",
+          "├── index.html / vite.config.ts   前端入口与构建",
+          "├── tsconfig.json / tsconfig.server.json   TS 配置",
+          "└── package.json / knip.json / eslint.config.js"
+        ],
+        "modules": [
+          ["src/", "Web 应用主体：Spaces 文档工作区、Dot 聊天、通话、计算机面板都在这里。"],
+          ["compose.computers*.yml", "Dot 电脑依赖的 container supervisor 和 computer service 编排。"],
+          ["AG-UI 集成层", "AG-UI 在 backend 和 CopilotKit 组件之间传流式消息、工具调用和 agent 状态。"],
+          ["架构栈", "TanStack AI 做模型流式和服务端工具执行，Intelligence 做持久 Threads，Channels SDK 接 Slack。"]
+        ],
+        "stack": ["TypeScript", "MIT", "Vite", "React", "CopilotKit", "AG-UI", "TanStack AI", "Composio"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "这份 README 最值得注意的是它「劝退式」的开头：先用一段话告诉你 OpenDots 现在是 OpenBot 的一个 skin，然后明确写 This repository is no longer maintained，最后才把原 README 折叠进 <details> 里作参考。把「别在这继续投入」放在最顶端，是负责任的做法——省得新人照着已废弃的文档折腾半天。",
+          "保留的原文里，架构部分那张 mermaid 流程图是精华：Web app 经 AG-UI 连 CopilotKit runtime，runtime 接 Intelligence/Threads，Slack 经 Channels SDK 进来，compute agents 走 TanStack AI 到模型 provider，工具权限控制连接到隔离的浏览器/工作区。一张图把这套多组件系统讲清了。",
+          "它对「本地验证」和「真实服务」的区分很诚实：反复强调这是 template 不是 hosted product，未配置服务时页面编辑能用但不执行命令；Composio 加了 API key 不等于授权，还要在全局和 Dot 两处开关；「先用只读请求、用测试账号，再试写操作」。这种把安全前提写在前面的克制，值得肯定。",
+          "翻译过来的一个信号：这类「AI 同事工作区」的独立模板正在被平台吸收。OpenDots 从独立项目变成 OpenBot 的皮肤，反映的是 agent 应用层从「一堆各自为战的模板」向「带权限/审计/登录的统一平台」收敛的趋势。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "全功能 AI 同事模板：专属电脑、浏览器控制、人工接管、MCP 工具、审批闭环设计完整",
+          "human-in-the-loop 和权限分级做得细，写操作默认要审批，安全意识到位",
+          "架构文档（尤其那张 mermaid 图）是学习 agent 工作区设计的优质参考",
+          "CopilotKit 团队出品，AG-UI / TanStack AI 技术栈代表了这个方向的主流做法"
+        ],
+        "watch": [
+          "仓库已明确停止维护，新功能都在 OpenBot——别把它当活跃项目投入",
+          "要真正用，得连 Intelligence、模型 provider、Channels、Composio，配置链很长",
+          "通话要单独的 speech provider，属于额外成本和集成工作",
+          "这是模板不是托管产品，运维、基础设施都得自己扛",
+          "作为历史参考的价值 > 作为生产方案的价值，迁移 OpenBot 才是正路"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/CopilotKit/OpenDots"],
+          ["后继项目 OpenBot", "https://open.bot"],
+          ["README", "https://github.com/CopilotKit/OpenDots#readme"],
+          ["CopilotKit 官网", "https://copilotkit.ai"],
+          ["原始 README（含旧 setup）", "https://github.com/CopilotKit/OpenDots/blob/main/README.md"],
+          ["贡献者", "https://github.com/CopilotKit/OpenDots/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

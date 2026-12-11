@@ -1,0 +1,176 @@
+{
+  "ollama/ollama": {
+    "asOf": "2026-12-11",
+    "verdict": "Ollama 是把开源大模型跑到你本机的那层「运行时」——一条命令装好，pull 模型就能用，REST API 兼容 OpenAI 格式，本地优先、隐私可控。19 万星、Go、MIT。它真正的护城河不是某个模型，而是「让 Claude Code / OpenCode / Codex / Copilot 这些编码 Agent 和 OpenClaw 这类助手都能把本地模型当后端用」的位置：底层接 llama.cpp 与 Apple MLX，上层给统一的模型管理与 API。最近 README 描述已换成直接列出可一键运行的模型（Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma），说明它把自己定位成「所有开源模型的统一入口」。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：在本地启动并管理开源大模型的运行时。README 开场白是「Start building with open models. Access the latest releases locally or in the cloud with complete privacy」——本地或云端都能跑，强调完全隐私。",
+          "上手路径极短：macOS / Linux 一条 curl install.sh | sh，Windows 一条 PowerShell irm install.ps1 | iex，还有官方 Docker 镜像 ollama/ollama。装完运行一个模型，或者直接把 Ollama 接到已有的 Agent / 应用上。",
+          "它明确列出了对接生态：编码方向支持 Claude Code、Codex、Copilot CLI、DeepSeek Harness、Droid、OpenCode；AI 助手方向用 OpenClaw 把 Ollama 变成跨 WhatsApp、Telegram、Slack、Discord 的个人助手。这说明 Ollama 把自己当成「模型供给层」，而不是终端应用。",
+          "接口是标准的：REST API 在 localhost:11434/api/chat，Python 和 JavaScript 都有官方 SDK，几行代码就能发起 chat。模型库在 ollama.com/library，README 示例里用的是 gemma4。",
+          "截至 2026-12-11，约 18.99 万星、1.95 万 fork、5,054 个开放 issue，2023-06-26 创建、最近推送当天。主语言 Go，MIT 许可，组织账号 ollama 维护。贡献者 mxyng（1,294）、dhiltgen（1,106）、jmorganca（933）三人形成核心，jmorganca 是项目标志性人物。",
+          "从仓库根目录能看出工程复杂度远超「一个 CLI」：llama/、mlx/、mlxrunner/ 指向底层推理后端（llama.cpp 与 Apple MLX），server/、api/、openai/、anthropic/、harmony/ 指向多套 API 兼容层，model/、create/、manifest/、transfer/ 管模型与分发，auth/、middleware/、envconfig/ 管服务化，还有 thinking/、tools/、parser/、format/ 等能力模块。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ollama/ollama"],
+          ["形态", "本地大模型运行时 + 模型管理 CLI + 兼容 API 服务"],
+          ["主语言 / 许可证", "Go / MIT"],
+          ["Stars / Forks", "189,895 / 19,522"],
+          ["开放 issues", "5,054"],
+          ["创建 / 最近推送", "2023-06-26 / 2026-12-11"],
+          ["核心价值", "一键安装、pull 即用、本地隐私、统一模型入口"],
+          ["推理后端", "llama.cpp（llama/）、Apple MLX（mlx/ mlxrunner/），CMake 构建"],
+          ["API", "REST /api/chat，兼容 OpenAI 格式，另有 Anthropic、harmony 等兼容层"],
+          ["SDK", "Python、JavaScript 官方库"],
+          ["编码生态集成", "Claude Code、Codex、Copilot CLI、DeepSeek Harness、Droid、OpenCode"],
+          ["助手生态集成", "OpenClaw（WhatsApp/Telegram/Slack/Discord）"],
+          ["分发", "install.sh / install.ps1、Docker Hub ollama/ollama、ollama.com 模型库"],
+          ["默认端口", "11434"],
+          ["文档", "ollama.com、docs/、CLAUDE.md、AGENTS.md"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "典型的「三核心 + 长尾」结构：mxyng、dhiltgen、jmorganca 三人提交量断层领先，jmorganca 是项目创始人级人物。5,054 个开放 issue 反映用户量巨大、维护压力高。",
+        "items": [
+          { "name": "mxyng", "role": "1,294 次提交", "note": "最高产贡献者。", "url": "https://github.com/mxyng" },
+          { "name": "dhiltgen", "role": "1,106 次提交", "note": "核心维护者。", "url": "https://github.com/dhiltgen" },
+          { "name": "jmorganca", "role": "933 次提交", "note": "创始人级人物，项目标志。", "url": "https://github.com/jmorganca" },
+          { "name": "BruceMacD", "role": "365 次提交", "note": "核心贡献者。", "url": "https://github.com/BruceMacD" },
+          { "name": "jessegross", "role": "315 次提交", "note": "核心贡献者。", "url": "https://github.com/jessegross" },
+          { "name": "ParthSareen", "role": "254 次提交", "note": "活跃贡献者。", "url": "https://github.com/ParthSareen" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "本地跑模型", "desc": "一条命令安装，pull 模型即用，数据不出本机。" },
+          { "title": "给编码 Agent 当后端", "desc": "Claude Code / Codex / Copilot CLI / OpenCode 等直接接本地模型。" },
+          { "title": "个人 AI 助手", "desc": "OpenClaw 把 Ollama 接到 WhatsApp/Telegram/Slack/Discord。" },
+          { "title": "OpenAI 兼容 API", "desc": "localhost:11434/api/chat，现成应用几乎零改动切换。" },
+          { "title": "多模型生态", "desc": "Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等一键运行。" },
+          { "title": "Apple Silicon 优化", "desc": "MLX 后端针对 Mac 做了原生推理加速。" },
+          { "title": "容器化部署", "desc": "官方 Docker 镜像 ollama/ollama，服务端部署方便。" },
+          { "title": "Python / JS 接入", "desc": "官方 SDK 几行代码发起 chat，适合集成进自己的应用。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "安装极简，重点是选对推理后端与 API 兼容层。本地开发用默认配置即可，Apple Silicon 会自动走 MLX 优化。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "按系统选一条命令，或用 Docker。",
+            "code": "# macOS / Linux\ncurl -fsSL https://ollama.com/install.sh | sh\n# Windows (PowerShell)\nirm https://ollama.com/install.ps1 | iex\n# Docker\ndocker run ollama/ollama"
+          },
+          {
+            "title": "运行一个模型",
+            "desc": "装完直接运行，模型清单见 ollama.com/library。",
+            "code": "ollama run gemma4\n# 或在启动时被提示选择模型 / 连接已有 Agent"
+          },
+          {
+            "title": "REST API 调用",
+            "desc": "兼容 OpenAI 风格，stream 可关。",
+            "code": "curl http://localhost:11434/api/chat -d '{\n  \"model\": \"gemma4\",\n  \"messages\": [{\"role\": \"user\", \"content\": \"Why is the sky blue?\"}],\n  \"stream\": false\n}'"
+          },
+          {
+            "title": "Python SDK",
+            "desc": "官方 Python 库，chat() 返回 message.content。",
+            "code": "from ollama import chat\nr = chat(model='gemma4', messages=[\n  {'role': 'user', 'content': 'Why is the sky blue?'}\n])\nprint(r.message.content)"
+          },
+          {
+            "title": "JavaScript SDK",
+            "desc": "async 调用，同样几行代码。",
+            "code": "import { ollama } from 'ollama'\nconst r = await ollama.chat({\n  model: 'gemma4',\n  messages: [{ role: 'user', content: 'Why is the sky blue?' }]\n})\nconsole.log(r.message.content)"
+          },
+          {
+            "title": "接入编码 Agent",
+            "desc": "把 Ollama 配成 Claude Code / OpenCode 等工具的模型后端。",
+            "code": "# 各工具配置方式不同，README 列出支持的集成：\n# Claude Code, Codex, Copilot CLI, DeepSeek Harness, Droid, OpenCode"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Go 主仓，根目录几乎是一张能力地图：推理后端、API 兼容层、模型管理、服务化组件各自成目录，CMake 负责原生部分构建。",
+        "tree": [
+          "ollama/",
+          "├── llama/ mlx/ mlxrunner/   推理后端（llama.cpp / Apple MLX）",
+          "├── server/ api/ openai/ anthropic/ harmony/  多套 API 兼容与服务层",
+          "├── model/ create/ manifest/ transfer/  模型定义、创建、清单与拉取分发",
+          "├── auth/ middleware/ envconfig/  鉴权、中间件、环境配置",
+          "├── cmd/ app/ main.go   CLI 入口与应用层",
+          "├── llm/ ml/ format/ parser/ thinking/ tools/  模型抽象与能力模块",
+          "├── discover/ fs/ progress/ readline/ transfer/ types/ version/  基础工具",
+          "├── integration/ apicompattest/ compatmigrate/  集成与兼容性测试",
+          "├── docs/  文档；scripts/  脚本",
+          "├── CMakeLists.txt CMakePresets.json rust-toolchain.toml",
+          "└── AGENTS.md CLAUDE.md CONTRIBUTING.md SECURITY.md LICENSE(MIT)"
+        ],
+        "modules": [
+          ["llama/ mlx/", "底层推理后端，分别对应 llama.cpp 与 Apple MLX，是跨平台性能的关键。"],
+          ["server/ api/ openai/ anthropic/ harmony/", "API 服务与多套兼容层，让不同生态的客户端都能接入。"],
+          ["model/ create/ manifest/ transfer/", "模型生命周期：定义、从 Modelfile 创建、清单管理、拉取与分发。"],
+          ["auth/ middleware/ envconfig/", "服务化所需的安全与配置，支撑本地与云端两种运行形态。"],
+          ["thinking/ tools/ parser/ format/", "推理过程、工具调用、输出解析与格式化等上层能力。"],
+          ["cmd/ app/ main.go", "CLI 入口，一条命令的安装体验从这里展开。"]
+        ],
+        "stack": ["Go", "llama.cpp", "Apple MLX", "CMake", "OpenAI 兼容 API", "Docker", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 极短，是典型的「产品页」风格而非文档库：一句定位，然后是 Download 分平台给安装命令（macOS/Linux 的 curl、Windows 的 irm|iex、Docker 镜像），再列 Libraries、Community、Get started。真正的文档被外链到 ollama.com 和 API 文档。",
+          "最值得注意的是描述与 Get started 部分：它不再列「支持哪些模型系列的底层参数」，而是直接说「你会被提示运行一个模型，或把 Ollama 接到已有的 Agent / 应用，比如 Claude Code、OpenClaw、OpenCode、Codex、Copilot 等」。这是定位信号——Ollama 卖的不是模型，而是「模型供给 + 统一接口」。",
+          "Coding 段单独列出 Claude Code、Codex、Copilot CLI、DeepSeek Harness、Droid、OpenCode；AI assistant 段用 OpenClaw 举例跨 WhatsApp/Telegram/Slack/Discord。这反映出 Ollama 2026 年的战略重心：成为编码 Agent 与助手生态的本地模型底座。",
+          "REST API / Python / JavaScript 三段用同一个「Why is the sky blue?」例子，展示三套入口的一致性——这也是 Ollama 的设计哲学：同一模型，CLI、API、SDK 三种消费方式体验统一。",
+          "README 的极简与仓库目录的极复杂形成反差：给用户看的是一条命令，藏在下面的是推理后端、多 API 兼容层、模型分发、服务化鉴权的完整工程。这种「简单外壳 + 复杂内核」正是运行时类项目的典型形态。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "安装与上手极简，一条命令装好、pull 模型即用",
+          "本地优先、隐私可控，数据不出本机",
+          "OpenAI 兼容 API，现成应用几乎零改动接入",
+          "同时服务编码 Agent 与个人助手生态，位置独特",
+          "Apple Silicon 有 MLX 原生优化，Mac 体验好",
+          "支持的开源模型广，README 描述已直接列 Kimi/GLM/MiniMax/DeepSeek/gpt-oss/Qwen/Gemma"
+        ],
+        "watch": [
+          "5,054 个开放 issue，用户量大、问题面广，排障可能费时",
+          "贡献者高度集中在三人，bus factor 偏低",
+          "README 过于简略，深度使用要跳到 ollama.com 外部文档",
+          "本地推理性能强依赖硬件，无 GPU 时体验受限",
+          "多 API 兼容层（openai/anthropic/harmony）并存，兼容性细节需自行验证",
+          "本地与云端混合形态下，隐私边界要自己把握"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ollama/ollama"],
+          ["官网", "https://ollama.com"],
+          ["模型库", "https://ollama.com/library"],
+          ["REST API 文档", "https://docs.ollama.com/api"],
+          ["Docker 镜像", "https://hub.docker.com/r/ollama/ollama"],
+          ["贡献指南", "https://github.com/ollama/ollama/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

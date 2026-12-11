@@ -1,0 +1,163 @@
+{
+  "pingdotgg/t3code": {
+    "asOf": "2026-12-11",
+    "verdict": "T3 Code 解决一个很具体的痛点：你的 Claude Code、Codex 等订阅账号跑在机器上，但界面难用、只能在电脑前。它把这些已登录的 agent 收进一个快速统一界面——桌面开个线程，手机上批准下一步；一个服务端，网页/iOS/Android 看到同样的线程。关键立场是「不倒卖 token，驱动你已订阅的 agent」，MIT 开源，性能当特性做（掉帧算 bug）。96,190 星、16,373 fork，但 4,909 个开放 issue 说明它在高速扩张期。最大的工程价值其实是那份「MIT 只授权源码、不授权商标」的 fork 条款——想改就 fork，但别蹭 T3 的品牌。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：在你自己的机器上运行编码 agent，给它们一个快速统一界面——「T3 Code runs the coding agents on your machine and gives them one fast interface」。在桌边起一个线程，然后从手机上批准下一步。",
+          "它兼容 Claude Code、Codex、OpenCode、Grok Build、Antigravity、Kiro、Pi、Muse Code、fx，以及任意 ACP agent。只要某个 agent 在你电脑上装好并登录，T3 Code 就能驱动它。原则写得很直白：「Your subscriptions. T3 Code does not resell tokens. It drives the agents you are already signed in to.」——不转售 token，不另收一份钱。",
+          "七项核心卖点：用你自己的订阅；所有 agent 一个界面（线程中途换模型、让 Claude 把任务交给 Codex）；桌面/网页/手机三端一个服务端同样的线程，有 iOS 和 Android app；远程就绪（局域网、Tailscale 或 T3 Connect）；Git 内建（每个线程独立 worktree、看 diff、一键 commit/push/开 PR）；快（性能是特性，掉帧当 bug）；开放（MIT，可 fork 成自己的品牌）。",
+          "README 专门有一节「等等，你到底在卖什么？」回答：什么也不卖——做这个是因为想要最好的 agent 开发体验，受 Codex 桌面版、Conductor、Claude Desktop、Cursor Glass 启发但都不够好；想要性能、远程、真开源，而且万一走偏了，你也能拿源码 fork 出自己想要的工具。",
+          "安装方式覆盖桌面 app（macOS/Windows/Linux，可 scoop 等包管理器）、命令行（curl/irm 装 t3 命令，npx t3@latest 免安装试跑）、手机（App Store/Google Play，按远程访问文档连电脑）。前置是至少装好并登录一个 agent（如 claude auth login 或 codex login）。",
+          "截至 2026-12-11，约 96,190 星、16,373 fork、4,909 个开放 issue，2026-02-08 创建、最近推送 2026-12-11。TypeScript 编写，MIT 许可，pingdotgg 组织维护，juliusmarminge（6,635 次提交）主导。是个巨大 monorepo（apps/、packages/、native/、infra/、skills/、oxlint-plugin-t3code/ 等），工程化程度高。注意：商标策略明确——MIT 只授源码，不授 T3 Code 名称、wordmark、logo、图标，fork 必须换成自己的品牌并声明「非官方」，否则构成商标侵权。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "pingdotgg/t3code"],
+          ["形态", "编码 agent 统一控制界面（桌面 app + Web + 手机）"],
+          ["主语言 / 许可证", "TypeScript / MIT（源码）"],
+          ["Stars / Forks", "96,190 / 16,373"],
+          ["开放 issues", "4,909"],
+          ["创建 / 最近推送", "2026-02-08 / 2026-12-11"],
+          ["定位", "在你机器上跑 agent，一个快速界面，桌面起步手机批准"],
+          ["商业模式", "不倒卖 token，驱动你已订阅的 agent；开源免费"],
+          ["支持 agent", "Claude Code、Codex、OpenCode、Grok Build、Antigravity、Kiro、Pi、Muse Code、fx、任意 ACP agent"],
+          ["多端", "一个服务端，桌面/Web/iOS/Android 同步线程"],
+          ["远程", "局域网、Tailscale、T3 Connect"],
+          ["Git 集成", "每线程独立 worktree、看 diff、一键 commit/push/开 PR"],
+          ["性能理念", "性能是特性，掉帧算 bug"],
+          ["商标政策", "MIT 仅授源码；fork 必须换品牌并声明非官方（TRADEMARK.md）"],
+          ["官网", "t3.codes"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "pingdotgg 组织维护，juliusmarminge 提交量绝对主导；t3dotgg（Theo）为知名贡献者。数据依据缓存。",
+        "items": [
+          { "name": "juliusmarminge", "role": "6,635 次提交 / 主导", "note": "核心维护者。", "url": "https://github.com/juliusmarminge" },
+          { "name": "t3dotgg", "role": "1,333 次提交", "note": "知名贡献者（Theo）。", "url": "https://github.com/t3dotgg" },
+          { "name": "saphid", "role": "1,167 次提交", "note": "主要贡献者。", "url": "https://github.com/saphid" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "agent 统一界面", "desc": "Claude Code、Codex 等收进一个界面，线程中途换模型、跨 agent 交接任务。" },
+          { "title": "桌面起步手机批准", "desc": "桌边起线程，手机上批准下一步，远程异步协作。" },
+          { "title": "三端同步", "desc": "一个服务端，桌面/Web/iOS/Android 看到同样的线程。" },
+          { "title": "用自己的订阅", "desc": "不转售 token，驱动你已登录的 agent，不额外付费买额度。" },
+          { "title": "远程访问", "desc": "局域网、Tailscale、T3 Connect 三种方式连到跑 agent 的机器。" },
+          { "title": "Git 内建", "desc": "每线程独立 worktree，看 diff、一键 commit/push/开 PR。" },
+          { "title": "性能与开放", "desc": "掉帧算 bug；MIT 开源，可 fork 但需换品牌。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "装桌面 app 或命令行，至少登录一个 agent，然后就能在任意端开线程。",
+        "items": [
+          {
+            "title": "装客户端",
+            "desc": "桌面下载 macOS/Windows/Linux 版，或用包管理器；命令行装 t3 命令。",
+            "code": "# 命令行（macOS/Linux）\ncurl -fsSL https://t3.codes/install.sh | sh\n# Windows\nirm https://t3.codes/install.ps1 | iex\n# 免安装试跑：npx t3@latest"
+          },
+          {
+            "title": "登录一个 agent",
+            "desc": "T3 Code 需要一个已装好并登录的 agent。",
+            "code": "# 例如 Claude Code\nclaude auth login\n# 或 Codex CLI\ncodex login"
+          },
+          {
+            "title": "启动",
+            "desc": "运行 t3 启动服务端并打开 Web app。",
+            "code": "t3"
+          },
+          {
+            "title": "手机接入",
+            "desc": "装 App Store / Google Play 的 app，按远程访问文档连到电脑。",
+            "code": "# 手机 app → 按 Remote access 文档配置局域网/Tailscale/T3 Connect"
+          },
+          {
+            "title": "用起来",
+            "desc": "开线程、中途换模型、让 Claude 交任务给 Codex、看 diff 后一键提交开 PR。",
+            "code": "# 线程内切换模型；跨 agent 交接；Git worktree + diff + commit/push/PR"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "典型大型 TypeScript monorepo，按缓存目录树拆解；客户端、服务端、native、infra 分层清晰。",
+        "tree": [
+          "t3code/",
+          "├── apps/                    应用（桌面/Web/服务端）",
+          "├── packages/                共享包",
+          "├── native/                  原生端（iOS/Android）",
+          "├── infra/ docs/ evals/      基础设施、文档、评测",
+          "├── skills/                  agent 技能",
+          "├── oxlint-plugin-t3code/    自定义 lint 插件",
+          "├── scripts/ packaging/      脚本与打包",
+          "├── pnpm-workspace.yaml tsconfig.base.json  工作区与 TS 配置",
+          "├── t3.json                  项目配置",
+          "└── AGENTS.md CLAUDE.md TRADEMARK.md SECURITY.md  说明文档"
+        ],
+        "modules": [
+          ["apps/", "桌面、Web、服务端应用主体。"],
+          ["native/", "iOS/Android 原生客户端。"],
+          ["packages/", "跨端共享的核心逻辑与组件。"],
+          ["oxlint-plugin-t3code/", "项目自定义的静态检查插件，体现对工程质量的重视。"]
+        ],
+        "stack": ["TypeScript", "React", "Tauri/Electron（推断，待核）", "pnpm workspace", "ACP", "Git worktree", "Tailscale"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头两句定形态与价值：在你的机器上运行编码 agent、给一个快速界面；桌面起线程、手机批准下一步。紧接着列兼容性（Claude Code、Codex 到任意 ACP agent），把「只要装好登录就能驱动」的边界说清。",
+          "「What you get」七条是卖点全景，每条一句人话且带立场——「不转售 token」「性能是特性、掉帧算 bug」「MIT 开源、可 fork」。这几句把产品的价值观和差异化一次讲透。",
+          "安装分桌面 app、命令行、手机三块，每块给出具体命令（curl/irm、npx t3@latest、scoop extras bucket），并点出前置——至少要有一个装好并登录的 agent，给出 claude auth login / codex login 示例，把「Provider setup」「Install T3 Code」文档链接放到位。",
+          "「等等，你到底在卖什么？」这一节是 README 的人格所在：直接回答「什么也不卖」，说清受哪些产品启发、为什么都不够好、以及「走偏了你可以 fork」。 marketing 话术很少见地坦白。",
+          "License 与 Trademarks 两节是法律边界的重点：MIT 只授源码，不授 T3 Code 的名称、wordmark、logo、图标；fork/再分发必须换成自己的品牌、明确声明非官方，否则构成商标侵权、会被追究到底。这个「开源但保护品牌」的写法对想基于它做产品的人是关键信息。",
+          "来源边界：目录树里有 native/（iOS/Android）、infra/、oxlint-plugin-t3code/ 等，README 未逐一展开技术栈细节，本文技术栈中 Tauri/Electron 为推断并标注待核；README 的文档链接（安装、远程访问、权限模式、源码控制、MCP、FAQ）在缓存中无正文，未展开。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "不倒卖 token，驱动你已订阅的 agent，成本和信任关系清晰",
+          "agent 兼容性广，一个界面管所有，还能中途换模型、跨 agent 交接",
+          "桌面/Web/手机三端同步，桌面起线程手机批准，异步协作体验好",
+          "Git 内建：独立 worktree + diff + 一键 commit/push/PR",
+          "性能当特性做、MIT 开源，价值观与工程取向鲜明",
+          "96,190 星、推送活跃，社区势能强"
+        ],
+        "watch": [
+          "4,909 个开放 issue，高速扩张期，稳定性与 bug 需评估",
+          "依赖用户自己已有订阅的 agent，前置是装好并登录，不是开箱即用",
+          "monorepo 庞大，技术栈细节 README 未展开，二次开发需读架构文档",
+          "商标政策严格：fork 必须换品牌并声明非官方，蹭品牌有法律风险",
+          "远程访问涉及把本地 agent 暴露到手机，权限模式与安全配置要认真设",
+          "贡献门槛写明「review 能力有限、功能需先批准讨论」，外部 PR 不易合"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/pingdotgg/t3code"],
+          ["官网", "https://t3.codes"],
+          ["商标政策", "https://github.com/pingdotgg/t3code/blob/main/TRADEMARK.md"],
+          ["架构说明", "https://github.com/pingdotgg/t3code/blob/main/docs/architecture.md"]
+        ]
+      }
+    ]
+  }
+}

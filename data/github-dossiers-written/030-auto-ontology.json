@@ -1,0 +1,151 @@
+{
+  "NVIDIA/auto-ontology": {
+    "asOf": "2026-12-11",
+    "verdict": "NVIDIA 开源的 Python 框架：从现有数据（schema、元数据、查询历史）自动起草一份本体（ontology），把业务概念的含义、位置、关联、算法、来源、可信度沉淀成一张受治理的语义图谱，再通过 MCP/CLI/API 喂给任何 agent。第一个落地场景是 text-to-SQL。2 万星，Apache-2.0。关键立场：Auto 只负责初稿，专家的审定和认证不可替代。在 BIRD-Interact 和 BEAVER 上领先。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：在数据之上自动构建一层基于图的语义推理层，让 agent 查询更准、检索上下文更好、结果更可解释。",
+          "它要解决的是 agentic analytics 的可靠性问题——一个营收数字答得再快，算错了也一文不值。agent 要答准，需要知道每个业务概念是什么意思、存在哪、怎么关联、怎么算、从哪来、能不能信；本体（ontology）就是承载这些上下文的、共享且受治理的地图。Auto Ontology 从现有 schema、元数据、查询历史起草本体，跨系统对齐定义，再通过 MCP、CLI、API 提供给任何 agent harness。它补充而非替换你已有的语义模型，并用 Apache Ossie 保证可移植。",
+          "「Auto」的边界说得很清楚：只自动出初稿。schema 和元数据抓不到的业务逻辑——比如财务怎么确认收入、哪些客户算活跃——仍须专家编辑和认证。Auto Ontology 减少的是体力活，让专家把时间花在判断上。衡量它好坏的标准也务实：同一个 agent 加上本体比不加，答案准确率是否更高、工具调用和 token 是否更少。在公开基准 BIRD-Interact 和 BEAVER（交互式、含歧义输入、大型杂乱库上的 text-to-SQL）上领先。",
+          "工作流程两阶段。Generate：ingestion 服务读表/列/键/视图/查询历史，特征化值、找外键候选和桥表、写列描述和命名术语，跨表把同构 schema 聚成术语族、把外键连到所指术语，输出存进 Postgres（向量在 pgvector），可导入导出 Ossie YAML。Answer：推理模型在一个循环里一次选一个工具——retrieve 按语义和名字检索概念/列/计算，runsql 执行前先对照 catalog 校验表名列名，答案带 SQL 和步骤返回。",
+          "README 给了一个完整示例：问「2015 年 6 月宾州 USB food flash drive - sushi roll 的营收」，agent 把 revenue/product/state 解析成本体术语、沿关系找到所需 join、执行查询，返回 $588.80（来自 3 行发票）以及完整 SQL 和步骤。更有意思的是反例——问「广告支出回报率」，因 Wide World Importers 没有广告数据，agent 通过 checkanswerable 发现 coverage 0.5、没有术语覆盖 ad spend，就直说算不了，反问是否要改成营收或从别的数据源接。这种「知道自己不知道」是可靠性的关键。",
+          "归属 NVIDIA，主力贡献者 DinaLaptii（593 次提交）远超其他人，是一个研究驱动、工程完整的项目（Docker Compose、Helm、MCP、前端、评测仓库配套）。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "NVIDIA/auto-ontology（Apache-2.0）"],
+          ["形态", "自动构建语义图谱本体的 Python 框架"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "19,902 / 1,834"],
+          ["开放 issues", "346"],
+          ["创建 / 最近推送", "2026-04-27 / 2026-12-10"],
+          ["厂商", "NVIDIA"],
+          ["首个场景", "结构化数据分析（text-to-SQL）"],
+          ["核心基准", "BIRD-Interact · BEAVER（均领先）"],
+          ["对外接口", "MCP · CLI · API"],
+          ["可移植格式", "Apache Ossie YAML"],
+          ["存储", "Postgres + pgvector 向量"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "NVIDIA 团队项目，DinaLaptii 一人 593 次提交占绝对主力，yuvalshkolar/liavnave/liofnv/ftatiana-nv/tomer-levin-nv 等构成核心团队，有多位 -nv 后缀的 NVIDIA 账号。",
+        "items": [
+          { "name": "DinaLaptii", "role": "主力 · 593 次提交", "note": "核心开发者，贡献量遥遥领先。", "url": "https://github.com/DinaLaptii" },
+          { "name": "yuvalshkolar", "role": "243 次提交", "note": "", "url": "https://github.com/yuvalshkolar" },
+          { "name": "liavnave", "role": "238 次提交", "note": "", "url": "https://github.com/liavnave" },
+          { "name": "liofnv", "role": "233 次提交", "note": "", "url": "https://github.com/liofnv" },
+          { "name": "ftatiana-nv", "role": "180 次提交", "note": "NVIDIA 账号。", "url": "https://github.com/ftatiana-nv" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "自动起草本体", "desc": "从 schema、元数据、查询历史生成企业本体初稿，专家再细化认证。" },
+          { "title": "对齐定义", "desc": "连接已有本体和语义模型，跨系统调和冲突定义，构建 AI-ready 知识图谱。" },
+          { "title": "给 agent 落地业务含义", "desc": "为指标、实体、关系提供可信语义，答案带回 SQL 和步骤，可核对。" },
+          { "title": "先验证再认证", "desc": "用真实问题测草稿，对照 catalog 校验生成查询，专家认证后才生效。" },
+          { "title": "通用接入", "desc": "通过 MCP、CLI、API 把语义上下文提供给任何 agent harness。" },
+          { "title": "越用越好", "desc": "把认证后的修正和使用情况回灌本体，共享上下文随使用演进。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "用 Docker Compose 跑在微软示例库 Wide World Importers 上最快。需要 Docker Compose v2、uv、以及 build.nvidia.com 的 NVIDIA API key。所有服务默认暴露到本机，务必在可信机器上跑并替换默认密码。",
+        "items": [
+          {
+            "title": "克隆并配 .env", "desc": "克隆仓库、复制 .env.example，填入 API key 和各项密码。",
+            "code": "git clone https://github.com/NVIDIA/auto-ontology.git && cd auto-ontology\ncp .env.example .env"
+          },
+          {
+            "title": "起 Postgres 并灌样本库", "desc": "启动 postgres，用配套的 auto-ontology-eval 种子脚本灌 Wide World Importers。",
+            "code": "docker compose up -d --wait postgres\ngit clone https://github.com/NVIDIA/auto-ontology-eval.git ../auto-ontology-eval"
+          },
+          {
+            "title": "起完整栈并开启语义编译", "desc": "启动其余服务，打开 localhost:3000 登录，在 Settings → Semantic Compilation 打开开关。",
+            "code": "# 打开 http://localhost:3000\n# Settings → Semantic Compilation → 开启"
+          },
+          {
+            "title": "提问并核对", "desc": "用业务语言提问，答案带回 SQL 和步骤；也可通过 MCP 问不可答的问题测边界。",
+            "code": "# 通过 MCP: checkanswerable / askquestion\n# 答案带 SQL + Steps 可核对"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "全栈项目：Python 后端 + ingestion 服务 + 前端 + MCP 服务 + Helm 部署 + alembic 迁移，vendor/ 带 Ossie 相关依赖，配套独立的 auto-ontology-eval 评测仓库。",
+        "tree": [
+          "auto-ontology/",
+          "├── auto_ontology/        核心库（本体生成、推理、检索）",
+          "├── alembic/ / alembic.ini  数据库迁移",
+          "├── frontend/             Web UI（语义图谱浏览、Chat、认证）",
+          "├── mcp/                  MCP 服务（对外给 agent）",
+          "├── skills/               配套 skill（含 setup/troubleshooting）",
+          "├── helm/ / docker-compose*.yml  部署配置",
+          "├── dev_tools/ / docs/    开发工具与文档",
+          "├── vendor/               第三方（Apache Ossie 等）",
+          "├── DEPLOYMENT.md / CONTAINER_THIRD_PARTY_NOTICES.md",
+          "└── pyproject.toml / uv.lock / LICENSE / OPEN_SOURCE_NOTICE"
+        ],
+        "modules": [
+          ["auto_ontology/", "核心：ingestion 起草本体、语义编译、retrieve/runsql 推理循环。"],
+          ["mcp/", "把本体上下文和 checkanswerable/askquestion 等能力暴露给 agent。"],
+          ["frontend/", "浏览语义图谱、在 Chat 里测草稿、编辑并认证术语。"],
+          ["alembic/", "Postgres 表结构迁移，本体与向量存这里。"],
+          ["vendor/", "Apache Ossie 等，保证本体可移植。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "PostgreSQL + pgvector", "MCP", "Apache Ossie", "Docker/Helm"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 从问题意识切入：agent 能检索文档、查数据库，但可靠性才是 agentic analytics 的门槛——营收答得再快，算错就白搭。然后定义本体承载的六类上下文：含义、位置、关联、算法、来源、可信度。",
+          "产品介绍段给出定位：开源库，从现有上下文起草本体、跨系统调和定义、通过 MCP/CLI/API 服务任何 agent；补充已有语义模型，用 Apache Ossie 保证可移植；text-to-SQL 是首个场景。紧接着一段非常重要的话解释「Auto」的边界——只做初稿，专家编辑和认证不可替代，尤其 schema 抓不到的业务逻辑（收入确认、活跃客户定义）。这种诚实划界反而增加可信度。",
+          "README 用一串动词组织价值：Discover（生成企业本体）、Ground（给 agent 可信业务含义）、Validate（用真实问题测草稿）、Expose（MCP/CLI/API 提供）、Learn（认证修正回灌）。并列出适用场景：问题多样开放有歧义、数据分散且定义冲突、含义需跨团队治理复用、模型上下文装不下全部文档、用户用业务术语提问需要路由。还明确给出不适用边界——单一建模源加固定问题集，直接写 SQL 就够。",
+          "Quickstart 走得很细：起 Postgres、灌样本库、起栈、开语义编译、提问、测不可答问题，每步都有命令和预期输出。特别是不可答示例——问广告支出回报率，agent 用 checkanswerable 判断 coverage 0.5、无术语覆盖，直说算不了并反问是否改查营收或接别的数据源——把「可靠性」从口号变成了可观察的行为。「How it works」分 Generate 和 Answer 两阶段，用六个问题配六个元素讲清本体结构，配一张 Wide World Importers 编译出 31 个术语的示例。整体是一份把学术严谨和工程实操结合得很好的 README。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "正面处理 agentic analytics 的可靠性痛点，方向明确",
+          "Auto 只做初稿、专家认证的诚实定位，落地路径现实",
+          "答案带回 SQL 和步骤，可核对；不可答时能直说不知道",
+          "MCP/CLI/API 全接入，Apache Ossie 保证本体可移植",
+          "BIRD-Interact/BEAVER 基准领先，研究背书扎实"
+        ],
+        "watch": [
+          "需要 NVIDIA API key 和完整 Docker 栈，试用成本不低",
+          "本体质量仍依赖专家认证，Auto 不是全自动银弹",
+          "首个场景是 text-to-SQL，非结构化数据等能力还在扩展中",
+          "组件多（Postgres/pgvector/ingestion/前端/MCP/Helm），运维复杂",
+          "较新项目（2026-04），2 万星但 346 issues，演进快"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/NVIDIA/auto-ontology"],
+          ["README", "https://github.com/NVIDIA/auto-ontology/blob/main/README.md"],
+          ["部署指南", "https://github.com/NVIDIA/auto-ontology/blob/main/DEPLOYMENT.md"],
+          ["评测仓库", "https://github.com/NVIDIA/auto-ontology-eval"],
+          ["文档", "https://github.com/NVIDIA/auto-ontology/tree/main/docs"],
+          ["贡献者", "https://github.com/NVIDIA/auto-ontology/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

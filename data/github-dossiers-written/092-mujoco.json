@@ -1,0 +1,186 @@
+{
+  "google-deepmind/mujoco": {
+    "asOf": "2026-12-11",
+    "verdict": "MuJoCo（Multi-Joint dynamics with Contact）是 Google DeepMind 维护的通用物理引擎，专门为「关节结构与环境交互」的快速精确仿真而生，是机器人、生物力学、图形动画、强化学习领域的仿真基石。18,908 星、Apache-2.0、C++。它的核心是 C API + 预分配数据结构的极致性能运行时，配 XML 编译器、原生桌面/浏览器可视化，以及 Python 绑定和 Unity 插件。很多机器人 RL 框架（MuJoCo Playground、reaf-sim、dmcontrol）都建立在它之上。注意 README 明说：这不是 Google 官方支持的产品。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个面向研究与开发的通用物理引擎，全名 Multi-Joint dynamics with Contact，擅长快速而精确地仿真关节结构与其环境的交互。README 明确列出应用领域：机器人、生物力学、图形与动画、机器学习，以及其它需要快速精确仿真的场景。",
+          "维护方是 Google DeepMind，许可证 Apache-2.0，代码以 C++ 为主，但对外暴露的是 C API。它面向研究者和开发者，运行时模块为性能做了极致调优：操作的是由内置 XML 编译器预先分配好的底层数据结构。",
+          " MuJoCo 不只是一个计算内核。库本身自带交互式可视化（原生桌面窗口 + 浏览器），还暴露大量计算物理量级的工具函数，并提供 Python 绑定和 Unity 游戏引擎插件。",
+          "它早已是机器人/ML 生态的骨干：MuJoCo Playground（GPU 加速 RL 训练、遥操作、系统辨识、sim-to-real）、reaf-sim（PyTorch 环境编写库）、MuJoCo XLA（MJX，JAX 工作流）、dmcontrol 都围绕它构建。",
+          "论文可追溯到 2012 年 IROS 的 Todorov、Erez、Tassa 的经典论文；Google 2019 年收购 MuJoCo 后于 2021 年开源并交给 DeepMind 维护。",
+          "截至 2026-12-11，仓库 18,908 stars、2,284 forks、475 issues，创建于 2021-08-27，最近推送 2026-12-11。贡献榜 yuvaltassa 1,843（Yuval Tassa，原作者之一/核心维护）、quagla 860、haroonq 599 领先。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "google-deepmind/mujoco"],
+          ["形态", "通用物理仿真引擎"],
+          ["主语言 / 许可证", "C++ / Apache-2.0"],
+          ["Stars / Forks", "18,908 / 2,284"],
+          ["开放 issues", "475"],
+          ["创建 / 最近推送", "2021-08-27 / 2026-12-11"],
+          ["维护方", "Google DeepMind"],
+          ["核心 API", "C API，运行时针对性能调优"],
+          ["模型描述", "MJCF（XML），内置 XML 编译器预分配数据结构"],
+          ["可视化", "原生桌面窗口 + 浏览器（MuJoCo Studio / simulate）"],
+          ["绑定", "Python（≥3.11）、JavaScript/WASM、C#/Unity；第三方 MATLAB/Swift/Java/Julia/Rust"],
+          ["GPU 路线", "MuJoCo XLA（MJX，JAX）、MuJoCo Warp"],
+          ["发版节奏", "每月第一周发版，3.5.0 起用修改版语义化版本"],
+          ["文档", "mujoco.readthedocs.io"],
+          ["免责声明", "Not an officially supported Google product"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "DeepMind 官方维护，核心贡献者与原作者高度重合（Yuval Tassa 是 MuJoCo 原始论文作者之一并长期主导），copybara-github bot 的高提交量反映 Google 内部代码镜像同步机制。",
+        "items": [
+          { "name": "google-deepmind", "role": "官方组织", "note": "MuJoCo 开源后的维护方。", "url": "https://github.com/google-deepmind" },
+          { "name": "yuvaltassa", "role": "1,843 次提交", "note": "MuJoCo 原始论文作者之一、核心维护者，主导引擎演进。", "url": "https://github.com/yuvaltassa" },
+          { "name": "quagla", "role": "860 次提交", "note": "核心贡献者。", "url": "https://github.com/quagla" },
+          { "name": "haroonq", "role": "599 次提交", "note": "核心贡献者。", "url": "https://github.com/haroonq" },
+          { "name": "copybara-github", "role": "383 次提交", "note": "Google 内部代码同步 bot（Copybara），反映内部开发镜像到公开仓库。", "url": "https://github.com/google-deepmind" },
+          { "name": "kbayes", "role": "364 次提交", "note": "活跃贡献者。", "url": "https://github.com/kbayes" },
+          { "name": "thowell", "role": "322 次提交", "note": "活跃贡献者。", "url": "https://github.com/thowell" },
+          { "name": "saran-t", "role": "304 次提交", "note": "活跃贡献者。", "url": "https://github.com/saran-t" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "机器人仿真", "desc": "仿真关节机器人在环境中的运动与接触，支持 sim-to-real 迁移。" },
+          { "title": "强化学习训练", "desc": "配合 MuJoCo Playground / MJX 做 GPU 加速 RL 与策略部署。" },
+          { "title": "生物力学研究", "desc": "快速精确仿真肌肉骨骼等关节结构。" },
+          { "title": "图形与动画", "desc": "物理驱动的动画与交互可视化。" },
+          { "title": "浏览器零安装体验", "desc": "mujoco.org 在线试用，live.mujoco.org 用 WASM 版 Studio 拖放自己的模型。" },
+          { "title": "Python 科研工作流", "desc": "Colab 上的入门/模型编辑/rollout/LQR/最小二乘教程 notebook。" },
+          { "title": "多语言接入", "desc": "Python、JS/WASM、C#/Unity 官方绑定，第三方覆盖 MATLAB/Swift/Java/Julia/Rust。" },
+          { "title": "模型转换", "desc": "MyoConverter（OpenSim）、gz-mujoco（SDFormat↔MJCF）、obj2mjcf、Onshape to Robot 等转换工具。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最省事是下载预编译二进制（官方推荐），或用 pip 装 Python 绑定；想零安装就先去浏览器版体验，再决定要不要本地部署。",
+        "items": [
+          {
+            "title": "浏览器先体验",
+            "desc": "访问 mujoco.org 桌面/移动端直接玩；live.mujoco.org 可拖放自己的模型（WASM，比原生慢）。",
+            "code": "# https://mujoco.org 和 https://live.mujoco.org"
+          },
+          {
+            "title": "下载预编译版本（推荐）",
+            "desc": "GitHub Releases 提供 Linux(x86-64/AArch64)、Windows(x86-64)、macOS(arm64) 预编译包。",
+            "code": "# https://github.com/google-deepmind/mujoco/releases"
+          },
+          {
+            "title": "装 Python 绑定",
+            "desc": "原生 Python 绑定自带 MuJoCo 副本，Python ≥3.11，PyPI 安装。",
+            "code": "pip install mujoco"
+          },
+          {
+            "title": "跑本地 viewer",
+            "desc": "按 Getting Started 指南解压预编译包，运行 MuJoCo Studio 或经典 simulate viewer。",
+            "code": "# 文档：https://mujoco.readthedocs.io/en/latest/programming#getting-started"
+          },
+          {
+            "title": "源码构建",
+            "desc": "需自定义时按 build from source 文档构建；注意 main 分支 tip 可能不稳定。",
+            "code": "git clone https://github.com/google-deepmind/mujoco.git\n# 构建见 https://mujoco.readthedocs.io/en/latest/programming#building-from-source"
+          },
+          {
+            "title": "训练机器人策略",
+            "desc": " PyTorch 路线看 Playground / reaf-sim；JAX 路线看 MJX 及 Playground rss2025 目录。",
+            "code": "# MuJoCo Playground、reaf-sim、MuJoCo XLA (MJX)"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库把 C/C++ 核心、XML 模型、仿真界面、Python/JAX/WASM/Unity 绑定、插件与文档测试分目录组织，是成熟引擎的典型布局。",
+        "tree": [
+          "mujoco/",
+          "├── src/                    引擎核心：动力学、接触、约束、XML 编译、渲染",
+          "├── include/                C API 公共头文件",
+          "├── simulate/               经典 simulate viewer",
+          "├── studio/                 MuJoCo Studio 桌面应用",
+          "├── mjx/                    MuJoCo XLA：JAX 可微分/GPU 版本",
+          "├── plugin/                 插件系统",
+          "├── python/                 Python 绑定",
+          "├── wasm/                   WebAssembly 支持",
+          "├── unity/                  Unity 插件",
+          "├── model/                  示例/测试 MJCF 模型",
+          "├── dist/ cmake/            构建与发行配置",
+          "├── doc/                    文档（CC BY 4.0）",
+          "├── test/ sample/           测试与样例",
+          "├── BUILD.bazel MODULE.bazel Bazel 构建",
+          "├── CONTRIBUTING.md STYLEGUIDE.md VERSIONING.md  贡献/风格/版本规范",
+          "└── README.md / LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["src/", "物理仿真核心：多关节动力学、接触求解、约束、MJCF 编译器、渲染。"],
+          ["include/", "C API 头文件，是所有语言绑定的基础。"],
+          ["simulate/ 与 studio/", "两种可视化入口：经典 viewer 与新式 Studio，支持桌面与浏览器。"],
+          ["mjx/", "MuJoCo XLA，JAX 实现，支持 GPU 加速与可微分仿真，服务 RL 研究。"],
+          ["python/", "官方 Python 绑定，随发行版打包，pip 即装。"],
+          ["wasm/ unity/ plugin/", "浏览器、Unity 与插件生态接入点。"],
+          ["model/", "MJCF 示例模型，是学习模型格式与做测试的关键素材。"],
+          ["doc/", "完整文档站源码，文档内容以 CC BY 4.0 授权，与代码 Apache-2.0 分开。"]
+        ],
+        "stack": ["C/C++", "C API", "MJCF/XML", "Python", "JAX (MJX)", "WebAssembly", "Unity/C#", "Bazel/CMake", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头给出定义与维护方（This repository is maintained by Google DeepMind），紧接着一段技术定位：C API、面向研究者、运行时为性能调优、操作由内置 XML 编译器预分配的数据结构、自带原生与浏览器可视化、提供大量物理量计算工具函数，并有 Python 绑定和 Unity 插件。这段几乎是引擎的「技术摘要」。",
+          "Getting Started 给了四条由浅入深的路径：浏览器零安装体验、本地跑 viewer、Colab 上的 IPython notebook 教程（入门/模型编辑/rollout/LQR/最小二乘）、以及训练部署机器人策略（Playground/MJX）。这种分层引导对新旧用户都友好。",
+          "Installation 明确推荐预编译二进制（列出发版支持的平台），源码构建单独说明并警告 main tip 不稳定，Python 绑定走 PyPI 且 Linux wheel 目标 manylinux2014。Versioning 段说明每月第一周发版、3.5.0 起改版语义化版本。",
+          "Related software 段是生态价值的高密度体现：分 Robotics and RL、Bindings（first-party/third-party）、Converters 三类列出周边项目，等于给读者一张 MuJoCo 生态地图。",
+          "Citation 段给出 2012 IROS 论文的标准 BibTeX，鼓励学术引用。License and Disclaimer 段把授权分得极细：代码 Apache-2.0、文档/图片/视频 CC BY 4.0、Box 碰撞代码另有版权、并声明「不是 Google 官方支持产品」。",
+          "整体看，这是一份「研究基础设施型」README：不煽情、不堆 star，用技术定位、分层上手路径、生态清单和严谨的授权声明建立专业可信度。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "机器人/RL 仿真的行业基石之一，生态庞大、论文可引用",
+          "运行时性能极致，XML 编译器预分配数据结构减少开销",
+          "跨平台（Linux/Windows/macOS）+ 浏览器 + 多语言绑定，接入灵活",
+          "原生可视化与 Colab 教程齐全，上手路径分层清晰",
+          "MJX/Warp 提供 GPU 加速与可微分仿真，紧跟 RL 前沿",
+          "Apache-2.0 授权清晰，每月稳定发版"
+        ],
+        "watch": [
+          "README 声明非 Google 官方支持产品，商业使用需自行评估保障",
+          "C API + 预分配数据模型虽快，但初学 MJCF/底层结构有学习曲线",
+          "macOS 预编译仅 arm64，Intel Mac 用户需走源码或其它路径",
+          "main 分支 tip 可能不稳定，生产应使用发布版并锁版本",
+          "475 issues 反映平台/模型/绑定兼容问题面广，排障要查文档与 issue",
+          "WASM 版比原生慢，浏览器体验不能代表真实性能"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/google-deepmind/mujoco"],
+          ["README", "https://github.com/google-deepmind/mujoco/blob/main/README.md"],
+          ["官方文档", "https://mujoco.readthedocs.io"],
+          ["官网（在线体验）", "https://mujoco.org"],
+          ["Releases", "https://github.com/google-deepmind/mujoco/releases"],
+          ["MuJoCo Playground", "https://github.com/google-deepmind/mujoco_playground"]
+        ]
+      }
+    ]
+  }
+}

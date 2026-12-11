@@ -1,0 +1,150 @@
+{
+  "anthropics/claude-code": {
+    "asOf": "2026-12-11",
+    "verdict": "Anthropic 官方的 agentic 编码工具——住在终端里，理解你的代码库，用自然语言就能执行例行任务、解释复杂代码、处理 git 工作流；也能在 IDE 里用或在 GitHub 上 @claude。15.9 万星，是 Claude 生态最核心的产品仓库。注意：源码本身没有开源协议（源码不公开），这个仓库主要是 Issue 跟踪、插件入口和文档。NPM 全局安装已标记为 Deprecated，官方改推 curl/brew/winget 安装脚本。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个 agentic 编码工具，活在你的终端里，理解你的代码库，通过自然语言命令帮你更快地写代码——执行例行任务、解释复杂代码、处理 git 工作流。可以在终端、IDE 里用，也能在 GitHub 上 @claude。",
+          "先说清楚这个仓库的性质：它是 Anthropic 官方仓库，15.9 万星、2.5 万 fork，1.3 万 issues，但这个仓库本身没有开源许可证（no-license），Claude Code 的产品二进制并不开源——仓库主要是作为官方支持渠道、Issue 跟踪、插件入口和文档存在。别误以为你能从这里编译出 Claude Code。",
+          "README 极简：定位一句话，然后给安装方式。Mac/Linux 推荐 curl -fsSL https://claude.ai/install.sh | bash 或 Homebrew（brew install --cask claude-code）；Windows 推荐 irm https://claude.ai/install.ps1 | iex 或 winget install Anthropic.ClaudeCode。一个细节很重要：NPM 全局安装（npm install -g @anthropic-ai/claude-code）已被标记为 Deprecated——官方引导用户改用安装脚本。装完进项目目录运行 claude 即可。",
+          "插件方面，Anthropic 的官方插件在独立的 claude-plugins-official 仓库开发，plugins/ 目录有更多说明。报 bug 可以直接在产品里用 /bug 命令，或提 GitHub issue；还有 Claude Developers Discord 社区可以交流。",
+          "数据政策是 README 里篇幅最长的部分：使用 Claude Code 时，Anthropic 会收集反馈，包括使用数据（如代码接受/拒绝）、相关对话数据、以及通过 /bug 提交的用户反馈。他们声明有若干隐私保障——敏感信息有限保留期、限制访问用户会话数据、明确禁止把反馈用于模型训练，完整条款见商业服务条款与隐私政策。对隐私敏感的用户，这段值得认真读。",
+          "提交记录里 actions-user（800 次）、poteat（115）、bcherny（71）等为主，但因为是产品仓库，提交多为文档、插件与自动化更新，而非核心引擎。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "anthropics/claude-code（无开源许可证，产品二进制闭源）"],
+          ["形态", "agentic 编码工具（终端/IDE/GitHub）"],
+          ["主语言 / 协议", "TypeScript（仓库脚本/插件）/ 无许可证"],
+          ["Stars / Forks", "158,923 / 25,285"],
+          ["开放 issues", "13,352"],
+          ["创建 / 最近推送", "2025-02-22 / 2026-12-11"],
+          ["组织 / 文档", "Anthropic / code.claude.com/docs/en/overview"],
+          ["安装（Mac/Linux）", "curl claude.ai/install.sh · Homebrew cask"],
+          ["安装（Windows）", "install.ps1 · winget install Anthropic.ClaudeCode"],
+          ["NPM 安装", "已标记 Deprecated"],
+          ["插件", "官方插件在 claude-plugins-official 仓库"],
+          ["数据", "收集使用数据/对话/反馈；声明不用于模型训练"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Anthropic 官方团队维护。仓库提交以自动化账号和 Anthropic 员工为主，主要更新文档、插件与配置——核心产品引擎不在公开仓库里。",
+        "items": [
+          { "name": "anthropics", "role": "官方组织", "note": "Anthropic 公司，Claude 系列模型与 Claude Code 的开发方。", "url": "https://github.com/anthropics" },
+          { "name": "actions-user", "role": "800 次提交", "note": "GitHub Actions 自动化账号（非人工）。", "url": "https://github.com/actions-user" },
+          { "name": "poteat", "role": "115 次提交", "note": "Anthropic 团队贡献者。", "url": "https://github.com/poteat" },
+          { "name": "bcherny", "role": "71 次提交", "note": "Anthropic 团队贡献者。", "url": "https://github.com/bcherny" },
+          { "name": "ant-kurt", "role": "33 次提交", "note": "Anthropic 员工（ant- 前缀）。", "url": "https://github.com/ant-kurt" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "终端编码 agent", "desc": "自然语言驱动，执行例行任务、解释复杂代码、处理 git 工作流，理解整个代码库。" },
+          { "title": "多场景接入", "desc": "终端、IDE 插件、GitHub @claude 三种用法。" },
+          { "title": "插件生态", "desc": "通过官方插件市场扩展能力，官方插件在 claude-plugins-official 仓库。" },
+          { "title": "内置反馈通道", "desc": "/bug 命令直接在产品内报错，也可以提 GitHub issue 或去 Discord 社区交流。" },
+          { "title": "跨平台安装", "desc": "Mac/Linux/Windows 都有官方安装脚本与包管理器路径，NPM 方式已弃用。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "按平台选安装方式，装完进项目目录运行 claude。优先用官方安装脚本，别再用已弃用的 NPM 方式。",
+        "items": [
+          {
+            "title": "Mac / Linux（推荐）", "desc": "curl 安装脚本，或 Homebrew cask。",
+            "code": "curl -fsSL https://claude.ai/install.sh | bash\nbrew install --cask claude-code"
+          },
+          {
+            "title": "Windows（推荐）", "desc": "PowerShell 安装脚本或 winget。",
+            "code": "irm https://claude.ai/install.ps1 | iex\nwinget install Anthropic.ClaudeCode"
+          },
+          {
+            "title": "启动", "desc": "进入项目目录运行 claude，开始用自然语言下任务。",
+            "code": "cd your-project && claude"
+          },
+          {
+            "title": "报错与插件", "desc": "产品内 /bug 直接反馈，或用 /plugin 管理插件。",
+            "code": "# /bug 报 bug\n# /plugin 浏览与安装插件"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "注意：Claude Code 产品源码不在这个仓库里（no-license）。仓库只包含插件、脚本、示例与文档类内容。",
+        "tree": [
+          "claude-code/",
+          "├── .claude-plugin/     Claude Code 插件相关配置",
+          "├── plugins/            示例/内置插件",
+          "├── .claude/            Claude 项目配置",
+          "├── scripts/ / Script/  辅助脚本",
+          "├── examples/           示例",
+          "├── mods/               修改/补丁相关",
+          "├── .devcontainer/ / .vscode/  开发环境配置",
+          "├── .github/            Issue 模板与工作流",
+          "├── CHANGELOG.md / feed.xml  更新日志与订阅源",
+          "├── README.md / CLAUDE.md / SECURITY.md / LICENSE.md",
+          "└── demo.gif            演示动图"
+        ],
+        "modules": [
+          ["plugins/ + .claude-plugin/", "插件入口与清单——这是本仓库对产品最实质的代码贡献。"],
+          ["scripts/", "安装/辅助脚本，非产品核心引擎。"],
+          ["examples/ + mods/", "示例与使用 modification，供社区参考。"],
+          ["文档类文件", "README、CLAUDE.md、SECURITY.md、CHANGELOG.md——产品说明与安全/更新信息。"]
+        ],
+        "stack": ["TypeScript（周边）", "无开源许可证（核心闭源）", "Claude Code Plugin", "MCP", "GitHub Issue 跟踪"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 短得不能再短——一段定位、一个 Get started、一个 Plugins 说明、一个 Reporting Bugs、一个 Discord、最后是数据政策。这种极简是因为产品文档都在官网 code.claude.com/docs，仓库 README 只做入口。",
+          "定位句把能力说全：agentic 编码工具、活在终端、理解代码库、自然语言执行例行任务/解释代码/处理 git，并点出终端/IDE/GitHub @claude 三种用法。Get started 按平台给安装命令，并明确 NPM 方式已弃用——这是个重要的时代变化信号。",
+          "Data collection 段是篇幅最重的：明确使用 Claude Code 会收集反馈（使用数据、对话、/bug 反馈），同时声明隐私保障（敏感信息有限保留、限制会话访问、不用于模型训练）。README 把这段放进主文档而不是藏在政策链接里，说明 Anthropic 意识到用户对编码 agent 数据流向的敏感度。",
+          "整体而言，这个 README 的价值在于「权威入口」：确认官方安装方式、插件归属、反馈渠道和数据边界。想深入了解功能，还是要去官方文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Anthropic 官方产品，与 Claude 模型深度整合，agentic 编码能力强",
+          "终端 + IDE + GitHub 多入口，插件生态丰富",
+          "安装方式清晰，跨平台覆盖完整，官方持续高频更新",
+          "README 主动披露数据收集政策与隐私保障，边界相对透明",
+          "15.9 万星，社区活跃，问题与经验容易搜到"
+        ],
+        "watch": [
+          "核心产品源码不开源（no-license），这个仓库看不到引擎实现",
+          "issues 1.3 万条，反映用户量巨大同时问题反馈量也很高",
+          "会收集使用数据与对话，隐私敏感用户需读透数据政策",
+          "NPM 安装已弃用，老教程可能过时，要跟官方文档走",
+          "闭源商业产品，版本与功能受厂商策略影响"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/anthropics/claude-code"],
+          ["官方文档", "https://code.claude.com/docs/en/overview"],
+          ["README", "https://github.com/anthropics/claude-code/blob/main/README.md"],
+          ["官方插件仓库", "https://github.com/anthropics/claude-plugins-official"],
+          ["安装文档", "https://code.claude.com/docs/en/setup"],
+          ["Issues", "https://github.com/anthropics/claude-code/issues"]
+        ]
+      }
+    ]
+  }
+}

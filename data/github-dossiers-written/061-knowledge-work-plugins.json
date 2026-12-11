@@ -1,0 +1,157 @@
+{
+  "anthropics/knowledge-work-plugins": {
+    "asOf": "2026-12-11",
+    "verdict": "Anthropic 官方开源的知识工作插件库——把 Claude 变成你岗位、团队、公司的专家。3.8 万星，Apache-2.0，Python。为 Claude Cowork 打造，同时兼容 Claude Code。一次开源 11 个插件，覆盖销售、数据、财务、产品管理、设计、法律、HR、市场、客服、生物研究、企业搜索、小企业等职能。每个插件打包了针对某个岗位的 skills、连接器、slash 命令和子 agent，全 file-based（markdown + JSON，无代码无 build）。官方定位很诚实：这些是通用起点，真正的威力来自你按自己公司的工具/术语/流程去定制。注意：本仓库 PR 不再积极维护，要发布自己的插件去 claude.ai/directory/manage。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：把 Claude 变成你岗位、团队和公司专家的插件库——为 Claude Cowork 构建，也兼容 Claude Code。3.8 万星，Apache-2.0。",
+          "README 先讲 Why Plugins：Cowork 让你设目标、Claude 交付完成的专业工作；插件让你更进一步——告诉 Claude 你喜欢怎么做工作、该拉哪些工具和数据、怎么处理关键工作流、暴露哪些 slash 命令，从而让团队得到更好更一致的结果。每个插件为某个岗位打包 skills、连接器、slash 命令和子 agent，开箱给 Claude 在该角色的强力起点；真正的威力来自按你公司定制（你的工具、术语、流程），让 Claude 像为你的团队造的。",
+          "Plugin Marketplace 段说明一次开源 11 个「built and inspired by our own work」的插件（Anthropic 自己工作里用/受启发的），可以直接从 Cowork 装，也可以在 GitHub 浏览全套，或自己造。仓库目录按职能铺开：bio-research、customer-support、data、design、engineering、enterprise-search、finance、human-resources、legal、marketing、operations、pdf-viewer、product-management、productivity、sales、small-business，外加 cowork-plugin-management（造插件的插件）和 partner-built。",
+          "安装：Claude Code 里先 claude plugin marketplace add anthropics/knowledge-work-plugins，再 claude plugin install sales@knowledge-work-plugins。装好自动激活——skill 在相关时触发，slash 命令在会话里可用（如 /sales:call-prep、/data:write-query）。",
+          "How Plugins Work 给了标准结构：plugin.json（manifest）、.mcp.json（工具连接）、commands/（你显式调用的 slash 命令）、skills/（Claude 自动汲取的领域知识）。三者分工——skills 编码领域专长/最佳实践/步骤化工作流，Claude 相关时自动用；commands 是你显式触发的动作（/finance:reconciliation、/product-management:write-spec）；connectors 通过 MCP server 把 Claude 接到角色依赖的外部工具（CRM、项目跟踪、数据仓库、设计工具）。所有组件 file-based，无代码、无基础设施、无 build 步骤。",
+          "Making Them Yours 是重点：这些是通用起点，按公司实际定制才真正有用——换连接器（改 .mcp.json 指向你的工具栈）、加公司语境（术语、组织架构、流程放进 skill 文件）、调工作流（改 skill 指令贴合团队实际而非教科书）、造新插件（用 cowork-plugin-management 或照结构来）。团队共建共享插件后，Claude 会变成跨职能专家，你定义的语境会被烘进每次相关交互，让领导和管理者少花时间强制流程、多花时间改进流程。",
+          "贡献政策要注意：本仓库 PR 不积极维护，发布自己的插件去 claude.ai/directory/manage。提交主力是 github-actions[bot]（816）、jordanecker-ant（164）、bryan-k-thompson（58）等 Anthropic 团队账号。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "anthropics/knowledge-work-plugins（Apache-2.0）"],
+          ["形态", "知识工作插件库（skills + 连接器 + 命令 + 子 agent）"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "37,862 / 4,233"],
+          ["开放 issues", "199"],
+          ["创建 / 最近推送", "2026-01-23 / 2026-12-10"],
+          ["组织", "Anthropic"],
+          ["开源插件数", "11（built and inspired by our own work）"],
+          ["覆盖职能", "销售/数据/财务/产品/设计/法律/HR/市场/客服/生物研究/企业搜索等 17 目录"],
+          ["适配", "Claude Cowork 主打，兼容 Claude Code"],
+          ["组件", "plugin.json · .mcp.json · commands/ · skills/"],
+          ["贡献", "PR 不积极维护；发布去 claude.ai/directory/manage"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Anthropic 官方团队维护，github-actions[bot] 承担大量自动化提交，jordanecker-ant、bryan-k-thompson 等（多为 Anthropic 员工）是主要人工贡献者。",
+        "items": [
+          { "name": "anthropics", "role": "官方组织", "note": "Anthropic 公司，知识工作插件发布方。", "url": "https://github.com/anthropics" },
+          { "name": "github-actions[bot]", "role": "816 次提交", "note": "自动化机器人。", "url": "https://github.com/github-actions" },
+          { "name": "jordanecker-ant", "role": "164 次提交", "note": "Anthropic 员工。", "url": "https://github.com/jordanecker-ant" },
+          { "name": "bryan-k-thompson", "role": "58 次提交", "note": "Anthropic 员工。", "url": "https://github.com/bryan-k-thompson" },
+          { "name": "mattpic-ant", "role": "23 次提交", "note": "Anthropic 员工。", "url": "https://github.com/mattpic-ant" },
+          { "name": "tobinsouth", "role": "20 次提交", "note": "", "url": "https://github.com/tobinsouth" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "岗位专家化", "desc": "每个插件打包某岗位的 skill/连接器/命令/子 agent，让 Claude 在你那个角色上更专业。" },
+          { "title": "11 个通用插件", "desc": "销售、数据、财务、产品、设计、法律、HR、市场、客服、生物研究、企业搜索等，直接装。" },
+          { "title": "Slash 命令", "desc": "/sales:call-prep、/data:write-query、/finance:reconciliation、/product-management:write-spec 显式触发。" },
+          { "title": "MCP 连接器", "desc": ".mcp.json 把 Claude 接到 CRM、项目跟踪、数据仓库、设计工具等角色依赖的外部系统。" },
+          { "title": "公司定制", "desc": "换连接器、加术语/组织架构/流程、调工作流、造新插件，让 Claude 像为你的团队造的。" },
+          { "title": "Cowork + Code 双适配", "desc": "为 Cowork 打造，也兼容 Claude Code，一处定义多端生效。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Cowork 或 Claude Code 里加市场、装插件即可；装完自动激活。关键是装完后按你的公司定制。",
+        "items": [
+          {
+            "title": "Claude Code 安装", "desc": "先加市场，再按职能装插件。",
+            "code": "claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install sales@knowledge-work-plugins\n# 其它：data / finance / product-management / legal ..."
+          },
+          {
+            "title": "Cowork 安装", "desc": "在 Cowork 里从市场选插件装，自动激活。",
+            "code": "# Cowork → 插件市场 → 选择职能插件安装\n# skill 相关时自动触发，slash 命令在会话可用"
+          },
+          {
+            "title": "用起来", "desc": "提任务时 skill 自动生效；需要明确动作时用 slash 命令。",
+            "code": "# 例：/sales:call-prep 准备销售拜访\n# 例：/data:write-query 写数据查询"
+          },
+          {
+            "title": "定制成你的", "desc": "改 .mcp.json 换工具栈，skill 文件加公司术语/流程，必要时造新插件。",
+            "code": "# 用 cowork-plugin-management 插件造新插件\n# 或照 plugin-name/{plugin.json,.mcp.json,commands/,skills/} 结构来"
+          },
+          {
+            "title": "发布自己的插件", "desc": "本仓库 PR 不维护，去官网管理入口提交。",
+            "code": "# claude.ai/directory/manage 提交与管理"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按职能一级目录组织的插件集合，每个插件标准四件套（manifest/连接器/命令/技能），全 file-based。",
+        "tree": [
+          "knowledge-work-plugins/",
+          "├── sales/ / customer-support/ / marketing/  客户与增长类",
+          "├── data/ / finance/ / enterprise-search/  数据与财务类",
+          "├── product-management/ / design/ / engineering/  产品技术类",
+          "├── legal/ / human-resources/ / operations/ / small-business/  运营合规类",
+          "├── bio-research/ / pdf-viewer/ / productivity/  专业与效率类",
+          "├── cowork-plugin-management/  造插件的插件",
+          "├── partner-built/  合作伙伴插件",
+          "├── .claude-plugin/  市场清单",
+          "├── .github/  工作流",
+          "└── README.md / LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["各职能目录/", "每个插件含 plugin.json（manifest）、.mcp.json（工具连接）、commands/（slash 命令）、skills/（领域知识）。"],
+          ["skills/", "编码领域专长、最佳实践、步骤化工作流，Claude 相关时自动汲取。"],
+          ["commands/", "显式触发的动作，如 /finance:reconciliation。"],
+          [".mcp.json", "MCP 连接器，接 CRM/项目跟踪/数据仓库/设计工具等外部系统。"],
+          ["cowork-plugin-management/", "用于创建和管理新插件的元插件。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "Markdown + JSON（无 build）", "Claude Cowork", "Claude Code", "MCP", "Agent Skills"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头两句定调：把 Claude 变成你岗位/团队/公司的专家；为 Cowork 打造、兼容 Claude Code。Why Plugins 段讲清「Cowork 设目标→Claude 交成品，插件再告诉它怎么做、拉什么数据、暴露什么命令」，并强调通用起点 + 公司定制的价值曲线。",
+          "Plugin Marketplace 说一次开源 11 个插件，来源是自己工作里用的/受启发的，可从 Cowork 装、GitHub 浏览或自建。Getting Started 给 Claude Code 的 marketplace + install 命令，并说明装完自动激活、slash 命令可用。",
+          "How Plugins Work 用目录树把四件套讲清，并分别解释 skills（自动汲取的领域知识）、commands（显式动作）、connectors（MCP 接外部工具），强调全 file-based 无代码无 build。Making Them Yours 是最实用的一段——换连接器、加公司语境、调工作流、造新插件四条定制路径，最后升华到「团队共建插件让 Claude 成跨职能专家，领导少花时间强制流程、多花时间改进流程」。",
+          "Contributing 一句话收尾：PR 不积极维护，去 claude.ai/directory/manage 发布。整份 README 是「价值主张 + 插件清单入口 + 工作原理 + 定制指南 + 发布渠道」的清晰结构，把「通用起点、定制为王」的定位贯穿始终。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Anthropic 官方出品，11 个职能插件覆盖常见知识工作岗位",
+          "全 file-based、标准四件套结构，定制门槛低、透明可改",
+          "Cowork + Claude Code 双适配，skill 自动触发 + slash 命令显式调用",
+          "MCP 连接器接入真实业务工具（CRM/数据仓库等），不是空谈",
+          "强调「公司定制为王」，给了清晰的定制路径"
+        ],
+        "watch": [
+          "插件是通用起点，不定制几乎发挥不出价值，需要投入公司语境",
+          "本仓库 PR 不维护，社区贡献要走官网管理入口",
+          "提交主力是机器人与少数 Anthropic 员工，bus factor 集中",
+          "Cowork 是较新产品形态， plugins 生态仍在早期",
+          "涉及把公司工具/数据接入 Claude，安全与权限边界需自行评估"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/anthropics/knowledge-work-plugins"],
+          ["README", "https://github.com/anthropics/knowledge-work-plugins/blob/main/README.md"],
+          ["插件发布入口", "https://claude.ai/directory/manage"],
+          ["Cowork 文档", "https://code.claude.com/docs/en/cowork"],
+          ["cowork-plugin-management", "https://github.com/anthropics/knowledge-work-plugins/tree/main/cowork-plugin-management"],
+          ["贡献者", "https://github.com/anthropics/knowledge-work-plugins/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

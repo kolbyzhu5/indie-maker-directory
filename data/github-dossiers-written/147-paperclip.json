@@ -1,0 +1,161 @@
+{
+  "paperclipai/paperclip": {
+    "asOf": "2026-12-11",
+    "verdict": "Paperclip 的一句话把层级讲透了：「如果 OpenClaw 是员工，Paperclip 就是公司」。它是开源、自托管的 AI agent 管理应用——Node.js 服务 + React UI，把你自己的 agent（OpenClaw、Claude Code、Codex、Cursor、Gemini CLI 等）组织成一支有组织架构图、有预算、有治理审批、有目标对齐的「公司」。表面像任务管理器，底下是完整的控制平面：身份权限、心跳执行、成本管控、插件系统、活动审计。120,997 星、20,195 fork、MIT——这个量级说明它踩中了「一堆 agent 同时跑、管不过来」的真实痛点。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：管理 AI agent 干活儿的应用。「Open-source orchestration for teams of AI agents」，README 用一句对仗定层级——「If OpenClaw is an employee, Paperclip is the company.」把单个 agent 和组织管理分清楚。",
+          "形态是 Node.js 服务 + React UI：自带你的 agent、分配目标，在一个仪表盘里跟踪工作和成本。每个 agent 可选不同模型和 harness，但团队的任务、技能、权限、历史都放在一处。README 精准描述体验——「It looks like a task manager. Under the hood: org charts, budgets, governance, goal alignment, and agent coordination」，口号是「Manage business goals, not pull requests」。",
+          "兼容面用一张 logo 表铺开：OpenClaw、Claude Code、Codex、Cursor（+Cloud）、Gemini CLI、OpenCode、Pi、Hermes（+Gateway）、Grok Build、Kimi Code，还能用自定义流程、HTTP endpoint 和外部 adapter 包扩展。原则是「If it can receive a heartbeat, it's hired」——能接收心跳就能入职。",
+          "它围绕四个支柱搭：任务（tasks）、组织（org）、训练（training）、基础设施（infrastructure）。README 说这四件事都要跑通，agent 组织才能真正产出。功能层面列了十四项：自带 agent、目标对齐、心跳唤醒、成本控制、多组织、任务线程、治理审批、组织架构图、移动端、应用连接、共享 agent/个人账号、技能与技能工作室、定时例程、产物与反馈、现成团队模板等。",
+          "技术实现讲得很实在：自称「full control plane, not a wrapper」，给出了 ASCII 架构图，把服务端拆成身份与访问、工作与任务、心跳执行、治理审批、组织架构与 agent、工作区与运行时、插件、预算成本、例程与调度、密钥存储、活动事件、公司可移植性等多个子系统。强调原子检出与执行锁、阻塞依赖、数据库心跳唤醒队列、预算硬停、加密凭证存储、可审计的活动记录。",
+          "截至 2026-12-11，约 120,997 星、20,195 fork、6,552 个开放 issue，2026-03-02 创建、最近推送 2026-12-11。主语言 TypeScript，MIT 许可，paperclipai 组织维护，cryppadotta（5,974 次提交）主导。monorepo 结构（packages/、server/、ui/、cli/、integrations/ 等），工程化程度高。自托管、无需 Paperclip 账号，提供 CLI 一键 onboard 与 test-drive 试玩。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "paperclipai/paperclip"],
+          ["形态", "AI agent 编排应用（Node.js 服务 + React UI，自托管）"],
+          ["主语言 / 许可证", "TypeScript / MIT"],
+          ["Stars / Forks", "120,997 / 20,195"],
+          ["开放 issues", "6,552"],
+          ["创建 / 最近推送", "2026-03-02 / 2026-12-11"],
+          ["定位", "管理 AI agent 团队干活的公司级控制平面"],
+          ["层级口号", "OpenClaw 是员工，Paperclip 是公司"],
+          ["四支柱", "任务、组织、训练、基础设施"],
+          ["兼容 harness", "OpenClaw、Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Pi、Hermes、Grok Build、Kimi Code 等"],
+          ["核心能力", "组织架构图、目标对齐、心跳执行、预算成本、治理审批、技能工作室、定时例程、移动端"],
+          ["架构定位", "full control plane, not a wrapper"],
+          ["部署", "开源自托管，无需账号；CLI onboard / test-drive"],
+          ["官网", "paperclip.ing"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "paperclipai 组织维护，cryppadotta 提交量绝对主导。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "cryppadotta", "role": "5,974 次提交 / 主导", "note": "核心维护者。", "url": "https://github.com/cryppadotta" },
+          { "name": "devinfoley", "role": "1,201 次提交", "note": "主要贡献者。", "url": "https://github.com/devinfoley" },
+          { "name": "nickyleach", "role": "640 次提交", "note": "主要贡献者。", "url": "https://github.com/nickyleach" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "组织 agent 团队", "desc": "把一堆终端会话变成有架构图、角色、汇报线的组织，agent 有老板、头衔和岗位描述。" },
+          { "title": "目标对齐", "desc": "任务与项目挂到组织目标，agent 拿到工作背后的目标上下文。" },
+          { "title": "心跳执行", "desc": "agent 按分配工作、跟进消息或定时唤醒，委派沿组织架构上下流动。" },
+          { "title": "成本与预算", "desc": "公司/agent/项目分级预算，跟踪支出、阈值告警、超限暂停工作。" },
+          { "title": "治理审批", "desc": "配置评审与审批阶段、审批入职、暂停/改派/终止工作。" },
+          { "title": "移动端管理", "desc": "从手机监控和管理你的自动化业务。" },
+          { "title": "技能工作室", "desc": "安装或写共享技能，用保存的输入测试、检查结果、恢复旧版本。" },
+          { "title": "定时例程与现成团队", "desc": "cron/webhook/API 触发周期工作；预览安装带角色技能项目的团队模板。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "自托管、无需账号。三种入口：让 agent 按安装指南装、CLI 一键 onboard、或试玩隔离实例。",
+        "items": [
+          {
+            "title": "CLI 一键上手",
+            "desc": "从 npm 缓存运行，实例配置与数据持久化在本地。",
+            "code": "npx paperclipai@latest onboard --yes\n# 需认证/私有模式：加 --bind lan 或 --bind tailnet"
+          },
+          {
+            "title": "试玩隔离实例",
+            "desc": "已初始化一个 CEO agent 的前台实例，不装服务、不建首个任务，配置成功后才开浏览器。",
+            "code": "ANTHROPIC_API_KEY=... npx paperclipai test-drive\n# 或 OPENAI_API_KEY=... npx paperclipai test-drive --harness codex\n# 或 OPENROUTER_API_KEY=... npx paperclipai test-drive --harness opencode --model openrouter/anthropic/claude-sonnet-4.5"
+          },
+          {
+            "title": "从源码跑",
+            "desc": "克隆仓库，pnpm 安装并启动 UI 与 API。",
+            "code": "git clone https://github.com/paperclipai/paperclip.git\ncd paperclip\npnpm install\npnpm dev"
+          },
+          {
+            "title": "配置与管理",
+            "desc": "重复 onboard 保留现有配置；用 configure 改设置。",
+            "code": "npx paperclipai configure"
+          },
+          {
+            "title": "让 agent 自己装",
+            "desc": "把安装指南分享给你的 agent，让它按指引装；也已提供 test-drive 等托管安装、固定版本、回滚、服务管理文档。"
+            }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型 TypeScript monorepo，按缓存目录树拆解；server/ui/cli 是主体，周边是集成、技能与部署。",
+        "tree": [
+          "paperclip/",
+          "├── server/ cli/ ui/       服务端、命令行、React 前端",
+          "├── packages/              共享包",
+          "├── integrations/          外部集成",
+          "├── skills/ skills-releases/  技能与发布",
+          "├── docs/ doc/ doc/        文档与素材",
+          "├── docker/ Dockerfile      容器与部署",
+          "├── evals/ tests/           评测与测试",
+          "├── AGENTS.md DESIGN.md ROADMAP.md SECURITY.md  说明文档",
+          "├── pnpm-workspace.yaml turbo.json  工作区与构建",
+          "└── .agents/ .claude/ .codex/ .devin/  各 agent 集成"
+        ],
+        "modules": [
+          ["server/", "控制平面核心：身份、任务、心跳、治理、预算、插件、活动等子系统。"],
+          ["ui/", "React 仪表盘：任务管理、组织架构、成本、移动端适配。"],
+          ["cli/", "onboard / configure / test-drive 等命令与安装流程。"],
+          ["integrations/ + skills/", "adapter 集成与共享技能，扩展 agent 与能力面。"]
+        ],
+        "stack": ["TypeScript", "Node.js", "React", "pnpm", "Turbo", "Vitest", "Docker", "MCP"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一个视频 + 三句话定调：Paperclip 是给人管理 AI agent 用的应用、是 agent 团队的开源编排层、并用「OpenClaw 是员工，Paperclip 是公司」划清层级。接着点明形态（Node.js 服务 + React UI）和体验本质（看着像任务管理器，底下是组织架构、预算、治理、目标对齐、agent 协调）。",
+          "大段篇幅给了兼容矩阵（logo 表格，素材清洗后残留大量 HTML 标签）和「适合你吗」清单，后者用具体场景戳痛点——想搭自治 AI 组织、同时开二十个 Claude Code 终端管不过来、想 7×24 跑但还能审计插话、想监控成本卡预算、想用任务管理器的手感管 agent、想在手机上管业务。",
+          "四支柱与功能表是产品全景，十四项功能每项一句人话。随后是整份 README 最硬的部分：ASCII 架构图 + 「The Systems」逐块解释十多个子系统——身份与访问、组织架构与 agent、工作与任务、心跳执行、工作区与运行时、治理审批、预算成本、例程调度、插件、密钥存储、活动事件、公司可移植性。每块都落到具体机制（执行锁、阻塞依赖、JWT、沙箱供应商、硬停、审计），不是空谈概念。",
+          "Quickstart 给出三条路径：CLI onboard 一键、test-drive 隔离试玩（带 CEO agent、各 harness 示例）、源码 pnpm dev。并说明默认 trusted local loopback 模式、认证模式用 --bind lan/tailnet、重复 onboard 保留配置。",
+          "来源边界：素材中的兼容矩阵与功能表是 HTML 表格，清洗后有大量 img/source/table 标签残留，本文按可读文本转写；「Problems Paperclip solves」「Why Paperclip is special」「What Paperclip is not」三个小节标题下在缓存中无正文，故未展开。6,552 个开放 issue 与高频推送说明项目极活跃但也仍在快速演进。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "用「公司」隐喻把多 agent 管理讲透，组织架构/预算/治理/目标对齐一套齐全",
+          "兼容主流 harness 十余种，自带 agent 不绑定单一家",
+          "完整控制平面而非包装层：执行锁、心跳队列、硬停、审计等机制具体",
+          "开源自托管、MIT，无需账号；CLI 一键 onboard 与 test-drive 降低试用门槛",
+          "移动端 + 定时例程 + 技能工作室 + 团队模板，面向长期自治运营",
+          "120,997 星、推送活跃，社区与迭代速度都强"
+        ],
+        "watch": [
+          "6,552 个开放 issue，问题量巨大，项目仍在快速演进，稳定性需评估",
+          "系统复杂：十多个子系统、monorepo、多种部署模式，学习运维成本高",
+          "默认 trusted local loopback 模式图快，涉及 agent 权限时要认真配认证与治理",
+          "README 大量 HTML 表格/图片在缓存中清洗不完整，细节要以官网文档为准",
+          "成本管控依赖上报支出，用量上报与在途工作会延迟硬停，不是绝对即时",
+          "公司可移植性包可能残留明文环境变量与本地路径，分享前要审查"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/paperclipai/paperclip"],
+          ["官网", "https://paperclip.ing"],
+          ["官方文档", "https://docs.paperclip.ing"],
+          ["adapter 概览", "https://github.com/paperclipai/paperclip/blob/main/doc/adapters.md"]
+        ]
+      }
+    ]
+  }
+}

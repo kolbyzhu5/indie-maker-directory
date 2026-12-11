@@ -1,0 +1,165 @@
+{
+  "lemomo-ai/lemo-opuscar": {
+    "asOf": "2026-12-11",
+    "verdict": "Lemo-Opuscar 是一套「用代码做电影」的 Agent 风格工具箱：99 种现成视觉风格，每种都是一段 style prompt + 一部完全由 Claude 写代码生成的样片（canvas/WebGL 逐帧渲染、代码配乐、TTS 旁白），不用任何视频模型。装上 Claude Code 的 skill，一句话就能让 Agent 把你的故事做成片。28,068 星、JavaScript、2026-09 建仓两个月冲到近 3 万星——它踩中的点是「不靠视频生成模型，也能让 Agent 拍出有风格的短片」。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给编程 Agent 用的「电影风格工具箱」。README 原话——99 种 film styles for your coding agent，选一种风格、带上你的故事，Agent 会用代码把片子做出来，全程不调用视频生成模型。既可以用现成 99 种，也可以做自己的风格。",
+          "它本质上是一个 Claude Code 插件/skill，外加一套风格库。安装后，`/lemo-opuscar` 会先问语言、再问你想干什么（库里风格拍片 / 自定义风格 / 用你保存的风格），开头只问一次：主题里它定不了的事、你有没有自己的旁白/音乐/素材、要不要先看分镜。然后 Agent 读三份 guide，像一个小工作室一样干活。",
+          "工作方式很特别：不调用视频模型、不用素材库，全部用代码生成——Canvas 和 WebGL 页面逐帧渲染成画面、用免费采样库做原创配乐、TTS 做旁白。三部曲是「导演、绘制、配乐混音全由 Agent 写代码完成」，没有视频生成、没有现成素材。三种风格（Manga Panels、Text Flash Cuts、Comic History Cartoon）需要你自带的图像生成工具（如能生成图像的 Codex CLI），其余全部不需要。",
+          "成品流程是可复用的：一句话带风格名提需求，Agent 用 canvas/WebGL 逐帧渲染、原创配乐、TTS 旁白，默认输出 1920×1080@24fps。一部片约 30–60 分钟、消耗不少 token；需要 Node 20+、ffmpeg 7+、Python 3.11+（或 uv）——注意 Ubuntu 24.04 自带的 ffmpeg 6.1 太旧，要用静态构建。",
+          "截至 2026-12-11，约 28,068 星、3,739 fork、仅 6 个开放 issue，2026-09-26 创建、最近推送 2026-11-26。主语言 JavaScript，许可证元数据 NOASSERTION（仓库含 LICENSE/LICENSES/REUSE.toml，以仓库 LICENSE 为准）。贡献者 lemomo-ai（136）绝对主导。TOPICS 覆盖 agent-skills、ai-short-film、creative-coding、ffmpeg、webgl、threejs 等——是「创作者向」的 Agent 技能项目，不是传统软件库。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "lemomo-ai/lemo-opuscar"],
+          ["形态", "Claude Code 技能包 + 影片风格工具箱"],
+          ["主语言 / 许可证", "JavaScript / NOASSERTION（以仓库 LICENSE 为准）"],
+          ["Stars / Forks", "28,068 / 3,739"],
+          ["开放 issues", "6"],
+          ["创建 / 最近推送", "2026-09-26 / 2026-11-26"],
+          ["定位", "99 种代码做的电影风格，一句话让 Agent 拍片"],
+          ["风格数量", "99 种，15 类（按画面观感排序）"],
+          ["生成方式", "canvas/WebGL 逐帧 + 代码配乐 + TTS 旁白，无视频模型"],
+          ["默认输出", "1920×1080 @ 24fps（部分风格自定帧率）"],
+          ["环境要求", "Node 20+ · ffmpeg 7+ · Python 3.11+（或 uv）"],
+          ["单部耗时", "Agent 约 30–60 分钟，token 消耗较大"],
+          ["安装", "Claude 插件市场 lemolab，或 git clone"],
+          ["官网", "lemomo-ai.github.io/lemo-opuscar/"],
+          ["核心贡献者", "lemomo-ai（136 次提交）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Lemomo（lemomo-ai）个人主导，其他贡献者为零星提交。是强个人 IP 驱动的创作工具项目。",
+        "items": [
+          { "name": "lemomo-ai", "role": "136 次提交 / 作者", "note": "项目作者 Lemomo，风格库与示范片的核心创作者。", "url": "https://github.com/lemomo-ai" },
+          { "name": "terngphrp", "role": "5 次提交", "note": "贡献者。", "url": "https://github.com/terngphrp" },
+          { "name": "marouentayarisepur", "role": "2 次提交", "note": "贡献者。", "url": "https://github.com/marouentayarisepur" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "一句话拍片", "desc": "「用 Neon Tubes 风格拍我家的咖啡农场」，Agent 全程用代码把片子做出来。" },
+          { "title": "99 种风格 · 15 类", "desc": "从编辑纪实、绘画插画到 Swiss 网格、3D 微缩、数据地图，按画面观感挑。" },
+          { "title": "自己的风格", "desc": "改一个库风格或从空白造一个，5 步流程（提问→摘要→单帧→样片→保存），存在 /lemo-my-styles。" },
+          { "title": "先看分镜再拍", "desc": "可选 storyboard，Agent 先用真实风格展示关键镜头，确认后再出成片。" },
+          { "title": "原创配乐 + TTS", "desc": "免费采样库配乐、TTS 旁白，无视频模型、无现成素材。" },
+          { "title": "竖屏适配", "desc": "自定义风格时按平台选 1080×1920 / 1080×1440，适配短视频信息流。" },
+          { "title": "画廊逐风格页", "desc": "每种风格有样片、剧照、适用场景和可复制的 STYLE.md。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "推荐装 Claude Code skill；一句话就能开拍，但要先满足 Node/ffmpeg/Python 环境。",
+        "items": [
+          {
+            "title": "装 skill（推荐）",
+            "desc": "通过插件市场安装 lemo-opuscar@lemolab，首次使用会把 guides/工具/风格提示下载到 /lemo-opuscar 共享。",
+            "code": "claude plugin marketplace add lemomo-ai/lemo-opuscar\nclaude plugin install lemo-opuscar@lemolab"
+          },
+          {
+            "title": "准备环境",
+            "desc": "Node 20+、ffmpeg 7+、Python 3.11+ 或 uv；ffmpeg 6.1（Ubuntu 24.04 自带）太旧，需静态构建。",
+            "code": "# 一部片约 30–60 分钟，token 消耗较大\n# 三种 ✦ 风格需自带图像生成工具"
+          },
+          {
+            "title": "一句话开拍",
+            "desc": "中英文风格名或文件夹名都行，可加时长、旁白、自己的照片或音乐。",
+            "code": "Make a film in the Neon Tubes style about\nthe coffee farm my family runs."
+          },
+          {
+            "title": "不知道选什么就输入命令",
+            "desc": "只输入 /lemo-opuscar:lemo-opuscar，它会问语言、再问你要库里风格/自定义/已存风格。",
+            "code": "/lemo-opuscar:lemo-opuscar"
+          },
+          {
+            "title": "更新与卸载",
+            "desc": "更新后重启 Claude Code；第三方市场要在 /plugin → Marketplaces → lemolab 打开 auto-update 才会自动更新。自定义风格存 /lemo-my-styles，更新/卸载都不动。",
+            "code": "claude plugin marketplace update lemolab && claude plugin update lemo-opuscar@lemolab\n# 卸载\nclaude plugin uninstall lemo-opuscar@lemolab"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "风格库 + 工具 + 插件三层：styles/ 放 99 种风格提示，core/ tools/ 是渲染与工具链，plugin/ 是 Claude Code 技能入口。按真实目录树拆解。",
+        "tree": [
+          "lemo-opuscar/",
+          "├── styles/              99 种风格（每种含 STYLE.md 与示范片）",
+          "├── core/                 核心渲染逻辑（canvas/WebGL/配乐/TTS）",
+          "├── tools/                工具链（ffmpeg、依赖安装等）",
+          "├── plugin/               Claude Code 插件/skill 入口",
+          "├── styleboard/           风格画廊页面",
+          "├── docs/                 文档与剧照",
+          "├── DIRECTOR.md TECHNIQUE.md MY-STYLES.md  导演/技法/自定义风格指南",
+          "├── AGENTS.md CLAUDE.md   Agent 协作约定",
+          "├── README.md README.zh-CN.md  英中双语文案",
+          "├── requirements*.txt    Python/语音/音乐依赖分组",
+          "└── LICENSE LICENSES/ REUSE.toml  许可证与合规"
+        ],
+        "modules": [
+          ["styles/", "99 种风格，15 类，每种一段 style prompt + 一部代码示范片。"],
+          ["core/ tools/", "逐帧渲染、代码配乐、TTS 与 ffmpeg 工具链。"],
+          ["plugin/skills/lemo-opuscar/", "Claude Code 技能入口，装后从任意目录可用。"],
+          ["styleboard/ docs/", "风格画廊、剧照、逐风格页面与文档。"],
+          ["MY-STYLES.md / TECHNIQUE.md", "自定义风格流程与创作技法的说明文档。"]
+        ],
+        "stack": ["JavaScript", "Canvas / WebGL", "Three.js", "ffmpeg", "Python", "TTS"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是双语文案（英文 + README.zh-CN.md），结构完全是「创作者产品」的路子：Lemo-Opuscar 一句话定位 → New（带日期的更新日志）→ How it works（三步）→ Install → What happens next → Before you start → Make a style your own → The styles。",
+          "New 段把社区运营写进了 README：20,000 stars 时做了一部「两万张多米诺」感谢片（Python + Blender 逐块搭）；33 种新风格上线时同步重做样片、修 bug、改进提示。更新即内容，内容即传播——这是它两个月冲到近 3 万星的关键打法。",
+          "How it works 极简三步：挑风格、看样片、一句话叫 Agent。Install 同时给 skill（推荐）和 clone 两条路，还细分了更新、自更新、卸载、自定义风格留存——把「装上之后怎么办」想得很透。",
+          "Before you start 是少见的诚实段：直接写清一部片 30–60 分钟、token 消耗大、ffmpeg 7+ 不能用 6.1、三种风格要自带图像工具。先劝退再授权，反而更可信。",
+          "Make a style your own 占了最大篇幅：五步流程（一次一个问题 → 看摘要 → 看真实单帧 → 15–30 秒样片 → 保存），还把库风格拆成「可安全改 / 改了变味 / 不能改」三类，甚至说「两轮还不对它会直说并建议更近的底子」。这不是功能说明，是把设计方法论写进了 README。",
+          "The styles 按画面观感分 15 类，每类一句话定义——从「Edit & Documentary」到「Data & Maps」，是一份可直接当视觉灵感库看的清单。整份 README 的目标读者是创作者，不是工程师。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "不用视频模型，纯代码生成画面/配乐/旁白，成本与可控性都不同",
+          "99 种风格、15 类，开箱就是一套视觉灵感库",
+          "一句话拍片，Claude Code skill 安装即用",
+          "自定义风格流程完整，单帧预览 + 样片确认，作品存在本地不被更新覆盖",
+          "双语文案、逐风格画廊页，创作者体验做得细",
+          "open issues 仅 6 个，维护节奏健康"
+        ],
+        "watch": [
+          "一部片 30–60 分钟、token 消耗大，重风格试验成本高",
+          "环境门槛明确：Node 20+/ffmpeg 7+/Python 3.11+，ffmpeg 6.1 不能用",
+          "三种 ✦ 风格需自带能生成图像的 Codex CLI 或其他工具，否则跑不了",
+          "许可证元数据 NOASSERTION，商用前核对仓库 LICENSE/REUSE.toml",
+          "高度依赖单个作者（lemomo-ai），风格质量与更新节奏系于一人",
+          "2026-09 才建仓，很新，功能与风格库仍在快速扩张"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/lemomo-ai/lemo-opuscar"],
+          ["官网 / 风格画廊", "https://lemomo-ai.github.io/lemo-opuscar/"],
+          ["中文 README", "https://github.com/lemomo-ai/lemo-opuscar/blob/main/README.zh-CN.md"],
+          ["自定义风格指南", "https://github.com/lemomo-ai/lemo-opuscar/blob/main/MY-STYLES.md"],
+          ["创作技法", "https://github.com/lemomo-ai/lemo-opuscar/blob/main/TECHNIQUE.md"]
+        ]
+      }
+    ]
+  }
+}

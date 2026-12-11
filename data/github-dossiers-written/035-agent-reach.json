@@ -1,0 +1,147 @@
+{
+  "Panniantong/Agent-Reach": {
+    "asOf": "2026-12-11",
+    "verdict": "给 AI agent 装上「看整个互联网的眼睛」——一条 CLI 零 API 费用读取/搜索 Twitter、Reddit、YouTube、GitHub、B站、小红书等平台，专补 CLI agent 够不着的地方：要登录的功能、视频字幕与语音转文字、中文平台、干净的结构化数据。11.9 万星，MIT，中文项目。作者一人主力（427 次提交），有清晰的安全边界和防骗声明。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：让 AI agent 够得着它自己上不去的互联网。Claude Code、Codex、Hermes Agent、OpenClaw 这类 CLI agent 自带搜索和网页读取，但有些平台它们基本够不着——Agent Reach 把这些平台背后的工具替你装好、测好，agent 一条命令就能用。",
+          "它专门补四类盲区：要登录才能用的功能（小红书搜笔记、X 查账号动态、读职位详情）、视频里的内容（B站和 YouTube 字幕、YouTube 视频和小宇宙播客的语音转文字）、中文平台（B站、小红书、V2EX、雪球，通用搜索覆盖很差）、干净的结构化数据（雪球行情、V2EX 帖子回复、GitHub 仓库和 issue）。",
+          "设计理念是每个平台的每个动作都有一个「按顺序尝试的工具列表」：读 B 站视频先用 bili-cli，失败自动换 B 站公开接口；读网页先用 Jina Reader，再用 Exa。agent 面对的是统一的 agent-reach <渠道> <动作> 接口，底层容灾由它负责。支持按链接自动选渠道（agent-reach read <url>）。",
+          "平台分三档：默认（装好就能用，可去掉且更新不会加回）、可选（说一句「帮我加上 XX」就开启，软件自动装）、实验（能用但反爬更严、可能失效）。赞助商包括 Bright Data、RapidProxy、BrowserAct、腾讯云 OpenClaw——数据采集和代理厂商，也侧面说明它的定位。",
+          "安全边界写得清楚：只读（只搜索读取，不发帖评论点赞私信）、从不替你登录也不要密码、部分平台复用你电脑上已有的登录（只复制那一个网站、原浏览器不变、不读密码库）、专用浏览器只对本机开放、建议用小号。所有东西装在同一文件夹（~/.agent-reach/），升级管理删除都省事。还有防骗声明：没有官方代币/币/投资产品/钱包连接，借它名义的加密项目都无关。",
+          "作者 Panniantong 一人主力（427 次提交），是个人维护但响应社区需求的项目（「有新需求我会陆续加、尽量保证免费、平台改反爬我想办法解决」）。11.9 万星、1 万 fork、210 issues。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Panniantong/Agent-Reach（MIT）"],
+          ["形态", "agent 互联网数据采集 CLI / MCP 工具集"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "119,460 / 10,822"],
+          ["开放 issues", "210"],
+          ["创建 / 最近推送", "2026-02-24 / 2026-12-04"],
+          ["作者", "Panniantong（个人，427 次提交）"],
+          ["覆盖平台", "X · Reddit · YouTube · GitHub · B站 · 小红书 · V2EX · 雪球等"],
+          ["核心理念", "每个动作 = 首选 + 备选的有序工具列表，自动容灾"],
+          ["平台分档", "默认 / 可选 / 实验"],
+          ["安全模型", "只读 · 不替登录 · 专用浏览器 · 本机可见 · 建议小号"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，作者 Panniantong 贡献 427 次，绝对主力；其余是少量功能平台和修正。README 用第一人称承诺持续维护，是典型的个人主导、社区驱动工具。",
+        "items": [
+          { "name": "Panniantong", "role": "作者 · 427 次提交", "note": "仓库所有者，负责平台接入与维护。", "url": "https://github.com/Panniantong" },
+          { "name": "LohseZSai", "role": "18 次提交", "note": "主要社区贡献者。", "url": "https://github.com/LohseZSai" },
+          { "name": "nyxst4ck", "role": "9 次提交", "note": "", "url": "https://github.com/nyxst4ck" },
+          { "name": "remote-controlled-man", "role": "5 次提交", "note": "", "url": "https://github.com/remote-controlled-man" },
+          { "name": "ricardolaurito", "role": "4 次提交", "note": "", "url": "https://github.com/ricardolaurito" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "读登录平台", "desc": "小红书搜笔记、X 查账号动态、读职位详情——agent 自己够不着的地方它能读。" },
+          { "title": "视频与播客", "desc": "B站/YouTube 字幕、YouTube 视频和小宇宙播客的语音转文字。" },
+          { "title": "中文平台", "desc": "B站、小红书、V2EX、雪球的搜索与结构化读取，补通用搜索的覆盖盲区。" },
+          { "title": "结构化数据", "desc": "雪球行情、V2EX 帖子回复、GitHub 仓库与 issue，拿到整理好的内容。" },
+          { "title": "自动容灾", "desc": "每个动作按序尝试多个上游工具，首选失败自动切备选（bili-cli→公开接口、Jina→Exa）。" },
+          { "title": "按链接选渠道", "desc": "agent-reach read <url> 按链接自动选合适渠道，agent 用起来更简单。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "让 agent 读安装指引安装（需要允许它执行命令），装 uv 后按需加可选渠道。部分平台复用已有登录，也可指定小号；从不替你登录、不要密码。",
+        "items": [
+          {
+            "title": "让 agent 安装", "desc": "把安装指引发给 agent；它会在需要时装 uv（无需管理员密码），并说明会做什么。",
+            "code": "帮我安装 Agent Reach：\nhttps://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md"
+          },
+          {
+            "title": "允许执行命令", "desc": "agent 若说不能执行命令，去设置里打开「允许执行命令」；再决定是否加可选渠道。",
+            "code": "# 装完 agent 会告诉你哪些渠道已可用\n# 说「帮我加上小红书」即可加可选渠道"
+          },
+          {
+            "title": "用起来", "desc": "查渠道、按渠道动作、或按链接自动选渠道。",
+            "code": "agent-reach channels\nagent-reach bilibili search \"大模型\"\nagent-reach read https://www.v2ex.com/t/123"
+          },
+          {
+            "title": "配置与管理", "desc": "所有东西在 ~/.agent-reach/；key 在自己终端里配，别发聊天里；卸载会先列清单确认。",
+            "code": "agent-reach configure groq-key\n# 卸载：跟 agent 说「卸载 Agent Reach」"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Python 包（agent_reach/）+ 脚本 + 测试 + 文档，带 llms.txt 方便 LLM 读取。每个渠道是独立模块，内含按序尝试的工具列表。",
+        "tree": [
+          "Agent-Reach/",
+          "├── agent_reach/           主包：各渠道实现与工具列表",
+          "├── scripts/               辅助脚本",
+          "├── docs/                  安装指引、会话配置、troubleshooting、赞助素材",
+          "├── tests/ / test.sh       测试",
+          "├── llms.txt               面向 LLM 的站点说明",
+          "├── CHANGELOG.md / CONTRIBUTING.md / SECURITY.md",
+          "├── pyproject.toml / constraints.txt  依赖与版本约束",
+          "└── README.md / LICENSE"
+        ],
+        "modules": [
+          ["agent_reach/（各渠道）", "每个平台一个模块，每个动作配首选+备选工具列表。"],
+          ["docs/install.md", "给 agent 读的安装指引，是整个上手流程的入口。"],
+          ["llms.txt", "面向 LLM 的站点/能力说明，符合 agent 生态惯例。"],
+          ["scripts/", "安装、配置、渠道管理等辅助脚本。"]
+        ],
+        "stack": ["Python", "MIT", "MCP", "yt-dlp", "Jina Reader", "Exa", "bili-cli"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 一开始就抛问题：让 AI agent 够得着它自己上不上的互联网。赞助商表格很显眼——Bright Data、RapidProxy、BrowserAct、腾讯云 OpenClaw 四家，都是数据采集/代理生态，契合项目定位。",
+          "「为什么需要 Agent Reach」用具体场景说话：CLI agent 自带搜索，但要登录的功能、视频内容、中文平台、干净结构化数据这四类基本够不着。然后给出统一命令示例（channels、bilibili search、read <url>）。",
+          "「在你用之前你可能想知道」用问答体解决疑虑：适用所有 agent、会复用专用浏览器和登录（复制单个网站、不读密码库、建议小号）。「支持的平台」分默认/可选/实验三档说明。快速上手、装好怎么管、设计理念（首选+备选工具列表的流程图）、安全性（只读、不替登录、专用浏览器本机可见）、卸载、为什么值得 Star、致谢、防骗提醒、License、友情链接，一路铺开。",
+          "安全与防骗这两块是中文工具类 README 的成熟标志。安全段落把「会碰你浏览器和账号吗」这类用户最担心的问题正面回答，并给出小号建议；防骗声明明确否认任何代币/投资/钱包活动，这在 agent 热点项目被疯狂山寨的背景下很必要。「为什么值得 Star」用第一人称承诺持续加渠道、保免费、应对反爬，是个人维护者建立信任的直接方式。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "精准补上 CLI agent 的四大盲区，实用价值明确",
+          "首选+备选工具列表自动容灾，稳定性设计到位",
+          "只读、不替登录、专用浏览器本机可见，安全边界清楚",
+          "零 API 费用、统一 CLI/MCP 接口，中文平台覆盖好",
+          "11.9 万星，作者承诺持续维护应对平台变化"
+        ],
+        "watch": [
+          "部分平台要复用登录，建议用小号；只复制单个网站但仍需信任工具",
+          "实验档平台反爬严、可能随时失效，稳定性依赖上游",
+          "依赖作者一人维护（427 次提交），平台一变就要跟进",
+          "数据采集要注意各平台服务条款和合规边界",
+          "几乎没有稳定版本承诺，README 是中文为主（虽面向所有 agent）"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Panniantong/Agent-Reach"],
+          ["安装指引", "https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md"],
+          ["README", "https://github.com/Panniantong/Agent-Reach/blob/main/README.md"],
+          ["文档", "https://github.com/Panniantong/Agent-Reach/tree/main/docs"],
+          ["Discord 社区", "https://discord.gg/FN6hpGrYKg"],
+          ["贡献者", "https://github.com/Panniantong/Agent-Reach/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

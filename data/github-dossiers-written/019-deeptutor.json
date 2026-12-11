@@ -1,0 +1,149 @@
+{
+  "HKUDS/DeepTutor": {
+    "asOf": "2026-12-11",
+    "verdict": "一个「终身个性化辅导」的 agent 原生学习工作台：把答疑、研究、创作、练习连成一套系统，Chat/Quiz/Research/Solve/Mastery Path 等多种学习模式共享上下文。最大亮点是可审视的记忆系统——L1 轨迹、L2 事实、L3 综合，个性化看得见、改得动、可审计。有 arXiv 论文背书，HKUDS 团队出品，6.7 万星。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：agent 原生的学习工作台，把辅导、研究、创作和练习连在一个可扩展系统里。一个 runtime 支撑多种学习模式——Chat、Quiz、Research、Visualize、Solve、Mastery Path、Reading 等——它们共享会话上下文，又各自有专门的工作流。",
+          "它是「连接起来的学习工作区」：Home、Learning、Resources 把 Chat、Books、Reading、Practice、Task Board、Calendar、学习笔记本串起来，材料、进度和学习上下文共享。知识这块支持用 LlamaIndex、PageIndex、GraphRAG 或 LightRAG 建版本化知识库，接外部知识源，边看文档/视频/音频边学，引用能溯源到出处。",
+          "它有个很不一样的设计——「Partners and subagents」：可以咨询 Claude Code、Codex、Grok CLI 这样的活 agent，导入过去的对话，或跑有自己记忆、资源和 IM 渠道的常驻 Partner。加上可审视的记忆（L1 traces / L2 facts / L3 synthesis），个性化不再是黑盒——你在 Memory Graph 里能看到证据链、能编辑。",
+          "它还有 arXiv 论文（2604.26962）讲设计思想，有官方文档站 deeptutor.info、面向大众的产品 deeptutor.studio，以及赞助商（ModelGo、ModelScope、SiliconFlow）。核心作者 pancacake 一人 2,387 次提交，是绝对主力。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "HKUDS/DeepTutor（Apache-2.0）"],
+          ["组织", "HKUDS（香港大学团队）"],
+          ["形态", "agent 原生学习工作台（Web + CLI + 桌面）"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "66,844 / 8,050"],
+          ["创建 / 最近推送", "2025-12-28 / 2026-12-10"],
+          ["最新版本", "v1.7.0（2026-10-28）"],
+          ["知识库后端", "LlamaIndex / PageIndex / GraphRAG / LightRAG"],
+          ["论文", "arXiv:2604.26962"],
+          ["官网", "deeptutor.info / deeptutor.studio"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "作者 pancacake 一人贡献 2,387 次，占绝对多数；其余是稳定社区贡献者。这是典型的「核心作者主导 + 论文驱动」的研究型项目。",
+        "items": [
+          { "name": "pancacake", "role": "核心作者 · 2,387 次提交", "note": "项目主导者，DeepTutor 的设计与实现核心。", "url": "https://github.com/pancacake" },
+          { "name": "evan188199-tech", "role": "119 次提交", "note": "", "url": "https://github.com/evan188199-tech" },
+          { "name": "Pinkllow", "role": "116 次提交", "note": "", "url": "https://github.com/Pinkllow" },
+          { "name": "rudycelekli / rudycelekli", "role": "55 次提交", "note": "榜单常客贡献者。", "url": "https://github.com/rudycelekli" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "多学习模式", "desc": "Chat、Quiz、Research、Visualize、Solve、Mastery Path、Reading 共享上下文，各有专门工作流。" },
+          { "title": " grounded 阅读", "desc": "用 GraphRAG/LightRAG 等建版本化知识库，边学文档/视频/音频，引用溯源到出处。" },
+          { "title": "可审视记忆", "desc": "L1 轨迹、L2 事实、L3 综合三层记忆，个性化可见可改，Memory Graph 里可审计证据链。" },
+          { "title": "伙伴与子 agent", "desc": "咨询 Claude Code/Codex/Grok CLI，导入历史对话，或跑有独立记忆和 IM 渠道的常驻 Partner。" },
+          { "title": "可扩展", "desc": "persona、内置/社区技能、MCP 服务、CLI 应用、生成模型，都通过一个 agent 原生 runtime 接入。" },
+          { "title": "多端安装", "desc": "桌面版（macOS/Windows）、Docker、PyPI（Web+CLI）、CLI-only、源码五种路径。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "安装路径很多，README 按使用场景分了五档；还专门给了一段「让 agent 帮你装」的 prompt。",
+        "items": [
+          {
+            "title": "Docker（最快全 App 体验）",
+            "desc": "不用装 Python/Node，一条命令跑完整 Web App，命名卷保留数据。",
+            "code": "docker run --rm --name deeptutor \\\n  -p 127.0.0.1:3782:3782 \\\n  -v deeptutor-data:/app/data \\\n  ghcr.io/hkuds/deeptutor:latest"
+          },
+          {
+            "title": "PyPI（Web + CLI）",
+            "desc": "Python 3.11–3.14 + Node.js 20.9+；deeptutor[full] 装 Web+CLI，裸 deeptutor 只装核心 chat 和 SDK。",
+            "code": "pip install -U \"deeptutor[full]\"\ndeeptutor init\ndeeptutor start"
+          },
+          {
+            "title": "CLI-only",
+            "desc": "最小终端安装，核心 wheel，不需 Node 和 Web 前端。",
+            "code": "pip install -U deeptutor\ndeeptutor init --cli\ndeeptutor chat"
+          },
+          {
+            "title": "让 agent 帮你配置",
+            "desc": "README 给了一段 prompt，让有终端权限的 agent 读 SKILL.md 和 AGENTSETUP.md 自动识别安装、连 provider、选模型；明确要求不要把 API key 贴进聊天或打印。",
+            "code": "# 复制 README 的 'Let your agent setup for you' prompt 给你的 agent"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型 Python monorepo，Web 前端、CLI、桌面、知识库插件分层清晰，工程配置齐全（多 compose 变体、secrets baseline、import linter）。",
+        "tree": [
+          "DeepTutor/",
+          "├── deeptutor/           核心引擎",
+          "├── deeptutor_cli/        CLI",
+          "├── deeptutor_web/ / web/  Web 前端",
+          "├── apps/                 应用（含桌面）",
+          "├── packages/ / plugins/ / eduhub/   包、插件、教育 hub",
+          "├── docs/ / docs-for-dev/",
+          "├── SKILL.md / AGENTS.md  给 agent 的安装/协作说明",
+          "├── compose*.yml / docker-compose*.yml   多种部署",
+          "├── tests/",
+          "└── pyproject.toml / requirements/"
+        ],
+        "modules": [
+          ["deeptutor/", "核心：多学习模式、记忆系统、知识库集成、agent runtime。"],
+          ["packages/ + plugins/", "扩展层：MCP、技能、知识库后端（LlamaIndex/GraphRAG 等）作为插件接入。"],
+          ["deeptutor_web/ + web/", "Web 工作台：Home/Learning/Resources 与学习笔记本。"],
+          ["SKILL.md + docs-for-dev/AGENTSETUP.md", "让 terminal-capable agent 自动完成安装与验证的说明。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "React/Node", "GraphRAG/LightRAG", "MCP", "Docker"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 以一句定位（Lifelong Personalized Tutoring）开场，紧接 Features / Get Started / Explore / CLI / Ecosystem / Community 的导航。开头放赞助商和合作伙伴表格（ModelGo、ModelScope、SiliconFlow），把商业化关系摆在明面上。",
+          "Key Features 一段信息密度高：一个 runtime 多学习模式、连接式工作区、grounded 知识、Partners/subagents、可审视记忆、可扩展——六条把「agent 原生学习工作台」这个概念拆成了可理解的组件。其中「可审视记忆」的三层设计是它区别于普通 AI 导师的核心卖点。",
+          "「Let your agent setup for you」是很有时代感的一段：它不教你一步步装，而是给一段 prompt 让你的 coding agent 自己去读 SKILL.md、识别安装、连 provider、验证。而且 prompt 里明确写了「别让我贴 API key、别打印 key」——把安全边界写进自动化指令，说明作者懂 agent 时代的安装体验该怎么设计。",
+          "安装章节按 Desktop / Docker / PyPI / Source / CLI 分五档，每档写清前提、命令和升级注意事项（比如从 1.6.15 升级要先停服务、备份 runtime home、卸载旧 deeptutor-cli）。这种把自己升级坑写清楚的文档，是长期维护项目的自觉。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "多学习模式共享上下文 + 可审视三层记忆，个性化透明可审计，设计有深度",
+          "有 arXiv 论文支撑，不是拍脑袋产品",
+          "知识库后端选择多（LlamaIndex/GraphRAG/LightRAG），可接外部源、引用可溯源",
+          "Partners/subagents 接入 Claude Code/Codex 等活 agent，扩展性强",
+          "安装路径覆盖全，还有「让 agent 帮你装」的贴心设计"
+        ],
+        "watch": [
+          "功能面很大，完整用起来配置链长（provider/embedding/search/Node/…）",
+          "作者一人主导（2,387 次提交），bus factor 偏高",
+          "v1.6.15 之前升级有明确的迁移步骤，老用户要按指南备份",
+          "记忆和个性化依赖持续使用，冷启动阶段价值有限",
+          "有商业产品（deeptutor.studio）与赞助，开源版与产品版功能边界要看清"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/HKUDS/DeepTutor"],
+          ["官方文档", "https://deeptutor.info"],
+          ["产品站", "https://deeptutor.studio"],
+          ["论文", "https://arxiv.org/abs/2604.26962"],
+          ["README", "https://github.com/HKUDS/DeepTutor#readme"],
+          ["贡献者", "https://github.com/HKUDS/DeepTutor/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

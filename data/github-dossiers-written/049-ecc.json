@@ -1,0 +1,160 @@
+{
+  "affaan-m/ECC": {
+    "asOf": "2026-12-11",
+    "verdict": "给 AI 编码 agent 装上一整套「工程操作系统」——不是单条 prompt，而是一套可安装的 harness 性能优化系统：72 个专职 agent、328 个 skill、99 个旧命令兼容层，加上 hooks、规则、记忆和 AgentShield 安全扫描。32 万星、4.7 万 fork，MIT。核心流程 plan→test→implement→review→verify→remember→improve，让 agent 先规划再动手、用测试验证、换上下文自审、记住重要的东西，再把反复成功的经验沉淀成可复用 skill。作者 affaan-m，Claude Code 体验最佳，同时适配 Codex、Kimi Code、Cursor、Gemini、Zed、Copilot 等几十种 harness。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：ECC 是一个「agent harness 性能优化系统」——它给 AI 编码 agent 配齐一套协同工作的工程系统和工具箱，让它写代码时不再靠临场发挥，而是按一套固定流程做事。README 把这套流程写成一条链：plan → test → implement → review → verify → remember → improve。",
+          "作者的原话很到位：你的 agent 会写代码，但 ECC 给它一套协同的工程系统——先规划再动手、用测试验证改动、换一个全新上下文审查自己的工作、记住重要的东西、把反复的成功变成可复用的 skill 和 workflow。你不用在每条 prompt 里重建这套流程，装一次，它就成为 agent 的工作方式。",
+          "规模是关键差异点：72 个 agent（分别负责规划、审查、构建修复、安全、架构和领域专项）、328 个 skill、99 个 legacy command shims（旧命令兼容层），外加 hooks、rules、memory、continuous learning 和 AgentShield 安全扫描。这已经不是一个小技能包，而是一整套「agent 工程方法论 + 资产库」。",
+          "项目有三个不能混用的公开标识：GitHub 源码仓库是 affaan-m/ECC；Claude marketplace/plugin 标识是 ecc@ecc（故意用短名，避免 Desktop/API 校验器的长度限制）；npm 包名是 ecc-universal。三套名字是有意为之，npm 按版本 tag 发版（2.1、2.2……）而不是按每次 commit，想要最新代码直接从 git 装。",
+          "兼容性讲得很诚实：Claude Code 今天体验最好，Codex 和 Qoder 有原生 plugin 路径，Cursor、OpenCode、Gemini、Zed、GitHub Copilot、Antigravity、Qwen 等提供的是「能力受限」的 adapter——README 专门有一张 support status matrix，让你别指望功能对齐。作者 affaan-m 以 1780 次提交绝对主力，haelyra（974 次）、montjeffrey（184 次）跟进，32 万星、4.7 万 fork，MIT 开源，主页 ecc.tools。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "affaan-m/ECC（MIT）"],
+          ["形态", "agent harness 性能优化系统（agents + skills + hooks + memory + 安全扫描）"],
+          ["主语言 / 协议", "JavaScript / MIT"],
+          ["Stars / Forks", "320,990 / 47,018"],
+          ["开放 issues", "307"],
+          ["创建 / 最近推送", "2026-01-18 / 2026-12-10"],
+          ["作者 / 主页", "affaan-m / ecc.tools"],
+          ["核心规模", "72 agents · 328 skills · 99 legacy command shims"],
+          ["核心流程", "plan→test→implement→review→verify→remember→improve"],
+          ["版本", "ECC 2.2（示例包 ecc-universal@2.2.3）"],
+          ["三套标识", "affaan-m/ECC（git）· ecc@ecc（plugin）· ecc-universal（npm）"],
+          ["最佳适配", "Claude Code；Codex/Qoder 原生；其它 harness 能力受限 adapter"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "affaan-m 以 1780 次提交绝对主力，haelyra（974 次）是第二主力，两人贡献了绝大部分代码。montjeffrey、L4XB、shoyann 等社区成员跟进，dependabot 负责依赖更新。",
+        "items": [
+          { "name": "affaan-m", "role": "作者 · 1780 次提交", "note": "项目主导者，ECC 体系的原创设计者。", "url": "https://github.com/affaan-m" },
+          { "name": "haelyra", "role": "974 次提交", "note": "第二主力贡献者。", "url": "https://github.com/haelyra" },
+          { "name": "montjeffrey", "role": "184 次提交", "note": "主要社区贡献者。", "url": "https://github.com/montjeffrey" },
+          { "name": "L4XB", "role": "84 次提交", "note": "", "url": "https://github.com/L4XB" },
+          { "name": "shoyann", "role": "59 次提交", "note": "", "url": "https://github.com/shoyann" },
+          { "name": "dependabot[bot]", "role": "84 次提交", "note": "依赖自动更新机器人（非人工维护者）。", "url": "https://github.com/dependabot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "全流程工程闭环", "desc": "plan→test→implement→review→verify→remember→improve，把高手做事的固定流程装进 agent。" },
+          { "title": "72 个专职 agent", "desc": "规划、审查、构建修复、安全、架构、领域专项各有专门角色，不是万能 prompt 堆砌。" },
+          { "title": "328 个 skill + 记忆", "desc": "跨会话记住重要的东西，把反复成功的经验沉淀成可复用 skill 和 workflow。" },
+          { "title": "换上下文自审", "desc": "用一个全新上下文审查自己的工作，避免「自己给自己打分」的盲区。" },
+          { "title": "AgentShield 安全扫描", "desc": "内置安全扫描，配合 hooks、rules 做行为约束。" },
+          { "title": "多 harness 适配", "desc": "Claude Code 最佳，Codex/Qoder 原生，Cursor/Gemini/Zed/Copilot 等能力受限 adapter。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "推荐 universal guided setup 向导：它先盘点官方 marketplace 和所有安装范围，预检每个选择，最后只确认一次才写入。关键纪律：同一个 harness 只选一种安装方式，绝不叠加。",
+        "items": [
+          {
+            "title": "通用向导（最推荐）", "desc": "一次装好，后续更新、改范围、改 hook profile 都靠重复运行同一条命令。",
+            "code": "npx ecc-universal@2.2.3 install --guided\n# 多 harness：一次选 Claude + Codex + Kimi\nnpx ecc-universal@2.2.3 install --guided --harness claude --harness codex --harness kimi \\ --claude-scope local --claude-hooks standard --profile core --yes"
+          },
+          {
+            "title": "先 dry-run 预检", "desc": "不确定时先干跑，不写入任何东西。",
+            "code": "npx ecc-universal@2.2.3 install --guided --harness codex --dry-run\nnpx ecc-universal@2.2.3 install --profile core --target kimi --dry-run"
+          },
+          {
+            "title": "Claude Code 原生插件路径", "desc": "用 marketplace + install；选了这条就到此为止，别再跑完整手动安装。",
+            "code": "/plugin marketplace add https://github.com/affaan-m/ECC\n/plugin install ecc@ecc\n# 验证：新会话里 /plugin list 看 ecc@ecc 是否启用"
+          },
+          {
+            "title": "Windows 首次安装", "desc": "先装 Node.js 18+、Git、Claude Code，确认三个命令都能跑，再走向导。",
+            "code": "node --version\ngit --version\nclaude --version\n# 个人配置选 Global user + Standard hooks"
+          },
+          {
+            "title": "规则包手动补装", "desc": "Claude Code 插件无法分发 rules，按需手动拷贝规则包（从 common + 你实际用的语言包开始）。",
+            "code": "git clone https://github.com/affaan-m/ECC.git\ncd ECC\nmkdir -p ~/.claude/rules/ecc\ncp -R rules/common ~/.claude/rules/ecc/\ncp -R rules/typescript ~/.claude/rules/ecc/  # 换成你的技术栈"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录有大量点开头的多 harness 适配目录（.claude/.codex/.cursor/.gemini/.zed/.kimi/.qwen/.openclaw 等），内容资产集中在 agents/、skills/、commands/、hooks/、rules/、workflows/，安装与向导逻辑在 scripts/ 和 ecc2/。",
+        "tree": [
+          "ECC/",
+          "├── agents/              72 个专职 agent",
+          "├── skills/              328 个 skill",
+          "├── commands/            slash 命令定义",
+          "├── hooks/ / rules/ / workflows/  hook、规则包、工作流",
+          "├── memory 相关 / contexts/ / scaffolds/ / schemas/  记忆、上下文、脚手架、schema",
+          "├── legacy-command-shims/  99 个旧命令兼容层",
+          "├── plugins/ / manifests/ / integrations/ / mcp-configs/  插件与集成",
+          "├── ecc2/ / scripts/     ECC 2.2 逻辑与 ecc.js（list-installed/doctor）",
+          "├── .claude/ / .codex/ / .cursor/ / .gemini/ / .zed/ / .kimi/ / .qwen/ / .openclaw/ …  多 harness 适配",
+          "├── install.sh / install.ps1  安装脚本",
+          "├── src/ / tests/ / docs/ / examples/  源码、测试、文档、例子",
+          "├── README.md / README.zh-CN.md / CLAUDE.md / AGENTS.md / SOUL.md",
+          "└── LICENSE（MIT）/ CHANGELOG.md / CONTRIBUTING.md / SECURITY.md"
+        ],
+        "modules": [
+          ["agents/", "72 个专职 agent，覆盖规划、审查、构建修复、安全、架构、领域专项。"],
+          ["skills/", "328 个 skill，是 ECC 的能力主体，配合 hooks/rules 约束行为。"],
+          ["hooks/ + rules/", "行为约束与规则包；插件不分发 rules，需按需手动拷贝到目标 harness。"],
+          ["legacy-command-shims/", "99 个旧命令兼容层，照顾老版本用户。"],
+          ["ecc2/ + scripts/", "ECC 2.2 安装/更新/诊断逻辑，如 node scripts/ecc.js list-installed、doctor。"],
+          ["点开头适配目录", "每个 harness 一套（.claude/.codex/.cursor/.gemini/.zed/…），实现「一套资产多宿主安装」。"]
+        ],
+        "stack": ["JavaScript", "MIT", "Agent Skills", "多 harness 适配", "Hooks/Rules", "AgentShield 安全扫描", "npm/package runners"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇用一张对比把定位讲清楚：你的 agent 会写代码，ECC 给它一套协同的工程系统和工具箱。紧接着给出核心流程链 plan→test→implement→review→verify→remember→improve，并强调「不用在每条 prompt 里重建，装一次成为工作方式」。",
+          "Install 部分是全文重心，篇幅极长且把「别叠加安装方式」讲到近乎偏执。它先给推荐路径 universal guided setup，Windows 首次用户有逐字 copy-paste 的 walkthrough（先确认 node/git/claude 三个命令都在）。然后反复强调 pick one path only per harness：同一个 harness 叠加多种安装方式会导致 skill、command、hook、配置重复；装到多个不同 harness 则没问题。已经叠乱的，直接跳到 Reset/Uninstall。",
+          "README 对三个标识符（affaan-m/ECC、ecc@ecc、ecc-universal）单独开了命名迁移说明，讲清为什么 npm 名和 plugin 名不一样、为什么 plugin 用短名、为什么版本按 tag 不按 commit。这种「把用户最容易踩坑的地方前置讲透」的处理很成熟。",
+          "它还明确边界：version pin（如 2.2.3）只是版本选择，不是安全审计或完整性校验；ecc-install 只是 ecc-universal 里的二进制名，不是独立 npm 包，别用 npx ecc-install 这种错误命令；Yarn Classic 1 没有 yarn dlx。这些细节体现作者对真实用户报错场景的熟悉。结尾提供安装/运行时问题表单和 ecc feedback 命令，并声明 ECC 从不自动上传诊断数据——安全和隐私讲得清楚。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "体系完整度极高：72 agents + 328 skills + hooks/rules/memory + 安全扫描，一套装齐",
+          "流程闭环设计（规划→测试→实现→审查→验证→记忆→改进），直击 agent 走捷径痛点",
+          "安装向导工程化：预检、范围盘点、一次确认、dry-run、多 harness 一次选，防呆做得细",
+          "把「别叠加安装方式」和三个标识符讲得极透彻，踩坑成本降到最低",
+          "隐私边界清楚（不自动上传诊断），32 万星、MIT、中文 README 齐全"
+        ],
+        "watch": [
+          "体系非常重，328 skill + 72 agent 对个人/小项目明显 overkill，且需时间消化",
+          "能力对齐不均：只有 Claude Code 完整，其它多数 harness 是能力受限 adapter",
+          "同一个 harness 只能选一种安装方式，规则包还需手动补装，配置纪律要求高",
+          "版本按 tag 发布，想要最新 commit 得从 git 装；pin 版本不等于安全校验",
+          "32 万星、日更节奏，资产体量大导致一致性和更新维护压力高"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/affaan-m/ECC"],
+          ["主页", "https://ecc.tools"],
+          ["README", "https://github.com/affaan-m/ECC/blob/main/README.md"],
+          ["中文 README", "https://github.com/affaan-m/ECC/blob/main/README.zh-CN.md"],
+          ["Skills 目录", "https://github.com/affaan-m/ECC/tree/main/skills"],
+          ["Agents 目录", "https://github.com/affaan-m/ECC/tree/main/agents"],
+          ["贡献者", "https://github.com/affaan-m/ECC/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

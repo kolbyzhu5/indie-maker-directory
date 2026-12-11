@@ -1,0 +1,158 @@
+{
+  "we-promise/sure": {
+    "asOf": "2026-12-11",
+    "verdict": "Sure 是一个开源的个人理财应用，来历很有故事：它是 Maybe Finance 的社区 fork。Maybe 团队 2021–2022 年做了功能完整的理财/财富管理 app（甚至含「Ask an Advisor」连线真人 CFP/CFA），烧了近百万美元后 2023 年停止开发并开源；托管版也短暂尝试后作罢。社区接手 fork 维持项目活着。Sure 可用 Docker 自托管，网页/macOS 桌面/移动 app/API/LLM agent 都能访问。Ruby、AGPL-3.0、19,440 星。注意商标红线：fork 里不许用「Maybe」名字和 logo。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：The personal finance app for everyone (by everyone)——人人可用、人人共建的个人理财应用。它是 completely working 的理财 app，可用 Docker 自托管，通过浏览器、macOS 桌面 app、移动 app、API 客户端以及 LLM agent 访问。",
+          "来历是 README 的重头戏：Maybe Finance 团队在 2021–2022 年大部分时间构建了一个功能完整的个人理财与财富管理 app，甚至包含「Ask an Advisor」——订阅用户可连线真人 CFP/CFA（注册理财规划师/特许金融分析师）。但商业上没跑通，2023 年中停止开发。前后投入近 100 万美元（员工、外包、数据供应商、基础设施等）后，团队把 app 开源，目标是让用户免费自托管、最终推出收费不高的托管版。",
+          "他们确实短暂推出过托管版，但同样没跑成——至少不是可持续的 B2C 生意。于是就有了现在：一个社区维护的 fork，让代码库活下去，看下一步走向。这是典型的「商业失败但开源重生」样本。",
+          "Fork 与归属规则写得很清楚：这是已归档 Maybe Finance 仓库的社区 fork，可在 AGPLv3 下自由 fork，但希望大家留下来在这里贡献。为合规与避商标纠纷：fork 必须保留原始 AGPLv3 许可、README 明确声明基于 Maybe Finance 但与其公司无关联；「Maybe」是 Maybe Finance Inc. 的商标，fork 中（含 logo）不得使用；「Sure」不是商标，指代这个社区 fork。",
+          "性能与开发：数据密集型应用难免有性能问题，项目用公开的 Skylight 仪表盘展示 demo 站点的问题请求与堆栈，欢迎性能贡献。自托管用户从最新 release 下载 compose 文件（main 分支的 compose.example.yml 是开发用、可能需要更新的镜像）；本地开发则需要 Ruby 等一整套环境。",
+          "截至 2026-12-11，约 19,440 星、1,723 fork、1,128 个开放 issue，2025-07-23 创建（作为社区 fork）、最近推送 2026-12-11。主语言 Ruby，AGPL-3.0 许可，we-promise 组织维护，jaysbeekay（605 次提交）与 jjmata（490）主导。目录是 Rails 应用典型结构（app/、config/、db/、spec/、test/），另有 desktop/、mobile/、charts/（Helm）、docs/ 等，说明桌面/移动/容器部署都在同一仓库。",
+          "来源边界：README 的 Requirements 段（本地开发依赖清单）在素材中因审批拦截未完整读取，本文未逐项列出版本要求；以官方 README 为准。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "we-promise/sure"],
+          ["形态", "开源个人理财应用（Rails + 多端）"],
+          ["主语言 / 许可证", "Ruby / AGPL-3.0"],
+          ["Stars / Forks", "19,440 / 1,723"],
+          ["开放 issues", "1,128"],
+          ["创建 / 最近推送", "2025-07-23 / 2026-12-11"],
+          ["定位", "人人可用、人人共建的个人理财 app"],
+          ["前身", "Maybe Finance（2023 年中停运并开源，投入近 100 万美元）"],
+          ["访问端", "浏览器、macOS 桌面、移动 app、API 客户端、LLM agent"],
+          ["部署", "Docker 自托管（compose 文件从 release 下载）"],
+          ["许可约束", "AGPLv3；fork 须保留许可并声明与 Maybe Finance 无关联"],
+          ["商标红线", "「Maybe」名称与 logo 不得用于 fork；「Sure」可用"],
+          ["性能透明", "公开 Skylight 仪表盘展示问题请求与堆栈"],
+          ["官网", "sure.am"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "we-promise 组织（社区 fork）维护；贡献者数据依据缓存，含自动依赖机器人。",
+        "items": [
+          { "name": "jaysbeekay", "role": "605 次提交 / 主导", "note": "核心维护者。", "url": "https://github.com/jaysbeekay" },
+          { "name": "jjmata", "role": "490 次提交", "note": "主要贡献者。", "url": "https://github.com/jjmata" },
+          { "name": "zachgoll", "role": "230 次提交", "note": "主要贡献者。", "url": "https://github.com/zachgoll" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "个人理财自托管", "desc": "免费自建理财 app，数据留在自己手里。" },
+          { "title": "多端访问", "desc": "网页、桌面、移动、API 与 LLM agent 都能接。" },
+          { "title": "财富管理", "desc": "继承 Maybe 的完整理财与财富管理功能。" },
+          { "title": "顾问功能前身", "desc": "Maybe 曾有连线真人 CFP/CFA 的 Ask an Advisor（fork 是否保留以实际为准）。" },
+          { "title": "社区共建", "desc": "开源 fork，AGPLv3，欢迎功能与性能贡献。" },
+          { "title": "性能透明", "desc": "公开 Skylight 看板，问题请求与堆栈开放可查。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么上手",
+        "intro": "分自托管用户与开发者两条路；下面按 README 结构整理，依赖版本以官方为准。",
+        "items": [
+          {
+            "title": "自托管（用户）",
+            "desc": "从最新 release 下载 compose 文件，按自托管指南启动。",
+            "code": "# 从 GitHub Releases 下载 compose 文件（不要用 main 分支的开发版 compose）\n# 按 Self-hosting 指南启动"
+          },
+          {
+            "title": "多端接入",
+            "desc": "浏览器外还有桌面/移动/API/LLM agent 客户端。",
+            "code": "# 见 Sure Clients 总览：Web / macOS / Mobile / API / LLM agents"
+          },
+          {
+            "title": "开发者本地跑",
+            "desc": "克隆后按 README 的 Requirements 与本地开发指南配置。",
+            "code": "# Ruby 环境 + bundle install + 数据库配置\n# 具体版本见 README Requirements（本次素材未完整读取）"
+          },
+          {
+            "title": "Fork 合规",
+            "desc": "若要 fork，保留 AGPLv3 并声明非 Maybe Finance 官方；不得使用 Maybe 名称与 logo。",
+            "code": "# README 需声明：based on Maybe Finance, not affiliated with or endorsed by Maybe Finance Inc.\n# 不得使用「Maybe」商标与 logo"
+          },
+          {
+            "title": "参与贡献",
+            "desc": "性能改进尤其欢迎，可参考公开 Skylight 看板定位问题请求。",
+            "code": "# 公开看板：skylight.io/app/applications/s6PEZSKwcklL"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Rails 应用 + 多端目录，按缓存目录树拆解。",
+        "tree": [
+          "sure/",
+          "├── app/ config/ db/ lib/       Rails 应用主体、配置、数据库、库",
+          "├── spec/ test/                RSpec 与测试",
+          "├── desktop/ mobile/           桌面与移动客户端",
+          "├── charts/                    Helm 图表",
+          "├── docs/ design/              文档与设计",
+          "├── Dockerfile compose.example.yml  容器部署",
+          "├── Gemfile Gemfile.lock .ruby-version  Ruby 依赖与版本",
+          "└── SECURITY.md CONTRIBUTING.md AGENTS.md  安全/贡献/agent 说明"
+        ],
+        "modules": [
+          ["app/", "Rails MVC 主体，理财业务逻辑。"],
+          ["db/", "数据库迁移与结构。"],
+          ["desktop/ mobile/", "桌面与移动客户端代码。"],
+          ["charts/", "Helm 部署图表。"]
+        ],
+        "stack": ["Ruby on Rails", "PostgreSQL（推断）", "Docker", "Helm", "React/前端（compose 含 node 依赖）", "RSpec"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是截图 + 一句话定位（personal finance app for everyone, by everyone）和 Discord/网站/Issues 入口，接着一整节 Backstory 讲 Maybe Finance 的兴衰——这是全文最有内容的部分：从做完整理财 app、连线真人顾问，到商业失败、烧掉近百万美元、开源，再到托管版短暂尝试失败、社区 fork 接手。叙事坦诚，把项目来历交代得清清楚楚。",
+          "「Hosting Sure」确认 app 可用 Docker 自托管，且被浏览器、桌面、移动、API、LLM agent 多端访问；「Forking and Attribution」把 AGPLv3 与商标边界讲死——保留许可、声明无关联、不得用 Maybe 名字和 logo、Sure 可用。",
+          "「Performance Issues」公开 Skylight 看板，把 demo 站点的问题请求与堆栈开放出来，并欢迎性能贡献——数据密集型应用的透明做法。「Local Development Setup」区分自托管用户（从 release 下 compose）与开发者（main 分支 compose 是开发用），避免用户踩版本坑。",
+          "「Requirements」段列出本地开发前置条件，但本次素材在该段的读取被审批拦截、未完整呈现，本文未逐项列出版本，需以官方 README 为准。",
+          "来源边界：README 底部的 Maybe/Sure 商标说明已读到（两者均 AGPLv3，Maybe 是商标、Sure 不是）；中间依赖清单缺失，其余按可读文本整理。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "开源个人理财 app，可自托管、数据自主，多端覆盖全",
+          "继承 Maybe Finance 近百万美元投入的完整功能底子",
+          "社区 fork 让项目延续，AGPLv3 授权清晰",
+          "性能问题用公开看板透明呈现，欢迎贡献",
+          "1,128 issue 反映真实使用与活跃维护"
+        ],
+        "watch": [
+          "前身商业失败、托管版也没跑通，长期可持续性与商业模式存疑",
+          "1,128 个开放 issue，数据密集型应用性能问题多",
+          "AGPLv3 传染性强，fork 与集成要注意许可义务",
+          "商标红线严格：fork 不得用 Maybe 名称/logo",
+          "素材中本地开发依赖清单未完整读取，部署细节需查官方文档",
+          "个人理财涉及敏感财务数据，自托管时要做好安全与备份"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/we-promise/sure"],
+          ["官网", "https://sure.am"],
+          ["性能看板", "https://www.skylight.io/app/applications/s6PEZSKwcklL"],
+          ["自托管指南", "https://github.com/we-promise/sure/blob/main/docs/self-hosting.md"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "tradermonty/claude-trading-skills": {
+    "asOf": "2026-12-11",
+    "verdict": "Claude Trading Skills 是给「时间有限的个人投资者」用 Claude 把投资/交易判断流程化的一套 Skills：以长期投资、ETF、股息股为 Core，行情合适时以有纪律的波段交易为 Satellite 追加收益。作者反复强调目的不是把买卖决策甩给 AI，而是把「看市场、管风险、做计划、记录、复盘」变成可复现流程——「first for self, open for others」。Python、MIT、10,570 星。明确声明：不荐股、不保收益、不自动下单。注意本次素材 README 为日语版，本文按语义转写中文。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给时间有限的个人投资者、用 Claude 把投资与交易判断「流程化」的 Claude Skills 集合。起点是作者自己想用 AI 改善交易流程；定位是「first for self, open for others」——先做成自己真用的实践工作流，再开放给有同样约束的人。",
+          "目标用户很具体：长期投资/ETF/股息股为 Core，行情配合时以有纪律的波段（swing）为 Satellite 追求附加回报的投资者；想定期体检持仓、在看标的之前先看市场环境与风险、把交易记录下来从复盘改进的人。明确不适合：完全自动交易、把买卖信号甩给 AI、以短线剥头皮为主的人。",
+          "立场反复强调「不甩锅给 AI」：目的不是把买卖判断交给 AI，而是把市场确认、风险管理、交易计划、记录、复盘变成可复现的流程。README 直接写明「这不是信号推送或收益保证项目，是想建立更好决策流程的交易者的工具箱」。",
+          "免责声明写得极重：仅用于教育、研究与流程改进；不提供金融建议、投资顾问、税务/法律建议、买卖信号或券商下单执行；投资有本金损失风险；历史表现、回测、筛选结果、报告与 AI 生成的分析都不保证未来成果；最终买卖判断、仓位、税务合规、券商使用全由用户自己负责；MIT「AS IS, WITHOUT WARRANTY」。",
+          "核心方法论是 Core + Satellite 双层，并配「工作流 manifest」：workflows/ 下是机器可读的 manifest，按顺序记录用到的 skill、判断关卡（gate）与产物（artifact）流转；新手建议从几条现成 workflow 起步，包括「第一周」（安装→无需付费数据 API 的市场确认→第一条 journal→第一次周度复盘）。六个 skillset 按目标分组（market-regime、core-portfolio、dividend-income、swing-opportunity、trade-memory、strategy-research），由 Navigator 引用。",
+          "成本与入口很诚实：Claude Web 的 Skills 在 Free/Pro/Max/Team/Enterprise 可用（条件可能变），Claude Code 需单独账号要求、不含在 claude.ai 免费计划里；FMP/FINVIZ Elite/Alpaca 等数据/券商联动是可选或仅特定 workflow 需要。给了五个「无需 API key」的入口 skill（market-breadth-analyzer、uptrend-analyzer、position-sizer、trader-memory-core、signal-postmortem），用公开 CSV、纯计算、本地 YAML 就能跑最小闭环——并强调「无 API」不等于「无外部数据」，仍需公开 CSV/图表/本地文件。",
+          "截至 2026-12-11，约 10,570 星、1,561 fork、51 个开放 issue，2025-10-19 创建、最近推送 2026-12-11。主语言 Python，MIT 许可，tradermonty（880 次提交）主导，有日文 README 与英文 README、PROJECT_VISION 双语版。仓库工程化认真：skills-index.yaml 是元数据正本、workflows 经 --strict-workflows 校验、多个 skill 自动生成器、质量仪表盘、兼容性矩阵。",
+          "来源边界：本次素材的 README 为日语版（仓库根目录另有 README.md 英文版），本文按语义转写中文，术语与措辞可能与英文原版有出入；详细 skill 目录（Catalog）在素材中是自动生成的占位标记、无正文，本文未逐项列出全部技能；回测/信号类描述均为项目自述，未验证其有效性。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "tradermonty/claude-trading-skills"],
+          ["形态", "投资/交易流程 Claude Skills 集合"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "10,570 / 1,561"],
+          ["开放 issues", "51"],
+          ["创建 / 最近推送", "2025-10-19 / 2026-12-11"],
+          ["目标用户", "时间有限的个人投资者；Core 长期/ETF/股息 + Satellite 纪律波段"],
+          ["核心立场", "不做买卖甩锅，做可复现的决策流程；first for self, open for others"],
+          ["方法论", "Core + Satellite 双层 + 机器可读 workflow manifest + 判断 gate"],
+          ["六个 skillset", "market-regime、core-portfolio、dividend-income、swing-opportunity、trade-memory、strategy-research"],
+          ["无需 API 入口", "breadth、uptrend、position-sizer、trader-memory-core、signal-postmortem"],
+          ["数据源", "FMP / FINVIZ Elite / Alpaca 可选；公开 CSV + 图表 + 本地文件"],
+          ["安装", "Claude Web 上传 .skill；Claude Code 复制到 skills 目录；插件 marketplace"],
+          ["平台", "Python 3.11–3.13（共享项目），单技能保留 Python 3.9 源码兼容"],
+          ["合规", "不荐股/不保收益/不自动下单；教育研究用途；MIT AS IS"],
+          ["来源边界", "素材 README 为日语版，本文按语义转写中文"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 tradermonty 绝对主导；贡献者数据依据缓存（claude 以机器人账号出现在提交中）。",
+        "items": [
+          { "name": "tradermonty", "role": "880 次提交 / 作者", "note": "作者与核心维护者。", "url": "https://github.com/tradermonty" },
+          { "name": "pinewhite", "role": "67 次提交", "note": "主要贡献者。", "url": "https://github.com/pinewhite" },
+          { "name": "charlie-morrison", "role": "13 次提交", "note": "贡献者。", "url": "https://github.com/charlie-morrison" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "市场环境监测", "desc": "日次 workflow 给「供人确认」的方针，明确不下单。" },
+          { "title": "Core 组合体检", "desc": "定期点检长期持仓、ETF、股息股。" },
+          { "title": "波段机会筛选", "desc": "行情合适时按纪律找 Satellite 机会。" },
+          { "title": "仓位计算", "desc": "position-sizer 纯计算、无 I/O，算仓位不依赖外部数据。" },
+          { "title": "交易记录与复盘", "desc": "trader-memory-core 本地 YAML journaling，周度 digest 整理已实现损益与改进点。" },
+          { "title": "策略研究", "desc": "backtest-expert 等验证入场/出场，另有 PEAD、财报动量等工作流。" },
+          { "title": "Navigator 导航", "desc": "按你的目的推荐起始路径；workflow manifest 按顺序串起 skill 和 gate。" },
+          { "title": "数据质量自检", "desc": "data-quality-checker 查价格量级、日期星期、单位不一致等，公开发布前把关。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么上手",
+        "intro": "README 建议新手先走「第一周」路径，用无需付费 API 的五个 skill 跑通最小闭环。",
+        "items": [
+          {
+            "title": "先读文档与免责",
+            "desc": "先看 FAQ 与免责，确认这是流程工具而非信号/自动交易。",
+            "code": "# 文档站：tradermonty.github.io/claude-trading-skills\n# 先读 FAQ + 免责声明"
+          },
+          {
+            "title": "走第一周路径",
+            "desc": "安装 → 无需付费数据 API 的市场确认 → 第一条 journal → 第一次周度复盘。",
+            "code": "# workflows/ 下的 first-week manifest\n# 按顺序：安装 → 市场确认 → journal → weekly review"
+          },
+          {
+            "title": "五个无 key 入口",
+            "desc": "手工跑 breadth/uptrend/sizer/memory/postmortem 跑通最小循环。",
+            "code": "# market-breadth-analyzer（公开 CSV）\n# uptrend-analyzer（公开 CSV）\n# position-sizer（纯计算）\n# trader-memory-core（本地 YAML）\n# signal-postmortem（复盘框架）"
+          },
+          {
+            "title": "装到 Claude Code",
+            "desc": "克隆后把目标 skill 目录复制到个人/项目 skills 目录。",
+            "code": "# 个人：~/.claude/skills/<skill-name>；项目内：.claude/skills/<skill-name>\n# 顶层 skills 目录新建后需重启会话"
+          },
+          {
+            "title": "接插件市场（可选）",
+            "desc": "把仓库作为 marketplace 添加，装 analysis/screeners/backtesting/portfolio 四插件。",
+            "code": "codex plugin marketplace add tradermonty/claude-trading-skills\ncodex plugin add trading-skills-analysis@claude-trading-skills\n# 或 claude plugin marketplace add + claude plugin install"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "技能仓库，工程化程度高；按缓存目录树拆解。",
+        "tree": [
+          "claude-trading-skills/",
+          "├── skills/ skillsets/       skill 实体与按目标分组的安装单位",
+          "├── skills-index.yaml       全 skill 元数据正本",
+          "├── workflows/              Core + Satellite 工作流 manifest（正本）",
+          "├── skill-packages/         可上传 Claude Web 的 .skill 包",
+          "├── plugins/ agents/ commands/  插件与 agent/命令入口",
+          "├── scripts/                自动生成/校验/打包脚本",
+          "├── docs/                   文档站内容 + schema 说明",
+          "├── audits/ state/ config/  审计、状态、配置",
+          "├── README.md README.ja.md PROJECT_VISION.md  多语言文档",
+          "└── pyproject.toml uv.lock SECURITY.md  依赖与安全"
+        ],
+        "modules": [
+          ["skills-index.yaml", "元数据正本，Catalog/API 要求表由它自动生成。"],
+          ["workflows/", "机器可读的工作流 manifest，--strict-workflows 校验。"],
+          ["skillsets/", "六个按目标分组的安装单位，Navigator 引用。"],
+          ["scripts/", "catalog 生成、插件同步、skill 打包等自动化脚本。"]
+        ],
+        "stack": ["Python", "Claude Skills", "YAML manifest", "MCP（Alpaca，第三方）", "Codex/Claude 插件市场", "uv"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README（日语版）开头用一段自述讲缘起与定位：作者想用 AI 改善自己的交易流程，目标用户是时间有限的个人投资者，Core 长期/ETF/股息 + Satellite 纪律波段；紧接着一句「目的不是把买卖判断甩给 AI，而是把流程可复现化」，并声明开源是因为流程能给共享实践改进。",
+          "「免責」一节独立且靠前，把金融建议、收益保证、风险、历史表现不保证未来、最终责任自负、MIT AS IS 全部写明——这种把免责放在显眼位置的写法，对金融类工具是必要的克制。",
+          "「适合的人 / 不适合的人」用清单划清边界：适合想定期体检、先看环境再看标的、记录复盘的人；不适合全自动交易、甩信号、剥头皮的人。「推荐起点」指向 workflows/ 的机器可读 manifest 与「第一周」路径。",
+          "「实际需要的费用」和「无需 API key 入口」两节非常实用：讲清 Claude Web/Code 的账号要求、FMP/FINVIZ/Alpaca 是可选，并给五个无需付费 API 就能跑的 skill，还诚实提醒「无 API ≠ 无外部数据」。",
+          "仓库构成、Claude Web/Claude Code/插件市场三种安装、支持平台与兼容性矩阵、companion 工作包（Hermes Trading Research Agent）逐节展开；「主要 skill 领域」与「详细 skill 一览」是脚本从 skills-index.yaml 自动生成的占位，素材中无正文。",
+          "多个工作流示例（日次监控、周度复盘、个股研究、战略仓位、财报动量、かんち式股息）展示了 skill 的组合方式；「技能质量·自动化」介绍 data-quality-checker、skill-designer、dual-axis-skill-reviewer、skill-idea-miner 等元工具，均标注「API key 不要」。",
+          "来源边界：素材 README 为日语版，本文按语义转写中文；Catalog 与 API 要求矩阵是自动生成占位、无正文，未逐项列出；所有回测/信号/策略描述为项目自述，未验证有效性，不构成任何投资建议。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把「决策流程可复现化」而非「甩信号给 AI」作为核心立场，定位克制诚实",
+          "免责声明前置且完整，金融类工具难得的克制",
+          "Core + Satellite + workflow manifest + gate 的方法论成体系，可照着跑",
+          "五个无需付费 API 的入口 skill 让新人零成本跑通最小闭环",
+          "skills-index 正本 + 自动生成 + strict 校验 + 兼容性矩阵，工程化程度高",
+          "多目标 skillset、Navigator、质量自检工具齐全"
+        ],
+        "watch": [
+          "需要 Claude 订阅（Web 或 Code），本身不解决数据源问题",
+          "不涉及 A 股/中国市场的专门工作流（示例以美股 FMP/FINVIZ/Alpaca 为主），用户需自行适配",
+          "作者自述的场景与目标用户很窄，非该画像者价值有限",
+          "素材 README 为日语版，本文按语义转写，细节须对照英文原版",
+          "回测/信号/策略有效性未经验证，项目自己也声明不保证未来成果",
+          "多 skill + workflow + 自动化管线结构复杂，新手上手需要耐心"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/tradermonty/claude-trading-skills"],
+          ["文档站", "https://tradermonty.github.io/claude-trading-skills/"],
+          ["英文 README", "https://github.com/tradermonty/claude-trading-skills/blob/main/README.md"],
+          ["工作流说明", "https://github.com/tradermonty/claude-trading-skills/blob/main/workflows/README.md"]
+        ]
+      }
+    ]
+  }
+}

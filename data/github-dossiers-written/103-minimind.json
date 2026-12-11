@@ -1,0 +1,178 @@
+{
+  "jingyaogong/minimind": {
+    "asOf": "2026-12-11",
+    "verdict": "MiniMind 的目标是「用 3 块钱成本、2 小时，从零训出一个约 64M 的超小语言模型」，让普通个人 GPU 也能完整复现大模型训练。76,491 星、Apache-2.0、Python。它不只是模型，更是一套 LLM 教学工程：所有核心算法（Pretrain、SFT、LoRA、DPO、PPO/GRPO/CISPO、蒸馏等）用 PyTorch 原生从零实现，不依赖高层封装，覆盖 Dense+MoE、Tokenizer 训练、全阶段数据、RLHF/RLAIF、Tool Use、Agentic RL，并拓展出视觉/多模态/扩散/线性模型。作者 jingyaogong 一人 244 次提交主导，是中文 AI 圈最有影响力的教学型开源项目之一。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个让你从零亲手训练出极小语言模型的开源项目与教程。README 开宗明义——仅用 3 块钱成本与 2 小时，训练出约 64M 的 MiniMind；主线最小版本体积约为 GPT-3 的 1/2700，让普通个人 GPU 也能快速训练与复现。",
+          "它的定位是「LLM 全阶段开源复现 + 入门教程」双重身份。项目开源极简模型结构与完整训练链路，覆盖 MoE、数据清洗、预训练、SFT、LoRA、RLHF（DPO）、RLAIF（PPO/GRPO/CISPO）、Tool Use、Agentic RL、自适应思考、模型蒸馏；还拓展了视觉模型 MiniMind-V、多模态 Omni 模型 MiniMind-O、扩散语言模型 MiniMind-dLM、线性模型 MiniMind-Linear。",
+          "最鲜明的技术立场：所有核心算法代码都用 PyTorch 原生从零实现，不依赖第三方库的高层抽象。README 用了一个精彩的比喻批评「只调transformers十几行接口」的学习方式——那是「教牛顿如何使用 21 世纪的智能手机」，偏离了理解本质的初衷；而「用乐高自己拼一架飞机，远比坐头等舱飞行更令人兴奋」。",
+          "作者的动机还包括对抗充斥网络的付费 AI 课程与营销内容——那些用漏洞百出、一知半解的讲解包装的教程。MiniMind 想给每个人一个可复现、可理解、可扩展的起点。",
+          "2026-04 的最新版 minimind-3 / minimind-3-moe 对齐 Qwen3/Qwen3-MoE 生态：Dense 约 64M、MoE 约 198M-A64M，移除 shared expert；思考能力由 chat template + <think> + open_thinking 开关统一控制；新增原生 Agentic RL 训练脚本 train_agent.py（支持多轮 Tool-Use 下的 GRPO/CISPO）；Tokenizer 基于 BPE + ByteLevel 并预留 buffer token。",
+          "截至 2026-12-11，仓库 76,491 stars、9,993 forks、81 issues，创建于 2024-07-27，最近推送 2026-11-26。贡献榜 jingyaogong 244 次提交绝对主导，其余均为个位数——典型的个人教学项目。项目有中英双 README、ModelScope 在线体验。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "jingyaogong/minimind"],
+          ["形态", "超小 LLM 全阶段训练复现 + 教程"],
+          ["主语言 / 许可证", "Python / Apache-2.0"],
+          ["Stars / Forks", "76,491 / 9,993"],
+          ["开放 issues", "81"],
+          ["创建 / 最近推送", "2024-07-27 / 2026-11-26"],
+          ["作者", "jingyaogong（个人项目，244 次提交主导）"],
+          ["模型规模", "Dense 约 64M、MoE 约 198M-A64M（minimind-3）"],
+          ["训练成本/时间", "约 3 元、2 小时（单卡 3090 可复现）"],
+          ["体积对比", "主线最小版约为 GPT-3 的 1/2700"],
+          ["训练链路", "Pretrain、SFT、LoRA、DPO、PPO/GRPO/CISPO、Tool Use、Agentic RL、蒸馏"],
+          ["实现风格", "PyTorch 原生从零实现，不依赖高层封装"],
+          ["结构对齐", "Qwen3 / Qwen3-MoE 生态（minimind-3）"],
+          ["拓展模型", "MiniMind-V（视觉）、-O（Omni）、-dLM（扩散）、-Linear（线性注意力）"],
+          ["生态兼容", "transformers/trl/peft、llama.cpp/vllm/ollama、Llama-Factory"],
+          ["参考硬件", "i9-10980XE + 128GB RAM + RTX 3090 24GB + Ubuntu 20.04 + CUDA 12.2"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人教学项目，jingyaogong 一人绝对主导。项目的价值在于把完整的 LLM 训练知识开源、并用尽量通俗可复现的方式组织，社区 contribution 较少。",
+        "items": [
+          { "name": "jingyaogong", "role": "作者 / 244 次提交", "note": "项目创始人，全部训练链路与文档的主要作者。", "url": "https://github.com/jingyaogong" },
+          { "name": "iomgaa-ycz", "role": "6 次提交", "note": "贡献者。", "url": "https://github.com/iomgaa-ycz" },
+          { "name": "Linxiushen", "role": "6 次提交", "note": "贡献者。", "url": "https://github.com/Linxiushen" },
+          { "name": "Afloat16", "role": "5 次提交", "note": "贡献者。", "url": "https://github.com/Afloat16" },
+          { "name": "DaoyuanLi2816", "role": "3 次提交", "note": "贡献者。", "url": "https://github.com/DaoyuanLi2816" },
+          { "name": "wangzhaode", "role": "1 次提交", "note": "贡献者（其为 llama.cpp 等知名项目作者）。", "url": "https://github.com/wangzhaode" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "从零训练小模型", "desc": "2 小时、3 元成本，亲历从 0 到 1 构建语言模型。" },
+          { "title": "学 LLM 原理", "desc": "通过读每一行从零实现的 PyTorch 代码理解大模型内核。" },
+          { "title": "完整训练链路", "desc": "预训练→SFT→LoRA→DPO→RLAIF→Agentic RL→蒸馏全流程。" },
+          { "title": "训练自己的 Tokenizer", "desc": "BPE + ByteLevel，支持 <toolcall>/<think> 等模板标记。" },
+          { "title": "多模态拓展", "desc": "MiniMind-V/O/dLM/Linear 覆盖视觉、Omni、扩散、线性注意力。" },
+          { "title": "断点续训", "desc": "自动保存检查点，支持跨 GPU 数量恢复与 wandb/swanlab 连续性。" },
+          { "title": "第三方生态接入", "desc": "兼容 llama.cpp、vllm、ollama 推理与 Llama-Factory 训练。" },
+          { "title": "OpenAI API 服务端", "desc": "极简 API 服务 + Streamlit WebUI，支持 reasoning/tool_calls/open_thinking。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先 clone + 装依赖，再下载模型做推理体验，然后按「预训练→SFT」顺序训练，最后可接 RLAIF/Agentic RL 与第三方推理框架。国内网络用阿里云镜像与 SwanLab。",
+        "items": [
+          {
+            "title": "克隆与安装",
+            "desc": "浅克隆仓库，用阿里云镜像装依赖。",
+            "code": "git clone --depth 1 https://github.com/jingyaogong/minimind\ncd minimind && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple"
+          },
+          {
+            "title": "下载模型（推理用）",
+            "desc": "从 ModelScope 或 Hugging Face 下载 minimind-3。",
+            "code": "modelscope download --model gongjy/minimind-3 --local_dir ./minimind-3\n# 或：git clone https://huggingface.co/jingyaogong/minimind-3"
+          },
+          {
+            "title": "CLI 推理",
+            "desc": "用 eval_llm.py 加载 Transformers 格式或 PyTorch 权重。",
+            "code": "python eval_llm.py --load_from ./minimind-3\n# 或 PyTorch 权重：python eval_llm.py --load_from ./model --weight full_sft"
+          },
+          {
+            "title": "预训练（必须）",
+            "desc": "trainer 目录下跑预训练；所有脚本支持 --from_resume 1 断点续训。",
+            "code": "cd trainer && python train_pretrain.py\n# 断点续训：python train_pretrain.py --from_resume 1"
+          },
+          {
+            "title": "监督微调 SFT（必须）",
+            "desc": "预训练后做指令微调。",
+            "code": "cd trainer && python train_full_sft.py\n# 单机多卡：torchrun --nproc_per_node N train_xxx.py"
+          },
+          {
+            "title": "进阶训练与可视化",
+            "desc": "RLAIF（PPO/GRPO/CISPO）、Agentic RL、蒸馏；国内用 SwanLab 替代 WandB。",
+            "code": "# 2025 年 6 月后国内通常无法直连 WandB\n# 默认改用 SwanLab：import swanlab as wandb 即可基本兼容"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "目录按数据、模型、训练器、脚本、评测组织，核心是 trainer/ 下的从零实现训练脚本与 model/ 下的极简模型结构。",
+        "tree": [
+          "minimind/",
+          "├── trainer/               训练脚本：pretrain、full_sft、lora、dpo、rlhf(ppo/grpo/cispo)、agent 等",
+          "├── model/                 极简模型结构（Dense + MoE）与 PyTorch 权重",
+          "├── dataset/               全阶段开源数据集（收集/蒸馏/清洗/去重）",
+          "├── scripts/               推理示例、chat API、WebUI、模型转换/合并等",
+          "├── eval_llm.py            评测入口（C-Eval、C-MMLU、OpenBookQA）",
+          "├── images/                结构图与文档图片",
+          "├── README.md / README_en.md  中英双语文档",
+          "├── requirements.txt       依赖",
+          "├── CODE_OF_CONDUCT.md LICENSE（Apache-2.0）",
+          "└── .gitignore"
+        ],
+        "modules": [
+          ["trainer/", "核心：各训练阶段的从零实现脚本，支持断点续训、DDP/DeepSpeed、wandb/swanlab。"],
+          ["model/", "对齐 Qwen3/Qwen3-MoE 的极简结构，是「读代码学原理」的主材料。"],
+          ["dataset/", "全阶段开源数据，含 pretrain/sft/rlaif/agentrl 等，省去数据收集困扰。"],
+          ["scripts/", "chat_api.py（OpenAI 兼容服务）、web_demo.py（Streamlit WebUI）、convert_model.py（LoRA 合并）等。"],
+          ["eval_llm.py", "第三方测评集评测，支持 YaRN 长文本外推。"],
+          ["README.md", "详尽的中文文档：项目介绍、更新日志、快速开始，是教程主体。"],
+          ["README_en.md", "英文版文档，扩大国际受众。"]
+        ],
+        "stack": ["Python", "PyTorch（原生从零）", "BPE Tokenizer", "Dense + MoE", "DPO/PPO/GRPO/CISPO", "SwanLab/WandB", "llama.cpp/vllm/ollama", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是一篇长篇中文教程。开篇用一段话讲清目标：3 块钱、2 小时、从零训出 64M 的 MiniMind；开源极简结构与完整链路；所有核心算法 PyTorch 原生实现；既是复现项目也是入门教程。",
+          "「项目介绍」段是作者的自述：批评动辄数百亿参数对个人遥不可及，批评只做 LoRA 微调像「教牛顿用智能手机」，批评第三方框架十几行代码封装把开发者与底层隔开，批评付费 AI 课程的漏洞百出——由此引出「让每个人从理解每一行代码开始、从零训练」的初衷。这段有立场、有情绪，是项目灵魂。",
+          "「本项目包含以下内容」用密集要点列出能力：Dense+MoE 结构对齐 Qwen3、Tokenizer 训练、Pretrain/SFT/LoRA/DPO/RLAIF/Agentic RL/蒸馏全链路、全阶段开源数据、从零实现不依赖封装、兼容主流框架与推理引擎、单机单卡/多卡、C-Eval 等评测、YaRN 外推、OpenAI API 服务端、Streamlit WebUI、dLM/Linear 实验拓展。",
+          "「更新日志」是可读性很高的时间线：2026-04 的 minimind-3 大更新、2025-10 的 RLAIF/YaRN/Adaptive Thinking、2025-04 的对齐 Transformers 与第三方推理生态（并坦言放弃旧模型兼容）、2025-02 的 minimind2 重构、以及 2024 年的早期版本。它 honest 地记录了 breaking changes 与取舍。",
+          "「快速开始」给作者的软硬件配置（i9-10980XE、128GB、RTX 3090 24GB、Ubuntu 20.04、CUDA 12.2），然后第 0 步到推理、训练的完整命令。特别贴心的是国内网络提示：pip 用阿里云镜像、wandb 换 SwanLab、ModelScope 下载模型。",
+          "赞助段只有一条（Infistar API 聚合），并明确声明「赞助完全自愿、不换取特权、不影响使用」——这种克制的商业化声明，与教学项目的定位一致。整体看这是一份「有温度的教学型 README」：既讲清怎么做，也讲清为什么做。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "成本/时间门槛极低（约 3 元、2 小时），个人 GPU 可完整复现",
+          "全链路从零 PyTorch 实现，是学 LLM 原理的绝佳教材",
+          "覆盖 Pretrain 到 Agentic RL 的完整训练阶段，内容系统",
+          "Dense+MoE、Tokenizer、数据、评测、服务端、WebUI 一应俱全",
+          "国内网络友好（镜像源、SwanLab、ModelScope）",
+          "76,491 星、Apache-2.0、中英文档，社区与资料丰富"
+        ],
+        "watch": [
+          "64M 小模型的能力有限，适合学习而非实用，别期待通用助手效果",
+          "作者一人主导（244 次提交），版本迭代与兼容维护看个人投入",
+          "更新日志显示多次 breaking changes，旧模型与旧代码不兼容，需跟版本",
+          "全链路从零实现意味着代码量大，新手通读仍需时间",
+          "进阶算法（GRPO/CISPO、Agentic RL）较前沿，容易跟不上最新论文",
+          "训练效果强依赖数据质量与硬件，2 小时是参考值而非保证"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/jingyaogong/minimind"],
+          ["README 中文", "https://github.com/jingyaogong/minimind/blob/main/README.md"],
+          ["项目主页", "https://jingyaogong.github.io/minimind"],
+          ["ModelScope 模型", "https://www.modelscope.cn/models/gongjy/minimind-3"],
+          ["孪生项目 MiniMind-V", "https://github.com/jingyaogong/minimind-v"],
+          ["训练脚本目录", "https://github.com/jingyaogong/minimind/tree/main/trainer"]
+        ]
+      }
+    ]
+  }
+}

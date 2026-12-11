@@ -1,0 +1,163 @@
+{
+  "rohitg00/ai-engineering-from-scratch": {
+    "asOf": "2026-12-11",
+    "verdict": "这是一个「从零学 AI 工程」的开源课程：542 节课、20 个阶段，从数学基础一路堆到 agent、多智能体、生产与伦理，主张「框架调用会藏住出错的地方」——损失函数变 NaN、agent 重复同一个工具调用时，写过小版本的人知道去哪查。它不只给网页教程，还给三种学法：网站读、用 coding agent 当导师（一条 npx 命令装技能）、本地跑代码，并且每节课都要你手敲代码、跑命令、留证据。三个带本地评分器的项目（检索评测/Agent trace 调试/工具调用防火墙）从 starter 到参考实现齐全。82,985 星、MIT，方法论是「理解内部而不是调 API」。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：从零学 AI 工程的开放课程——「Learn AI Engineering! Learn it. Build it. Ship it for others.」免费、开源、MIT，可以在网站上学、配 coding agent 学、或跑本地代码学。",
+          "核心理念写在 Why build it from scratch：框架调用会把出错的部分藏起来——损失变成 NaN、agent 重复同一个工具调用时，写过小版本的人知道该去哪看。大多数课程让你先写小版本并跑起来，再展示生产工具做同样的事。课程形态是「01 问题（LLM 返回文字、不能行动）→ 02 自己建（stdlib Python 写 ReAct loop）→ 03 用它（agent SDK 在哪跑同样的 loop）→ 04 交付（skill-agent-loop.md，给你的 agent 用）」。",
+          "规模：20 个阶段层层叠加，数学是地板、agent 与生产是屋顶；共 542 节课。阶段依赖图（README 里有 mermaid 图）：Phase 0 设置工具 → 1 数学基础 → 2 ML 基础 → 3 深度学习核心，再分叉到 4 视觉、5 NLP、6 语音音频、9 强化学习；5→7 Transformers → 8 生成式 AI、10 从零写 LLM → 11 LLM 工程、12 多模态 → 13 工具与协议 → 14 Agent 工程 → 15 自治系统 → 16 多智能体与集群；14→17 基础设施与生产、15→18 伦理与对齐，最后都汇入 19 顶点项目。每阶段课程数 README 列了前几段（如 Phase 1 数学基础 22 节、Phase 2 ML 21 节、Phase 3 深度学习 13 节、Phase 4 视觉 28 节）。",
+          "三种学法：① 网站——打开 aiengineeringfromscratch.com 任意已完成课程或展开 Contents，无需配置或克隆；② AI 导师——一条 npx skills add 把仓库变成 coding agent 的技能，十题摸底测验映射到起始阶段并存 LEARNING.md，learn 技能每节教「概念、数学、代码、测验」，course-guide 跳到卡住的那节；还有专注 MCP（17 节路线）和 Agent Skills（5 节路线）的独立路径；③ 本地代码——git clone 后从仓库根跑 verify.py、vectors.py 等，preflight 区分「现在要」与「以后要」的依赖，每个失败都带检测原因和修正命令。",
+          "每个学法都强调「留证据」：读文档用自己的话解释核心、手敲关键代码、从仓库根跑命令、保存命令/工作目录/退出码/有意义输出/产物，能解释输出并做小改动才继续。三个项目带 staged starter、参考实现和本地评分器：01 检索评测实验室（Python，排名指标与回归检查，NDCG 提升但要揪出某 query 把最相关证据排低的回归）、02 Agent trace 调试器（TypeScript，解析 JSONL、区间运算、可审视时间线，暴露 token 上升与 span 失败）、03 工具调用防火墙（Rust，校验调用信封、角色与路径、单次审批回执）。",
+          "截至 2026-12-11，约 82,985 星、14,955 fork、80 个开放 issue，2026-03-18 创建、最近推送 2026-12-09。主语言 Python，MIT 许可，rohitg00（2,437 次提交）主导。仓库目录覆盖书、网站、课程阶段、项目、练习、i18n、词汇表、访谈、研究、认证、landscape 等，是个内容体量巨大的课程工程。",
+          "来源边界：素材里 README 大量图片 source 标签、details 折叠块、mermaid 图，本文按可读文本转写；「Contents」20 阶段中后续阶段课程数在素材中被截断，未逐项列出；课程实际教学质量与正确性未逐一验证。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "rohitg00/ai-engineering-from-scratch"],
+          ["形态", "从零学 AI 工程的开放课程 + coding agent 技能"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "82,985 / 14,955"],
+          ["开放 issues", "80"],
+          ["创建 / 最近推送", "2026-03-18 / 2026-12-09"],
+          ["定位", "理解模型内部、检索管线与 agent 运行时，而非只调 API"],
+          ["规模", "20 阶段、542 节课"],
+          ["课程结构", "问题 → 自己建小版本 → 看生产工具怎么做 → 交付可复用技能"],
+          ["三种学法", "网站 / AI 导师（npx skills add）/ 本地跑代码"],
+          ["AI 导师", "十题摸底 → LEARNING.md → learn 每节概念+数学+代码+测验；course-guide 跳课"],
+          ["专注路径", "MCP 17 节、Agent Skills 5 节"],
+          ["实践项目", "检索评测实验室 / Agent trace 调试器 / 工具调用防火墙"],
+          ["前置", "会写代码（Python 有助）；想理解 AI 原理而非只调 API"],
+          ["官网", "aiengineeringfromscratch.com"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 rohitg00 绝对主导，github-actions 为自动提交；贡献者数据依据缓存。",
+        "items": [
+          { "name": "rohitg00", "role": "2,437 次提交 / 作者", "note": "作者与核心维护者。", "url": "https://github.com/rohitg00" },
+          { "name": "github-actions[bot]", "role": "256 次提交", "note": "自动化提交。", "url": "https://github.com/rohitg00/ai-engineering-from-scratch" },
+          { "name": "abhinav-m22", "role": "13 次提交", "note": "贡献者。", "url": "https://github.com/abhinav-m22" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "系统学 AI 工程", "desc": "20 阶段 542 节，从数学到 agent 到生产，路径清晰可跳级。" },
+          { "title": "从零理解", "desc": "先写小版本再对照生产工具，出错时知道去哪查。" },
+          { "title": "agent 当导师", "desc": "一条命令装技能，摸底测验定起点，每节概念+数学+代码+测验。" },
+          { "title": "本地跑代码", "desc": "clone 后跑 verify.py/vectors.py，preflight 带修正命令。" },
+          { "title": "动手项目", "desc": "三个带本地评分器的项目，starter 先失败、实现各阶段才通过。" },
+          { "title": "专注路径", "desc": "只想学 MCP 或 Agent Skills 各有独立短路线。" },
+          { "title": "多语言", "desc": "i18n 目录 + 多种语言 README，面向全球学习者。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么学",
+        "intro": "三种学法任选；下面是 README 给的本地起步与 AI 导师路径。",
+        "items": [
+          {
+            "title": "最快：看网站",
+            "desc": "打开官网任意已完成课程，无需配置或克隆。",
+            "code": "# 打开 aiengineeringfromscratch.com，展开 Contents 或任意阶段"
+          },
+          {
+            "title": "本地起步",
+            "desc": "clone 后从仓库根跑两个脚本，保存输出当第一份证据。",
+            "code": "git clone https://github.com/rohitg00/ai-engineering-from-scratch.git\ncd ai-engineering-from-scratch\npython3 phases/00-setup-and-tooling/01-dev-environment/code/verify.py --route beginner\npython3 phases/01-math-foundations/01-linear-algebra-intuition/code/vectors.py"
+          },
+          {
+            "title": "装 AI 导师技能",
+            "desc": "需 Node/npx/支持技能的 agent；run-local 与导师路径还要 python3。",
+            "code": "npx skills add rohitg00/ai-engineering-from-scratch\n# 安装时选 host 和 scope（.claude/skills/、.cursor/skills/、.codex/skills/ 等）"
+          },
+          {
+            "title": "调用导师",
+            "desc": "Codex 用 start-learning，Claude Code 用 /start-learning；每节用 learn/course-guide。",
+            "code": "# Codex: start-learning, learn, course-guide\n# Claude Code: /start-learning, /learn, /course-guide\n# 专注路径：MCP 17 节 / Agent Skills 5 节"
+          },
+          {
+            "title": "做项目",
+            "desc": "从仓库根用 projecttest.py 初始化、逐阶段 --strict 验证、最后 --all。",
+            "code": "python3 scripts/projecttest.py retrieval-evaluation-lab --init learning-artifacts/retrieval-evaluation-lab\npython3 scripts/projecttest.py retrieval-evaluation-lab --stage 1 --path learning-artifacts/retrieval-evaluation-lab --strict\npython3 scripts/projecttest.py retrieval-evaluation-lab --all --path learning-artifacts/retrieval-evaluation-lab --strict"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "课程型仓库，内容目录极多；按缓存目录树拆解。",
+        "tree": [
+          "ai-engineering-from-scratch/",
+          "├── phases/                 20 个阶段的课程（每阶段多节，含 code/）",
+          "├── projects/ practice/     项目与练习",
+          "├── learning-paths/ compare/  学习路径与职业路线对比",
+          "├── book/ site/ web/ docs/   书、站点、网页、文档",
+          "├── skills/ lib/ scripts/    agent 技能、库、脚本（含 projecttest.py）",
+          "├── i18n/ glossary/ interviews/ research/  多语言/词汇/访谈/研究",
+          "├── certifications/ landscape/ outputs/  认证/全景/产出",
+          "├── LESSON_TEMPLATE.md ROADMAP.md CONTRIBUTING.md  模板与路线",
+          "└── requirements.txt package.json vercel.json  依赖与部署"
+        ],
+        "modules": [
+          ["phases/", "按依赖排序的 20 阶段课程，每节含概念、代码、测验。"],
+          ["scripts/projecttest.py", "三个实践项目的本地评分器，支持 --init/--stage/--all/--strict。"],
+          ["skills/", "可安装到 coding agent 的 start-learning/learn/course-guide 等技能。"],
+          ["site/ web/ i18n/", "网站与多语言内容，官网部署源。"]
+        ],
+        "stack": ["Python", "TypeScript", "Rust", "Agent Skills", "MCP", "MuJoCo/PyTorch（课程内容）", "Vercel"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一句口号（Learn it. Build it. Ship it for others.）和一句方法（实现模型内部、检索管线、agent 运行时，测试、检查失败、留下代码与评测结果）定调，然后给四个入口链接（开始学习、选路径、试实验室、建项目、看课程表）和「一条命令把 agent 变导师」。",
+          "「Why build it from scratch」是全篇方法论核心：框架调用藏住出错的地方，写了小版本的人才知道去哪查；配一张 lesson loop 图与文字版四步（问题→建→用→交付）。这一段把「为什么要从零」讲得比大多数课程清楚。",
+          "Learning paths 与梯度下降演示段之后，Projects 段详列三个项目：每个都先描述一个具体故障现象（NDCG 提升但有 query 回归、trace 延迟 100ms 但 token +200、审批被重放），再给前置、实现步骤、命令和「保留什么」的提醒——比如「指标描述判断，不等于答案正确」「审批单次使用，不提供持久化授权或 OS 沙箱」。这些边界说明很诚实。",
+          "「Choose how to learn」把网站、AI 导师、本地代码三条路分开讲，AI 导师部分细到安装时的 host/scope、各 host 的调用语法（Codex 用 learn、Claude Code 用 /learn）、十题摸底、MCP/Agent Skills 专注路径，以及 preflight 缺失时退回网站的兜底。",
+          "课程结构用 mermaid 依赖图 + 各阶段课程数 + Contents 折叠块呈现，强调「不用扫完 542 节，选一个目标」，并给前置（会写代码、想理解原理）。",
+          "来源边界：素材里大量图片 source 标签、details 折叠块与 mermaid 图，本文按可读文本转写；Contents 中后续阶段的课程数在素材中被截断，未逐项列出；三个项目与课程本身的教学质量/正确性未逐一验证，仅按 README 陈述整理。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "20 阶段 542 节，覆盖数学到 agent 到生产，路径与依赖图清晰",
+          "「先写小版本再对照生产工具」的方法论扎实，能真正理解而非调 API",
+          "三种学法灵活，网站零配置、AI 导师个性化、本地代码可复核",
+          "三个实践项目带 starter、参考实现、本地评分器，且诚实标注能力边界",
+          "每节强调手敲代码、跑命令、留证据，学习闭环完整",
+          "免费 MIT、82,985 星、多语言，社区与内容体量大"
+        ],
+        "watch": [
+          "542 节体量巨大，需要长期投入，README 自己也提醒别从头扫",
+          "AI 导师路径前置较多（Node/npx/python3/支持技能的 agent/可写 scope），安装器较复杂",
+          "本地跑代码要求从仓库根执行命令、保存证据，纪律性强，不适合碎片化学习",
+          "课程内容正确性与教学质量未逐一验证，需自行判断",
+          "素材中阶段课程数与部分内容被截断，本文未穷尽所有细节",
+          "项目明确不提供持久化授权或 OS 沙箱，安全边界要自己补"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/rohitg00/ai-engineering-from-scratch"],
+          ["课程官网", "https://aiengineeringfromscratch.com"],
+          ["学习路径", "https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/learning-paths/README.md"],
+          ["课程文档", "https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/docs/en.md"]
+        ]
+      }
+    ]
+  }
+}

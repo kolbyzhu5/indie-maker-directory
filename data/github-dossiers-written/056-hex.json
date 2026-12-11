@@ -1,0 +1,159 @@
+{
+  "anomalyco/hex": {
+    "asOf": "2026-12-11",
+    "verdict": "本地语音听写工具——按住快捷键说话，松开就粘贴到任何应用，全程在你设备上转写，首次下载模型后什么都不离开机器。1 万星，MIT，Rust，Mac/Windows/Linux 全支持。来自 anomalyco（OpenCode 背后的团队）。支持一长串本地语音模型（Parakeet v3、Whisper large-v3-turbo、Qwen3-ASR、Cohere Transcribe 2 等），带 Output 处理链、7 天历史、词汇表、会议录音转写、内置只读 MCP Server，还提供 TypeScript SDK 和 CLI。贡献政策很特别：不接受 PR，只收 issue，由他们的 agent 快速处理。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Mac、Windows、Linux 上的本地语音听写——按住快捷键说话、松开，文字就粘贴到当前应用；转录在你设备上完成，首次运行下载一个语音模型，之后没有任何东西离开你的机器。",
+          "它来自 anomalyco——也就是开源编码 agent OpenCode 背后的团队，气质一脉相承：本地优先、隐私至上、工程扎实、更新快。",
+          "核心用法极简：按住快捷键→说话→松开→文本落在光标处。也支持 Tap 模式（按一下开始、再按一下结束）。Option-Shift-V（Win/Linux 是 Ctrl-Alt-V）重新粘贴上一次听写；History 保留 7 天可搜索记录；Labs 放实验功能。",
+          "真正强大的是 Output 处理链——每次听写会过一遍你选的步骤（单词替换、内置清理、你自己的脚本、可选的 OpenCode 改写），而且可以按 app 或网站配置不同步骤。Vocabulary 是一份「Hex 该认识的名字」清单，Whisper 与 Qwen3-ASR 转写时读它，Parakeet 模型配合 Labs 选项读它，OpenCode 改写也用。Annotate 能在你边画边说时录屏（macOS/Linux/Windows，GNOME Wayland 需开 Labs 选项）。还有带认证的本地 API 和 TypeScript SDK 用同一模型转写，供你自己的工具调用。",
+          "语音模型是一大卖点，首次下载一个后就在本地转写：英文系统默认 Parakeet Unified English（边说边出字），其它语言给推荐模型。可选清单很长——Parakeet v3（25 种欧洲语言、自动识别）、Cohere Transcribe 2（14 语言、错词最少、带词级时间戳）、Whisper large-v3-turbo（几乎任意语言、读词汇表）、Qwen3-ASR 0.6B（中文 + 29 种）、Nemotron 3.5 ASR（27 语言边说边出）、Granite Speech 5.0（IBM、7 语言带标点），还有希伯来语/俄语/挪威语/瑞典语/埃及阿拉伯语的专用模型和更多英文模型，也能用 Add model file 加自己的 GGUF。",
+          "Meetings 默认关闭，开着就录音并写转写稿。MCP Server 是内置的：hex mcp 走 stdio 提供只读的本机会议服务，不发音频或文本、不需 API key、不启动 app 就能跑；工具包括 listmeetings、searchtranscripts（词干+模糊+BM25 排序）、gettranscript（You/Them 对话轮次、按时段或说话人过滤）、getmeetingnotes、getchapters，每场会议还是一个 hex-meeting://<id> 资源。",
+          "主力提交 kitlangton（1199）、thdxr（1054）、R44VC0RP（375），还有 opencode 相关机器人。1 万星，MIT，官网 anoma.ly/hex。贡献政策很有意思——不接受 PR，开 issue 描述 bug 或想法，他们的 agent 通常很快处理；如果你的诊断影响了修复，会在落地的 PR 里署名。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "anomalyco/hex（MIT）"],
+          ["形态", "本地语音听写桌面应用 + CLI + MCP Server + TS SDK"],
+          ["主语言 / 协议", "Rust / MIT"],
+          ["Stars / Forks", "10,298 / 768"],
+          ["开放 issues", "620"],
+          ["创建 / 最近推送", "2026-07-17 / 2026-12-11"],
+          ["组织 / 主页", "anomalyco（OpenCode 团队）/ anoma.ly/hex"],
+          ["平台", "macOS · Windows · Linux"],
+          ["默认模型", "英文 Parakeet Unified；其它语言按推荐，可选 15+ 模型 + 自定义 GGUF"],
+          ["核心功能", "听写 · Output 处理链 · 7 天历史 · 词汇表 · Annotate 录屏 · Meetings 转写"],
+          ["MCP", "hex mcp（stdio，只读会议，无需 key/联网）"],
+          ["贡献政策", "不接受 PR，仅 issue（agent 处理，有价值诊断会署名）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 anomalyco 团队开发——也就是 OpenCode 背后的团队。kitlangton 与 thdxr 是双主力，两人也在 OpenCode 里是主力提交者；opencodejr/opencode-agent 是自家机器人。",
+        "items": [
+          { "name": "kitlangton", "role": "1199 次提交", "note": "第一主力，也是 OpenCode 核心贡献者。", "url": "https://github.com/kitlangton" },
+          { "name": "thdxr", "role": "1054 次提交", "note": "第二主力，anomalyco 核心成员、OpenCode 作者之一。", "url": "https://github.com/thdxr" },
+          { "name": "R44VC0RP", "role": "375 次提交", "note": "", "url": "https://github.com/R44VC0RP" },
+          { "name": "opencodejr[bot]", "role": "170 次提交", "note": "团队自动化机器人（非人工）。", "url": "https://github.com/opencodejr" },
+          { "name": "Hona", "role": "68 次提交", "note": "", "url": "https://github.com/Hona" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "全局语音输入", "desc": "按住快捷键说话、松开粘贴到任何应用，Tap 模式可按一下开始/结束，完全本地转写。" },
+          { "title": "Output 处理链", "desc": "单词替换、内置清理、自定义脚本、可选 OpenCode 改写，按 app/网站配不同步骤。" },
+          { "title": "多模型本地转写", "desc": "Parakeet/Whisper/Qwen3-ASR/Cohere 等 15+ 模型，英文边说边出字，可加自己的 GGUF。" },
+          { "title": "会议转写 + MCP", "desc": "Meetings 录音写稿；内置只读 MCP Server 让 AI 工具搜索/读取本机会议记录，不发数据。" },
+          { "title": "Annotate 录屏讲解", "desc": "边画边说录屏，三平台支持，GNOME Wayland 需开 Labs 选项。" },
+          { "title": "CLI + TypeScript SDK", "desc": "hex transcribe 转录音视频文件（含视频音轨），本地 API + SDK 让你自己的工具用同一模型。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "各种平台都有包管理器路径；装完第一次运行会下载语音模型，之后离线可用。实验功能在侧边栏底部 Labs。",
+        "items": [
+          {
+            "title": "安装（多平台）", "desc": "Homebrew（Mac）、AUR/Nix/安装脚本（Linux），Windows 从官网下载。",
+            "code": "brew install --cask anomalyco/tap/hex        # macOS\nyay -S hex-bin                              # Arch AUR\ncurl -fsSL https://anoma.ly/hex/install-linux.sh | sh\nnix profile add github:anomalyco/hex"
+          },
+          {
+            "title": "开始听写", "desc": "按住快捷键说话松开即粘贴；或用 Tap 模式。重复上次用 Option-Shift-V（Win/Linux: Ctrl-Alt-V）。",
+            "code": "# 首次运行下载一个语音模型；之后无网络也可转写\n# 侧边栏底部 Labs 里开实验功能"
+          },
+          {
+            "title": "命令行转写文件", "desc": "hex transcribe 支持 WAV/AIFF/CAF/FLAC/MP3/AAC/Ogg/WebM/MKV/MP4/M4A/MOV，含视频音轨；app 开关不影响。",
+            "code": "hex transcribe meeting.m4a\nhex status / hex dictation / hex settings   # 控制运行中的 app"
+          },
+          {
+            "title": "接 MCP 客户端", "desc": "hex mcp 走 stdio，只读本机会议，配置极简。",
+            "code": "{ \"mcpServers\": { \"hex\": { \"command\": \"hex\", \"args\": [\"mcp\"] } } }"
+          },
+          {
+            "title": "macOS CLI 软链", "desc": "Mac 上 CLI 在 app 内，Homebrew 自动链；否则自己链到 PATH。",
+            "code": "ln -s /Applications/Hex.app/Contents/MacOS/hex ~/.local/bin/hex"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Rust 主工程（crates/src + native 各平台），带 SDK、多平台打包、site 站点、skills 与 perf 测试，是典型的 Tauri/Rust 桌面 + 本地推理架构。",
+        "tree": [
+          "hex/",
+          "├── src/ / crates/ / native/  Rust 核心（音频捕获、模型推理、Output 链、API）",
+          "├── macos/ / ios/ / android/  各平台原生层",
+          "├── app/                桌面应用前端",
+          "├── sdk/                TypeScript SDK（本地 API 客户端）",
+          "├── server.json / mcp 相关  MCP Server 定义",
+          "├── tools/ / scripts/  辅助工具与脚本",
+          "├── packaging/ / nix/ / flake.nix / .cargo/  打包与构建",
+          "├── perf/ / tests/     性能测试与测试",
+          "├── docs/ / design/ / site/  文档、设计、官网",
+          "├── skills/            agent skills",
+          "├── ROADMAP.md / SECURITY.md / THIRD_PARTY_NOTICES.md",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["src/ + crates/", "Rust 核心：按快捷键捕获音频、本地模型转写、Output 步骤链、词汇表、历史、认证本地 API。"],
+          ["native/ + macos/ + windows 相关", "平台原生层：全局快捷键、剪贴板粘贴、沙箱权限、macOS/Windows 等价能力。"],
+          ["sdk/", "TypeScript SDK，通过带认证的本地 API 用同一模型转写，供第三方工具调用。"],
+          ["MCP 相关", "hex mcp 服务：listmeetings/searchtranscripts/gettranscript 等只读工具 + hex-meeting:// 资源。"],
+          ["Labs", "实验功能开关区（词汇表辅助、GNOME 标注、自定义 GGUF 等）。"]
+        ],
+        "stack": ["Rust", "MIT", "本地语音推理（NeMo/Whisper/GGUF）", "MCP", "TypeScript SDK", "Tauri 桌面", "多平台"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇一句话定位，把最关键的隐私承诺放在最前：按住快捷键、说话、粘贴；首次下载模型，之后什么都不离开机器。How it works 和 What it does 用短列表把交互、历史、Output 链、词汇表、Annotate、本地 API、Meetings 逐个讲清，信息密度高但不啰嗦。",
+          "Speech models 段是一大亮点——把默认模型（英文 Parakeet Unified 边说边出字）和可选清单（Parakeet v3 的 25 语言自动识别、Cohere Transcribe 2 的最少错词与词级时间戳、Whisper large-v3-turbo、Qwen3-ASR 中文、Nemotron、Granite 及各小语种专用模型）逐条说明，还告诉你可加自己的 GGUF。这段体现「本地优先也能模型丰富」。",
+          "Downloads、Command line、MCP server 三段把分发与使用路径铺开：Mac/AUR/Nix/脚本多平台安装；hex transcribe 支持一长串音视频格式且能在 app 没开时跑；MCP 段强调只读、无需 key、不发数据，并列出五个工具和 hex-meeting://<id> 资源，还给了 JSON 配置示例。",
+          "Contributing 段是全文最有性格的：明确不接受 PR，开 issue 描述 bug 或想法，他们的 agent 通常很快处理；欢迎诊断、脱敏日志、diff 片段；如果你的分析影响了修复，会在落地的 PR 里署名。这种「agent 驱动维护 + 尊重外部分析贡献」的政策很新潮。整份 README 是「隐私承诺 + 功能全景 + 模型清单 + 多入口使用 + 独特贡献政策」的完整产品文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "完全本地转写，首次下载模型后离线可用，隐私承诺明确且可验证",
+          "模型选择极丰富（15+ 含中文 Qwen3-ASR），支持自定义 GGUF 与按 app 配 Output 链",
+          "功能超出听写：会议转写、Annotate 录屏、本地 API + TS SDK、只读 MCP Server",
+          "三平台全覆盖，包管理器安装简单，CLI 在 app 关闭时也能用",
+          "anomalyco（OpenCode 团队）背书，迭代快，agent 驱动维护响应迅速"
+        ],
+        "watch": [
+          "issues 620 偏高，项目新（2026-07）且功能多，稳定性仍在打磨",
+          "不接受 PR，社区只能提 issue，自定义功能得靠团队排期",
+          "实验功能藏在 Labs，部分平台（GNOME Wayland）需额外开关",
+          "首次要下载语音模型，体积与下载时间是门槛",
+          "Meetings 默认关闭，开录前需注意当地录音合规与同意要求"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/anomalyco/hex"],
+          ["官网", "https://anoma.ly/hex"],
+          ["README", "https://github.com/anomalyco/hex/blob/main/README.md"],
+          ["MCP 文档", "https://anoma.ly/hex/mcp"],
+          ["CLI 文档", "https://github.com/anomalyco/hex/blob/main/docs/cli.md"],
+          ["路线图", "https://github.com/anomalyco/hex/blob/main/ROADMAP.md"],
+          ["贡献者", "https://github.com/anomalyco/hex/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

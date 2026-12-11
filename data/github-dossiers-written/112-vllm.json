@@ -1,0 +1,180 @@
+{
+  "vllm-project/vllm": {
+    "asOf": "2026-12-11",
+    "verdict": "vLLM 是大模型推理与服务的事实标准引擎之一——PagedAttention 论文（SOSP 2023）起家，如今由 2000+ 贡献者、数十家机构和公司共同维护。它解决的是「怎么把 GPU 榨干」：PagedAttention 管 KV 缓存、连续批处理 + chunked prefill + prefix caching 提吞吐，一长串量化和 attention/GEMM kernel 优化压成本。9.8 万星、Python、Apache-2.0。真正的护城河是「兼容 breadth」：OpenAI 兼容 API、200+ 模型架构、从 NVIDIA/AMD/Intel 到 TPU/Gaudi/昇腾/Apple Silicon 的硬件插件——它把自己做成了大模型服务的通用底座。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：快而省的大模型推理与服务库。README 标榜 Easy, fast, and cheap LLM serving for everyone，并明确它起源于 UC Berkeley 的 Sky Computing Lab，已长成最活跃的开源 AI 项目之一。",
+          "核心技术是一组组合拳：PagedAttention 高效管理 attention 的 key/value 内存；连续批处理（continuous batching）配合 chunked prefill 与 prefix caching 提升吞吐；piecewise / full CUDA/HIP graph 加速模型执行。这些是 vLLM 高吞吐的来源，也是 PagedAttention 论文的主旨。",
+          "成本侧的覆盖极广：量化支持 FP8、MXFP8/MXFP4、NVFP4、INT8、INT4、GPTQ/AWQ、GGUF、compressed-tensors、ModelOpt、TorchAO 等；attention kernel 包括 FlashAttention、FlashInfer、TRTLLM-GEN、FlashMLA、Triton；GEMM/MoE kernel 用 CUTLASS、TRTLLM-GEN、CuTeDSL；还有 n-gram/suffix/EAGLE/DFlash 推测解码、torch.compile 自动 kernel 生成与图级变换、prefill/decode/encode 分离。",
+          "模型与硬件广度是另一大卖点：无缝支持 Hugging Face 200+ 模型架构——decoder-only（Llama/Qwen/Gemma）、MoE（Mixtral/DeepSeek-V3/Qwen-MoE/GPT-OSS）、混合注意力与状态空间（Mamba/Qwen3.5）、多模态（LLaVA/Qwen-VL/Pixtral）、嵌入检索（E5-Mistral/GTE/ColBERT）、奖励与分类模型。硬件上支持 NVIDIA、AMD、Intel GPU 与 x86/ARM/PowerPC CPU，另有 Google TPU、Intel Gaudi、IBM Spyre、华为昇腾、Rebellions NPU、Apple Silicon、沐曦、天数智芯等插件。",
+          "服务接口是 OpenAI 兼容 API 服务器，另支持 Anthropic Messages API 和 gRPC；具备张量/流水线/数据/专家/上下文并行、流式输出、xgrammar/guidance 结构化输出、tool calling 与推理解析器、面向 dense 与 MoE 的多 LoRA。",
+          "截至 2026-12-11，约 9.86 万星、2.6 万 fork、12,218 个开放 issue，2023-02-09 创建、最近推送当天。主语言 Python，Apache-2.0。贡献者 DarkLight1337（921）、WoosukKwon（908，PagedAttention 一作）、hmellor（697）领先，是学术成果工业化的典型案例。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "vllm-project/vllm"],
+          ["形态", "大模型高吞吐推理与服务引擎"],
+          ["主语言 / 许可证", "Python / Apache-2.0"],
+          ["Stars / Forks", "98,635 / 26,038"],
+          ["开放 issues", "12,218"],
+          ["创建 / 最近推送", "2023-02-09 / 2026-12-11"],
+          ["起源", "UC Berkeley Sky Computing Lab，PagedAttention（SOSP 2023）"],
+          ["社区规模", "2000+ 贡献者，数十家学术机构与公司"],
+          ["核心加速", "PagedAttention、连续批处理、chunked prefill、prefix caching、CUDA/HIP graph"],
+          ["量化", "FP8/MXFP8/MXFP4/NVFP4/INT8/INT4/GPTQ/AWQ/GGUF/compressed-tensors/ModelOpt/TorchAO"],
+          ["Kernel", "FlashAttention/FlashInfer/TRTLLM-GEN/FlashMLA/Triton；CUTLASS/CuTeDSL（GEMM/MoE）"],
+          ["推测解码", "n-gram、suffix、EAGLE、DFlash"],
+          ["模型覆盖", "Hugging Face 200+ 架构，含 MoE/多模态/嵌入/奖励模型"],
+          ["硬件", "NVIDIA/AMD/Intel GPU、x86/ARM/PowerPC CPU，TPU/Gaudi/昇腾/Apple Silicon 等插件"],
+          ["API", "OpenAI 兼容 + Anthropic Messages + gRPC"],
+          ["并行", "张量/流水线/数据/专家/上下文并行，多 LoRA"],
+          ["安装", "uv pip install vllm，vllm download-kernels 预编译提速"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "典型的「学术成果 → 开源社区」演化：WoosukKwon 是 PagedAttention 一作，如今提交量被 DarkLight1337 等社区主力追平甚至超过，说明项目已从单人研究项目变成大社区协作。",
+        "items": [
+          { "name": "DarkLight1337", "role": "921 次提交", "note": "最高产贡献者。", "url": "https://github.com/DarkLight1337" },
+          { "name": "WoosukKwon", "role": "908 次提交", "note": "PagedAttention 一作，项目创始人级人物。", "url": "https://github.com/WoosukKwon" },
+          { "name": "hmellor", "role": "697 次提交", "note": "核心维护者。", "url": "https://github.com/hmellor" },
+          { "name": "mgoin", "role": "689 次提交", "note": "核心贡献者。", "url": "https://github.com/mgoin" },
+          { "name": "njhill", "role": "570 次提交", "note": "核心贡献者。", "url": "https://github.com/njhill" },
+          { "name": "youkaichao", "role": "471 次提交", "note": "活跃贡献者。", "url": "https://github.com/youkaichao" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "高吞吐在线服务", "desc": "PagedAttention + 连续批处理，把 GPU 利用率和 QPS 拉满。" },
+          { "title": "OpenAI 兼容 API", "desc": "现成应用零改动切换，另有 Anthropic Messages 与 gRPC。" },
+          { "title": "跑 200+ 模型", "desc": "Llama/Qwen/DeepSeek/MoE/多模态/嵌入/奖励模型全覆盖。" },
+          { "title": "多硬件", "desc": "NVIDIA/AMD/Intel/CPU，加 TPU/昇腾/Gaudi/Apple Silicon 插件。" },
+          { "title": "压成本", "desc": "FP8/INT4/GPTQ/AWQ/GGUF 等量化 + 推测解码省显存省算力。" },
+          { "title": "结构化输出", "desc": "xgrammar/guidance 保证 JSON schema，tool calling 与推理解析。" },
+          { "title": "大规模并行", "desc": "张量/流水线/数据/专家/上下文并行，多 LoRA 服务。" },
+          { "title": "prefill/decode 分离", "desc": "把预填充与解码拆开部署，优化长上下文与高并发。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "推荐 uv 安装并预下载 kernel 加速启动。最小路径是装完直接起 OpenAI 兼容服务，再用 curl 或 SDK 调用。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "uv 是推荐方式，download-kernels 拉预编译 kernel。",
+            "code": "uv pip install vllm\nvllm download-kernels  # 预编译 kernel，加快启动"
+          },
+          {
+            "title": "启动 OpenAI 兼容服务",
+            "desc": "指定模型名启动服务，默认监听本地端口。",
+            "code": "vllm serve meta-llama/Llama-3.1-8B-Instruct"
+          },
+          {
+            "title": "调用服务",
+            "desc": "兼容 OpenAI 接口，客户端几乎零改动。",
+            "code": "curl http://localhost:8000/v1/chat/completions -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"meta-llama/Llama-3.1-8B-Instruct\",\n       \"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'"
+          },
+          {
+            "title": "离线批量推理",
+            "desc": "LLM 类直接跑，适合批处理与评估。",
+            "code": "from vllm import LLM, SamplingParams\nllm = LLM(model='Qwen/Qwen3-8B')\nout = llm.generate(['Hello, my name is'], SamplingParams())\nprint(out[0].outputs[0].text)"
+          },
+          {
+            "title": "量化与显存优化",
+            "desc": "用 quantization 参数指定量化方案，长上下文可调 gpu-memory-utilization。",
+            "code": "vllm serve Qwen/Qwen3-8B --quantization fp8 \\\n  --gpu-memory-utilization 0.9 --max-model-len 32768"
+          },
+          {
+            "title": "分布式并行",
+            "desc": "多卡用 tensor-parallel-size，MoE 用 expert-parallel。",
+            "code": "vllm serve deepseek-ai/DeepSeek-V3 \\\n  --tensor-parallel-size 8 --enable-expert-parallel"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Python 主体 + C++/CUDA/Rust 高性能内核。csrc/ 放 CUDA kernel，rust/ 是近年新增的 Rust 组件，vllm/ 是核心 Python 包，benchmarks/ 与 tests/ 支撑庞大的兼容性矩阵。",
+        "tree": [
+          "vllm/",
+          "├── vllm/                 核心 Python 包（引擎、调度、模型、API server）",
+          "├── csrc/                 C++/CUDA 高性能 kernel",
+          "├── rust/                 Rust 组件（rust-toolchain.toml）",
+          "├── benchmarks/           性能基准",
+          "├── tests/                测试矩阵",
+          "├── recipes/              各模型/硬件部署配方",
+          "├── docs/ mkdocs.yaml     文档站",
+          "├── examples/             使用示例",
+          "├── requirements/         依赖分组",
+          "├── cmake/ CMakeLists.txt 原生构建",
+          "├── docker/               容器镜像",
+          "├── pyproject.toml setup.py MANIFEST.in  打包配置",
+          "└── AGENTS.md CLAUDE.md DCO LICENSE(Apache-2.0) SECURITY.md"
+        ],
+        "modules": [
+          ["vllm/", "核心引擎：调度器、KV 缓存管理（PagedAttention）、模型执行器、OpenAI API server。"],
+          ["csrc/", "C++/CUDA kernel，attention 与 GEMM/MoE 的性能底层。"],
+          ["rust/", "新增的 Rust 组件，配合 rust 工具链，方向值得关注。"],
+          ["recipes/", "针对不同模型与硬件的部署配方，是「广兼容」的落地载体。"],
+          ["benchmarks/ tests/", "支撑 200+ 模型与多硬件矩阵的庞大测试体系。"],
+          ["docs/ mkdocs.yaml", "文档站源码，与 vllm.ai 官网联动。"]
+        ],
+        "stack": ["Python", "C++/CUDA", "Rust", "PyTorch", "PagedAttention", "OpenAI API", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是一段产品标语 + 官网/活动入口，然后 About 段讲清出身（UC Berkeley Sky Computing Lab）与社区规模（2000+ 贡献者、数十家机构公司），用「学术成果工业化」建立信任。",
+          "About 的核心是一长串 bullet，密集列出能力：吞吐、PagedAttention 内存管理、连续批处理、chunked prefill、prefix caching、CUDA/HIP graph、量化清单、attention/GEMM kernel、推测解码、torch.compile、prefill/decode 分离。这段信息密度极高，是给懂行的人快速判断「它支持我要的东西吗」。",
+          "硬件与模型两段是 vLLM 差异化的重点：硬件从主流 GPU 一直列到 TPU/Gaudi/昇腾/Apple Silicon 等插件；模型明确 200+ 架构并分类（decoder-only / MoE / 混合注意力与 SSM / 多模态 / 嵌入检索 / 奖励分类）。这种「广而不乱」的罗列，正是通用底座该有的样子。",
+          "Getting Started 极短：uv pip install vllm + vllm download-kernels，然后外链到安装/快速开始/支持模型列表文档。README 不陷在使用细节，把篇幅留给「能力全景」。",
+          "结尾是贡献、论文引用（Kwon 2023 PagedAttention，SOSP）、联系方式（Issues / Forum / Slack / Security Advisories / 合作邮箱）。把论文引用放在显眼位置，是学术项目保持正统性的常见做法。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "PagedAttention + 连续批处理带来业界领先吞吐，是推理服务的性能标杆",
+          "OpenAI 兼容 API，接入成本极低，生态适配广",
+          "200+ 模型架构与海量量化方案，覆盖绝大多数场景",
+          "硬件支持面极广，从主流 GPU 到国产芯片插件",
+          "Apache-2.0 + 大社区维护，商用友好、迭代活跃",
+          "学术根基扎实（SOSP 论文），技术可信度高"
+        ],
+        "watch": [
+          "12,218 个开放 issue，问题面与维护压力都很大",
+          "能力矩阵庞大，配置项极多，调优门槛不低",
+          "版本迭代快，API 与参数变动需跟版本说明",
+          "部分硬件插件由第三方维护，成熟度参差",
+          "性能优势强依赖 GPU 与正确配置，小模型/CPU 场景收益有限",
+          "计费/资源规划需自行评估，prefill/decode 分离增加部署复杂度"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/vllm-project/vllm"],
+          ["官网", "https://vllm.ai"],
+          ["文档", "https://docs.vllm.ai"],
+          ["支持模型列表", "https://docs.vllm.ai/en/latest/models/supported_models/"],
+          ["PagedAttention 论文", "https://arxiv.org/abs/2309.06180"],
+          ["社区论坛", "https://discuss.vllm.ai"]
+        ]
+      }
+    ]
+  }
+}

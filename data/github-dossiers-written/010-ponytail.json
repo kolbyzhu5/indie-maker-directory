@@ -1,0 +1,149 @@
+{
+  "DietrichGebert/ponytail": {
+    "asOf": "2026-12-11",
+    "verdict": "一个反过来想的 AI 编程技能：让 agent 像屋里最懒的那个资深工程师一样思考——最好的代码是你没写的代码。20.8 万星。第 5 版重写后代码量 -53%、时间 -41%、成本 -26%、token -45%，但风险逻辑带测试的比例反而从 68% 升到 98%。它本质是「先读懂再砍代码」的纪律，核心就是一个 SKILL.md 提示词，被加载进十几种 agent。README 写得像个小品：那个人不说话，写一行，就成了。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 AI agent 装的「少写代码」纪律。它不是框架、不是库，而是一段提示词（skills/ponytail/SKILL.md），教 agent 在动手前先看看仓库里已经有什么——有 Input 组件就复用，浏览器原生有日期选择器就别装库——能用一行解决的别写五十行。",
+          "README 用一个人格化的比喻贯穿全文：你认识他，长马尾、椭圆眼镜、在公司待得比版本控制还久。你给他看五十行，他不说话，用一行替换掉。这个「ponytail 老工程师」的形象既是营销，也是整个技能的行为设定——懒得写，但看得准。",
+          "它反复强调一个边界：懒，不是马虎。信任边界校验、数据处理、安全、可访问性永远不上砧板。有分支、循环、解析、钱或安全的逻辑，一定留下一个小测试。每次回复都以「跳过了什么、没检查什么、有什么风险」收尾。这些纪律让「少写代码」不至于变成「埋雷」。",
+          "第 5 版是彻底重写：不再只找能删的代码，而是像那个「出事会被 call 起来」的资深工程师一样审查——读你改动触及的上下文而不只是 diff，查 bug、安全、真实负载、缺测试、速度，还看能砍什么。第 5.3 版在 Claude Code 里加了一条状态带（band），实时显示当前任务花了多少钱、多少 token、agent 时间、复用现有代码的比例、上次改动后测试是否通过。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "DietrichGebert/ponytail（MIT）"],
+          ["作者", "DietrichGebert"],
+          ["形态", "AI 编程技能（一个 SKILL.md 提示词 + 多 agent 适配器）"],
+          ["主语言 / 协议", "JavaScript / MIT"],
+          ["Stars / Forks", "208,666 / 12,118"],
+          ["创建 / 最近推送", "2026-06-12 / 2026-12-11"],
+          ["v5 效果", "代码 -53%、时间 -41%、成本 -26%、token -45%"],
+          ["质量", "风险逻辑带测试 98%（对比无 ponytail 的 68%）"],
+          ["安全基准", "6 类安全任务 × 30 次全过"],
+          ["官网", "ponytail.dev"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "提交高度集中在作者本人，外部贡献零星。这是「一个人写的提示词」类项目——值钱的是那套判断纪律，不是代码量。",
+        "items": [
+          { "name": "DietrichGebert", "role": "作者 · 171 次提交（绝对主力）", "note": "仓库所有者，ponytail 人格与提示词的塑造者。", "url": "https://github.com/DietrichGebert" },
+          { "name": "ousamabenyounes", "role": "12 次提交", "note": "最多的外部贡献者。", "url": "https://github.com/ousamabenyounes" },
+          { "name": "Lakshya77089", "role": "10 次提交", "note": "", "url": "https://github.com/Lakshya77089" },
+          { "name": "dhedhialy", "role": "5 次提交", "note": "", "url": "https://github.com/dhedhialy" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "少写代码的默认纪律", "desc": "每次会话自动生效：先读懂改动触及的代码和真实流程，再决定用哪级「懒」，能复用就不新写。" },
+          { "title": "/ponytail-review", "desc": "像被 call 起来的资深工程师审查：读上下文而不只是 diff，查 bug、安全、负载、缺测试、速度，每条发现讲清后果。" },
+          { "title": "/ponytail-audit", "desc": "全仓库审查：先画代码地图（入口、数据流、预期负载），再排优先级告诉你先修什么。" },
+          { "title": "状态带（v5.3）", "desc": "Claude Code 提示框上方显示成本、token、agent 时间、复用比例、测试状态；/ponytail band 开关。" },
+          { "title": "技术债账本", "desc": "刻意走捷径的地方留 shortcut: 注释标记何时回头，/ponytail-debt 汇总成账本，词可自定义。" },
+          { "title": "多 agent 适配", "desc": "Claude Code、Codex、Cursor、Gemini、Windsurf、Cline 等十几种 host，有插件的装插件、没插件的拷 AGENTS.md。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "核心就是装一个提示词。有插件机制的走插件，其它 agent 拷一份 AGENTS.md 即可。",
+        "items": [
+          {
+            "title": "Claude Code 插件安装",
+            "desc": "注册 marketplace、装插件，之后每会话自动生效。",
+            "code": "/plugin marketplace add DietrichGebert/ponytail\n/plugin install ponytail@ponytail"
+          },
+          {
+            "title": "Codex 安装",
+            "desc": "装完到 /hooks 信任两个生命周期 hook，再开新线程。",
+            "code": "codex plugin marketplace add DietrichGebert/ponytail\ncodex plugin add ponytail@ponytail"
+          },
+          {
+            "title": "其它 agent",
+            "desc": "把 AGENTS.md 拷进项目，或让 agent 把 SKILL.md 装成技能。步骤见 INSTALL.md。",
+            "code": "# 拷 AGENTS.md 到项目根目录，或安装 skills/ponytail/SKILL.md"
+          },
+          {
+            "title": "防假冒提醒",
+            "desc": "作者明确说：只从官方 GitHub 或 npm @dietrichgebert/ponytail 装；它从不含 .exe/.dll，含的就是假的。",
+            "code": "# 官方: DietrichGebert/ponytail (GitHub) / @dietrichgebert/ponytail (npm)"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库看似目录繁多，其实绝大多数是「把同一个提示词加载进不同 agent」的适配层。真正的灵魂就是一个 SKILL.md。",
+        "tree": [
+          "ponytail/",
+          "├── skills/ponytail/SKILL.md   核心提示词（产品本体）",
+          "├── AGENTS.md              精简版，给读 rules 文件的 agent",
+          "├── commands/              命令定义（review/audit/debt/band…）",
+          "├── hooks/                 生命周期钩子",
+          "├── .claude-plugin/ / .codex-plugin/ / .gemini/ / .grok-plugin/ / .kimi-plugin/  各家插件",
+          "├── .cursor/ / .clinerules/ / .windsurf/ / .kiro/ / .opencode/  规则式适配",
+          "├── i18n/                  国际化",
+          "├── benchmarks/            基准结果与 per-task 表",
+          "├── docs/ / examples/ / scripts/ / tests/",
+          "└── INSTALL.md / after-install.md"
+        ],
+        "modules": [
+          ["skills/ponytail/SKILL.md", "唯一核心：定义了「先读懂、再按懒人阶梯选方案、永不砍掉校验/安全/可访问性」的完整纪律。"],
+          ["AGENTS.md", "同一提示词的紧凑版，供只读规则文件的 agent 使用。"],
+          ["benchmarks/results/", "2026-10-07 的 agentic 基准：v5 对比旧版、安全任务、盲测数据都在这里，是「数字」的可审计来源。"],
+          ["各家插件目录", "适配层，把同一提示词注册成对应 agent 的插件/技能/规则。"]
+        ],
+        "stack": ["MIT", "AI Skill", "Claude Code / Codex / Cursor / Gemini 等", "SKILL.md 提示词"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 一开场就是一段文学化的角色介绍（长马尾、椭圆眼镜、不说话写一行），把冷冰冰的编程纪律包装成一个人格——这让它从一堆「prompt 合集」里跳出来。紧接着甩出第 5 版的那组对比数字（代码/时间/成本/token 全降、测试覆盖率反升），用数据给人格背书。",
+          "「Numbers」一段很诚实：盲测里 v5 _reply_以 110:67 胜过旧版，六个安全任务 30 次全过，但明确标注「方法、per-task 表和局限在 benchmarks/results/…」——把结论和可审计证据分开摆。还澄清一条容易被误解的原则：目标从来不是「最少 token」，而是「只写任务需要的代码」，低成本低延迟是副产品。",
+          "Before/after 用「日期选择器」这个具体例子讲价值：别人装库或手写日历 335 行，它看仓库已有 Input 组件 + 浏览器原生 date picker，组合成 10 行。一个例子比十句口号管用。",
+          "FAQ 段延续了那个人格语气（「你真要那 120 行的缓存类？不用。非要，他也给你建——慢慢地、正确地、盯着你建」），把「严格但有理」的态度写进文档。最后还专门做了防假冒声明——说明它已经火到有人冒充。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "理念清晰且反直觉：先读懂再砍代码，少写不等于埋雷，边界有硬纪律",
+          "第 5 版有量化基准支撑（代码/成本大幅降，测试覆盖率反升），不是空谈",
+          "本质是单个提示词，轻量、透明、可改，接入十几种 agent",
+          "review/audit 从「只找能删的」升级成「像被 call 的资深工程师」审查，实用性强",
+          "状态带把成本/token/复用率可视化，帮你养成习惯"
+        ],
+        "watch": [
+          "需要支持 skills/hooks 的 host 才能用完整命令，纯规则式 agent 只有常驻规则",
+          "「懒」的尺度依赖 agent 判断力，复杂项目仍要人 review 兜底",
+          "状态带要 Claude Code 2.1.290+ 且终端/桌面端，VS Code 面板和云会话不显示",
+          "提交集中在作者一人，且 README 明说有人假冒——认准官方来源",
+          "基准来自作者自测，虽有 per-task 表，横向对比其它技能仍要自己验证"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/DietrichGebert/ponytail"],
+          ["官网", "https://ponytail.dev"],
+          ["README", "https://github.com/DietrichGebert/ponytail#readme"],
+          ["安装说明", "https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md"],
+          ["基准结果", "https://github.com/DietrichGebert/ponytail/tree/main/benchmarks/results"],
+          ["贡献者", "https://github.com/DietrichGebert/ponytail/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

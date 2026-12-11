@@ -1,0 +1,184 @@
+{
+  "langbot-app/LangBot": {
+    "asOf": "2026-12-11",
+    "verdict": "LangBot 把 AI agent 塞进你已经在用的聊天软件：Discord、Slack、Telegram、微信（企业微信/公众号）、QQ、飞书、钉钉、LINE、Matrix 等，用它管社区、帮团队查文档、自动跑任务、答客服。22,235 星、Apache-2.0、Python。它提供 Workflow/Agent/知识库编排、插件系统、可视化画布，对接 OpenAI/Claude/Gemini/DeepSeek 等大模型以及 Dify/Coze/n8n/Langflow，也支持 Ollama 本地模型。一行脚本自托管，另有 LangBot Cloud 免服务器。内置 MCP server、CLI（lbctl）、llms.txt 与 skills，对 agent 友好。作者 RockChinQ 近 4,000 次提交主导。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：让 AI 助手在你的聊天软件里干活——照看社区、替团队做日常、回答客户问题，开源可自托管也可在线用。README 定位句：AI agents that work in your chats，把 AI 助手带进 Slack、Discord、Telegram、微信、QQ、飞书等聊天应用。",
+          "四类核心场景：管社区（Discord/Telegram/QQ 群里答疑、参与讨论、用社区文档回新人）、帮团队（接 Slack/飞书/钉钉/企微，查内部文档、总结讨论、处理日常请求）、自动化例行任务（定时提醒、活动报名、告警转发，可接 n8n 或在可视化画布上搭步骤）、答客服（把产品指南/FAQ/价格放进知识库，在企业微信客服或公众号里答常见问题）。",
+          "平台覆盖是它的护城河：官方维护主流平台适配器，社区维护 KOOK、Matrix（可桥接 Signal/WhatsApp）、Mattermost、Satori 等。模型侧可接 OpenAI、Anthropic Claude、Google Gemini、DeepSeek、通义千问/阿里百炼、智谱、Moonshot、xAI，也可 Ollama/LM Studio 本地跑，还能接 Dify、Coze、n8n、Langflow 应用与 MCP 外部工具。",
+          "对话能力完整：多轮上下文、工具调用、图片与文件、流式响应、隔离代码沙箱。Web 面板统一管理 bot、processor（Chat/Agent/Workflow）与知识库，无需手改配置文件，可邀请同事协作；扩展市场装插件、MCP server、Skills。企业能力包括异常处理、限流、访问控制、敏感词过滤、消息历史/调用日志/用量与成功率监控告警、角色化协作、数据导出 CSV，Apache-2.0 可商用，也有企业支持。",
+          "对 agent 友好是鲜明特色：内置 MCP server（/mcp，API Key 鉴权）、CLI（lbctl）、仓库内 skills/、AGENTS.md、llms.txt、LangBot Space MCP server，甚至给了一段提示词让 Claude Code/Codex/Cursor 帮你部署和管理。",
+          "截至 2026-12-11，仓库 22,235 stars、2,111 forks、69 issues，创建于 2022-12-07（三年多老项目），最近推送 2026-12-11。作者 RockChinQ 3,983 次提交绝对主导。多语言 README（中/英/繁/日/韩/俄/法/西/越），国际化程度高。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "langbot-app/LangBot"],
+          ["形态", "多聊天平台 AI agent / bot 编排平台"],
+          ["主语言 / 许可证", "Python / Apache-2.0（可商用）"],
+          ["Stars / Forks", "22,235 / 2,111"],
+          ["开放 issues", "69"],
+          ["创建 / 最近推送", "2022-12-07 / 2026-12-11"],
+          ["作者", "RockChinQ（3,983 次提交主导）"],
+          ["定位", "AI agents that work in your chats"],
+          ["聊天平台", "Discord、Slack、Telegram、微信（企微/公众号）、QQ、飞书、钉钉、LINE、Matrix 等"],
+          ["模型/工具", "OpenAI、Claude、Gemini、DeepSeek、Qwen、智谱、Moonshot、xAI、Ollama、Dify/Coze/n8n/Langflow、MCP"],
+          ["编排形态", "Processor：Chat / Agent / Workflow，可视化画布，知识库 RAG"],
+          ["对话能力", "多轮上下文、工具调用、图片文件、流式、隔离代码沙箱"],
+          ["自托管", "一行脚本（install.sh / install.ps1）、Docker Compose、K8s、宝塔面板"],
+          ["Agent 接口", "MCP server（/mcp）、CLI（lbctl）、skills/、AGENTS.md、llms.txt"],
+          ["企业能力", "限流/访问控制/敏感词、日志监控告警、角色协作、CSV 导出"],
+          ["多语言文档", "英/简中/繁中/日/韩/俄/法/西/越"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "RockChinQ 一人近 4,000 次提交绝对主导，是长期投入的个人/小团队项目。项目跨度三年多、平台适配众多，工程量大。",
+        "items": [
+          { "name": "RockChinQ", "role": "作者 / 3,983 次提交", "note": "项目创始人，核心架构与主要平台适配作者。", "url": "https://github.com/RockChinQ" },
+          { "name": "huanghuoguoguo", "role": "625 次提交", "note": "核心贡献者。", "url": "https://github.com/huanghuoguoguo" },
+          { "name": "dadachann", "role": "329 次提交", "note": "核心贡献者。", "url": "https://github.com/dadachann" },
+          { "name": "TyperBody", "role": "236 次提交", "note": "活跃贡献者。", "url": "https://github.com/TyperBody" },
+          { "name": "fdc310", "role": "217 次提交", "note": "活跃贡献者。", "url": "https://github.com/fdc310" },
+          { "name": "wangcham", "role": "210 次提交", "note": "活跃贡献者。", "url": "https://github.com/wangcham" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "管社区", "desc": "在 Discord/Telegram/QQ 群答疑、参与讨论、用社区文档回新人。" },
+          { "title": "帮团队", "desc": "接 Slack/飞书/钉钉/企微，查内部文档、总结讨论、处理日常。" },
+          { "title": "客服问答", "desc": "把 FAQ/价格/指南放进知识库，在企微客服或公众号里答问题。" },
+          { "title": "自动化任务", "desc": "定时提醒、活动报名、告警转发，接 n8n 或可视化画布搭流程。" },
+          { "title": "多模型接入", "desc": "主流云模型 + Ollama/LM Studio 本地 + Dify/Coze/n8n/Langflow 应用。" },
+          { "title": "可视化编排", "desc": "Chat/Agent/Workflow 三种 processor，画布搭流程并测试启用。" },
+          { "title": "扩展市场", "desc": "装插件、MCP server、Skills，或自己写插件。" },
+          { "title": "agent 化管理", "desc": "MCP/CLI/llms.txt + 提示词，让编码 agent 帮你部署运维。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "三步：选聊天平台、选 AI、发测试消息。最简单用 LangBot Cloud（免费档含 LangBot Models 免自备 Key），自托管一行脚本。",
+        "items": [
+          {
+            "title": "LangBot Cloud（推荐新手）",
+            "desc": "免写代码免租服务器，免费档含 LangBot Models，QQ 扫码即连。",
+            "code": "# https://space.langbot.app/cloud"
+          },
+          {
+            "title": "一行脚本自托管",
+            "desc": "自动装 lbctl 并原生（自动配 Python）或 Docker 启动，无需管理员权限。",
+            "code": "curl -fsSL https://langbot.app/install.sh | bash\n# Windows PowerShell: irm https://langbot.app/install.ps1 | iex\n# 完成后打开 http://localhost:5300；lbctl upgrade 升级"
+          },
+          {
+            "title": "Docker Compose",
+            "desc": "clone 后用 docker compose 起全栈。",
+            "code": "git clone https://github.com/langbot-app/LangBot\ncd LangBot/docker\ndocker compose --profile all up -d"
+          },
+          {
+            "title": "连平台与模型",
+            "desc": "在 Web 面板选聊天平台、选模型或接 Dify/Coze/n8n、导入知识库。",
+            "code": "# Web 面板统一管理 bot / processor / 知识库，无需改配置文件"
+          },
+          {
+            "title": "让 agent 帮你部署",
+            "desc": "把 README 的提示词给 Claude Code/Codex/Cursor。",
+            "code": "Read https://langbot.app/llms.txt first and follow its official guidance to help me deploy and use LangBot..."
+          },
+          {
+            "title": "MCP / CLI 操作",
+            "desc": "内置 /mcp 端点（API Key），CLI（lbctl）经 Service API 操实例。",
+            "code": "# MCP: http://<instance>/mcp，Key 在 Web 面板 API & MCP 配置\n# skills/ 覆盖插件开发、核心开发、E2E 测试、部署、MCP 使用"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Python 后端 + Web 前端 + 插件/SDK/skills 的多模块仓库，平台适配器与 processor 是核心抽象。",
+        "tree": [
+          "LangBot/",
+          "├── src/                  核心：平台适配器、processor（Chat/Agent/Workflow）、模型/工具接入",
+          "├── web/                  Web 管理面板前端",
+          "├── plugins/              插件系统",
+          "├── sdk/                  SDK",
+          "├── skills/               agent skills（插件/核心开发、E2E、部署、MCP）",
+          "├── docs/ dev-docs/       文档与开发文档",
+          "├── examples/ res/        示例与资源",
+          "├── docker/ Dockerfile*   容器化（含 acceptance）",
+          "├── main.py pyproject.toml uv.lock  入口与依赖",
+          "├── packaging/ scripts/ tools/  打包与脚本",
+          "├── tests/ run_tests.sh   测试",
+          "├── AGENTS.md CLAUDE.md ARCHITECTURE.md  agent 与架构说明",
+          "├── .mcp.json context7.json  MCP 与文档配置",
+          "├── README.md（多语言）",
+          "└── LICENSE（Apache-2.0）/ CLA.md"
+        ],
+        "modules": [
+          ["src/", "核心：各聊天平台 adapter、三类 processor、模型 provider、工具调用、知识库 RAG、权限与限流。"],
+          ["web/", "Web 管理面板，统一管 bot/processor/知识库与团队协作。"],
+          ["plugins/ + sdk/", "插件系统与 SDK，扩展 marketplace 的基础。"],
+          ["skills/", "面向编码 agent 的技能：插件开发、核心开发、E2E 测试、部署、MCP 使用。"],
+          ["AGENTS.md / llms.txt", "给 agent 的项目结构与机器可读指引，支撑「agent 帮你部署」。"],
+          [".mcp.json", "内置 MCP server 配置，暴露 /mcp 端点管理 bot/processor/plugin/model。"],
+          ["docs/ dev-docs/", "多语言文档与开发文档，配合 langbot.app/llms.txt。"],
+          ["docker/ packaging/", "Docker、手动、宝塔、K8s 等多部署形态。"]
+        ],
+        "stack": ["Python", "Web 面板", "多平台 IM 适配", "LLM + RAG", "插件/MCP/Skills", "Docker/K8s", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一句话定位：AI agents that work in your chats；把 AI 助手带进 Slack、Discord、Telegram、微信、QQ、飞书等，照看社区、替团队减负、答客户问题，开源可自托管或在线用。随后是多语言 README 链接（九种语言）。",
+          "「What LangBot Can Do」用四个场景展示价值：管社区（用社区文档回新人）、帮团队（接飞书/企微查内部文档）、自动化例行任务（定时/事件触发，接 n8n 或画布搭建）、答客服（FAQ/价格进知识库，在企微客服/公众号应答），并各配教程链接。",
+          "Quick Start 三步走：选聊天 app、选 AI、发测试消息。LangBot Cloud 推荐新手——免代码免服务器、免费档含 LangBot Models 免自备 Key、QQ 扫码即连。自托管给一行脚本（Linux curl、Windows PowerShell），自动装 lbctl 并配 Python 或 Docker，完成后开 localhost:5300。另有 Docker Compose 与 K8s/宝塔文档。",
+          "平台与模型段是 LANGbot 的广度展示：官方维护主流适配器、社区维护 KOOK/Matrix/Mattermost/Satori；模型侧覆盖主流云模型、Ollama/LM Studio 本地、Dify/Coze/n8n/Langflow 应用与 MCP 工具。Capabilities 段讲 chat 原生、用你已有的 AI、可视化 workflow 三步。",
+          "「Built for Business」段强调可靠运行时（异常处理、限流、访问控制、敏感词）、可观测性（消息历史、调用日志、用量/成功率、告警）、角色化协作（配置/日常/只读，免共享管理员密码）、数据导出 CSV，Apache-2.0 可商用 + 企业支持。",
+          "「Let AI Agents Deploy and Manage LangBot」是点睛之笔：给一段提示词让编码 agent 读 llms.txt 帮你部署验证，并列出 MCP server、CLI（lbctl）、skills/、AGENTS.md、llms.txt、LangBot Space MCP server 六个 agent 接口。整份 README 把「为人服务」与「为 agent 服务」两条线都讲清楚，是聊天机器人项目里少见的前瞻设计。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "聊天平台覆盖极广（含企微/公众号/飞书/钉钉/QQ），国内场景适配好",
+          "Chat/Agent/Workflow 三类编排 + 知识库 + 可视化画布，能力完整",
+          "一行脚本自托管 + Cloud 免服务器，上手门槛低",
+          "多模型/多框架接入（含 Ollama 本地与 Dify/Coze/n8n）",
+          "企业能力齐全（限流/权限/日志/协作/导出），Apache-2.0 可商用",
+          "MCP/CLI/skills/llms.txt 齐全，agent 时代适配领先"
+        ],
+        "watch": [
+          "平台适配器众多，个别社区维护的适配器质量与时效需自行验证",
+          "作者一人近 4,000 提交主导，bus factor 风险",
+          "功能面很广，深度使用（workflow、知识库、插件）有学习成本",
+          "自托管要维护服务器与各平台凭据，Cloud 则依赖其服务",
+          "聊天平台 API 政策变化可能影响适配器稳定性",
+          "69 issues 偏低不代表没问题，需看文档与社区反馈"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/langbot-app/LangBot"],
+          ["README 中文", "https://github.com/langbot-app/LangBot/blob/main/README_CN.md"],
+          ["LangBot Cloud", "https://space.langbot.app/cloud"],
+          ["官网 / 文档", "https://langbot.app"],
+          ["llms.txt（agent 指引）", "https://langbot.app/llms.txt"],
+          ["架构文档", "https://github.com/langbot-app/LangBot/blob/main/ARCHITECTURE.md"]
+        ]
+      }
+    ]
+  }
+}

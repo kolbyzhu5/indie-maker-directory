@@ -1,0 +1,152 @@
+{
+  "ag-ui-protocol/ag-ui": {
+    "asOf": "2026-12-11",
+    "verdict": "连接任意 agent 到任意前端应用的开放协议——一套轻量、基于事件的双向事件流标准，让 agent 一次实现就能驱动 Web、移动端、终端或 Slack。2.28 万星，MIT，TypeScript。核心洞察：agent 根本不符合 request/response 模型——它流式吐 token、中途调工具、更新共享状态、暂停等人、派生子 agent，而每个框架做法都不一样。AG-UI 用一条统一的事件流替代各家私有接线，已被 Google、Microsoft、Amazon、Oracle 采用，并内置进大多数 agent 框架。它是三大开放 agentic 协议之一：MCP 给工具与上下文、A2A 管 agent 间协作、AG-UI 把 agent 带到用户面前。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个开放的、轻量的、基于事件的协议，标准化 AI agent 如何连接到面向用户的应用。",
+          "README 把痛点讲得很透：agent 不符合传统 request/response 模型——它们流式输出 token、在回答中途调用工具、更新共享状态、暂停等待人类输入、派生子 agent，而且每个框架的实现方式都不同。AG-UI 用一条双向事件流取代这些定制接线：agent 发出带类型的事件，任何客户端都能渲染，无论 agent 由哪个框架构建。同一个 agent 可以驱动 Web 应用、移动应用、终端或 Slack。",
+          "协议的核心机制：应用发送一个 RunAgentInput（对话历史、前端提供的工具、共享状态、上下文）启动一次 run；agent 用八大类事件流式回应——run 生命周期、文本消息、工具调用、状态、推理、活动、子 agent、自定义事件。只有 run 生命周期是必需的，所以一个最小 agent 只发几个事件就能跑起来，再逐步扩展。AG-UI 与传输层无关：规范定义了 HTTP + SSE 和二进制 HTTP + Protobuf 两种绑定，中间件可以适配任意来源的事件。",
+          "定位上它和另外两个协议互补：MCP 给 agent 工具和上下文，A2A 让 agent 与其他 agent 协作，AG-UI 把 agent 带到用户面前。一个 agent 常常三个都用，AG-UI 可以为讲 MCP 或 A2A 的 agent 做前端。",
+          "生态相当扎实：Google、Microsoft、Amazon、Oracle 采用，LangChain、CrewAI、Microsoft Agent Framework、Google ADK、AWS Strands、Mastra、Pydantic AI、LlamaIndex、Agno、AG2、Claude Agent SDK 等主流框架都有集成，每个在 Dojo 里有 live demo。社区 SDK 覆盖 Kotlin、Go、Java、Dart、Rust、Ruby、C++、Swift。主力提交是 ranst91（1282 次）、contextablemark（858）、mme（776），MIT 开源，官网 ag-ui.com。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ag-ui-protocol/ag-ui（MIT）"],
+          ["形态", "agent 与前端应用之间的开放事件协议 + SDK + 集成"],
+          ["主语言 / 协议", "TypeScript / MIT"],
+          ["Stars / Forks", "22,831 / 2,025"],
+          ["开放 issues", "717"],
+          ["创建 / 最近推送", "2025-05-07 / 2026-12-11"],
+          ["组织 / 主页", "ag-ui-protocol（Organization）/ ag-ui.com"],
+          ["事件族", "run 生命周期 · 文本 · 工具调用 · 状态 · 推理 · 活动 · 子 agent · 自定义"],
+          ["传输绑定", "HTTP + SSE · 二进制 HTTP + Protobuf（传输无关）"],
+          ["协议家族", "MCP（工具/上下文）· A2A（agent 间）· AG-UI（连接用户）"],
+          ["采用方", "Google · Microsoft · Amazon · Oracle + 20 余框架"],
+          ["社区 SDK", "Kotlin · Go · Java · Dart · Rust · Ruby · C++ · Swift"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "这是一个基金会/组织级项目，ranst91、contextablemark、mme 三位是提交主力，jpr5、NathanTarbert、tylerslaton 跟进，renovate 机器人负责依赖更新。多家厂商与框架团队共同参与集成。",
+        "items": [
+          { "name": "ranst91", "role": "1282 次提交", "note": "第一主力提交者。", "url": "https://github.com/ranst91" },
+          { "name": "contextablemark", "role": "858 次提交", "note": "核心维护者之一。", "url": "https://github.com/contextablemark" },
+          { "name": "mme", "role": "776 次提交", "note": "核心维护者之一。", "url": "https://github.com/mme" },
+          { "name": "jpr5", "role": "499 次提交", "note": "", "url": "https://github.com/jpr5" },
+          { "name": "NathanTarbert", "role": "239 次提交", "note": "", "url": "https://github.com/NathanTarbert" },
+          { "name": "renovate[bot]", "role": "97 次提交", "note": "依赖更新机器人（非人工维护者）。", "url": "https://github.com/renovate" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "一套 agent 驱动多端", "desc": "同一个 agent 接 Web、移动端、终端、Slack，客户端按事件渲染，不用为每个端重写接线。" },
+          { "title": "流式交互", "desc": "token 流、工具调用、推理过程、子 agent 进度全部走类型化事件，前端能细致呈现每一步。" },
+          { "title": "人在回路", "desc": "协议原生支持暂停等待人类输入、共享状态更新，适合需要审批/接管的场景。" },
+          { "title": "框架互通", "desc": "LangChain、ADK、CrewAI、Claude Agent SDK 等 20+ 框架有集成与 Dojo demo，可自由替换后端。" },
+          { "title": "三协议协同", "desc": "AG-UI 做前端，背后可接讲 MCP 的 agent 或用 A2A 与其他 agent 协作。" },
+          { "title": "传输灵活", "desc": "HTTP+SSE 与 Protobuf 两种绑定，中间件可适配任意事件来源。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快用 CLI 脚手架生成一个已接好 agent 框架的前端；也可以自己写一个 30 行的 agent server + client 直接说协议。",
+        "items": [
+          {
+            "title": "CLI 脚手架", "desc": "生成一个 CopilotKit on Next.js 或终端客户端，连到你选的 agent 框架；模板调 OpenAI，先设 key 再 npm run dev。",
+            "code": "# 按 CLI 打印的下一步操作；先设置 OpenAI key\nnpm run dev"
+          },
+          {
+            "title": "手写 agent server（Python 3.9+）", "desc": "一个接受 RunAgentInput、流式吐事件的 HTTP 端点即可，不需要 API key。",
+            "code": "pip install ag-ui-protocol fastapi uvicorn\n# server.py: @app.post(\"/\") async def runagent: 依次 yield\n# RunStarted → TextMessageStart/Content/End → RunFinished"
+          },
+          {
+            "title": "手写 client（TypeScript, Node 20+）", "desc": "@ag-ui/client 的 HttpAgent，挂事件回调即可渲染流。",
+            "code": "npm init -y && npm pkg set type=module\nnpm install @ag-ui/client tsx\n# const agent = new HttpAgent({url:\"http://localhost:8000/\"});\n# await agent.runAgent({}, {onTextMessageContentEvent: ...})"
+          },
+          {
+            "title": "用现成集成", "desc": "选一个框架（如 LangGraph/ADK/CrewAI），照 docs 接，Dojo 有可跑的 demo。",
+            "code": "# 详见 docs.copilotkit.ai/<framework> 与 dojo.ag-ui.com"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "pnpm + nx 管理的 monorepo：sdks/ 放各语言 SDK，integrations/ 与 middlewares/ 放框架适配与事件桥接，spec/ 是协议规范本体，apps/ 放 Dojo 演示应用，skills/ 是 agent skill。",
+        "tree": [
+          "ag-ui/",
+          "├── spec/                协议规范本体（事件定义、绑定）",
+          "├── sdks/                各语言 SDK（TypeScript/Python 等）",
+          "├── integrations/       20+ agent 框架适配源码",
+          "├── middlewares/        SSE / Protobuf 等事件适配中间件",
+          "├── apps/               Dojo 演示应用",
+          "├── skills/             agent skills",
+          "├── docs/               文档",
+          "├── .claude/ / .claude-plugin/  Claude 相关配置",
+          "├── pnpm-workspace.yaml / nx.json / patches/  monorepo 构建配置",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["spec/", "AG-UI 的权威规范：事件族、RunAgentInput、传输绑定。协议的根本定义在这。"],
+          ["sdks/", "TypeScript 与 Python 等 SDK，把事件流封装成 HttpAgent 等易用的客户端/服务端抽象。"],
+          ["integrations/", "每个框架一个适配（LangChain、ADK、CrewAI、Claude Agent SDK…），源码可复用。"],
+          ["middlewares/", "事件来源适配层，让非 AG-UI 原生 agent 也能接入。"],
+          ["apps/", "Dojo 里的 live demo，每个集成都有可运行例子。"]
+        ],
+        "stack": ["TypeScript", "Python SDK", "MIT", "事件驱动协议", "SSE / Protobuf", "pnpm + nx", "多框架集成"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇一句话定位：连接任意 agent 到任意应用的开放协议。紧接着用一段把为什么需要它讲清楚——agent 不符合 request/response 模型，列出流式 token、中途调工具、更新共享状态、暂停等人、派生子 agent 五个特征，指出各家框架做法不同，AG-UI 用一条双向事件流统一。",
+          "Quick start 给了两条路线：CLI 脚手架（最快，生成已接好框架的前端）和 30 行手写 server+client（揭示协议本质——agent 就是一个接受 RunAgentInput、流式吐事件的 HTTP 端点）。后者用 FastAPI + @ag-ui/client，把 run/text/tool 事件的发出过程完整展示，读一遍就懂协议怎么跑。",
+          "Where AG-UI fits 用一张图讲清三协议分工（MCP 给工具、A2A 管协作、AG-UI 带用户），这是理解它在 agent 技术栈里位置的关键。Integrations 部分用 logo 表格列出 LangChain、CrewAI、Microsoft Agent Framework、Google ADK、AWS Strands、Mastra、Pydantic AI、LlamaIndex、Agno、AG2、Claude Agent SDK 等，每个都链到 docs 和 Dojo demo，并声明被 Google、Microsoft、Amazon、Oracle 采用。",
+          "How it works 给出协议运行模型：RunAgentInput 启动 run，八大类事件回应，只有 run 生命周期必需，传输层无关（HTTP+SSE 与 Protobuf）。Features 段把可构建的能力（工具输出流、后端工具渲染、活动进度、token 用量、自定义事件）映射到规范里的事件，每个在 Dojo 有演示。整份 README 是「为什么 + 怎么跑 + 谁在用 + 协议原理」的完整产品文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "精准击中 agent 前端接线的碎片化痛点，用一个协议统一多框架多端",
+          "大厂采用（Google/Microsoft/Amazon/Oracle）+ 20 余框架集成，生态站位高",
+          "规范清晰：八大事件族、只有 run 生命周期必需、最小实现友好，30 行能跑通",
+          "传输无关（SSE + Protobuf），中间件可适配任意事件来源",
+          "Dojo 每个集成都有 live demo，文档与 SDK 覆盖 8 种社区语言"
+        ],
+        "watch": [
+          "协议仍在快速演进，规范与 SDK 版本变动较频繁，需跟进更新",
+          "作为中间层，价值取决于生态采用广度；小众框架可能无现成集成",
+          "issues 717 数量偏高，反映使用面广同时问题也不少",
+          "事件模型比简单 request/response 复杂，前端需要理解类型化事件才能用好",
+          "三协议分工要理清（MCP/A2A/AG-UI），上手有概念门槛"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ag-ui-protocol/ag-ui"],
+          ["官网", "https://ag-ui.com"],
+          ["README", "https://github.com/ag-ui-protocol/ag-ui/blob/main/README.md"],
+          ["协议规范", "https://github.com/ag-ui-protocol/ag-ui/tree/main/spec"],
+          ["集成列表", "https://docs.ag-ui.com/integrations"],
+          ["Dojo 演示", "https://dojo.ag-ui.com"],
+          ["贡献者", "https://github.com/ag-ui-protocol/ag-ui/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

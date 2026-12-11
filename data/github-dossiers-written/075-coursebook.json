@@ -1,0 +1,175 @@
+{
+  "cs341-illinois/coursebook": {
+    "asOf": "2026-12-11",
+    "verdict": "这不是工具库，而是一本在 GitHub 上协同写作、自动构建的开源系统编程教材：服务于 University of Illinois Urbana-Champaign 的 CS 341: System Programming，用 C 讲 Linux/POSIX 世界里的进程、线程、同步、信号、文件系统、网络、安全和 malloc。它的厉害之处在于把教材当成软件工程来做——LaTeX/Pandoc/Makefile 构建 PDF、EPUB、wiki/HTML，CI 还检查 PDF/UA-2 可访问性、alt text、Pandoc AST 兼容和多格式一致性。4,045 星、736 次提交，核心维护者 angrave，最多贡献者 bhuvy2。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：CS 341 课程用的开源入门系统编程教材。README 写得很直白：This repository houses a high-quality, open-source introductory systems programming textbook，服务 University of Illinois Urbana-Champaign 的 CS 341: System Programming。",
+          "它的读者不是零基础程序员。README 明确假设你已经上过一门编程语言课，并熟悉 assembly instructions。全书代码和讲解都用 C，因为 C 是 Linux Kernel 的事实语言。换句话说，这是一本把学生从「会写程序」带到「懂程序在操作系统里怎么跑」的教材。",
+          "项目前身是 Angrave 的 wikibook 实验（angrave/SystemProgramming/wiki）。Coursebook 的目标不是另起炉灶，而是 standardize and build upon 这个原始 wikibook：保留开放协作，同时补上引用、脚注、扩展阅读、术语表、多格式导出和自动构建。",
+          "内容目录就是系统编程课程大纲：introduction、introc、background、processes、threads、synchronization、signals、ipc、deadlock、scheduling、malloc、filesystems、networking、security、honors、review、post_mortems、appendix。它不是碎片化博客合集，而是有顺序、有复习、有扩展阅读和课后复盘材料的完整教材。",
+          "最值得独立看的一点是它对「开放教材」的工程化理解。README 的四个目标是：提升原 wikibook 的质量与严谨性；通过 citations、footnotes、extended reading、glossary 提升事实性；导出 pdf、markdown、html； automagically build，让作者专注写作。仓库页面显示它已经把这套目标做成了相当完整的构建流水线：Makefile、latexmkrc、main.tex、main_tagged.tex、order.yaml、requirements.txt、_scripts/、.github/。",
+          "近期提交大量围绕 PDF tagging 与可访问性：\u005cDocumentMetadata、pdfstandard=ua-2、latex-lab、veraPDF、PDF/UA-2、/Alt、alt text 检查、tagged/untagged PDF 文本比对。这说明项目不只是「能生成 PDF」，而是在追求教材对残障读者的可用性。EPUB 侧有 EPUBCheck、epub_check.py、epub_metadata.yaml、pandoc_epub_filter、MathML 与 accessibility metadata；wiki/HTML 侧有 gen_wiki.py 与 wiki_check.py。",
+          "截至 2026-12-11，仓库 4,045 stars、358 forks、48 issues，创建于 2018-01-26，最近推送 2026-10-06。贡献榜中 bhuvy2 以 471 次提交排第一，angrave 113 次，PradyumnaShome 37 次，ekcom 20 次，aneeshdurg 17 次。README 没给正式 maintainer 名单，但 GitHub 页面显示 angrave 是最明确的核心维护者，也是原 wikibook 作者。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "cs341-illinois/coursebook"],
+          ["形态", "开源系统编程教材 / 课程用书"],
+          ["主语言", "TeX / LaTeX、Pandoc、Python 脚本、Makefile"],
+          ["许可证", "仓库含 LICENSE 文件；GitHub API 未识别为标准 SPDX 许可证"],
+          ["Stars / Forks", "4,045 / 358"],
+          ["开放 issues", "48"],
+          ["创建 / 最近推送", "2018-01-26 / 2026-10-06"],
+          ["课程", "CS 341: System Programming, University of Illinois Urbana-Champaign"],
+          ["前身", "angrave/SystemProgramming/wiki"],
+          ["读者前提", "学过一门编程语言，熟悉 assembly instructions"],
+          ["主要语言讲解", "C（Linux Kernel 的事实语言）"],
+          ["输出格式", "PDF、tagged PDF、markdown、wiki/HTML、EPUB"],
+          ["构建工具", "Makefile、latexmk、lualatex、Pandoc、Python 检查脚本、GitHub Actions"],
+          ["质量门禁", "PDF/UA-2、alt text、EPUBCheck、Pandoc AST 兼容、wiki check"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "这是一个课程组织仓库，贡献者既是教师也是学生和社区协作者。bhuvy2 提交量第一，angrave 是原 wikibook 作者与页面可见的核心维护者，近期还有 Claude Opus 5 作为 Co-Authored-By 出现在内容修正提交里，说明 AI 已参与教材校对流程。",
+        "items": [
+          { "name": "cs341-illinois", "role": "课程组织", "note": "University of Illinois Urbana-Champaign CS 341 课程组织账号。", "url": "https://github.com/cs341-illinois" },
+          { "name": "bhuvy2", "role": "471 次提交", "note": "贡献量最高的开发者，承担大量内容与构建工作。", "url": "https://github.com/bhuvy2" },
+          { "name": "angrave", "role": "113 次提交 / 原 wikibook 作者", "note": "原始 SystemProgramming wiki 实验作者，GitHub 页面可见最新提交者。", "url": "https://github.com/angrave" },
+          { "name": "PradyumnaShome", "role": "37 次提交", "note": "活跃内容贡献者。", "url": "https://github.com/PradyumnaShome" },
+          { "name": "ekcom", "role": "20 次提交", "note": "活跃贡献者。", "url": "https://github.com/ekcom" },
+          { "name": "aneeshdurg", "role": "17 次提交", "note": "活跃贡献者。", "url": "https://github.com/aneeshdurg" },
+          { "name": "dependabot[bot]", "role": "3 次提交", "note": "依赖更新机器人，说明仓库有自动化依赖维护。", "url": "https://github.com/dependabot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "系统编程入门教学", "desc": "用 C 和 Linux/POSIX 语境讲进程、线程、同步、信号、IPC、文件系统、网络和调度。" },
+          { "title": "课程教材", "desc": "直接服务 CS 341 课程，可作为高校操作系统或系统编程课程的开放教材底稿。" },
+          { "title": "自学路线图", "desc": "章节顺序、review、honors 和 post_mortems 让自学者能按路径推进并复盘。" },
+          { "title": "多格式阅读", "desc": "同一套源内容构建 PDF、tagged PDF、markdown、wiki/HTML 和 EPUB，适配不同阅读场景。" },
+          { "title": "可访问教材样例", "desc": "PDF/UA-2、alt text、EPUB 可访问性元数据，可作为教材无障碍工程参考。" },
+          { "title": "教材工程化参考", "desc": "CI 检查 Pandoc AST、PDF 文本一致性、EPUB 与 wiki 输出，展示文档项目的质量门禁。" },
+          { "title": "术语与引用体系", "desc": "glossary.tex、citations、footnotes、extended reading 为技术教材建立事实可追溯性。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "普通读者不用 clone，直接读在线教材或 PDF；想改内容、构建多格式输出，就得按 CONTRIBUTING.md 走本地工具链。",
+        "items": [
+          {
+            "title": "直接阅读", "desc": "从课程站点或仓库 PDF 分支读最新版教材。",
+            "code": "课程站点: https://cs341.cs.illinois.edu/coursebook\nPDF: https://github.com/cs341-illinois/coursebook/blob/pdf_deploy/main.pdf"
+          },
+          {
+            "title": "克隆仓库", "desc": "先读 README 和 CONTRIBUTING.md，确认写作、引用与无障碍要求。",
+            "code": "git clone https://github.com/cs341-illinois/coursebook.git\ncd coursebook\ncat CONTRIBUTING.md"
+          },
+          {
+            "title": "安装 Python 依赖", "desc": "requirements.txt 支撑 Pandoc filter、EPUB/wiki 检查等脚本。",
+            "code": "python -m pip install -r requirements.txt"
+          },
+          {
+            "title": "构建 PDF", "desc": "通过 Makefile 与 latexmk/lualatex 构建；近期默认构建 tagged PDF，可用 TAGGED=0 退出。",
+            "code": "make pdf\nmake debug\nTAGGED=0 make pdf"
+          },
+          {
+            "title": "了解章节顺序", "desc": "order.yaml 与 main_wrapper.tex 决定章节组合；新增内容不能只建目录，还要接进主文档。",
+            "code": "# 主要入口\nmain.tex\nmain_tagged.tex\nmain_wrapper.tex\norder.yaml"
+          },
+          {
+            "title": "贡献 PR", "desc": "通过 GitHub PR 提交；CI 会跑 PDF、EPUB、wiki、Pandoc AST、alt text 等检查。",
+            "code": "# 关注贡献指南中的 accessibility 部分\n# PR 前尽量本地跑构建与检查脚本"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根就是一本教材的构建工厂：章节目录存放内容，tex 文件负责排版，Makefile 与 _scripts 负责构建/校验，.github 负责 CI，README/AUTHORS/CHANGELOG/CONTRIBUTING 负责协作规范。",
+        "tree": [
+          "coursebook/",
+          "├── introduction/ introduction/ background/ processes/ threads/   章节内容",
+          "├── synchronization/ signals/ ipc/ deadlock/ scheduling/            核心系统编程主题",
+          "├── malloc/ filesystems/ networking/ security/                       内存、文件系统、网络与安全",
+          "├── honors/ review/ post_mortems/ appendix/                          扩展、复习、复盘与附录",
+          "├── _images/                      图片资源",
+          "├── _scripts/                     Pandoc、EPUB、wiki、alt text、PDF tag 检查脚本",
+          "├── docs/                         仓库内文档与构建试验记录",
+          "├── .github/                      CI 与协作模板",
+          "├── main.tex / main_tagged.tex / main_wrapper.tex    LaTeX 主入口",
+          "├── cs341book.sty / cs341code.sty                     教材与代码样式",
+          "├── order.yaml                    章节顺序",
+          "├── glossary.tex                  术语表",
+          "├── latexmkrc / Makefile / rebuilder.sh / requirements.txt   构建链",
+          "├── AUTHORS.md / CHANGELOG.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md",
+          "└── README.md / LICENSE"
+        ],
+        "modules": [
+          ["章节目录", "每章一个目录，内容是 LaTeX/Markdown 源材料；主题严格围绕系统编程课程大纲。"],
+          ["main_tagged.tex", "用 \u005cDocumentMetadata 与 pdfstandard=ua-2 包裹主文档，服务 PDF/UA-2 可访问输出。"],
+          ["order.yaml", "集中定义章节顺序，避免每个构建入口重复维护章节列表。"],
+          ["_scripts/", "包含 compare_pandoc_ast.py、alt_lint.py、check_pdf_tags.py、epub_check.py、wiki_check.py、gen_wiki.py 等质量工具。"],
+          ["Makefile / latexmkrc", "定义 PDF、debug 与 tagged 模式构建；.pdf-mode 记录 TAGGED 状态。"],
+          ["AUTHORS.md / CHANGELOG.md", "把教材当作有版本的软件产物来维护。"],
+          ["CONTRIBUTING.md", "贡献入口；近期提交显示其中专门补充了 accessibility 失败项说明。"]
+        ],
+        "stack": ["LaTeX / LuaLaTeX", "Pandoc", "Python", "Makefile", "GitHub Actions", "EPUBCheck", "veraPDF", "PDF/UA-2", "MathML"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 很短，但每句话都在定位。「Welcome to the systems programming coursebook」直接说明这是课程教材；接着点名 CS 341 与 UIUC，给读者建立权威来源。读者前提和语言选择紧随其后：学过编程语言、熟悉汇编、所有代码用 C，因为 C 是 Linux Kernel 的事实语言。这三句话把教材边界划得很清楚。",
+          "Overview 下的 Goals 是理解这个项目的钥匙。四条目标分别对应内容质量、事实性、多格式输出和自动化构建。它不是单纯「写一本好书」，而是要把开放教材做成可验证、可导出、可持续维护的工程产物。",
+          "Contributing, Building, and Structure 部分几乎把细节都交给 CONTRIBUTING.md。对 README 来说这是克制：首页只做导航，不把所有构建细节塞进来。结合仓库页面能看出，真正的复杂度在 CI 和脚本，而不在 README。",
+          "Credit Where Credit is Due 列出 Title Page、Duck Image、Chapter Style 和 PDF Image 的灵感来源。这段看似小，但反映教材项目对引用和致谢的重视，也和 Goals 中的 factualness 目标一致。",
+          "README 的不足是构建信息太少。想知道如何构建 PDF/EPUB/wiki、tagged PDF 怎么开关、CI 检查哪些项，必须继续读 CONTRIBUTING.md 和 _scripts/。但作为入口，它已经完成最重要的事：告诉读者这本书是谁用的、基于什么来源、为什么可信、去哪里参与。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "由真实 CS 341 课程长期使用，内容和教学顺序经过课堂验证",
+          "从 wikibook 实验升级而来，保留开放性并补上引用、脚注、术语表与扩展阅读",
+          "覆盖系统编程核心主题，C 语言与 Linux/POSIX 语境一致",
+          "PDF、EPUB、wiki/HTML、markdown 多格式构建，读者选择灵活",
+          "CI 对 PDF/UA-2、alt text、Pandoc AST、EPUB 做质量检查，工程成熟度高",
+          "736 次提交、48 issues、贡献者众多，说明不是一次性教材"
+        ],
+        "watch": [
+          "不是零基础教材，读者需要编程语言和汇编基础",
+          "GitHub API 未识别标准许可证，商业复用前必须读仓库 LICENSE 文件确认权利",
+          "README 构建说明很少，贡献者必须深入 CONTRIBUTING.md 和脚本",
+          "LaTeX + Pandoc + Python + CI 的本地构建链不算轻，普通读者直接读 PDF 更划算",
+          "近期大量改动集中在 tagged PDF、EPUB 与 CI，内容结构稳定但构建链仍在快速演进",
+          "教材以 CS 341 课程为中心，拿来当通用系统编程书时要理解其课程语境"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/cs341-illinois/coursebook"],
+          ["README", "https://github.com/cs341-illinois/coursebook/blob/master/README.md"],
+          ["课程主页", "https://cs341.cs.illinois.edu/"],
+          ["最新版 PDF", "https://github.com/cs341-illinois/coursebook/blob/pdf_deploy/main.pdf"],
+          ["原始 wikibook", "https://github.com/angrave/SystemProgramming/wiki"],
+          ["贡献指南", "https://github.com/cs341-illinois/coursebook/blob/master/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

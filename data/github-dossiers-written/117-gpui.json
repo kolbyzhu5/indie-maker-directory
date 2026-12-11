@@ -1,0 +1,177 @@
+{
+  "zed-industries/gpui": {
+    "asOf": "2026-12-11",
+    "verdict": "GPUI 是 Zed 编辑器团队开源的 Rust GPU 加速 UI 框架——直接在各平台图形 API（Metal/DirectX 11/wgpu/WebAssembly）上绘制，目标 120fps；布局用 Flexbox + 类似 Tailwind 的 Rust 方法链，状态模型借鉴 React  declarative views 但没有 Virtual DOM 和 hooks：改一个 Rust struct、调 cx.notify()、下一帧就重绘。它每天驱动着 Zed 和 Delta 两个生产级应用，是「被真实产品验证过的 Rust GUI 框架」。4,832 星、Apache-2.0、pre-1.0。星数不算高，但技术含金量与 Zed 背书远超数字。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 Rust 用的、GPU 加速的 UI 框架，由 Zed 与 Delta 的团队打造。README 定义——GPUI is a GPU-accelerated UI framework for Rust from the creators of Zed and Delta，原生跑在 macOS、Windows、Linux，也能通过 WebAssembly 跑在浏览器（iOS 实验性支持），Apache-2.0 开源免费。",
+          "四个设计目标很清楚：① Fast——直接画在各平台图形 API 上（Metal、DirectX 11、wgpu、WebAssembly），目标 120fps；② 熟悉的布局与样式——Flexbox 布局 + 间距/颜色/边框/hover，写成读起来像 Tailwind class 的 Rust 方法调用；③ 声明式视图、显式状态——视图像 React 一样从状态构建元素树，但没有 Virtual DOM 也没有 hooks，更新一个普通 Rust struct、调用 cx.notify()、GPUI 就画下一帧；④ 生产验证——每毫秒都在驱动 Zed 与 Delta 的桌面和 Web 端。",
+          "GPUI 明确处于 pre-1.0：随 Zed 与 Delta 活跃演进，release 可能包含破坏性 API 变更；也不承诺最低 Rust 版本（无 MSRV），跟随最新 stable（rustup update stable）。这是给早期采用者的诚实提醒。",
+          "文档体系完整：Get Started 指南（配好平台工具链、开第一个交互窗口）、文档（entities、contexts、views/elements、actions、async、accessibility、testing）、docs.rs API 参考、以及可运行示例（布局、文本输入、虚拟列表、自定义 shader、菜单、AccessKit，用 cargo run -p gpui --example helloworld 跑）。",
+          "截至 2026-12-11，约 4,832 星、180 fork、267 个开放 issue，2022-06-20 创建、最近推送当天。主语言 Rust，贡献者 as-cii（1,052）、nathansobo（714）、maxbrunsfeld（534）领先——这些正是 Zed 团队核心成员（nathansobo 是 Tree-sitter 作者之一、maxbrunsfeld 是 Tree-sitter 作者）。",
+          "README 特别写了一段「可选依赖补丁」：某些传递依赖的 bug 在 fork 里修了但没进 release，而 Cargo 会忽略依赖的 [patch]，所以需要使用者在自己项目的 Cargo.toml 里加对应条目（calloop、khronos-egl、windows-capture、wasmthread 等各平台的 fix）。这段非常工程化，也反映了框架仍在快速演进。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "zed-industries/gpui"],
+          ["形态", "GPU 加速的 Rust UI 框架"],
+          ["主语言 / 许可证", "Rust / Apache-2.0"],
+          ["Stars / Forks", "4,832 / 180"],
+          ["开放 issues", "267"],
+          ["创建 / 最近推送", "2022-06-20 / 2026-12-11"],
+          ["出身", "Zed 与 Delta 编辑器团队"],
+          ["平台", "macOS / Windows / Linux / 浏览器(Wasm)，iOS 实验性"],
+          ["渲染", "直连 Metal / DirectX 11 / wgpu / WebAssembly，目标 120fps"],
+          ["布局样式", "Flexbox + 间距/颜色/边框/hover，Rust 方法链式（类 Tailwind）"],
+          ["状态模型", "声明式 views + 显式状态，无 Virtual DOM、无 hooks，cx.notify() 触发重绘"],
+          ["成熟度", "pre-1.0，可能有破坏性 API 变更，无 MSRV，跟随最新 stable"],
+          ["生产验证", "驱动 Zed 与 Delta（桌面 + Web）"],
+          ["文档", "gpui.rs、Get Started、docs.rs、官方示例"],
+          ["社区", "Zed Code of Conduct、Discord #gpui、GitHub Discussions、awesome-gpui"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "贡献者几乎就是 Zed 核心团队名单——GPUI 不是独立社区项目，而是 Zed 编辑器底座的对外开源，团队投入稳定但决策集中。",
+        "items": [
+          { "name": "as-cii", "role": "1,052 次提交", "note": "最高产贡献者，Zed 团队核心。", "url": "https://github.com/as-cii" },
+          { "name": "nathansobo", "role": "714 次提交", "note": "Zed 联合创始人，Tree-sitter 作者之一。", "url": "https://github.com/nathansobo" },
+          { "name": "maxbrunsfeld", "role": "534 次提交", "note": "Tree-sitter 作者，Zed 核心。", "url": "https://github.com/maxbrunsfeld" },
+          { "name": "mikayla-maki", "role": "488 次提交", "note": "Zed 团队成员。", "url": "https://github.com/mikayla-maki" },
+          { "name": "ConradIrwin", "role": "426 次提交", "note": "Zed 团队成员。", "url": "https://github.com/ConradIrwin" },
+          { "name": "Veykril", "role": "211 次提交", "note": "rust-analyzer 核心贡献者，社区力量。", "url": "https://github.com/Veykril" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "高性能桌面 UI", "desc": "直连图形 API、120fps，适合编辑器级性能要求的应用。" },
+          { "title": "跨平台", "desc": "一套代码跑 macOS/Windows/Linux，还能编到浏览器 Wasm。" },
+          { "title": "Rust 原生", "desc": "全程 Rust，类型安全，和 Rust 后端无缝一体。" },
+          { "title": "React 式心智", "desc": "声明式视图 + 显式状态，无 Virtual DOM、无 hooks。" },
+          { "title": "Tailwind 式样式", "desc": "Flexbox + 方法链样式，读起来像 Tailwind class。" },
+          { "title": "生产级验证", "desc": "Zed 与 Delta 天天在用，不是玩具框架。" },
+          { "title": "可访问性", "desc": "集成 AccessKit，示例覆盖 accessibility。" },
+          { "title": "虚拟列表/自定义 shader", "desc": "官方示例含虚拟列表、菜单、自定义 shader 等高级能力。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先按 Get Started 配好目标平台工具链，跑通 helloworld，再按需读文档。注意它跟随最新 Rust stable，且 pre-1.0 有破坏性变更风险。",
+        "items": [
+          {
+            "title": "准备 Rust 工具链",
+            "desc": "无 MSRV 承诺，跟随最新 stable。",
+            "code": "rustup update stable\n# 用仓库指定的 rust-toolchain.toml"
+          },
+          {
+            "title": "跑第一个窗口",
+            "desc": "按 Get Started 配好平台工具链（Metal/DirectX 11/wgpu 等）。",
+            "code": "# 见 gpui.rs 的 Get Started Guide\n# 配好 macOS/Windows/Linux 对应图形工具链"
+          },
+          {
+            "title": "运行官方示例",
+            "desc": "helloworld 是最快的感觉建立方式。",
+            "code": "cargo run -p gpui --example helloworld\n# 其他示例：布局、文本输入、虚拟列表、shader、菜单、AccessKit"
+          },
+          {
+            "title": "写一个视图",
+            "desc": "状态放在 Rust struct，改完调 cx.notify()。",
+            "code": "// 概念示意：声明式视图 + 显式状态\n// struct MyView { count: usize }\n// 更新 self.count 后调用 cx.notify() → 下一帧重绘"
+          },
+          {
+            "title": "处理依赖补丁",
+            "desc": "按 README 把对应平台的 [patch] 加到你项目根 Cargo.toml。",
+            "code": "# Linux: calloop / khronos-egl\n# Windows: windows-capture\n# Web multithreaded: wasmthread\n# Cargo 会忽略依赖的 [patch]，需在根项目声明"
+          },
+          {
+            "title": "查文档与社区",
+            "desc": "docs.rs 查 API，Discord #gpui 提问，awesome-gpui 看生态。",
+            "code": "# docs.rs/gpui —— 类型/trait/样式方法参考\n# Discord #gpui、GitHub Discussions、gpui.rs showcase"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 Rust workspace，crates/ 下按功能拆分，website/ 是 gpui.rs 站点，docs/ 与示例配套；Cargo.toml 与 rust-toolchain.toml 管理构建。",
+        "tree": [
+          "gpui/",
+          "├── crates/              核心 crate 拆分（gpui 及各子模块）",
+          "├── website/             gpui.rs 官网与 showcase",
+          "├── docs/                文档与指南",
+          "├── assets/              字体与示例素材",
+          "├── script/              构建脚本",
+          "├── Cargo.toml Cargo.lock   workspace 配置",
+          "├── rust-toolchain.toml  工具链版本",
+          "├── clippy.toml rustfmt.toml  代码规范",
+          "├── AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md",
+          "├── RELEASE_NOTES.md CHANGELOG.md",
+          "└── LICENSE-APACHE（Apache-2.0）"
+        ],
+        "modules": [
+          ["crates/gpui/", "框架核心：渲染器抽象、元素系统、layout、context、action、async 等。"],
+          ["website/", "gpui.rs 站点，包含 Get Started、文档入口与 showcase/awesome-gpui。"],
+          ["docs/", "指南文档，覆盖 entities/contexts/views/elements/actions/async/accessibility/testing。"],
+          ["assets/fonts", "内置字体（各自许可），README 单独声明字体与 SVG 素材授权。"],
+          ["Cargo.toml rust-toolchain.toml", "workspace 与工具链，体现跟随最新 stable 的策略。"],
+          ["RELEASE_NOTES.md", "pre-1.0 阶段记录破坏性变更的入口。"]
+        ],
+        "stack": ["Rust", "Metal/DirectX 11/wgpu", "WebAssembly", "Flexbox", "AccessKit", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用「What is GPUI」开篇，一句话交代出身（Zed/Delta 团队）、能力（GPU 加速、Rust）、平台（桌面四端 + Wasm + iOS 实验）与许可（Apache-2.0）。",
+          "「Pre-1.0 Status」紧随其后，坦诚说明两件事：可能含破坏性 API 变更；不承诺 MSRV、跟随最新 stable。这种「先讲风险」的写法对框架采用者非常负责任。",
+          "「Design Goals」是全文核心：Fast、Familiar layout & styling、Declarative views explicit state、Proven in production，四条各有 concrete 解释——120fps、类 Tailwind 的 Rust 方法链、无 Virtual DOM/hooks、驱动 Zed/Delta。这四段其实是 GPUI 的完整设计哲学。",
+          "Docs 段把学习路径分层：Get Started（配环境开窗）、文档（概念指南）、docs.rs（API 参考）、官方示例（可运行）。四个入口各司其职，降低上手门槛。",
+          "「Optional Dependency Patches」是最有工程价值也最劝退的一段：它解释为什么需要在自己项目里加 [patch]（Cargo 忽略依赖的 patch），并给出 Linux/Windows/Web 各平台的具体 fork 与 rev。这段暴露了 pre-1.0 框架的真实运维成本。",
+          "结尾是 Community（Code of Conduct、Discord #gpui、Discussions、awesome-gpui）、Contributing（bug/docs/example 直接 PR，新特性先开 Discussion）和 License（Apache-2.0，字体与 SVG 素材单独授权）。整体是一份「技术自信 + 诚实风险 + 工程细节」兼具的框架 README。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Zed 团队出品、Zed/Delta 生产验证，性能与工程完成度高",
+          "直连图形 API、目标 120fps，适合高性能 UI",
+          "声明式 + 显式状态、无 Virtual DOM/hooks，心智模型清晰",
+          "跨平台（桌面 + Web Wasm），Rust 原生类型安全",
+          "文档、示例、docs.rs、社区渠道齐备",
+          "Apache-2.0，可自由用于商业项目"
+        ],
+        "watch": [
+          "pre-1.0，API 可能破坏性变更，无 MSRV，跟随最新 stable",
+          "星数不高（约 4.8k），生态与第三方库不如成熟框架丰富",
+          "需处理多个平台依赖补丁，运维有真实成本",
+          "267 个开放 issue，快速演进期问题多",
+          "Rust GUI 学习曲线本身较陡，团队 Rust 能力是前提",
+          "iOS 仍实验性，移动端成熟度有限"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/zed-industries/gpui"],
+          ["官网", "https://gpui.rs"],
+          ["API 文档", "https://docs.rs/gpui"],
+          ["Get Started", "https://gpui.rs/getting-started"],
+          ["Discord 社区", "https://discord.gg/zed"],
+          ["awesome-gpui", "https://github.com/zed-industries/awesome-gpui"]
+        ]
+      }
+    ]
+  }
+}

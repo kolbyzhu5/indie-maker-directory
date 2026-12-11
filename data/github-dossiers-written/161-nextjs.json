@@ -1,0 +1,154 @@
+{
+  "vercel/next.js": {
+    "asOf": "2026-12-11",
+    "verdict": "Next.js 是 Vercel 的 React 框架——全站 144,060 星、32,695 fork，是 GitHub 上最主流的 React 生产框架之一：文件路由、服务端渲染、静态生成、Turbopack 构建一把抓。4,218 个开放 issue 反映的是体量与活跃度，不是放任不管。来源边界必须说清：本次素材的 README 清洗后为空，本文只依据缓存元数据、贡献者、目录结构撰写，不臆造 API 细节与版本特性。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：The React Framework，Vercel 维护的 React 生产框架。官方描述很长一段时间就是这句——把 React 从「库」补齐成「框架」：路由、渲染策略、构建工具、部署优化一体化。",
+          "从元数据能确认的定位关键词（TOPICS）：React、server-rendering、SSG、static-site-generator、hybrid、universal、components、compiler、browser、node、vercel。这几个词勾勒出它的能力面——服务端渲染与静态生成混合、通用应用、组件化、自有编译器，且与 Vercel 部署平台深度绑定。",
+          "目录结构透露工程重心：这是 TypeScript + Rust 混合的大型 monorepo。turbopack/、crates/、rspack/、Cargo.toml 与 rust-toolchain.toml 说明构建层大量用 Rust（Turbopack 是其新一代构建工具）；packages/、apps/、examples/ 是框架包、官方应用与示例；test/、errors/、evals/、bench/ 说明测试与错误码体系完备。",
+          "生态与治理信号：贡献者列表里既有 timneutkens（Next.js 核心作者）、sokra（webpack 作者）、shuding、huozhi 等长期核心，也有 vercel-release-bot 做自动发版，还有 kdy1、ijjk 等高频贡献者——核心团队 + 自动化 + 社区协作的成熟开源治理形态。",
+          "截至 2026-12-11，约 144,060 星、32,695 fork、4,218 个开放 issue，2016-10-05 创建（一个近十年的老牌项目）、最近推送 2026-12-11（当天仍活跃）。主语言 JavaScript，MIT 许可，官网 nextjs.org，vercel 组织维护。",
+          "来源边界（重要）：本次素材的 README 在清洗后为空（缓存里 README 段落没有正文），因此本文不展开具体 API、版本新特性、目录约定等需要 README 佐证的内容；凡涉及能力描述均以元数据 TOPICS 与目录结构为依据，细节请以官方文档 nextjs.org/docs 为准。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "vercel/next.js"],
+          ["形态", "React 生产框架（monorepo）"],
+          ["官方描述", "The React Framework"],
+          ["主语言 / 许可证", "JavaScript（含 Rust 构建层）/ MIT"],
+          ["Stars / Forks", "144,060 / 32,695"],
+          ["开放 issues", "4,218"],
+          ["创建 / 最近推送", "2016-10-05 / 2026-12-11"],
+          ["能力关键词", "React、SSR、SSG、hybrid、universal、components、compiler、node、vercel"],
+          ["构建工具", "Turbopack（Rust）、Rust crates"],
+          ["维护方", "Vercel（组织）"],
+          ["官网", "nextjs.org"],
+          ["来源边界", "README 缓存清洗后为空，本文仅据元数据/贡献者/目录撰写"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "Vercel 核心团队 + 社区贡献，含自动发版机器人。贡献者数据依据缓存，机器人单列说明。",
+        "items": [
+          { "name": "ijjk", "role": "3,296 次提交 / 最高", "note": "核心维护者。", "url": "https://github.com/ijjk" },
+          { "name": "timneutkens", "role": "2,899 次提交", "note": "Next.js 核心作者。", "url": "https://github.com/timneutkens" },
+          { "name": "sokra", "role": "2,856 次提交", "note": "webpack 作者、核心贡献者。", "url": "https://github.com/sokra" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "React 生产框架", "desc": "把 React 补齐成开箱即用的框架，路由、渲染、构建一体化（据官方定位）。" },
+          { "title": "混合渲染", "desc": "元数据确认覆盖 SSR、SSG、静态站点生成与 hybrid 模式。" },
+          { "title": "Turbopack 构建", "desc": "Rust 实现的新一代构建工具，仓库有独立 turbopack/ 与 crates/。" },
+          { "title": "Vercel 深度集成", "desc": "官方托管平台 Vercel，部署与框架协同优化。" },
+          { "title": "大型示例与文档", "desc": "examples/、docs/、apps/ 提供大量示例与官方文档站。" },
+          { "title": "成熟工程体系", "desc": "test/、errors/、evals/、bench/ 构成测试、错误码、评测与基准体系。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用（入口指引）",
+        "intro": "README 缓存为空，不给具体命令以免臆造；以下为官方常规入口方向，细节以 nextjs.org/docs 为准。",
+        "items": [
+          {
+            "title": "看官方文档",
+            "desc": "安装、路由、渲染策略、部署的权威来源。",
+            "code": "# 官方文档：https://nextjs.org/docs"
+          },
+          {
+            "title": "创建项目",
+            "desc": "官方提供脚手架命令快速起项目（具体命令以文档为准）。",
+            "code": "# 以文档中的 create-next-app 流程为准"
+          },
+          {
+            "title": "选渲染策略",
+            "desc": "按需在 SSR / SSG / 静态 / hybrid 间选择。",
+            "code": "# 依据 nextjs.org/docs 的 rendering 章节"
+          },
+          {
+            "title": "构建与部署",
+            "desc": "Turbopack 构建，部署到 Vercel 或自托管。",
+            "code": "# 构建与部署细节以官方文档为准"
+          },
+          {
+            "title": "查错误与升级",
+            "desc": "仓库 errors/ 与 UPGRADING.md 收录错误码解释与升级指引。",
+            "code": "# 见仓库 errors/ 目录与 UPGRADING.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：TypeScript 框架包 + Rust 构建层 + 测试/文档/示例，工程体量巨大。",
+        "tree": [
+          "next.js/",
+          "├── packages/              框架核心包",
+          "├── apps/ examples/        官方应用与大量示例",
+          "├── turbopack/ crates/ rspack/  Rust 构建工具与 crate",
+          "├── test/ errors/ evals/ bench/  测试、错误码、评测、基准",
+          "├── docs/ contributing/    文档与贡献指南",
+          "├── skills/ .agents/ .claude/ .codex/ .cursor/  各 agent 集成",
+          "├── Cargo.toml rust-toolchain.toml  Rust 构建",
+          "├── pnpm-workspace.yaml turbo.json tsconfig.json  JS 工作区",
+          "└── UPGRADING.md REVIEW.md license.md  升级/评审/许可"
+        ],
+        "modules": [
+          ["packages/", "框架核心包（运行时、编译器接口、客户端等）。"],
+          ["turbopack/ + crates/", "Rust 实现的新一代构建工具与底层 crate。"],
+          ["test/ errors/ evals/", "测试矩阵、错误码文档与评测体系。"],
+          ["examples/ docs/", "官方示例与文档站内容。"]
+        ],
+        "stack": ["JavaScript/TypeScript", "React", "Rust", "Turbopack", "pnpm workspace", "Turborepo", "Node.js"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "来源边界先行：本次素材里 next.js 的 README 段落在清洗后为空，没有任何可读正文（不像其他仓库至少留标题或开头）。因此本节不做「README 讲了什么」的转写——那会变成编造。",
+          "能确认的只有 metadata：描述「The React Framework」，语言 JavaScript，MIT，TOPICS 覆盖 React/SSR/SSG/静态生成/hybrid/universal/components/compiler/browser/node/vercel，官网 nextjs.org，2016 年创建、当天仍推送。这几项足以说明它的定位与活跃度，但不足以还原 README 的章节结构或营销话术。",
+          "目录结构提供了替代性的工程侧写：Rust 构建层（turbopack/crates/rspack/Cargo）、完整测试与错误码体系（test/errors/evals/bench）、大量示例与文档（examples/docs/apps）、多 agent 集成目录（.claude/.codex/.cursor/.agents/skills）——这是一个成熟到需要专门治理 agent 集成的大型框架仓库该有的样子。",
+          "需要具体 API、版本特性、快速上手命令的，请直接读官方文档 nextjs.org/docs 或仓库 docs/ 目录；本档案刻意不填充未经素材证实的内容。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "React 生态最主流的生产框架之一，144,060 星、近十年持续演进",
+          "SSR/SSG/hybrid 混合渲染能力覆盖主流场景",
+          "Turbopack + Rust 构建层，构建性能持续投入",
+          "Vercel 官方维护，部署与框架协同，社区与示例生态庞大",
+          "MIT 许可，当天仍活跃推送"
+        ],
+        "watch": [
+          "README 缓存为空，本档案能力细节依据元数据与目录，需以官方文档核实",
+          "4,218 个开放 issue，体量大、问题多，升级与破坏性变更需关注",
+          "与 Vercel 平台深度绑定，最优体验在自家托管上",
+          "monorepo + Rust 构建层，源码贡献门槛高",
+          "框架抽象层厚，深度定制需要理解其内部机制"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/vercel/next.js"],
+          ["官方文档", "https://nextjs.org/docs"],
+          ["升级指南", "https://github.com/vercel/next.js/blob/canary/UPGRADING.md"],
+          ["贡献指南", "https://github.com/vercel/next.js/blob/canary/contributing.md"]
+        ]
+      }
+    ]
+  }
+}

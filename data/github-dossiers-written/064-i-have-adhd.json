@@ -1,0 +1,145 @@
+{
+  "ayghri/i-have-adhd": {
+    "asOf": "2026-12-11",
+    "verdict": "一个「反废话」编码技能——让你的 AI 助手别把答案埋在长篇大论里。6.6 万星，MIT，Python，作者 ayghri（个人开发者）。核心就 10 条规则：先给下一步动作、多步任务编号、以一个具体下一步收尾、砍掉跑题、每轮重述状态、给具体时间估计（分钟不是「一会儿」）、让成果可见、错误就事论事、列表最多 5 项、不要开场白/复述/客套结尾。灵感来自《The Adult ADHD Tool Kit》，但改造成「LLM 该怎么回」而非「人该怎么安排一天」。不需要 ADHD 诊断也能用——星数说明这种痛点极度普遍。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个让你的编码助手「别把答案埋起来」的技能——行动优先、步骤编号、不说「希望这对你有帮助！」。6.6 万星，MIT。",
+          "README 顶部有句很妙的话：ADHD-friendly outputs，不需要 ADHD 诊断（No ADHD diagnosis needed!）。这句话点破了它的真实定位——它表面是给 ADHD 人群的设计，实际上戳中了所有被 AI 长篇废话折磨的开发者。6.6 万星、3890 fork 说明这种痛点是普遍共鸣，而非小众需求。",
+          "它做什么用：给编码 agent 装一套输出纪律，让回复直接、可执行、可扫读。README 用 Before/After 对比展示改动（素材里保留了标题但省略了具体内容），然后列出 10 条规则：1）先给下一步动作（Lead with the next action）；2）多步任务编号；3）以一个具体的下一步收尾；4）压制跑题；5）每轮重述状态；6）具体时间估计（分钟，不是「一会儿」）；7）让成果可见；8）错误就事论事（Matter-of-fact errors）；9）列表最多 5 项；10）不要开场白、不要复述、不要客套结尾。",
+          "来源标注得很诚实：灵感松散地来自 J. Russell Ramsay 和 Anthony L. Rostain 的《The Adult ADHD Tool Kit》，但被改造成「LLM 应该怎么回应」，不是「人应该怎么安排一天」。这个区分很重要——它不是照搬，而是把原则翻译到 AI 输出场景。还有个外部背书：Kacper Rutkiewicz（AI Made Simple）对这个技能的早期版本做过一个不错的拆解。",
+          "定制方式：fork 后编辑 skills/i-have-adhd/SKILL.md，换掉你的副本。README 给了详细的卸载再装步骤（先 claude plugin uninstall i-have-adhd，再 marketplace remove，因为 fork 和上游同名，然后 add 你的 fork、install，重启后重新调用 /i-have-adhd）。贡献政策开放：欢迎对技能、规则、文档、翻译的改进，但要先读 CONTRIBUTING.md 了解作者披露、标注和验证要求再提 PR。",
+          "适配面很广：仓库根目录有 .agents/、.claude-plugin/、.codex-plugin/、.cursor/、.devin-plugin/、.opencode/、com.github.copilot/、gemini-extension.json、kimi.plugin.json、qwen-extension.json 等一堆平台适配文件——等于给主流编码 agent 都做了安装路径。作者 ayghri 188 次提交，社区贡献者不少（thejesh23、SillyDark、vardhans07 等）。README 结尾很俏皮：「如果这个技能帮你少滑过一句『好问题！』就点个星。」"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ayghri/i-have-adhd（MIT）"],
+          ["形态", "编码 agent 输出风格技能"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "66,002 / 3,890"],
+          ["开放 issues", "42"],
+          ["创建 / 最近推送", "2026-05-13 / 2026-12-10"],
+          ["作者", "ayghri（个人开发者）"],
+          ["核心规则", "10 条：行动优先/编号/具体下一步/砍跑题/重述状态/具体时间/成果可见/就事论事/列表≤5/无废话"],
+          ["理念来源", "《The Adult ADHD Tool Kit》(Ramsay & Rostain)，改造为 LLM 输出场景"],
+          ["适配", "Claude/Codex/Cursor/Devin/OpenCode/Copilot/Gemini/Kimi/Qwen 等"],
+          ["定制", "fork 后改 SKILL.md，先卸载上游再装 fork（同名）"],
+          ["适用人群", "无需 ADHD 诊断，任何讨厌 AI 废话的人"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，ayghri 一人主导（188 次提交）。社区贡献活跃——thejesh23、SillyDark、vardhans07、Wand44、commie70 等贡献翻译与改进。6.6 万星反映这个痛点引发了广泛共鸣。",
+        "items": [
+          { "name": "ayghri", "role": "作者 · 188 次提交", "note": "项目主导者，技能规则设计者。", "url": "https://github.com/ayghri" },
+          { "name": "thejesh23", "role": "15 次提交", "note": "主要社区贡献者。", "url": "https://github.com/thejesh23" },
+          { "name": "SillyDark", "role": "8 次提交", "note": "", "url": "https://github.com/SillyDark" },
+          { "name": "vardhans07", "role": "7 次提交", "note": "", "url": "https://github.com/vardhans07" },
+          { "name": "Wand44", "role": "7 次提交", "note": "", "url": "https://github.com/Wand44" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "行动优先", "desc": "回复第一条就是下一步动作，不铺垫、不寒暄。" },
+          { "title": "步骤编号", "desc": "多步任务编号列出，扫一眼就知道有几步、走到哪。" },
+          { "title": "具体收尾", "desc": "以一个明确的下一步结束，而不是「希望有帮助」。" },
+          { "title": "砍废话", "desc": "压制跑题、每轮重述状态、列表最多 5 项、无开场白/复述/客套结尾。" },
+          { "title": "具体时间", "desc": "估计用分钟而非「一会儿」，让进度可衡量。" },
+          { "title": "全平台适配", "desc": "Claude/Codex/Cursor/Devin/OpenCode/Copilot/Gemini/Kimi/Qwen 都有安装路径。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "按你的 agent 装插件/技能，装完调用 /i-have-adhd 或让 skill 自动生效；要定制就 fork 改 SKILL.md。",
+        "items": [
+          {
+            "title": "安装", "desc": "从仓库安装 skill/plugin，具体按 AGENTS.md / INSTALL.md 指示。",
+            "code": "# 见 INSTALL.md 与 AGENTS.md 的按平台指示\n# 装完调用 /i-have-adhd"
+          },
+          {
+            "title": "定制你的版本", "desc": "fork 后编辑 skills/i-have-adhd/SKILL.md。因 fork 与上游同名，要先卸载上游。",
+            "code": "claude plugin uninstall i-have-adhd\nclaude plugin marketplace remove i-have-adhd\nclaude plugin marketplace add <your-username>/i-have-adhd\nclaude plugin install i-have-adhd@i-have-adhd\n# 重启后重新调用 /i-have-adhd"
+          },
+          {
+            "title": "贡献", "desc": "改进技能/规则/文档/翻译都欢迎，先读 CONTRIBUTING.md 的作者披露与验证要求。",
+            "code": "# 读 CONTRIBUTING.md → 提 PR"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "技能本体很小，重心在多平台适配目录与评测/测试，体现「一个规则包、处处可装」。",
+        "tree": [
+          "i-have-adhd/",
+          "├── skills/i-have-adhd/   技能本体（SKILL.md，10 条规则）",
+          "├── .claude-plugin/ / .codex-plugin/  Claude/Codex 插件清单",
+          "├── .agents/ / .cursor/ / .devin-plugin/ / .opencode/  其它 agent 适配",
+          "├── com.github.copilot/ / gemini-extension.json / kimi.plugin.json / qwen-extension.json  Copilot/Gemini/Kimi/Qwen 适配",
+          "├── hooks/ / extensions/  hook 与扩展",
+          "├── evals/ / tests/       评测与测试",
+          "├── scripts/              辅助脚本",
+          "├── INSTALL.md / AGENTS.md / GEMINI.md / CONTRIBUTING.md / SECURITY.md",
+          "└── README.md / LICENSE（MIT）/ plugin.json / package.json"
+        ],
+        "modules": [
+          ["skills/i-have-adhd/SKILL.md", "技能本体：10 条输出规则，是整个项目的核心（也很短）。"],
+          ["多平台适配目录", "Claude/Codex/Cursor/Devin/OpenCode/Copilot/Gemini/Kimi/Qwen 各自的插件清单与配置。"],
+          ["evals/ + tests/", "验证技能是否真的改变了输出风格。"],
+          ["INSTALL.md / AGENTS.md", "安装与 agent 指示，README 明确让安装者参考。"]
+        ],
+        "stack": ["Python", "MIT", "Agent Skills", "多平台插件", "输出风格工程"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 极短但有性格。开头加粗声明「ADHD-friendly outputs. No ADHD diagnosis needed!」——一句话把产品定位和共鸣点讲完。Install 段让人去仓库/AGENTS.md 找指示，并留了安装文档链接。",
+          "What it does 一句话：给编码助手的技能，阻止它把答案埋起来——行动优先、步骤编号、不说「Hope this helps!」。Before/After 段用对比展示效果（素材里省略了具体内容，但结构是对比式的）。The rules 把 10 条规则完整列出，这是全篇最实用的部分——即使不装这个技能，读一遍规则也能改善你自己的 AI 使用习惯。",
+          "Tune it 段给了 fork 定制的完整命令序列，特别提醒 fork 和上游同名要先卸载（这是个真实的坑）。Credits 段诚实标注灵感来源《The Adult ADHD Tool Kit》，并说明改造方向。Contributing 开放但要求读作者披露与验证要求。License 段用一句俏皮话收尾：「如果这个技能帮你少滑过一句『Great question!』就点个星。」",
+          "整体而言，这个 README 本身就是它所倡导风格的示范——短、直接、无废话。这比任何长篇说明都更有说服力。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "直击普遍痛点：AI 长篇废话、答案埋没，6.6 万星证明共鸣广泛",
+          "10 条规则极简可记，即使不装技能，读一遍也能改善 AI 使用习惯",
+          "README 本身就是风格示范，短、直接、无客套",
+          "全主流 agent 适配，安装与定制路径清楚",
+          "MIT、开放贡献、社区翻译活跃"
+        ],
+        "watch": [
+          "本质是输出风格约束，不改变 agent 的实际能力与正确性",
+          "强制「列表≤5、砍跑题」在复杂任务里可能丢掉必要细节，需要权衡",
+          "技能效果依赖 agent 遵守 SKILL.md，不同 agent 执行力度不一",
+          "个人项目，长期维护与规则演进靠作者一人",
+          "理念来自 ADHD 工具书，是松散借鉴而非严格方法论，别当成严谨框架"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ayghri/i-have-adhd"],
+          ["README", "https://github.com/ayghri/i-have-adhd/blob/main/README.md"],
+          ["安装说明", "https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md"],
+          ["技能本体", "https://github.com/ayghri/i-have-adhd/blob/main/skills/i-have-adhd/SKILL.md"],
+          ["贡献指南", "https://github.com/ayghri/i-have-adhd/blob/main/CONTRIBUTING.md"],
+          ["贡献者", "https://github.com/ayghri/i-have-adhd/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

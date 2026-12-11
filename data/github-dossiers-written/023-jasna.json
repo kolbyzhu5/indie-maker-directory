@@ -1,0 +1,150 @@
+{
+  "Kruk2/jasna": {
+    "asOf": "2026-12-11",
+    "verdict": "一个专注做一件事的视频/图片去马赛克工具：找出马赛克、逐帧追踪、只复原那部分再贴回去，画面其它地方一律不动。免费、GPU 加速、有桌面 App 也有 CLI。原 README 是日文的（另有中英版本），底层基于 Lada 项目。模型分两档——BasicVSR++ 快且免费，LTX 慢但细节更真实（赞助者模型）。6,302 星。README 反复强调「只从 GitHub 下载，别处卖你的都是诈骗」。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：恢复视频和图片上马赛克的工具，免费、简单、有 App 和命令行，跑在 GPU 上。它的定位很聚焦——只处理马赛克区域，画面其它部分不碰，绝大多数计算在 GPU 完成。",
+          "它给两种模型选择：BasicVSR++ 快且免费；LTX 慢一些但能补出更真实的细节，属于赞助者模型。还提供「试用模式」让你先测本机跑 LTX 的速度（不真的复原视频），也有「只在大块马赛克用 LTX、其余用 BasicVSR++」的混合方案。复原后还能二次锐化（UNet 4x / RTX Super Res / Topaz）、整片放大到 1080p/1440p/4K、用 RTX 40/50 做插帧让动作更顺。",
+          "硬件门槛写得极细：要 NVIDIA GTX 16 系 / RTX 20 系以上（或 AMD RX 6000 以上，实验性，验证过 7000/9000），驱动版本有下限，计算能力要 7.5 以上——A100/H100/B200 这种数据中心卡反而不支持。还要求视频放在本地盘、路径里不能有日文/中文/带重音的非英文字符，推荐 SSD 而非 HDD。这些限制相当具体，是踩过无数坑之后总结出来的。",
+          "它是「免费核心 + 赞助者模型」模式：赞助用于训练新模型（主要是租 GPU 的钱），赞助者拿到 LTX、静图 SD 1.5 等模型的授权码，一个码最多 3 台机器同时用，有 TPM 2.0 的 Windows 11 机器可离线。README 用一整段强烈警告：除了列出的 Ko-fi/Unifans 渠道，任何卖 Jasna、代码或修改版的人都是诈骗，那些文件可能在你电脑上偷偷执行代码。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Kruk2/jasna（AGPL-3.0）"],
+          ["作者", "Kruk2"],
+          ["形态", "视频/图片马赛克复原工具（桌面 App + CLI）"],
+          ["主语言 / 协议", "Python / AGPL-3.0"],
+          ["Stars / Forks", "6,302 / 564"],
+          ["创建 / 最近推送", "2026-01-18 / 2026-12-05"],
+          ["复原模型", "BasicVSR++（快/免费）、LTX（慢/更精细/赞助者）"],
+          ["GPU 要求", "NVIDIA GTX 16/RTX 20+ 或 AMD RX 6000+（实验）；算力 ≥7.5"],
+          ["文档语言", "日文（README.ja）/ 中文（README.zh）/ 英文"],
+          ["技术渊源", "基于 Lada 项目，mosaicrestoration1.2 模型由 Lada 作者训练"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，作者 Kruk2 贡献 69 次，其余是少量翻译和小修正。README 里有致谢 Lada 作者和 ZeLeFans（VR 检测模型与马赛克形状分析），看得出是站在前人基础上的专注工具。",
+        "items": [
+          { "name": "Kruk2", "role": "作者 · 69 次提交", "note": "仓库所有者，Jasna 的开发者。", "url": "https://github.com/Kruk2" },
+          { "name": "wangshishuifeng1", "role": "7 次提交", "note": "多为中文文档相关贡献。", "url": "https://github.com/wangshishuifeng1" },
+          { "name": "suphamster", "role": "4 次提交", "note": "", "url": "https://github.com/suphamster" },
+          { "name": "zydo", "role": "4 次提交", "note": "", "url": "https://github.com/zydo" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "视频去马赛克", "desc": "找出马赛克、逐帧追踪、只复原该区域贴回原片，其它画面不动。" },
+          { "title": "快慢两档模型", "desc": "BasicVSR++ 快且免费；LTX 慢但细节更真实，可先用试用模式测速。" },
+          { "title": "二次锐化与放大", "desc": "UNet 4x / RTX Super Res / Topaz 锐化；整片放大到 1080p/1440p/4K 或任意高度。" },
+          { "title": "插帧与增强", "desc": "RTX 40/50 上帧率翻倍；去隔行、色彩 LUT、锐化、60→30 FPS、处理中仍可播放。" },
+          { "title": "VR180 支持", "desc": "左右并排 / 上下格式的 VR180 视频都能处理。" },
+          { "title": "批量队列", "desc": "GUI 里排队处理多视频，每个视频独立预设，队列完成后可设动作，保留历史记录。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "下载对应系统的 release、解压到路径无中文/日文的文件夹、启动 App 加视频按播放。第一次任务较慢——NVIDIA 要为你的 GPU 专门准备模型，约 15–60 分钟，只需一次。",
+        "items": [
+          {
+            "title": "下载并解压",
+            "desc": "从 release 下对应系统/GPU 的版本，解压到路径不含非英文字符的文件夹。",
+            "code": "# 1. 下载 release\n# 2. 解压到无中文/日文/重音字符的路径"
+          },
+          {
+            "title": "启动 App",
+            "desc": "Windows 双击 jasna.exe（AMD 要先装 ROCm 驱动并重启）；Linux NVIDIA 执行 jasna；Linux AMD 先装一次 AMF runtime 再跑 runjasnaamd.sh。",
+            "code": "# Windows: jasna.exe\n# Linux NVIDIA: ./jasna\n# Linux AMD: ./runjasnaamd.sh"
+          },
+          {
+            "title": "加视频开跑",
+            "desc": "添加视频、选好设置、按底部 ▶。VRAM 不够就把最大剪辑尺寸调小（如 90→60）。",
+            "code": "# 添加视频 → 选设置 → ▶"
+          },
+          {
+            "title": "命令行",
+            "desc": "CLI 能做 App 里的大部分事（播放器、LTX seed 预览、交互复原不行）。",
+            "code": "jasna --input input.mp4 --output output.mkv\njasna --input photo.png --output restored.png\njasna --input inputfolder --output outputfolder\njasna --help"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "源码 + 模型权重 + 补丁分目录组织，还有多语言 README、benchmark 和 docs。模型权重单列，说明它是「代码 + 下载的模型」组合分发。",
+        "tree": [
+          "jasna/",
+          "├── jasna/               应用源码",
+          "├── model_weights/       模型权重目录",
+          "├── patches/             对上游的补丁",
+          "├── benchmarks/          性能测试数据",
+          "├── docs/                文档与指南",
+          "├── scripts/             辅助脚本",
+          "├── assets/              图片资源",
+          "├── README.md / README.ja.md / README.zh.md   三语文档",
+          "├── pyproject.toml",
+          "└── LICENSING.md / NOTICE / SUPPORTER_TERMS.md"
+        ],
+        "modules": [
+          ["jasna/", "应用主体：马赛克检测、逐帧追踪、复原贴回、二次处理等。"],
+          ["model_weights/", "模型权重单独目录，release 里随应用分发（升级时可复用避免重下）。"],
+          ["patches/", "对依赖/上游库的补丁，配合 LICENSING 说明。"],
+          ["SUPPORTER_TERMS.md", "赞助者模型授权条款——免费核心与赞助模型的边界。"]
+        ],
+        "stack": ["Python", "AGPL-3.0", "BasicVSR++", "LTX", "PyTorch", "NVIDIA/AMD GPU"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是日文的（另有中英版本），开篇一句话讲清能力：恢复视频和图片的马赛克，免费、简单、App + CLI、GPU 加速。然后用目录把「能做什么/需要什么/快速开始/原理/CLI/全部指南/基准/授权」一段段列出，结构规整。",
+          "「Jasna でできること」（Jasna 能做什么）用一连串短句把功能铺开：视频去马赛克、快慢模型选择、试用 LTX、局部 LTX、区间编辑器、暂停续跑、二次锐化、整片放大、插帧、无复原只增强、VR180、队列等等。信息量大但每条一句，读起来快。",
+          "「必要なもの」（需要什么）那段是全文最实用的部分：GPU 型号和驱动版本、算力要求、数据中心卡不支持、路径不能有非英文字符、磁盘格式和 SSD 建议、LTX 的额外要求。把会导致「跑不起来」的坑全列在前面，能省掉大量 support 请求。",
+          "它有两点很有人味的社区治理：一是反诈骗声明（只从 GitHub 下，别处卖的是诈骗，文件可能偷偷执行代码），二是赞助模式说明（赞助用于训练模型/租 GPU，赞助者拿授权码，码最多 3 机，有 TPM 2.0 可离线）。对一个「去马赛克」这种敏感话题的工具，作者很清楚自己会被冒充、也需要资金维持模型训练。",
+          "Benchmark 段给了具体数字（0.13.0 比 0.12.4 快 25–38%、RTX 5090 上 3:22 的 1080p 用 BasicVSR++ 34 秒复原），并指向完整报告。用数据说话，而不是空口宣称快。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "只复原马赛克区域、其它画面不动，思路专业，效果可预期",
+          "免费核心（BasicVSR++）就能用，桌面 App + CLI 双形态",
+          "二次锐化、放大、插帧、VR180、批量队列，配套功能齐全",
+          "硬件/路径/驱动要求写得极细，帮用户避开大量坑",
+          "有 benchmark 数据、多语言文档、清晰的反诈骗和赞助说明"
+        ],
+        "watch": [
+          "用途敏感，去马赛克可能涉及隐私和合规，务必确认你有权处理素材",
+          "GPU 门槛高（GTX 16/RTX 20+、算力 ≥7.5），数据中心卡还不支持",
+          "最好的 LTX 模型和静图复原是赞助者功能，免费版有上限",
+          "首次运行要为 GPU 准备模型 15–60 分钟，且路径不能有中文/日文",
+          "AGPL-3.0 强传染；作者一人主力，且必须只从官方 GitHub 下载防诈骗"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Kruk2/jasna"],
+          ["README（日文）", "https://github.com/Kruk2/jasna/blob/main/README.ja.md"],
+          ["中文文档", "https://github.com/Kruk2/jasna/blob/main/README.zh.md"],
+          ["基准数据", "https://github.com/Kruk2/jasna/tree/main/benchmarks"],
+          ["完整指南", "https://github.com/Kruk2/jasna/tree/main/docs"],
+          ["贡献者", "https://github.com/Kruk2/jasna/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

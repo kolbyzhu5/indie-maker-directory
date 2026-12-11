@@ -1,0 +1,150 @@
+{
+  "DuarteSantos8/openGym": {
+    "asOf": "2026-12-11",
+    "verdict": "一个把商业健身 App 的功能几乎全做齐、还全开源的自我托管健身房追踪器：5600+ 动作库、肌肉地图、渐进超负荷规则、1RM 估算、Apple Watch App、AI 教练、MCP server。数据存在你自己的文件夹里，无账号、无订阅、无广告、无遥测，一条 docker compose up 就跑起来。作者 DuarteSantos8 一人 3,138 次提交，26 种语言含繁中和阿拉伯语——这是个把「隐私 + 专业训练」做到极致的项目。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：跑在你自己机器上的开源健身房与自重训练追踪器，同时上了 App Store（iPhone + Apple Watch）和 Android。它能排训练计划、记录每一次训练、显示练了哪些肌肉、从 Strong/Hevy/FitNotes 导入——可以自托管，也可以只在手机上单机用。",
+          "它的立场很鲜明：多数健身 App 把你的数据放它们服务器、推你订阅、公司没了就消失。openGym 跑在你自己的机器上、数据在你控制的文件夹、可 fork。但同时它表现得像个现代 App：可装到主屏幕、passkey 登录、离线可用、手机和笔记本之间同步。没有别人服务器上的账号、没有订阅、没有广告、没有遥测。",
+          "功能密度高得惊人：5600+ 动作带动画演示、按肌肉在身体图上浏览、按你有的器械筛选；超级组/热身组/递减组/休息暂停、平板支撑这类计时动作、按时间速度的有氧、计划 deload；渐进规则（线性、Greyskull LP、双/三渐进、加时间）每条目标都解释为什么是这个数、漏 reps 不加重量、卡住触发 deload；1RM 估算曲线、Poliquin/Thibaudeau/ATG 结构平衡比例、年度活动热力图、三种模式的肌肉地图。",
+          "平台覆盖很全：iPhone/iPad/Android App 可独立用（无服务器无账号）或连你的服务器同步；Apple Watch App 用数码表冠划组、腕上看 RPE/RIR、全屏休息倒计时、每组心率。还有 AI 教练（自带 provider key，每个改动都要你批准）和 MCP server（让 Claude Desktop 查训练史、记录你口述的训练）。全部可模块化开关——从「只训练」到「全都要」。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "DuarteSantos8/openGym（AGPL-3.0）"],
+          ["作者", "DuarteSantos8"],
+          ["形态", "自托管健身追踪器（Web + iPhone/iPad/Watch + Android）"],
+          ["主语言 / 协议", "JavaScript / AGPL-3.0"],
+          ["Stars / Forks", "26,258 / 3,590"],
+          ["创建 / 最近推送", "2026-07-18 / 2026-12-11"],
+          ["动作库", "5,600+ 动作，带动画演示"],
+          ["语言", "26 种（含繁中、阿拉伯语、波斯语等 RTL）"],
+          ["技术栈", "React 19 + Vite 前端；node:http + 3 依赖的 API"],
+          ["官网", "opengym.ch"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "作者一人贡献 3,138 次，第二贡献者 239 次——单人旗舰项目，但已有一批稳定贡献者参与（尤其翻译和功能增强）。AGPL 协议 + CLA 说明作者在认真处理社区贡献的版权。",
+        "items": [
+          { "name": "DuarteSantos8", "role": "作者 · 3,138 次提交（绝对核心）", "note": "仓库所有者，产品方向和功能基本出自其手。", "url": "https://github.com/DuarteSantos8" },
+          { "name": "cubetes", "role": "239 次提交", "note": "第二贡献者。", "url": "https://github.com/cubetes" },
+          { "name": "kurktchiev", "role": "114 次提交", "note": "", "url": "https://github.com/kurktchiev" },
+          { "name": "gerrydoro", "role": "48 次提交", "note": "", "url": "https://github.com/gerrydoro" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "排计划与记录", "desc": "每周计划或 A/B/C 轮换、5600+ 动作库、身体图肌肉高亮、Super set/递减组/计时动作、按你拥有的杠铃片算配重。" },
+          { "title": "渐进与统计", "desc": "多种渐进规则、1RM 曲线、结构平衡比例、年度热力图、三模式肌肉地图、体重曲线与进度照片时间轴。" },
+          { "title": "多端同步", "desc": "passkey 登录、双设备字段级合并（不互相覆盖）、离线可用、iPhone/Watch/Android App 可独立或连服务器。" },
+          { "title": "导入导出", "desc": "从 FitNotes/Strong/Hevy/Anneal/Apple Health 导入；全部数据导出为一个 JSON 或电子表格 CSV。" },
+          { "title": "AI 教练", "desc": "起草一周计划、根据记录建议调整、回答训练问题；跑在你服务器或手机上，用你自己的 key，每个改动都要批准。" },
+          { "title": "MCP 与集成", "desc": "MCP server 让助手查训练史/记训练；Apple Health、Health Connect 双向同步；webhook 推到 Home Assistant/n8n/ntfy。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "一条命令起服务，浏览器里建 profile 就能用；动作动画打包在镜像里，无需额外下载。要从手机用 passkey 访问，需要在域名上配 HTTPS（.env 两行改动）。",
+        "items": [
+          {
+            "title": "Docker 自托管",
+            "desc": "clone 后拷环境变量、拉预构建镜像（amd64+arm64）、启动。想从源码构建就跳过 pull。",
+            "code": "git clone https://github.com/DuarteSantos8/openGym.git\ncd openGym\ncp .env.example .env\ndocker compose pull\ndocker compose up -d"
+          },
+          {
+            "title": "开始使用",
+            "desc": "打开 localhost:8080，点 Create profile 即可。数据目录 DATADIR 固定在容器 /data、映射到宿主 ./data，改卷而不是改变量。",
+            "code": "# http://localhost:8080 → Create profile"
+          },
+          {
+            "title": "手机访问（passkey 需 HTTPS）",
+            "desc": "在 .env 里配域名 HTTPS；自托管指南覆盖 Cloudflare Tunnel、Caddy、Traefik、nginx，以及局域网 HTTPS、Mac + Tailscale、Kubernetes。",
+            "code": "# .env 两行配置域名 + HTTPS；详见自托管指南"
+          },
+          {
+            "title": "手机 App",
+            "desc": "同一套代码用 Capacitor 构建手机 App，可独立用或连服务器。APK 旁有 .sha256，与 Play 版共用签名密钥，可互相切换不丢数据。",
+            "code": "# 见 docs/MOBILE.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "同一套代码库产出 Web、手机 App；API 刻意做得极简（node:http + 三个依赖）。工程化配置齐全（CLAU.md、CLA、fastlane、k8s/helm、Cloudflare）。",
+        "tree": [
+          "openGym/",
+          "├── frontend/          React 19 + Vite（React Router, Zustand），Docker 内构建为静态文件",
+          "├── api/               node:http 服务，仅 3 依赖（passkey/web-push/…）",
+          "├── watch-zepp/        Apple Watch / Zepp 相关",
+          "├── catalogue/         5600+ 动作库数据",
+          "├── routines/         预设训练计划",
+          "├── mcp/               MCP server（本地，不在 Docker 构建里）",
+          "├── cloudflare/ / helm/ / kubernetes/   部署配置",
+          "├── web/ / website/ / docs/   站点与文档",
+          "├── fastlane/          手机 App 构建发布",
+          "├── docker-compose.yml / .env.example",
+          "└── CHANGELOG.md / ROADMAP.md / SECURITY.md"
+        ],
+        "modules": [
+          ["frontend/", "React 19 + Vite，构建成静态文件；模块化开关、身体图、进度图表都在这里。"],
+          ["api/", "极简 node:http 服务，只用 @simplewebauthn/server（passkey）、web-push（通知）等三个依赖。"],
+          ["mcp/", "MCP server，本地运行（不属于 Docker 构建），让助手查/记训练。"],
+          ["catalogue/", "5600+ 动作数据，带翻译和动画资源，打包进镜像。"]
+        ],
+        "stack": ["JavaScript", "AGPL-3.0", "React 19", "Vite", "node:http", "Capacitor", "Docker"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用「Why openGym」开篇，直接对着商业 App 的三个痛点打：数据在你服务器、逼你订阅、公司没了就消失。然后给出自己的答案——跑在你的机器、数据在你文件夹、可 fork，同时还不牺牲现代体验。立场 + 方案，一段讲清。",
+          "Features 是全文最长的部分，密密麻麻列了几十条真实细节（每侧 reps、杠铃片数学、器械被占一键换备用动作并保留组次、滑一下删除/复制组、15 分钟滚动轮调休息、Apple Watch 防误触 Lock 键）。这种「懂训练的人才写得出的细节」是它最强的说服力——外行做不出这种颗粒度。",
+          "它很注重隐私与数据主权的表达：位置数据在设备端剥离后再上传、gym 位置留在手机上、无遥测、导入导出全开放。对一个健康类 App，这些是用户最关心的信任问题，它逐条正面回应。",
+          "Quick start 和手机 App 段把部署路径讲得很实用：预构建镜像省去源码构建、passkey 需 HTTPS 的两行改动、APK 与 Play 版共用签名可无损切换、每个 APK 旁附 .sha256。细节到位，说明作者认真照顾自托管用户的真实处境。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "功能广度和细节深度在开源健身 App 里属第一梯队，懂训练的人设计",
+          "完全自托管、数据自控、无订阅无广告无遥测，隐私立场坚定",
+          "多端覆盖完整：Web + iPhone/iPad + Apple Watch + Android，可独立可同步",
+          "5600+ 动作库、26 语言、AI 教练、MCP、Health 双向同步，生态齐全",
+          "部署简单（一条 compose up），镜像含动画资源，passkey/离线/模块化都到位"
+        ],
+        "watch": [
+          "作者一人 3,138 次提交，bus factor 高，虽然已有一批贡献者",
+          "AGPL-3.0 强传染，二次分发/商业化要特别注意协议",
+          "手机端要用 passkey 同步就得自己配 HTTPS 域名，纯局域网要额外折腾",
+          "功能极多意味着配置面广，新手可能被模块化开关和渐进规则绕晕",
+          "AI 教练和 MCP 需自己提供 provider key，成本和数据流向自己把关"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/DuarteSantos8/openGym"],
+          ["官网", "https://opengym.ch"],
+          ["README", "https://github.com/DuarteSantos8/openGym#readme"],
+          ["手机 App 文档", "https://github.com/DuarteSantos8/openGym/blob/main/docs/MOBILE.md"],
+          ["路线图", "https://github.com/DuarteSantos8/openGym/blob/main/ROADMAP.md"],
+          ["贡献者", "https://github.com/DuarteSantos8/openGym/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

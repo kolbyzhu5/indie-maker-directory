@@ -1,0 +1,177 @@
+{
+  "google-labs-code/stitch-skills": {
+    "asOf": "2026-12-11",
+    "verdict": "Stitch Design Skills 是 Google Labs 为 Stitch（Google 的 AI 设计工具）官方出品的 Agent Skills 与插件库：遵循 Agent Skills 开放标准，让 Antigravity、Gemini CLI、Claude Code、Cursor、Copilot、OpenCode 等编码 agent 能直接操作 Stitch 做设计生成、代码转化与设计系统管理。17,769 星、Apache-2.0、TypeScript。它把 16 个 skill 打包成 stitch-design / stitch-build / stitch-utilities 三个插件，核心价值不在代码量，而在「设计→代码」这条链路的标准化封装。所有 skill 都依赖 Stitch MCP server（stitch.googleapis.com/mcp）和 API key。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 Google Stitch 配的一套 Agent Skills 与插件集合，遵循 Agent Skills 开放标准，兼容 Antigravity、Gemini CLI、Claude Code、Cursor 等主流编码 agent。README 把它定义为「Agent Skills 和插件的集合」，让 agent 能调用 Stitch 做设计工作。",
+          "它不是一个独立应用，而是依附于 Stitch MCP server 的能力包。前置条件很明确：必须有 Stitch API key（在 stitch.withgoogle.com 的 Settings→API Keys 创建）或 OAuth/Google Cloud 认证，并将 stitch MCP server（https://stitch.googleapis.com/mcp）配置到你的 agent。README 反复强调：API key 存全局配置或环境变量，千万别提交进 git。",
+          "16 个 skill 被组织成三个插件：stitch-design（核心设计工作流）、stitch-build（代码生成与框架集成）、stitch-utilities（提示增强、设计规范、设计 spec 生成等辅助工具）。每个 skill 遵循 Agent Skills 标准结构：SKILL.md（agent 的任务控制）、scripts（可执行的校验/联网脚本）、resources（清单与风格指南知识库）、examples（语法正确的黄金范例）。",
+          "安装方式覆盖极广：最省事是让 agent 自己按 README 安装；也可用 npx skills add 或 npx plugins add；还有 Antigravity、Codex、OpenCode、VS Code/Copilot 的平台专用配置，README 逐一给出各平台的 MCP 配置 JSON。",
+          "截至 2026-12-11，仓库 17,769 stars、1,826 forks、24 issues，创建于 2026-01-16（很新），最近推送 2026-12-10。贡献榜 JLXIA 96 一枝独秀，其余多为个位数提交，说明是 Google Labs 小团队主导 + 社区少量参与。",
+          "主页指向 Stitch 的 MCP 设置文档（stitch.withgoogle.com/docs/mcp/setup），说明这个仓库本质是 Stitch 这款 Google 设计工具的 Agent 生态扩展。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "google-labs-code/stitch-skills"],
+          ["形态", "Stitch 设计技能库 + 插件"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "17,769 / 1,826"],
+          ["开放 issues", "24"],
+          ["创建 / 最近推送", "2026-01-16 / 2026-12-10"],
+          ["出品方", "Google Labs（google-labs-code）"],
+          ["依赖服务", "Stitch MCP server（https://stitch.googleapis.com/mcp）"],
+          ["认证方式", "Stitch API Key 或 OAuth / Google Cloud"],
+          ["技能数量", "16 个 skill，打包成 3 个插件"],
+          ["插件组", "stitch-design、stitch-build、stitch-utilities"],
+          ["兼容 agent", "Antigravity、Claude Code、Codex、Cursor、Copilot、OpenCode 等"],
+          ["标准", "Agent Skills 开放标准"],
+          ["主页", "https://stitch.withgoogle.com/docs/mcp/setup"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Google Labs 出品，贡献高度集中在 JLXIA（96 次提交），其余为少量社区贡献者。属于 Google 实验性 Labs 项目的典型维护形态。",
+        "items": [
+          { "name": "google-labs-code", "role": "官方组织", "note": "Google Labs 代码组织，Stitch 相关实验性项目出品方。", "url": "https://github.com/google-labs-code" },
+          { "name": "JLXIA", "role": "96 次提交", "note": "绝对主力贡献者，项目主要作者。", "url": "https://github.com/JLXIA" },
+          { "name": "davideast", "role": "12 次提交", "note": "活跃贡献者。", "url": "https://github.com/davideast" },
+          { "name": "rudycelekli", "role": "9 次提交", "note": "活跃贡献者。", "url": "https://github.com/rudycelekli" },
+          { "name": "Emp1500", "role": "6 次提交", "note": "贡献者。", "url": "https://github.com/Emp1500" },
+          { "name": "dalmaer", "role": "5 次提交", "note": "贡献者。", "url": "https://github.com/dalmaer" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "设计转代码", "desc": "通过 Stitch MCP 把设计稿能力接入编码 agent，生成前端代码。" },
+          { "title": "生成式设计", "desc": "用 generate-design 等技能在 Stitch 里创建和管理设计。" },
+          { "title": "设计系统管理", "desc": "manage-design-system 技能维护设计系统与规范。" },
+          { "title": "提取设计资产", "desc": "extract-design-md / extract-static-html 把设计转成 Markdown 或静态 HTML。" },
+          { "title": "组件与框架集成", "desc": "stitch-build 提供 React、React Native、Vite dashboard、Remotion、shadcn-ui 等代码生成技能。" },
+          { "title": "提示词与规范增强", "desc": "stitch-utilities 里的 enhance-prompt、design-md、taste-design 等辅助技能。" },
+          { "title": "多 agent 安装", "desc": "npx skills add / npx plugins add 一条命令装到多种 agent。" },
+          { "title": "插件市场", "desc": "可作为 marketplace 注册到 Codex、Antigravity 等平台统一安装。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "前提是先有 Stitch API Key 并配好 Stitch MCP server，然后让 agent 自己安装技能，或用 npx 命令安装。密钥务必放全局配置或环境变量，别提交进 git。",
+        "items": [
+          {
+            "title": "拿 API Key",
+            "desc": "在 stitch.withgoogle.com 的 Settings → API Keys 创建，或走 OAuth/Google Cloud。",
+            "code": "# https://stitch.withgoogle.com → Settings → API Keys"
+          },
+          {
+            "title": "让 agent 自己装（最简单）",
+            "desc": "把下面这段话粘给编码 agent，它会按 README 安装并检查 MCP 配置。",
+            "code": "Install all Stitch Design Skills from https://github.com/google-labs-code/stitch-skills for this coding agent (globally). Read the repository's README.md and use the recommended installation method..."
+          },
+          {
+            "title": "CLI 安装全部技能",
+            "desc": "npx skills 自动检测已装 agent，装全部 16 个技能。",
+            "code": "npx skills add google-labs-code/stitch-skills --skill ''"
+          },
+          {
+            "title": "按插件组安装",
+            "desc": "npx plugins 把三个插件组按用户级安装到指定 agent。",
+            "code": "npx plugins add google-labs-code/stitch-skills\nnpx plugins add google-labs-code/stitch-skills --target claude-code"
+          },
+          {
+            "title": "配置 Stitch MCP（以 Claude Code 为例）",
+            "desc": "用 claude mcp add 挂 HTTP MCP，密钥放 user scope。",
+            "code": "claude mcp add --transport http stitch https://stitch.googleapis.com/mcp \\\n  --header \"X-Goog-Api-Key: YOUR_STITCH_API_KEY\" --scope user"
+          },
+          {
+            "title": "OpenCode 手动安装",
+            "desc": "OpenCode 不走 npx plugins，需手动复制技能目录，且部分技能名要重命名。",
+            "code": "mkdir -p .opencode/skills\ncp -R plugins/stitch-design/skills/generate-design .opencode/skills/generate-design"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库很轻：README、三个插件组、每个插件下的若干 skill 目录。每个 skill 遵循 Agent Skills 标准结构。",
+        "tree": [
+          "stitch-skills/",
+          "├── plugins/",
+          "│   ├── stitch-design/        核心设计工作流插件",
+          "│   │   └── skills/           code-to-design、generate-design、manage-design-system、",
+          "│   │                         extract-design-md、extract-static-html、upload-to-stitch",
+          "│   ├── stitch-build/         代码生成与构建插件",
+          "│   │   └── skills/           react-components、react-native、react-vite-dashboard、remotion、shadcn-ui",
+          "│   └── stitch-utilities/    设计辅助插件",
+          "│       └── skills/           design-md、enhance-prompt、site-md、stitch-loop、taste-design",
+          "├── .agents/                agent 插件配置",
+          "├── CONTRIBUTING.md         新增技能的结构规范",
+          "├── SECURITY.md LICENSE（Apache-2.0）",
+          "└── README.md"
+        ],
+        "modules": [
+          ["plugins/stitch-design/", "设计侧核心技能：从代码到设计、生成设计、管理设计系统、提取设计 Markdown/静态 HTML、上传到 Stitch。"],
+          ["plugins/stitch-build/", "构建侧技能：React 组件、React Native、Vite dashboard、Remotion、shadcn-ui 代码生成。"],
+          ["plugins/stitch-utilities/", "辅助技能：提示词增强、design-md、site-md、stitch-loop、taste-design。"],
+          ["每个 skill/ 内部", "SKILL.md（任务控制）+ scripts/（校验与网络执行器）+ resources/（清单与风格指南）+ examples/（合规范例）。"],
+          ["CONTRIBUTING.md", "规定新技能必须遵循上述文件结构以实现 Agent Skills 开放标准。"],
+          [".agents/", "插件市场与 agent 发现配置。"]
+        ],
+        "stack": ["TypeScript", "Agent Skills 标准", "MCP", "Stitch API", "npx skills/plugins", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 定位清晰：一套配合 Stitch MCP server 工作的 Agent Skills，遵循开放标准，兼容 Antigravity、Claude Code、Codex、Cursor、Copilot、OpenCode 等主流编码 agent。第一段就把「它依赖什么、兼容谁」讲完。",
+          "Prerequisites 段是实操关键：先创建 Stitch API key 或走 OAuth，再为每个 agent 配置 MCP server。它用折叠块逐一给出 Antigravity、Claude Code、Codex、Cursor、OpenCode、VS Code/Copilot 的配置样例，并反复强调密钥放全局配置或环境变量、绝不提交 git——安全意识到位。",
+          "Quick Start 给三条路径：让 agent 自己读 README 安装（最省事）、npx skills add 装技能、npx plugins add 装插件组。对 OpenCode 这种不走标准市场的平台，专门说明 16 个技能里有 8 个用 stitch:: 前缀命名、需要手动重命名。",
+          "Available Plugins 把三个插件组的职责一句话讲清：design 管设计工作流、build 管代码生成与框架集成、utilities 管提示词增强与设计规范。Repository Structure 用树状图列出每个插件下的全部 skill 名，并给出单个 skill 的标准目录结构。",
+          "整份 README 是典型的「技能库分发文档」：核心信息是「怎么装到我的 agent 上」，而不是「技能怎么实现」。它解决的是分发与互操作问题——这也是 Agent Skills 生态项目的共同特征。",
+          "值得注意的是它兼容的 agent 列表几乎覆盖当前所有主流编码 agent，这种「最大兼容」策略正是 Google Labs 想让 Stitch 成为跨平台设计基础设施的体现。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Google 官方出品，遵循 Agent Skills 开放标准，兼容几乎所有主流编码 agent",
+          "设计→代码的链路被标准化封装，省去自己写提示词的功夫",
+          "16 个技能分工清晰，设计/构建/辅助三组覆盖完整设计工作流",
+          "安装方式灵活：agent 自装、npx skills、npx plugins、平台专用配置都有",
+          "README 反复强调密钥安全，MCP 配置样例齐全",
+          "Apache-2.0 授权，可自由使用与扩展"
+        ],
+        "watch": [
+          "强依赖 Stitch MCP server 与 API key，没有 Stitch 账号就用不了",
+          "本质是 Google 设计工具 Stitch 的生态扩展，绑定单一厂商产品",
+          "项目很新（2026-01 创建），API 签名与技能结构可能快速变动",
+          "OpenCode 等平台需手动安装和重命名技能，跨平台并非零成本",
+          "贡献集中在单人（JLXIA 96 次），社区参与度低，长期维护看 Google Labs 投入",
+          "设计转代码的质量最终取决于 Stitch 模型能力与输入设计稿质量"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/google-labs-code/stitch-skills"],
+          ["README", "https://github.com/google-labs-code/stitch-skills/blob/main/README.md"],
+          ["Stitch MCP 设置", "https://stitch.withgoogle.com/docs/mcp/setup"],
+          ["Stitch 官网", "https://stitch.withgoogle.com"],
+          ["贡献指南", "https://github.com/google-labs-code/stitch-skills/blob/main/CONTRIBUTING.md"],
+          ["Agent Skills 标准", "https://agentskills.io"]
+        ]
+      }
+    ]
+  }
+}

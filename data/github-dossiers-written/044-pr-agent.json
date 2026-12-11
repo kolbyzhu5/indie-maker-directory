@@ -1,0 +1,149 @@
+{
+  "The-PR-Agent/pr-agent": {
+    "asOf": "2026-12-11",
+    "verdict": "「最初的开源 PR reviewer」——AI 驱动的代码审查 agent，作为评论运行在 GitHub/GitLab/Bitbucket/Azure DevOps 的 PR 上（/review、/describe、/ask 等命令），也可本地 CLI 跑。1.7 万星，MIT，Python。最值得记的是它的身世：由 Qodo 捐给开源社区、现完全社区所有，正在捐给开源基金会——README 反复强调「这不是 Qodo 的免费版」。mrT23 一人 2,735 次提交。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个开源、AI 驱动的 PR 审查 agent，作为评论跑在 PR 上，也能本地 CLI 用。",
+          "身世是理解这个项目的关键。README 开篇就强调：这是开源 PR Agent 项目，不是 Qodo 给开源项目的产品。PR-Agent 是一个社区维护的开源项目和 Qodo 的 legacy 项目，与 Qodo 主要的 AI 代码审查产品（功能丰富、上下文感知）不同。后面「Big News」段讲清来龙去脉：Qodo 多年与社区共建后，把 PR-Agent 捐给了开源社区；项目现在住在 PR-Agent 组织下、完全社区所有、开放贡献和更多 maintainer；文档搬到 docs.pr-agent.ai；Qodo Merge（Qodo 1.0，原企业版托管 URL）已重塑成 Qodo 2.0——一个完整的 AI 代码审查平台。项目已有第一位外部 maintainer Naor（@naorpeled），正在捐给开源基金会。",
+          "功能上：命令作为 PR 评论运行（/describe、/review、/ask 自由问答、/similarissue 找相似 issue 等），也能 CLI 跑（pr-agent --prurl ... review）。v0.50.0 起 /improve 被折叠进 /review，不再单独生成代码建议。/helpdocs 自 v0.36.1 起临时禁用，等一个凭证泄露问题（#2445）修复——这种主动披露安全问题的做法值得肯定。",
+          "为什么用它：快且便宜（简单 /review 和 /ask 一次 LLM 调用即可，重试/降级/大 review 会多一些）、能处理任意大小 PR（PR Compression 策略）、高度可定制（JSON prompting 配审查类别和行为）、平台无关（GitHub/GitLab/BitBucket/Azure DevOps/Gitea；CLI/Actions/Docker/自托管/webhook；模型支持 OpenAI、Anthropic、Gemini、DeepSeek、Mistral 及任何 LiteLLM 可达的模型）、开源好处（数据与控制自主、无厂商锁定、社区驱动）。",
+          "数据隐私讲得清楚：自托管时用你自己的 OpenAI key，是你和 OpenAI 之间的事。贡献流程也规范（uv run pytest 跑单测，E2E 需 provider 凭证显式调用）。",
+          "归属现在是 The-PR-Agent 组织（社区所有），但历史贡献高度集中在 mrT23（2,735 次提交，原 Qodo 核心开发者），PeterDaveHello（565）等构成核心。1.7 万星、125 issues。MIT 开源。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "The-PR-Agent/pr-agent（MIT）"],
+          ["形态", "AI 驱动的代码审查 agent（PR 评论 + CLI）"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "17,008 / 2,295"],
+          ["开放 issues", "125"],
+          ["创建 / 最近推送", "2023-07-05 / 2026-12-07"],
+          ["组织 / 主页", "The-PR-Agent（社区所有）/ pr-agent.ai"],
+          ["身世", "Qodo 捐赠，现社区所有，正捐给开源基金会"],
+          ["Git 平台", "GitHub · GitLab · BitBucket · Azure DevOps · Gitea"],
+          ["模型", "OpenAI/Anthropic/Gemini/DeepSeek/Mistral + LiteLLM 任意模型"],
+          ["常用命令", "/review · /describe · /ask · /similarissue"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "贡献高度集中在 mrT23（原 Qodo 核心开发者，2,735 次提交），PeterDaveHello 等为核心。已引入第一位外部 maintainer Naor（@naorpeled），正在捐给开源基金会，走向真正的社区治理。",
+        "items": [
+          { "name": "mrT23", "role": "历史主力 · 2,735 次提交", "note": "原 Qodo 核心开发者，PR-Agent 的主要作者。", "url": "https://github.com/mrT23" },
+          { "name": "PeterDaveHello", "role": "565 次提交", "note": "核心贡献者。", "url": "https://github.com/PeterDaveHello" },
+          { "name": "okotek", "role": "350 次提交", "note": "", "url": "https://github.com/okotek" },
+          { "name": "ofir-frd", "role": "300 次提交", "note": "", "url": "https://github.com/ofir-frd" },
+          { "name": "naorpeled", "role": "外部 maintainer", "note": "项目第一位外部 maintainer，社区治理标志。", "url": "https://github.com/naorpeled" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "PR 审查", "desc": "/review 给代码审查意见；v0.50.0 起 /improve 折叠进来，带 fixes 和可提交建议。" },
+          { "title": "PR 描述", "desc": "/describe 自动生成 PR 描述，帮团队省去写 changelog 的时间。" },
+          { "title": "自由问答", "desc": "/ask 对这个 PR 提问，任何关于改动的问题都能问。" },
+          { "title": "相似 issue", "desc": "/similarissue 在仓库里找相似 issue，避免重复。" },
+          { "title": "本地 CLI", "desc": "pr-agent --prurl <URL> review 本地跑，不进 PR 也能用。" },
+          { "title": "多模型多平台", "desc": "接任意 LiteLLM 模型，覆盖五大 Git 平台和 CLI/Actions/Docker/webhook 多种部署。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是加一个 GitHub Action workflow 文件；也可 pip 装 CLI 本地跑；其它平台走 webhook/app 安装。需要 OPENAI_API_KEY 和 GITHUB_TOKEN。",
+        "items": [
+          {
+            "title": "GitHub Action（推荐）", "desc": "加一个 workflow 文件，配好 key 和 token，PR 打开/同步时自动审查。",
+            "code": "# .github/workflows/pr-agent.yml\nuses: the-pr-agent/pr-agent@main\nenv:\n  OPENAI_KEY: ${{ secrets.OPENAI_KEY }}\n  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}"
+          },
+          {
+            "title": "CLI 本地跑", "desc": "pip 装（可选对应 Git 平台 extra），设 key 后指定 PR URL。",
+            "code": "pip install \"pr-agent[github]\"\nexport OPENAI_KEY=... export GITHUB_USER_TOKEN=...\npr-agent --prurl https://github.com/owner/repo/pull/123 review"
+          },
+          {
+            "title": "其它平台", "desc": "GitLab webhook、BitBucket app、Azure DevOps 各有安装指引。",
+            "code": "# 见 docs：GitLab/BitBucket/Azure DevOps setup"
+          },
+          {
+            "title": "自定义与验证", "desc": "用 .pr_agent.toml 配审查类别和行为；本地跑单测验证。",
+            "code": "PYTHONPATH=. uv run pytest\n# E2E: uv run pytest tests/e2etests/test_githubapp.py"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 Python 项目：pr_agent/ 是主包，github_action/ + action.yaml 是 GitHub Action 入口，docker/ 容器化，docs/ 文档，tests/ 分单测和 E2E。",
+        "tree": [
+          "pr-agent/",
+          "├── pr_agent/             主包（agent 逻辑、工具、prompt、Git provider 适配）",
+          "├── github_action/ / action.yaml  GitHub Action 入口",
+          "├── docker/ / Dockerfile.*  容器化与 GitHub Action 镜像",
+          "├── docs/                 完整文档（docs.pr-agent.ai 源）",
+          "├── tests/unittest + tests/e2etests  单测与端到端测试",
+          "├── scripts/              辅助脚本",
+          "├── .pr_agent.toml        默认配置模板",
+          "├── pr_compliance_checklist.yaml  合规检查清单",
+          "├── CHANGELOG.md / RELEASE_NOTES.md / SECURITY.md / CONTRIBUTING.md",
+          "└── setup.py / pyproject.toml / uv.lock / LICENSE"
+        ],
+        "modules": [
+          ["pr_agent/", "核心：命令实现、LLM 调用、PR Compression、Git provider 适配。"],
+          ["github_action/", "GitHub Action 的入口与配置。"],
+          ["tests/e2etests/", "需 provider 凭证，显式调用的端到端测试。"],
+          [".pr_agent.toml", "审查类别和行为的配置模板，JSON prompting 可定制。"]
+        ],
+        "stack": ["Python", "MIT", "GitHub Action", "LiteLLM", "uv", "多 Git 平台"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用 logo + 「The Original Open-Source PR Reviewer」定位开场，紧接着一句重要声明：这是开源 PR Agent 项目，不是 Qodo 给开源项目的产品。Sponsors 段说明社区维护、靠赞助支持。",
+          "Getting Started 给了三条上手路：GitHub Action（推荐，附 workflow 示例，还提醒默认跳过 synchronize 要显式加）、CLI 本地开发（pip install + key + --prurl）、其它平台（GitLab/BitBucket/Azure DevOps）。Why Use PR-Agent 用 Real Development Teams 的口吻讲价值：快且便宜、处理任意大小 PR、高度可定制、平台无关、开源好处。",
+          "Features 段指向文档支持矩阵，并坦白 /helpdocs 因凭证泄露问题临时禁用。See It in Action 给了 /describe 和 /review 的真实 PR 链接，并说明 v0.50.0 起 /improve 折叠进 /review 的行为变化。Usage Examples 列出常用命令。How It Works、Data Privacy（自托管是你和 OpenAI 之间的事）、Contributing 依次展开。",
+          "结尾 Big News 是全文最有信息量的部分：Qodo 把 PR-Agent 捐给社区、社区所有、文档搬家、Qodo Merge 重塑成 Qodo 2.0、第一位外部 maintainer、正在捐给基金会。Community 段重申这是 Qodo 的社区贡献。整份 README 的基调是「我们在从一个公司产品变成真正的社区开源项目」——对想在代码审查上用开源、又要避开厂商锁定的团队，这个身份转变是选择它的重要理由。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "老牌开源 PR reviewer（2023 年起），1.7 万星，社区所有、MIT 无锁定",
+          "五大 Git 平台 + 多模型（LiteLLM 任意模型）+ 多部署方式，覆盖广",
+          "PR Compression 处理大 PR，JSON prompting 高度可定制",
+          "简单审查一次 LLM 调用，成本可控；主动披露并处理安全问题",
+          "正在捐给开源基金会，治理走向开放，有外部 maintainer"
+        ],
+        "watch": [
+          "贡献仍高度集中在原 Qodo 开发者，社区化程度刚起步",
+          "v0.50.0 起 /improve 行为变化、/helpdocs 禁用，升级要读文档",
+          "AI 审查意见需要人把关，不能替代人工代码审查",
+          "带 API key 的 LLM 调用会产生费用，大 PR/重试成本上升",
+          "Qodo 主推商业版 Qodo 2.0，开源版功能演进节奏要观察"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/The-PR-Agent/pr-agent"],
+          ["产品主页", "https://www.pr-agent.ai"],
+          ["文档", "https://docs.pr-agent.ai"],
+          ["README", "https://github.com/The-PR-Agent/pr-agent/blob/main/README.md"],
+          ["安全说明", "https://github.com/The-PR-Agent/pr-agent/blob/main/SECURITY.md"],
+          ["贡献者", "https://github.com/The-PR-Agent/pr-agent/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

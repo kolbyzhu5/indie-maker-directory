@@ -1,0 +1,148 @@
+{
+  "TauricResearch/TradingAgents": {
+    "asOf": "2026-12-11",
+    "verdict": "从「多智能体金融交易框架」论文（arXiv:2412.20138）演化来的 agentic 金融研究工具——注意现在它明确「只研究、不交易」：输入一个问题，每个数字都标来源，附编号来源列表。主 agent 规划研究、调数据/计算工具、派专家子 agent 深挖，可自定义 agent 和 skill（Markdown 文件）。12.6 万星、2.4 万 fork，Apache-2.0。作者 Yijia-Xiao（论文一作）领衔。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个 agentic 金融研究工具——你问一个金融问题，它规划研究、查数据、算数字，给出每个数字都标了来源的答案。",
+          "有一个关键的定位演变要讲清。它最早（2024 年 12 月，论文 arXiv:2412.20138《TradingAgents: Multi-agents LLM financial trading framework》）是一个「多智能体 LLM 金融交易框架」，标题里就写着 trading。但当前 README 明确声明：TradingAgents researches and answers; it does not place trades——它只做研究和回答，不下单交易。从「交易框架」收敛到「金融研究」是一次务实的定位收紧，规避了直接交易的风险和责任。",
+          "工作方式：主 agent 规划研究、用数据工具读问题所需的信息、用计算工具算数；要深挖时，它会给专家子 agent 分派任务，每个子 agent 在自己的上下文里工作；对已知类型的研究，它遵循一个 skill。你可以用 Markdown 文件添加自己的 agent 和 skill。",
+          "用户体验上：输入问题回车即得答案，每个数字都标了来源，答案后附编号来源列表；Shift+Tab 切到 plan 模式，agent 会先给出研究计划再执行。数据来自 Tauric Research 的服务（需注册、建 API key，用于 filings、财报、新闻），也支持接其它 provider。",
+          "归属 TauricResearch 组织（主页 tauric.ai），主力 Yijia-Xiao（456 次提交）——他是论文一作 Xiao Yijia，把研究成果产品化。12.6 万星、2.4 万 fork，但只有 166 issues 且贡献者高度集中，说明大量人是 star/fork 收藏，深度参与者不多。Apache-2.0 开源，论文引用信息在 README 给了 BibTeX。",
+          "值得提醒：金融研究的正确性至关重要，这类工具的定位（每个数字标来源）就是在回应「AI 编数字」的信任问题，但用户仍须自行核验来源与结论，不能把答案当投资建议。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "TauricResearch/TradingAgents（Apache-2.0）"],
+          ["形态", "agentic 金融研究 CLI"],
+          ["主语言 / 协议", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "126,047 / 24,089"],
+          ["开放 issues", "166"],
+          ["创建 / 最近推送", "2024-12-28 / 2026-12-08"],
+          ["组织 / 主页", "TauricResearch / tauric.ai"],
+          ["论文", "arXiv:2412.20138（Xiao, Sun, Luo, Wang, 2024）"],
+          ["定位", "只研究与回答，不下单交易"],
+          ["核心机制", "主 agent 规划 + 数据/计算工具 + 专家子 agent + skill"],
+          ["可信度设计", "每个数字标来源，答案附编号来源列表"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Yijia-Xiao 一人 456 次提交绝对主力，他是论文一作 Xiao Yijia；其余是极少量核心与社区贡献。典型的「论文 → 产品」项目，作者即研究者。",
+        "items": [
+          { "name": "Yijia-Xiao", "role": "作者/论文一作 · 456 次提交", "note": "arXiv:2412.20138 一作 Xiao Yijia，项目主力。", "url": "https://github.com/Yijia-Xiao" },
+          { "name": "EdwardoSunny", "role": "13 次提交", "note": "论文二作 Edward Sun。", "url": "https://github.com/EdwardoSunny" },
+          { "name": "CadeYu", "role": "12 次提交", "note": "", "url": "https://github.com/CadeYu" },
+          { "name": "luohy15", "role": "10 次提交", "note": "", "url": "https://github.com/luohy15" },
+          { "name": "Tauric-Research", "role": "5 次提交", "note": "组织官方账号。", "url": "https://github.com/Tauric-Research" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "带来源的金融问答", "desc": "输入金融问题，答案里每个数字标来源，末尾附编号来源列表，可逐条核验。" },
+          { "title": "规划模式", "desc": "Shift+Tab 切 plan 模式，agent 先给研究计划再执行，过程可控。" },
+          { "title": "专家子 agent", "desc": "主 agent 把深挖任务分派给各上下文独立的专家子 agent。" },
+          { "title": "数据与计算工具", "desc": "数据工具读所需信息（filings、财报、新闻），计算工具算数。" },
+          { "title": "自定义扩展", "desc": "用 Markdown 文件添加自己的 agent 和 skill，按研究类型复用。" },
+          { "title": "多模型与会话", "desc": "支持多家 provider、OpenAI 兼容服务、一次性提问与持续会话。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先去 Tauric Research 注册、建 API key，然后装 CLI（脚本或 npm），登录后直接提问。换其它 provider 用 /login 加 Tauric key 覆盖 filings/statements/news。",
+        "items": [
+          {
+            "title": "注册并建 key", "desc": "在 Tauric Research 注册账号、创建 API key。",
+            "code": "# https://tauric.ai 注册并建 API key"
+          },
+          {
+            "title": "安装 CLI", "desc": "脚本或 npm 全局安装。",
+            "code": "curl -fsSL https://tauric.ai/tradingagents/install.sh | sh\n# 或\nnpm i -g @tauric/tradingagents"
+          },
+          {
+            "title": "提问", "desc": "输入问题回车，答案带来源；Shift+Tab 切规划模式先看计划。",
+            "code": "# 输入问题 → Enter\n# Shift+Tab 切 plan 模式"
+          },
+          {
+            "title": "接其它模型", "desc": "用 /login 加 Tauric key 获取 filings/statements/news，详见 docs/models.md。",
+            "code": "/login\n# 详见 docs/models.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript CLI 项目，src/ 是主代码，specs/ 放规范，scripts/ 构建脚本，docs/ 文档，licenses/ 第三方许可。结构精简，重心在 agent 编排逻辑。",
+        "tree": [
+          "TradingAgents/",
+          "├── src/               主代码（agent 编排、工具、CLI）",
+          "├── specs/             规范说明",
+          "├── docs/              安装/使用/模型/配置文档",
+          "├── scripts/           构建与安装脚本",
+          "├── assets/            Logo 等资源",
+          "├── licenses/             第三方许可",
+          "├── CHANGELOG.md / CONTRIBUTING.md / SECURITY.md",
+          "├── biome.json / tsconfig.build.json / package.json",
+          "└── README.md / LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["src/", "主 agent 循环、数据/计算工具、专家子 agent 分派、来源标注。"],
+          ["docs/usage.md", "如何添加自定义 agent 和 skill（Markdown 文件）。"],
+          ["docs/models.md", "provider、key、推理与 OpenAI 兼容服务配置。"],
+          ["specs/", "agent 与 skill 的规范定义。"]
+        ],
+        "stack": ["TypeScript", "Apache-2.0", "CLI", "多 LLM provider", "多 agent", "论文背书"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 很精简，开篇就是标题「TradingAgents: Towards Agentic Finance Research」和 logo。Quick start 三步：注册 Tauric Research、建 API key、装 CLI（脚本或 npm），然后开始 agentic finance research。",
+          "Models 段说明用其它 provider 时，/login 加一个 Tauric API key 用于 filings、statements 和 news。Usage 段点出产品最关键的可信度设计：输入问题回车，答案里每个数字都标来源，后面跟编号来源列表；Shift+Tab 切规划模式先看研究计划。",
+          "Architecture 段讲清 agent 分工：主 agent 规划研究、读问题所需数据、用计算工具算数；要深度就给专家子 agent 分派任务，每个在自己上下文里工作；已知类型研究遵循 skill；可以用 Markdown 文件加自己的 agent 和 skill。然后郑重声明：TradingAgents researches and answers; it does not place trades（只研究不交易）。这句话是全篇最重要的边界。",
+          "Documentation 把安装、使用、模型、配置分门别类指向 docs/。Citation 给论文 BibTeX（Xiao/Sun/Luo/Wang, arXiv:2412.20138, 2024），把学术源头交代清楚。整份 README 短小克制，靠「每个数字标来源」和「不交易」两个设计建立专业与安全的信任感。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "有学术论文（arXiv:2412.20138）背书，多智能体金融研究有理论根基",
+          "每个数字标来源 + 编号来源列表，正面回应 AI 编数字问题",
+          "明确只研究不交易，规避直接交易风险与责任",
+          "规划模式、专家子 agent、自定义 skill，研究过程可控可扩展",
+          "12.6 万星，agentic finance 方向的标杆项目之一"
+        ],
+        "watch": [
+          "需要 Tauric Research 账号和 API key，核心数据源依赖其服务",
+          "从「交易框架」改名/收敛到「研究」，旧教程/论文描述可能与现状不符",
+          "贡献者高度集中在作者一人，社区体量相对 star 很小",
+          "金融答案正确性至关重要，标来源不等于结论正确，务必自行核验",
+          "不可作为投资建议，任何交易决策责任自负"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/TauricResearch/TradingAgents"],
+          ["产品主页", "https://tauric.ai"],
+          ["论文 arXiv", "https://arxiv.org/abs/2412.20138"],
+          ["使用文档", "https://github.com/TauricResearch/TradingAgents/tree/main/docs"],
+          ["贡献指南", "https://github.com/TauricResearch/TradingAgents/blob/main/CONTRIBUTING.md"],
+          ["贡献者", "https://github.com/TauricResearch/TradingAgents/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

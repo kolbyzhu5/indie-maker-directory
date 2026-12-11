@@ -1,0 +1,155 @@
+{
+  "cline/cline": {
+    "asOf": "2026-12-11",
+    "verdict": "开源的自主编码 agent，以多种形态交付——IDE 扩展、CLI、桌面应用和 SDK。7.2 万星，Apache-2.0，TypeScript，2024 年创建的老牌编码 agent 项目。核心能力：跨项目改代码（带 diff 与 checkpoint）、跑 Bash 命令并实时看输出、Plan/Act 双模式（每步人审批或开自动批准）、.clinerules 项目规则、Skills、不锁定模型、插件/MCP 扩展。SDK 让你可以用同一个引擎构建自己的 agent；还带多 Agent 团队、定时任务、接 Slack/Telegram/Discord 等消息平台、headless CLI for CI/CD。作者 saoudrizwan，Cline 组织维护，官网 cline.bot。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：你 IDE、终端和桌面里的开源编码 agent——能跨项目改代码、跑命令、浏览网页、用工具，全程 human-in-the-loop 审批。7.2 万星，Apache-2.0，TypeScript，官网 cline.bot。",
+          "它的形态很多，覆盖各种使用场景：CLI（终端里交互聊天或完全 headless 给 CI/CD 和脚本用）、Desktop App（macOS/Windows 原生应用，任意文件夹跑会话、定时例行任务、管理模型/插件/MCP）、VS Code Extension（编辑器里的 AI 助手，带人工审批）、JetBrains Plugin（IntelliJ/PyCharm/WebStorm/GoLand 等全家族）、SDK（用跑 CLI/桌面/扩展的同一个引擎构建你自己的 agent，自定义工具、多 Agent 团队、连接器、定时自动化）。",
+          "核心能力逐条看。跨项目编辑：读项目结构、理解文件关系、做协调一致的改动，边干边盯 linter/compiler 错误，在你看之前就修好缺失 import、类型不匹配、语法错误；VS Code/JetBrains 里每处改动以 diff 呈现可审可改可回滚，所有改动有 checkpoint 可撤销。跑命令：直接在终端执行并实时看输出，装包/构建/测试/部署/管数据库都行；dev server 这类长进程它后台继续干并对新输出反应，抓编译错误、测试失败、服务崩溃。",
+          "Plan 与 Act 双模式：Plan 模式探索代码库、问澄清问题、定策略；对齐后切 Act 执行。默认每次文件编辑和命令都要你审批，也可以开 auto-approve 自主跑。Rules and Skills：在 .clinerules 定义项目专属规则（编码标准、架构约定、部署流程、测试要求），CLI/VS Code/JetBrains 自动拾取；skills 让模型按需加载特定规则。",
+          "不锁定模型——用任何适合你工作流的模型。扩展靠插件和 MCP：用 SDK 通过插件系统以编程方式注册工具和生命周期钩子（日志、审计、策略执行、领域能力），或用 MCP 连数据库、查 API、管云基础设施；CLI 里用 cline mcp 管理服务。",
+          "进阶能力很强：多 Agent 团队（coordinator 把任务拆给各带工具/上下文的 specialist，团队状态跨会话持久，cline --team-name …）、定时 Agent（cron 定时跑每日 PR 摘要/每周依赖检查/代码健康报告，重启后仍在、独立于终端会话）、消息平台接入（Telegram/Slack/Discord/Google Chat/WhatsApp/Linear，每个对话线程映射一个有完整上下文的 agent 会话，可设访问控制）、headless CLI（零交互、管道输入、JSON 输出、链命令、进 CI/CD，examples 里有 git diff | cline 审改动、jq 过滤输出）。",
+          "贡献者以 saoudrizwan（2892）为主，abeatrix（1020）等跟进。README 末尾指向 Contributing Guide、Discord #contributors 和招聘页。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "cline/cline（Apache-2.0）"],
+          ["形态", "自主编码 agent（IDE 扩展/CLI/桌面/SDK）"],
+          ["主语言 / 协议", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "72,174 / 8,086"],
+          ["开放 issues", "1,890"],
+          ["创建 / 最近推送", "2024-07-06 / 2026-12-10"],
+          ["组织 / 主页", "cline / cline.bot"],
+          ["形态", "CLI · Desktop（mac/Win）· VS Code · JetBrains · SDK"],
+          ["核心", "跨项目编辑+diff+checkpoint · Bash+实时输出 · Plan/Act 审批"],
+          ["规则", ".clinerules 项目规则 + Skills 按需加载"],
+          ["扩展", "插件系统 + MCP + 任意模型"],
+          ["进阶", "多 Agent 团队 · 定时任务 · 消息平台接入 · headless CI/CD"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Cline 组织维护，saoudrizwan 是第一主力（2892 次提交），社区 contributor 众多——是活跃度很高的开源编码 agent 项目。",
+        "items": [
+          { "name": "saoudrizwan", "role": "2892 次提交", "note": "第一主力，项目核心维护者。", "url": "https://github.com/saoudrizwan" },
+          { "name": "abeatrix", "role": "1020 次提交", "note": "核心贡献者。", "url": "https://github.com/abeatrix" },
+          { "name": "celestial-vault", "role": "374 次提交", "note": "", "url": "https://github.com/celestial-vault" },
+          { "name": "arafatkatze", "role": "329 次提交", "note": "", "url": "https://github.com/arafatkatze" },
+          { "name": "BarreiroT", "role": "299 次提交", "note": "", "url": "https://github.com/BarreiroT" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "跨项目编辑", "desc": "理解文件关系做协调改动，自动修 linter/编译错误，diff 可审可回滚，checkpoint 可撤销。" },
+          { "title": "跑命令", "desc": "终端执行并实时看输出，长进程后台继续干，抓编译/测试/服务错误。" },
+          { "title": "Plan/Act", "desc": "先规划后执行，默认每步审批，可切 auto-approve 自主跑。" },
+          { "title": "规则与技能", "desc": ".clinerules 定义项目规范，Skills 让模型按需加载。" },
+          { "title": "多 Agent 团队", "desc": "coordinator 拆任务给 specialist，团队状态跨会话持久。" },
+          { "title": "定时 + 消息平台", "desc": "cron 定时agent + 接 Slack/Telegram/Discord 等，headless CLI 进 CI/CD。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "按你习惯选形态（IDE 扩展/CLI/桌面），装好配模型 key 即用；想深度定制用 SDK 或 MCP。",
+        "items": [
+          {
+            "title": "选形态安装", "desc": "VS Code/JetBrains 装扩展，CLI/桌面从官网下载；SDK 从 npm 用。",
+            "code": "# VS Code 扩展市场搜 Cline；JetBrains 插件市场同理\n# CLI/Desktop：见 cline.bot 下载\n# SDK: import { Agent, createTool } from \"@cline/sdk\""
+          },
+          {
+            "title": "基本用法", "desc": "提需求，Plan 模式先看策略，切 Act 执行并逐项审批。",
+            "code": "# 在 IDE/CLI 描述任务 → Plan → Act（或开 auto-approve）\n# 改动以 diff 呈现，checkpoint 可回滚"
+          },
+          {
+            "title": "配规则", "desc": "在项目根写 .clinerules，定义编码标准/架构/部署/测试要求。",
+            "code": "# 项目根建 .clinerules 文件\n# 用 skills 让模型按需加载特定规则"
+          },
+          {
+            "title": "多 Agent 团队 / 定时", "desc": "命令行起团队或建定时 agent。",
+            "code": "cline --team-name auth-sprint \"Plan and implement user authentication with tests\"\ncline schedule create \"PR summary\" --cron \"0 9 MON-FRI\" --prompt \"List all open PRs\" --workspace /path/to/repo"
+          },
+          {
+            "title": "headless / 消息平台", "desc": "CI/CD 用 headless CLI；接 Slack/Telegram 等。",
+            "code": "git diff origin/main | cline \"Review these changes for issues\"\ncline connect slack --bot-token $SLACKTOKEN --signing-secret $SECRET --base-url $URL\ncline mcp   # 管理 MCP 服务"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "bun + vitest 管理的 TypeScript monorepo，apps/ 放各形态应用，sdk/ 是核心引擎，配 evals 与多 agent 配置。",
+        "tree": [
+          "cline/",
+          "├── apps/                CLI / Desktop / VS Code 扩展 / JetBrains 插件等应用",
+          "├── sdk/                 核心 SDK（Agent、工具、引擎）",
+          "├── evals/               评测",
+          "├── docs/                文档",
+          "├── scripts/ / patches/  脚本与补丁",
+          "├── .clinerules/ / .cline/ / .agents/ / .claude/ / .codex/  规则与 agent 配置",
+          "├── .husky/ / .github/   git hooks 与 CI",
+          "├── package.json / bun.lock / biome.json / vitest.config.ts",
+          "├── AGENTS.md / CONTRIBUTING.md / SECURITY.md / CHANGELOG.md",
+          "└── LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["apps/", "五种交付形态：CLI、Desktop、VS Code 扩展、JetBrains 插件、SDK 示例。"],
+          ["sdk/", "核心引擎：Agent、createTool、生命周期钩子，供插件与二次开发。"],
+          [".clinerules/", "项目规则机制的实现与示例。"],
+          ["evals/", "agent 行为评测。"],
+          ["多 agent 配置目录", ".agents/.claude/.codex 等，支持跨 harness 协作。"]
+        ],
+        "stack": ["TypeScript", "Bun", "Apache-2.0", "MCP", "SDK", "多形态（IDE/CLI/Desktop）"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇一句定位（IDE/终端/桌面的开源编码 agent），用表格并列五种形态（CLI/Desktop/VS Code/JetBrains/SDK），每种一句话讲清场景——这种「多形态并列」的结构让读者立刻找到自己要的入口。Index 之后逐条展开核心能力：跨项目编辑、跑命令、Plan and Act、Rules and Skills、Works With Every Model、Extend With Plugins/MCP、Multi-Agent Teams、Scheduled Agents、消息平台、headless CLI，每条配命令或代码示例。",
+          "几个例子很实用：SDK 的 createTool 示例展示如何注册 deploy 工具；多 Agent 团队给 cline --team-name 命令；定时任务给 cline schedule create --cron 例子；headless 给 git diff | cline 和 jq 过滤 JSON 输出。Contributing 指向 Contributing Guide、Discord #contributors 和招聘页。",
+          "整体 README 是「形态导航 + 能力清单 + 命令示例」的产品型文档，把 Cline 作为「一个引擎、多种形态、无限扩展」的定位讲得很清楚。相比同类 agent，它的差异化在多形态覆盖、SDK、定时任务和消息平台接入。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "五种形态覆盖 IDE/终端/桌面/SDK，同一引擎多入口，选择自由",
+          "human-in-the-loop 审批 + diff + checkpoint，改动可控可回滚",
+          "不锁定模型、插件/MCP 扩展、SDK 二次开发，扩展性强",
+          "多 Agent 团队 + 定时任务 + 消息平台 + headless CI/CD，进阶能力齐全",
+          "Apache-2.0、2024 年起的老牌项目，社区活跃"
+        ],
+        "watch": [
+          "issues 1890 数量高，功能面广导致问题多",
+          "形态太多（CLI/桌面/扩展/插件/SDK），文档与实践分散",
+          "默认逐步审批虽安全但繁琐，auto-approve 又需自担风险",
+          "多 Agent/定时任务/消息平台等进阶能力配置复杂",
+          "竞品众多（Claude Code/OpenCode/Cursor 等），需按生态与体验取舍"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/cline/cline"],
+          ["官网", "https://cline.bot"],
+          ["README", "https://github.com/cline/cline/blob/main/README.md"],
+          ["SDK 文档", "https://docs.cline.bot/sdk"],
+          ["贡献指南", "https://github.com/cline/cline/blob/main/CONTRIBUTING.md"],
+          ["贡献者", "https://github.com/cline/cline/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

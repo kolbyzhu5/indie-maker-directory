@@ -1,0 +1,163 @@
+{
+  "stablyai/orca": {
+    "asOf": "2026-12-11",
+    "verdict": "Orca 不是又一个 AI 编辑器，而是给已经在用 Claude Code / Codex 的人配的「Agent 调度台」：它自己不写模型、不卖额度，用 Git worktree 把多个 Agent 隔离开并行干活，再用桌面端和手机端盯结果。约 17 万星、TypeScript、MIT，是 2026 年涨得最快的开发工具之一。代价是 1.2 万个 open issues、几乎日更的节奏——稳定性还在追功能速度。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给编程 Agent 用的 ADE（Agent Development Environment，Agent 开发环境）。传统 IDE 的中心是编辑器，Orca 的中心是一个个正在干活的 Agent——终端、聊天、diff、内置浏览器、Git、GitHub/Linear 任务，全都围着它们摆开。",
+          "它明确不做三件事：不带自己的大模型、不带自己的编程 Agent、不在中间加价。你用的是自己那份 Claude Code / Codex / Grok 订阅，Orca 负责编排、隔离、审阅和远程盯着。README 的原话是「Bring your own everything」，真正跑代码的还是那些 CLI Agent，Orca 是它们上面的调度层。",
+          "核心机制是 Git worktree。每个任务开一个独立工作树，多个 Agent 各写各的、互不覆盖；一个 coordinator Agent 可以自己拆任务、拉起 worker、回收结果。人要做的是在桌面端看 diff、在具体行上留批注、把反馈打回给 Agent，最后择优合并——从「我写代码」变成「我验收一队 Agent 写的代码」。",
+          "形态是三件套：Electron 桌面端（macOS / Windows / Linux）、手机端（iOS / Android）当遥控器、远程 runtime（SSH 主机 / 每 worktree 独享云 VM / Remote Orca Server），外加一个 `orca` CLI。笔记本合盖，重活照样在远端跑。",
+          "来源边界：本仓库 README 未进入本地缓存，以上内容依据本项目已抓取的主库档案（基于真实 README）整理，字段以该档案为准；如需逐字核对，请以 GitHub 仓库页面为准。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "stablyai/orca（MIT）"],
+          ["主语言", "TypeScript"],
+          ["形态", "Electron 桌面端 + 手机端 + 远程 runtime + CLI"],
+          ["支持系统", "macOS / Windows / Linux；iOS / Android"],
+          ["Stars", "约 173,634（抓取时 API 实时值；本站榜单快照 172,026）"],
+          ["Forks / Issues", "11,159 / 12,760"],
+          ["创建 / 最近推送", "2026-03-17 / 2026-12-11"],
+          ["背后公司", "Stably AI · YC W22 · 旧金山 · stably.ai"],
+          ["创始人", "梁津晶 Jinjing Liang（CEO）、Neil Parker（CTO）"],
+          ["团队规模", "约 25 人（YC 目录）"],
+          ["官方入口", "orca.dev · @orca_build · Discord · 微信群"],
+          ["核心机制", "Git worktree 隔离 + coordinator/worker Agent 编排"],
+          ["自带模型/Agent", "无（Bring your own everything，用你自己的订阅）"],
+          ["接入 Agent", "Claude Code / Codex / Grok / Cursor CLI / Copilot CLI 等 30 多种"],
+          ["README 语种", "9 种（中/日/韩/西/法/葡/土/俄/乌）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "公司 Stably AI 最早做 AI 自动化测试平台（Stably），Orca 是把测试 Agent 时积累的「会话管理」经验搬过来重做的产品。两位创始人都是 Cornell 校友。提交量参照本项目已抓取的贡献者数据（截至 2026-12-11）。",
+        "items": [
+          { "name": "梁津晶 Jinjing Liang", "role": "联合创始人 / CEO", "note": "Cornell 计算机本硕，约 5 年 Google 经历，曾任 Chrome 高级工程师，参与建设面向数十亿用户的 Chrome 测试与发布基础设施。", "url": "https://github.com/stablyai/orca" },
+          { "name": "Neil Parker / nwparker", "role": "联合创始人 / CTO", "note": "Cornell 校友，曾是 Uber 最年轻的 Tech Lead 之一；GitHub 上 nwparker 是提交量第一的贡献者。", "url": "https://github.com/nwparker" },
+          { "name": "brennanb2025", "role": "核心贡献者", "note": "提交量仅次于创始人。", "url": "https://github.com/brennanb2025" },
+          { "name": "AmethystLiang", "role": "核心贡献者", "note": "与创始人 Jinjing Liang 的 ID 相符。", "url": "https://github.com/AmethystLiang" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "并行试错，比 diff 择优", "desc": "同一个 bug 同时派给 Claude、Codex、Grok 三路，各自在独立 worktree 里改，回来横向比 diff，挑最好的合并。" },
+          { "title": "Agent 编排", "desc": "把一个大任务交给 coordinator，它自己拆活、拉起多个 worker、回收结果，人只管验收。" },
+          { "title": "Slack / GitHub / Linear Bot", "desc": "在聊天工具里 @ 一下机器人派活，回来是一个测过的 PR；失败的 CI 或 review 意见可直接打回 Agent 修。" },
+          { "title": "手机当遥控器", "desc": "Agent 需要人确认时手机推送，回一句话就能让任务继续，通勤开会不用守着电脑。" },
+          { "title": "远程运行不掉线", "desc": "SSH 主机、每 worktree 独享云 VM、Remote Orca Server——重活丢到远端，合盖也不停。" },
+          { "title": "行级审阅 AI 输出", "desc": "在 diff 的具体改动行上留批注，把精准反馈送回 Agent，而不是整段重来。" },
+          { "title": "Bot 记忆可审可改", "desc": "Bot 的「灵魂」和记忆是纯 Markdown 文件（SOUL.md、MEMORY.md），可以直接读改。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Orca 免费开源，但你得自带 CLI Agent 和对应订阅额度。按下面五步跑通第一支舰队。",
+        "items": [
+          {
+            "title": "装桌面端",
+            "desc": "官网 orca.dev/download 下安装包；macOS 可用 Homebrew，注意必须用全名，裸 orca 是无关的 Plotly cask。",
+            "code": "brew install --cask stablyai/orca/orca\n# Arch Linux (AUR)\nyay -S stably-orca-bin"
+          },
+          {
+            "title": "接上你的 Agent",
+            "desc": "Claude Code、Codex、Grok、Cursor CLI、Copilot CLI、OpenCode、Qwen、Kimi、GLM、CodeBuddy 等 30 多种都支持；原则是能在终端跑就能在 Orca 里跑，用哪个走你自己的订阅。",
+            "code": ""
+          },
+          {
+            "title": "开 worktree，派活",
+            "desc": "新建独立工作区把一个任务交给一个 agent，或把大任务交给 coordinator 让它拆给多个 worker。同一个 bug 想试三家就开三个 worktree。",
+            "code": ""
+          },
+          {
+            "title": "审阅与合并",
+            "desc": "在桌面端看 diff、在改动行上留批注把反馈打回 Agent，最后择优合并。" ,
+            "code": ""
+          },
+          {
+            "title": "手机端 + 远程 runtime",
+            "desc": "装手机端当遥控器；重活可挂到 SSH 主机或云 VM，合盖继续跑。",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Electron 主进程管「跑」，React 渲染进程管「看」，preload 做安全桥，shared 放两边共用逻辑。仓库本质是 pnpm workspace，mobile 有自己的 lockfile。以下依据本项目已抓取的目录结构整理。",
+        "tree": [
+          "orca/",
+          "├── src/",
+          "│   ├── main/          Electron 主进程：窗口、后台服务、Agent 进程与运行时调度",
+          "│   ├── renderer/      React 渲染进程：聊天/终端/diff/浏览器等界面",
+          "│   ├── preload/       主进程↔渲染进程的安全桥（contextBridge API）",
+          "│   ├── shared/        跨进程共享类型与逻辑（automations、agent-icons…）",
+          "│   ├── cli/           `orca` 命令行：给人和 Agent 用的自动化入口",
+          "│   ├── packages/      内部包",
+          "│   ├── types/         类型声明",
+          "│   └── wsl-guest/     WSL 来宾侧组件",
+          "├── mobile/            手机端（独立 lockfile）",
+          "└── (pnpm workspace)"
+        ],
+        "modules": [
+          ["src/main/", "Electron 主进程：窗口管理、后台服务、Agent 进程与运行时调度。"],
+          ["src/renderer/", "React 渲染进程：聊天、终端、diff、内置浏览器等界面。"],
+          ["src/preload/", "主进程与渲染进程之间的安全桥。"],
+          ["src/cli/", "`orca` 命令行，给人和 Agent 的自动化入口。"],
+          ["mobile/", "手机端，单独依赖管理。"]
+        ],
+        "stack": ["TypeScript", "Electron", "React", "Git worktree", "pnpm", "iOS / Android"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 有 9 个语种版本，单文件约 21KB。结构很清晰：顶部标语「Bots inside your agent IDE」+ 下载按钮 + 主视觉，然后是 14 项功能表格（每项一句话说明 + 文档链接 + 动图），再加 13 条「Also in the box」补充特性，接着是 30 多种 Agent 的 logo 墙、安装方式、社区、开发指南、签名构建和 License。",
+          "最值得抄的写法：每一项功能都是「场景句 + Docs 链接 + 动图」，不堆参数。作者直接在 README 里承认——「我们每天发布，这个功能列表永远滞后，changelog 才是真正的功能清单」。诚实，还顺手把维护成本甩给了自动生成。",
+          "README 里藏着产品信号：Bot 的「灵魂」和记忆是纯 Markdown 文件（SOUL.md、MEMORY.md），可直接读改；还有 Computer Use、Automations、Mobile Emulator、用量与账号切换。这说明 Orca 把 Agent 当「长期驻留的同事」设计，不是一次性对话工具——记忆可审、任务可排、状态可恢复。",
+          "来源边界：本仓库 README 未进入本地缓存，以上 README 描述依据本项目已抓取的主库档案整理，非逐字引用，请以仓库当前 README 为准。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "免费，Agent 用你自己的订阅，不按席位收费、不中间加价",
+          "worktree 隔离是真痛点：多 Agent 并行不再互相覆盖文件",
+          "桌面 + 手机 + 远程三件套，长任务不会因为你离开电脑而停",
+          "MIT 协议、数百贡献者、几乎每天发版，生态与迭代速度都强",
+          "30 多种 CLI Agent 通吃，不绑死任何一家模型厂商"
+        ],
+        "watch": [
+          "12,760 个 open issues——产品还在快跑，稳定性和文档跟不上功能数量",
+          "Token 账单是你自己的：并行开三路 Agent，烧额度速度也是三倍",
+          "本地开发门槛高，源码树体积大，需较重的工具链",
+          "桌面端和 Bot 能读仓库、跑命令、连 Slack/GitHub/Linear，权限面比普通 IDE 大，接入前先过安全文档与遥测开关",
+          "本站星数是上榜期间快照，与 API 实时数口径不同"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/stablyai/orca"],
+          ["官网 / 下载", "https://orca.dev/download"],
+          ["文档", "https://orca.dev/docs"],
+          ["Releases（changelog）", "https://github.com/stablyai/orca/releases"],
+          ["X / Twitter", "https://x.com/orca_build"],
+          ["Discord 社区", "https://discord.gg/fzjDKHxv8Q"]
+        ]
+      }
+    ]
+  }
+}

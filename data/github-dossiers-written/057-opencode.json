@@ -1,0 +1,159 @@
+{
+  "anomalyco/opencode": {
+    "asOf": "2026-12-11",
+    "verdict": "开源编码 agent 里的头部项目——23.2 万星、3.18 万 fork、4266 issues，MIT，TypeScript，由 anomalyco 团队（thdxr/Dax Raad 等）开发，官网 opencode.ai。它主打「任何模型、任何编辑器、终端优先」：支持 75+ provider 与本地模型，内置 build（全权限）和 plan（只读分析）两个 agent，可切 general 子 agent 做复杂搜索；客户端-服务端架构、LSP 集成、会话分享，还有 Beta 桌面应用。安装方式覆盖 curl 脚本、npm、Homebrew、pacman、nix。README 有 20 多种语言版本（含中文）。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个开源的 AI 编码 agent——在终端里跑，接你自己的模型和 API key，不绑定特定编辑器或厂商。README 的自我定位就一句「The open source coding agent」。",
+          "它是当前开源编码 agent 赛道里星数最高的项目之一：23.2 万星、3.18 万 fork，MIT 协议，TypeScript 编写，由 anomalyco 团队维护，官网 opencode.ai。issues 高达 4266，既是使用面广的体现，也反映快速迭代中的反馈量。",
+          "README 开篇给的安装方式很能说明它的分发思路：curl -fsSL https://opencode.ai/v2/install | bash 一行脚本（YOLO 式），或 npm i -g @opencode/cli@latest（也能用 bun/pnpm/yarn）、Homebrew（brew install anomalyco/tap/opencode-v2 保持最新，或官方 brew 公式更新较慢）、Arch 的 pacman/paru、mise、nix run github:anomalyco/opencode。脚本默认装到 $HOME/.opencode/bin。还有 beta 桌面应用，从 opencode.ai/download 下载。",
+          "内置两个 agent，用 Tab 键切换：build 是默认 agent，拥有完整权限做开发工作；plan 是只读 agent 用于分析和探索代码——默认拒绝修改文件，运行 bash 命令前要授权，非常适合探索陌生代码库或先规划改动。此外还有一个 general 子 agent 用于复杂、多步骤的搜索任务，内部使用，可以在消息里写 @general 调用。",
+          "工程上有几个鲜明特征：客户端-服务端架构（可以 headless 跑 server、远程连接），支持大量模型 provider 和本地模型（通过 Ollama 等），内置 LSP 集成让 agent 理解代码结构，支持会话分享。整个前端有多语言 README（中、日、韩、阿拉伯、俄、法、德、葡、越等 20+ 语言），可见其国际化程度。",
+          "提交主力是 rekram1-node（3337 次）、thdxr（3102 次，anomalyco 核心成员、项目灵魂人物之一）、opencode-agent[bot]（2843 次，自家机器人）、kitlangton（2580）、adamdotdevin（2228）、Hona（1059）、jlongster（585）等。项目 contributor 众多，社区活跃度极高。README 末尾有条规定：如果你的项目名字里带 opencode（如 opencode-dashboard、opencode-mobile），要在 README 里注明它不由 OpenCode 团队构建、与他们无关——这种细节体现品牌保护的成熟。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "anomalyco/opencode（MIT）"],
+          ["形态", "开源终端编码 agent + Beta 桌面应用 + 服务端"],
+          ["主语言 / 协议", "TypeScript（Bun 工具链）/ MIT"],
+          ["Stars / Forks", "232,368 / 31,847"],
+          ["开放 issues", "4,266"],
+          ["创建 / 最近推送", "2025-04-30 / 2026-12-11"],
+          ["组织 / 主页", "anomalyco / opencode.ai"],
+          ["内置 agent", "build（全权限）· plan（只读分析）· general（子 agent，@general）"],
+          ["安装", "curl 脚本 · npm/bun/pnpm/yarn · Homebrew · pacman/paru · mise · nix"],
+          ["架构", "客户端-服务端（可 headless）、LSP 集成、会话分享"],
+          ["模型", "75+ provider + 本地模型（Ollama 等）"],
+          ["国际化", "20+ 语言 README（含简中/繁中）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 anomalyco 团队开发，thdxr（Dax Raad）是灵魂人物之一。rekram1-node、thdxr、kitlangton、adamdotdevin 是多产品线（OpenCode、Hex 等）的共享主力，opencode-agent 是自家机器人。社区贡献者极多。",
+        "items": [
+          { "name": "rekram1-node", "role": "3337 次提交", "note": "第一主力。", "url": "https://github.com/rekram1-node" },
+          { "name": "thdxr", "role": "3102 次提交", "note": "anomalyco 核心成员，项目灵魂人物之一（亦参与 Hex）。", "url": "https://github.com/thdxr" },
+          { "name": "opencode-agent[bot]", "role": "2843 次提交", "note": "团队自动化机器人（非人工）。", "url": "https://github.com/opencode-agent" },
+          { "name": "kitlangton", "role": "2580 次提交", "note": "核心贡献者（亦参与 Hex）。", "url": "https://github.com/kitlangton" },
+          { "name": "adamdotdevin", "role": "2228 次提交", "note": "核心贡献者。", "url": "https://github.com/adamdotdevin" },
+          { "name": "jlongster", "role": "585 次提交", "note": "社区核心贡献者。", "url": "https://github.com/jlongster" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "终端编码 agent", "desc": "在终端里直接跑，接自己的模型和 key，不绑定编辑器，覆盖读代码、改代码、跑命令的完整开发循环。" },
+          { "title": "build / plan 双 agent", "desc": "build 全权开发；plan 只读分析、默认拒绝改文件、bash 需授权，适合探索陌生代码库与先规划。" },
+          { "title": "general 子 agent", "desc": "复杂、多步骤搜索任务交给 general，用 @general 在消息里调用。" },
+          { "title": "任意模型", "desc": "支持 75+ provider 与 Ollama 等本地模型，不被单一厂商锁定。" },
+          { "title": "客户端-服务端", "desc": "可 headless 跑 server 远程连接，配 LSP 理解代码结构，支持会话分享。" },
+          { "title": "多端形态", "desc": "CLI 之外还有 Beta 桌面应用，从官网下载；多语言文档覆盖全球用户。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快一行 curl 脚本；npm/Homebrew/nix 等按平台选。装完启动 opencode，用 Tab 在 build/plan agent 间切换。",
+        "items": [
+          {
+            "title": "一行安装（推荐）", "desc": "官方安装脚本，默认装到 ~/.opencode/bin。",
+            "code": "curl -fsSL https://opencode.ai/v2/install | bash"
+          },
+          {
+            "title": "包管理器", "desc": "npm/bun/pnpm/yarn 全局装；macOS/Linux 用 Homebrew（tap 版最新）；Arch 用 pacman/paru；也能用 mise/nix。",
+            "code": "npm i -g @opencode/cli@latest\nbrew install anomalyco/tap/opencode-v2   # 最新\nbrew install opencode                    # 官方公式，更新较慢\nsudo pacman -S opencode                  # Arch Stable\nparu -S opencode-beta                    # Arch 最新\nnix run github:anomalyco/opencode"
+          },
+          {
+            "title": "启动与切换 agent", "desc": "在项目目录启动，Tab 键在 build（全权限）与 plan（只读）间切换。",
+            "code": "opencode\n# Tab 切换 build / plan\n# 复杂搜索用 @general 调用子 agent"
+          },
+          {
+            "title": "桌面应用（Beta）", "desc": "从官网下载桌面版，功能与 CLI 对齐，适合不想待在终端的用户。",
+            "code": "# 下载：https://opencode.ai/download"
+          },
+          {
+            "title": " headless / 服务端", "desc": "服务端可独立跑，支持远程客户端连接与会话分享，细节看文档。",
+            "code": "# 详见 opencode.ai 文档的 server 章节"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript monorepo（bun + turbo），core/opencode 主程序拆成 packages/、services/、sdks/ 多个工作区，配 specs、patches 与大量多语言 README。",
+        "tree": [
+          "opencode/",
+          "├── packages/          核心工作区（CLI、server、agent、TUI 等）",
+          "├── services/          服务端相关组件",
+          "├── sdks/              SDK 包",
+          "├── specs/             规格与设计文档",
+          "├── salesforce/        特定集成",
+          "├── patches/ / script/  补丁与脚本",
+          "├── install            安装脚本",
+          "├── nix/ / flake.nix   Nix 打包",
+          "├── .opencode/ / specs/  agent 配置与规格",
+          "├── README.*           20+ 语言 README（zh/ja/ko/ar/ru/fr/de/pt…）",
+          "├── AGENTS.md / CONTRIBUTING.md / SECURITY.md / CHANGELOG.md",
+          "└── LICENSE（MIT）/ package.json / bun.lock / turbo.json"
+        ],
+        "modules": [
+          ["packages/", "CLI、TUI、agent 循环、工具系统、provider 适配、LSP 客户端等核心模块。"],
+          ["services/", "服务端能力：headless server、会话管理与分享。"],
+          ["sdks/", "对外 SDK，供第三方在自己的应用里嵌入 OpenCode 能力。"],
+          ["install + nix/", "跨平台安装与打包脚本，支撑 curl/npm/brew/nix 多种分发。"],
+          ["README.*", "20+ 语言本地化，是国际化布局的直接体现。"]
+        ],
+        "stack": ["TypeScript", "Bun", "MIT", "Turbo monorepo", "LSP", "客户端-服务端", "多 provider"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是多语言并列的——顶部一行语言切换链接（阿拉伯语、孟加拉、巴西葡语、波斯尼亚、丹麦、德语、西班牙语、法语、希腊语、意大利语、日语、韩语、挪威语、波兰语、俄语、泰语、土耳其语、乌克兰语、越南语、繁中、简中……），可见国际化投入。本次素材抓到的是阿拉伯语版，但命令、agent 描述和结构与英文版一致。",
+          "安装段按场景分：YOLO 一行 curl 脚本、包管理器（npm/bun/pnpm/yarn、Homebrew 两种公式、Arch pacman/paru、mise、nix）、Beta 桌面应用下载，并说明脚本把 OpenCode 装在 $HOME/.opencode/bin。这段把「怎么快速装上」讲得毫无门槛。",
+          "Agents 段是理解它工作方式的关键：内置两个 agent，用 Tab 切换——build 是默认的全权限开发 agent；plan 是只读 agent，用于分析和探索代码，默认拒绝改文件、运行 bash 前要授权，适合探索陌生代码库或规划改动。另有一个 general 子 agent 处理复杂多步搜索，内部使用，可用 @general 调用。",
+          "Documentation、Contributing、Built on top of OpenCode 三段收尾。Contributing 要求发 PR 前先读 contributing docs。Built on top of OpenCode 有条规定：如果项目名字里带 opencode（如 opencode-dashboard、opencode-mobile），要在 README 注明它不由 OpenCode 团队构建、与其无关——这种品牌边界声明很务实。整体 README 是「极简定位 + 多安装路径 + agent 机制 + 社区规范」的轻量结构，把最该说的说到位。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "23 万星、MIT、社区极活跃，是开源编码 agent 的事实标准之一",
+          "不绑定编辑器/厂商，75+ provider + 本地模型，模型选择自由",
+          "build/plan 双 agent + @general 子 agent，权限分层清晰，plan 模式适合安全探索",
+          "安装路径极多（curl/npm/brew/pacman/nix），客户端-服务端 + LSP + 会话分享，工程完整",
+          "20+ 语言文档，国内用户有中文版，上手友好"
+        ],
+        "watch": [
+          "issues 4266 数量巨大，快速迭代中问题与变更都多，需锁定版本",
+          "更新极快（v2 等大版本），命令与配置可能变动，文档要跟最新版",
+          "plan 只读、bash 需授权，习惯了全自动 agent 的用户会觉得繁琐（但这是特性）",
+          "全权限 build 模式仍需自己把控风险，agent 改代码的边界靠人把关",
+          "桌面应用仍是 Beta，稳定性不如 CLI"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/anomalyco/opencode"],
+          ["官网", "https://opencode.ai"],
+          ["README", "https://github.com/anomalyco/opencode/blob/main/README.md"],
+          ["中文 README", "https://github.com/anomalyco/opencode/blob/main/README.zh.md"],
+          ["文档", "https://opencode.ai/docs"],
+          ["桌面版下载", "https://opencode.ai/download"],
+          ["贡献者", "https://github.com/anomalyco/opencode/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

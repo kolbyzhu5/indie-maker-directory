@@ -1,0 +1,159 @@
+{
+  "akitaonrails/ai-memory": {
+    "asOf": "2026-12-11",
+    "verdict": "给编码 agent 用的跨工具、跨项目、跨机器长期记忆系统——把记忆做成你自己拥有的、git 支撑的 markdown wiki，数据库只是可从文件重建的派生索引。1.7 万星，MIT，Rust，单个自包含二进制。作者 akitaonrails（巴西开发者 Vinicius Stock）。核心卖点：20+ harness（Claude Code、Codex、Cursor、Gemini CLI 等）共享一份记忆，退出 Claude Code 再开 Codex 能接到一份「你做到哪、什么失败了、还有什么没做完」的交接；默认零 LLM 调用，捕获、搜索、交接都不需要 API key。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个自托管的长期记忆服务器 + 单一二进制 CLI，让不同编码 agent、不同项目、不同机器共享同一份记忆，源数据是 git 支撑的普通 .md 文件。",
+          "README 从痛点切入：你的编码 agent 可能已经有记忆功能——Claude Code 自己做笔记、Cursor 记一些东西、每个平台都在加更多——但它们有共同局限：笔记只在一台机器上、属于一个 agent、切换工具或把工作交给同事时就看不见了。ai-memory 把这些限制逐个拆掉。",
+          "四个「跟随」是核心：跨 agent（20+ harness 喂一份共享记忆，交接是有类型、owner 明确、只被领取一次的协议）、跨会话（ai-memory run codex 能让 Codex 拿到共享工作流，外加一份本地私有的临时投影看 Claude 原生历史的精确细节，服务器只收到 harness 和 session 身份，永不接触本地 transcript 路径或内容）、跨项目（一份关于你工作习惯的小画像——包管理器、测试布局、架构偏好——在每个新仓库会话开始时注入，作为规则文件之下的默认值）、跨机器（记忆放在你自己跑的服务器上，笔记本接着桌面上的项目继续）。",
+          "还有一个「团队」维度：指向同一服务器，一个人会话学到的东西所有人 agent 都能检索；知识按项目共享，个人交接保持个人；多用户认证、按人归因、审计日志都是内置能力，不是付费档。",
+          "最特别的是默认零 LLM：生命周期 hooks 静默记录发生了什么（prompt、工具调用、会话边界），在带类型的隐私边界脱敏后才存储，服务器把它们整理成可读页面——捕获、搜索、交接都不要 API key。记忆按可调的层级曲线衰减，用过的衰减更慢（打开、搜索、通过链接到达都算使用）；冷掉的情节笔记可压缩成持久事实（文件路径、错误码、决策）而非丢弃；近似重复合并、矛盾标记，全程零 API 调用。什么都不会硬删除——原文留在 git 里，版本链可以 restore-page 找回。可选开 LLM 后的「做梦」是在你空闲时把冷笔记簇重写成连贯页面，一回来工作就取消，默认关闭且要先过召回评测。",
+          "作者 akitaonrails 以 3675 次提交绝对主力，samirhvbr（488）、viniciusdsandrade（472）、matheus-rodrigues00（386）等跟进。项目明确站在前人肩膀上：Karpathy LLM Wiki（compile-not-retrieve）、agentmemory、basic-memory、cognee、Hermes Agent 的自改进循环、A-MEM 的 Zettelkasten 原子笔记。1.7 万星，MIT。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "akitaonrails/ai-memory（MIT）"],
+          ["形态", "跨 agent/项目/机器的长期记忆服务器 + 单二进制 CLI"],
+          ["主语言 / 协议", "Rust / MIT"],
+          ["Stars / Forks", "16,962 / 1,329"],
+          ["开放 issues", "29"],
+          ["创建 / 最近推送", "2026-05-21 / 2026-12-10"],
+          ["作者", "akitaonrails（Vinicius Stock）/ 无独立主页"],
+          ["记忆底座", "git 支撑的 markdown wiki（源）+ 可重建的派生索引"],
+          ["支持 harness", "20+（Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Grok、Devin、Kimi、Kiro…）"],
+          ["默认路径", "零 LLM：捕获/搜索/交接/衰减都无 API key"],
+          ["写入上限", "700/s（实测值，非估算）"],
+          ["团队能力", "多用户认证 · 按人归因 · 审计日志（内置非付费）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "akitaonrails 以 3675 次提交绝对主力——他是巴西知名开发者 Vinicius Stock，长期活跃于 Ruby/Rails 与 AI 社区。samirhvbr、viniciusdsandrade、matheus-rodrigues00 等构成核心贡献圈。",
+        "items": [
+          { "name": "akitaonrails", "role": "作者 · 3675 次提交", "note": "Vinicius Stock，项目主导者，设计者。", "url": "https://github.com/akitaonrails" },
+          { "name": "samirhvbr", "role": "488 次提交", "note": "核心贡献者。", "url": "https://github.com/samirhvbr" },
+          { "name": "viniciusdsandrade", "role": "472 次提交", "note": "", "url": "https://github.com/viniciusdsandrade" },
+          { "name": "matheus-rodrigues00", "role": "386 次提交", "note": "", "url": "https://github.com/matheus-rodrigues00" },
+          { "name": "rudycelekli", "role": "209 次提交", "note": "", "url": "https://github.com/rudycelekli" },
+          { "name": "djalmajr", "role": "189 次提交", "note": "", "url": "https://github.com/djalmajr" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "跨 agent 接力", "desc": "Claude Code 干到一半退出，开 Codex 在同一目录接着干，拿到带 owner、只领取一次的交接。" },
+          { "title": "携带会话本体", "desc": "ai-memory run 让下一个 agent 拿到共享工作流 + 本地私有投影，远程服务器只见 harness/session 身份。" },
+          { "title": "跨项目习惯画像", "desc": "你的包管理器、测试布局、架构偏好在新仓库会话开始时注入，不用重复自我介绍。" },
+          { "title": "团队知识共享", "desc": "一人会话学到的，所有人 agent 可检索；个人交接保持个人，多用户认证与审计日志内置。" },
+          { "title": "零 LLM 记忆治理", "desc": "衰减、压缩、去重、矛盾标记全部零 API 调用；原文留在 git，什么都不硬删。" },
+          { "title": "你拥有的文件", "desc": "源数据就是普通 .md：grep、Obsidian 打开、手工编辑、rsync，数据库只是可重建索引。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "安装脚本会校验发布包的 SHA-256 不匹配就拒绝安装；setup 会扫描已装的 agent 并列出接线计划让你确认。",
+        "items": [
+          {
+            "title": "Linux / macOS（两条命令，无需 root）", "desc": "install.sh 下载并校验发布包、软链到 ~/.local/bin；setup 建数据目录、启动 per-user 服务、为找到的 agent 接 MCP/hooks/Skills。",
+            "code": "curl -fsSL https://github.com/akitaonrails/ai-memory/releases/latest/download/install.sh | sh\nai-memory setup\n# --plan 只看计划不改；--web 网页勾选；--yes 跳过询问；--agent 指定"
+          },
+          {
+            "title": "Windows（两条命令，无需管理员）", "desc": "install.ps1 校验 SHA-256、解压到 %LOCALAPPDATA%\\Programs\\ai-memory 并加 PATH，setup 用登录项自启。",
+            "code": "irm https://github.com/akitaonrails/ai-memory/releases/latest/download/install.ps1 | iex\nai-memory setup"
+          },
+          {
+            "title": "插件形式接入", "desc": "Claude Code / Codex 可走 marketplace plugin，二进制仍按上面安装。",
+            "code": "claude plugin marketplace add akitaonrails/ai-memory && claude plugin install ai-memory@ai-memory\ncodex plugin marketplace add akitaonrails/ai-memory && codex plugin add ai-memory@ai-memory"
+          },
+          {
+            "title": "验证记忆生效", "desc": "重启 agent 后问一句「What do you remember about this project?」，看它是否通过 ai-memory 回答。",
+            "code": "ai-memory run codex   # 带会话本体切到 Codex"
+          },
+          {
+            "title": "管理控制台（可选）", "desc": "编译时 --features management-ui + 运行时 --enable-management-ui 双开关才启用，含用户管理、会话检查删除、个人 MCP key。",
+            "code": "ai-memory serve --transport http --enable-management-ui"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Rust workspace（Cargo.toml + crates/），配套多 harness 适配（.claude/.codex/.agents）、hooks、插件、e2e 评测与打包脚本，数据策略单独成文。",
+        "tree": [
+          "ai-memory/",
+          "├── crates/             Rust 工作区核心代码（服务器、CLI、索引）",
+          "├── bin/ / src 相关     二进制入口",
+          "├── hooks/             生命周期 hooks（捕获 prompt/工具调用/会话边界）",
+          "├── plugins/            Claude/Codex marketplace 插件定义",
+          "├── .claude/ / .codex/ / .agents/ / .config/  多 harness 接线",
+          "├── companions/         配套组件",
+          "├── docs/               架构、安装、支持矩阵、跨项目画像、对比",
+          "├── evals/ / tests/     召回评测与测试",
+          "├── scripts/ / install.sh / install.ps1  安装与辅助脚本",
+          "├── packaging/ / docker/ / nix/ / flake.nix  打包与部署",
+          "├── DATA_HANDLING.md / SECURITY.md  脱敏边界与安全策略",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["crates/", "服务器与 CLI 核心：wiki 读写、派生索引、衰减/压缩/去重、handoff 协议、多用户认证。"],
+          ["hooks/", "静默捕获层：生命周期事件在带类型的隐私边界脱敏后才落盘。"],
+          ["docs/ARCHITECTURE.md", "完整设计，包括保证多用户/多会话安全的不变量。"],
+          ["docs/support-matrix.md", "20+ harness 的第一方集成表，CI 逐行验证。"],
+          ["evals/", "召回评测——LLM「做梦」等改写功能必须通过它才可能转默认。"]
+        ],
+        "stack": ["Rust", "MIT", "git-backed markdown", "MCP", "Lifecycle Hooks", "零 LLM 默认", "多用户认证"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一整节 Why ai-memory 逐条列能力，每条都对应一个具体限制：跨 agent（20+ harness 共享、typed claim-once 交接）、跨会话（run 带会话本体、远程只见身份不见 transcript）、跨项目（习惯画像注入）、跨机器（自托管服务器）、团队（按项目共享、个人交接私密、认证审计内置）。这种「一条能力打一个痛点」的写法很清晰。",
+          "接着三条最能体现价值观：记忆是普通 markdown（git wiki 是源、数据库是可重建索引、没有向量库维护、没有二进制黑盒）；静默捕获（hooks 自动记录，带类型隐私边界脱敏，默认零 LLM）；记忆会自己变老（衰减按用途加权、冷笔记压成持久事实、近似去重、矛盾标记、零 API 调用，且不硬删除，原文与版本链留存）。「dream」被明确隔离成可选功能：LLM 配置后才开、空闲才跑、你一回来就取消、要过召回评测、从不删源。",
+          "How it works 用一条 capture→consolidate→recall→handoff 的链路图讲清机制。Support matrix 强调每行都是第一方集成且 CI 验证。Coming from another tool 直接和原子事实抽取、时序知识图谱、agent 可编辑记忆 OS、托管上下文 API 等路线对比，并列出站在这套设计肩膀上的六个项目（Karpathy LLM Wiki、agentmemory、basic-memory、cognee、Hermes Agent、A-MEM）。",
+          "Quick start 把安装写得极克制：两条命令、SHA-256 校验、setup 先展示计划再询问、幂等（重复运行不改东西）、--plan/--web/--yes 三种确认模式。结尾强调自证式诚实——单个自包含二进制、purge 命令说明「删除」的确切含义、700/s 写入上限是测出来的、每次变更都有审计日志。整份 README 把「你拥有数据、默认零 LLM、隐私边界清晰」三条讲得很透。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "git-backed markdown 做源、派生索引可重建——数据真正属于你，无向量库维护负担",
+          "默认零 LLM：捕获/搜索/交接/衰减全部无 API key，成本与隐私都友好",
+          "跨 agent/项目/机器/团队四个维度打通，20+ harness 第一方集成且 CI 验证",
+          "交接是 typed claim-once 协议，会话本体可携带且远程只见身份不见正文",
+          "隐私与安全讲得极实：脱敏边界、审计日志、不硬删除、实测写入上限、单二进制"
+        ],
+        "watch": [
+          "要自己跑服务器（笔记本/homelab/云主机），比纯 SaaS 记忆服务多一份运维",
+          "体系复杂：wiki/索引/衰减层级/handoff 协议要理解才能调好",
+          "「做梦」等 LLM 增强默认关闭且需过召回评测，短期拿不到最激进的效果",
+          "issues 仅 29 但项目很新（2026-05 创建），长期稳定性有待观察",
+          "个人画像默认开、共享服务器默认关，团队场景需管理员配置与权限规划"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/akitaonrails/ai-memory"],
+          ["README", "https://github.com/akitaonrails/ai-memory/blob/main/README.md"],
+          ["架构设计", "https://github.com/akitaonrails/ai-memory/blob/main/docs/ARCHITECTURE.md"],
+          ["支持矩阵", "https://github.com/akitaonrails/ai-memory/blob/main/docs/support-matrix.md"],
+          ["安装文档", "https://github.com/akitaonrails/ai-memory/blob/main/docs/install.md"],
+          ["数据处理策略", "https://github.com/akitaonrails/ai-memory/blob/main/DATA_HANDLING.md"],
+          ["贡献者", "https://github.com/akitaonrails/ai-memory/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

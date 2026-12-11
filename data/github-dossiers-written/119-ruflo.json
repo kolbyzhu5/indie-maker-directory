@@ -1,0 +1,180 @@
+{
+  "ruvnet/ruflo": {
+    "asOf": "2026-12-11",
+    "verdict": "Ruflo（前身 claude-flow）自称「original agent harness」：一个给 Claude Code / Codex / Hermes 等编码 Agent 用的元编排层——部署多 Agent 集群（swarm）、协调自主工作流、带自适应记忆、自学习能力、联邦、向量 RAG，并原生集成主流编码 Agent 与 MCP。8.4 万星、TypeScript、MIT。它本质是把单个编码 Agent 升级成「多 Agent 团队 + 记忆 + 可视化控制台（Mission Control/ruOS Desktop）+ 48 个插件」的生态。创始人 ruvnet 一人 8,955 次提交，是典型的强人项目。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给编码 Agent 用的多 Agent 编排框架（meta-harness）。仓库描述——Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems，带自适应记忆、自学习、联邦、向量 RAG 集成，并原生集成 Claude Code / Codex / Hermes 等。",
+          "工作方式很具体：在一个项目目录里跑 ruflo init，它把 ruflo 的 agents、hooks、memory 和 MCP server 加进项目；然后在同一目录打开 Claude Code，给它一个真实任务（README 的例子：用 ruflo swarm 审查仓库——找出风险最高的模块、为它写测试、总结改了什么）。Codex 等其他 MCP 客户端也能通过 npx -y ruflo@latest mcp start 接入。",
+          "安装路径刻意分成两类（README 强调两者差别很大）：① 只装 Claude Code 插件（ruflo-core、ruflo-console、ruflo-mods），不动项目文件，需 Claude Code 2.1.287+；② 项目级 setup（init wizard / npx ruflo init）。还有独立的 TUI 控制台（npx ruflo tui），不依赖 Claude Code 也能跑。README 提醒 mods 以你账号权限运行，装前要审代码。",
+          "能力版图很大：48 个插件（+3 个外部），分 Core & Orchestration、Memory & Knowledge、Intelligence & Learning 等类别；有向量 RAG（HNSW、rvf 文件）、agent memory、swarm intelligence、联邦、模型路由（ruvllm）等。仓库根目录能看到 agentdb.rvf（向量库文件）、v3/、.harness/、plugins/、plugin/、chatgpt-plugin/、phone-host/ 等，组织相当复杂。",
+          "可视化与管控是重要组成：Mission Control（在 Claude Code 里 /ruflo 打开）可监控 Agent 运行、检查某次 run；创建任务时默认 read + ask，权限分级 read/write/ask，暴露时有安全考虑。ruOS Desktop 是免费的桌面端，通过 MCP 连 ChatGPT 或 Claude。",
+          "截至 2026-12-11，约 8.4 万星、9,904 fork、613 个开放 issue，2025-06-02 创建（很新但涨星极快）、最近推送当天。主语言 TypeScript，MIT。贡献者 ruvnet 一人 8,955 次提交绝对主导，第二名 rudycelekli 仅 320——强人项目特征明显，claude 作为账号也在贡献者列表（说明大量代码由 AI 生成）。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ruvnet/ruflo"],
+          ["形态", "多 Agent 编排元框架（agent harness）+ 插件生态"],
+          ["主语言 / 许可证", "TypeScript / MIT"],
+          ["Stars / Forks", "84,064 / 9,904"],
+          ["开放 issues", "613"],
+          ["创建 / 最近推送", "2025-06-02 / 2026-12-11"],
+          ["前身", "claude-flow（描述中保留 claude-flow 命名痕迹）"],
+          ["核心能力", "多 Agent swarm、自主工作流、自适应记忆、自学习、联邦、向量 RAG"],
+          ["集成", "Claude Code、Codex、Hermes 等编码 Agent + MCP"],
+          ["插件", "48 个插件（+3 外部），ruflo-core/console/mods"],
+          ["可视化", "Mission Control、ruOS Desktop、TUI 控制台"],
+          ["向量/RAG", "HNSW、rvf（agentdb.rvf）、ruvllm 模型路由"],
+          ["安装", "Claude 插件市场 / CLI（curl、npx）/ init 向导 / 全局安装"],
+          ["权限模型", "read/ask 默认，mods 以账号权限运行需审查"],
+          ["创始人", "ruvnet（8,955 次提交，绝对主导）"],
+          ["主页", "https://cognitum.one/ruPro"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "极端强人项目：创始人 ruvnet 一人近 9 千次提交，第二名仅 320。贡献者里出现 claude 账号，说明相当比例代码由 AI 生成——这与项目「AI 编排 AI」的定位一致，但也意味着质量高度依赖创始人。",
+        "items": [
+          { "name": "ruvnet", "role": "8,955 次提交 / 创始人", "note": "绝对核心，项目发起与维护者。", "url": "https://github.com/ruvnet" },
+          { "name": "rudycelekli", "role": "320 次提交", "note": "第二大贡献者。", "url": "https://github.com/rudycelekli" },
+          { "name": "claude", "role": "97 次提交", "note": "AI 账号参与贡献。", "url": "https://github.com/claude" },
+          { "name": "proffesor-for-testing", "role": "96 次提交", "note": "测试相关贡献者。", "url": "https://github.com/proffesor-for-testing" },
+          { "name": "Tong-bit-art", "role": "58 次提交", "note": "贡献者。", "url": "https://github.com/Tong-bit-art" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "多 Agent 集群", "desc": "用 swarm 让多个 Agent 协作完成复杂任务。" },
+          { "title": "仓库审查", "desc": "README 示例：找风险模块、写测试、总结改动。" },
+          { "title": "持久记忆", "desc": "自适应记忆 + 向量 RAG（rvf/HNSW），跨会话保留知识。" },
+          { "title": "Agent 接入", "desc": "一条 MCP 命令接 Claude Code / Codex / Hermes。" },
+          { "title": "可视化管控", "desc": "Mission Control / ruOS Desktop 监控运行、审批操作。" },
+          { "title": "插件生态", "desc": "48 个插件覆盖编排、记忆、智能、安全、路由。" },
+          { "title": "手机连接", "desc": "Phone connector 用 LAN/Tailscale 端到端加密配对手机。" },
+          { "title": "自学习/联邦", "desc": "学习循环 + 联邦能力，持续优化 Agent 行为。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 推荐的最短路径：跑 ruflo init → 在同目录打开 Claude Code → 给一个真实任务 → 用 Mission Control 检查结果。",
+        "items": [
+          {
+            "title": "项目级初始化",
+            "desc": "npx init 把 agents/hooks/memory/MCP server 加进项目。",
+            "code": "npx ruflo@latest init\n# 或交互式向导：npx ruflo@latest init wizard"
+          },
+          {
+            "title": "跑第一个任务",
+            "desc": "在 Claude Code 里给真实任务。",
+            "code": "# 在 Claude Code 中输入：\n# Use a ruflo swarm to review this repo:\n# find the riskiest module, write tests for it,\n# and summarise what you changed."
+          },
+          {
+            "title": "检查结果",
+            "desc": "让 Agent 说出选的模块、写的测试、跑的命令与结果，并看 diff。",
+            "code": "# 打开 Mission Control：/ruflo\n# 对照 action log 与项目 diff、测试结果"
+          },
+          {
+            "title": "接入其他 Agent",
+            "desc": "Codex 等 MCP 客户端指向 ruflo mcp start。",
+            "code": "npx -y ruflo@latest mcp start\n# Claude Code: claude mcp add claude-flow -- npx ruflo@latest mcp start"
+          },
+          {
+            "title": "只装插件 / 独立 TUI",
+            "desc": "不想动项目就走插件市场；不用 Claude Code 就用 TUI。",
+            "code": "/plugin marketplace add ruvnet/ruflo\n/plugin install ruflo-core@ruflo\n# 独立控制台：npx ruflo tui"
+          },
+          {
+            "title": "手机连接（可选）",
+            "desc": "端到端加密，默认只读，配对码即密码。",
+            "code": "ruflo phone setup && ruflo phone daemon start --full\nruflo phone pair --full   # 显示配对二维码\nruflo phone devices / ruflo phone revoke <id>"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型多语言 monorepo：TypeScript 主体 + Rust（Cargo.toml）+ 插件体系，含桌面端、手机 host、向量库与多套 Agent 集成目录，结构相当复杂。",
+        "tree": [
+          "ruflo/",
+          "├── ruflo/ v3/            核心实现与新版代码",
+          "├── crates/ Cargo.toml    Rust 组件",
+          "├── plugins/ plugin/      插件生态（48+）",
+          "├── .harness/             编排核心",
+          "├── .claude-plugin/ .claude/ .agents/  Agent/插件配置",
+          "├── chatgpt-plugin/       ChatGPT 插件",
+          "├── phone-host/           手机连接服务",
+          "├── bin/                  可执行入口",
+          "├── agentdb.rvf *.lock    向量数据库文件",
+          "├── docs/                 文档（含各插件 README）",
+          "├── scripts/ tests/ verification/  脚本与测试",
+          "├── package.json pnpm-lock.yaml tsconfig.json  TS 工程",
+          "├── SKILL.md AGENTS.md CLAUDE.md CONTRIBUTING.md",
+          "└── LICENSE(MIT) SECURITY.md CHANGELOG.md"
+        ],
+        "modules": [
+          ["ruflo/ v3/ .harness/", "编排核心：swarm、工作流、记忆与 Agent 生命周期。"],
+          ["plugins/", "48+ 插件：swarm、rag-memory、intelligence、security-audit、ruvllm 路由等。"],
+          [".claude-plugin/ .claude/ .agents/", "与 Claude Code 深度集成的插件与 hook 配置。"],
+          ["phone-host/ chatgpt-plugin/", "手机连接与 ChatGPT 插件，扩展接入面。"],
+          ["agentdb.rvf", "向量库文件，支撑 RAG 与持久记忆（HNSW/rvf）。"],
+          ["crates/ Cargo.toml", "Rust 组件，承担性能关键路径。"]
+        ],
+        "stack": ["TypeScript", "Rust", "MCP", "Claude Code/Codex", "HNSW/向量 RAG", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头一句定位「An agent meta-harness for Claude Code and Codex」，然后放三个「首次访客真会点」的入口徽章（ruOS Desktop、任务示例、MCP 链接），非常懂用户行为。",
+          "「Run your first task」是全文最好的设计：不讲概念，直接让你在同目录打开 Claude Code、贴一段自然语言任务（用 swarm 审查仓库），然后让你追问 Agent「选了哪个模块、加了什么测试、跑什么命令」，再看 diff 和 Mission Control 的 action log。这是一条可验证的 smoke test，而非空泛宣传。",
+          "「Other ways to install」用折叠块讲两条路径的区别：只装 Claude Code 插件（不碰项目文件，需 2.1.287+）vs 项目级 setup，并给出具体命令与版本要求；还提醒 mods 以账号权限运行、装前审代码。",
+          "MCP Server 段给出 claude mcp add 的精确命令，还覆盖 Grok Build、Google Antigravity（agy）等不同客户端的 init 差异（--grok、--antigravity 各写什么文件），说明它在追新客户端适配。",
+          "Mission Control 段重点讲权限模型：默认 read + ask，级别 read/write/manage/full 配 ask/auto，网络/消费/破坏性操作即使 auto 也要确认；并用「创建暗色模式开关任务」的例子演示如何邀权、查看状态、收回控制权。README 甚至附了录制的 Claude Haiku 会话与复现脚本。",
+          "结尾的「Choose your next capability」用卡片网格列出 Agent teams、Persistent memory、Learning loops、Security controls、Plugin marketplace、Models & routing 六大能力，下面折叠块展开 48 个插件清单。整体是一份「先上手、再管控、后扩展」的渐进式 README。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "多 Agent swarm + 记忆 + RAG，把编码 Agent 升级成团队作战",
+          "上手路径设计得好：init → 给任务 → 验证结果，可操作性强",
+          "原生集成 Claude Code/Codex/Hermes/MCP，接入生态广",
+          "Mission Control 权限分级清晰，默认 read+ask，安全考虑周到",
+          "48 个插件 + ruOS Desktop + 手机连接，生态完整",
+          "MIT 开源，涨星极快，社区关注度高"
+        ],
+        "watch": [
+          "创始人一人近 9 千提交，且大量由 AI 生成，bus factor 与质量稳定性存疑",
+          "项目很新（2025-06 创建）、613 个开放 issue，成熟度有限",
+          "功能面极广（编排/记忆/插件/桌面/手机），学习与排障成本高",
+          " mods 以账号权限运行，README 自己提醒需审代码",
+          "依赖 Claude Code 等工具的版本（2.1.287+），版本变动可能影响可用",
+          "命名沿革（claude-flow → ruflo）可能造成文档与命令混淆"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ruvnet/ruflo"],
+          ["项目主页", "https://cognitum.one/ruPro"],
+          ["官网/插件市场", "https://ruvnet.github.io/ruflo"],
+          ["中文 README", "https://github.com/ruvnet/ruflo/blob/main/README.zh-CN.md"],
+          ["文档", "https://github.com/ruvnet/ruflo/tree/main/docs"],
+          ["SKILL 说明", "https://github.com/ruvnet/ruflo/blob/main/SKILL.md"]
+        ]
+      }
+    ]
+  }
+}

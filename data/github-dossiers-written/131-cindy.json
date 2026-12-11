@@ -1,0 +1,166 @@
+{
+  "makecindy/cindy": {
+    "asOf": "2026-12-11",
+    "verdict": "Cindy 是一个开源、开箱即用的跨平台 AI Agent（「想到，就能做到」），最大的差异化是「所有设备连成一条线」：电脑上开的任务手机接着干、内置远程桌面能操作整台电脑、模型供应商配一次全设备可用。它把 Claude Code、Codex、Pi 装进同一个界面并支持任务中途切换 harness，任务变大时还能让 lead agent 带队在独立 git worktree 里并行干活、跟 PR 跟到合并。TypeScript、Apache-2.0、11,171 星，2026-07 建仓——但 2,094 个开放 issue 说明它仍在高速迭代、问题也不少。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：免费、开源（Apache-2.0）、跑在你电脑和手机上的 AI Agent。README 用三句话讲清卖点——电脑上开始、手机上继续（延续对话、打开任务文件、用内置远程桌面接管整块屏幕）；任务中途从 Claude Code 换到 Codex 或 Pi，下一棒接着上一棒的交接继续；模型配一次，所有设备都能用。",
+          "它的核心概念是「all your devices, one Cindy」：工作电脑、家里台式、笔记本、手机属于同一个你。同一个 session 跨设备续接、不用把文件复制进新对话；另一台电脑上配好的模型供应商（含订阅、API、本地模型）可以共享给其他设备；手机上的远程桌面能打开应用、打字、操作已连接的电脑。你的电脑就是服务器，不用租服务器也不用自建。",
+          "harness 切换是另一个关键设计：支持 Claude Code、Codex、Pi，任务中途能换，session 留在 Cindy，换引擎时是交接/重建上下文而非强行让内部状态一致。用你自己已有的订阅（Claude Code/Codex 计划）、自己的 API key、本地模型，或 Cindy 的模型服务。免费客户端不等于无限模型用量——供应商的额度与计费照旧。",
+          "当一个 agent 不够，她会带队：lead agent 规划、分给在独立 git worktree 里并行构建的 Worker、再交给独立 reviewer；团队里可以混用 Claude Code、Codex、Pi；任务变成 PR 后 Cindy 继续跟——修失败的 CI、回 review 意见、解冲突直到能合并。还有 automations（定时任务）、Slack/Telegram 接入、Skills/plugins/MCP 扩展、自定义 companion（给角色/指令/技能/周期工作）。",
+          "截至 2026-12-11，约 11,171 星、1,498 fork、2,094 个开放 issue，2026-07-22 创建、最近推送 2026-12-11。主语言 TypeScript，Apache-2.0（客户端）。贡献者 dashhuang（6,047）、MagicLizi（4,534）等为主，团队 + 自动化协作。仓库是 pnpm monorepo，只含桌面/移动客户端与共享包，后端服务在独立仓库、不在本 monorepo。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "makecindy/cindy"],
+          ["形态", "开源跨平台 AI Agent（桌面 + 移动客户端）"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0（客户端）"],
+          ["Stars / Forks", "11,171 / 1,498"],
+          ["开放 issues", "2,094"],
+          ["创建 / 最近推送", "2026-07-22 / 2026-12-11"],
+          ["定位", "想到，就能做到——开箱即用、跨设备连续的 AI Agent"],
+          ["平台", "Windows / macOS / Linux / iOS / Android"],
+          ["harness", "Claude Code / Codex / Pi，任务中途可切换"],
+          ["模型来源", "已有订阅 / 自带 API key / 本地模型 / Cindy 模型服务"],
+          ["多设备", "session 跨设备续接 + 模型供应商共享 + 内置远程桌面"],
+          ["团队并行", "lead agent + Workers（独立 git worktree）+ 独立 reviewer + PR 跟进"],
+          ["扩展", "automations、Slack/Telegram、Skills/plugins/MCP、自定义 companion"],
+          ["仓库结构", "pnpm monorepo，仅客户端；后端在独立仓库"],
+          ["官网", "cindy.app"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "由 makecindy 组织主导，多名核心贡献者高强度提交。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "dashhuang", "role": "6,047 次提交 / 核心", "note": "提交量第一的核心贡献者。", "url": "https://github.com/dashhuang" },
+          { "name": "MagicLizi", "role": "4,534 次提交 / 核心", "note": "核心贡献者。", "url": "https://github.com/MagicLizi" },
+          { "name": "zqchris", "role": "3,221 次提交", "note": "核心贡献者。", "url": "https://github.com/zqchris" },
+          { "name": "DavidShenXD", "role": "2,109 次提交", "note": "核心贡献者。", "url": "https://github.com/DavidShenXD" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "电脑开工手机收尾", "desc": "同一 session 跨设备续接、打开任务文件，不必把资料复制进新对话。" },
+          { "title": "手机远程桌面", "desc": "聊天不够用时，直接在手机上打开应用、打字、操作已连接的整台电脑。" },
+          { "title": "中途换 harness", "desc": "同一个任务从 Claude Code 切到 Codex 或 Pi，下一棒接着交接继续。" },
+          { "title": "模型配一次全设备用", "desc": "一台电脑上配的供应商（订阅/API/本地模型）可共享给其他设备。" },
+          { "title": "多 agent 团队", "desc": "lead 带 Workers 在独立 worktree 并行，独立 reviewer 把关，还能跟 PR 到合并。" },
+          { "title": "自动化与接入", "desc": "automations 周期任务、Slack/Telegram 派活、Skills/plugins/MCP 扩展。" },
+          { "title": "自己的 companion", "desc": "自定义角色/指令/技能/周期工作，做成 reviewer、researcher 或专属搭档。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "普通用户下载客户端即可；开发者要按 monorepo 流程搭环境。两种路径分清。",
+        "items": [
+          {
+            "title": "普通用户",
+            "desc": "从 cindy.app/download 下载安装；可用已有订阅、自带 API key、本地模型或 Cindy 模型服务。",
+            "code": "# 下载：cindy.app/download\n# 模型用量仍受供应商额度与计费约束"
+          },
+          {
+            "title": "开发者：准备环境",
+            "desc": "Node.js ≥ 22.13、pnpm 11.x（≥11.25 <12）、Git LFS。",
+            "code": "git clone https://github.com/makecindy/cindy.git\ncd cindy\ngit lfs pull\npnpm install"
+          },
+          {
+            "title": "远程开发",
+            "desc": "用自己的 Cindy 云账号和登录态继续 session；中国版用 cn、全球版用 global，别依赖内部默认值。",
+            "code": "pnpm restart:desktop:remote --region=global\n# cn = 中国版，global = 全球版"
+          },
+          {
+            "title": "了解数据边界",
+            "desc": "项目文件留在各自电脑（非整盘同步）；云 companion 通过 Cindy 服务同步对话/记忆/技能；远程桌面与模型共享各自需要单独授权。",
+            "code": "# 详见 README 的 \"How connections and data work\""
+          },
+          {
+            "title": "贡献",
+            "desc": "PR 提到 main，先读 CONTRIBUTING.en.md；每个 commit 需 DCO 签署（git commit -s），无需 CLA。",
+            "code": "git commit -s -m \"your message\""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是 Cindy 客户端的 pnpm monorepo（不含后端服务），按缓存目录树拆解。",
+        "tree": [
+          "cindy/",
+          "├── apps/                 桌面与移动客户端应用",
+          "├── packages/             共享包",
+          "├── i18n/                 国际化",
+          "├── config/ deploy/       配置与部署",
+          "├── prototypes/ tools/    原型与工具",
+          "├── dependency-patches/   依赖补丁",
+          "├── docs/                 文档",
+          "├── pnpm-workspace.yaml   多包工作区定义",
+          "├── .nvmrc .npmrc         Node 版本与 npm 配置",
+          "├── README.md README.zh-CN.md  英中文案",
+          "├── CONTRIBUTING*.md SECURITY*.md SUPPORT*.md  协作/安全/支持文档",
+          "└── AGENTS.md CLAUDE.md   给 AI Agent 的开发约定"
+        ],
+        "modules": [
+          ["apps/", "桌面与移动客户端。"],
+          ["packages/ i18n/", "共享包与国际化。"],
+          ["config/ deploy/", "服务端点清单与部署配置（默认连官方云服务）。"],
+          ["docs/ + CONTRIBUTING", "贡献流程、验证命令、架构与隐私说明。"]
+        ],
+        "stack": ["TypeScript", "React Native", "Electron", "pnpm", "Git LFS"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是中英双语（English / 简体中文），开头一句话定位 + 下载/官网/共建/帮助四个入口。主体用「All your devices. One Cindy.」「Keep your favorite agents. Get a better way to work.」「Real work, in your actual tools」「Ready from day one. Yours to shape over time」四个大标题撑起叙事，把「跨设备、多 harness、真实工作、可扩展」四个卖点讲完。",
+          "难得的是它有一整段 FAQ 式的边界说明（How connections and data work）：远程访问要保持电脑在线、同账号登录并开权限；模型共享需要允许远程访问该供应商；项目文件留在各自电脑、不是整盘同步；云 companion 同步对话/记忆/技能/共享附件；供应商与服务的计费照旧。把「什么同步、什么不同步、谁计费」讲清楚，是这类跨设备产品的信任基础。",
+          "For developers 段非常实在：明说本仓库只含客户端、后端在独立仓库；列全环境版本（Node ≥22.13、pnpm 11.x、Git LFS）；区分中国版/全球版账号的远程开发命令；解释「Skip Sign-In」跑本地 agent 不等于连本地服务器；还点出客户端默认连官方云服务、外部开发者无需自建。这种把「为什么这么设计」写出来的文档，对贡献者很友好。",
+          "Privacy & telemetry 段罕见地诚实：官方构建含 TapDB 用量分析（启动/回访/设备标识/OS/版本，登录后有区域账号别名与每日模型选择/token 总量），明确排除聊天/prompt/文件/工作目录数据；可在设置里关；并主动披露一个已知的移动端例外（企业 SSO 重登后分析可能在未接受策略时启动，关掉用量统计可避免）。敢把已知例外写进 README，比只写好话可信。",
+          "License 段也做了细分：源码 Apache-2.0，但模型权重、数据集、prompt、商标等另受各自许可约束，第三方组件保留原版权与 SPDX SBOM。整份 README 的目标读者既是使用者也是贡献者，重点是「讲清边界」——数据是、计费是、权限是、许可是什么。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "跨设备连续体验是真差异化：电脑开工手机续、远程桌面操作整台电脑",
+          "多 harness（Claude Code/Codex/Pi）装进一个界面且中途可切换，不被单一供应商绑死",
+          "模型配一次全设备共享，用已有订阅/API/本地模型，成本可控",
+          "多 agent 团队 + worktree 并行 + PR 跟进，适合复杂任务",
+          "客户端 Apache-2.0 开源，可审计、可改",
+          "隐私/遥测边界写得透明，可关闭"
+        ],
+        "watch": [
+          "2,094 个开放 issue——产品很新且快跑，稳定性与成熟度存疑",
+          "免费客户端不等于免费模型，订阅/API 计费照旧",
+          "默认连官方云服务，重度依赖 Cindy 的服务与账号体系",
+          "官方构建含 TapDB 遥测，且有已知移动端例外，隐私敏感者需手动关闭",
+          "只含客户端，后端不开源，想完全自建/审计全链路做不到",
+          "多设备+远程桌面涉及多台机器的权限与数据边界，配置理解成本高"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/makecindy/cindy"],
+          ["官网", "https://cindy.app"],
+          ["下载", "https://cindy.app/download"],
+          ["中文 README", "https://github.com/makecindy/cindy/blob/main/README.zh-CN.md"],
+          ["贡献指南", "https://github.com/makecindy/cindy/blob/main/CONTRIBUTING.en.md"],
+          ["隐私与遥测", "https://github.com/makecindy/cindy/blob/main/docs/privacy.md"]
+        ]
+      }
+    ]
+  }
+}

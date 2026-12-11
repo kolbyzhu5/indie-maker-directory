@@ -1,0 +1,165 @@
+{
+  "zhouxiaoka/autoclip": {
+    "asOf": "2026-12-11",
+    "verdict": "AutoClip 是开源的 OpusClip 替代——本地优先的 AI 视频剪辑桌面工具：一个链接/本地视频/直播回放丢进去，自动找精彩片段、跟踪说话人、烧字幕、生成封面和发布文案，导出适配抖音/小红书/TikTok/Reels/YouTube Shorts/Bilibili 的成片。零订阅、MIT，剪辑与渲染都在你机器上跑，可自带 API key 或用 Ollama/LM Studio + Whisper/SenseVoice 100% 离线。内置 MCP server，Claude Code/Cursor/Codex 能直接从终端剪视频。Python + Tauri/FastAPI/React，23,779 星。v1.6 加了 AI 风格克隆与 36 套模板。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：把任何视频、链接或直播变成可直接发布的短视频——「Turn any video, link, or live stream into ready-to-post clips」。定位是开源的 OpusClip 替代：本地优先的 AI 剪辑，面向播客、访谈、游戏直播，带智能重构图、字幕、封面、标题，内置 MCP 给 AI agent 用，零订阅、无付费墙。",
+          "工作流：丢进一个链接、本地视频或直播回放，AutoClip 找到最佳片段、跟踪说话人、烧入字幕、生成封面，导出适配 TikTok、Shorts、Reels、YouTube、抖音、小红书、Bilibili 的成片。本地优先是设计原则——剪辑和渲染直接在你电脑上跑，没有上传队列、没有月费；可自带 API key，或用 Ollama / LM Studio + Whisper / SenseVoice 完全离线。",
+          "v1.6 新特性是 AI 风格克隆与品牌变量工作室：36 套模板、实时可调品牌色/缩放/3D 深度、一键「Clone Style」与 .zip 导入——丢一个参考片段，预览到自己的素材上，保存并分享成 .zip。应用内还包括 OBS Studio WebSocket 设置、Twitch 导入与本地录制选择，成片带来源署名、9:16 裁切、字幕和一键 下载/发布/重做。",
+          "示例库覆盖面广：Bill Gates 访谈、Tony Robbins 播客、AI 专家辩论、Garfield × Poehler 播客（竖屏）；佟丽娅×鲁豫、Sam Altman（16:9 横屏 Bilibili）；还有 Adam Neumann、Jensen Huang、Andrej Karpathy、MrBeast、Willem Dafoe、罗永浩、史泰龙等 16+ 案例。项目声明素材版权归原作者。",
+          "三种用法：① 桌面 app——下载安装包（Apple Silicon 用 aarch64.dmg、Windows 用 x64-setup.exe），内置便携 Python 与 FFmpeg，设置里选云供应商或起 Ollama/LM Studio，测试连接保存，或点「试用内置示例」免 key；贴链接/拖文件/切到直播回放接 OBS 或导入录制，选平台点 Generate。② CLI + MCP——claude mcp add autoclip -- uvx autoclip-mcp 让编码 agent 从终端剪视频，也支持 Codex/Claude Code 插件市场。③ Docker/Web——docker compose 起服务，web UI 在 localhost:3000、API 文档在 :8000/docs。",
+          "FAQ 讲清隐私与成本：免费、MIT；云分析/转写/AI 封面用你自己的 key 按供应商费率（本地封面布局默认免费），Ollama/LM Studio 免云 key，直接发布用你自己的 B 站或 Upload-Post 账号。剪辑渲染在本地；云分析只发转写文本、视觉模型只收采样帧、云 ASR 上传音频；本地 LLM + Whisper/SenseVoice 全程离线。最适合播客、访谈、演讲、课程、游戏直播回放；YouTube 长视频需 ≥180s，短视频用 Shorts/TikTok/B 站。",
+          "截至 2026-12-11，约 23,779 星、3,055 fork、36 个开放 issue，2025-07-08 创建、最近推送 2026-12-11。主语言 Python，MIT 许可，作者 zhouxiaoka（1,581 次提交）单人主导（cursoragent 290、codex 13 为 AI 辅助提交）。技术栈 FastAPI、React、Tauri、FFmpeg、yt-dlp、Whisper、FunASR，官网 autoclip.tv，README 有 20 种语言。项目由作者一人维护，明确说明只提供异步回复、无实时或 1v1 配置支持。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "zhouxiaoka/autoclip"],
+          ["形态", "本地优先 AI 视频剪辑桌面工具 + MCP server"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "23,779 / 3,055"],
+          ["开放 issues", "36"],
+          ["创建 / 最近推送", "2025-07-08 / 2026-12-11"],
+          ["定位", "开源 OpusClip 替代：链接/视频/直播 → 可发布短视频"],
+          ["核心能力", "找精彩片段、说话人跟踪、烧字幕、封面、标题、9:16 重构图"],
+          ["目标平台", "TikTok、Shorts、Reels、YouTube、抖音、小红书、Bilibili"],
+          ["隐私", "剪辑渲染本地；可 Ollama/LM Studio + Whisper/SenseVoice 全离线"],
+          ["v1.6", "AI 风格克隆 + 品牌变量工作室，36 模板，.zip 导入导出"],
+          ["三种用法", "桌面 app / CLI+MCP / Docker+Web"],
+          ["MCP", "uvx autoclip-mcp；Codex/Claude Code 插件市场"],
+          ["技术栈", "FastAPI、React、Tauri、FFmpeg、yt-dlp、Whisper、FunASR"],
+          ["维护", "作者单人维护，异步回复；官网 autoclip.tv；20 语言 README"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 zhouxiaoka 单人主导；cursoragent、codex 为 AI 辅助提交。贡献者数据依据缓存。",
+        "items": [
+          { "name": "zhouxiaoka", "role": "1,581 次提交 / 作者", "note": "作者与唯一主要维护者。", "url": "https://github.com/zhouxiaoka" },
+          { "name": "cursoragent", "role": "290 次提交", "note": "AI 辅助提交。", "url": "https://github.com/zhouxiaoka/autoclip" },
+          { "name": "codex", "role": "13 次提交", "note": "AI 辅助提交。", "url": "https://github.com/zhouxiaoka/autoclip" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "长视频自动切片", "desc": "播客/访谈/课程/直播回放丢进去，自动找最佳片段。" },
+          { "title": "智能重构图", "desc": "说话人跟踪 + 9:16 竖屏裁切，适配短视频平台。" },
+          { "title": "字幕封面文案", "desc": "烧字幕、生成封面与发布标题文案。" },
+          { "title": "一键多平台导出", "desc": "抖音/小红书/TikTok/Reels/Shorts/B站 成片直接下载或发布。" },
+          { "title": "AI 风格克隆", "desc": "参考片段克隆风格，36 模板 + 品牌色/缩放/3D 实时可调，.zip 分享。" },
+          { "title": "本地与离线", "desc": "剪辑渲染本地跑，可 Ollama/LM Studio + Whisper/SenseVoice 全离线。" },
+          { "title": "MCP 剪辑", "desc": "Claude Code/Cursor/Codex 从终端直接剪视频。" },
+          { "title": "直播回放", "desc": "接 OBS WebSocket、导入 Twitch 录制或本地回放。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "桌面 app 最省事；开发者与 agent 走 CLI/MCP，自托管走 Docker。",
+        "items": [
+          {
+            "title": "桌面 app",
+            "desc": "下载安装包（内置 Python/FFmpeg），设置里选云供应商或起本地模型，或点试用内置示例。",
+            "code": "# Apple Silicon: aarch64.dmg；Windows: x64-setup.exe\n# Settings → 选 provider 或 Ollama/LM Studio → 测试连接 → 保存\n# 或点 Try the built-in example（免 API key）"
+          },
+          {
+            "title": "生成切片",
+            "desc": "贴链接/拖文件/切直播回放，选平台点 Generate。",
+            "code": "# 贴视频链接 或 拖本地文件 或 Live Replay 接 OBS/Twitch\n# 选平台 → Generate → 下载/发布/重做"
+          },
+          {
+            "title": "CLI / MCP",
+            "desc": "给编码 agent 加 MCP，或直接跑 produce 命令。",
+            "code": "claude mcp add autoclip -- uvx autoclip-mcp\nuvx autoclip-mcp\nautoclip produce talk.mp4 --srt talk.srt --platform tiktok --portrait-style podcast --json\nautoclip outputs PROJECT_ID --export-kits"
+          },
+          {
+            "title": "插件市场安装",
+            "desc": "Codex / Claude Code 通过 marketplace 装插件。",
+            "code": "codex plugin marketplace add zhouxiaoka/autoclip\ncodex plugin add autoclip@autoclip\n# Claude Code: /plugin marketplace add zhouxiaoka/autoclip → 安装 autoclip 插件"
+          },
+          {
+            "title": "Docker / Web",
+            "desc": "compose 起服务，web UI 与 API 文档分端口。",
+            "code": "git clone https://github.com/zhouxiaoka/autoclip.git && cd autoclip\ncp env.example .env && mkdir -p data logs uploads\ndocker compose up -d --build\n# Web: http://localhost:3000 ; API docs: http://localhost:8000/docs"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：Python 后端 + React/Tauri 前端 + MCP 与技能包。",
+        "tree": [
+          "autoclip/",
+          "├── backend/ server.json services/   后端服务与 MCP 配置",
+          "├── frontend/                    React 前端",
+          "├── src-tauri/                   Tauri 桌面壳",
+          "├── mcpb/ skills/ prompt/        MCP bundle、技能与提示词",
+          "├── templates-catalog/           模板库",
+          "├── docker/ docker-compose.yml Dockerfile  容器部署",
+          "├── .claude-plugin/ .codex-plugin/ .cursor/ .mcp.json  各 agent 集成",
+          "├── docs/ tests/ scripts/        文档、测试、脚本",
+          "├── pyproject.toml requirements.txt setup.py  Python 打包",
+          "└── CODE_SIGNING*.md SECURITY.md CONTRIBUTING.md  签名/安全/贡献"
+        ],
+        "modules": [
+          ["backend/ + services/", "FastAPI 后端：切片、字幕、封面、发布流程。"],
+          ["frontend/ + src-tauri/", "React UI 与 Tauri 桌面壳。"],
+          ["skills/ + mcpb/", "autoclip / template-cloner 技能与 MCP bundle。"],
+          ["templates-catalog/", "36 套风格模板与品牌变量。"]
+        ],
+        "stack": ["Python", "FastAPI", "React", "Tauri", "FFmpeg", "yt-dlp", "Whisper / FunASR", "MCP"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头一句 headline（把任何视频/链接/直播变成可发布切片）+ 一句定位（开源 OpusClip 替代、本地优先、零订阅）和一行 20 语言切换，再用一段强调「免费、MIT、零订阅、一切在你机器上切片渲染」。",
+          "Overview 段把工作流与目标平台一次讲清，并重申本地优先、自带 key 或全离线。What's New in v1.6 用 HTML 表格展示 AI 风格克隆与品牌工作室的卖点（36 模板、品牌色/缩放/3D、.zip 导入导出），并以折叠块放应用内截图说明。",
+          "Examples 用大量案例表格（竖屏访谈/播客、横屏原比例）展示效果，语言标签标注烧录字幕语种，并声明「素材版权归原作者」。Quick Start 分桌面 app、CLI+MCP、Docker/Web 三块，每块给具体命令（uvx autoclip-mcp、autoclip produce、docker compose），并详解 Codex/Claude Code 插件市场的安装与 startupTimeoutSec=120 的坑。",
+          "Benchmarks 段声明测试环境（Apple Silicon Mac、qwen-plus 估算 LLM 成本、不含云 ASR 与 AI 出图），把成本口径讲明。Sponsor 与基础设施段列出多家视频/API/路由赞助商——阅读时需与产品本身区分。",
+          "FAQ 用折叠块回答四个高频问题：是否免费/要不要 key、视频会不会上传云端、什么视频效果最好、为什么没生成切片（列出字幕/模型/FFmpeg/磁盘/平台时长等排查项与 Known Issues #96）。Contribute 段说明 PR/翻译/案例都欢迎，并坦白「单人维护、异步回复、无实时 1v1 支持」。",
+          "来源边界：素材中赞助商与案例是 HTML 表格、部分截图链接无法读取，本文按可读文本转写；Benchmarks 的具体数值、MCP 安装指南的多语言细节未逐一验证，以官方 README 与文档为准。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "本地优先 + 零订阅 + MIT，剪辑渲染在自己机器上，成本与隐私可控",
+          "覆盖切片、重构图、字幕、封面、文案、多平台发布，闭环完整",
+          "可 Ollama/LM Studio + Whisper/SenseVoice 全离线，无 key 也能用",
+          "内置 MCP，编码 agent 能从终端直接剪视频，玩法独特",
+          "v1.6 风格克隆 + 36 模板，适合批量做矩阵内容",
+          "23,779 星、当天推送、20 语言文档"
+        ],
+        "watch": [
+          "作者单人维护，只提供异步回复，无实时/1v1 支持，问题响应可能慢",
+          "云分析/转写/AI 封面仍需自带 API key，完全零成本只用本地模型路径",
+          "依赖 FFmpeg/模型，首次配置与硬件要求较高",
+          "视频素材版权归原作者，切片发布要注意授权",
+          "Benchmarks 成本为估算且不含云 ASR/出图，实际账单可能更高",
+          "README 含较多赞助推广内容，需与产品能力区分"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/zhouxiaoka/autoclip"],
+          ["官网", "https://autoclip.tv"],
+          ["README（简体中文）", "https://github.com/zhouxiaoka/autoclip/blob/main/docs/i18n/README-ZH.md"],
+          ["MCP 安装指南", "https://github.com/zhouxiaoka/autoclip/tree/main/docs"]
+        ]
+      }
+    ]
+  }
+}

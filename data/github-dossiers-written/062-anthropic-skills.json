@@ -1,0 +1,154 @@
+{
+  "anthropics/skills": {
+    "asOf": "2026-12-11",
+    "verdict": "Anthropic 官方的 Agent Skills 公开仓库——20.7 万星，是全站星数最高的仓库之一。Skills 就是「指令、脚本、资源的文件夹」，Claude 在需要时动态加载，用来在专门任务上提升表现。这个仓库既是 Agent Skills 规范（spec/）的所在地，也是示例技能集，还藏着驱动 Claude 文档能力的 docx/pdf/pptx/xlsx 四个生产级技能（Apache-2.0 开源）。注意免责声明：这些技能仅供演示与教育，Claude 里的实际行为可能与示例不同，关键任务务必自己测。作者是 Anthropic 官方。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Agent Skills 的官方公开仓库——20.7 万星、2.4 万 fork，是理解和使用 Claude 技能体系的第一入口。",
+          "README 先定义什么是 skill：Skills 是指令、脚本和资源的文件夹，Claude 动态加载它们以在专门任务上提升表现。它教 Claude 用可重复的方式完成特定任务——无论是按你公司的品牌规范创建文档、按组织的特定工作流分析数据，还是自动化个人任务。",
+          "仓库内容分三块：./skills 是示例技能（创意与设计、开发与技术的、企业与沟通、文档技能四大类）；./spec 是 Agent Skills 规范；./template 是技能模板。每个技能自包含在自己的文件夹里，有一个 SKILL.md 装着指令和元数据，Claude 据此使用。",
+          "特别有价值的是：仓库里许多技能是 Apache 2.0 开源的，而且包含了驱动 Claude 文档能力的底层技能——skills/docx、skills/pdf、skills/pptx、skills/xlsx。这些也是 Apache 2.0，Anthropic 特意分享出来，作为「在生产 AI 应用里真实使用的复杂技能」的参考。想学怎么写高质量 skill，这四个是最好范本。",
+          "免责声明要认真看：这些技能仅供演示与教育目的；虽然某些能力可能在 Claude 里可用，但你从 Claude 得到的实现和行为可能与这里展示的不同；这些技能是用来说明模式与可能性的，关键任务前务必在你自己的环境里彻底测试。",
+          "三端都能用：Claude Code 里把仓库注册成插件市场（/plugin marketplace add anthropics/skills），然后装 document-skills 或 example-skills（也可直接 /plugin install document-skills@anthropic-agent-skills）；Claude.ai 里这些示例技能对付费用户已全部可用；Claude API 里可以用 Anthropic 预构建技能并上传自定义技能。",
+          "创建技能很简单——一个文件夹 + 一个带 YAML frontmatter 的 SKILL.md，frontmatter 只要两个字段：name（唯一标识，小写、连字符）和 description（它做什么、什么时候用的完整描述），下面是 Claude 遵循的指令、示例和准则。仓库的 template-skill 可作起点。贡献者不多（rlancemartin 19、klazuka 13、cj-ant 7 等），说明这是规范/参考性质的仓库，不是大工程。无开源许可证标注（no-license，但多数技能单独标 Apache-2.0）。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "anthropics/skills（仓库无许可证；多数技能 Apache-2.0）"],
+          ["形态", "Agent Skills 规范 + 示例技能 + 文档技能 + 模板"],
+          ["主语言 / 协议", "Python / 技能多为 Apache-2.0"],
+          ["Stars / Forks", "206,878 / 24,226"],
+          ["开放 issues", "1,628"],
+          ["创建 / 最近推送", "2025-09-22 / 2026-12-04"],
+          ["组织", "Anthropic"],
+          ["三大目录", "./skills 示例 · ./spec 规范 · ./template 模板"],
+          ["技能分类", "创意设计 · 开发技术 · 企业沟通 · 文档技能"],
+          ["生产级技能", "docx / pdf / pptx / xlsx（驱动 Claude 文档能力，Apache-2.0）"],
+          ["三端使用", "Claude Code 插件 · Claude.ai 付费 · Claude API"],
+          ["SKILL.md", "frontmatter 仅需 name + description"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Anthropic 官方维护，是 Agent Skills 标准的定义者。提交者数量不多，以 Anthropic 员工（带 -ant 后缀）和技术布道者为主，属于规范/参考库而非社区大工程。",
+        "items": [
+          { "name": "anthropics", "role": "官方组织", "note": "Anthropic 公司，Agent Skills 规范制定方。", "url": "https://github.com/anthropics" },
+          { "name": "rlancemartin", "role": "19 次提交", "note": "主要贡献者（Anthropic 开发者关系）。", "url": "https://github.com/rlancemartin" },
+          { "name": "klazuka", "role": "13 次提交", "note": "", "url": "https://github.com/klazuka" },
+          { "name": "cj-ant", "role": "7 次提交", "note": "Anthropic 员工。", "url": "https://github.com/cj-ant" },
+          { "name": "maheshmurag", "role": "3 次提交", "note": "", "url": "https://github.com/maheshmurag" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "学 Agent Skills 规范", "desc": "spec/ 目录是权威规范，想知道 skill 怎么写、怎么加载，从这里开始。" },
+          { "title": "生产级文档技能", "desc": "docx/pdf/pptx/xlsx 四个开源技能，是 Claude 文档能力的底层实现，复杂技能范本。" },
+          { "title": "示例技能库", "desc": "创意设计、开发技术、企业沟通四大类示例，用来获取灵感和理解不同模式。" },
+          { "title": "一键装到 Claude Code", "desc": "注册市场后装 document-skills 或 example-skills，提及即可用。" },
+          { "title": "Claude.ai / API 可用", "desc": "付费用户示例技能全可用；API 里可用预构建技能并上传自定义技能。" },
+          { "title": "模板起步", "desc": "template-skill 给最小骨架：SKILL.md + name/description frontmatter。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Claude Code 用户走插件市场；想学写技能读 spec 和 template；想看复杂范本读 docx/pdf/pptx/xlsx。",
+        "items": [
+          {
+            "title": "Claude Code 注册市场", "desc": "把仓库注册为插件市场，再装技能集。",
+            "code": "/plugin marketplace add anthropics/skills\n# Browse and install plugins → anthropic-agent-skills\n# → document-skills 或 example-skills → Install now\n# 或直接：\n/plugin install document-skills@anthropic-agent-skills\n/plugin install example-skills@anthropic-agent-skills"
+          },
+          {
+            "title": "用起来", "desc": "装完提及时 Claude 自动用，例：用 PDF 技能提取表单字段。",
+            "code": "# Use the PDF skill to extract the form fields from path/to/some-file.pdf"
+          },
+          {
+            "title": "创建自己的技能", "desc": "一个文件夹 + SKILL.md（YAML frontmatter + 指令），用 template-skill 起步。",
+            "code": "---\nname: my-skill-name\ndescription: 这个技能做什么、什么时候用\n---\n# My Skill Name\n[Claude 激活时遵循的指令]"
+          },
+          {
+            "title": "学规范与范本", "desc": "读 ./spec 了解规范，读 skills/docx、skills/pdf 等看生产级技能结构。",
+            "code": "# spec/ Agent Skills 规范\n# skills/docx, pdf, pptx, xlsx 生产级范本"
+          },
+          {
+            "title": "Claude.ai / API", "desc": "付费计划示例技能已可用；API 里用 Skills API 上传自定义技能。",
+            "code": "# 详见 Using skills in Claude 与 Skills API Quickstart"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "结构清晰：规范、模板、示例技能、 Claude 插件清单、第三方声明。每个技能一个文件夹，SKILL.md 是核心。",
+        "tree": [
+          "skills/",
+          "├── spec/                Agent Skills 规范",
+          "├── template/            技能模板（template-skill）",
+          "├── skills/              示例技能集",
+          "│   ├── docx/ / pdf/ / pptx/ / xlsx/  生产级文档技能（Apache-2.0）",
+          "│   ├── 创意与设计类",
+          "│   ├── 开发与技术类",
+          "│   └── 企业与沟通类",
+          "├── .claude-plugin/       插件市场清单（document-skills / example-skills）",
+          "├── THIRD_PARTY_NOTICES.md / README.md / .gitignore"
+        ],
+        "modules": [
+          ["spec/", "Agent Skills 的权威规范，定义 skill 如何被发现和加载。"],
+          ["template/", "最小技能骨架，name + description frontmatter + 指令正文。"],
+          ["skills/docx|pdf|pptx|xlsx/", "生产级文档技能，驱动 Claude 文档能力，最值得研究的复杂范本。"],
+          [".claude-plugin/", "把技能集打包成 document-skills / example-skills 两个可安装插件。"]
+        ],
+        "stack": ["Python", "Markdown", "SKILL.md", "Agent Skills 规范", "Apache-2.0（多数技能）", "Claude 插件"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇定义 skill（动态加载的指令/脚本/资源文件夹，教 Claude 可重复地完成专门任务），并链到四篇官方文档（什么是 skills、在 Claude 里用、创建自定义技能、用 Agent Skills 武装 agent）。",
+          "About This Repository 讲清三块内容：示例技能（从创意到技术到企业工作流）、每个技能自包含（SKILL.md）、以及最重要的——开源了驱动 Claude 文档能力的 docx/pdf/pptx/xlsx 四个生产级技能，作为复杂技能的参考。这段是全篇最有价值的信息。",
+          "Disclaimer 很坦诚：仅供演示教育，Claude 里的实际行为可能与示例不同，关键任务务必自测。这种免责在官方仓库里出现，说明他们清楚示例与生产行为有差距。",
+          "Try in Claude Code/Claude.ai/API 三段给三端用法；Creating a Basic Skill 给最小 SKILL.md 骨架和 frontmatter 两字段说明；Examples、Guidelines、Partner Skills 收尾。整份 README 是「定义 + 仓库导览 + 免责 + 三端上手 + 创建入门」的规范型文档，是进入 Agent Skills 世界的官方地图。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Agent Skills 规范的官方权威来源，20.7 万星，生态事实标准",
+          "开源了 docx/pdf/pptx/xlsx 生产级技能，是学复杂技能的最佳范本",
+          "示例技能覆盖创意/技术/企业多场景，灵感与模式齐全",
+          "三端可用（Claude Code/Claude.ai/API），SKILL.md 门槛极低",
+          "多数技能 Apache-2.0，可自由参考与复用"
+        ],
+        "watch": [
+          "官方免责：仅供演示教育，实际行为可能与示例不同，关键任务需自测",
+          "仓库本身无统一许可证（no-license），要注意各技能单独的授权标注",
+          "示例技能偏演示，生产级可用性参差，docx/pdf 等才是打磨过的",
+          "issues 1628 不少，使用面广同时问题也多",
+          "技能效果依赖 Claude 的加载机制，换了模型/平台行为可能不同"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/anthropics/skills"],
+          ["README", "https://github.com/anthropics/skills/blob/main/README.md"],
+          ["Agent Skills 规范", "https://github.com/anthropics/skills/tree/main/spec"],
+          ["文档技能（docx/pdf/pptx/xlsx）", "https://github.com/anthropics/skills/tree/main/skills"],
+          ["技能模板", "https://github.com/anthropics/skills/tree/main/template"],
+          ["贡献者", "https://github.com/anthropics/skills/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

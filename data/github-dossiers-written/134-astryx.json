@@ -1,0 +1,164 @@
+{
+  "meta/astryx": {
+    "asOf": "2026-12-11",
+    "verdict": "Astryx 是 Meta 开源的设计系统——在 Meta 内部长了 8 年，是公司内部使用最广、规模最大的设计系统，支撑 13,000+ 应用。它 ships 150+ 无障碍组件、品牌级主题、暗色模式、成品模板和一个 CLI，且「people and agents 用同一套工具」是它的一等设计目标：CLI init 会把 Astryx 指南写进 AGENTS.md/CLAUDE.md，让 AI 和人按同一份参考写 UI。TypeScript、MIT、35,943 星，2026-01 开源、目前 Beta，基于 React 19+ 和 StyleX——把 Meta 级设计系统开放出来，并原生面向 agent 协作。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：完全可定制、为「人和 agent 一起工作」而建的开源设计系统。README 定义——在 Meta 内部成长了 8 年，成为公司里使用最广、规模最大的设计系统，支撑 13,000+ 应用，由每天依赖它的工程师、设计师、产品团队共同塑造。现在 Beta，基于 React 19+ 和 StyleX。",
+          "它交付的是一整套：150+ 无障碍组件、品牌级主题、暗色模式、可直接上线的模板、以及一个 CLI，作为一个连贯系统。用法是导入预编译 CSS + 用带类型的 React 组件——不需要 build plugin、不需要再 adopt 一套 styling library。关键承诺是「人和 AI 助手用同一套工具构建」。",
+          "四个设计原则贯穿始终。① Open internals：组件在任意层级可组合，不锁在封闭的顶层 API 后，底层 building blocks 直接导出，需要更深时 swizzle 把组件完整源码弹射（eject）到你的项目里自己拥有。② No styling lock-in：Astryx 用 StyleX 写样式但对消费者透明，你可以用 className 配合 Tailwind、CSS modules 或原生 CSS 覆盖，用什么都行。③ Customize without wrapping：主题就是一组 CSS 自定义属性覆盖，设计师不用 fork 或包一层就能做出自己的品牌。④ One system for humans and AI：API、约定、文档、CLI 一起设计，人和 AI 按同一种方式构建——「每一次让 Astryx 更适合 AI 的改动，也让它更适合人」。",
+          "上手路径清楚：React 19+（react/react-dom 是 peer 依赖），装 @astryxdesign/core、一个主题、@stylexjs/stylex，再装 CLI；跑一次 `npx @astryxdesign/cli init`，它不问问题、打印起步步骤，并把 Astryx 指南写进 AGENTS.md/CLAUDE.md，让你和 agent 不再靠猜。最简单配置就是几条 CSS import + 一个 theme provider，无 PostCSS/Babel 配置（Next.js/Tailwind/Vite/CDN 各有指南）。CLI 还能全局安装，让任意目录、每个 coding agent 都认识 Astryx。",
+          "截至 2026-12-11，约 35,943 星、2,810 fork、934 个开放 issue，2026-01-09 创建、最近推送 2026-12-11。主语言 TypeScript，MIT。贡献者 cixzhang（4,418）、josephfarina（1,316）、vjeux（953）领先——Meta 内部团队驱动。仓库是 pnpm monorepo，含 apps/docsite、packages、plugins、internal 等，配置了大量 Playwright/Vitest 测试。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "meta/astryx"],
+          ["形态", "开源设计系统（组件库 + 主题 + 模板 + CLI）"],
+          ["主语言 / 许可证", "TypeScript / MIT"],
+          ["Stars / Forks", "35,943 / 2,810"],
+          ["开放 issues", "934"],
+          ["创建 / 最近推送", "2026-01-09 / 2026-12-11"],
+          ["状态", "Beta"],
+          ["定位", "Meta 内部 8 年、支撑 13,000+ 应用的设计系统开源版"],
+          ["基础", "React 19+ / StyleX"],
+          ["组件", "150+ 无障碍组件、品牌主题、暗色模式、成品模板"],
+          ["核心理念", "开放内部结构 / 无样式锁定 / 免包装定制 / 人与 agent 同一套工具"],
+          ["定制方式", "CSS 自定义属性覆盖主题；swizzle 弹射组件源码；className 兼容任意样式方案"],
+          ["CLI", "@astryxdesign/cli init 写指南进 AGENTS.md/CLAUDE.md；支持项目/全局安装"],
+          ["测试", "Playwright（交互/性能）+ Vitest"],
+          ["官网", "astryx.atmeta.com"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "Meta 官方团队主导（组织账号 meta），核心贡献者均为内部工程师。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "cixzhang", "role": "4,418 次提交 / 核心", "note": "提交量第一的核心贡献者。", "url": "https://github.com/cixzhang" },
+          { "name": "josephfarina", "role": "1,316 次提交", "note": "核心贡献者。", "url": "https://github.com/josephfarina" },
+          { "name": "vjeux", "role": "953 次提交", "note": "核心贡献者（知名前端工程师）。", "url": "https://github.com/vjeux" },
+          { "name": "rubyycheung", "role": "336 次提交", "note": "贡献者。", "url": "https://github.com/rubyycheung" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "开箱搭 UI", "desc": "150+ 无障碍组件 + 主题 + 模板，导入预编译 CSS 就能用，无需 build plugin。" },
+          { "title": "品牌化定制", "desc": "主题=一组 CSS 变量覆盖，不 fork 不包装就能做出自己的品牌样式。" },
+          { "title": "无样式锁定", "desc": "内部用 StyleX，但消费者可用 Tailwind/CSS modules/原生 CSS 通过 className 覆盖。" },
+          { "title": "弹射组件源码", "desc": "swizzle 把组件完整源码 ejection 到项目里自己掌控，不被封闭 API 卡住。" },
+          { "title": "人和 agent 同工具", "desc": "CLI init 把 Astryx 指南写进 AGENTS.md/CLAUDE.md，AI 和人按同一参考写 UI。" },
+          { "title": "完整模式库", "desc": "Foundations/Components/Patterns 三层，含表格页、详情页、表单向导、导航等实战模式。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "React 19+ 起，装 core + 主题 + StyleX + CLI，跑一次 init，然后写 UI。CLI 可全局装让所有 agent 认识。",
+        "items": [
+          {
+            "title": "装依赖",
+            "desc": "react/react-dom 是 peer 依赖（需 19+），装 core、一个主题、StyleX，CLI 作为 dev 依赖。",
+            "code": "npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex\nnpm install -D @astryxdesign/cli"
+          },
+          {
+            "title": "跑一次 init",
+            "desc": "init 不问问题、打印起步步骤，并把 Astryx 指南写进 AGENTS.md/CLAUDE.md，供你和 agent 共用。",
+            "code": "npx @astryxdesign/cli init\n# 或 pnpm exec astryx init / yarn astryx init"
+          },
+          {
+            "title": "(可选) 全局装 CLI",
+            "desc": "全局安装后 astryx 在任意目录可用、每个 coding agent 都认识；项目里仍跑项目自己的版本。",
+            "code": "# 详见 astryx docs global / global-or-both（推荐 both）"
+          },
+          {
+            "title": "固定 CLI 脚本",
+            "desc": "在 package.json 加 script，避免 AI 或新人直接调 CLI 时的路径错误。",
+            "code": "\"scripts\": { \"astryx\": \"node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs\" }\n# 用 npm run astryx -- component --list"
+          },
+          {
+            "title": "写 UI",
+            "desc": "几条 CSS import + 一个 theme provider 即可，无需 PostCSS/Babel；Next.js/Tailwind/Vite/CDN 各有指南。",
+            "code": "# 见 @astryxdesign/core README 完整指南"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "pnpm monorepo：apps/ 是文档站等应用，packages/ 是各 npm 包，plugins/ internal/ 是插件与内部工具。按缓存目录树拆解。",
+        "tree": [
+          "astryx/",
+          "├── apps/                  应用（含 docsite 文档站）",
+          "├── packages/             组件/主题/CLI 等 npm 包",
+          "├── internal/             内部工具",
+          "├── plugins/              插件",
+          "├── docs/                 文档",
+          "├── packages 之外: core/theme/cli 由 packages 承载",
+          "├── playwright*.config.ts  交互/性能测试配置",
+          "├── vitest.config.ts       单元测试配置",
+          "├── pnpm-workspace.yaml    monorepo 工作区",
+          "├── .agents/ .claude/ .claude-plugin/  各 agent 集成",
+          "├── IME_GUARD_DESIGN.md    输入法相关设计说明",
+          "└── AGENTS.md CLAUDE.md CONTRIBUTING.md"
+        ],
+        "modules": [
+          ["packages/", "@astryxdesign/core、theme、cli 等发布的包。"],
+          ["apps/", "文档站等应用（含主题展示测试）。"],
+          ["plugins/ internal/", "插件与内部工具。"],
+          ["playwright*.ts vitest*.config.ts", "交互、性能与单元测试配置。"],
+          [".agents/ .claude/ AGENTS.md", "让 agent 按同一规范构建 UI 的集成与约定。"]
+        ],
+        "stack": ["TypeScript", "React 19", "StyleX", "pnpm", "Playwright", "Vitest"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 顶部有一条 SYNC CONTRACT 注释（架构变更需同步文档），开头的 Overview 用「grew inside Meta over the last eight years」「13,000+ apps」这类数字，先立住「久经考验、规模巨大」的可信度，再讲它 ships 什么（150+ 组件、主题、暗色、模板、CLI）。",
+          "Overview 之后是四条带加粗小标题的承诺（Open internals / No styling lock-in / Customize without wrapping / Built for people and agents），每条都直击一类设计系统的常见痛点：封闭 API、样式绑定、定制要 fork、人和 AI 用不同工具。这是把「设计原则」当卖点写的教科书式结构。",
+          "Getting Started 很务实：先声明 React 19+ 的 peer 依赖前提，再给 npm/pnpm/yarn 三种安装命令，然后重点讲 CLI init 的价值——不问问题、把指南写进 AGENTS.md/CLAUDE.md、让 agent 不靠猜。它还区分「项目安装 / 全局安装 / 两者」，并给出 package.json 固定 CLI 脚本的写法，专门解决「AI 或新人直接调 CLI 报路径错」。",
+          "Principles 段用四句口号把承诺钉住：Guidance over enforcement（给能力而非护栏）、Strong documented conventions（强且一致的约定，人和 AI 都能预测陌生组件行为）、One system for humans and AI、Earned by measurement（约定靠测试验证而非断言，松散持有、被反例推翻就改）。Architecture 段分 Foundations / Components / Patterns 三层，Patterns 列出表格页、详情页布局、表单向导、导航、数据录入等「久经沙场」的设计方案。",
+          "Contributing 段保留 Meta 级的严谨：贡献前读 CONTRIBUTING 与各 rubric（API/Design 约定、组件生命周期、Blog Review Rubric），本地用 .nvmrc 的 Node 与 pnpm 11，甚至给出 Theme Showcase DOM 测试的具体命令。整份 README 的潜台词是：这是一个从大厂生产环境淬炼出来、现在认真做开源治理的系统，且把「agent 友好」写进了骨头里。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Meta 内部 8 年、13,000+ 应用验证，组件与模式经过大规模实战",
+          "150+ 无障碍组件 + 主题 + 模板 + CLI，开箱完整",
+          "人不被样式锁定：内部 StyleX、外部任意 className 覆盖",
+          "主题即 CSS 变量覆盖 + swizzle 弹射源码，定制自由度极高",
+          "原生 agent 友好：CLI 把指南写进 AGENTS.md/CLAUDE.md，人与 AI 用同一套",
+          "强约定 + 完整文档 + 测试验证，MIT 开源"
+        ],
+        "watch": [
+          "目前 Beta，934 个开放 issue，API 与组件仍在演进",
+          "强绑定 React 19+，老项目升级成本高",
+          "内部用 StyleX，虽对消费者透明，深度定制仍需理解其体系",
+          "Meta 级设计系统体量大，全套采用有学习曲线",
+          "开放内部结构/swizzle 虽灵活，弹射后需自己承担维护",
+          "从内部系统开源，治理与路线图节奏以 Meta 为主"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/meta/astryx"],
+          ["官网 / 文档", "https://astryx.atmeta.com"],
+          ["贡献指南", "https://github.com/meta/astryx/blob/main/CONTRIBUTING.md"],
+          ["行为准则", "https://github.com/meta/astryx/blob/main/CODE_OF_CONDUCT.md"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "android/skills": {
+    "asOf": "2026-12-11",
+    "verdict": "Google 官方出的 Android 开发 agent skills 仓库——一组 AI 优化、模块化的指令与资源（SKILL.md），帮 agent 按 developer.android.com 的最佳实践执行特定任务。1.1 万星，Apache-2.0，Kotlin。关键取舍很清醒：只做「评测显示 LLM 表现不佳」的用例和工作流，不去做 LLM 本来就擅长的领域（如基础 Jetpack Compose 最佳实践）。通过 Android CLI 安装，也可作 agent 插件装进 Claude Code/Codex。注意：暂不接受公开贡献。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Android 官方维护的 agent skills 专用仓库——AI 优化、模块化的指令与资源，帮助 agent 更好地理解和执行遵循 Android 最佳实践的特定模式与工作流。",
+          "这些 skill 遵循开放的 agent skills 标准：就是些 markdown 文件（SKILL.md），给出任务的技术规格，把 LLM 锚定在专门领域和工作流的信息上。",
+          "最能体现取舍的是这句：Android skill 开发聚焦在「评测显示 LLM 表现不佳」的用例和工作流上，不会优先去做 LLM 已经很擅长的成熟领域（比如基础 Jetpack Compose 最佳实践）。这是官方团队基于实测做的克制选择——不堆量，只补短板。",
+          "仓库按 Android 领域分目录：camera、cars、device-ai、devtools、identity、jetpack-compose、media、migration、navigation、performance、play、profilers、security、system、testing、tv、wear、xr、build-system 等，覆盖面很广。",
+          "安装走两条路：Android CLI（android skills add r8-analyzer --project=.，可 --all 装全部、--agent 指定 agent、--project 指定项目根；不指定 agent 时默认装到所有检测到的 agent，没有任何 agent 目录则装到 Gemini/Antigravity 的 ~/.gemini/antigravity/skills）；或作为 agent 插件（/plugin marketplace add android/skills 装进 Claude Code，codex plugin 装进 Codex）。激活是自动的——agent 会根据任务自动激活相关 skill，比如你说「把我的 app UI 做成 edge-to-edge」，装了的 skill 就会被找到并使用。",
+          "贡献政策要留意：只接受 GitHub issue 反馈/报 bug/提 skill 请求与修改，「暂不接受公开贡献（Public contributions are not accepted at this time）」。提交主力是 android-devrel-github-bot（67 次，官方机器人）、simona-anomis（19）、JoseAlcerreca（11）。1.1 万星，Apache-2.0，遵循 Google 开源社区准则。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "android/skills（Apache-2.0）"],
+          ["形态", "Android 官方 agent skills（SKILL.md 指令集）"],
+          ["主语言 / 协议", "Kotlin / Apache-2.0"],
+          ["Stars / Forks", "10,967 / 732"],
+          ["开放 issues", "28"],
+          ["创建 / 最近推送", "2026-03-16 / 2026-12-08"],
+          ["组织", "android（Google Android 官方组织）"],
+          ["覆盖领域", "camera/cars/device-ai/devtools/compose/media/migration/navigation/performance/play/profilers/security/system/testing/tv/wear/xr 等"],
+          ["开发原则", "只做评测显示 LLM 表现不佳的用例，避开已擅长的成熟领域"],
+          ["安装方式", "Android CLI · Claude Code/Codex 插件"],
+          ["默认安装位置", "所有检测到的 agent；无则 ~/.gemini/antigravity/skills"],
+          ["贡献政策", "仅接受 issue；暂不接受公开 PR"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Google Android 官方团队维护，主力提交来自官方机器人 android-devrel-github-bot，simona-anomis、JoseAlcerreca 等 Android DevRel 团队成员跟进。这是官方背书项目，但暂不开放外部 PR。",
+        "items": [
+          { "name": "android", "role": "官方组织", "note": "Google Android 官方组织，项目发布方。", "url": "https://github.com/android" },
+          { "name": "android-devrel-github-bot", "role": "67 次提交", "note": "Android DevRel 官方机器人，主力提交者。", "url": "https://github.com/android-devrel-github-bot" },
+          { "name": "simona-anomis", "role": "19 次提交", "note": "核心维护者。", "url": "https://github.com/simona-anomis" },
+          { "name": "JoseAlcerreca", "role": "11 次提交", "note": "Android DevRel 团队成员。", "url": "https://github.com/JoseAlcerreca" },
+          { "name": "bentrengrove", "role": "3 次提交", "note": "", "url": "https://github.com/bentrengrove" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "官方权威指南", "desc": "内容对齐 developer.android.com 最佳实践，由 Android 官方团队维护，不是社区二传。" },
+          { "title": "精准补短板", "desc": "只做 LLM 实测表现差的用例（如 R8 分析、特定迁移），不做 agent 已擅长的常规 Compose。" },
+          { "title": "按领域装", "desc": "camera/cars/compose/media/migration/performance/security/tv/wear/xr 等 20 个目录，按需装单个或全装。" },
+          { "title": "多 agent 自动激活", "desc": "装进 Claude Code/Codex/Gemini/Antigravity 等，agent 按任务自动激活相关 skill。" },
+          { "title": "CLI 管理", "desc": "android skills add/update 一键安装更新，--all/--agent/--project 灵活控制范围。" },
+          { "title": "插件化", "desc": "走 marketplace 装成 Claude Code 或 Codex 插件，跟官方生态打通。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "两条路：Android CLI 精确控制装哪个 skill/哪个 agent，或作为 agent 插件一键装。装完直接用自然语言提任务，agent 自动激活。",
+        "items": [
+          {
+            "title": "用 Android CLI 装单个", "desc": "装指定 skill 到当前项目目录。",
+            "code": "android skills add r8-analyzer --project=."
+          },
+          {
+            "title": "装全部 / 指定 agent", "desc": "--all 装全部（不给则只装 android-cli）；--agent 逗号分隔指定，不给则装到所有检测到的 agent。",
+            "code": "android skills add --all\nandroid skills add --all --agent claude-code,codex --project=."
+          },
+          {
+            "title": "更新 skill", "desc": "全部更新或指定某个更新。",
+            "code": "android skills update --all\nandroid skills update wear-compose-m3"
+          },
+          {
+            "title": "作为 agent 插件", "desc": "Claude Code 与 Codex 都有 marketplace 路径。",
+            "code": "/plugin marketplace add android/skills\n/plugin install android-skills@android-skills\n# Codex:\ncodex plugin marketplace add android/skills && codex plugin add android-skills@android-skills"
+          },
+          {
+            "title": "用起来", "desc": "自然语言描述任务即可，agent 自动找到并激活相关 skill。",
+            "code": "# 例：Make my app UI edge-to-edge.\n# AI 会出错，结果务必二次核对。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "以领域为一级目录的纯 SKILL.md 仓库，每个领域一套指令与资源；配套 agent 插件清单与 Android CLI 安装逻辑。",
+        "tree": [
+          "skills/",
+          "├── build-system/ / devtools/  构建系统与开发工具 skill",
+          "├── camera/ / media/ / tv/ / wear/ / xr/  设备与形态相关",
+          "├── cars/ / device-ai/ / identity/  Android 生态新场景",
+          "├── jetpack-compose/ / navigation/  UI 与导航",
+          "├── migration/ / performance/ / profilers/  迁移与性能",
+          "├── play/ / security/ / system/ / testing/  分发、安全、系统、测试",
+          "├── .agents/ / .claude-plugin/ / .codex-plugin/  多 agent 插件清单",
+          "├── .github/  CI 与贡献流程",
+          "└── README.md / LICENSE.txt（Apache-2.0）"
+        ],
+        "modules": [
+          ["各领域目录/", "每个目录一组 SKILL.md，按任务规格 + 领域知识组织，遵循 agent skills 开放标准。"],
+          [".claude-plugin/ + .codex-plugin/", "marketplace 插件清单，供 Claude Code/Codex 安装。"],
+          ["Android CLI 集成", "android skills add/update 读取仓库并安装到指定 agent/项目。"],
+          ["评测驱动", "README 明示 skill 聚焦评测显示 LLM 表现差的场景，背后有评估流程（细节未公开）。"]
+        ],
+        "stack": ["Markdown（SKILL.md）", "Kotlin", "Apache-2.0", "Android CLI", "Agent Skills 标准", "多 agent 插件"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 很短但句句是要点。开篇定义 Android skills 是「AI 优化、模块化的指令与资源」，帮 agent 执行遵循 developer.android.com 最佳实践的模式与工作流；紧接着讲它遵循开放 agent skills 标准（SKILL.md 是任务技术规格 + 领域锚定信息）。",
+          "最有价值的是开发原则那段：明确不去做 LLM 已擅长的成熟领域（如基础 Jetpack Compose），只聚焦评测显示 LLM 表现不佳的用例。这句话把整个仓库的选题逻辑讲透了——它是「补短板」而非「大全」。",
+          "Install 部分很实用：Android CLI 的 add/update 命令、--all/--agent/--project 参数、默认安装位置（检测到 agent 就装到所有，没有就 Gemini/Antigravity 目录），以及作为插件装进 Claude Code/Codex 的命令。Activate skills 用「Make my app UI edge-to-edge」这个具体例子说明自动激活机制。",
+          "结尾 Disclaimer（AI 会出错，务必核对）、Contributing（仅 issue，暂不接受公开贡献）、License（Apache-2.0）、社区准则（Google 开源社区指南）都很简洁。整份 README 是标准的官方项目文档——克制、清晰、不夸大，把「是什么、怎么装、怎么用、边界在哪」讲完即止。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Google Android 官方维护，内容与 developer.android.com 对齐，权威性有保证",
+          "选题克制：只补 LLM 实测短板，不做凑数的大全，实用密度高",
+          "覆盖 20 个 Android 领域目录，从 Compose 到 XR/Wear/Cars 都有",
+          "Android CLI + 插件双安装路径，多 agent 自动激活，接入成本低",
+          "Apache-2.0 许可宽松"
+        ],
+        "watch": [
+          "暂不接受公开贡献，社区无法直接提交 skill，只能提 issue",
+          "只覆盖 LLM 表现差的场景，不要指望它当 Android 百科全书",
+          "项目很新（2026-03 创建），skill 数量与打磨程度还在增长",
+          "主力提交是官方机器人，人工维护者面窄，bus factor 值得关注",
+          "README 明示 AI 会出错，结果仍需人工复核，不能盲信"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/android/skills"],
+          ["README", "https://github.com/android/skills/blob/main/README.md"],
+          ["Android Skills 官方文档", "https://developer.android.com/develop/ai/skills"],
+          ["Android CLI", "https://developer.android.com/develop/ai/android-cli"],
+          ["Android Studio", "https://developer.android.com/studio"],
+          ["贡献方式（issue）", "https://github.com/android/skills/issues"],
+          ["贡献者", "https://github.com/android/skills/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

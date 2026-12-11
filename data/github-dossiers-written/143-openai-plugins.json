@@ -1,0 +1,150 @@
+{
+  "openai/plugins": {
+    "asOf": "2026-12-11",
+    "verdict": "OpenAI 官方的 Codex 插件示例库——一句话：「a curated collection of Codex plugin examples」。它不提供产品，而是定义 Codex 插件长什么样：每个插件一个 plugins/<name>/，必须有 .codex-plugin/plugin.json 清单，可选挂 skills/、.app.json、.mcp.json、agents/、commands/、hooks.json、assets/。8,644 星、JavaScript、no-license，亮点示例覆盖 Figma、Notion、iOS/macOS/Web/Expo 构建、Netlify、Remotion、Google Slides。README 极简到只有一屏，是「照着抄结构」的样板间，不是拿来即用的成品插件。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：OpenAI 维护的 Codex 插件精选示例集。README 开篇就定性——「This repository contains a curated collection of Codex plugin examples」，定位是示例与规范样板，不是一个可直接安装的功能包。",
+          "它真正有价值的是定义了一个插件的目录结构：每个插件放在 plugins/<name>/ 下，必需一个 .codex-plugin/plugin.json 清单文件；还可以按需附带 skills/、.app.json、.mcp.json、plugin 级 agents/、commands/、hooks.json、assets/ 等支撑文件。想给 Codex 写插件，这个结构就是官方给的骨架。",
+          "市场（marketplace）分两套：默认的 .agents/plugins/marketplace.json 指向标准 plugins/ 目录；用 API key 登录的用户走单独的 .agents/plugins/apimarketplace.json。这说明官方把「订阅制定登录」和「API key 登录」的插件分发渠道做了隔离。",
+          "README 列出的亮点示例分两类：一类是工具集成——figma（usefigma、Code to Canvas、Code Connect、design system rules）、notion（规划、研究、会议、知识沉淀）；另一类是平台构建工作流——build-ios-apps（SwiftUI 实现/重构/性能/调试）、build-macos-apps（SwiftUI/AppKit、构建运行调试循环、打包）、build-web-apps（部署/UI/支付/数据库）、expo（Expo/React Native、SDK 升级、EAS、Codex Run actions），外加 netlify、remotion、google-slides 等 skill/MCP 支撑的插件包。",
+          "截至 2026-12-11，约 8,644 星、1,163 fork、64 个开放 issue，2026-03-04 创建、最近推送 2026-12-10。主语言 JavaScript，仓库标注 no-license，contributors 多为 OpenAI 员工账号（cching-openai、ashwinm-oai 等）。目录极简：.agents/、.github/、.gitignore、README.md、plugins/。注意：README 没给具体安装命令，也没给单个插件的使用说明，细节要进各 plugins/<name>/ 看。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "openai/plugins"],
+          ["形态", "Codex 插件精选示例集（目录结构样板）"],
+          ["主语言 / 许可证", "JavaScript / no-license"],
+          ["Stars / Forks", "8,644 / 1,163"],
+          ["开放 issues", "64"],
+          ["创建 / 最近推送", "2026-03-04 / 2026-12-10"],
+          ["定位", "curated collection of Codex plugin examples"],
+          ["插件目录约定", "plugins/<name>/"],
+          ["必需文件", ".codex-plugin/plugin.json（清单）"],
+          ["可选伴随文件", "skills/、.app.json、.mcp.json、agents/、commands/、hooks.json、assets/"],
+          ["默认 marketplace", ".agents/plugins/marketplace.json（指向 plugins/）"],
+          ["API key marketplace", ".agents/plugins/apimarketplace.json"],
+          ["亮点示例", "figma、notion、build-ios-apps、build-macos-apps、build-web-apps、expo、netlify、remotion、google-slides"],
+          ["维护方", "OpenAI（贡献者多为员工账号）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "贡献者多为 OpenAI 员工账号（带 -openai / -oai 后缀），数据依据仓库缓存。",
+        "items": [
+          { "name": "cching-openai", "role": "42 次提交 / 最高", "note": "OpenAI 侧主要贡献者。", "url": "https://github.com/cching-openai" },
+          { "name": "ashwinm-oai", "role": "30 次提交", "note": "贡献者。", "url": "https://github.com/ashwinm-oai" },
+          { "name": "Aismit", "role": "19 次提交", "note": "贡献者。", "url": "https://github.com/Aismit" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "官方插件骨架", "desc": "照 plugins/<name>/ + .codex-plugin/plugin.json 的约定，搭自己的 Codex 插件。" },
+          { "title": "工具集成示例", "desc": "figma、notion 展示怎么把设计/知识工具接进 Codex。" },
+          { "title": "平台构建工作流", "desc": "iOS、macOS、Web、Expo 的实现、重构、调试、打包、部署示例。" },
+          { "title": "附加能力面", "desc": "skills、MCP（.mcp.json）、commands、hooks、agents 怎么随插件一起打包。" },
+          { "title": "双市场分发", "desc": "默认 marketplace 与 API key 用户 marketplace 分开，理解分发渠道差异。" },
+          { "title": "媒体与效率类", "desc": "remotion、google-slides、netlify 展示 skill/MCP 支撑的插件形态。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用这些示例",
+        "intro": "README 没给安装命令，只描述了结构与市场文件；下面是按仓库实际结构整理的读法与用法，不虚构命令。",
+        "items": [
+          {
+            "title": "先认清定位",
+            "desc": "这是示例集，不是成品插件。目标是学结构和抄骨架，不是开箱即用。",
+            "code": "# README 原文：a curated collection of Codex plugin examples\n# 具体安装/使用命令 README 未提供，需看 Codex 官方文档或各插件目录"
+          },
+          {
+            "title": "照目录约定建插件",
+            "desc": "每个插件一个 plugins/<name>/，根目录放必需的 .codex-plugin/plugin.json 清单。",
+            "code": "plugins/\n└── <name>/\n    └── .codex-plugin/plugin.json   # 必需清单"
+          },
+          {
+            "title": "按需加伴随能力",
+            "desc": "清单之外可挂 skills/、.app.json、.mcp.json、agents/、commands/、hooks.json、assets/。",
+            "code": "plugins/<name>/\n├── .codex-plugin/plugin.json\n├── skills/\n├── .mcp.json\n├── commands/\n├── hooks.json\n└── assets/"
+          },
+          {
+            "title": "理解两套市场",
+            "desc": "默认用户看 .agents/plugins/marketplace.json（指向 plugins/），API key 登录用户看 apimarketplace.json。",
+            "code": ".agents/plugins/\n├── marketplace.json        # 默认，指向 plugins/\n└── apimarketplace.json     # API key 登录用户"
+          },
+          {
+            "title": "从亮点示例入手",
+            "desc": "先读 figma/notion 学工具集成，再读 build-web-apps/expo 学构建工作流。",
+            "code": "# 示例目录（README 点名）：\n# plugins/figma  plugins/notion\n# plugins/build-web-apps  plugins/expo\n# plugins/netlify  plugins/remotion  plugins/google-slides"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解；仓库极简，核心全在 plugins/ 下的示例和 .agents/ 下的市场文件。",
+        "tree": [
+          "openai-plugins/",
+          "├── plugins/               各插件示例（<name>/ + .codex-plugin/plugin.json）",
+          "├── .agents/plugins/       marketplace.json / apimarketplace.json",
+          "├── .github/               CI / 仓库配置",
+          "└── README.md .gitignore"
+        ],
+        "modules": [
+          ["plugins/<name>/.codex-plugin/plugin.json", "每个插件必需的清单文件，定义插件元信息。"],
+          ["plugins/<name>/skills|.mcp.json|commands|hooks.json", "可选的技能、MCP、命令、钩子等伴随能力。"],
+          [".agents/plugins/marketplace.json", "默认市场清单，指向 plugins/ 标准目录。"],
+          [".agents/plugins/apimarketplace.json", "API key 登录用户专属市场清单。"]
+        ],
+        "stack": ["JavaScript", "Codex Plugins", ".codex-plugin/plugin.json", "Agent Skills", "MCP", "marketplace.json"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 短到只有一屏：开头一句定性（curated collection of Codex plugin examples），紧接着一段讲清插件的目录结构——plugins/<name>/、必需的 .codex-plugin/plugin.json、一串可选伴随文件（skills/、.app.json、.mcp.json、agents/、commands/、hooks.json、assets/）。这一段是这个仓库最有信息量的部分。",
+          "第三段讲市场：默认 marketplace.json 指向标准 plugins/，API key 用户另有 apimarketplace.json。第四段列出亮点示例，每个都带一句用途说明，从 figma 的 usefigma/Code to Canvas/Code Connect 到 build-macos-apps 的构建运行调试循环，写得克制但具体。",
+          "必须点明的来源边界：README 没有安装命令、没有单个插件的使用文档、没有贡献指南，仓库也标注 no-license。它是一份「目录结构 + 示例清单」的极简说明，不能当完整文档读。要真正用某个插件，得进对应 plugins/<name>/ 目录看它的清单和附带文件，或查 Codex 官方插件文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "官方维护，插件目录结构是权威参考，写 Codex 插件照抄骨架即可",
+          "示例覆盖面广：设计、知识、iOS/macOS/Web/Expo 构建、媒体、部署都有",
+          "展示 skills、MCP、commands、hooks 等多种能力如何随插件打包",
+          "区分默认与 API key 两套市场，分发渠道设计清晰",
+          "推送活跃（2026-12-10），跟得上 Codex 生态演进"
+        ],
+        "watch": [
+          "README 极简，无安装命令、无单插件文档，需自己进目录挖",
+          "仓库标注 no-license，商用/改造前要确认授权边界",
+          "是示例集不是成品，拿来即用会失望——主要价值是学结构",
+          "64 个开放 issue，生态还在早期",
+          "细节散落在各 plugins/<name>/，没有统一索引页",
+          "贡献者多为 OpenAI 员工，外部贡献路径在 README 中未说明"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/openai/plugins"],
+          ["README", "https://github.com/openai/plugins/blob/main/README.md"],
+          ["默认市场清单", "https://github.com/openai/plugins/blob/main/.agents/plugins/marketplace.json"],
+          ["插件示例目录", "https://github.com/openai/plugins/tree/main/plugins"]
+        ]
+      }
+    ]
+  }
+}

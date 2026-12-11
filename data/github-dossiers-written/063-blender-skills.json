@@ -1,0 +1,155 @@
+{
+  "arjun988/blender-skills": {
+    "asOf": "2026-12-11",
+    "verdict": "把 Cursor、Claude Code、Kiro、Codex 变成「资深技术美术团队」的 Blender 技能包——94/95 个专门技能，通过 Blender MCP 直接在软件里执行，从 blockout 到引擎导出，不是教程机器人。6700 星，MIT，TypeScript，作者 arjun988（个人开发者）。核心是 blender-director 这个「导演」技能：分析你的需求，自动编排多技能流水线（如「3k 面的科幻步枪」→ hard-surface → uv-workflow → materials → asset-optimization → export-pipeline）。还带参考图匹配（贴张概念图先分析再建模、相机匹配、截图对比循环）、Meshy 3D 生成、175+ 参考文件。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 Blender 美术师用的 95 个专门技能——把 Cursor、Claude Code、Kiro、Codex 变成你的资深技术美术团队，而不是一个教程机器人。6700 星，MIT，TypeScript。",
+          "它解决的问题很具体：AI 编码 agent 会写代码，但做 3D 资产时不懂生产流程。这套技能包给 agent 装上建模、生产、技术、管线、艺术风格、恐怖题材、世界构建、氛围、游戏玩法类型方向等 95 个专门技能，通过 Blender MCP 直接在软件里执行——没有 UI 步骤讲解，没有手动操作，agent 直接调工具把活干了。",
+          "最核心的设计是 blender-director（导演技能）：它分析你的请求并自动路由到一条技能流水线。README 给了几个很直观的例子——「给 Unreal Engine 做一个游戏可用的科幻步枪，3k 面，写实 PBR」→ blender-director → hard-surface → uv-workflow → materials → asset-optimization → export-pipeline；「做一个模块化的恐怖走廊套件，狭窄、闪烁的荧光灯、寂静岭感觉」→ horror-style → environment-artist → lighting → export-pipeline；「把这个生物雕刻重拓扑成游戏动画用，1.5 万三角面预算」→ retopology → uv-workflow → texture-workflow → rigging。",
+          "还有一个亮点是参考图匹配：贴一张照片或概念图，agent 先分析、相机匹配、分层建几何、做材质和灯光，然后进入截图对比循环（screenshot comparison loop）直到贴近参考。README 把这条流水线完整列出（reference-image-match → Reference Analysis → Camera match → Geometry tiers → Materials → Lighting → Screenshot compare loop → visual-match-checklist → validation-checklist）。",
+          "Philosophy 段把设计原则讲得很清楚：行动前先想（动 Blender 前规划完整管线）、通过 MCP 执行（连上后只用 Blender MCP 工具，绝不口述 UI 步骤）、匹配参考（先分析照片、相机匹配、截图循环对比）、遵循生产标准（命名规范、面数预算、游戏可用输出）、导出前验证（每次交付都过资产优化和检查清单）。还带 Meshy 3D 集成（用 Meshy API 生成/重贴图资产再导入 GLB，需设 MESHY_API_KEY，消耗 Meshy 额度）。",
+          "安装是把技能目录拷到各 agent 的技能路径（Claude Code 的 .claude/skills、Cursor 的 .cursor/skills、Kiro、Codex 都能用），同一套技能包；配 BlenderMCP 插件：装 uv、在 Blender 里装 BlenderMCP 插件、侧边栏 N → BlenderMCP → Connect to Claude、重启 agent。文档站是 blender-skills.vercel.app。作者 arjun988 一人开发（17 次提交，另有一人贡献 1 次），有完整文档站、Quick Start、Skills Guide、Roadmap、Changelog。贡献政策：看 CONTRIBUTING.md 加技能、写参考、提 PR。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "arjun988/blender-skills（MIT）"],
+          ["形态", "Blender 技能包（95 skills + 175+ 参考文件）"],
+          ["主语言 / 协议", "TypeScript / MIT"],
+          ["Stars / Forks", "6,733 / 607"],
+          ["开放 issues", "8"],
+          ["创建 / 最近推送", "2026-07-05 / 2026-12-10"],
+          ["作者 / 主页", "arjun988 / blender-skills.vercel.app"],
+          ["适配 agent", "Cursor · Claude Code · Kiro · Codex"],
+          ["执行方式", "Blender MCP 插件（直接在 Blender 里执行）"],
+          ["核心技能", "blender-director（导演/自动编排流水线）"],
+          ["能力域", "建模/生产/技术/管线/艺术风格/恐怖/世界/氛围/游戏玩法"],
+          ["亮点", "参考图匹配 + 截图对比循环 + Meshy 3D 生成"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，arjun988 一人开发（17 次提交），仅有一名其它贡献者。虽然很小众，但文档、网站、技能体系做得很完整。",
+        "items": [
+          { "name": "arjun988", "role": "作者 · 17 次提交", "note": "项目主导者，技能包设计者。", "url": "https://github.com/arjun988" },
+          { "name": "ericli-meshy", "role": "1 次提交", "note": "Meshy 相关贡献者。", "url": "https://github.com/ericli-meshy" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "硬表面资产", "desc": "游戏可用的枪械/道具：hard-surface → uv → 材质 → 资产优化 → 导出，带面数预算与 PBR 标准。" },
+          { "title": "环境与模块化套件", "desc": "恐怖走廊、模块化套件、世界构建，带风格/灯光技能（寂静岭式荧光灯氛围等）。" },
+          { "title": "角色与生物", "desc": "雕刻、重拓扑、UV、贴图、绑定、动画全流程，按三角面预算做游戏可用输出。" },
+          { "title": "参考图匹配", "desc": "贴概念图先分析、相机匹配、分层几何、材质灯光、截图对比循环，逼近参考。" },
+          { "title": "Meshy 3D 生成", "desc": "用 Meshy API 生成或重贴图资产，GLB 导入 Blender（需 API key 与额度）。" },
+          { "title": "生产级校验", "desc": "命名规范、面数预算、资产优化、导出前检查清单，交付物直接可进引擎。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "三步：拷技能到 agent 技能目录、装 BlenderMCP 插件连上 Blender、然后用自然语言提 3D 任务，导演技能自动编排。",
+        "items": [
+          {
+            "title": "拷技能到 Claude Code", "desc": "clone 后把 .claude/skills 拷到项目技能目录。",
+            "code": "git clone https://github.com/arjun988/blender-skills.git\ncp -r blender-skills/.claude/skills /path/to/your/project/.claude/skills/"
+          },
+          {
+            "title": "其它 agent", "desc": "Cursor（Windows PowerShell）、Kiro、Codex 都拷同一套技能目录。",
+            "code": "# Cursor: Copy-Item -Recurse -Force \"blender-skills\\.claude\\skills\\\" \".cursor\\skills\\\"\ncp -r blender-skills/.claude/skills/ /path/to/kiro/skills/\ncp -r blender-skills/.claude/skills/ /path/to/codex/skills/"
+          },
+          {
+            "title": "配 Blender MCP", "desc": "装 uv → Blender 里装 BlenderMCP 插件 → 侧边栏 N → BlenderMCP → Connect to Claude → 重启 agent。",
+            "code": "# 1. 安装 uv\n# 2. Blender 安装 BlenderMCP 插件\n# 3. 侧边栏 N → BlenderMCP → Connect to Claude\n# 4. 重启 agent（Cursor 用 .cursor/mcp.json，Claude Code 用 .mcp.json）"
+          },
+          {
+            "title": "提 3D 任务", "desc": "用自然语言描述，blender-director 自动编排流水线。",
+            "code": "# Build a game-ready sci-fi rifle for Unreal Engine, 3k tris, realistic PBR\n# Create a modular horror corridor kit - narrow, flickering fluorescent, Silent Hill feel\n# Match this reference — industrial spaceship, analyze first then build in Blender"
+          },
+          {
+            "title": "Meshy（可选）", "desc": "要用 Meshy 生成先设 API key，消耗 Meshy 额度。",
+            "code": "export MESHY_API_KEY=..."
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "以技能目录为核心，配多 agent 镜像、MCP 配置、文档站与参考文件库。",
+        "tree": [
+          "blender-skills/",
+          "├── .claude/skills/       95 个技能 + 175+ 参考文件",
+          "│   ├── blender-director/  导演技能（分析+路由流水线）",
+          "│   ├── hard-surface/ / prop-artist/ / character-artist/",
+          "│   ├── horror-style/ / genre-shooter/ / sci-fi-punk-worlds/",
+          "│   └── references/        资产管线、命名、MCP 工具、检查清单",
+          "├── .cursor/skills/        Cursor 同步镜像",
+          "├── .claude-plugin/        Claude Code 插件清单",
+          "├── .mcp.json / .cursor/mcp.json  Blender MCP 配置",
+          "├── site/                  文档站（blender-skills.vercel.app）",
+          "├── docs/BLENDERMCP_SETUP.md  MCP 安装指南",
+          "├── SKILLS_GUIDE.md / QUICKSTART.md / ROADMAP.md / CHANGELOG.md",
+          "├── assets/ / version.json",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["blender-director/", "核心导演技能：分析请求、路由到技能流水线、编排执行顺序。"],
+          ["各领域技能/", "hard-surface、retopology、uv-workflow、materials、rigging、export-pipeline 等细粒度技能。"],
+          ["references/", "175+ 参考文件：资产管线规范、命名约定、MCP 工具用法、检查清单。"],
+          ["MCP 配置", ".mcp.json / .cursor/mcp.json 连接 Blender MCP 插件，agent 直接调工具。"],
+          ["SKILLS_GUIDE.md", "完整技能列表、子类型覆盖图、决策树与工作流组合。"]
+        ],
+        "stack": ["TypeScript", "MIT", "Blender MCP", "Agent Skills", "多 agent 适配", "Meshy 3D"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇定位很有记忆点：95 个 Blender 专门技能，把 Cursor/Claude Code/Kiro/Codex 变成资深技术美术团队——「不是教程机器人」。Quick Start 给四个 agent 的安装命令（都是拷技能目录），并指向 Quick Start Guide 和文档站。",
+          "Skills (95) 段概述技能覆盖面；Usage Patterns 里的 Orchestrated Execution 是最核心部分——blender-director 如何分析请求并自动路由，配硬表面资产、环境、角色、参考图匹配四个完整例子，把「导演技能」的价值讲透。Skill Categories 指向 SKILLS_GUIDE.md。",
+          "Blender MCP 段讲清执行机制（Blender ← BlenderMCP addon ← agent）和四步配置；Workflow Pipelines 列出英雄硬表面道具、游戏角色、恐怖环境、模块化套件、Meshy 生成、参考图匹配六条完整流水线。Philosophy 五条原则（先想后做、MCP 执行、匹配参考、生产标准、导出前验证）把设计价值观讲清楚。",
+          "Project Structure 给目录树，Documentation、Contributing、Changelog、License、Star History、Support 收尾。整份 README 是「能力展示 + 编排实例 + MCP 配置 + 流水线清单 + 设计哲学」的完整产品文档，对一个个人项目来说完成度很高。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "95 个技能 + 175+ 参考文件，覆盖 3D 资产生产全流程，专业度高",
+          "blender-director 自动编排流水线，自然语言直出，不用记步骤",
+          "通过 Blender MCP 直接执行，不是口述教程，落地能力强",
+          "参考图匹配 + 截图对比循环 + 生产级校验，贴近真实美术工作流",
+          "四 agent 适配、文档站齐全，个人项目里完成度罕见"
+        ],
+        "watch": [
+          "依赖 BlenderMCP 插件连接，配置与稳定性受插件影响",
+          "面数预算/PBR 等生产标准需要用户有基本 3D 判断力验收",
+          "Meshy 功能需 API key 与额度，是额外成本",
+          "个人项目（作者一人，17 次提交），长期维护可持续性存疑",
+          "95 个技能质量可能参差，复杂资产仍需人工复核"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/arjun988/blender-skills"],
+          ["文档站", "https://blender-skills.vercel.app"],
+          ["README", "https://github.com/arjun988/blender-skills/blob/main/README.md"],
+          ["技能指南", "https://github.com/arjun988/blender-skills/blob/main/SKILLS_GUIDE.md"],
+          ["MCP 安装指南", "https://github.com/arjun988/blender-skills/blob/main/docs/BLENDERMCP_SETUP.md"],
+          ["贡献者", "https://github.com/arjun988/blender-skills/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

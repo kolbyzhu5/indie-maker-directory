@@ -1,0 +1,155 @@
+{
+  "microsoft/MXC": {
+    "asOf": "2026-12-11",
+    "verdict": "MXC（Microsoft eXecution Container）是微软开源的沙箱代码执行系统，专门用来跑不可信代码——模型输出、插件、工具——在 Windows/Linux/macOS 上提供多种隔离后端（进程沙箱到完整 VM），统一由一个 containment 模型和类型化 SDK 包起来。Rust、MIT、3,255 星。它面向的是「AI 生成代码/工具要在用户机器上安全执行」这个越来越刚需的场景：策略驱动的文件系统/网络/UI 隔离 + Rust/.NET/Node SDK + 审计模式帮你把策略调对。注意多数后端仍标记 experimental，且 Windows 发行版会发送 Required 遥测——这是评估时绕不开的两点。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：在沙箱里执行不可信代码的跨平台系统。README 定义——MXC 是一个 sandboxed code execution system，用于在 Windows、Linux、macOS 上运行不可信代码（模型输出、插件、工具），提供从 OS 原生进程沙箱到完整 VM 的多种 containment 后端，背后是统一的 containment 模型和类型化 SDK。",
+          "它是一个「build into your app」的 SDK 依赖，不是独立服务。流程是：你的应用用 SDK 提交一个容器创建请求（指定容器类型、containment 规则、workload 命令），MXC 校验请求、选后端、在隔离容器里启动 workload。README 用一张 mermaid 图讲清架构：App → MXC SDK（Rust/.NET/Node，进程内）→ 选中的后端（进程内）→ 隔离的 workload。",
+          "核心能力围绕「策略驱动的沙箱」：文件系统策略（只读/读写/拒绝的路径列表）、网络策略（代理支持、出站控制、后端相关的主机过滤）、UI 策略（剪贴板、显示、GUI 访问控制）；容器生命周期完整（provision/start/execute/stop/deprovision 持久容器）；还带诊断工具帮你搞懂 access-denied 失败。",
+          "后端选择很丰富但要留意成熟度：ProcessContainer、Windows Sandbox、LXC、Bubblewrap、Seatbelt、MicroVM（Windows x64 上的 NVX）、Hyperlight、IsolationSession、WSLC。README 明确多数后端仍是 experimental，MicroVM 目前只支持 Windows x64。",
+          "采用方式灵活：通过包管理器装 SDK（Node/.NET 包已含原生运行时资产，Rust crate 把 SDK/引擎/选定后端编进应用），不需 clone 仓库；也可非 SDK 方式用平台执行器二进制（如 wxc-exec.exe）接 JSON 创建请求，适合测试或无法嵌入 SDK 的场景。配置是版本化的 JSON（创建请求 + 安全策略）。",
+          "截至 2026-12-11，约 3,255 星、190 fork、247 个开放 issue，2026-02-06 创建、最近推送 2026-12-11。主语言 Rust，MIT。这是微软的底层安全基础设施项目，稳步推进中（issue 数偏高，反映后端矩阵复杂、成熟度不一）。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "microsoft/MXC"],
+          ["全称", "Microsoft eXecution Container"],
+          ["形态", "沙箱代码执行系统（SDK + 多隔离后端）"],
+          ["主语言 / 许可证", "Rust / MIT"],
+          ["Stars / Forks", "3,255 / 190"],
+          ["开放 issues", "247"],
+          ["创建 / 最近推送", "2026-02-06 / 2026-12-11"],
+          ["定位", "运行不可信代码（模型输出/插件/工具）的跨平台隔离执行"],
+          ["平台", "Windows / Linux / macOS"],
+          ["SDK", "Rust / .NET / Node（版本化 API，create-and-run + 生命周期）"],
+          ["隔离后端", "ProcessContainer / Windows Sandbox / LXC / Bubblewrap / Seatbelt / MicroVM / Hyperlight / IsolationSession / WSLC"],
+          ["策略维度", "文件系统（只读/读写/拒绝）· 网络（代理/出站/主机过滤）· UI（剪贴板/显示/GUI）"],
+          ["生命周期", "provision / start / execute / stop / deprovision 持久容器"],
+          ["诊断能力", "debug console、audit/learning mode（重建 ProcessContainer 策略）"],
+          ["成熟度", "多数后端 experimental；MicroVM 仅 Windows x64"],
+          ["遥测", "符合条件的 Windows 发行构建发送 Required 诊断数据（4 类事件）；非 Windows 为 no-op"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "微软官方组织维护的底层安全项目，有 MAINTAINERS.md 与 CONTRIBUTING.md 规范协作。此处不臆测具体个人，以组织为责任主体。",
+        "items": [
+          { "name": "microsoft", "role": "组织 / 维护方", "note": "微软官方组织，负责 MXC 的开发与维护。", "url": "https://github.com/microsoft/mxc" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "安全执行模型输出", "desc": "把 LLM 生成的代码、插件、工具放进沙箱跑，不直接接触宿主。" },
+          { "title": "策略驱动隔离", "desc": "用 JSON 策略限定文件系统读写、网络出站、UI/GUI 访问。" },
+          { "title": "多后端按平台选", "desc": "从进程沙箱到完整 VM，按平台与场景挑合适的 containment 后端。" },
+          { "title": "持久容器生命周期", "desc": "provision→start→execute→stop→deprovision，支持可复用容器。" },
+          { "title": "审计模式调策略", "desc": "audit/learning mode 记录实际访问，帮你重建出「刚好够用」的策略。" },
+          { "title": "三种语言 SDK", "desc": "Rust/.NET/Node 类型化 API，Node/.NET 包自带原生运行时。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "装 SDK（不用 clone 仓库）→ 提交版本化 JSON 创建请求 → MXC 校验、选后端、启动 workload。应用跑不起来时用 debug/audit 模式调策略。",
+        "items": [
+          {
+            "title": "装 SDK",
+            "desc": "通过包管理器安装 Rust/.NET/Node SDK；Node/.NET 包已含原生运行时资产，Rust crate 把引擎和选定后端编进应用。",
+            "code": "# Node 示例：import from '@microsoft/mxc-sdk/v1'\n# 无需 clone 本仓库"
+          },
+          {
+            "title": "提交创建请求",
+            "desc": "请求里指定容器类型、containment 规则、workload 命令；下例默认拒绝网络出站。",
+            "code": "import { spawn, type ContainerRequest } from '@microsoft/mxc-sdk/v1';\nconst request: ContainerRequest = {\n  command: 'node -e \"console.log(\\'hello from container\\')\"',\n  network: { egress: { default: 'deny' } },\n  timeoutMs: 30000,\n};"
+          },
+          {
+            "title": "调策略：debug / audit",
+            "desc": "access-denied 时用 --debug 看诊断输出；audit mode 记录实际访问并产出策略编写工件，重建刚好够用的策略。",
+            "code": "# 原生执行器用 --debug 输出 MXC 诊断\n# audit/learning mode：先 deny-and-record，再据观察结果写策略"
+          },
+          {
+            "title": "源码构建（可选）",
+            "desc": "开发 MXC、改原生运行时或用独立执行器时从头构建：Rust 1.93、Node 24+、对应后端工具链。",
+            "code": "# Windows: build.bat --all\n# macOS: ./build-mac.sh --all\n# Linux: ./build.sh"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Rust 引擎 + 多语言 SDK + 后端/示例/测试的仓库，按缓存目录树拆解。",
+        "tree": [
+          "mxc/",
+          "├── src/                  Rust 引擎与后端实现",
+          "├── sdk/                  Rust / .NET / Node SDK",
+          "├── external/             外部依赖/后端组件",
+          "├── schemas/ es-metadata.yml  版本化 JSON schema 与元数据",
+          "├── samples/              完整 SDK 示例",
+          "├── docs/                 消费者与开发文档",
+          "├── tests/                测试",
+          "├── scripts/ build*.sh build.bat  构建脚本",
+          "├── .azure-pipelines/ .github/  CI",
+          "└── AGENTS.md CLAUDE.md CONTRIBUTING.md SECURITY.md  协作与安全约定"
+        ],
+        "modules": [
+          ["src/", "Rust 核心：containment 模型、策略校验、后端调度。"],
+          ["sdk/", "Rust/.NET/Node 三种类型化 SDK。"],
+          ["schemas/", "版本化创建请求与安全策略的 JSON schema。"],
+          ["samples/ docs/", "可运行示例与消费者/开发文档。"]
+        ],
+        "stack": ["Rust", ".NET", "Node.js", "JSON schema", "Windows Sandbox", "LXC/Bubblewrap/Seatbelt", "MicroVM/Hyperlight"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是标准的基础设施项目文档：Features 段列出跨平台、JSON 配置、多后端、策略沙箱、生命周期、SDK、诊断等能力，信息密度高、不铺陈。",
+          "What is MXC? 段用一张 mermaid 流程图把「App → SDK → 后端 → 隔离 workload」讲清，再点明三要素：容器类型、containment 规则、workload 命令。这种「图 + 三要素」的组合让架构一眼可懂。",
+          "How do I use MXC? 段强调「装 SDK、不用 clone」，并给出 Node 的 ContainerRequest 片段——默认拒绝网络出站、带 timeout，是可直接参考的最小可用配置。",
+          "My application won't run in the sandbox! 是很有产品感的一节：主动承认「应用刚进沙箱会遇到访问问题，直到你把规则调好」，然后给两条路——debug console 看诊断、audit mode 记录访问并重建策略。把「一定会踩的坑」前置并给解法，比假装一切顺利更可信。",
+          "Telemetry 段写得格外详细且坦白：符合条件的 Windows 发行构建会发送 Required 诊断数据（4 类事件：执行起止、失败分类、进程退出），无需用户同意、管理策略也不拦截；本地开源 debug 构建不路由到微软，非 Windows 平台为 no-op。这种把遥测范围与开关讲清楚的写法，对安全敏感用户很重要，也是采用前必须读完的一节。",
+          "整体是「给集成方看」的文档：假设你是要把 AI 代码执行嵌进产品的工程师，关心的是能力边界、后端成熟度、遥测合规和构建方式，README 就围绕这些组织信息。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把「不可信代码安全执行」做成跨平台统一方案，场景正当且刚需",
+          "策略驱动的文件系统/网络/UI 隔离，细粒度可控",
+          "多后端覆盖进程沙箱到完整 VM，可按平台与需求选择",
+          "Rust/.NET/Node 三种类型化 SDK，Node/.NET 自带运行时",
+          "audit/learning mode 帮你把策略从「全拒」调到「刚好够用」，落地门槛低",
+          "MIT 开源，微软背书"
+        ],
+        "watch": [
+          "多数后端仍 experimental，MicroVM 仅 Windows x64，生产选型要核实后端成熟度",
+          "247 个开放 issue，项目仍在快速演进",
+          "Windows 发行构建发送 Required 遥测且无法用常规同意 API 关闭，合规需评估",
+          "策略调优需要时间，刚上手会遇到 access-denied，要用 audit 模式慢慢调",
+          "各后端能力不一致（如主机过滤 backend-dependent），跨平台行为需实测",
+          "源码构建要求 Rust 1.93 + Node 24+，工具链版本较新"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/microsoft/mxc"],
+          ["贡献指南", "https://github.com/microsoft/mxc/blob/main/CONTRIBUTING.md"],
+          ["安全策略", "https://github.com/microsoft/mxc/blob/main/SECURITY.md"]
+        ]
+      }
+    ]
+  }
+}

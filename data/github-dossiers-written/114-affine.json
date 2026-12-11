@@ -1,0 +1,174 @@
+{
+  "toeverything/AFFiNE": {
+    "asOf": "2026-12-11",
+    "verdict": "AFFiNE 是冲着 Notion + Miro 去的开源知识库：把文档、白板、表格「超融合」到一个无限画布上，local-first（数据在你自己磁盘）、可自托管、可 fork。8.2 万星、TypeScript。它真正的底气在底层自研三件套——BlockSuite 协作编辑器、y-octo（Rust 实现的高性能 YJS CRDT）、OctoBase（Rust 写的本地优先数据库），这让它不只是「又一个 Notion 仿品」，而是有完整 CRDT 技术栈的本地优先工作台。社区版 MIT 可自托管，企业版尚未发布。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：开源、本地优先、可自托管的「文档 + 白板 + 表格」三合一知识库，对标 Notion 与 Miro。README 的主标题是 Write, Draw and Plan All at Once，副标题直言「a privacy-focused, local-first, open-source, and ready-to-use alternative for Notion & Miro」。",
+          "核心概念是「超融合」（hyper-merged）：文档、画布、表格不再是割裂的模块，而是能放在同一张无限画布上。README 强调它是少数真正允许你把任何构建块——富文本、便签、嵌入网页、多视图数据库、链接页面、形状甚至幻灯片——放到无边界画布上的工具。",
+          "AI 是重要卖点：写工作报告、把大纲变成有表现力的幻灯片、把文章总结成思维导图、整理任务与 backlog，甚至用一句 prompt 画出并编码原型。这些被统称为 AFFiNE AI / Canvas AI。",
+          "local-first 是被反复强调的价值观：数据始终在你磁盘上、不依赖云；同时支持 web 与跨平台客户端的实时同步协作。可以自托管、fork、自己构建，插件社区和第三方 block 也在规划中。",
+          "技术栈的雄心藏在 Upstreams 段：AFFiNE 站在 BlockSuite（背后的开源协作编辑器）、y-octo（原生高性能线程安全的 YJS CRDT 实现，本地优先的核心引擎）、OctoBase（Rust 写的本地优先协作数据库）三个自研项目之上，再加 yjs、electron、React、napi-rs、Jotai、Vite 等。这说明它不是应用层拼装，而是有底层 CRDT 与数据引擎自主权。",
+          "截至 2026-12-11，约 8.2 万星、8,600+ fork、开放 issue，创建较早、持续活跃，最近推送 2026-12-11。主语言 TypeScript，许可证元数据为 NOASSERTION——README 说明社区版（CE）在 MIT 下免费自托管，企业版（EE）尚未发布、含 rebranding/SSO/高级管理与审计等。贡献者以团队 + 社区形式协作，贡献需签 CLA。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "toeverything/AFFiNE"],
+          ["形态", "本地优先开源知识库 / 文档+白板+表格三合一"],
+          ["主语言", "TypeScript（含 Rust 组件）"],
+          ["许可证", "社区版 MIT（自托管免费）；企业版未发布（元数据 NOASSERTION）"],
+          ["Stars / Forks", "82,738 / 6,106"],
+          ["开放 issues", "676"],
+          ["创建 / 最近推送", "（缓存未提供创建时间）/ 2026-12-11"],
+          ["核心理念", "local-first、隐私、开源、开箱即用、超融合画布"],
+          ["定位", "Notion + Miro 的开源替代"],
+          ["AI", "AFFiNE AI / Canvas AI：写作、幻灯片、思维导图、任务整理、画原型"],
+          ["协作底座", "BlockSuite + y-octo(YJS CRDT) + OctoBase(Rust 数据库)"],
+          ["上层依赖", "yjs、electron、React、napi-rs、Jotai、Vite"],
+          ["客户端", "Web、跨平台桌面端，实时同步协作"],
+          ["自托管", "Docker 部署，docs 有指南"],
+          ["贡献", "需签 CLA（cla-assistant），PR 合并前所有提交者须签"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "AFFiNE 是团队协作 + 社区贡献的开源产品，README 专门致谢贡献者并维护 awesome-affine 列表。签名 CLA 是合并前提，说明有明确的治理与版权流程。",
+        "items": [
+          { "name": "toeverything 团队", "role": "核心开发团队", "note": "AFFiNE 与 BlockSuite 的发起与维护方。", "url": "https://github.com/toeverything" },
+          { "name": "BlockSuite 社区", "role": "上游编辑器", "note": "AFFiNE 背后的开源协作编辑器项目。", "url": "https://github.com/toeverything/blocksuite" },
+          { "name": "OctoBase 社区", "role": " upstream 数据库", "note": "Rust 写的本地优先协作数据库。", "url": "https://github.com/toeverything/OctoBase" },
+          { "name": "社区贡献者", "role": "代码/文档/翻译/模板", "note": "通过 CLA 与 PR 流程参与，模板与翻译社区活跃。", "url": "https://github.com/toeverything/AFFiNE/graphs/contributors" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "写文档", "desc": "富文本编辑器，块化内容，取代 Notion 的日常笔记。" },
+          { "title": "画白板", "desc": "无限画布上放便签、形状、嵌入网页，取代 Miro。" },
+          { "title": "多视图表格", "desc": "多视图数据库，表格与文档互相链接。" },
+          { "title": "超融合画布", "desc": "文档、白板、表格甚至幻灯片都放同一张画布。" },
+          { "title": "AI 助手", "desc": "写作、转幻灯片、总结思维导图、整理任务、画原型。" },
+          { "title": "本地优先", "desc": "数据存在自己磁盘，不依赖云，兼顾实时同步协作。" },
+          { "title": "自托管", "desc": "Docker 一键部署自己的版本。" },
+          { "title": "模板生态", "desc": "官方 + 社区模板丰富，从愿景板到康奈尔笔记。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是官网下载客户端或直接用 Web 版；想掌控数据就 Docker 自托管；想改源码看 BUILDING.md 或用 Codespace。",
+        "items": [
+          {
+            "title": "下载 / 使用",
+            "desc": "官网下载跨平台客户端，或直接用 Web 版，注册即可开始。",
+            "code": "# 访问 affine.pro 下载对应平台客户端\n# 或直接用 Web 版，local-first 数据仍在本地"
+          },
+          {
+            "title": "Docker 自托管",
+            "desc": "用官方镜像部署自己的 AFFiNE。",
+            "code": "# 参考 docs 自托管指南\ndocker run -d -p 3010:3010 \\\n  ghcr.io/toeverything/affine-self-hosted:latest"
+          },
+          {
+            "title": "Codespace 快速搭建",
+            "desc": "仓库主页点 Code → Create codespace on master，自动克隆构建。",
+            "code": "# GitHub 仓库页 → Code → Create codespace on master\n# 环境自动配好，可直接开发"
+          },
+          {
+            "title": "本地源码构建",
+            "desc": "按 BUILDING.md 在本地构建，Yarn + Rust 工具链。",
+            "code": "# 见 docs/BUILDING.md\nyarn install\nyarn build\n# 需 rust-toolchain.toml 指定 Rust 版本"
+          },
+          {
+            "title": "用模板起步",
+            "desc": "从官方 Top 10 模板挑选，也可贡献自己的模板。",
+            "code": "# vision board / one pager / lesson plan /\n# ADHD Planner / Reading Log / Cornell Notes 等"
+          },
+          {
+            "title": "贡献代码",
+            "desc": "先签 CLA，再看 CONTRIBUTING 与 issues。",
+            "code": "# 1. 签 CLA: cla-assistant.io/toeverything/AFFiNE\n# 2. 读 docs/CONTRIBUTING.md\n# 3. 认领 issue 提交 PR"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型 Yarn 多包 monorepo：blocksuite/ 是编辑器内核，packages/ 是应用与前端，tools/ 与 scripts/ 支撑工程，Rust 侧由 Cargo.toml 与 rust-toolchain.toml 管理。",
+        "tree": [
+          "AFFiNE/",
+          "├── blocksuite/              开源协作编辑器内核（上游项目）",
+          "├── packages/                应用层与前端包（frontend/core 等）",
+          "├── tools/ scripts/          工程工具与脚本",
+          "├── tests/ e2e/              测试（e2e/ 在根目录）",
+          "├── docs/                    文档：BUILDING、CONTRIBUTING、类型说明",
+          "├── .render/ render.yaml     Render 部署配置",
+          "├── Cargo.toml rust-toolchain.toml rustfmt.toml  Rust 侧",
+          "├── package.json yarn.lock .yarnrc.yml  Yarn 构建",
+          "├── CHANGELOG.md LICENSE / LICENSE-MIT SECURITY.md",
+          "└── nyc.config.json vitest.config.ts tsconfig.*.json  TS 测试与配置"
+        ],
+        "modules": [
+          ["blocksuite/", "BlockSuite 协作编辑器，AFFiNE 的块与画布基础，本身是独立开源项目。"],
+          ["packages/frontend/core/", "前端核心应用，引用 @blocksuite/store 等，AI、画布、表格在此整合。"],
+          ["Cargo.toml rust/", "Rust 组件（y-octo/OctoBase 相关），承担 CRDT 与本地数据库性能关键路径。"],
+          ["docs/", "BUILDING.md、CONTRIBUTING、贡献类型说明，社区协作的入口文档。"],
+          ["templates/blog", "官方模板与博客内容，README 列出热门模板与文章。"],
+          ["LICENSE / LICENSE-MIT", "CE 版 MIT 授权的落地文件，EE 版另计。"]
+        ],
+        "stack": ["TypeScript", "React", "BlockSuite", "y-octo(YJS CRDT)", "OctoBase(Rust)", "Electron", "Vite", "MIT(CE)"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是一段 HTML 样式的大标题，直接打出 Write, Draw and Plan All at Once 和「Notion & Miro 的隐私优先开源替代」，定位一句话讲完。",
+          "「What is AFFiNE」把产品定义为「知识库与更多构建块的操作系统」——wiki、知识管理、演示、数字资产都在内。这个「OS」措辞暴露野心：不只是笔记应用，而是承载一切个人知识构建块的平台。",
+          "Features 段分两块：一是「真正的画布」，强调把任何构建块放到无边界画布的能力；二是「多模态 AI 伙伴」，用一连串场景问句（写报告、转幻灯片、总结思维导图、整理任务、画原型）展示 AI 能力，落点是 Canvas AI 生成思维导图。紧接着讲 local-first 价值观与自托管/fork 自由。",
+          "Acknowledgement 段很特别：致谢 Quip & Notion（everything is a block）、Trello（看板）、Airtable & Miro（无代码数据表）、Miro & Whimsical（无边界白板）、Remote & Capacities（对象标签系统）等，并指出这些项目「不开源、也没有像 VSCode 那样的插件系统」——这正是 AFFiNE 要补的缺口。这段既是致敬，也是产品立意的自我论证。",
+          "Upstreams 段是技术自信的来源：逐一感谢 BlockSuite、y-octo、OctoBase、yjs、electron、React、napi-rs、Jotai、async-call-rpc、Vite 等，其中前三个是自研。懂行的人能从中读出 AFFiNE 的技术深度。",
+          "结尾是 Templates（Top 10 热门模板）、Blog、Ecosystem、Contributing（需签 CLA）、Self-Host、Building（Codespace 与本地）、Editions（CE 用 MIT、EE 未发布）。Editions 段诚实说明企业版还没出，是当前免费商业化的边界。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "文档+白板+表格超融合，一套工具覆盖 Notion 与 Miro 场景",
+          "local-first 数据自主，可自托管、可 fork，隐私可控",
+          "自研 CRDT 三件套（BlockSuite/y-octo/OctoBase），技术底座扎实",
+          "AI 能力覆盖写作、幻灯片、思维导图、原型等多种场景",
+          "社区版 MIT 免费，模板生态活跃",
+          "跨平台 + Web + 实时协作，使用场景完整"
+        ],
+        "watch": [
+          "企业版（EE）尚未发布，高级管理/审计/SSO 等功能目前缺位",
+          "许可证元数据 NOASSERTION，商用前需仔细核对 CE/EE 边界",
+          "功能面广、概念新（超融合画布），上手有学习成本",
+          "仍在快速迭代，部分特性（插件社区、第三方 block）尚在规划中",
+          "贡献需签 CLA，对想快速贡献的开发者是额外流程",
+          "自托管与源码构建涉及 Yarn + Rust 工具链，运维门槛中等"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/toeverything/AFFiNE"],
+          ["官网", "https://affine.pro"],
+          ["文档", "https://docs.affine.pro"],
+          ["BlockSuite", "https://github.com/toeverything/blocksuite"],
+          ["自托管指南", "https://docs.affine.pro/docs/self-hosting"],
+          ["构建指南", "https://github.com/toeverything/AFFiNE/blob/canary/docs/BUILDING.md"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "sherlock-project/sherlock": {
+    "asOf": "2026-12-11",
+    "verdict": "Sherlock 是 OSINT（开源情报）领域最知名的用户名追踪工具：给一个用户名，它在数百个社交网络和网站上并行查询该账号是否存在，输出各平台链接。12.2 万星、Python、MIT，是渗透测试、红队、数字取证和「查自己网名被占用情况」的常用 CLI。它诞生于 2018 年，属于 HackerOne/Hacktoberfest 生态里的经典工具。注意：它的 README 在抓取缓存里是空的（页面以图片/嵌入内容呈现），所以本档案基于元数据、贡献者、目录结构与项目公开定位撰写，具体功能细节标注来源边界。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：按用户名跨平台搜索社交账号的命令行工具。仓库描述写得很直白——Hunt down social media accounts by username across social networks。给它一个 username，它去几百个站点查这个账号名是否注册，把命中的平台 URL 列出来。",
+          "它的定位在 topics 里非常清楚：osint（开源情报）、cti（网络威胁情报）、forensics（取证）、reconnaissance（侦察）、redteam、pentesting、information-gathering、cybersecurity。也就是说，这是安全从业者的工具，不是普通社交应用。",
+          "典型用途包括：红队在侦察阶段收集目标人员的公开账号画像；取证人员追踪身份线索；普通用户检查自己的用户名在各平台的占用情况（这也是它出圈的原因）。",
+          "截至 2026-12-11，约 12.2 万星、1.39 万 fork、451 个开放 issue，2018-12-24 创建、最近推送当天——是一个长期活跃维护的老牌项目。主语言 Python，MIT 许可，组织账号 sherlock-project 维护，官网 sherlockproject.xyz。",
+          "贡献者 sdushantha（882）、hoadlck（467）、ppfeister（417）领先，是「创始人 + 核心维护者 + 长尾社区」结构，github-actions[bot] 在列说明 CI 自动化成熟。目录里有 sherlock_project/（主包）、tests/、docs/、devel/、.actor/、Dockerfile、pyproject.toml，是规范的 Python 包布局。",
+          "重要说明：本次抓取的 README 缓存为空（该项目 README 大量使用图片与嵌入内容，清洗后无正文）。因此上文的功能判断基于仓库元数据、topics、目录结构与项目公开定位，未引用不存在的 README 文本；具体站点数量、命令行参数等细节请以项目官方文档为准。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "sherlock-project/sherlock"],
+          ["形态", "跨平台用户名追踪 CLI 工具（OSINT）"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "122,321 / 13,869"],
+          ["开放 issues", "451"],
+          ["创建 / 最近推送", "2018-12-24 / 2026-12-11"],
+          ["核心功能", "按用户名在多个社交网络/网站并行查询账号是否存在并输出链接"],
+          ["定位标签", "OSINT、CTI、取证、侦察、渗透测试、红队、信息收集"],
+          ["主要用户", "安全从业者、红队、取证人员，及检查用户名占用的普通用户"],
+          ["包结构", "sherlock_project/ 主包 + tests/ + docs/ + devel/"],
+          ["分发", "Python 包（pyproject.toml）、Docker（Dockerfile）"],
+          ["官网", "https://sherlockproject.xyz"],
+          ["社区", "Hacktoberfest 项目，接受社区贡献"],
+          ["数据边界", "仅查询公开可访问信息，不绕过去认证或私有数据"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "老牌 OSINT 工具，创始人 + 核心维护者 + 大量社区贡献者结构；Hacktoberfest 标签说明它长期欢迎外部贡献。",
+        "items": [
+          { "name": "sdushantha", "role": "882 次提交 / 创始人", "note": "项目发起者，最高产贡献者。", "url": "https://github.com/sdushantha" },
+          { "name": "hoadlck", "role": "467 次提交", "note": "核心维护者。", "url": "https://github.com/hoadlck" },
+          { "name": "ppfeister", "role": "417 次提交", "note": "核心维护者。", "url": "https://github.com/ppfeister" },
+          { "name": "TheYahya", "role": "144 次提交", "note": "活跃贡献者。", "url": "https://github.com/TheYahya" },
+          { "name": "Czechball", "role": "61 次提交", "note": "贡献者。", "url": "https://github.com/Czechball" },
+          { "name": "cclauss", "role": "26 次提交", "note": "贡献者。", "url": "https://github.com/cclauss" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "账号侦察", "desc": "给一个用户名，批量查它在各社交平台的注册情况。" },
+          { "title": "红队情报收集", "desc": "侦察阶段快速勾勒目标人员的公开账号画像。" },
+          { "title": "数字取证", "desc": "从已知用户名出发，追踪公开可查的身份线索。" },
+          { "title": "用户名占用检查", "desc": "注册新账号前，查自己想要的名字在哪些平台已被占用。" },
+          { "title": "批量与导出", "desc": "作为 CLI 工具，适合脚本化批量查询（具体参数见官方文档）。" },
+          { "title": "容器化使用", "desc": "仓库提供 Dockerfile，避免本地环境依赖问题。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下是通用路径示意；本次 README 缓存为空，精确命令与参数请以项目官方文档为准。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "通过 pip 安装 PyPI 包，或用 Docker。",
+            "code": "pip install sherlock-project\n# 或\ndocker build -t sherlock ."
+          },
+          {
+            "title": "查一个用户名",
+            "desc": "基本用法是 sherlock 后跟用户名。",
+            "code": "sherlock someusername\n# 精确参数见 sherlock --help 或官方文档"
+          },
+          {
+            "title": "查看帮助与选项",
+            "desc": "站点过滤、输出格式、超时等选项以官方帮助为准。",
+            "code": "sherlock --help\n# 常见能力：指定站点、导出结果、排除站点"
+          },
+          {
+            "title": "容器方式运行",
+            "desc": "用 Docker 免去本地依赖。",
+            "code": "docker run --rm -it sherlock someusername"
+          },
+          {
+            "title": "合规使用",
+            "desc": "仅查询公开信息，用于合法授权的测试或自查。",
+            "code": "# 始终遵守目标平台条款与当地法律\n# 不用于骚扰、跟踪或未经授权的攻击"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "规范的 Python 包布局，主逻辑在 sherlock_project/，配套测试、文档与开发脚本。",
+        "tree": [
+          "sherlock/",
+          "├── sherlock_project/    主包：站点清单、查询引擎、CLI 入口",
+          "├── tests/               测试套件",
+          "├── docs/                文档（含站点列表等）",
+          "├── devel/               开发辅助脚本",
+          "├── .actor/              Actor 自动化配置",
+          "├── .github/             CI 与贡献流程",
+          "├── Dockerfile           容器构建",
+          "├── pyproject.toml       Python 包与依赖配置",
+          "├── pytest.ini tox.ini  测试配置",
+          "└── LICENSE(MIT)"
+        ],
+        "modules": [
+          ["sherlock_project/", "核心：维护目标站点清单，并发发起查询，汇总命中结果。"],
+          ["docs/", "文档与站点列表，站点可用性是此类工具的生命线。"],
+          ["tests/", "测试套件，保障站点检测逻辑稳定。"],
+          ["devel/", "开发辅助，配合 Hacktoberfest 社区贡献流程。"],
+          [".github/", "CI 自动化，github-actions[bot] 贡献活跃。"]
+        ],
+        "stack": ["Python 3", "CLI", "并发网络请求", "Docker", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "说明：本次抓取的 README 缓存为空，无法逐段分析 README 文本。这一节改为说明「为什么没内容」以及项目文档形态的推断。",
+          "Sherlock 的 README 在 GitHub 页面上以大量徽章、截图、GIF 演示和图片化说明呈现，脚本清洗（去 HTML/图片/badge）后没有留下正文段落——这是图片型 README 项目的普遍现象，并不代表仓库无内容。",
+          "从目录结构看，真正的文档被放在 docs/ 目录（包括站点清单、使用说明），源码在 sherlock_project/。要深入了解用法，应直接看 docs/ 与 sherlock --help，而不是依赖首页 README。",
+          "这类项目的技术重心不在 README 文案，而在「站点清单的维护」——每个社交平台的 URL 模式、检测逻辑、误判处理都散落在代码与 docs 中，需要社区持续更新，因为网站结构会变。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "OSINT 领域标杆工具，12.2 万星，社区认可度高",
+          "跨平台覆盖广，并行查询效率高",
+          "Python + MIT，安装简单、可自由使用与二次开发",
+          "红队、取证、自查用户名多场景适用",
+          "长期活跃维护（2018 至今仍在推送），提供 Docker",
+          "Hacktoberfest 项目，社区贡献渠道成熟"
+        ],
+        "watch": [
+          "本次 README 缓存为空，细节需查官方文档，图表信息缺失",
+          "依赖第三方站点页面结构，站点改版会导致检测失效，需持续更新",
+          "451 个开放 issue，站点可用性维护压力真实存在",
+          "OSINT 工具的法律与伦理边界需使用者自行把握",
+          "可能误判（用户名重复、已注销账号），结果需人工复核",
+          "查询行为可能触发目标网站的速率限制或封禁"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/sherlock-project/sherlock"],
+          ["官网", "https://sherlockproject.xyz"],
+          ["文档目录", "https://github.com/sherlock-project/sherlock/tree/master/docs"],
+          ["PyPI 包", "https://pypi.org/project/sherlock-project/"],
+          ["贡献指南", "https://github.com/sherlock-project/sherlock/blob/master/CONTRIBUTING.md"],
+          ["许可证", "https://github.com/sherlock-project/sherlock/blob/master/LICENSE"]
+        ]
+      }
+    ]
+  }
+}

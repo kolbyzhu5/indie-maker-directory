@@ -1,0 +1,160 @@
+{
+  "mlabonne/llm-course": {
+    "asOf": "2026-12-11",
+    "verdict": "这是 Maxime Labonne 维护的 LLM 入门到进阶公开课，8.5 万星，本质是「一份结构化的学习路线图 + 一堆 Colab notebook 链接」，而不是一套要跑的代码。它把学习路径分成三层：可选的 LLM 基础（数学/Python/神经网络/NLP）、LLM Scientist（造出最好的模型：架构、预训练、后训练数据集、微调、量化、对齐）、LLM Engineer（把模型做成应用并部署）。Apache-2.0。它的价值不在代码量（仓库只有 README + 图片），而在把散落在 3Blue1Brown、Khan Academy、Hugging Face、Karpathy 等各处的优质资源按一条清晰路径编排起来。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个用路线图和 Colab notebook 带你进入大语言模型世界的课程仓库。README 开头就给出三个模块——可选的 LLM Fundamentals（数学、Python、神经网络基础）、LLM Scientist（用最新技术造出最好的 LLM）、LLM Engineer（构建并部署 LLM 应用）。",
+          "仓库极简：只有 LICENSE、README.md 和 img/ 三个条目。所以这不是软件包，而是一份「精心编排的学习地图」——每个知识点下挂的是推荐资源链接（视频、文章、免费课程、notebook），并附有作者自己的解读。",
+          "作者还维护一个更完整的 DeepWiki 版本，以及自己的 notebook/文章清单（按工具、微调、量化、其他分类）。作者本人是 Hugging Face 上活跃的贡献者，还合著了《LLM Engineer's Handbook》。",
+          "截至 2026-12-11，约 8.56 万星、9,963 fork、92 个开放 issue，2023-06-17 创建、最近推送 2026-02-05（近一年更新放缓）。贡献者几乎只有作者 mlabonne（94 次提交），是个人项目。",
+          "值得注意的是：这类「awesome/课程」仓库 star 数极高但代码极少，fork 多是因为人们想把路线图存一份。评估它的价值要看内容编排质量，而非提交活跃度。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "mlabonne/llm-course"],
+          ["形态", "LLM 学习路线图 + 资源清单 + notebook 索引"],
+          ["主语言 / 许可证", "（缓存未提供）/ Apache-2.0"],
+          ["Stars / Forks", "85,644 / 9,963"],
+          ["开放 issues", "92"],
+          ["创建 / 最近推送", "2023-06-17 / 2026-02-05"],
+          ["作者", "Maxime Labonne（mlabonne，个人项目）"],
+          ["仓库内容", "LICENSE、README.md、img/（几乎零代码）"],
+          ["三层结构", "LLM Fundamentals（可选）/ LLM Scientist / LLM Engineer"],
+          ["基础模块", "数学、Python for ML、神经网络、NLP"],
+          ["科学家模块", "LLM 架构、预训练、后训练数据集、微调、量化、对齐、评估"],
+          ["配套资源", "DeepWiki 完整版、作者 notebook 清单、《LLM Engineer's Handbook》"],
+          ["资源类型", "视频/文章/免费课程/Colab notebook 链接 + 作者解读"],
+          ["主页", "https://mlabonne.github.io/blog/"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "彻底的个学习项目：作者 mlabonne 一人 94 次提交，其余贡献者各 1 次。内容质量高度依赖作者个人的持续投入。",
+        "items": [
+          { "name": "mlabonne", "role": "94 次提交 / 作者", "note": "Maxime Labonne，Hugging Face 活跃贡献者，《LLM Engineer's Handbook》合著者。", "url": "https://github.com/mlabonne" },
+          { "name": "pitmonticone", "role": "1 次提交", "note": "社区贡献者。", "url": "https://github.com/pitmonticone" },
+          { "name": "Shrinija17", "role": "1 次提交", "note": "社区贡献者。", "url": "https://github.com/Shrinija17" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "系统入门 LLM", "desc": "沿路线图从数学/Python 一路走到微调与部署。" },
+          { "title": "按需补基础", "desc": "Fundamentals 标为可选，不懂时再回查线代/微积分/概率。" },
+          { "title": "学架构原理", "desc": "tokenization、attention、采样策略，配 3Blue1Brown、Karpathy 视频。" },
+          { "title": "懂预训练", "desc": "数据准备、分布式训练、优化、监控，配 FineWeb、OLMo 2 等资料。" },
+          { "title": "做后训练", "desc": "指令数据集、chat template、合成数据、SFT 与偏好对齐。" },
+          { "title": "动手实操", "desc": "每节挂 Colab notebook 和外部免费课程，边学边跑。" },
+          { "title": "看进阶版", "desc": "DeepWiki 有更完整的展开版本。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "这不是要 clone 运行的项目，正确用法是把它当地图：按需阅读对应章节，顺着链接去学。",
+        "items": [
+          {
+            "title": "先看三段式结构",
+            "desc": "确认自己在哪一层：补基础 / 造模型 / 做应用。",
+            "code": "# 1. LLM Fundamentals（可选）\n# 2. LLM Scientist\n# 3. LLM Engineer"
+          },
+          {
+            "title": "补数学基础",
+            "desc": "线代、微积分、概率统计，用 3Blue1Brown / Khan Academy / StatQuest。",
+            "code": "# Linear Algebra：3Blue1Brown Essence\n# Calculus / Probability：Khan Academy\n# Seeing Theory：可视化概率统计"
+          },
+          {
+            "title": "学 Python 与神经网络",
+            "desc": "NumPy/Pandas/Scikit-learn → PyTorch，配 Real Python、fast.ai、Patrick Loeber。",
+            "code": "# Python Data Science Handbook\n# Fast.ai Practical Deep Learning\n# Patrick Loeber PyTorch Tutorials"
+          },
+          {
+            "title": "吃透 LLM 架构",
+            "desc": "tokenization、attention、sampling，用 3Blue1Brown、LLM Visualization、nanoGPT。",
+            "code": "# nanoGPT（Karpathy，2h 从零复现 GPT）\n# Attention? Attention!（Lilian Weng）"
+          },
+          {
+            "title": "学预训练与后训练",
+            "desc": "看 FineWeb、RedPajama v2、OLMo 2，理解数据与分布式训练。",
+            "code": "# FineWeb / RedPajama v2：大规模数据集\n# nanotron / OLMo 2 / LLM360：开源训练代码"
+          },
+          {
+            "title": "进入微调与量化",
+            "desc": "顺着 Notebooks 章节的 Fine-tuning / Quantization 清单动手。",
+            "code": "# README → Notebooks → Fine-tuning / Quantization\n# 按需打开对应 Colab notebook"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这个仓库几乎没有代码结构可解剖——这正是它的特点：内容全在 README 与外链里。",
+        "tree": [
+          "llm-course/",
+          "├── README.md    课程主体：路线图 + 每节资源清单 + 作者解读",
+          "├── img/         配图资源",
+          "└── LICENSE      Apache-2.0"
+        ],
+        "modules": [
+          ["README.md", "全部内容所在：三部分课程结构、各节知识点与推荐资源链接。"],
+          ["img/", "README 引用的示意图、路线图图片。"],
+          ["（外部）DeepWiki", "作者维护的更完整展开版本。"],
+          ["（外部）notebooks", "作者另一个仓库，按工具/微调/量化/其他分类的 notebook 与文章。"]
+        ],
+        "stack": ["Markdown", "Colab notebooks", "PyTorch", "Hugging Face", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是作者的社交与作品链接行（X、Hugging Face、Blog、《LLM Engineer's Handbook》），然后立刻用编号 1/2/3 给出三个学习模块，让人一眼看清课程结构。紧接着提示「更完整版本看 DeepWiki」。",
+          "Notebooks 章节用折叠块（<details>）收纳作者写的文章与 notebook，按 Tools、Fine-tuning、Quantization、Other 分类——这种折叠设计让主 README 保持简洁，把深度内容藏进可展开区。",
+          "LLM Fundamentals 部分明确标注 optional（可选），并解释「你可能不想从这里开始，按需查阅即可」。每节（数学、Python、神经网络、NLP）都是「先讲要掌握哪些概念，再列推荐资源」的两段式，资源涵盖 3Blue1Brown、Khan Academy、StatQuest、Seeing Theory、Real Python、fast.ai、Lena Voita、colah's blog 等经典。",
+          "LLM Scientist 部分从架构讲起：不要求深入 Transformer 细节，但要理解 tokenization → attention → 采样这条主线；然后进预训练（数据、分布式、优化、监控）、后训练数据集（格式、chat template、合成数据）。引用的资源包括 3Blue1Brown Transformer 可视化、Karpathy nanoGPT、Lilian Weng 的 attention 综述、FineWeb、RedPajama v2、OLMo 2、LLM360 等一线资料。",
+          "整体看，这是一份「有观点的资源聚合」：不是简单罗列链接，而是每个知识点都说明为什么重要、掌握到什么程度、推荐谁来讲。这种编排正是它比普通 awesome-list 更有价值的地方。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "路线图清晰，三层结构从入门到进阶，适合自学者按图索骥",
+          "资源质量高且经过筛选，多为各领域公认的经典（3Blue1Brown、Karpathy、fast.ai）",
+          "每节有作者的解读与「掌握到什么程度」的建议，不是裸链接堆砌",
+          "标注 optional 与按需查阅，尊重不同基础的学习者",
+          "Apache-2.0 免费，另有 DeepWiki 完整版与配套 notebook",
+          "8.5 万星说明社区认可度高"
+        ],
+        "watch": [
+          "仓库几乎零代码，价值全在外链，链接失效会让内容缩水",
+          "最近推送 2026-02-05，近一年更新放缓，新技术可能未及时纳入",
+          "作者一人维护，内容深度受个人精力限制",
+          "以英文资源为主，中文学习者需要额外翻译成本",
+          "只给路线与资源，不提供答疑与练习批改",
+          "部分资源（如付费书）需要额外购买"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/mlabonne/llm-course"],
+          ["作者博客", "https://mlabonne.github.io/blog/"],
+          ["DeepWiki 完整版", "https://deepwiki.com/mlabonne/llm-course"],
+          ["LLM Datasets 仓库", "https://github.com/mlabonne/llm-datasets"],
+          ["Hugging Face", "https://huggingface.co/mlabonne"],
+          ["LLM Engineer's Handbook", "https://packt.link/a/9781836200079"]
+        ]
+      }
+    ]
+  }
+}

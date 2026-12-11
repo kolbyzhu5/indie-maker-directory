@@ -1,0 +1,176 @@
+{
+  "tile-ai/tilelang": {
+    "asOf": "2026-12-11",
+    "verdict": "TileLang 是一门为写高性能 GPU/CPU/NPU kernel 而生的领域专用语言（DSL）：用 Pythonic 语法写 GEMM、FlashAttention、Dequant GEMM 这类算子，底层靠基于 TVM 的编译基础设施做优化，目标是「不牺牲性能的前提下提升生产力」。9,109 星、Python、2024 年底开源，正快速演进成多后端编译器（TileLang-X）：CUDA/ROCm/Metal/LLVM/Ascend/WebGPU/CuTe DSL 都在支持列表里。它的价值定位是 Triton 的强力替代/补充——把 tile 级优化显式交给开发者，同时用编译器自动管调度、流水、layout。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：写高性能 AI 算子的 DSL。README 定义——Tile Language 是简洁的领域专用语言，用来简化高性能 GPU/CPU/加速器 kernel 的开发（如 GEMM、Dequant GEMM、FlashAttention、LinearAttention）；用 Pythonic 语法 + 基于 TVM 的编译基础设施，在生产力与性能之间取平衡。",
+          "核心思路是「tile 级抽象」：开发者显式声明 block 大小、用 T.gemm/T.copy/T.allocshared/T.allocfragment 等原语描述计算，编译器负责流水（T.Pipelined）、并行（T.Parallel）、layout 与代码生成。Quick Start 里的 FP16 GEMM + FP32 累加 + 融合 ReLU 例子，几十行 Python 就写出了高性能 kernel。",
+          "它正从单一 CUDA 后端演进为多后端编译器（README 称 TileLang-X）：基于模块化后端抽象，Primary 是核心后端，Supported/Experimental 在主仓库，生态适配器在独立仓库（不进 release wheel）。已支持 CUDA、ROCm（AMD）、Metal（Apple Silicon）、LLVM（CPU）、Ascend（华为昇腾 950）、WebGPU、CuTe DSL 等，还有 NVRTC、跨主机 CUDA 二进制缓存、IR 调试工具等工程能力。",
+          "工具链在快速完善：2026 年陆续加了 TileLang LSP（buffer shape/dtype/scope/layout 的 inlay hints、hover、诊断）、源码级编译器诊断（把 Python 源位置带进 TIRX）、Pass Visualizer / Pass Diff / IR Lower Trace（调试编译器变换）、tile scheduler（持久化调度原语）、后端 CodeGen 注册表、IKET profiler 集成、编译器 pass 计时。",
+          "安装简单：PyPI 稳定版 + nightly wheel；Linux x86-64/AArch64、Windows x86-64、macOS arm64 都有预编译 wheel；AMD GPU 用同一 Linux wheel（先装 ROCm 版 PyTorch）。用 Target 对象表示编译目标，默认 auto 自动探测 CUDA/HIP/Metal/Ascend。",
+          "截至 2026-12-11，约 9,109 星、1,059 fork、1,724 个开放 issue，2024-10-03 创建、最近推送 2026-12-10。主语言 Python，许可证元数据为 NOASSERTION（README 有 LICENSE/THIRDPARTYNOTICES，需以仓库 LICENSE 为准）。贡献者 LeiWang1999（857）绝对主导，是核心研究者驱动的项目。注意：release 迭代快且有破坏性 API 移除，升级前要看兼容性说明。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "tile-ai/tilelang"],
+          ["形态", "高性能 kernel DSL + 多后端编译器"],
+          ["主语言 / 许可证", "Python / NOASSERTION（以仓库 LICENSE 为准）"],
+          ["Stars / Forks", "9,109 / 1,059"],
+          ["开放 issues", "1,724"],
+          ["创建 / 最近推送", "2024-10-03 / 2026-12-10"],
+          ["定位", "Pythonic 语法 + TVM 编译基础设施，写 GEMM/FlashAttention 等高性能算子"],
+          ["典型算子", "GEMM、Dequant GEMM、FlashAttention、LinearAttention、稀疏 MLA、top-k"],
+          ["后端", "CUDA、ROCm、Metal、LLVM(CPU)、Ascend 950、WebGPU、CuTe DSL（多后端 TileLang-X）"],
+          ["核心原语", "T.gemm、T.copy、T.allocshared、T.allocfragment、T.Pipelined、T.Parallel"],
+          ["工具链", "LSP、源码级诊断、Pass Visualizer/Diff、IR Lower Trace、tile scheduler、profiler"],
+          ["安装", "PyPI 稳定版/nightly wheel，预编译覆盖 Linux/Windows/macOS"],
+          ["Target", "auto 自动探测 CUDA/HIP/Metal/Ascend，或显式指定"],
+          ["起源", "2025-01 开源，2025-02 首个 v0.1 release"],
+          ["核心贡献者", "LeiWang1999（857 次提交）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "研究者驱动的项目：LeiWang1999 一人提交量断层领先，其余为数十次量级的核心研究者。1,724 个开放 issue 反映快速演进期问题多。",
+        "items": [
+          { "name": "LeiWang1999", "role": "857 次提交 / 核心", "note": "项目主导者，核心编译器与算子工作。", "url": "https://github.com/LeiWang1999" },
+          { "name": "SiriusNEO", "role": "96 次提交", "note": "核心贡献者。", "url": "https://github.com/SiriusNEO" },
+          { "name": "Rachmanino", "role": "90 次提交", "note": "核心贡献者。", "url": "https://github.com/Rachmanino" },
+          { "name": "chengyupku", "role": "80 次提交", "note": "贡献者。", "url": "https://github.com/chengyupku" },
+          { "name": "kurisu6912", "role": "79 次提交", "note": "贡献者。", "url": "https://github.com/kurisu6912" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "写 GEMM kernel", "desc": "几十行 Python 写 FP16 GEMM + FP32 累加 + 融合 ReLU。" },
+          { "title": "FlashAttention", "desc": "多后端 FlashAttention/LinearAttention 实现与示例。" },
+          { "title": "跨硬件", "desc": "同一 DSL 编译到 CUDA/ROCm/Metal/LLVM/Ascend/WebGPU。" },
+          { "title": "量化算子", "desc": "Dequant GEMM、NVFP4 block-scaled MMA、2:4 稀疏张量核。" },
+          { "title": "稀疏注意力", "desc": "DeepSeek V3.2 稀疏 MLA、top-k 优化（benchmark 约 1.9×）。" },
+          { "title": "调试编译器", "desc": "Pass Visualizer/Diff、IR Lower Trace、源码级诊断查变换问题。" },
+          { "title": "LSP 辅助", "desc": "buffer shape/dtype/layout 的 inlay hints 与精确诊断。" },
+          { "title": "持久化调度", "desc": "tile scheduler 原语，精细控制调度策略。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "pip 装稳定版或 nightly，用 @tilelang.jit 写 kernel，Target 自动探测。AMD/Apple/昇腾需对应后端与依赖。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "PyPI 稳定版，或 nightly 提前尝鲜。",
+            "code": "pip install tilelang\npython -c \"import tilelang; print(tilelang.version)\"\n# nightly\npip install tilelang --find-links https://tile-ai.github.io/whl/nightly"
+          },
+          {
+            "title": "AMD GPU",
+            "desc": "先装 ROCm 版 PyTorch，同一 Linux wheel 开箱即用。",
+            "code": "pip install torch --index-url https://download.pytorch.org/whl/rocm7.0\npip install tilelang\n# 运行时需 host ROCm"
+          },
+          {
+            "title": "写一个 GEMM",
+            "desc": "用 @tilelang.jit + T.Kernel + T.gemm，Target 自动选。",
+            "code": "@tilelang.jit\ndef matmul(A, B):\n    # T.allocshared / T.allocfragment\n    # T.Pipelined 循环里 T.copy + T.gemm\n    ..."
+          },
+          {
+            "title": "指定后端 Target",
+            "desc": "auto 探测 CUDA/HIP/Metal/Ascend；其他后端显式指定。",
+            "code": "# 默认 auto 自动探测\n# 显式 target 见 target guide（架构选项/后端说明）"
+          },
+          {
+            "title": "调试编译器变换",
+            "desc": "用 Pass Visualizer / Pass Diff / IR Lower Trace 看每 pass 的 IR 变化。",
+            "code": "# IR Lower Trace：检查每个 pass 与最终 codegen 的 IR\n# Pass Visualizer：结构树浏览编译器变换"
+          },
+          {
+            "title": "升级注意兼容",
+            "desc": "release 有破坏性 API 移除，升级前读 compatibility notes。",
+            "code": "# v0.1.13 移除若干 legacy API\n# 见 Releases 页的 compatibility notes"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Python 包 + C++/CMake 编译核心：tilelang/ 是 Python DSL 层，src/ 是编译器核心，3rdparty/ 含 TVM，还有各后端/平台的 requirements 分组与 benchmark/testing。",
+        "tree": [
+          "tilelang/",
+          "├── tilelang/            Python DSL 层（language、JIT、target）",
+          "├── src/                 编译器核心（C++，基于 TVM）",
+          "├── 3rdparty/            第三方依赖（含 TVM）",
+          "├── cmake/ CMakeLists.txt 构建系统",
+          "├── examples/ benchmark/  示例与基准",
+          "├── testing/ tests/       测试",
+          "├── docs/ images/         文档与配图",
+          "├── docker/               容器",
+          "├── requirements-test-*.txt  各后端测试依赖（cuda/rocm/metal/cutedsl）",
+          "├── pyproject.toml VERSION version_provider.py  打包与版本",
+          "└── LICENSE THIRDPARTYNOTICES.txt CONTRIBUTING.md"
+        ],
+        "modules": [
+          ["tilelang/", "Python 层：language 原语（T.gemm/T.copy 等）、@tilelang.jit、Target 管理。"],
+          ["src/", "C++ 编译器核心，基于 TVM 的 IR 变换与多后端 CodeGen。"],
+          ["3rdparty/", "TVM 等依赖（.gitmodules 提示子模块管理）。"],
+          ["examples/ benchmark/", "各算子示例（GEMM/FlashAttention/Ascend 等）与性能基准。"],
+          ["requirements-test-*.txt", "按后端拆分测试依赖，体现多后端矩阵。"],
+          ["docs/", "安装、target guide、后端架构等文档。"]
+        ],
+        "stack": ["Python", "C++", "Apache TVM", "CUDA/ROCm/Metal/LLVM", "WebGPU", "CMake"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是一排入口链接（文档、安装、示例、发布、贡献、TileLang Ascend 950），然后一句话定义产品：Pythonic DSL + TVM 编译基础设施，写高性能 kernel 不牺牲性能。",
+          "Latest News 是 README 的重头戏，按日期倒序密集记录进展：Ascend 950 官方支持、LSP 开源、v0.1.13（多后端方言、源码诊断、CUDA/Metal 路径）、Blackwell NVFP4 block-scaled MMA、Apple M5 Metal 4 cooperative-tensor GEMM……下面的 2025–2026 折叠块更细：CuTe DSL 后端、Z3 集成、TVM FFI 迁移、Apple Metal 后端、WebGPU、2:4 稀疏张量核、NVRTC 后端、FlashMLA on MI300X 等。这份新闻流本质是项目的技术路线图。",
+          "Platform and Backend Support 段讲清 TileLang-X 的架构哲学：模块化后端抽象，Primary/Supported/Experimental/生态适配器分层；预编译 wheel 覆盖主流平台；Target 对象表示编译目标，auto 自动探测。",
+          "Installation 分稳定版、nightly、AMD ROCm 三条路，还提示源码构建、Docker、自定义 TVM checkout 看完整指南——照顾了从使用者到开发者的不同深度。",
+          "Quick Start 用一个 FP16 GEMM + FP32 累加 + 融合 ReLU 的例子，展示 @tilelang.jit、T.Kernel、T.allocshared、T.allocfragment、T.Pipelined、T.copy、T.gemm、T.Parallel 的完整用法，是理解 DSL 心智的最佳入口。",
+          "整体看，这是一份「面向算子开发者」的 README：新闻流体现技术雄心，安装与示例务实，后端矩阵说明覆盖面。它不面向终端用户，而面向要手写高性能 kernel 的研究者与工程师。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Pythonic 语法写高性能算子，生产力与性能兼顾",
+          "多后端覆盖（CUDA/ROCm/Metal/LLVM/Ascend/WebGPU/CuTe DSL），跨硬件复用代码",
+          "基于 TVM 的成熟编译基础设施 + 丰富的 tile 级原语",
+          "工具链完善（LSP、诊断、Pass 可视化/对比、profiler）",
+          "迭代极快，紧跟前沿硬件（Blackwell、M5、Ascend 950）与算子（稀疏 MLA、NVFP4）",
+          "预编译 wheel 覆盖主流平台，安装门槛不高"
+        ],
+        "watch": [
+          "1,724 个开放 issue，快速演进期稳定性与 bug 较多",
+          "release 有破坏性 API 移除，升级需读兼容性说明",
+          "许可证元数据 NOASSERTION，商用前需核对仓库 LICENSE 与第三方声明",
+          "核心贡献者高度集中（LeiWang1999 一人主导）",
+          "多后端成熟度不一，生态适配器在独立仓库、不在 release wheel",
+          "手写 kernel 本身门槛高，需理解 tile 级优化与目标硬件"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/tile-ai/tilelang"],
+          ["官网", "https://tilelang.com"],
+          ["文档", "https://tilelang.com/docs"],
+          ["Releases", "https://github.com/tile-ai/tilelang/releases"],
+          ["示例", "https://github.com/tile-ai/tilelang/tree/main/examples"],
+          ["贡献指南", "https://github.com/tile-ai/tilelang/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

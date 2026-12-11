@@ -1,0 +1,151 @@
+{
+  "Tencent/WeKnora": {
+    "asOf": "2026-12-11",
+    "verdict": "腾讯开源的 LLM 知识平台：把原始文档变成可查询的 RAG、能自主推理的 agent、以及自维护的 Wiki——三者长在同一批知识库上。Go 编写，3.9 万星、5,602 fork。功能面很全：31 家模型、飞书/Confluence/Notion/腾讯 IMA 等数据源自动同步、多工作区 RBAC、沙箱里跑从 ClawHub/SkillHub 装的 skill、内置 MCP Server、能在企微/飞书/Slack/Telegram 里问答。许可证标注 NOASSERTION。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个开源的、LLM 驱动的企业知识框架，把团队的文档汇集起来，让它们可被检索、可被推理、可被持续更新。",
+          "它把三种能力放在同一批知识库上：RAG 用来查资料、agent 用来跑多步任务、wiki 用来组织知识。这个「三位一体」是它的核心结构——不是三个独立产品，而是共享同一套知识底座的三种用法。",
+          "agent 的工具箱很丰富：从 ClawHub/SkillHub/Git/ZIP 装的 skill 跑在会话持久的 Docker/E2B/Cube 沙箱里，聊天旁边有交互终端和图形桌面；通过 BrowserSkill 扩展，agent 能操作你自己的 Chrome/Edge；外部 MCP 服务（含 OAuth）可逐个连接启用。记忆与治理方面：跨会话长期记忆保存用户画像、偏好和已确认事实；文件夹上传保留目录树；检索分块可编辑、diff、回滚。",
+          "数据源与格式覆盖很广：飞书 wiki/云文档、Confluence、GitLab、腾讯 IMA、Notion、语雀、钉钉文档、Seafile、RSS 自动同步；10+ 文档格式（PDF、Word、图片、Excel、XMind），Office 文件由自研 anydoc 进程内解析。渠道上支持企微、飞书、Slack、Telegram 问答，有嵌入组件、内置 MCP Server（给 Cursor、Claude 等）、带作用域的 API key。模型内置 31 家（OpenAI、DeepSeek、Qwen、智谱、混元、Gemini、MiniMax、NVIDIA、LiteLLM、Ollama 等）。权限与运维有多工作区 RBAC（四角色、按资源所有权、按工作区审计日志）、任务队列 dashboard、Langfuse 追踪。",
+          "归属腾讯（Tencent 组织），主力 lyingbug（2,257 次提交）远超其他人，是绝对核心。主页 weknora.weixin.qq.com，有微信对话开放平台、腾讯云 Lighthouse 一键部署、Docker/K8s 自建三种上手路径。3.9 万星、1,608 issues，迭代到 v0.9.1（2026 年）。许可证标注 NOASSERTION，README 和 LICENSE 需核对。",
+          "从最近版本看它的演进方向很清楚：v0.9.0 加了 WeKnora assistant（问版本/功能/配置并代你操作）、多智能体协作、自动化任务、执行权限分级（只读/改前确认/自动写）、个人凭证保险箱；v0.8.x 加了 BrowserSkill 本地浏览器操作、内置 MCP Server、对话的分叉/回退/沙箱检查点、多模态 embedding（腾讯 WeMM、Qwen3-VL）。它在往「企业知识 + agent 执行平台」的方向快速演进。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Tencent/WeKnora（NOASSERTION）"],
+          ["形态", "开源 LLM 知识平台（RAG + agent + wiki）"],
+          ["主语言 / 协议", "Go / NOASSERTION"],
+          ["Stars / Forks", "39,306 / 5,602"],
+          ["开放 issues", "1,608"],
+          ["创建 / 最近推送", "2025-07-22 / 2026-12-11"],
+          ["厂商 / 主页", "腾讯 / weknora.weixin.qq.com"],
+          ["当前版本", "v0.9.1（2026）"],
+          ["三大能力", "RAG 检索 · 自主 agent · 自维护 Wiki（共享知识库）"],
+          ["模型支持", "31 家内置厂商（含 Ollama/本地）"],
+          ["部署", "微信对话平台 / 腾讯云 Lighthouse / Docker / Kubernetes"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "腾讯团队项目，lyingbug 一人 2,257 次提交占绝对主力；voidkey、begoniezhao 等构成团队。有中/英/日/韩四语 README、SECURITY、THIRD_PARTY_NOTICES，企业开源项目规范完整。",
+        "items": [
+          { "name": "lyingbug", "role": "绝对主力 · 2,257 次提交", "note": "核心开发者，贡献量占绝大多数。", "url": "https://github.com/lyingbug" },
+          { "name": "voidkey", "role": "128 次提交", "note": "", "url": "https://github.com/voidkey" },
+          { "name": "begoniezhao", "role": "115 次提交", "note": "", "url": "https://github.com/begoniezhao" },
+          { "name": "NianJiuZst", "role": "77 次提交", "note": "", "url": "https://github.com/NianJiuZst" },
+          { "name": "Winoren", "role": "71 次提交", "note": "", "url": "https://github.com/Winoren" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "RAG 检索", "desc": "把文档变成可查询知识库，带来源引用（从答案跳到原文段落）、图片检索、 Passage 搜索。" },
+          { "title": "自主 agent", "desc": "多步任务、多智能体协作、装 skill 到沙箱跑、操作你的浏览器、执行权限分级。" },
+          { "title": "自维护 Wiki", "desc": "知识图谱与主题组织、文档级摄取/Wiki 状态管理、持续更新。" },
+          { "title": "多数据源同步", "desc": "飞书、Confluence、GitLab、腾讯 IMA、Notion、语雀、钉钉、Seafile、RSS 自动同步。" },
+          { "title": "多渠道问答", "desc": "企微/飞书/Slack/Telegram 问答、网站嵌入组件、内置 MCP Server、作用域 API key。" },
+          { "title": "企业运维", "desc": "多工作区 RBAC、审计日志、任务队列 dashboard、Langfuse 追踪、存储可插拔。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "三条路径：微信对话开放平台在线管理、腾讯云 Lighthouse 模板部署、或自己 Docker/Kubernetes 部署。自建最快是 Docker Compose：克隆、复制 .env、pull、up。",
+        "items": [
+          {
+            "title": "选部署路径", "desc": "微信对话平台（在线）/ 腾讯云 Lighthouse（模板）/ 自建（Docker/K8s）。",
+            "code": "# 三条路径见 README Quick Start"
+          },
+          {
+            "title": "Docker Compose 自建", "desc": "克隆、复制 .env.example、pull 镜像、启动核心服务。",
+            "code": "git clone https://github.com/Tencent/WeKnora.git\ncd WeKnora && cp .env.example .env\ndocker compose pull && docker compose up -d"
+          },
+          {
+            "title": "配置与上手", "desc": "打开 http://localhost 按引导配模型、数据源；可选 --profile 启用 neo4j/minio 等。",
+            "code": "# http://localhost\n# docker compose --profile neo4j --profile minio up -d"
+          },
+          {
+            "title": "升级", "desc": "设 WEKNORA_VERSION 后 pull + up；升级前备份数据库、文件存储和加密密钥。",
+            "code": "docker compose pull && docker compose up -d\n# 升级前：备份 DB / 文件存储 / 加密密钥"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Go 后端 + frontend 前端 + 多个专项服务（docreader、mcp-server、rerank、cli、client），部署/迁移/Helm/小程序齐全，还有 dataset/testdata 与多语文档。",
+        "tree": [
+          "WeKnora/",
+          "├── cmd/ / internal/      Go 后端入口与核心",
+          "├── frontend/            前端界面",
+          "├── docreader/           文档解析（anydoc 进程内解析 Office）",
+          "├── mcp-server/          内置 MCP Server（Python 版已弃用）",
+          "├── cli/ / client/       CLI 与客户端",
+          "├── packages/ / miniprogram/  共享包与小程序",
+          "├── migrations/ / deploy/ / helm/ / docker/  数据库与部署",
+          "├── dataset/ / testdata/ / tests/  数据集与测试",
+          "├── website-docs/ / docs/  文档站",
+          "├── README.md / README_CN.md / README_JA.md / README_KO.md  四语文档",
+          "└── go.mod / Makefile / VERSION / LICENSE（NOASSERTION）"
+        ],
+        "modules": [
+          ["internal/", "RAG、agent、wiki 三大能力的后端实现，知识库共享层。"],
+          ["docreader/", "10+ 格式解析，Office 由 anydoc 进程内解析。"],
+          ["mcp-server/", "内置 MCP Server，按工作区提供带令牌/限流/工具组的端点。"],
+          ["frontend/", "知识库管理、聊天、Wiki 图谱、agent 配置界面。"],
+          ["website-docs/", "完整文档站 weknora.weixin.qq.com/docs。"]
+        ],
+        "stack": ["Go", "NOASSERTION", "React 前端", "RAG", "MCP", "Docker/K8s", "31 家 LLM"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用 hero 图 + Overview 开场：开源 LLM 知识框架，面向企业文档理解、语义检索与推理；把团队文档汇集起来可被检索、推理、更新。然后点出核心结构——RAG 查资料、agent 跑多步任务、wiki 组织知识，三者长在同一批知识库上。",
+          "「agent 的工具箱」段信息量极大：skill 从 ClawHub/SkillHub/Git/ZIP 装、跑在会话持久沙箱、聊天旁有终端和图形桌面、BrowserSkill 操作你的浏览器、外部 MCP 逐个启用。接着用几个长段落把记忆治理、数据源格式、渠道集成、模型、权限运维、部署一口气铺开——31 家模型、飞书/Confluence/Notion 等同步、企微飞书 Slack Telegram 问答、多工作区 RBAC、Langfuse 追踪。",
+          "Quick Start 用三栏表格给三条部署路径（微信对话开放平台、腾讯云 Lighthouse、自建），然后给 Docker Compose 命令、可选 profile、升级方法。README 用大量篇幅列 What's New（v0.9.1 到 v0.8.0）——语音输入、沙箱浏览器交接、个人凭证保险箱、图片查询、WeKnora assistant、多智能体协作、自动化、执行权限分级、本地浏览器、内置 MCP Server、对话分叉回退、多模态 embedding 等，把演进方向和迭代速度展示得很充分。",
+          "整体是一份功能清单式的 README，深度藏在 What's New 和文档站链接里。要注意两处：许可证标注 NOASSERTION 需核对 LICENSE 原文；升级要备份数据库/文件/密钥。对企业用户，这套「RAG+agent+wiki 共享底座 + 全渠道 + 权限治理」的组合很有吸引力，但复杂度也高，要有运维能力。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "RAG + agent + wiki 共享知识底座，架构思路完整，一套数据三种用法",
+          "数据源/渠道/模型覆盖极广，31 家模型、飞书企微 Notion 等原生集成",
+          "腾讯背书、四语文档、企业运维能力（RBAC/审计/Langfuse）齐全",
+          "内置 MCP Server、skill 沙箱、浏览器操作、对话分叉回退，agent 能力强",
+          "三条部署路径（微信平台/腾讯云/自建），上手门槛可分档"
+        ],
+        "watch": [
+          "许可证标注 NOASSERTION，商用前必须核对 LICENSE 原文",
+          "1,608 issues，功能面铺得极广，稳定性和细节仍在打磨",
+          "功能复杂，自建运维（Postgres/向量库/沙箱/MCP）门槛不低",
+          "lyingbug 一人贡献占绝对多数，巴士因子高",
+          "沙箱浏览器、凭证保险箱等涉及权限，部署要严格配置边界"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Tencent/WeKnora"],
+          ["产品主页", "https://weknora.weixin.qq.com"],
+          ["文档站", "https://weknora.weixin.qq.com/docs"],
+          ["README 中文", "https://github.com/Tencent/WeKnora/blob/main/README_CN.md"],
+          ["MCP Server", "https://github.com/Tencent/WeKnora/tree/main/mcp-server"],
+          ["贡献者", "https://github.com/Tencent/WeKnora/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

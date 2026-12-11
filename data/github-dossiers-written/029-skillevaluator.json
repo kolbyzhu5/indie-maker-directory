@@ -1,0 +1,148 @@
+{
+  "NVIDIA/SkillEvaluator": {
+    "asOf": "2026-12-11",
+    "verdict": "NVIDIA 出的多层框架，用来评估 AI agent 的 skill 和 plugin：质量门禁、安全扫描、harness 兼容性检查、语义重叠检测、合成评测集生成，以及能真正测量 skill 如何影响 agent 行为的 live agent 评估。还带一套可复用的 CI 模板，把每项检查搬到任何仓库。4,932 星，Apache-2.0，是 NVIDIA Verified Skills 流水线的一环。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 AI agent 的 skill 和 plugin 做体检的框架——先做质量检查，再对比「有这个 skill / 没这个 skill」两次运行，测出 skill 到底有没有用。",
+          "它解决的是 agent 生态的新问题：skill 满天飞，怎么知道一个 skill 是好的、安全的、能被 agent 正确加载的？SkillEvaluator 把检查分成三层。Tier 1 是静态检查：500+ 静态规则和检测模式，涵盖质量、schema、版本、PII、license、Unicode、脚本 linting、Harness Check，安全与代码完整性用 SkillSpector、Gitleaks、Bandit、可选 Semgrep，还加 pip-audit 依赖审计——这一层不需要 LLM key。Tier 2 是去重（语义重叠检测）。Tier 3 是 live agent 评估，用 Harbor 开源框架在沙箱里跑 agent，测量 skill 对任务结果的真实提升（skill lift）。",
+          "最有意思的是 Harness Check：它会告诉你你的 skill 在不同 agent 里到底能不能加载。README 给了示例输出——codex 降级（描述在 skill 列表里被截断）、claude-code 未加载（.agents/skills 没被扫描）、opencode/hermes/openclaw 正常加载、copilot-cli 未加载（描述 1,028 UTF-16 单位，超 1,024 限制 4 个）。这种具体到字符数的诊断，直接对应真实踩坑。",
+          "用法很灵活：终端 CLI、CI、或加进 agent 让 AI 自己评。加进 Claude Code/Codex 后直接问「Is my skill any good?」。CI 模板让你在 GitHub/GitLab 仓库里开个 setup PR，就获得自动质量+安全门禁和可下载报告，不用自己写评测代码。",
+          "定位是 NVIDIA Verified Skills 流水线的一部分，支持度标注为 Experimental——社区支持、best-effort、无 SLA。厂商把内部验证能力开源出来，配合 build.nvidia.com 的免费 key 降低试用门槛。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "NVIDIA/SkillEvaluator（Apache-2.0）"],
+          ["形态", "AI agent skill/plugin 评估框架 + CLI + CI 模板"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "4,932 / 469"],
+          ["开放 issues", "52"],
+          ["创建 / 最近推送", "2026-06-24 / 2026-12-11"],
+          ["厂商 / 文档", "NVIDIA / docs.nvidia.com/skills/skillevaluator"],
+          ["三层评估", "Tier1 静态质量+安全 · Tier2 去重 · Tier3 live agent 评估"],
+          ["静态规则", "500+ 规则与检测模式，11 项 CI 检查"],
+          ["扫描器", "SkillSpector · Gitleaks · Bandit · Semgrep（可选）· pip-audit"],
+          ["支持度", "Experimental，社区支持，无 SLA"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "NVIDIA 团队项目，rng1995（360 次）和 chrisknvidia（325 次）是两大主力，其余为团队成员与社区贡献。有 GOVERNANCE.md、CODE_OF_CONDUCT、CITATION.cff，是可引用的研究型项目。",
+        "items": [
+          { "name": "rng1995", "role": "主力 · 360 次提交", "note": "核心开发者。", "url": "https://github.com/rng1995" },
+          { "name": "chrisknvidia", "role": "主力 · 325 次提交", "note": "NVIDIA 账号，核心开发者。", "url": "https://github.com/chrisknvidia" },
+          { "name": "Afloat16", "role": "58 次提交", "note": "", "url": "https://github.com/Afloat16" },
+          { "name": "YMuskrat", "role": "20 次提交", "note": "", "url": "https://github.com/YMuskrat" },
+          { "name": "mimran-khan", "role": "14 次提交", "note": "", "url": "https://github.com/mimran-khan" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "免 key 质量打分", "desc": "quality-check 不需要 API key、扫描器、GPU 或 Docker，直接给 100 分制评分、等级和具体问题，默认及格线 70。" },
+          { "title": "Harness 兼容性", "desc": "检查你的 skill 在 codex/claude-code/opencode/hermes/openclaw 等里能否加载，指出截断/超限/路径问题。" },
+          { "title": "三层完整验证", "desc": "静态质量与安全、语义去重、live agent 评估，逐层加码；每层可独立用。" },
+          { "title": "CI 门禁", "desc": "11 项 CI 检查 + 500+ 规则，GitHub/GitLab 仓库开个 setup PR 就有自动门禁和报告。" },
+          { "title": "合成评测集", "desc": "为 skill 生成评测数据集，autopilot 可基于 skill 造用例，支持 --prompt/--force/--refine。" },
+          { "title": "加进 agent 自评", "desc": "npx skills add 装进 Claude Code/Codex，直接问「我的 skill 好不好」。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先在 Python 3.12–3.14 环境装 CLI，免 key 跑一次 quality-check 看基线；要用全部三层就配 build.nvidia.com 的免费 key 和扫描器。",
+        "items": [
+          {
+            "title": "安装 CLI", "desc": "用 uv 装，指定 Python 3.13。",
+            "code": "uv tool install --python 3.13 skillevaluator"
+          },
+          {
+            "title": "免 key 质量检查", "desc": "不需要任何 key，跑静态质量评分。",
+            "code": "skillevaluator quality-check ./my-skill\nskillevaluator validate ./my-skill --tiers 1"
+          },
+          {
+            "title": "Harness 检查", "desc": "看 skill 在各 agent 里能否加载。",
+            "code": "skillevaluator harness-check ./my-skill"
+          },
+          {
+            "title": "跑全三层（需 key）", "desc": "配 NVIDIA Build key、扫描器、agent 沙箱后跑全部；--tiers 1,2 可跳过 live 评估。",
+            "code": "export SKILLEVAL_LLM_PROVIDER=nvbuild\nexport NVIDIA_API_KEY='nvapi-...'\nskillevaluator validate ./my-skill"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 Python 项目（uv + pyproject），src/ 放主代码，skills/ 放可安装技能，ci/ 放 CI 模板，examples/ 和 test/ 分开，还有 CITATION.cff 供论文引用。",
+        "tree": [
+          "SkillEvaluator/",
+          "├── src/                   主代码（含 tier3/referenceskills/text-analyzer）",
+          "├── skills/                可安装 skill 定义",
+          "├── ci/                    GitHub/GitLab CI 模板",
+          "├── config/ / docs/ / examples/  配置、文档、示例",
+          "├── scripts/ / fern/      脚本与文档生成",
+          "├── tests/                测试",
+          "├── Dockerfile / Makefile / pyproject.toml / uv.lock",
+          "├── .pre-commit-hooks.yaml / sonar-project.properties",
+          "├── CITATION.cff           论文引用信息",
+          "└── README.md / CONTRIBUTING.md / GOVERNANCE.md / SUPPORT.md / SECURITY.md"
+        ],
+        "modules": [
+          ["src/skillevaluator/tier3/", "live agent 评估与合成评测集生成，用 Harbor 跑沙箱 agent。"],
+          ["ci/", "可复用 CI 模板，把 11 项检查搬到任意仓库。"],
+          ["skills/", "装进 agent 的技能定义，让用户能直接问「我的 skill 好不好」。"],
+          ["CITATION.cff", "配合论文发布，支持学术引用。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "uv", "SkillSpector", "Gitleaks", "Bandit", "Harbor"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用 wordmark 和一句副标题开场：评估和改善 AI agent skill/plugin 的质量、安全、重叠、兼容性，以及跨 agent 的真实影响。接着点明核心方法——先质量检查，再对比有无 skill 的运行差异。",
+          "「Catch skill issues before merge」点出使用场景：用 CI 模板把仓库接进 SkillEvaluator，自动跑质量和安全门禁，不用自己写评测代码。并交代身份：skill 是符合 Agent Skills 规范的指令文件夹，SkillEvaluator 是 NVIDIA Verified Skills 流水线的一环。",
+          "Get started 给了清晰的路径分叉：免 key 先跑 quality-check（500+ 静态规则，不需要 LLM key），配了 NVIDIA Build 才解锁去重和 live 评估。Harness check 那段给出了极具体的示例输出表（哪个 agent 加载/降级/未加载以及原因），把「兼容性」这个抽象概念变成可诊断的字符数和路径问题。",
+          "README 用大量 <details> 折叠块组织信息：完整命令参考、三层概览、组合 pipeline、安装与第三方软件。每个命令都标了前提（scanner setup、Docker、dataset、provider key）和门禁行为（Tier1 总门禁、Tier2 默认门禁、Tier3 需 --block-on-agent-eval 才门禁）。结尾 Research and citation 给论文/PDF/DOI/BibTeX，Support 明确写 Experimental/无 SLA，Security 要求走私有渠道。整体是一份工程严谨、边界清晰的工具文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "免 key 就能跑质量打分，试用门槛极低",
+          "Harness Check 直接解决「skill 到底能不能被 agent 加载」的真实痛点",
+          "三层评估从静态到 live，能测出 skill 对任务的真实提升",
+          "CI 模板可复用，把评测门禁搬进任意仓库，不用自建体系",
+          "NVIDIA 背书 + 论文 + CITATION，可信度和可引用性都强"
+        ],
+        "watch": [
+          "标注 Experimental、无 SLA，生产环境要自行评估稳定性",
+          "Tier3 live 评估依赖 Docker、agent 沙箱和模型 key，配置较重",
+          "扫描器缺失会标记 INCOMPLETE 并非零退出，CI 要先备齐工具链",
+          "深度绑定 NVIDIA Build 生态，虽然也支持其他 provider",
+          "较新项目（2026-06），评分阈值和行为可能随版本变化"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/NVIDIA/SkillEvaluator"],
+          ["官方文档", "https://docs.nvidia.com/skills/skillevaluator/"],
+          ["README", "https://github.com/NVIDIA/SkillEvaluator/blob/main/README.md"],
+          ["CI 模板", "https://github.com/NVIDIA/SkillEvaluator/tree/main/ci"],
+          ["示例与报告", "https://github.com/NVIDIA/SkillEvaluator/tree/main/examples"],
+          ["贡献者", "https://github.com/NVIDIA/SkillEvaluator/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

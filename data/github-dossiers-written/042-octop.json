@@ -1,0 +1,150 @@
+{
+  "TencentCloud/Octop": {
+    "asOf": "2026-12-11",
+    "verdict": "腾讯云出的自托管 AI 助手平台——不只是工具，而是一个能并行运作的「数字生命体」：多用户、多 agent、多expert，单进程跑起 Web 控制台/CLI/十几种 IM 渠道/cron 定时任务，全部数据留在你自己的机器上。1.3 万星，MIT，Python。核心是 Octop Harness 栈 + 进程内 HarnessProcessor，SQLite 默认、PostgreSQL 可选，重启安全。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：开源、自托管的 AI 助手，通过多 agent 架构，为团队、家庭和个人构建一个既独立又协作的智能环境，全部跑在你自己的机器上。",
+          "它把自己定位成「数字生命体」而非工具——能并行运作。一个单进程同时服务 Web 控制台、CLI、IM 渠道（飞书、钉钉、QQ、微信、Telegram、Discord、Slack、WhatsApp、企业微信等）和 cron 自动化，全部共享一个控制面数据库（~/.octop/，默认 SQLite、可选 PostgreSQL）。",
+          "核心技术是 Octop Harness 栈——一组专注的 runtime 组合成单进程：Octop Harness（agent runtime：模型路由、工具、skill、对话 checkpoint）、Octop Gateway（多平台 IM 渠道桥，把消息归一到单一处理流水线）、Octop Memory（层级召回 + 全文搜索，agent 的记忆随 workspace 走）、Octop Browser（基于 CDP 的浏览器自动化，带持久 profile）。不用外部队列或消息代理，Web/IM/cron 全走一个进程内的 HarnessProcessor，启动时从控制面数据库重建全部状态，重启安全。",
+          "功能面很丰富。Experts：每个用户可有多个 expert，各有自己的 workspace/provider/channel/cron，16 种 MBTI 人格模板 + 自定义 system prompt，expert 库启动扫描、支持专家市场和部署内共享；AgentTeams（Beta）是协调者 + 成员 expert 做多步任务。Workspace 后端支持本地磁盘、Docker 沙箱、PostgreSQL、COS/S3 等。知识库 RAG、插件管理、ACP 双向集成（入场让 Zed/OpenCode 用你的 agent，出场把编码任务委派给 OpenCode/CodeBuddy/Claude Code/Codex）。",
+          "使用场景覆盖个人助理（写周报、整理笔记、管日程，记忆随 workspace 持久化）、家庭共享（一个管理员账号、全家共用、按成员分配 agent 和 expert）、团队助手（AgentTeams 或并行 agent，桥接 IM 到群聊）、开发加速（ACP 委派编码任务）、网页自动化（Browser AI + 远程桌面）、定时任务（自然语言配 cron）。",
+          "归属腾讯云（TencentCloud 组织），有中文 README（README_CN.md），主力 jubaoliang（324 次提交）加 jubaoliang-tencent（191 次）等腾讯工程师。路线图很进取：已交付共享资源池、专家共享、PC 客户端、插件市场；进行中有 AgentTeams、移动端、Managed Agents、云-边连续体。1.3 万星、689 issues。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "TencentCloud/Octop（MIT）"],
+          ["形态", "自托管多用户多 agent AI 助手平台"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "13,276 / 1,889"],
+          ["开放 issues", "689"],
+          ["创建 / 最近推送", "2026-07-08 / 2026-12-11"],
+          ["厂商 / 主页", "腾讯云 / octop.cloud"],
+          ["核心架构", "Octop Harness 栈 + 进程内 HarnessProcessor"],
+          ["存储", "SQLite 默认 / PostgreSQL 可选（控制面 ~/.octop/）"],
+          ["渠道", "Web/CLI/飞书/钉钉/QQ/微信/Telegram/Discord/企微等"],
+          ["扩展", "Expert 库 · Connectors(OAuth+MCP) · ACP · 插件市场"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "腾讯云团队项目，jubaoliang（324 次）与其腾讯账号 jubaoliang-tencent（191 次）合计贡献过半，liukewia、Bosheng0422 等构成团队。有中英 README、AGENTS.md、CHANGELOG、SECURITY，工程规范完整。",
+        "items": [
+          { "name": "jubaoliang", "role": "主力 · 324 次提交", "note": "核心开发者。", "url": "https://github.com/jubaoliang" },
+          { "name": "jubaoliang-tencent", "role": "191 次提交", "note": "腾讯账号，核心开发者。", "url": "https://github.com/jubaoliang-tencent" },
+          { "name": "liukewia", "role": "112 次提交", "note": "", "url": "https://github.com/liukewia" },
+          { "name": "Bosheng0422", "role": "97 次提交", "note": "", "url": "https://github.com/Bosheng0422" },
+          { "name": "ArvinQi", "role": "51 次提交", "note": "", "url": "https://github.com/ArvinQi" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "个人助理", "desc": "专属 agent 写周报、整理笔记、管日程，记忆随 workspace 持久化。" },
+          { "title": "家庭共享", "desc": "一个管理员账号全家共用，按成员分配 agent/expert，共享专家和知识库。" },
+          { "title": "团队助手", "desc": "AgentTeams 或并行 agent，桥接飞书/钉钉/企微/微信把任务路由到群聊。" },
+          { "title": "开发加速", "desc": "通过 ACP 把编码任务委派给 OpenCode/Claude Code，或在终端求助 AI。" },
+          { "title": "网页自动化", "desc": "Browser AI + 远程桌面，填表、截图、操作 GUI 应用。" },
+          { "title": "定时任务", "desc": "自然语言配 cron，agent 每天定时推送或跑任务。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "不用预装 Python——安装器用 uv 在 ~/.octop/ 的隔离 venv 里配 Python 3.12。一行脚本装完，octop init 向导建库和第一个管理员账号，octop run 启动，打开 127.0.0.1:8088。",
+        "items": [
+          {
+            "title": "安装", "desc": "macOS/Linux 一行脚本，Windows PowerShell；也可下桌面 App 或 PyPI 装。",
+            "code": "curl -fsSL https://download.octop.cloud/octop/scripts/install.sh | bash\n# Windows: irm https://download.octop.cloud/octop/scripts/install.ps1 | iex"
+          },
+          {
+            "title": "初始化", "desc": "交互向导在 ~/.octop/ 建 SQLite 库、JWT secret 和第一个管理员账号。",
+            "code": "octop init"
+          },
+          {
+            "title": "启动", "desc": "前台启动 API + Web 控制台，或注册成系统服务；打开 127.0.0.1:8088。",
+            "code": "octop run\n# http://127.0.0.1:8088"
+          },
+          {
+            "title": "浏览器自动化（可选）", "desc": "装 Playwright Chromium（系统已有 Chrome 会跳过），或在 dashboard 装。",
+            "code": "curl -fsSL https://download.octop.cloud/octop/scripts/install.sh | bash -s -- --extras browser"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Python 主项目（src/）+ dashboard/desktop/fnos 多端，plugins 插件目录、deploy 部署、docs 文档、tests 测试，还有 .cursor/.vscode/.githooks 等开发配置。",
+        "tree": [
+          "Octop/",
+          "├── src/                  后端核心（Harness/Gateway/Memory/Browser）",
+          "├── dashboard/            Web 控制台",
+          "├── desktop/              原生桌面客户端（Win/macOS/Linux）",
+          "├── fnos/                 FnOS NAS 打包",
+          "├── plugins/              内置与第三方插件",
+          "├── deploy/ / docs/       部署与文档",
+          "├── tests/ / conftest.py  测试",
+          "├── AGENTS.md / CHANGELOG.md / SECURITY.md / CONTRIBUTING.md",
+          "├── pyproject.toml / uv.lock / Makefile / mise.toml",
+          "└── README.md / README_CN.md / LICENSE"
+        ],
+        "modules": [
+          ["src/（Octop Harness）", "agent runtime：模型路由、工具、skill、对话 checkpoint。"],
+          ["src/（Octop Gateway）", "多 IM 平台消息归一到单一处理流水线。"],
+          ["src/（Octop Memory）", "层级记忆 + 全文搜索，随 workspace 持久化。"],
+          ["src/（Octop Browser）", "CDP 浏览器自动化，持久 profile。"],
+          ["plugins/", "插件安装管理，内置插件按需启用。"]
+        ],
+        "stack": ["Python", "MIT", "SQLite/PostgreSQL", "uv", "ACP", "MCP", "CDP 浏览器"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句话定位开场：更聪明的自托管 AI 助手，多用户多 agent。介绍段把它称作「数字生命体」——能并行运作，为团队家庭个人构建独立又协作的智能环境，全部跑在你机器上、隐私不打折，单进程启动让 Web 控制台/CLI/IM 集成触手可及。然后列出能聊的渠道（Web、飞书、钉钉、QQ、微信、Telegram、Discord、企业微信、HTTP/SSE/WebSocket）和扩展方式（expert 库、Connectors、ACP）。",
+          "Overview 段讲清单进程架构和共享控制面数据库（~/.octop/）。「What can you do」用六个场景（个人助理、家庭共享、团队助手、开发加速、网页自动化、定时任务）把用途铺开。Core Technology 段是理解项目的关键——讲清 Octop Harness 栈四个 runtime 和「不用外部队列、全走进程内 HarnessProcessor、重启从数据库重建状态」的设计。",
+          "Features 分服务器认证、Experts、渠道自动化、Surfaces、知识插件、ACP 几块细讲。Roadmap 分 Shipped/In progress/Planned 三段，坦诚标注 Beta 和 closed beta，并声明路线图可能变动。Quick start 给一行安装脚本、init 向导、启动命令和桌面 App/PyPI 等替代路径。",
+          "整体是一份产品化的 README，中英双语，把「自托管 + 多用户 + 多 agent + 全渠道 + 单进程」的差异化讲得很清楚。对注重隐私、想在家庭/小团队里共享 AI 助手的用户，这套架构很有吸引力；但 expert/workspace/渠道/ACP 的概念体系较复杂，上手要花时间理解。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "自托管、数据全留本机，隐私友好；单进程启动，部署相对简单",
+          "多用户多 expert + AgentTeams，家庭/团队共享场景覆盖好",
+          "十几 IM 渠道统一桥接，ACP 双向集成，扩展性强",
+          "Octop Harness 栈架构清晰，重启安全，记忆随 workspace 走",
+          "腾讯云维护、中英文档、路线图进取且坦诚标注成熟度"
+        ],
+        "watch": [
+          "较新项目（2026-07）、689 issues，快速迭代中稳定性待观察",
+          "expert/workspace/渠道/ACP 概念体系复杂，学习曲线不低",
+          "China 场景 IM（微信/QQ/钉钉/企微）集成好，但登录复用要注意安全边界",
+          "AgentTeams、移动端、Managed Agents 等仍在 Beta/内测",
+          "默认 SQLite，团队大规模用要切 PostgreSQL 并配好权限"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/TencentCloud/Octop"],
+          ["产品主页", "https://octop.cloud"],
+          ["README 中文", "https://github.com/TencentCloud/Octop/blob/main/README_CN.md"],
+          ["文档", "https://github.com/TencentCloud/Octop/tree/main/docs"],
+          ["AgentTeams 文档", "https://github.com/TencentCloud/Octop/blob/main/docs/expert-teams.md"],
+          ["贡献者", "https://github.com/TencentCloud/Octop/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

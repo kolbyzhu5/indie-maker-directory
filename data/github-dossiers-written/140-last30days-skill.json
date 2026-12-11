@@ -1,0 +1,159 @@
+{
+  "mvanhorn/last30days-skill": {
+    "asOf": "2026-12-11",
+    "verdict": "/last30days 自称「第一名的 agentic 社会搜索引擎」：不按编辑精选排名，而按真人投票、点赞、观看、以及真金白银的投注来排序——并行搜 Reddit、X、YouTube、TikTok、HN、Polymarket 等 15+ 来源，用真实互动给结果排序，再让 AI agent 汇总成一份可溯源报告。Python、MIT、83,317 星。典型用法是「见某人/某公司前先搜他最近 30 天干了什么」——LinkedIn 那种 2023 年没更新的资料比不了。前置条件关键：Reddit/HN/Polymarket/GitHub 零配置可搜，X/YouTube/TikTok 等要 API key 或浏览器会话。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：按「人们自己怎么说」而非「编辑选什么」来排名的社交搜索技能。核心主张——每天有数以百万计的人在各平台留下关于他们关注什么、信任什么的信号，/last30days 并行搜索这些来源、按真实互动给结果排序，再由 AI agent 汇总成一份可追溯到来源的报告。Google 给的是编辑决定发什么，/last30days 跟的是人们自己说什么。",
+          "排序信号很具体：Reddit 的投票、X 的点赞、YouTube 的视频文字稿、TikTok 的互动、Polymarket 的真金白银投注（人们为预测押钱）。一个 Reddit 讨论可能 1,500 赞而一篇文章无人问津，一个 TikTok 视频可能 360 万观看，一个预测市场可能有 6.6 万美元交易量——这些都被当作「人们关心什么」的信号，但要结合各平台性质与数字含义来看。",
+          "来源分两类：Reddit（含评论）、Hacker News、Polymarket、GitHub 直接可用，搜公司时还会读专利请求和招聘页；其余（X、YouTube、TikTok、arXiv、Techmeme、Digg、Instagram 等）要提供 API key 或允许的浏览器会话，首次运行有一个约 30 秒的设置向导帮你加。信息分散在各平台（各有 API、权限、密钥），给对密钥就能一次搜多个平台、排序对比、挑出值得读的。",
+          "v4 新增「秘密信号」：Patent Secret Signals（读公司当月美国专利申请，只提示不寻常或描述未发布东西的）、Jobs Page Secret Signals（读招聘页找暴露未来方向的岗位）、引用行（Reddit/X/YouTube/TikTok/Instagram 的最佳评论单列、必要时翻译、可引用视频里的一句话）、Polymarket 概率行（附概率变化）、Yahoo Finance 行（上市企业 30 天股价 vs S&P 500 与最大单日波动）、自动识别「Apple」是哪家公司及股票代码、经同意用登录账号搜 Reddit、Digg 覆盖全主题而非只 AI/科技。",
+          "来源边界：本地素材缓存中该仓库的 README 被提取成阿拉伯语版本（仓库有 14 种语言 README），本档案依据其真实语义转写为中文，关键人名、数字、功能名保留原文；细节以仓库 README.md 英文原版为准。",
+          "截至 2026-12-11，约 83,317 星、7,564 fork、54 个开放 issue，2026-01-23 创建、最近推送 2026-12-11。主语言 Python，MIT。仓库含 Python 与 Rust 两部分、mcp/ 与 skills/ 目录，14 种语言 README。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "mvanhorn/last30days-skill"],
+          ["形态", "Agent skill：社交搜索与研究（agentic social search）"],
+          ["主语言 / 许可证", "Python（含 Rust 部分） / MIT"],
+          ["Stars / Forks", "83,317 / 7,564"],
+          ["开放 issues", "54"],
+          ["创建 / 最近推送", "2026-01-23 / 2026-12-11"],
+          ["定位", "按真人互动而非编辑精选排序的 30 天社交搜索"],
+          ["核心来源（零配置）", "Reddit（含评论）、Hacker News、Polymarket、GitHub；公司主题加专利/招聘页"],
+          ["需授权来源", "X、YouTube、TikTok、arXiv、Techmeme、Digg、Instagram 等（API key / 浏览器会话）"],
+          ["排序信号", "投票/点赞/观看/视频文字稿/互动/预测市场真金白银"],
+          ["v4 新能力", "专利秘密信号、招聘秘密信号、引用行、Polymarket 概率行、Yahoo Finance 行、实体识别"],
+          ["安装", "Claude Code plugin marketplace / npx skills add（50+ agent）/ Grok / claude.ai / Claude Desktop MCP / 手动"],
+          ["运行环境", "Python 3.12+（Claude Desktop MCP 等场景）"],
+          ["README 语种", "14 种（含 README.zh-CN.md）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 mvanhorn 主导。本项目缓存未提供贡献者列表，此处不臆测具体人员，以作者与仓库为准。",
+        "items": [
+          { "name": "mvanhorn", "role": "作者 / 维护者", "note": "项目作者，/last30days 技能的创建者。", "url": "https://github.com/mvanhorn" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "见人前做功课", "desc": "搜某人最近 30 天在 X/Reddit/YouTube/GitHub 的动态，比过期的 LinkedIn 资料有用得多。" },
+          { "title": "公司情报", "desc": "看专利/招聘秘密信号、股价走势、Polymarket 概率，判断一家公司在做什么。" },
+          { "title": "发现新趋势", "desc": "问「AI agents 里什么在爆」，进 discovery 模式，输出 5–10 个按传播速度排序的主题+编号来源+跟进命令。" },
+          { "title": "追踪热点", "desc": "某事件出来后汇总多方说法与数据（讨论数、视频、投票、投注概率）。" },
+          { "title": "对比工具", "desc": "一次搜多个工具的 GitHub 星数、执行/记忆/安全/适用场景与社区口碑。" },
+          { "title": "旅行与尝鲜", "desc": "查主题公园哪些项目在维护、等待时间、年卡情况；或快速学一个技巧（如某 AI 图像工具的 prompt 写法）。" },
+          { "title": "招聘信号", "desc": "加 --hiring-signals 只要招聘相关信号，看岗位暴露的未来方向。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "按你的环境选一种安装方式；Reddit/HN/Polymarket/GitHub 开箱即搜，其余来源按向导补 API key 或浏览器会话。",
+        "items": [
+          {
+            "title": "Claude Code（推荐）",
+            "desc": "通过 marketplace 装，可自动更新；也可走 Agent Skills。两种方式都装会让 /last30days 出现两次，选一种。",
+            "code": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days\n# 或 npx skills add mvanhorn/last30days-skill -g -a claude-code"
+          },
+          {
+            "title": "Codex/Cursor/Copilot/Gemini 等",
+            "desc": "用 npx skills，支持 50+ agent；-g 装到用户级全项目可用，去掉则只装当前项目。",
+            "code": "npx skills add mvanhorn/last30days-skill -g\n# 指定 agent：npx skills add mvanhorn/last30days-skill -g -a codex -a cursor"
+          },
+          {
+            "title": "Claude Desktop（MCP）",
+            "desc": "从 release 下对应平台的 .mcpb，在 Settings > Extensions 添加，按需填 API key（存本机 Keychain），需 Python 3.12+。",
+            "code": "# darwin-arm64 / darwin-amd64 / linux-amd64 的 .mcpb\n# Windows 支持暂缓"
+          },
+          {
+            "title": "配置来源密钥",
+            "desc": "首次运行向导帮你加 X/YouTube/TikTok 等；可存 ~/.config/last30days/.env 或 macOS Keychain（交互脚本 setup-keychain.sh）。",
+            "code": "skills/last30days/scripts/setup-keychain.sh\n# 平台各需自己的访问方式；各环境密钥不互通"
+          },
+          {
+            "title": "开搜", "desc": "直接问一个人/公司/话题；加 --hiring-signals 只要招聘信号。",
+            "code": "/last30days Peter Steinberger\n/last30days Apple --hiring-signals\n/last30days what's exploding in AI agents?"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "技能仓库含 Python 搜索核心、Rust 组件、MCP 与多语言文档。按缓存目录树拆解。",
+        "tree": [
+          "last30days-skill/",
+          "├── skills/               技能本体（含 last30days 脚本）",
+          "├── mcp/                  MCP server 相关",
+          "├── rust/                 Rust 组件",
+          "├── scripts/ build 相关   构建/安装/密钥脚本",
+          "├── pyproject.toml uv.lock Python 依赖与锁文件",
+          "├── fixtures/ tests/      测试与样本",
+          "├── docs/ CONCEPTS.md CONFIGURATION.md  文档与概念/配置说明",
+          "├── .claude-plugin/ .codex-plugin/ .grok-plugin/  各 agent 插件清单",
+          "├── README*.md            14 种语言 README",
+          "└── AGENTS.md CLAUDE.md   给 agent 的约定"
+        ],
+        "modules": [
+          ["skills/", "技能入口与 Python 搜索脚本。"],
+          ["mcp/", "Claude Desktop 等用的 MCP server。"],
+          ["rust/", "原生组件。"],
+          ["docs/ + 多语言 README", "概念、配置与 14 语种文档。"]
+        ],
+        "stack": ["Python", "Rust", "MCP", "Agent Skills", "多平台 API", "uv"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 有 14 种语言版本（英/法/德/西/葡/日/简中/阿/波/土/越/俄/乌/印尼），顶部用一行标语立住差异——「第一名的 agentic 社会搜索引擎：按人们的投票、点赞、观看和真金白银排序，而不是编辑」。",
+          "核心叙事是「搜索形状的转变」：Google 是编辑决定发什么，/last30days 跟人们自己说什么；信息散落在各有 API/权限/密钥的平台，给对访问就能一次搜多个平台、排序对比。README 用「明天要见某人，普通搜索只给你 2023 年的 LinkedIn」这个场景切入，非常有代入感。",
+          "Uses（实际用例）是全文最厚的一节，每个例子都给命令 + 真实产出数据：见 Peter Steinberger（加入 OpenAI 做 Codex、对 Anthropic 封禁外部 agent 的态度、23 个 PR 合并率 85%、LobsterOS、r/ClaudeCode 高赞讨论）；看 Apple/Alphabet 在做什么（招聘/专利秘密信号、股价 vs S&P 500）；发现趋势、追踪事件、对比工具、理解国际事件、规划旅行、快速学技巧。例子覆盖商务、投资、新闻、生活，展示面很广。",
+          "What's new 段把 v4 的六项新能力逐条列出（专利/招聘秘密信号、引用行、Polymarket 概率行、Yahoo Finance 行、实体识别、登录态 Reddit、Digg 全主题），并诚实提醒「本页描述主分支当前代码，可能与你装的版本不同」。",
+          "Installation 段覆盖极广：Claude Code（marketplace / Agent Skills）、Telegram/WhatsApp 试玩、Grok（xAI Build CLI / Grok Bot）、Codex/Cursor/Copilot/Gemini 等 50+ agent（npx skills）、DeepSeek Harness、claude.ai 网页、Claude Desktop（.mcpb + Python 3.12+）、OpenClaw（TweetClaw 可选）、手动安装（软链接保持同步）。还专门说明两种 Claude 安装方式都装会重复显示、密钥各环境不互通、Windows 暂缓等坑。",
+          "来源边界提醒：本地缓存提取到的是阿拉伯语 README（脚本选中了 README.ar.md），本档案已按语义转写，关键实体与数字保留原文。整份 README 的气质是「强主张 + 大量真实用例 + 安装无死角」，用可验证的具体产出证明「社会搜索」比传统搜索多看到什么。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "排序维度独特：按真人互动与真金白银，而非编辑精选",
+          "15+ 来源并行搜索，覆盖社交/预测市场/专利/招聘/股价",
+          "用例真实具体，每个都带可核对的数据与来源",
+          "安装方式覆盖 50+ agent，零配置来源开箱即搜",
+          "v4 的秘密信号（专利/招聘）能挖出未公开动向",
+          "MIT 开源、14 种语言文档、issue 仅 54 个"
+        ],
+        "watch": [
+          "X/YouTube/TikTok 等关键来源要 API key 或浏览器会话，配置有门槛也有成本",
+          "各平台数字含义不同（点赞/观看/投注），需理解语境，不能简单等同",
+          "报告依赖 agent 汇总，结论需回看溯源行核验",
+          "Claude Desktop 等场景要 Python 3.12+，Windows 支持暂缓",
+          "同一 skill 多种方式安装会重复显示，密钥各环境不互通",
+          "README 示例数字是当时的报告快照，不是实时数据"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/mvanhorn/last30days-skill"],
+          ["中文 README", "https://github.com/mvanhorn/last30days-skill/blob/main/README.zh-CN.md"],
+          ["概念说明", "https://github.com/mvanhorn/last30days-skill/blob/main/CONCEPTS.md"],
+          ["配置说明", "https://github.com/mvanhorn/last30days-skill/blob/main/CONFIGURATION.md"]
+        ]
+      }
+    ]
+  }
+}

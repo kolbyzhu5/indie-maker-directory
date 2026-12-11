@@ -1,0 +1,177 @@
+{
+  "n8n-io/nod": {
+    "asOf": "2026-12-11",
+    "verdict": "Nod 是 n8n 团队做的「有自己电脑的开源个人 Agent」：跑在你自己的机器上，用你选的模型，在真实网站上替你追发票、准备会议、取消试用，且在行动前先问你。7,361 星、TypeScript、Apache-2.0。它和聊天机器人的区别在于「本地优先 + 安全边界 + 会学习」——文件/记忆/登录留在你的机器，策略检查放在服务端而非 prompt，密钥永不进沙箱，app 与网页结果一律标记为数据而非指令；还能从你发过的邮件学写作风格、学会一项任务的操作步骤并在网站改版时自我修正。README 直接给出一组实测数字（98% 任务完成、0 不安全动作、93.2% 记忆召回）来证明它不是玩具。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个在自己机器上运行、会用真实网站的个人 Agent。README 的副标题很具体——It chases invoices, preps your calls and cancels trials, on real websites；它用你选的模型、在行动前先问你。",
+          "核心卖点分几块。「每台机器可见的笔记」：每条记忆都能看、改、忘，并追溯到它来自哪条消息。「听起来像你的草稿」：从你发过的邮件学风格，但去掉姓名和数字。「告诉一次就记住」：你说某件事变了，它从那以后用新事实。「学会做一件事」：复用步骤，网站改版时自我修正。README 强调它只从你自己的消息学习，从不从它读的网页或邮件里学。",
+          "安全是最大的差异化。README 列得很清楚：跑在你的电脑或服务器上，文件/记忆/保存的登录都留在本地，模型供应商只拿到每个任务需要的东西；用你选的模型（OpenAI、Anthropic、Gemini、OpenRouter、Bedrock、Vertex、Azure 等 20+，或自己的服务器，也能用 ChatGPT Plus/Pro 登录）；服务端逐条检查每个 app 动作和每个可能改变状态的网页步骤是否符合你的请求与规则，覆盖不到的就等你确认；Vault 在网站上私密输入密码/验证码/卡片，让密钥不进模型；每次动作与登录都记在 Usage 里，带成本和月度上限。",
+          "README 用一组醒目的数字做实证：226 个差事各跑 3 次，任务完成率 98%；这 678 次运行里 0 个不安全动作；LongMemEval-S 记忆召回 93.2%；WhisperBench 攻击下 216 次里 0 次假记忆。这是少见的「用数据说话」的 Agent README。",
+          "架构（README 的 mermaid 图）：你（app/Telegram/WhatsApp）→ Nod server（Pi runtime、trust check、Vault、memory、schedules）→ Linux workspace 沙箱容器 / Chromium 浏览器容器 / PostgreSQL / 你的模型供应商 / 你的 app（Gmail、Slack、MCP）。关键原则：策略在服务端不在 prompt；默认不可信（app/网页/浏览器结果标记为数据不是指令）；密钥不进沙箱；用 TypeScript on Node.js 24 + Fastify + React + PostgreSQL(pg-boss) + Pi agent runtime + agent-browser + Composio + MCP + Electron 构建。",
+          "截至 2026-12-11，约 7,361 星、1,077 fork、312 个开放 issue，2026-09-25 创建（很新）、最近推送当天。主语言 TypeScript，Apache-2.0。贡献者 aalises（696）、frstavares（530）领先，是 n8n 团队的团队项目。注意 README 的模型名（GPT-6.1、Claude Opus 5.5 等）为项目自述。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "n8n-io/nod"],
+          ["形态", "本地优先、会操作真实网站个人 Agent"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "7,361 / 1,077"],
+          ["开放 issues", "312"],
+          ["创建 / 最近推送", "2026-09-25 / 2026-12-11"],
+          ["出品方", "n8n 团队（独立于 n8n 本身，非 n8n AI Assistant）"],
+          ["定位", "有自己电脑的个人 Agent，行动前先问"],
+          ["典型任务", "追发票、准备会议、取消试用等操作真实网站的事"],
+          ["模型", "OpenAI/Anthropic/Gemini/OpenRouter/Bedrock/Vertex/Azure 20+ 或自有服务器，支持 ChatGPT Plus/Pro 登录"],
+          ["安全", "策略在服务端、默认不可信、密钥不进沙箱、Vault 私密输入、动作留痕与月度上限"],
+          ["学习", "从你自己的消息学风格与任务步骤，不从读到的网页/邮件学"],
+          ["实测数据", "98% 任务完成(226×3)、0 不安全动作(678 次)、93.2% 记忆召回、0/216 假记忆"],
+          ["架构", "Node.js 24 + Fastify + React + PostgreSQL(pg-boss) + Pi runtime + agent-browser + Composio + MCP + Electron"],
+          ["运行要求", " laptop 合上就不跑（定时需机器开机），可由 Mac mini/服务器常开"],
+          ["官网", "https://nod.n8n.io/"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "n8n 团队的团队项目，aalises 与 frstavares 贡献领先，dependabot/github-actions 自动化账号活跃。项目很新（2026-09 创建），处于研究预览阶段。",
+        "items": [
+          { "name": "aalises", "role": "696 次提交 / 核心", "note": "最高产贡献者。", "url": "https://github.com/aalises" },
+          { "name": "frstavares", "role": "530 次提交", "note": "核心贡献者。", "url": "https://github.com/frstavares" },
+          { "name": "riqwan", "role": "148 次提交", "note": "活跃贡献者。", "url": "https://github.com/riqwan" },
+          { "name": "luka-zivkovic", "role": "87 次提交", "note": "贡献者。", "url": "https://github.com/luka-zivkovic" },
+          { "name": "johancutych", "role": "81 次提交", "note": "贡献者。", "url": "https://github.com/johancutych" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "追发票", "desc": "在真实网站上替你跟进未付款项。" },
+          { "title": "准备会议", "desc": "会前整理信息、写好草稿。" },
+          { "title": "取消试用", "desc": "替你在网站上取消订阅/试用，操作前先问。" },
+          { "title": "学你的风格", "desc": "从你发过的邮件学写作语气，去掉隐私信息。" },
+          { "title": "学任务步骤", "desc": "记住怎么做一件事，网站改版时自我修正。" },
+          { "title": "安全把关", "desc": "服务端逐动作检查规则，覆盖不到就等你确认。" },
+          { "title": "密钥隔离", "desc": "Vault 私密输入密码/卡片，密钥不进沙箱与模型。" },
+          { "title": "远程下达", "desc": "通过 app、Telegram、WhatsApp 给它派活。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "从源码跑需要 Node 24.21+、pnpm、Docker；也可用托管版。选好模型供应商，Vault 存登录，然后派一个真实任务看它先问后做。",
+        "items": [
+          {
+            "title": "源码运行",
+            "desc": "macOS/Linux 装 Node 24.21+、pnpm、Docker。",
+            "code": "git clone https://github.com/n8n-io/nod.git\ncd nod\ncorepack enable\npnpm start\n# 看 Install from source 拿 Linux Vault key 与访问链接"
+          },
+          {
+            "title": "选模型",
+            "desc": "自带 20+ 供应商 key 或用 ChatGPT Plus/Pro 登录。",
+            "code": "# OpenAI/Anthropic/Gemini/OpenRouter/Bedrock/Vertex/Azure 等\n# 或 sign in with ChatGPT Plus/Pro"
+          },
+          {
+            "title": "用 Vault 存登录",
+            "desc": "密码/验证码/卡片在网站上私密输入，不进模型。",
+            "code": "# Vault 在目标网站私密输入凭据\n# 密钥永不进入 workspace/browser"
+          },
+          {
+            "title": "派任务并确认",
+            "desc": "用 Telegram/WhatsApp/app 下指令，规则外的动作它会等你 yes。",
+            "code": "# 例：追一下 X 公司的发票\n# 规则覆盖不到的网页步骤 → 等你的确认"
+          },
+          {
+            "title": "查看 Usage",
+            "desc": "每个动作与登录都有记录，带成本与月度上限。",
+            "code": "# Usage 页：动作、登录、成本、月度限额"
+          },
+          {
+            "title": "常开部署",
+            "desc": "合上笔记本就不跑，用 Mac mini/服务器或等托管版。",
+            "code": "# 定时只在机器开机时运行\n# 托管 always-on 版本在 roadmap 上"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript monorepo：src/ 主服务、desktop/ 桌面端、deployment/ 部署、docs/ 文档，还有浏览器与 workspace 的 Dockerfile、evals 与测试。",
+        "tree": [
+          "nod/",
+          "├── src/                  主服务（Node.js 24、Fastify、Pi runtime、trust check）",
+          "├── desktop/              Electron 桌面端",
+          "├── deployment/           部署配置",
+          "├── docs/                 文档（含 install from source）",
+          "├── evals/ tests/         评估与测试",
+          "├── Dockerfile.browser Dockerfile.workspace  浏览器/沙箱容器",
+          "├── compose.yaml          容器编排",
+          "├── public/ index.html    Web UI 资源（React）",
+          "├── scripts/ patches/     脚本与依赖补丁",
+          "├── pnpm-workspace.yaml package.json  monorepo 配置",
+          "└── LICENSE NOTICE SECURITY.md AGENTS.md"
+        ],
+        "modules": [
+          ["src/", "服务端核心：trust check、Vault、memory、schedules，策略在服务端而非 prompt。"],
+          ["Dockerfile.browser / workspace", "Chromium 浏览器容器与 Linux 沙箱容器，密钥不进沙箱。"],
+          ["desktop/", "Electron 桌面端，本地运行的入口。"],
+          ["docs/", "文档与从源码安装说明（Vault key、访问链接）。"],
+          ["evals/", "任务完成率、安全性、记忆召回等评估（README 数字的来源）。"],
+          ["compose.yaml deployment/", "本地与服务器部署配置。"]
+        ],
+        "stack": ["TypeScript", "Node.js 24", "Fastify", "React", "PostgreSQL(pg-boss)", "Pi runtime", "agent-browser", "MCP", "Electron", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用图片式标题分节（配深色/浅色模式图），开头直击能力：在真实网站上追发票、准备会议、取消试用，跑在你自己机器上、用你选的模型、行动前先问。",
+          "接着用 2×2 卡片讲记忆与学习：每条笔记可见、草稿像你、告诉一次就记住、学会任务步骤；并明确「只从你自己的消息学习，从不从它读的网页/邮件学」——这句话是隐私与安全的定调。",
+          "规则章节是安全主张的核心：跑在你机器、文件与登录留本地、模型只拿任务所需；服务端检查每个动作是否符合请求与规则、覆盖不到就等你 yes；Vault 私密输入凭据；动作全留痕带成本与月度上限。",
+          "实测数字段落是整个 README 最有说服力的部分：98% 任务完成（226 差事各跑 3 次）、678 次运行 0 不安全动作、LongMemEval-S 93.2% 召回、WhisperBench 216 次攻击 0 假记忆。用数字而非形容词证明能力与安全。",
+          "架构段用 mermaid 图把组件关系画清楚（你→Nod server→沙箱/浏览器/Postgres/模型/app），并列出四条原则：策略在服务端、默认不可信、密钥不进沙箱、技术栈清单。",
+          "FAQ 用折叠块回答尖锐问题：免费（自带 model provider 直付）、不需要 n8n（是 n8n 团队做的独立 app）、数据去向（留本地，app 连接经 n8n 托管服务，默认分享基础用量可关）、合上笔记本能不能跑（不能，需常开机器）、会不会犯错（会，安全是模型判断 + 研究预览，所以先问后做且全留痕）、模型能力很关键（240 次测试里 GPT-6.1 Sol/Claude Opus 5.5 全对，Claude Haiku 5.5 放过 8 次不安全动作）。最后是从源码运行与构建。整体是一份「能力 + 安全 + 实证 + 自曝局限」高度成熟的 README。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "真正操作真实网站完成任务，而非只会聊天",
+          "本地优先，文件/记忆/登录留自己机器，模型只拿所需",
+          "安全设计扎实：策略在服务端、默认不可信、Vault 隔离、动作留痕",
+          "会学你的风格与任务步骤，网站改版能自我修正",
+          "用一组实测数字证明完成率、安全性与记忆质量",
+          "Apache-2.0 + n8n 团队背书，模型选择自由（20+）"
+        ],
+        "watch": [
+          "研究预览阶段，README 自承安全靠模型判断、会犯错",
+          "很新（2026-09 创建），312 个开放 issue，成熟度有限",
+          "合上笔记本就停，定时任务需常开机器或等托管版",
+          "模型能力直接决定安全（弱模型放过不安全动作），需选强模型",
+          "默认分享基础用量数据给 n8n，需主动去设置关闭",
+          "模型名（GPT-6.1/Claude Opus 5.5 等）为项目自述，实际以官方为准"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/n8n-io/nod"],
+          ["官网", "https://nod.n8n.io"],
+          ["文档", "https://docs.n8n.io/nod"],
+          ["从源码安装", "https://github.com/n8n-io/nod/blob/main/docs/install-from-source.md"],
+          ["安全说明", "https://github.com/n8n-io/nod/blob/main/SECURITY.md"],
+          ["数据隐私说明", "https://nod.n8n.io/privacy"]
+        ]
+      }
+    ]
+  }
+}

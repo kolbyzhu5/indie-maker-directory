@@ -1,0 +1,182 @@
+{
+  "harry0703/MoneyPrinterTurbo": {
+    "asOf": "2026-12-11",
+    "verdict": "MoneyPrinterTurbo 是一个 All-in-One 的 AI 短视频生成器：给一个主题或关键词，它自动写脚本、找相关素材、加字幕和背景音乐，再用 ffmpeg 合成高清短视频，主打 TikTok/YouTube Shorts/Instagram Reels 这类竖屏短内容。148,748 星、MIT、Python，是中文 AI 自媒体圈最出圈的项目之一。它提供 WebUI、桌面版和 CLI 三种用法，靠各大模型 API 驱动，README 的显著位置被赞助商（Kimi、火山引擎、APIMart 等）占据——这本身就是它商业热度的侧写。作者 harry0703 一人 427 次提交主导，属于清晰的个人项目。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：输入主题或关键词，一键产出带脚本、素材、字幕、配乐的高清短视频。README 的标语很直白——Start with a topic or keyword，它写脚本、找相关素材、加字幕和背景音乐，最后合成 HD 短视频。",
+          "它是自动化工作流，不是单一模型：脚本生成、关键词提取、素材检索、字幕、配音（TTS）、ffmpeg 合成串成一条流水线。README 提到 Kimi K3.1 Pro 在里头负责写脚本和提取决定最终素材的搜索关键词——「理解得越好，素材越相关」。",
+          "产品形态齐全：项目根目录有 webui/、desktop/、cli.py、main.py，同时提供多个 docker-compose 变体（普通、GPU、Claude、release），并配 webui.sh / webui.bat 一键启动脚本。配置文件是 config.example.toml。",
+          "多语言 README（README.md / README-en.md / README-ja.md）说明它有大量海外用户。14.8 万星、2.4 万 fork 的量级，在 AI 应用层项目里属于头部。",
+          "一个必须点出的现实：README 里「Special Thanks」部分几乎全是赞助商广告——Kimi、火山引擎方舟、APIMart、Metaso、ModelGo、Modelflare、Infistar、OfoxAI、算力云、UCloud AstraFlow 等，纷纷给 API 折扣和注册返利。这既说明项目流量巨大、变现能力强，也意味着 README 的「内容密度」被商业信息稀释，读技术细节要跳过这段。",
+          "截至 2026-12-11，仓库 148,748 stars、24,054 forks、107 issues，创建于 2024-03-11，最近推送 2026-12-09。贡献榜 harry0703 427、rudycelekli 209，其余多为个位数——典型的创始人主导 + 少量活跃贡献者。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "harry0703/MoneyPrinterTurbo"],
+          ["形态", "一键式 AI 短视频生成工作流"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "148,748 / 24,054"],
+          ["开放 issues", "107"],
+          ["创建 / 最近推送", "2024-03-11 / 2026-12-09"],
+          ["作者", "harry0703（个人项目，427 次提交主导）"],
+          ["核心流程", "主题/关键词 → 脚本 → 关键词提取 → 素材检索 → 字幕 → 配乐 → ffmpeg 合成"],
+          ["使用方式", "WebUI、桌面应用、CLI、Docker"],
+          ["视频合成", "ffmpeg"],
+          ["大模型", "多家 LLM/视频/图像模型 API（Kimi、DeepSeek、GPT 等，可配置）"],
+          ["配置", "config.example.toml"],
+          ["目标平台", "TikTok、YouTube Shorts、Instagram Reels 等竖屏短视频"],
+          ["多语言文档", "README.md / -en / -ja"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人主导项目。作者 harry0703 提交量是第二名的两倍，产品方向和商业化节奏由作者掌控；赞助商众多说明项目有强变现能力，但社区贡献分散。",
+        "items": [
+          { "name": "harry0703", "role": "作者 / 427 次提交", "note": "项目创始人，主导开发与方向。", "url": "https://github.com/harry0703" },
+          { "name": "rudycelekli", "role": "209 次提交", "note": "第二活跃贡献者。", "url": "https://github.com/rudycelekli" },
+          { "name": "c020627", "role": "37 次提交", "note": "活跃贡献者。", "url": "https://github.com/c020627" },
+          { "name": "tanishqbaweja", "role": "24 次提交", "note": "贡献者。", "url": "https://github.com/tanishqbaweja" },
+          { "name": "yyhhyyyyyy", "role": "22 次提交", "note": "贡献者。", "url": "https://github.com/yyhhyyyyyy" },
+          { "name": "vuisme", "role": "14 次提交", "note": "贡献者。", "url": "https://github.com/vuisme" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "主题成片", "desc": "给一个主题/关键词，自动产出完整短视频。" },
+          { "title": "批量矩阵号内容", "desc": "面向 TikTok/Shorts/Reels 的批量短视频生产。" },
+          { "title": "自动字幕", "desc": "生成并叠加字幕。" },
+          { "title": "AI 配音", "desc": "TTS 把脚本转成旁白。" },
+          { "title": "素材检索", "desc": "从脚本提取关键词，自动找相关视频素材。" },
+          { "title": "WebUI 操作", "desc": "通过网页界面配置与生成，webui.sh/webui.bat 一键启动。" },
+          { "title": "桌面版", "desc": "desktop/ 目录提供桌面应用形态。" },
+          { "title": "CLI / Docker", "desc": "cli.py 命令行入口，多个 docker-compose 变体覆盖 GPU/Claude/release 场景。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "核心是配好大模型 API Key 后启动 WebUI；配置模板见 config.example.toml。README 因赞助内容很长，真正的安装步骤建议看文档目录或英文 README。",
+        "items": [
+          {
+            "title": "获取项目",
+            "desc": "clone 仓库并查看配置模板。",
+            "code": "git clone https://github.com/harry0703/MoneyPrinterTurbo.git\ncd MoneyPrinterTurbo\n# 配置参考 config.example.toml"
+          },
+          {
+            "title": "配置模型 API",
+            "desc": "按 config.example.toml 填入所选大模型/图像/视频服务的 API Key。",
+            "code": "# 编辑 config.toml（由 config.example.toml 复制而来）\n# 填入 LLM / TTS / 素材服务的密钥"
+          },
+          {
+            "title": "启动 WebUI",
+            "desc": "一键脚本启动网页界面。",
+            "code": "./webui.sh      # macOS / Linux\nwebui.bat       # Windows"
+          },
+          {
+            "title": "CLI 生成",
+            "desc": "命令行入口适合脚本化与批量。",
+            "code": "python cli.py    # 详见项目文档参数"
+          },
+          {
+            "title": "Docker 部署",
+            "desc": "多个 compose 变体覆盖不同硬件/模型需求。",
+            "code": "docker compose up            # 普通\ndocker compose -f docker-compose.gpu.yml up   # GPU\n# 另有 .claude / .release 变体"
+          },
+          {
+            "title": "先跑一个主题",
+            "desc": "在 WebUI 输入主题/关键词，检查脚本、素材、字幕、配乐是否符合预期再批量。",
+            "code": "# 输入 topic/keyword → 生成脚本 → 生成素材 → 合成 MP4"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库按 WebUI、桌面、CLI、配置、脚本、资源、文档分块，是典型的「应用层工具」布局——重点在流程编排与外部 API 集成，而不是底层算法。",
+        "tree": [
+          "MoneyPrinterTurbo/",
+          "├── webui/                 Web 界面与后端",
+          "├── desktop/               桌面应用",
+          "├── app/                   核心业务逻辑（脚本、素材、字幕、合成）",
+          "├── cli.py                  CLI 入口",
+          "├── main.py                主入口",
+          "├── config.example.toml    配置模板（API Key 等）",
+          "├── resource/              字体、素材等资源",
+          "├── scripts/               辅助脚本",
+          "├── docs/                  文档",
+          "├── test/                  测试",
+          "├── webui.sh / webui.bat   一键启动脚本",
+          "├── Dockerfile* docker-compose*.yml  容器化（含 GPU/Claude/release 变体）",
+          "├── requirements.txt pyproject.toml uv.lock  依赖管理",
+          "├── README.md / -en / -ja  多语言文档",
+          "└── LICENSE（MIT）"
+        ],
+        "modules": [
+          ["app/", "核心流水线：脚本生成、关键词/素材检索、字幕、TTS、ffmpeg 合成。"],
+          ["webui/", "网页界面与后端服务，是普通用户最主要的入口。"],
+          ["desktop/", "桌面应用封装，降低本地使用门槛。"],
+          ["cli.py / main.py", "命令行与主程序入口，支撑脚本化批量生成。"],
+          ["config.example.toml", "集中管理各家模型 API Key 与运行参数。"],
+          ["resource/", "字体与素材资源，直接影响成片的字幕与画面效果。"],
+          ["docker-compose*.yml", "多部署变体，覆盖 GPU 加速与不同模型Providers。"],
+          ["README.md", "含大量赞助商信息，技术读者应重点看功能描述与文档入口。"]
+        ],
+        "stack": ["Python", "ffmpeg", "WebUI", "大模型 API", "TTS", "Docker", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 结构特殊：开头是产品定位与截图，紧接着 Special Thanks 赞助商长列表，占了绝大部分篇幅。Kimi、火山引擎、APIMart、Metaso、ModelGo、Modelflare、Infistar、OfoxAI、算力云、UCloud 等依次登场，各自带 API 折扣码和注册返利。这是一份「商业化程度极高」的 README。",
+          "实质信息集中在开头几句：All-in-One AI Short Video Generator；给主题/关键词，自动写脚本、找素材、加字幕和配乐、合成 HD 短视频。配合 Kimi K3.1 Pro 写脚本和提取搜索关键词的说明，能看出它把「理解内容→找对素材」当作成片质量的关键。",
+          "赞助商信息虽是广告，但也有信息价值：它透露了项目实际调用的模型生态——Kimi/DeepSeek/GPT 写脚本，Seedance/MiniMax H3/Wan/Veo 等做视频，GPT Image/Seedream 做封面，以及大量国内 API 聚合平台。想复现的用户能据此知道去哪里配 Key。",
+          "多语言 README（中/英/日）与 14.8 万星说明它的受众跨越国界。TOPICS 标签（ai-video-generator、tiktok、youtube-shorts、subtitles、text-to-speech、ffmpeg）准确概括了产品定位。",
+          "需要提醒的是：赞助内容让 README 的信息信噪比偏低，且各家赞助商的「独家折扣」会随时间失效。真正可靠的用法信息在 docs/ 目录和英文 README 里，不要被广告带偏。",
+          "整体看，这是一份「流量型产品」的 README：它先是商业展示橱窗，其次才是技术文档。对想快速上手的人，直接从 config.example.toml + webui.sh 入手比通读 README 高效得多。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "一键式工作流，从主题到成片全自动，门槛低",
+          "WebUI/桌面/CLI/Docker 多形态，覆盖不同使用习惯",
+          "短视频垂类做得深：字幕、TTS、素材检索、ffmpeg 合成齐全",
+          "14.8 万星、2.4 万 fork，社区活跃、案例丰富",
+          "MIT 许可，可自由二次开发与商用（注意素材/模型各自的授权）",
+          "多语言文档，国内外用户都能上手"
+        ],
+        "watch": [
+          "README 大半是赞助广告，技术信息密度低，需自行过滤",
+          "强依赖多家第三方模型 API，成本与可用性受供应商影响",
+          "成片质量高度依赖脚本/素材/模型，容易产出同质化内容",
+          "素材与音乐的版权风险需自行评估，尤其商用发布场景",
+          "作者一人主导，issues 虽少但响应与长期维护看个人投入",
+          "API Key 配错或供应商改价会直接影响可用性与成本"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/harry0703/MoneyPrinterTurbo"],
+          ["README", "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/README.md"],
+          ["英文 README", "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/README-en.md"],
+          ["文档目录", "https://github.com/harry0703/MoneyPrinterTurbo/tree/main/docs"],
+          ["配置模板", "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/config.example.toml"],
+          ["项目主页", "https://github.com/harry0703/MoneyPrinterTurbo"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "LadybirdBrowser/ladybird": {
+    "asOf": "2026-12-11",
+    "verdict": "真正的独立浏览器——不套 Chromium、不套 Gecko，从零自建一套基于 Web 标准的引擎（LibWeb/LibJS/LibWasm）。它从 SerenityOS 剥离独立，由 SerenityOS 创始人、前 Apple WebKit 工程师 Andreas Kling（GitHub 账号 awesomekling，2.7 万余次提交）领衔。多进程架构 + 每站点沙箱隔离。7.1 万星，BSD-2-Clause，2026 年仍在 alpha 高速开发。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个真正独立的网页浏览器，用的是自己写的、基于 Web 标准的新引擎，而不是把 Chromium/Gecko/WebKit 换层皮。目标是做出一个完整的、能日常用的现代浏览器。",
+          "架构上它用多进程：一个 UI 主进程、若干 WebContent 渲染进程，外加网络、图像解码、合成、媒体等 helper 进程。不同站点的文档跑在各自独立的渲染进程里，互相之间、和系统之间都做沙箱隔离；图像解码和网络按站点分进程，就是为了对抗恶意内容时更稳。",
+          "目前很多核心库继承自 SerenityOS——LibWeb（渲染引擎）、LibJS（JS 引擎）、LibWasm（WebAssembly）、LibCrypto/LibTLS、LibHTTP、LibGfx（2D 图形/图像解码）、LibUnicode、LibMedia、LibCore（事件循环/OS 抽象）、LibIPC（进程间通信）。可以说 Ladybird 是把 SerenityOS 里那套浏览器栈单独拿出来，做成一个跨平台独立浏览器。",
+          "血缘是关键考据点：2024 年 5 月从 SerenityOS 项目独立出来，成立 LadybirdBrowser 组织，主心骨正是 SerenityOS 的创始人 Andreas Kling。他在 Apple 做过 WebKit，积累多年后先做 SerenityOS（一个类 Unix 的玩具操作系统），再把其中的浏览器引擎单飞。这条线解释了为什么一个 2024 年才独立的项目能一下拿出完整引擎。",
+          "现在还处在 alpha 阶段——官网 ladybird.org 提供 Linux/macOS 的 alpha 版下载，Windows 要走 WSL2。它不适合当主力浏览器，但工程野心和完成度在独立浏览器里属于第一梯队。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "LadybirdBrowser/ladybird（BSD-2-Clause）"],
+          ["形态", "真正独立的网页浏览器（自研引擎）"],
+          ["描述", "Truly independent web browser"],
+          ["主语言", "Rust（GitHub 标记）；核心库大量承袭 SerenityOS 的 C++ 体系"],
+          ["Stars / Forks", "71,333 / 3,453"],
+          ["开放 issues", "865"],
+          ["创建 / 最近推送", "2024-05-30 / 2026-12-11"],
+          ["组织 / 官网", "LadybirdBrowser（Organization）/ ladybird.org"],
+          ["核心引擎", "LibWeb · LibJS · LibWasm · LibGfx · LibTLS"],
+          ["架构", "多进程 + 每站点沙箱隔离"],
+          ["血缘", "2024 年从 SerenityOS 剥离独立"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "提交高度集中在 awesomekling 一人——这是 SerenityOS 创始人 Andreas Kling，前 Apple WebKit 工程师，Ladybird 的灵魂人物。其余是核心引擎各模块的长期贡献者。",
+        "items": [
+          { "name": "awesomekling", "role": "创始/主力 · 27,890 次提交", "note": "即 Andreas Kling，SerenityOS 创始人、前 Apple WebKit 工程师，项目领衔者。", "url": "https://github.com/awesomekling" },
+          { "name": "trflynn89", "role": "核心贡献 · 5,918 次提交", "note": "主要参与 LibWeb/LibJS 等引擎模块。", "url": "https://github.com/trflynn89" },
+          { "name": "kalenikaliaksandr", "role": "核心贡献 · 5,308 次提交", "note": "", "url": "https://github.com/kalenikaliaksandr" },
+          { "name": "AtkinsSJ", "role": "核心贡献 · 4,053 次提交", "note": "", "url": "https://github.com/AtkinsSJ" },
+          { "name": "shannonbooth", "role": "核心贡献 · 4,036 次提交", "note": "", "url": "https://github.com/shannonbooth" },
+          { "name": "linusg", "role": "核心贡献 · 3,472 次提交", "note": "", "url": "https://github.com/linusg" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "独立浏览", "desc": "不依赖任何主流内核，自己解析和渲染网页，给浏览器生态提供真正的第四种选择。" },
+          { "title": "Web 标准渲染", "desc": "LibWeb 渲染引擎 + LibJS 引擎 + LibWasm，跑现代网页、JS 和 WebAssembly。" },
+          { "title": "安全隔离", "desc": "多进程 + 每站点沙箱，网络与图像解码按站点分进程，抗恶意内容。" },
+          { "title": "完整基础库", "desc": "自带加密/TLS、HTTP、图形、Unicode、音视频、进程通信，不靠系统现成组件。" },
+          { "title": "跨平台", "desc": "Linux、macOS、Windows（WSL2）以及多种 Unix 都能跑。" },
+          { "title": "参与开发", "desc": "Discord 讨论 issue 与开发，有 CONTRIBUTING 和新手入门指南。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "普通用户直接下 alpha 版最快；想折腾或参与开发就自己编译。项目还在 alpha，功能和兼容性不完整，别指望替代日常主力浏览器。",
+        "items": [
+          {
+            "title": "下载 alpha 版",
+            "desc": "从官网 ladybird.org 下 Linux 或 macOS 的 alpha 版本，开箱即用。",
+            "code": "# 打开 https://ladybird.org 下载对应系统 alpha 版"
+          },
+          {
+            "title": "自己编译",
+            "desc": "按仓库 build instructions 编译；支持 Linux、macOS、Windows（WSL2）及多种 Unix。依赖 SerenityOS 体系的工具链。",
+            "code": "# 见仓库Documentation/里的 build 说明\n# Windows 需先装 WSL2"
+          },
+          {
+            "title": "读代码文档",
+            "desc": "代码相关文档在 Documentation/ 目录，按模块查阅读。",
+            "code": "# Documentation/"
+          },
+          {
+            "title": "参与贡献",
+            "desc": "先读 CONTRIBUTING.md 和 issue policy，再进 Discord 参与讨论与开发。",
+            "code": "# CONTRIBUTING.md · ISSUES.md · Discord"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库把引擎库、服务进程、UI、构建工具分开组织，一眼能看出「自研浏览器栈 + 多进程」的骨架。AK/ 和 Libraries/ 里的 Lib* 是 SerenityOS 血统的直接证据。",
+        "tree": [
+          "ladybird/",
+          "├── AK/               通用基础设施库（承袭 SerenityOS）",
+          "├── Libraries/        核心引擎库（LibWeb/LibJS/LibWasm/LibGfx/LibTLS...）",
+          "├── Services/         helper 进程（网络/图像解码/合成/媒体）",
+          "├── UI/               UI 主进程",
+          "├── Meta/             构建脚本与开发工具",
+          "├── Documentation/    代码文档与构建说明",
+          "├── Tests/            测试",
+          "├── Utilities/        命令行工具",
+          "├── CMakeLists.txt / Cargo.toml / Cargo.lock   构建系统（CMake + Cargo）",
+          "├── vcpkg.json / rust-toolchain.toml / pyproject.toml   依赖与工具链",
+          "└── README.md / CONTRIBUTING.md / ISSUES.md / SECURITY.md"
+        ],
+        "modules": [
+          ["AK/", "从 SerenityOS 带来的通用基础设施（数据结构、字符串、内存等），整个栈的地基。"],
+          ["Libraries/LibWeb", "网页渲染引擎，解析 HTML/CSS 并布局绘制。"],
+          ["Libraries/LibJS", "JavaScript 引擎，执行网页脚本。"],
+          ["Libraries/LibGfx", "2D 图形库，负责图像解码与渲染。"],
+          ["Services/", "网络、图像解码、合成、媒体等 helper 进程，实现按站点隔离。"],
+          ["UI/", "浏览器 UI 主进程。"]
+        ],
+        "stack": ["Rust", "C++", "BSD-2-Clause", "CMake + Cargo", "SerenityOS 血统", "多进程沙箱"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 很短，开篇一句话定位：Ladybird 是一个真正独立的浏览器，用的是基于 Web 标准的新引擎。不绕弯，直接把「独立」这个最大卖点摆出来。",
+          "Features 段先立目标——做一个完整、可用的现代浏览器，然后讲多进程架构：UI 主进程 + WebContent 渲染进程 + 网络/图像解码/合成/媒体 helper 进程，不同站点分进程并沙箱隔离。",
+          "紧接着是一串继承库清单（LibWeb/LibJS/LibWasm/LibCrypto/LibTLS/LibHTTP/LibGfx/LibUnicode/LibMedia/LibCore/LibIPC），并明确标注「many core library support components are inherited from SerenityOS」。这段是理解项目血缘和技术起点最关键的地方。",
+          "「How do I run this?」给出两条路：从 ladybird.org 下 alpha 版，或按 build instructions 自己编译，并列出支持的平台。「How do I read the documentation?」「Get in touch and participate!」把文档、Discord、issue policy、CONTRIBUTING 串起来，是一个成熟开源项目的标准社区入口。",
+          "结尾 License：2-clause BSD。宽松协议，和它「独立、开放」的定位一致。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "真正自研内核，不依赖 Chromium/Gecko，给浏览器生态难得的多样性",
+          "多进程 + 每站点沙箱，安全架构现代",
+          "BSD-2-Clause 宽松协议，商业友好",
+          "Andreas Kling 领衔，站在 SerenityOS 多年积累的肩上",
+          "社区活跃：7.1 万星、865 个 issue、2026 年仍在高频提交"
+        ],
+        "watch": [
+          "仍是 alpha，兼容性和功能不完整，不能当日常主力浏览器",
+          "提交高度集中在 awesomekling 一人，巴士因子偏高",
+          "自己编译门槛不低，依赖 SerenityOS 那套工具链",
+          "Windows 只能走 WSL2，没有原生 Windows 版",
+          "目标宏大（完整现代浏览器），距离真正可用还有长路"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/LadybirdBrowser/ladybird"],
+          ["官网（下载 alpha）", "https://ladybird.org"],
+          ["README", "https://github.com/LadybirdBrowser/ladybird/blob/master/README.md"],
+          ["代码文档", "https://github.com/LadybirdBrowser/ladybird/tree/master/Documentation"],
+          ["贡献指南", "https://github.com/LadybirdBrowser/ladybird/blob/master/CONTRIBUTING.md"],
+          ["贡献者", "https://github.com/LadybirdBrowser/ladybird/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

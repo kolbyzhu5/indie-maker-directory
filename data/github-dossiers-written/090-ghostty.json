@@ -1,0 +1,186 @@
+{
+  "ghostty-org/ghostty": {
+    "asOf": "2026-12-11",
+    "verdict": "Ghostty 是 Mitchell Hashimoto（HashiCorp 创始人）用 Zig 从零写的跨平台终端模拟器，主打「快、功能全、原生」三者兼得——多数终端逼你在速度、功能、原生体验之间三选一，它偏要全给。65,140 星、MIT、Zig。架构上是每个终端独立的读/写/渲染三线程，解析器用 SIMD 指令，渲染 Linux 走 OpenGL、macOS 走 Metal，benchmark 常和 Alacritty 只差几个百分点，却比 Terminal.app/iTerm 快约 100 倍。另一条主线是 libghostty：零依赖、C 兼容、可嵌入的终端库，其中 libghostty-vt 已独立发版。README 明确称项目已稳定、每天被数百万人和机器使用。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个用 Zig 写的、快且功能丰富、并且尊重各平台原生体验的终端模拟器。README 的 About 直接点出差异化——市面上优秀的终端很多，但它们都迫使你在速度、功能、原生 UI 之间取舍，Ghostty 三者都提供。",
+          "它有两种形态：一是独立的原生 GUI 终端；二是可嵌入的库 libghostty，一个跨平台、零依赖、同时支持 C 和 Zig 的终端功能库，别人可以用它造自己的终端，或把终端能力嵌进自己的应用。官方给了 Ghostling 作为最小完整项目示例，examples 目录有更小的 C/Zig 例子。",
+          "GitHub 页面只有四个字概括产品形态：fast、native、feature-rich。真正的深度内容全在 ghostty.org 网站文档里——README 是入口，不是说明书。",
+          "项目已稳定：Roadmap and Status 段写明「Ghostty is stable and in use by millions of people and machines daily」，并给出雄心勃勃的高层路线图。这不是实验性项目。",
+          "贡献者结构极度头重：mitchellh 一人 12,392 次提交，第二名 jcollie 1,049，第三名 qwerasd205 503。这是典型的创始人绝对主导项目——Hashimoto 把当年做 Terraform/Vagrant 的工程风格带到了这里。",
+          "截至 2026-12-11，仓库 65,140 stars、4,046 forks、281 issues，创建于 2022-03-29，最近推送 2026-12-10。组织账号是 ghostty-org，主页 ghostty.org。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ghostty-org/ghostty"],
+          ["形态", "跨平台原生终端模拟器 + 可嵌入终端库"],
+          ["主语言 / 许可证", "Zig / MIT"],
+          ["Stars / Forks", "65,140 / 4,046"],
+          ["开放 issues", "281"],
+          ["创建 / 最近推送", "2022-03-29 / 2026-12-10"],
+          ["创始人", "Mitchell Hashimoto（mitchellh，HashiCorp 创始人）"],
+          ["渲染", "Linux OpenGL / macOS Metal"],
+          ["并发架构", "每终端独立读、写、渲染线程"],
+          ["解析", "高度优化的终端解析器，利用 CPU SIMD 指令"],
+          ["macOS 实现", "SwiftUI 原生应用、CoreText 字体发现、AppleScript/Shortcuts"],
+          ["Linux 实现", "GTK、深度集成 systemd"],
+          ["可嵌入库", "libghostty（C/Zig、零依赖）、libghostty-vt（已独立发版）"],
+          ["标准策略", "ECMA-48 → xterm → 其它主流终端，完成 xterm 一致性审计"],
+          ["状态", "稳定，日活数百万"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "创始人驱动型项目。Mitchell Hashimoto 的提交量是第二名的 12 倍，架构方向和工程标准由他牢牢把控；其余贡献者多为平台适配、功能补丁和社区维护。",
+        "items": [
+          { "name": "ghostty-org", "role": "官方组织", "note": "Ghostty 项目组织账号。", "url": "https://github.com/ghostty-org" },
+          { "name": "mitchellh", "role": "创始人 / 12,392 次提交", "note": "Mitchell Hashimoto，HashiCorp（Terraform、Vagrant、Consul）创始人，Ghostty 的主导者与架构核心。", "url": "https://github.com/mitchellh" },
+          { "name": "jcollie", "role": "1,049 次提交", "note": "第二活跃贡献者。", "url": "https://github.com/jcollie" },
+          { "name": "qwerasd205", "role": "503 次提交", "note": "核心贡献者。", "url": "https://github.com/qwerasd205" },
+          { "name": "ghostty-vouch[bot]", "role": "372 次提交", "note": "自动化 bot，参与贡献确认流程。", "url": "https://github.com/ghostty-org" },
+          { "name": "jparise", "role": "321 次提交", "note": "活跃贡献者。", "url": "https://github.com/jparise" },
+          { "name": "pluiedev", "role": "297 次提交", "note": "活跃贡献者。", "url": "https://github.com/pluiedev" },
+          { "name": "rockorager", "role": "118 次提交", "note": "活跃贡献者。", "url": "https://github.com/rockorager" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "日常终端", "desc": "作为主力终端模拟器，跑主流终端程序无兼容问题。" },
+          { "title": "极速体验", "desc": "多线程 + SIMD 解析 + GPU 渲染，benchmark 与最快的一档终端同级别。" },
+          { "title": "原生 macOS 应用", "desc": "SwiftUI 窗口、菜单栏、设置 GUI、Metal 渲染、AppleScript 与快捷指令。" },
+          { "title": "原生 Linux 应用", "desc": "GTK 构建，深度集成 systemd（always-on、单实例新窗口、cgroup 隔离）。" },
+          { "title": "多窗口 / 标签 / 分屏", "desc": "比单窗口终端更强的组织能力，支持标签重命名和配色。" },
+          { "title": "嵌入自己的应用", "desc": "用 libghostty 把快速、功能丰富的终端嵌进第三方项目。" },
+          { "title": "只做终端解析", "desc": "用独立发布的 libghostty-vt 解析终端序列、维护终端状态，支持 C/Zig 与多平台。" },
+          { "title": "现代终端特性", "desc": "Kitty 图形与图片协议、剪贴板序列、同步渲染、明暗模式通知、自定义控制序列。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是去官网下载页拿对应平台的预构建版本；开发者读 HACKING.md 和 CONTRIBUTING.md 从源码构建；要用库就看 libghostty 与 libghostty-vt 的打包文档。",
+        "items": [
+          {
+            "title": "下载安装",
+            "desc": "README 只指向官网 Download 页面，不在此列具体命令。",
+            "code": "# 访问 https://ghostty.org 的 Download 页面获取对应平台安装包"
+          },
+          {
+            "title": "查文档",
+            "desc": "所有配置、键位、特性说明都在官网文档站。",
+            "code": "# https://ghostty.org/docs"
+          },
+          {
+            "title": "源码构建",
+            "desc": "clone 后用 Zig 构建；构建说明见 HACKING.md、build.zig、CMakeLists.txt。",
+            "code": "git clone https://github.com/ghostty-org/ghostty.git\ncd ghostty\n# 按 HACKING.md 用 zig build 构建"
+          },
+          {
+            "title": "用 libghostty-vt（C/Zig）",
+            "desc": "独立的终端解析库，以 vt-X.Y.Z tag 单独发版。",
+            "code": "# 打包/构建见 PACKAGING-LIBGHOSTTY.md\n# CMake 项目见 dist/cmake/README.md"
+          },
+          {
+            "title": "嵌入 libghostty",
+            "desc": "参考 Ghostling 完整示例或 examples 目录的小例子。",
+            "code": "# Ghostling: 最小完整 libghostty 项目\n# examples/: C 与 Zig 的小示例"
+          },
+          {
+            "title": "查看崩溃报告",
+            "desc": "崩溃报告落在 $XDGSTATEHOME/ghostty/crash，Sentry envelope 格式，不会自动外传。",
+            "code": "ghostty +crash-report\n# 手动上报（可选）：\nSENTRY_DSN=<dsn> sentry-cli send-envelope --raw <path>"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Zig 写的共享核心 + 各平台原生外壳 + 可拆分发布的库 + 多发行版打包配置，是它目录结构的主线。src/ 是核心，macos/ 与 GTK 相关目录是平台层，dist/ 和各包目录面向发行。",
+        "tree": [
+          "ghostty/",
+          "├── src/                        终端核心：解析、渲染、终端状态、多线程模型",
+          "├── include/                    libghostty 公共头文件（C 兼容）",
+          "├── macos/                      macOS SwiftUI 原生应用与 Metal 渲染",
+          "├── passthrough.glsl            OpenGL 渲染相关着色器",
+          "├── dist/                       发行与打包产物（含 cmake 配置）",
+          "├── pkg/ nix/ flatpak/ snap/   各 Linux 发行渠道与 Nix 配置",
+          "├── deps/ vendor/              依赖与第三方库",
+          "├── example/                    libghostty C/Zig 使用示例",
+          "├── po/                         本地化翻译",
+          "├── test/                       测试",
+          "├── build.zig build.zig.zon    Zig 构建定义",
+          "├── CMakeLists.txt              CMake 构建（libghostty-vt 等）",
+          "├── AGENTS.md AI_POLICY.md     面向 AI agent 的贡献/使用政策",
+          "├── HACKING.md CONTRIBUTING.md  开发指南与贡献指南",
+          "├── PACKAGING.md PACKAGING-LIBGHOSTTY.md  打包说明",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["src/", "共享核心：终端解析、状态机、渲染管线、读写渲染三线程架构。"],
+          ["include/", "libghostty 的 C 兼容公共 API 头文件。"],
+          ["macos/", "真正的 SwiftUI 应用：窗口、菜单、设置、Metal 渲染、CoreText 字体发现、AppleScript/Shortcuts。"],
+          ["dist/cmake/", "libghostty-vt 的 CMake 集成入口。"],
+          ["nix/ flatpak/ snap/ pkg/", "多发行渠道打包配置，体现对 Linux 各发行生态的覆盖。"],
+          ["example/", "用 libghostty 造终端或嵌入终端的最小可运行示例。"],
+          ["po/", "国际化翻译文件。"],
+          ["AGENTS.md / AI_POLICY.md", "项目对 AI agent 参与贡献和使用的明确政策，这在终端项目里不多见。"]
+        ],
+        "stack": ["Zig", "C", "SwiftUI / Swift", "GTK", "OpenGL / Metal", "SIMD", "CMake", "Nix / Flatpak / Snap", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是典型的「官网指路型」：产品一句话、About、Download、Documentation、Contributing/Developing、Roadmap/Status，然后是大段的特性章节。它把安装和配置的细节全部外包给 ghostty.org。",
+          "About 段讲清两种形态（终端 + libghostty 库）和核心卖点（快/功能全/原生）；Download 和 Documentation 各只有一句，直接给链接。",
+          "特性章节是 README 的主体：Standards-Compliant Terminal Emulation 讲兼容策略——行为定义优先级是标准（ECMA-48）→ xterm → 其它主流终端，并做过完整 xterm 审计建立一致性测试；还列出 Kitty 图形/图片协议、剪贴板序列、同步渲染、明暗模式通知等现代序列。",
+          "Competitive Performance 段很坦诚：声称与最快的一档终端同一性能类别，和 Alacritty 常只差几个百分点，但比 Terminal.app/iTerm 快约 100 倍；并解释性能来自每终端独立的读写渲染三线程、SIMD 优化解析器、OpenGL/Metal 渲染。",
+          "Native Platform Experiences 段强调不做「最小公约数」体验：macOS 是真 SwiftUI + Metal + CoreText + AppleScript/Shortcuts，Linux 是 GTK 并深集成 systemd；目标是让用户觉得 Ghostty 就是为自己平台第一优先开发的。",
+          "Crash Reports 段是工程成熟度的体现：报告写本地、Sentry envelope 格式、不自动上传、给出手动上报命令，把隐私边界讲得很清楚。整份 README 不堆参数表，而是用「为什么这么设计」建立信任。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "速度快且功能丰富，不需要在性能和特性之间二选一",
+          "macOS/Linux 都追求真正的原生体验，不是跨平台套壳",
+          "终端序列兼容性做得扎实，做过 xterm 审计并有一致性测试",
+          "libghostty / libghostty-vt 提供可嵌入的库形态，生态可扩展",
+          "MIT 许可、创始人长期投入、项目已稳定且日活数百万",
+          "崩溃报告本地存储、隐私边界清晰"
+        ],
+        "watch": [
+          "提交高度集中在 mitchellh 一人，bus factor 风险明显",
+          "README 极简，深度配置和使用必须跳到官网文档站",
+          "macOS 与 Linux 是原生双线，Windows 支持主要靠 libghostty-vt 而非 GUI 应用",
+          "Zig 生态相对小众，从源码构建和二次开发的门槛高于 C/Rust 项目",
+          "自创 Ghostty-only 控制序列存在生态碎片化的争议，README 自己也承认这个顾虑",
+          "追求「原生」意味着各平台行为不完全一致，跨平台脚本要注意差异"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ghostty-org/ghostty"],
+          ["README", "https://github.com/ghostty-org/ghostty/blob/main/README.md"],
+          ["官网（下载/文档）", "https://ghostty.org"],
+          ["贡献指南", "https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md"],
+          ["开发指南 HACKING.md", "https://github.com/ghostty-org/ghostty/blob/main/HACKING.md"],
+          ["libghostty 打包说明", "https://github.com/ghostty-org/ghostty/blob/main/PACKAGING-LIBGHOSTTY.md"]
+        ]
+      }
+    ]
+  }
+}

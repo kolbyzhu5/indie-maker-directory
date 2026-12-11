@@ -1,0 +1,149 @@
+{
+  "ChromeDevTools/chrome-devtools-mcp": {
+    "asOf": "2026-12-11",
+    "verdict": "Google 官方出的 MCP server，让你的 coding agent 真正操控一台活着的 Chrome。不是模拟点击，是把 Chrome DevTools 的完整能力——性能 trace、网络请求、带 source map 的控制台堆栈——交给 Claude/Cursor/Copilot。6.3 万星，issue 却挂在 crbug.com（Chromium 官方 tracker），GitHub 只是只读镜像。这是「官方下场做 agent 基础设施」的标杆项目。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 coding agent 装上一双能看、能操作 Chrome 的眼睛和手。它以 MCP server 和 CLI 两种形态存在，让 AI 助手用一个活的 Chrome 实例做可靠的自动化、深度调试和性能分析。背后站的是 Chrome DevTools 团队——不是第三方封装，是官方亲儿子。",
+          "能力分三块。性能：用 Chrome DevTools 录 trace、提取可操作的性能洞察，甚至把 trace URL 发给 Google CrUX API 拿真实用户体验数据（字段数据 + 实验室数据对照）。调试：分析网络请求、截图、查控制台消息（带 source-mapped 堆栈）。自动化：用 puppeteer 操控 Chrome，并且自动等待动作结果——这个「自动等待」是可靠性的关键，避免了 agent 常见的「点完就以为好了」问题。",
+          "它的工程身份很特殊：源码在 DevTools Frontend 的 foragents/ 目录里，GitHub 仓库是只读镜像，issue 走 Chromium issue tracker（componentid:2369434），发到 crbug.com。也就是说你在 GitHub 上提 PR 没用——得去 Chromium  culprit。这是 Google 内部大仓开发 + 对外镜像的典型模式。",
+          "默认行为有几处值得注意：默认开启用量统计（工具调用成功率、延迟、环境信息，可 --no-usage-statistics 关），性能工具默认发 trace URL 给 CrUX（可 --no-performance-crux 关），默认定期查 npm 更新。README 把这些隐私/网络行为都摊开讲，还给足了开关——大厂的合规自觉。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ChromeDevTools/chrome-devtools-mcp（Apache-2.0）"],
+          ["作者", "Chrome DevTools 团队（Google 官方组织）"],
+          ["形态", "MCP server + CLI + Skills（三种入口）"],
+          ["主语言 / 协议", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "63,319 / 5,319"],
+          ["创建 / 最近推送", "2025-09-11 / 2026-12-11"],
+          ["源码位置", "DevTools Frontend 的 foragents/（本仓库为只读镜像）"],
+          ["Issue 追踪", "crbug.com（Chromium tracker, DevTools > CD4A）"],
+          ["运行环境", "Node.js LTS + Chrome 当前稳定版 + npm"],
+          ["官方文档", "developer.chrome.com/docs/devtools/agents"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Google 官方团队维护，贡献者里有 Chrome DevTools 和 puppeteer 的核心工程师。dependabot 提交量很大（自动化），要把自动化剔除才能看清人力。",
+        "items": [
+          { "name": "OrKoN", "role": "核心维护者 · 457 次提交", "note": "Chrome DevTools 团队工程师，主力开发。", "url": "https://github.com/OrKoN" },
+          { "name": "Lightning00Blade", "role": "282 次提交", "note": "核心贡献者。", "url": "https://github.com/Lightning00Blade" },
+          { "name": "yulunz", "role": "82 次提交", "note": "", "url": "https://github.com/yulunz" },
+          { "name": "browser-automation-bot", "role": "70 次提交（自动化）", "note": "浏览器自动化机器人。", "url": "https://github.com/browser-automation-bot" },
+          { "name": "dependabot[bot]", "role": "310 次提交（自动化）", "note": "依赖更新机器人，不算人力。", "url": "https://github.com/dependabot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "性能分析", "desc": "录 Chrome DevTools trace、提取性能洞察，结合 CrUX 真实用户数据看全貌。" },
+          { "title": "深度调试", "desc": "查网络请求、截图、看控制台消息（带 source-mapped 堆栈），定位前端问题。" },
+          { "title": "可靠自动化", "desc": "puppeteer 操控 + 自动等待动作结果，减少 agent「假成功」。" },
+          { "title": "三种用法", "desc": "MCP server 接 agent、CLI 从终端控制（chrome-devtools navigatepage / takescreenshot）、Skills 教 agent 怎么用工具。" },
+          { "title": "插件一键装", "desc": "Claude Code / Codex / Copilot-VSCode / Gemini CLI 都有 plugin 安装路径，MCP + Skills 一起装。" },
+          { "title": "Slim 模式", "desc": "--slim 只暴露精简工具集，简单浏览器任务用，减小 agent 的选择负担。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快路径是在 MCP client 配置里加一段 npx 命令；跑通与否用一个官方给的首个 prompt 验证。",
+        "items": [
+          {
+            "title": "配置 MCP server",
+            "desc": "在 MCP client 配置里加 chrome-devtools，命令用 npx 拉最新版。",
+            "code": "{\n  \"mcpServers\": {\n    \"chrome-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"chrome-devtools-mcp@latest\"]\n    }\n  }\n}"
+          },
+          {
+            "title": "首个验证 prompt",
+            "desc": "在 MCP client 里输入这句，正常情况下会打开浏览器并录一段性能 trace。",
+            "code": "Check the performance of https://developers.chrome.com"
+          },
+          {
+            "title": "插件方式（含 Skills）",
+            "desc": "Claude Code 用两条斜杠命令装 marketplace + 插件，Skills 会一起装进来。",
+            "code": "/plugin marketplace add ChromeDevTools/chrome-devtools-mcp\n/plugin install chrome-devtools-mcp@chrome-devtools-plugins"
+          },
+          {
+            "title": "CLI 方式（不用 MCP）",
+            "desc": "全局装包后直接用 chrome-devtools 命令控制浏览器。",
+            "code": "npm i chrome-devtools-mcp@latest -g\nchrome-devtools navigatepage 1 --url \"https://developers.chrome.com\"\nchrome-devtools takescreenshot 1 --filePath screenshot.png\nchrome-devtools stop"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "典型 TypeScript MCP 工程，带 Chrome 扩展生态特有的 BUILD.gn / for_agents.gni（说明它和 Chromium 大仓构建系统打通），插件清单覆盖多家 agent。",
+        "tree": [
+          "chrome-devtools-mcp/",
+          "├── src/                  MCP server 与 CLI 源码",
+          "├── tests/               测试",
+          "├── skills/              教 agent 用工具的 Skills",
+          "├── docs/                文档（tool/cli/config/advanced 等）",
+          "├── .claude-plugin/ / .codex-plugin/ / .cursor-plugin/ / .gemini/  各家插件清单",
+          "├── plugin.json / server.json / mcp.json / gemini-extension.json   插件与 server 元数据",
+          "├── BUILD.gn / for_agents.gni  Chromium 大仓构建集成",
+          "├── puppeteer.config.js / prettier.config.js",
+          "└── package.json / tsconfig.json"
+        ],
+        "modules": [
+          ["src/", "MCP server 主逻辑，把 DevTools 协议能力暴露成 MCP 工具。"],
+          ["skills/", "教 agent 什么时候用哪个工具、参数怎么填，随版本更新（README 强调 skills 要和 server 版本同步）。"],
+          ["docs/tool-reference.md", "完整的 MCP 工具清单，另有 slim-tool-reference 给精简模式。"],
+          ["BUILD.gn / for_agents.gni", "和 Chromium 大仓构建系统集成的痕迹——源码真正住在 DevTools Frontend。"]
+        ],
+        "stack": ["TypeScript", "Apache-2.0", "Model Context Protocol", "Puppeteer", "Chrome DevTools Protocol"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 结构非常「文档站首页」：标题一句话定位、key features 三条、然后立刻甩出 Disclaimers——把隐私/支持范围/CrUX 数据共享这些 legal 味道的内容前置，是 Google 项目的标准操作。",
+          "它把「Usage statistics」单独成节，逐条说明收什么、怎么关、和 Chrome 浏览器本身的统计是两回事（opt out 一个不会自动 opt out 另一个）。这种把数据收集讲到这个粒度的 README，在开源 MCP 里少见——大厂合规要求使然，但对用户是好事。",
+          "Getting started 极简：一段 JSON 配置 + 一个验证 prompt，五分钟能跑通。再往下才铺开 CLI、Skills、Configuration、Advanced Usage——按「先让你爽到，再给你深度」的顺序组织。",
+          "最诚实的一处在结尾：明说这是 read-only mirror、源码在 DevTools Frontend、issue 要去 crbug.com 提。对习惯了在 GitHub 提 PR 的开源人来说，这个信息必须前置，否则白费力气——它放在显眼位置是对的。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Google 官方维护，跟 Chrome DevTools 能力同步，不是过时封装",
+          "性能 + 调试 + 自动化三合一，source-mapped 堆栈和 CrUX 字段数据是真硬货",
+          "puppeteer 自动等待动作结果，自动化可靠性高",
+          "MCP / CLI / Skills 三种入口，主流 agent 都有插件安装路径",
+          "隐私与网络行为透明且可关（统计/CrUX/更新检查）"
+        ],
+        "watch": [
+          "会把浏览器内容暴露给 MCP client——别在里面放敏感信息",
+          "官方只支持 Google Chrome / Chrome for Testing，其它 Chromium 浏览器不保证",
+          "默认开用量统计、默认发 trace 给 CrUX，介意的话要手动加 flag 关闭",
+          "GitHub 是只读镜像，PR 和 issue 得去 Chromium 生态，参与门槛高",
+          "Skills 会和 server 版本不同步——升级后记得一起更新，否则 agent 用错参数"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ChromeDevTools/chrome-devtools-mcp"],
+          ["官方文档", "https://developer.chrome.com/docs/devtools/agents"],
+          ["Tool Reference", "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md"],
+          ["Issue 追踪（crbug）", "https://issues.chromium.org/issues?q=componentid:2369434"],
+          ["README", "https://github.com/ChromeDevTools/chrome-devtools-mcp#readme"],
+          ["贡献指南", "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

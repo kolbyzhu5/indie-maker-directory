@@ -1,0 +1,182 @@
+{
+  "coreyhaines31/marketingskills": {
+    "asOf": "2026-12-11",
+    "verdict": "这是把营销团队的方法论塞进 AI 编码 agent 的技能库：不是给你一篇博客看，而是给 Claude Code、Codex、Cursor 这类 agent 一套可反复调用的营销工作流——CRO、文案、SEO、分析、增长工程、销售 GTM 全都有。6.5 万星、MIT、JavaScript，核心不是代码而是 markdown skill；真正的护城河是技能之间的引用关系、v2.0 重命名后的体系化整理，以及 product-marketing 这个所有技能都先读的底座。作者 Corey Haines 把自家咨询、Newsletter、培训和 Autonomous CMO 产品都写在 README 顶部，商业化路径非常直白，但核心库仍 MIT 开源。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个给 AI agent 用的营销技能库。每个 skill 是一个 markdown 文件，告诉 agent 遇到某类营销任务时该读什么、按什么框架拆、产出什么。它不是 Chart.js 那样的代码库，也不是一套营销 SaaS，而是一组可被 Claude Code、OpenAI Codex、Cursor、Windsurf 等兼容 Agent Skills 规范的客户端加载的工作流说明。",
+          "README 的定位写得很准：Built for technical marketers and founders who want AI coding agents to help with conversion optimization, copywriting, SEO, analytics, and growth engineering。也就是说，它不是给纯品牌创意人看的「灵感库」，而是给懂产品、懂落地页、懂增长漏斗、愿意在终端里干活的人用的「执行手册」。",
+          "这个仓库的关键设计是技能之间会互相引用。product-marketing 是底座，其他技能动手前先读它，理解你的产品、受众和定位，然后再进入 SEO、CRO、文案、广告、分析、留存、销售等分支。README 的流程图把关系画得很清楚：SEO 和 Content、CRO、Content and Copy、Paid and Measurement、Growth and Retention、Sales and GTM、Strategy 七大簇都从 product-marketing 派生，并且彼此交叉引用。比如 copywriting ↔ cro ↔ ab-testing，revops ↔ sales-enablement ↔ cold-email，customer-research → copywriting、cro、competitors。",
+          "它解决的痛点很现实：通用大模型写营销内容时，常常只会说「优化标题」「增强转化」「做 SEO」，但没有稳定的业务上下文，也没有可复用的过程。把营销方法论写成 skill 后，agent 遇到落地页任务会走 cro，遇到首页文案会走 copywriting，遇到 GA4 事件会走 analytics，遇到冷邮件会走 cold-email。价值不在某一个 prompt，而在把零散 prompt 变成有依赖、有边界、可升级的工作流库。",
+          "规模上，截至 2026-12-11，仓库 65,688 stars、9,777 forks、22 issues，2026-01-15 创建，最近推送 2026-12-11。Apache/MIT 这里采用 MIT，允许商业使用。项目仍在高频更新，README 已经从 v1.x 演进到 v2.0，包含 17 个技能重命名和一次 page-cro + form-cro 合并为 cro 的收敛。",
+          "作者 Corey Haines 不是匿名攒技能的开发者。README 顶部直接列出 Conversion Factory（他的 CRO/落地页/增长策略咨询）、Swipe Files（营销 Newsletter）、AI Marketing Training、Magister（使用这些技能的自主 CMO agent）和 Coding for Marketers（面向营销人的终端与 coding agent 入门指南）。这套矩阵说明仓库本身既是开源资产，也是作者咨询、培训与产品的入口。",
+          "诚实说，它的门槛不在安装，而在上下文。技能再好，如果 .agents/product-marketing.md 里没有清晰的产品、客户、定位、竞品和数据口径，agent 仍然会生成空泛的营销话术。这个仓库真正在要求你先把业务事实写下来，再让 agent 执行。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "coreyhaines31/marketingskills（MIT）"],
+          ["形态", "面向 AI coding agent 的营销 Agent Skills 技能库"],
+          ["主语言 / 许可证", "JavaScript / MIT"],
+          ["Stars / Forks", "65,688 / 9,777"],
+          ["开放 issues", "22"],
+          ["创建 / 最近推送", "2026-01-15 / 2026-12-11"],
+          ["作者", "Corey Haines"],
+          ["主页", "https://marketing-skills.com"],
+          ["兼容客户端", "Claude Code、OpenAI Codex、Cursor、Windsurf 及支持 Agent Skills 规范的 agent"],
+          ["核心底座", "product-marketing；其他技能执行前先读产品、受众与定位"],
+          ["覆盖领域", "CRO、copywriting、SEO/AI SEO、analytics、paid ads、growth、retention、sales/GTM、strategy"],
+          ["安装入口", "npx skills、gh skill、Claude Code plugin、Codex plugin、clone、submodule、SkillKit、Claude Web ZIP、Perplexity ZIP"],
+          ["版本变化", "v2.0 重命名 17 个技能，page-cro 与 form-cro 合并为 cro"],
+          ["商业化边界", "核心库 MIT；作者同时提供咨询、Newsletter、培训与自主 CMO 产品"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "维护非常集中：Corey Haines 一人贡献 1,262 次，远超第二名 rudycelekli 的 233 次。ampagent、cursoragent 这类 agent 账号也出现在贡献榜，说明仓库日常开发本身大量使用 AI agent。",
+        "items": [
+          { "name": "coreyhaines31", "role": "作者 / 主要维护者 / 1,262 次提交", "note": "Corey Haines。README 关联 Conversion Factory、Swipe Files、AI Marketing Training、Magister 与 Coding for Marketers。", "url": "https://github.com/coreyhaines31" },
+          { "name": "rudycelekli", "role": "233 次提交", "note": "第二活跃贡献者，属于核心外部维护力量。", "url": "https://github.com/rudycelekli" },
+          { "name": "ampagent", "role": "56 次提交", "note": "agent 类账号，反映仓库维护流程中有人类 + agent 协作。", "url": "https://github.com/ampagent" },
+          { "name": "aaronbeashel", "role": "42 次提交", "note": "活跃贡献者。", "url": "https://github.com/aaronbeashel" },
+          { "name": "FekyBaz", "role": "20 次提交", "note": "活跃贡献者。", "url": "https://github.com/FekyBaz" },
+          { "name": "imMamdouhaboammar", "role": "11 次提交", "note": "社区贡献者。", "url": "https://github.com/imMamdouhaboammar" },
+          { "name": "cursoragent", "role": "6 次提交", "note": "Cursor agent 账号，说明 Cursor 生态内部也参与维护。", "url": "https://github.com/cursoragent" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "落地页转化优化", "desc": "让 agent 用 cro skill 审页面结构、表单、报价、注册流程，按转化漏斗给可执行修改。" },
+          { "title": " SaaS 文案", "desc": "用 copywriting 写首页、功能页、冷邮件、社媒、短信和视频脚本，并保持同一产品定位。" },
+          { "title": "SEO 与 AI SEO", "desc": "覆盖 seo-audit、ai-seo、site-arch、schema、content、aso、link-build，服务传统搜索与生成式引擎可见性。" },
+          { "title": "增长与留存", "desc": "referrals、free-tools、churn-prevent、community、lead-magnet、co-marketing，补足增长后半段。" },
+          { "title": "广告与测量", "desc": "ads、ad-creative、ab-testing、analytics，把投放创意和实验测量串起来。" },
+          { "title": "销售与 GTM", "desc": "revops、sales-enable、launch、pricing、competitors、prospecting，让营销和销售物料口径一致。" },
+          { "title": "多客户 agency 工作流", "desc": "把每个客户的 product-marketing.md 放到 .agents/brands/<slug>/，运行技能时指定客户名。" },
+          { "title": "自主营销 agent", "desc": "作者自己的 Magister 就是用这些技能驱动的 autonomous CMO，仓库技能是它的能力底座。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最省事的是 CLI 安装；团队生产环境更建议 clone 或 submodule，方便固定版本、审阅变更和适配自有品牌上下文。",
+        "items": [
+          {
+            "title": "先写好产品上下文", "desc": "确保 .agents/product-marketing.md 存在。没有它，所有技能都会退化成通用营销话术。",
+            "code": "# 单品牌项目\n.agents/product-marketing.md\n\n# 多客户 agency\n.agents/brands/<slug>/product-marketing.md"
+          },
+          {
+            "title": "CLI 安装全部技能", "desc": "npx skills 会检测本机已安装的 agent，并询问要装到哪里。Claude Code 进 .claude/skills/，通用 agent 进 .agents/skills/。",
+            "code": "npx skills add coreyhaines31/marketingskills\nnpx skills add coreyhaines31/marketingskills --skill cro copywriting\nnpx skills add coreyhaines31/marketingskills --list"
+          },
+          {
+            "title": "Claude Code 插件安装", "desc": "通过内置 plugin 系统添加 marketplace，然后在插件界面安装。",
+            "code": "/plugin marketplace add coreyhaines31/marketingskills"
+          },
+          {
+            "title": "Codex 插件安装", "desc": "Codex 侧同样先加 marketplace，再在会话中浏览安装；后续用 upgrade 跟进版本。",
+            "code": "codex plugin marketplace add coreyhaines31/marketingskills\ncodex plugin marketplace upgrade"
+          },
+          {
+            "title": "clone / submodule 固定版本", "desc": "适合团队审计技能内容、改造成内部版本，或把技能目录纳入仓库版本管理。",
+            "code": "git clone https://github.com/coreyhaines31/marketingskills.git\ncp -r marketingskills/skills/ .agents/skills/\n\ngit submodule add https://github.com/coreyhaines31/marketingskills.git .agents/marketingskills"
+          },
+          {
+            "title": "直接向 agent 提营销任务", "desc": "安装后不需要手动调用 skill 名，agent 会根据任务语义选择对应技能。",
+            "code": "Help me optimize this landing page for conversions\nWrite homepage copy for my SaaS\nSet up GA4 tracking for signups"
+          },
+          {
+            "title": "v1.x 升级到 v2.0", "desc": "重命名后旧目录不会自动删除，需手动清理；上下文文件从 .claude/ 迁到 .agents/，但旧路径仍作为 fallback。",
+            "code": "rm -rf page-cro form-cro ab-test-setup analytics-tracking aso-audit\nmv .claude/product-marketing-context.md .agents/product-marketing.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库的真正资产在 skills/、docs/、scripts/、tests/ 和 evals/。根目录还有 Claude、Codex、GitHub、合作伙伴与校验脚本，说明它同时服务多客户端分发、自动化校验和商业合作披露。",
+        "tree": [
+          "marketingskills/",
+          "├── skills/                   技能主体；按领域组织 SKILL.md 与引用资料",
+          "├── docs/                     文档、迁移说明、发布与校验说明",
+          "├── evals/                    技能效果评估",
+          "├── tests/                    技能与脚本测试",
+          "├── scripts/                  sync-partners 等维护脚本",
+          "├── tools/                    PARTNERS.md 等合作边界规则",
+          "├── .agents/                  通用 agent 侧上下文与安装目标",
+          "├── .claude-plugin/           Claude Code 插件清单",
+          "├── .codex-plugin/            Codex 插件清单",
+          "├── .github/                  CI 与 issue/PR 模板",
+          "├── partners.json             合作伙伴数据源",
+          "├── AGENTS.md / CLAUDE.md     agent 协作说明",
+          "├── CONTRIBUTING.md           贡献规则",
+          "├── VERSIONS.md               版本与重命名信息",
+          "├── validate-skills.sh / validate-skills-official.sh  技能校验入口",
+          "└── README.md / LICENSE / MIT"
+        ],
+        "modules": [
+          ["skills/", "核心知识资产。每个 skill 通常以 SKILL.md 描述触发条件、流程、输入输出和 Related Skills。"],
+          ["product-marketing", "底座技能。所有其他技能应先读它，建立产品、受众、定位和上下文。"],
+          ["tools/PARTNERS.md", "合作伙伴规则：Verified Partners 付费支持，但不得影响核心技能的中立建议。"],
+          ["scripts/sync-partners.mjs", "把 partners.json 同步到 README 合作伙伴区块，避免手工维护漂移。"],
+          ["evals/ 与 tests/", "验证技能描述、引用关系和安装产物，保证多客户端分发不坏。"],
+          [".claude-plugin/ 与 .codex-plugin/", "插件市场 manifest，决定 Claude Code 和 Codex 如何发现并安装技能。"],
+          ["VERSIONS.md", "记录 v1.x 到 v2.0 的重命名与合并，配合 README 的迁移指南使用。"]
+        ],
+        "stack": ["Agent Skills / SKILL.md", "JavaScript 维护脚本", "Claude Code Plugin", "Codex Plugin", "Cursor / Windsurf 等通用 agent", "npx skills / SkillKit", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 的第一屏非常商业：先说这是什么，再连续列出 Conversion Factory、Swipe Files、AI Marketing Training、Magister、Coding for Marketers。它不掩饰作者的商业生态，反而把开源技能库当成能力展示和引流入口。这种写法在开源项目里少见，但和营销主题高度一致。",
+          "接着是 Partners 段落，专门说明库免费且 MIT，Verified Partners 通过审核的工具集成获得曝光，但不会影响核心技能建议，完整规则在 tools/PARTNERS.md，并由 partners.json 生成 README 区块。这一段很重要：它提前回答了「推荐是否收钱」的信任问题。",
+          "What are Skills? 用两句话解释技能就是给 agent 的 markdown 工作流。How Skills Work Together 是 README 的技术核心，用 Mermaid 图展示 product-marketing 作为公共上下文，七大技能簇从中派生，再通过 Related Skills 互相引用。这个结构比单纯罗列 skill 列表更有价值，因为它解释了为什么这个库不是 100 个孤立 prompt。",
+          "Installation 给出 9 种方式：CLI、Claude Code Plugin、Codex Plugin、clone、submodule、fork、SkillKit、Claude Web Skill ZIP、Perplexity Computer Skill ZIP。覆盖之全说明作者非常清楚不同用户的部署约束：有人只想在终端里 npx，有人要企业内部审计，有人只能在网页端上传 ZIP。",
+          "Upgrading from v1.x to v2.0 是另一处高信息密度段落：列出 17 个重命名技能、page-cro 与 form-cro 合并为 cro 的变更、旧目录清理命令、上下文文件迁移命令，并明确旧路径仍有 fallback 兼容。Per-client folders for agencies 则给出多客户场景， agency 可以把每个客户的产品上下文放在 .agents/brands/<slug>/。",
+          "Usage 部分很短，只给三句自然语言示例，反而符合技能库定位：安装后别背命令，直接用业务语言提需求。整份 README 是「产品曝光 + 信任边界 + 架构说明 + 安装矩阵 + 迁移指南 + 使用示例」的组合，信息密度高，但商业诱导也很明显。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "覆盖面极广，营销全链路从 CRO、文案、SEO 到 GTM、留存都有对应技能",
+          "product-marketing 作为统一底座，避免每个技能各自臆造产品定位",
+          "技能互相引用，形成可执行工作流，而不是孤立 prompt 集合",
+          "安装方式覆盖 CLI、插件、clone、submodule、网页 ZIP，适配不同环境",
+          "v2.0 迁移指南具体，17 个重命名、旧目录清理与 context 迁移都写清楚",
+          "核心库 MIT，且合作伙伴规则公开披露，商业边界相对透明"
+        ],
+        "watch": [
+          "README 顶部商业推广很多，作者生态链接密集，阅读时要区分开源能力与付费服务",
+          "技能本身是 markdown，效果高度依赖产品上下文质量，不能指望装上就自动懂业务",
+          "v2.0 升级会留下旧目录，不清理会造成技能重复与混淆",
+          "技能数量多、命名发生过大规模变化，团队内部需要固定版本和审阅流程",
+          "网页 ZIP 安装不会配置本地 CLI、MCP、凭据或关联技能，能力会明显受限",
+          "6.5 万星和高频提交带来热度，但也意味着变更快，生产环境不要盲跟 main"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/coreyhaines31/marketingskills"],
+          ["README", "https://github.com/coreyhaines31/marketingskills/blob/main/README.md"],
+          ["项目主页", "https://marketing-skills.com"],
+          ["作者主页", "https://github.com/coreyhaines31"],
+          ["贡献指南", "https://github.com/coreyhaines31/marketingskills/blob/main/CONTRIBUTING.md"],
+          ["合作伙伴规则", "https://github.com/coreyhaines31/marketingskills/blob/main/tools/PARTNERS.md"]
+        ]
+      }
+    ]
+  }
+}

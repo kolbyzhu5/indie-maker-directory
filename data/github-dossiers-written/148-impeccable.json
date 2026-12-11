@@ -1,0 +1,163 @@
+{
+  "pbakaus/impeccable": {
+    "asOf": "2026-12-11",
+    "verdict": "Impeccable 是「给编码 agent 的设计词汇表」——同款模型、同需求，装上它页面就从「奶油底 + 细衬线 + 紫蓝渐变 + 卡片套卡片」的默认 slop，变成围绕一张主图搭的真正设计。核心是三层：动词化的 24 条命令（/impeccable bolder、quieter、polish、harden、critique、audit）、62 条确定性反 slop 规则（不靠 LLM、不用 API key），以及一个能扫描 agent 每次改动的设计钩子。Rust 引擎 + Apache-2.0，125,119 星，支持 Claude Code、Codex、Cursor、Copilot、Grok 等近二十种工具。它最强的场景是已有界面上迭代，而不是从零造页。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给编码 agent 用的设计词汇表和质量标准——「The bar for what you ship when you build with AI agents」。装进你的工具里，Impeccable 会去掉 slop、改进已有内容、创造新内容，并用 critique 和 audit 检查结果。安装技能、无需账号，重载工具后跑 /impeccable init（Codex 是 $impeccable init）。",
+          "README 用一组对照证明价值：同一模型（Fable 5.1）、同一需求（利古里亚海岸的十四间家庭旅馆），不装时建出「有品位的默认」——奶油页、细衬线、斜体强调、药丸按钮；装上后页面围绕一张图搭——夜里从水面看那栋房子。另有 Neo Mirai 案例展示会议站从 mockup 到上线。",
+          "设计痛点说得很具体：Inter 用 everywhere、紫蓝渐变、卡片套卡片、彩底灰字、每个标题上一个圆角方块图标——不给其他指引，agent 跨模型跨项目反复产出这些。Impeccable 给三样东西：表达意图的词（「make it pop」让 agent 猜，/impeccable bolder 定价卡则加载针对这个动作的 playbook 并指向明确目标）、一个评审者（critique 按可用性启发式打分并排序该修什么，audit 查无障碍、性能、主题、响应式，发现按 P0 阻断到 P3 打磨分级）、一个 slop 探测器（62 条确定性规则标记上述特征及 padding 过挤、跳过标题等质量问题，不用 LLM、不用 API key）。",
+          "工作方式：每个项目跑一次 /impeccable init，它读代码、只问推不出来的（产品给谁用、要做什么、约束），写出 PRODUCT.md；之后所有命令都读它。/impeccable document 把现有视觉系统写进 DESIGN.md，保证改动不跑偏。命令可窄可宽——「Narrow targets get better results：细看一个 section 胜过扫一整页」。常用命令能 pin 成 /audit 这样的快捷方式。",
+          "检测有三种跑法：在 agent 里——设计钩子扫描 agent 编辑的每个 UI 文件、在工作完成前回传发现（多数 slop 在这里被拦，安装时会帮你设，支持 Claude Code、Grok Build、Codex、Copilot、Hermes）；在 CI/终端——npx impeccable detect 支持目录、URL、--json、--github 注释、--sarif 2.1.0、--list-rules、--report-unused-ignores，退出码 2 表示有发现、1 表示目标扫不了；在浏览器——Chrome 插件把同样的发现浮层叠加到任意实时页面。",
+          "截至 2026-12-11，约 125,119 星、7,617 fork、108 个开放 issue，2025-11-16 创建、最近推送 2026-12-11。Rust 编写（引擎）、Apache-2.0 许可，pbakaus（4,024 次提交）主导，官网 impeccable.style。支持面极广：Claude Code、Grok Build、Codex CLI、GitHub Copilot、Devin、Replit Agent、Gemini CLI、OpenCode、Antigravity、Kiro、Trae、Rovo Dev、Qoder、Mistral Vibe、Pi、Hermes、DeepSeek Harness、Veto、Muse 等。注意：README 极长，素材在 telemetry 段被截断，本文只写能读到的事实。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "pbakaus/impeccable"],
+          ["形态", "编码 agent 的设计技能与质量检查工具"],
+          ["主语言 / 许可证", "Rust（引擎）/ Apache-2.0"],
+          ["Stars / Forks", "125,119 / 7,617"],
+          ["开放 issues", "108"],
+          ["创建 / 最近推送", "2025-11-16 / 2026-12-11"],
+          ["定位", "给编码 agent 的设计词汇表：去 slop、改进、创造、审查"],
+          ["命令体系", "24 条（第 24 条 craft 已废弃为普通 build 别名）"],
+          ["检测规则", "62 条确定性规则，无 LLM、无 API key"],
+          ["三类评审", "critique（可用性启发式）/ audit（无障碍、性能、主题、响应式）/ detect（规则）"],
+          ["检测三处", "agent 设计钩子、CI/终端 CLI、Chrome 浏览器插件"],
+          ["上下文文件", "PRODUCT.md（产品上下文）、DESIGN.md（视觉系统）、.impeccable/（工作文件）"],
+          ["Live mode", "在开发服务器上叠加浮层、原位热替换变体并写回源码"],
+          ["支持工具", "Claude Code、Codex、Cursor、Copilot、Grok、Gemini CLI 等近二十种"],
+          ["官网 / 文档", "impeccable.style / impeccable.style/docs"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 pbakaus 主导；此类设计技能项目贡献者分散在多家 agent 工具适配上。数据依据仓库缓存。",
+        "items": [
+          { "name": "pbakaus", "role": "4,024 次提交 / 作者", "note": "作者与核心维护者。", "url": "https://github.com/pbakaus" },
+          { "name": "abdulwahabone", "role": "589 次提交", "note": "主要贡献者。", "url": "https://github.com/abdulwahabone" },
+          { "name": "mvanhorn", "role": "16 次提交", "note": "贡献者（同名账号，与 last30days-skill 作者一致）。", "url": "https://github.com/mvanhorn" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "设计动词命令", "desc": "bolder/quieter/polish/harden 等 24 条命令，把模糊审美需求变成可执行 playbook。" },
+          { "title": "critique 评审", "desc": "按可用性启发式给设计打分，排出先修哪里，而不是泛泛评价。" },
+          { "title": "audit 审查", "desc": "查无障碍、性能、主题、响应式，发现按 P0 阻断到 P3 打磨分级。" },
+          { "title": "确定性反 slop", "desc": "62 条规则抓 Inter 泛滥、紫蓝渐变、卡片套卡片等 AI 味，不用 LLM 不用 key。" },
+          { "title": "设计钩子", "desc": "扫描 agent 每次 UI 改动，在工作完成前回传发现，从源头拦截 slop。" },
+          { "title": "Live mode", "desc": "在运行的开发服务器上选元素、挑方向、原位热替换变体，接受即写回源码。" },
+          { "title": "CI 集成", "desc": "--sarif 接入 GitHub code scanning，PR 上留提醒，只对新增发现失败。" },
+          { "title": "原生应用", "desc": "PRODUCT.md 设 platform 为 ios/android/adaptive，命令改按 HIG 或 Material 3 走。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "安装技能、重载工具、init 建上下文，然后按需调用命令；钩子安装时务必接受。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "npx 安装或插件目录安装；安装器会问项目级还是全局，并提供设计钩子——接受它。",
+            "code": "npx impeccable install\n# Claude Code：/plugin marketplace add pbakaus/impeccable → /plugin 安装\n# 脚本化：npx impeccable install --providers=claude,codex,cursor --scope=project"
+          },
+          {
+            "title": "初始化上下文",
+            "desc": "每个项目跑一次 init，生成 PRODUCT.md；之后命令都读它。",
+            "code": "/impeccable init        # Claude Code\n$impeccable init         # Codex\n/impeccable document     # 把现有视觉系统写进 DESIGN.md"
+          },
+          {
+            "title": "改与审",
+            "desc": "针对具体组件下命令，越窄越好；审完可直接描述需求。",
+            "code": "/impeccable critique the onboarding flow\n/impeccable quieter the landing page\n/impeccable polish settings\n/impeccable harden checkout\n/impeccable redo this hero section"
+          },
+          {
+            "title": "命令行检测",
+            "desc": "无 agent 也能扫目录、扫渲染页、出机器可读与 CI 格式。",
+            "code": "npx impeccable detect src/\nnpx impeccable detect https://example.com\nnpx impeccable detect --json .\nnpx impeccable detect --sarif src/\nnpx impeccable detect --list-rules"
+          },
+          {
+            "title": "Live mode 与排错",
+            "desc": "浏览器里热替换；出问题时用 doctor 查过期上下文、无用设置、坏掉的钩子。",
+            "code": "/impeccable live\n/impeccable doctor\n# 关掉 Apply：IMPECCABLE_LIVE_COPY_AGENT=off"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：Rust crates + CLI + 各工具插件目录，工具适配目录多到惊人。",
+        "tree": [
+          "impeccable/",
+          "├── crates/ cli/             Rust 引擎与命令行",
+          "├── skill/ skills/           技能本体与技能锁",
+          "├── plugin/ cursor-plugin/ extension/ vscode/ browser-bundle/  各工具插件与浏览器扩展",
+          "├── .claude/ .codex/ .cursor/ .gemini/ .grok/ .hermes/ .kiro/ .opencode/ .pi/  各 harness 配置",
+          "├── .agent/ .agents/ .devin/ .dsh/ .omp/ .qoder/ .rovodev/ .trae/ .veto/ .vibe/  更多适配",
+          "├── ui/ demos/ workspace/     界面、演示、工作区",
+          "├── docs/ DESIGN.md PRODUCT.md  文档与设计/产品上下文",
+          "├── Cargo.toml rust-toolchain.toml  Rust 构建",
+          "└── package.json bun.lock scripts/ tests/"
+        ],
+        "modules": [
+          ["crates/", "自包含引擎二进制（随技能附带或下载到 ~/.impeccable/bin/），执行 62 条规则。"],
+          ["cli/ + package.json", "npx impeccable 命令：install/update/detect/link/doctor 等。"],
+          ["skill/ skills/", "各工具技能包本体，installer 按工具把钩子指向正确技能路径。"],
+          ["DESIGN.md PRODUCT.md", "init/document 生成的项目上下文文件，后续所有命令都读。"]
+        ],
+        "stack": ["Rust", "TypeScript", "Agent Skills", "biome", "Chrome Extension", "GitHub Actions / SARIF", "bun"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用定义 + 安装一句话 + 同模型同需求的视觉对照案例立住价值，然后「Why」段把 AI 设计的陈词滥调点名（Inter、紫蓝渐变、卡片套卡片、彩底灰字、标题上方圆角图标），再给出三件武器：设计动词、评审者、slop 探测器。论证路径是「先让你认出问题，再给解法」。",
+          "「How it works」讲清上下文机制：init 写 PRODUCT.md、document 写 DESIGN.md，后续命令都读它们，所以改得越窄效果越好（一个 section 细看胜过整页扫）。24 条命令留了官网文档链接，用 /impeccable 单列清单，Codex 用 /skills 或 $impeccable。",
+          "Live mode 段把边界讲明：只改本地 checkout，别注入线上、别为它放宽生产 CSP；Apply 会跑 package.json 里可选的 impeccable:manual-edit-validate 脚本，陌生仓库要先审；Apply 只把改动发给运行 live mode 的 chat agent，自己不启 agent CLI。",
+          "「Three ways to run the detector」是全文最硬核的部分：agent 内钩子（最有效的拦截点，安装器帮你设）、CLI 的七种用法与退出码语义（2 有发现、1 扫不了）、GitHub code scanning 的 SARIF 配置与 category 用法、规则对源码与渲染页的区别（低对比、小字要扫 URL 才跑）、忽略规则与 --report-unused-ignores 防 stale waiver。工程严谨度高。",
+          "Installation 段覆盖全局/项目、三种工具插件、git submodule 固定版本、手动复制（无 Node）、各工具额外步骤（Codex 批 hook、Grok 信任、Hermes 启插件）、Muse 用户级限制。「Project files and git」给了 .gitignore 条目，区分共享产物与临时状态。「Good to know」讲构建路径、原生应用、钩子在模型审批外运行的风险、doctor 排错。",
+          "来源边界：素材在 telemetry 段被截断（末尾停在「skips the d」），故本文不写遥测的完整行为；README 大量折叠块（details/summary）在清洗后标签散乱，已按可读文本转写；工具支持清单以 README 原文为准，未逐项验证。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "给 agent 的设计需求提供了动词化词汇，把「make it pop」变成可执行动作",
+          "62 条确定性规则不靠 LLM、不用 key，可进 CI 可本地跑，门槛低",
+          "critique/audit/detect 三层评审，发现按 P0–P3 分级，能落地修",
+          "设计钩子在 agent 完成前拦截 slop，比事后想起跑检测可靠得多",
+          "Live mode 在浏览器里热替换并写回源码，迭代闭环短",
+          "支持工具极广、Rust 引擎自包含、Apache-2.0，推送活跃"
+        ],
+        "watch": [
+          "最强场景是已有界面迭代，从零建页是更难模式（README 自己说要按专门指引）",
+          "钩子在模型审批之外运行，首次编辑可能下载引擎；陌生仓库要先审钩子",
+          "Live mode 只改本地、不碰线上；Apply 会跑仓库脚本，需审查后再用",
+          "工具适配近二十种，各家的 hook 信任/启用步骤不一，配置碎片化",
+          "遥测默认会匿名记录方向选择，README 该段在素材中被截断，隐私细节要查官网",
+          "125,119 星的热度下，设计品味类工具的效果仍依赖具体场景，别当万能"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/pbakaus/impeccable"],
+          ["官网与文档", "https://impeccable.style/docs"],
+          ["README", "https://github.com/pbakaus/impeccable/blob/main/README.md"],
+          ["Neo Mirai 案例", "https://impeccable.style/docs/case-studies/neo-mirai"]
+        ]
+      }
+    ]
+  }
+}

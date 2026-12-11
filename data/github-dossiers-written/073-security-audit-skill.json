@@ -1,0 +1,155 @@
+{
+  "cloudflare/security-audit-skill": {
+    "asOf": "2026-12-11",
+    "verdict": "Cloudflare 官方出的编码 agent 技能——把你的 agent 变成安全审计员，审整个代码库、在 CI 中逐变更对照审计结果复核，还能用六阶段隔离 agent 工作流在沙箱里复现发现。8.4 万星，MIT，JavaScript。这是催生 Cloudflare 漏洞发现 harness 的那个「种子」技能（后来长成多阶段、全舰队系统，这个技能是它演化出来的单仓库起点）。核心承诺：机器可读、独立复核的发现——每个缺陷带攻击路径、影响、修复方案和第二次独立检查的裁决。实测中型仓库完整审计约 1-2.5 小时、$17-51（medium effort）。诚实声明：发现是读代码得来的强线索而非证明，默认不跑代码，重要代码要跑两次。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个编码 agent 技能，把你的 agent 变成安全审计员——审整个代码库、在 CI 里逐变更对照审计结果复核，还能用六阶段隔离 agent 工作流在沙箱里复现发现。8.4 万星，MIT。",
+          "它的来头很大：这是催生 Cloudflare 漏洞发现 harness 的那个技能（官方博客「Build your own vulnerability harness」有述），后来 harness 长成多阶段、全舰队系统，而这个技能是它演化自的那个单仓库起点。README 故意分两部分——前半给用技能的人，后半给安装运行它的 agent 和想深究细节的人。",
+          "给用户的部分很简单：在要检查的仓库里让 agent「security audit this codebase」「security review of this branch against main」「write a threat model file」。agent 选工作流、读仓库，然后告诉你计划跑什么、多少 agent、多长时间、多少钱；启动 agent 前、把公开包名发给 advisory 数据库前、拉取依赖源码前都会先问你。你的代码只发给 harness 的模型提供方。",
+          "产出是安全缺陷报告，每个缺陷带通过代码的攻击路径、影响、修复方案，以及第二次独立检查的裁决；只有仓库外代码才能回答的问题会列给 owner。成本与时间实测：medium effort 下中型仓库完整审计约 1-2.5 小时、$17-51，小仓库 20-40 分钟。关键诚实声明：发现是读代码得到的强线索而非证明（默认审计不运行代码），行动前要确认；两次运行会发现不同缺陷，重要代码应跑两次（它会把两次合并成一份报告）。",
+          "需要支持子 agent 的编码 agent（OpenCode、Claude Code、Codex 或 Pi/oh-my-pi）、Node.js 18+、git。四种工作流模式：guidance（安全问答/聚焦审查，读技能的相应部分，不写审计文件）、威胁建模（写一份 THREAT-MODEL.md 草稿）、unit review（读现有代码写基线：每个被审文件的 content id + 发现）、diff review（读每个变更，有基线就不重复报已列缺陷、也不因单个缺陷阻塞合并）、incremental audit（下次 unit review 只读文件变了的单元，仍存在的发现保留 id）。前两种审计模式共享 reviewer 规则、发现契约和仓库威胁模型，互相用对方输出。",
+          "六阶段审计能更深：隔离的 agent 在沙箱里复现发现、生成覆盖账本与报告文件。advise.cjs 读仓库后打印该跑哪些步骤、估算成本、要问用户什么。实测数据很具体：47 单元服务约 $17/1-1.7h，65 单元约 $20/2h，183 单元框架（225 个 agent）约 $51/2.5h；单次运行约发现重复运行总和的一半。高价值目标可加第二次 unit pass（对第一遍最「留白」的三分之一单元或全部单元让新 reviewer 再读），代价约全量三分之一。",
+          "安装方式给 agent（README 后半）：clone 到 /src/security-audit-skill，把技能目录拷进 harness 的 skills 目录（要求解析链接后拷贝而非 symlink，因为审计中技能变化会混版本——plan-units.cjs 会警告 symlink 或未提交改动），新会话确认 security-audit 在技能列表里。脚本只需 Node 18 与 git，无其它依赖。贡献者 literally-dan（13）为主，是 Cloudflare 官方小团队维护。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "cloudflare/security-audit-skill（MIT）"],
+          ["形态", "多阶段安全审计编码 agent skill"],
+          ["主语言 / 协议", "JavaScript / MIT"],
+          ["Stars / Forks", "84,306 / 5,780"],
+          ["开放 issues", "160"],
+          ["创建 / 最近推送", "2026-06-18 / 2026-12-09"],
+          ["组织", "Cloudflare"],
+          ["出身", "催生 Cloudflare 漏洞发现 harness 的种子技能"],
+          ["工作流", "guidance · 威胁建模 · unit review · diff review · incremental · 六阶段深审"],
+          ["产出", "机器可读发现（攻击路径+影响+修复+独立复核裁决）"],
+          ["要求", "支持子 agent 的 agent（OpenCode/Claude/Codex/Pi）+ Node 18+ + git"],
+          ["实测成本", "中型仓库完整审计约 $17-51 / 1-2.5h（medium effort）"],
+          ["边界", "发现是强线索非证明；默认不跑代码；重要代码跑两次"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Cloudflare 官方安全研究团队维护，literally-dan 是主要提交者。提交量不大（13 次）反映这是一个聚焦的安全工具，而非大工程。反馈邮箱 security-ai-research@cloudflare.com。",
+        "items": [
+          { "name": "cloudflare", "role": "官方组织", "note": "Cloudflare 公司，项目发布方。", "url": "https://github.com/cloudflare" },
+          { "name": "literally-dan", "role": "13 次提交", "note": "主要贡献者，Cloudflare 安全研究相关。", "url": "https://github.com/literally-dan" },
+          { "name": "CooperSheroy", "role": "1 次提交", "note": "", "url": "https://github.com/CooperSheroy" },
+          { "name": "kennysarnoski-jarvis", "role": "1 次提交", "note": "", "url": "https://github.com/kennysarnoski-jarvis" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "全库安全审计", "desc": "读整个代码库出基线报告，每个缺陷带攻击路径、影响、修复与独立复核裁决。" },
+          { "title": "CI 差异复核", "desc": "diff review 对照审计基线审每个变更，不重复报、不因单缺陷阻塞合并。" },
+          { "title": "增量审计", "desc": "只读文件变了的单元，仍存在的发现保留 id，适合持续跟进。" },
+          { "title": "六阶段深审", "desc": "隔离 agent 在沙箱复现发现、生成覆盖账本与报告文件，用于高风险代码。" },
+          { "title": "威胁建模", "desc": "一句请求生成 THREAT-MODEL.md 草稿，由 owner 修正。" },
+          { "title": "成本/时间预估", "desc": "advise.cjs 先跑出步骤、agent 数、时间、成本与待问问题，启动前透明告知。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "用户只要用自然语言提审计请求；安装是给 agent 的（clone + 拷贝技能目录到 harness skills 目录）。",
+        "items": [
+          {
+            "title": "提审计请求", "desc": "在目标仓库里让 agent 做审计/差异复核/威胁建模。",
+            "code": "security audit this codebase\nsecurity review of this branch against main\nwrite a threat model file for this repository"
+          },
+          {
+            "title": "看计划再确认", "desc": "agent 先跑 advise.cjs，展示步骤/agent 数/时间/成本/问题，并在关键动作前询问。",
+            "code": "# agent 自动跑 advise.cjs --repo <dir> 并展示估算\n# 启动 agent / 发公开包名到 OSV / 拉依赖源码前都会先问"
+          },
+          {
+            "title": "安装技能（给 agent）", "desc": "clone + 解析链接后拷贝到 harness skills 目录（不要 symlink）。",
+            "code": "git clone https://github.com/cloudflare/security-audit-skill.git /src/security-audit-skill\nmkdir -p ~/.config/opencode/skills\nrm -rf ~/.config/opencode/skills/security-audit && cp -rL /src/security-audit-skill/skills/security-audit ~/.config/opencode/skills/security-audit\n# 新会话确认 security-audit 在技能列表"
+          },
+          {
+            "title": "CI 集成", "desc": "用 diff-review/examples 与 unit-review/examples 配差异复核、增量审计与定期全审。",
+            "code": "# 见 diff-review/examples/ 与 unit-review/examples/\n# 报告与基线要保密（含未修复缺陷）"
+          },
+          {
+            "title": "高价值代码", "desc": "跑两次或加第二次 unit pass；用 final-report.cjs 合并。",
+            "code": "# 第二次审计到另一目录后：\n# final-report.cjs --out <first dir> --also <second dir>"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "以 skills/security-audit 为核心，配多个 .cjs 脚本（advise/plan-units/delegate/run-agents/final-report 等）、工作流文档与 bench/。",
+        "tree": [
+          "security-audit-skill/",
+          "├── skills/security-audit/   技能本体（SKILL.md + 脚本 + 工作流文档）",
+          "│   ├── advise.cjs          读仓库出步骤/估算/待问问题",
+          "│   ├── plan-units.cjs      单元规划（警告 symlink/未提交改动）",
+          "│   ├── delegate/run-agents.cjs  启动隔离 reviewer agent",
+          "│   ├── final-report.cjs    合并多次运行结果",
+          "│   ├── DIFF-REVIEW.md / UNIT-REVIEW.md / DELEGATION.md / THREAT-MODEL.md",
+          "│   ├── diff-review/examples/ / unit-review/examples/  CI 配置示例",
+          "│   └── bench/              基准与测试仓库",
+          "├── .github/  CI",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["SKILL.md", "技能入口：选择工作流的规则、模式定义、触发词。"],
+          ["advise.cjs", "审计前规划器：读仓库后给步骤、估算、成本与要问用户的问题。"],
+          ["delegate/run-agents.cjs", "启动隔离 reviewer agent，六阶段工作流的核心执行器。"],
+          ["final-report.cjs", "合并多次审计结果，每个缺陷保留一条、标注哪些运行发现。"],
+          ["DIFF-REVIEW/UNIT-REVIEW/DELEGATION.md", "各工作流与每个 harness 的注意事项。"]
+        ],
+        "stack": ["JavaScript（Node 18+）", "MIT", "Agent Skills", "子 agent 编排", "沙箱复现", "OSV 依赖检查"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头一句定位，然后讲清来头（催生 Cloudflare 漏洞发现 harness 的种子技能）和阅读对象（前半给人、后半给 agent）。For humans 部分用三句自然语言请求示范，讲明 agent 会先给计划/时间/成本、关键动作前询问、代码只发给模型提供方；产出是带攻击路径/影响/修复/独立裁决的缺陷报告；成本实测与「发现是线索非证明、跑两次」的诚实声明紧随其后。",
+          "For agents 部分极详细：Install 强调解析链接后拷贝（不 symlink）及原因；Tested 段给测试环境（小仓库 5 单元、gpt-6.1-sol 与 claude-opus-5-5、effort medium）；Settings 建议驱动与 agent 用同模型同 effort、high 最深 medium 省钱。What it does 讲清五种模式与单元/diff/增量审计的基线机制。Which workflow finds what、Which setup to use（从全审起步、报告基线保密、--scope 不是增量审计）讲实操。",
+          "Usage 段给大量请求变体（全审、二次 unit pass、medium effort、允许读 ../、增量审计基线）和重复运行的价值（单次约发现重复总和的一半）。Reading the report 收尾讲 FINAL-REPORT.md 的结构（哪些步骤跑了/没跑/所有缺口）。整份 README 是「用户指南 + agent 操作手册」的双层文档，充满实测数字与边界声明，工程严谨度高。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Cloudflare 官方安全研究沉淀，来自真实漏洞发现 harness 的种子技能",
+          "发现带攻击路径/影响/修复 + 独立复核裁决，机器可读、可信度高",
+          "全审/差异/增量/六阶段多工作流，覆盖 CI 到深度审计",
+          "成本时间预估透明、关键动作先问、代码只发模型提供方，隐私可控",
+          "诚实声明「线索非证明、跑两次」，不夸大能力"
+        ],
+        "watch": [
+          "默认不运行代码，发现需人工确认才能行动",
+          "成本高（$17-51/次）且耗时长（1-2.5h），频繁全审不现实",
+          "需要支持子 agent 的编码 agent + Node 18+，环境门槛存在",
+          "报告与基线含未修复缺陷，必须保密管理",
+          "单次只发现重复运行约一半的缺陷，高价值代码必须跑多次"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/cloudflare/security-audit-skill"],
+          ["README", "https://github.com/cloudflare/security-audit-skill/blob/main/README.md"],
+          ["技能本体", "https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit"],
+          ["Cloudflare 博客", "https://blog.cloudflare.com/build-your-own-vulnerability-harness/"],
+          ["反馈邮箱", "security-ai-research@cloudflare.com"],
+          ["贡献者", "https://github.com/cloudflare/security-audit-skill/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

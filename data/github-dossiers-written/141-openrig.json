@@ -1,0 +1,161 @@
+{
+  "mvschwarz/openrig": {
+    "asOf": "2026-12-11",
+    "verdict": "OpenRig 用一句话划清层级——「harness 包模型，rig 包你的 harness」：把 Claude Code、Codex、Pi 这些 coding agent 从一堆终端会话变成一支有角色、有共享上下文、有明确分工的持久化团队，用 YAML 定义、一条命令启动，跟一个 lead agent 说清你要什么结果，它去协调各队的 specialist。TypeScript、Apache-2.0、9,078 星，作者称它是自己「AI civilization 实验」背后的开源系统。它踩的是多 agent 编排的真实痛点——但 README 极长、权限模型复杂、安装前置条件多，是给愿意深度折腾的人的。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：构建并运行你自己的 agent 网络的开源系统。README 用一句对仗定义层级——「A harness wraps a model. A rig wraps your harnesses.」用 YAML 定义你的 agent 团队，一条命令启动，Claude Code 和 Codex 在同一个 rig 里当成一个系统管。",
+          "它解决的是「一堆终端会话」的混乱：把 AI coding agent 变成持久化、有组织的团队。你跟 lead agent（operator）说想要的结果，它跨团队协调 specialist，把结果和需要你拍板的决定带回来。从「一个仓库 + 一个有用的改动」开始，让团队的工作和上下文保持在同一个地址。",
+          "核心概念是 team / seat / rig / pod / kernel：团队在 YAML 里定义，成员（seat）各有角色；Claude Code 和 Codex 可在同一 rig；kernel 是特殊 agent（operator、advisor 等）；pod 是工作单元。starter 团队默认同时用 Claude Code 和 Codex，只有一个 provider 时可让 kernel operator 改写适配。",
+          "安装路径设计得很「agent 友好」：让你自己的 coding agent 装。先检 Node 版本（22.14+ 或 24），用 npx skills add 把 rigs skill 装进 Claude Code/Codex/OMP，输入 /rigs（Codex 是 $rigs、OMP 是 /skill:rigs）说要做什么；skill 会先告诉你要跑什么、改什么，再装 OpenRig、开 OpenRig 视图、把目标交给 operator。也可不用 skill 直接跑安装脚本（先 --dry-run 看计划再执行）。",
+          "权限模型是重点也是风险点：默认 team seat 让 Claude 跑普通 rig 命令/项目读取/常见测试不提示，但生命周期命令（rig up/down）仍要问；Codex 还把工作区和 pod 状态目录设为可写。README 明确警告「operator 和其他 kernel agent 的默认权限允许工作不逐步询问，且能越过你的项目」，要你审默认值。还有个 workshop bundle 提供宽权限、非打断模式——安装前会说明访问范围。",
+          "截至 2026-12-11，约 9,078 星、798 fork、255 个开放 issue，2026-04-01 创建、最近推送 2026-12-11。主语言 TypeScript，Apache-2.0。贡献者 mvschwarz（3,601）绝对主导。仓库是 monorepo（packages/ plugins/ skills/ docker/ demo/），含 ARCHITECTURE.md、ROADMAP.md、SECURITY.md，工程化程度高。前置：Node 22.14+/24、tmux、macOS/Linux（Windows 走 WSL2），且 Claude Code 或 Codex 已登录。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "mvschwarz/openrig"],
+          ["形态", "多 agent 编排系统（CLI + TUI + YAML 团队定义）"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "9,078 / 798"],
+          ["开放 issues", "255"],
+          ["创建 / 最近推送", "2026-04-01 / 2026-12-11"],
+          ["定位", "rig 包 harness：把 coding agent 组成持久化、有分工的团队"],
+          ["核心概念", "rig / team / seat / pod / kernel（operator、advisor）"],
+          ["支持 harness", "Claude Code、Codex、Pi（OMP）；一个 provider 即可启动"],
+          ["定义方式", "YAML 团队定义，一条命令启动（rig up）"],
+          ["交互", "TUI 仪表盘 + operator 对话；rigs skill 引导首次使用"],
+          ["前置", "Node 22.14+/24、tmux、macOS/Linux（Win 走 WSL2）、provider 登录"],
+          ["权限", "默认 team 权限较宽且可越项目；生命周期命令需确认；workshop bundle 更宽"],
+          ["官网", "openrig.dev"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 mvschwarz 主导，该项目是其「AI civilization 实验」的开源底座。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "mvschwarz", "role": "3,601 次提交 / 作者", "note": "项目作者与核心维护者。", "url": "https://github.com/mvschwarz" },
+          { "name": "rudycelekli", "role": "219 次提交", "note": "贡献者。", "url": "https://github.com/rudycelekli" },
+          { "name": "billbenetti", "role": "109 次提交", "note": "贡献者。", "url": "https://github.com/billbenetti" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "持久化 agent 团队", "desc": "把一堆终端会话变成有角色、有共享上下文、有明确分工的常驻团队。" },
+          { "title": "多 harness 混编", "desc": "Claude Code 和 Codex 在同一 rig 里，按 provider 适配团队。" },
+          { "title": "operator 协调", "desc": "跟 lead agent 说清结果，它跨团队派活、带回结果和需要你拍板的决定。" },
+          { "title": "YAML 定义团队", "desc": "团队/角色/职责写在 YAML，rig up 一条命令启动，地址稳定可复用。" },
+          { "title": "审核闭环", "desc": "给 builder 一个有边界的目标，它跟踪任务、验证行为，让同 rig 的 reviewer 检查候选。" },
+          { "title": "TUI 仪表盘", "desc": "rig tui 看团队状态，operator/advisor 分标签页，支持桌面与 SSH/headless。" },
+          { "title": "skill 引导上手", "desc": "rigs skill 先讲要改什么、装什么，再交接给 operator，降低首次配置门槛。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先确认 Node 22.14+/24 与 tmux、provider 登录；推荐让 coding agent 用 rigs skill 装，或手动 dry-run 后安装。",
+        "items": [
+          {
+            "title": "装 rigs skill（推荐）",
+            "desc": "在项目目录把 rigs skill 装进你的 agent，然后输入 /rigs 说要做什么。",
+            "code": "npx skills add https://github.com/mvschwarz/openrig/tree/v0.7.31/skills/rigs --skill rigs --agent claude-code\n# Codex 用 --agent codex，OMP 用 --agent pi\n# 已在运行的会话先 /reload-skills"
+          },
+          {
+            "title": "或直接安装（先看计划）",
+            "desc": "第一行 dry-run 只显示计划不改东西；第二行安装并跑 setup。",
+            "code": "curl -fsSL https://raw.githubusercontent.com/mvschwarz/openrig/v0.7.31/scripts/install.sh | sh -s -- --dry-run\ncurl -fsSL https://raw.githubusercontent.com/mvschwarz/openrig/v0.7.31/scripts/install.sh | sh"
+          },
+          {
+            "title": "审查权限与前置",
+            "desc": "README 明确警告默认权限较宽且能越项目；审默认值、确认 provider 登录（claude auth status / codex login status）。",
+            "code": "tmux -V\nclaude --version && claude auth status\n# 或 codex --version && codex login status"
+          },
+          {
+            "title": "启动并看团队",
+            "desc": "启动 daemon，打开带 operator 的视图；桌面开窗口，SSH 用打印的连接/附着命令。",
+            "code": "rig daemon start\nrig terminal open saved:kernel --window\n# 或 rig tui 看仪表盘"
+          },
+          {
+            "title": "派一个有边界的任务",
+            "desc": "给 builder 一个明确结果，让它跟踪任务、验证、请同 rig 的 reviewer 检查。",
+            "code": "rig send dev-build@starter 'Implement <one useful change>. Track the task ... ask dev-review ...'\nrig queue list --destination dev-build@starter --limit 1000"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript monorepo：packages/ 是主实现，plugins/ skills/ 是入口与技能，docker/ demo/ 是容器与示例。按缓存目录树拆解。",
+        "tree": [
+          "openrig/",
+          "├── packages/              主实现（CLI、内核、TUI 等）",
+          "├── plugins/               插件",
+          "├── skills/ rigs skill     agent 引导技能",
+          "├── scripts/ install.sh    安装脚本",
+          "├── docker/ demo/          容器与演示",
+          "├── docs/                  文档",
+          "├── test/ vitest.config.ts 测试配置",
+          "├── ARCHITECTURE.md ROADMAP.md SECURITY.md  架构/路线/安全说明",
+          "├── .agents/ .claude/ .claude-plugin/ .cursor-plugin/  各 agent 集成",
+          "└── package.json tsconfig.base.json"
+        ],
+        "modules": [
+          ["packages/", "CLI、kernel、operator、TUI 等核心实现。"],
+          ["skills/", "rigs skill——让 coding agent 引导安装与交接。"],
+          ["scripts/install.sh", "带 --dry-run 的安装与 setup 流程。"],
+          ["ARCHITECTURE.md ROADMAP.md", "系统架构与发展方向，利于深度理解。"]
+        ],
+        "stack": ["TypeScript", "tmux", "Node.js", "SQLite", "YAML", "Claude Code/Codex/Pi", "Vitest"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一句对仗划清产品层级（harness 包模型、rig 包 harness），再用 YAML 定义 + 一命令启动勾出形态，最后一句「这是我用 AI civilization 实验背后的开源系统」把作者背景与野心带出来。",
+          "整份 README 极长，重心不在罗列功能，而在「把首次使用每一步讲清」：先检 node --version，再让 agent 装 rigs skill（还区分 Claude Code/Codex/OMP 的命令与 /rigs、$rigs、/skill:rigs 的触发差异），再讲已运行会话要 /reload-skills，甚至提醒 agent「读刚写的 SKILL.md，装 skill 不是最后一步而是第一步」。这种把人和 agent 两条路径都写细的文档，在多 agent 工具里少见。",
+          "Install it yourself 段把安装脚本、npm 全局安装、Bun 安装、npm 11 跳过 postinstall、ABI 检查、provider 单/双选（--providers）、Ghostty/Herdr/cmux 等细节全铺开。权限段尤其长：明确默认 team 权限、生命周期命令仍需确认、workshop bundle 的宽权限、以及「可撤销本次设置添加的允许规则」的说法——把「agent 会替你改设置」这件事讲透明。",
+          "Your agent opens OpenRig for you 段讲 TUI：daemon + terminal open，桌面/Herdr/SSH 各怎么开，低于/高于 120 列的布局差异，80×24 会挤，headless 怎么给连接命令。选第一个团队、starter/first-project 的差异、provider 适配、launch 前显示 runtime/model/command 避免静默降级——每个可能卡住的点都有对应说明。",
+          "最后用一段示范怎么给 builder 派活（rig send + rig queue list），强调「发消息本身不建队列项、builder 自己记录」，以及读最终产物和 reviewer 对确切候选的审查。整份 README 是「给愿意深挖的人的完整操作手册」——诚实、细致，但信息量巨大，新手需要耐心。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把多 agent 从终端会话变成持久化、有角色的团队，编排思路清晰",
+          "YAML 定义 + 一条命令启动，团队地址稳定可复用",
+          "Claude Code/Codex/Pi 混编，不被单一 harness 绑死",
+          "operator 协调 + reviewer 审查，形成委派闭环",
+          "rigs skill 引导首次使用，TUI 支持桌面与 SSH",
+          "Apache-2.0，架构/路线/安全文档齐全"
+        ],
+        "watch": [
+          "默认权限较宽且可越出项目，README 自己反复警告，安全敏感场景必须审",
+          "前置较多：Node 22.14+/24、tmux、macOS/Linux(WSL2)、provider 登录",
+          "README 极长、概念多（rig/team/seat/pod/kernel），学习曲线陡",
+          "255 个开放 issue，项目仍在快速演进",
+          "OMP/ome-tui 等部分路径官方标注未充分验证，需先在测试 rig 试",
+          "作者个人实验驱动，长期产品化路线需观察 ROADMAP"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/mvschwarz/openrig"],
+          ["官网", "https://openrig.dev"],
+          ["架构说明", "https://github.com/mvschwarz/openrig/blob/main/ARCHITECTURE.md"],
+          ["安全说明", "https://github.com/mvschwarz/openrig/blob/main/SECURITY.md"]
+        ]
+      }
+    ]
+  }
+}

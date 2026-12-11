@@ -1,0 +1,151 @@
+{
+  "NVIDIA/OpenShell": {
+    "asOf": "2026-12-11",
+    "verdict": "自主 AI agent 的安全私有运行时（现归 ai-openshell/openshell 组织，NVIDIA 主导，文档挂在 docs.nvidia.com）。核心主张：agent 要能读文件、装包、调 API、用凭证才有用，但不该拿到对你数据、密钥和网络的无限制访问——你在策略里声明每个 agent 能碰什么，OpenShell 强制执行。手段是内核级强制 + 形式化验证策略变更。2.2 万星，Apache-2.0，Rust 编写。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给一群自主 AI agent 用的安全、私有运行时。agent 越强越需要动手——读文件、装包、调 API、用凭证——但 OpenShell 的目标是让它们拿到能力的同时，不拿到对你数据、密钥和网络的无限制访问。你在策略里声明每个 agent 能碰什么，OpenShell 强制执行。",
+          "它用两种方式管住 agent。一是内核级强制：每个 agent 跑在隔离沙箱里，内核控制限制它能访问哪些文件、能发哪些系统调用，每条网络连接出沙箱前都要过策略检查；agent 永远看不到真实凭证，OpenShell 只在请求发往获批端点时才把凭证加进去。二是形式化验证策略变更：策略改动生效前，用形式化方法标记它会新放开哪些危险访问（比如带着凭证访问新主机、调用新 API 方法），这些改动要等人工审核。",
+          "架构上是 gateway（控制平面）+ supervisor + sandbox 三层，架构文档讲它们怎么配合。沙箱镜像默认是不装 agent 的极简 Ubuntu，要跑真 agent 得按「Run Your First Agent」来——它用 OpenCode 配一个免费 OpenRouter 模型，演示 agent 需要新权限时怎么批准。",
+          "平台要求 Linux、Apple Silicon 的 macOS、或 Windows + WSL2（实验性），外加 Docker/Podman/宿主虚拟化。Kubernetes 部署用 Helm，但 CNI 必须能强制 NetworkPolicy。项目是 agent-first 的——它自己就用它所倡导的 agent 驱动工作流开发。",
+          "归属上：仓库已从 NVIDIA/OpenShell 迁到 ai-openshell/openshell 组织，但官方文档仍在 docs.nvidia.com，贡献者多为 NVIDIA 系（drew、johntmyers 等）。这是 NVIDIA 在 agent 安全基础设施上的布局。2.2 万星、924 issues，处于活跃开发期。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "NVIDIA/OpenShell（现 ai-openshell/openshell，Apache-2.0）"],
+          ["形态", "自主 AI agent 的安全私有运行时"],
+          ["主语言 / 协议", "Rust / Apache-2.0"],
+          ["Stars / Forks", "22,394 / 2,217"],
+          ["开放 issues", "924"],
+          ["创建 / 最近推送", "2026-02-24 / 2026-12-11"],
+          ["主导方 / 文档", "NVIDIA / docs.nvidia.com/openshell"],
+          ["核心机制", "内核级策略强制 + 形式化验证策略变更"],
+          ["架构", "gateway（控制平面）+ supervisor + sandbox"],
+          ["平台", "Linux · Apple Silicon macOS · Windows WSL2（实验）"],
+          ["凭证", "agent 不见真实凭证，只在获批端点注入"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "NVIDIA 主导的团队项目，drew 以 367 次提交领衔，johntmyers、pimlock、elezar 等紧随其后，多为 NVIDIA 工程师账号。有 DCO、GOVERNANCE.md、MAINTAINERS.md、REVIEWERS.md，治理结构完整。",
+        "items": [
+          { "name": "drew", "role": "主力 · 367 次提交", "note": "核心开发者。", "url": "https://github.com/drew" },
+          { "name": "johntmyers", "role": "217 次提交", "note": "", "url": "https://github.com/johntmyers" },
+          { "name": "pimlock", "role": "162 次提交", "note": "", "url": "https://github.com/pimlock" },
+          { "name": "elezar", "role": "148 次提交", "note": "", "url": "https://github.com/elezar" },
+          { "name": "SDAChess", "role": "117 次提交", "note": "", "url": "https://github.com/SDAChess" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "沙箱隔离", "desc": "每个 agent 跑在隔离沙箱，内核限制文件访问和系统调用，网络出沙箱前过策略。" },
+          { "title": "凭证保护", "desc": "agent 看不到真实凭证，OpenShell 只在请求发往获批端点时注入。" },
+          { "title": "形式化验证", "desc": "策略变更生效前标记危险新权限（新主机/新 API），等人工审核。" },
+          { "title": "策略体系", "desc": "文件系统、网络、进程规则，配 advisor 和 prover 审查变更。" },
+          { "title": "多运行时", "desc": "沙箱支持多镜像、GPU、完整生命周期；provider 管理只在获批端点生效的凭证。" },
+          { "title": "K8s 与扩展", "desc": "Helm 部署 gateway，middleware/interceptor/compute driver 可扩展；有官方 agent Skills。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "安装脚本会装 CLI 和本地 gateway，默认建一个不装 agent 的极简 Ubuntu 沙箱。要跑真 agent 按「Run Your First Agent」用 OpenCode + 免费 OpenRouter 模型走一遍授权流程。",
+        "items": [
+          {
+            "title": "安装 CLI 与 gateway", "desc": "一键脚本装 CLI 和本地 gateway；需 Linux / Apple Silicon macOS / Windows WSL2 + 容器运行时。",
+            "code": "curl -LsSf https://raw.githubusercontent.com/ai-openshell/openshell/main/install.sh | sh"
+          },
+          {
+            "title": "建沙箱", "desc": "创建一个沙箱，默认镜像不带 agent。",
+            "code": "openshell sandbox create --name demo"
+          },
+          {
+            "title": "跑第一个 agent", "desc": "按官方教程用 OpenCode 配免费 OpenRouter 模型，演示 agent 要新权限时如何批准。",
+            "code": "# 见 docs: Run Your First Agent\n# OpenCode + 免费 OpenRouter 模型"
+          },
+          {
+            "title": "装 agent Skills", "desc": "给编码 agent 装 OpenShell 技能，教它驱动 CLI、写策略、调 gateway。",
+            "code": "npx skills add ai-openshell/openshell"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Rust workspace（crates/）+ proto 定义 + 多语言 SDK + Nix/mise 工具链 + 完整的治理/安全/测试文档。目录里 GOVERNANCE/MAINTAINERS/REVIEWERS 分开，是企业级开源项目的做法。",
+        "tree": [
+          "openshell/",
+          "├── crates/               Rust 核心（gateway/supervisor/sandbox 等）",
+          "├── proto/ + buf.yaml     协议定义（buf 管理）",
+          "├── sdk/                  多语言 SDK",
+          "├── providers/            凭证 provider（只在获批端点生效）",
+          "├── skills/               给 agent 用的 OpenShell 技能",
+          "├── deploy/ / helm/       部署配置（Kubernetes）",
+          "├── telemetry/            匿名遥测",
+          "├── rfc/                  设计 RFC",
+          "├── docs/ / fern/         文档与文档生成",
+          "├── e2e/ / tests/         端到端与单元测试",
+          "├── Cargo.toml / rust-toolchain.toml / mise.toml / flake.nix",
+          "└── GOVERNANCE.md / MAINTAINERS.md / REVIEWERS.md / SECURITY.md / CONTRIBUTING.md"
+        ],
+        "modules": [
+          ["crates/", "Rust 核心：gateway 控制平面、supervisor、sandbox 沙箱运行时。"],
+          ["proto/", "组件间通信的协议定义，用 buf 管理。"],
+          ["providers/", "凭证管理，只在获批端点注入，agent 不见真实凭证。"],
+          ["skills/", "教 agent 驱动 CLI、写策略、调试 gateway 的技能。"],
+          ["rfc/", "架构设计提案，反映项目治理的开放性。"]
+        ],
+        "stack": ["Rust", "Apache-2.0", "内核沙箱", "形式化验证", "Kubernetes/Helm", "buf"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用 banner 开场，第一句就把价值主张说清：OpenShell 是给自主 agent 集群用的安全私有运行时。紧接着用一句对比点出痛点——agent 能读文件装包调 API 用凭证时最有用，但不该因此拿到对你数据、密钥、网络的无限制访问；你在策略里声明边界，OpenShell 执行。",
+          "「How It Works」是核心技术段，分两点：内核级强制（隔离沙箱、内核控制文件与系统调用、网络出沙箱前过策略、凭证只注入获批端点）和形式化验证策略变更（生效前标记危险新访问，等人工审核）。然后指向 Architecture 文档讲 gateway/supervisor/sandbox 怎么配合。",
+          "Quickstart 简短：列平台要求（Linux/Apple Silicon macOS/WSL2 + Docker/Podman），给安装脚本和建沙箱命令，说明默认镜像不带 agent，要跑真 agent 看「Run Your First Agent」。「Explore Further」用一串入口把沙箱、策略、provider、gateway、K8s、扩展、教程串成文档地图。",
+          "后半段体现成熟项目的严谨：Agent Skills、SDK、Community（讨论/issue/安全漏洞走 SECURITY.md 别开公开 issue/Roadmap/RFC）、Telemetry（明确收集什么、不收集什么、怎么关）、Notice and Disclaimer（自动访问外部材料的免责）。Telemetry 段特意列出「不收集沙箱名、主机名、文件路径、prompt、凭证、provider/模型名、用户内容」——对一个安全产品，这种自我约束是必要的信任建设。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "内核级强制 + 形式化验证，安全设计在 agent 运行时里属于最硬的一档",
+          "凭证只在获批端点注入，agent 全程不见真实密钥",
+          "策略变更需人工审核，防止 agent 悄悄提权",
+          "NVIDIA 主导、治理结构完整（DCO/GOVERNANCE/MAINTAINERS）",
+          "多平台、K8s、多语言 SDK、agent Skills 齐全，Apache-2.0 商业友好"
+        ],
+        "watch": [
+          "仍在活跃开发（924 issues），API 和策略模型可能变动",
+          "平台门槛：Windows 只有 WSL2 实验支持，原生 Windows 走 MXC 有局限",
+          "K8s 部署要求 CNI 能强制 NetworkPolicy，否则网络隔离打折",
+          "学习成本集中在策略编写与形式化验证概念，团队要有安全运维能力",
+          "仓库已迁组织（NVIDIA → ai-openshell），跟进新地址；托管服务可能有费用"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ai-openshell/openshell"],
+          ["原仓库", "https://github.com/NVIDIA/OpenShell"],
+          ["官方文档", "https://docs.nvidia.com/openshell/latest/"],
+          ["README", "https://github.com/ai-openshell/openshell/blob/main/README.md"],
+          ["架构文档", "https://github.com/ai-openshell/openshell/tree/main/docs"],
+          ["贡献者", "https://github.com/ai-openshell/openshell/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

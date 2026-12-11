@@ -1,0 +1,149 @@
+{
+  "Graphify-Labs/graphify": {
+    "asOf": "2026-12-11",
+    "verdict": "把整个代码库（连文档、SQL schema、配置、PDF）变成一张可查询的知识图谱：tree-sitter AST 本地确定性解析、不用 LLM、不出网，每条边都标 EXTRACTED（源码里明写）还是 INFERRED（graphify 推断）。不是向量索引——是真正可遍历的图，问问题、追两个东西之间的路径、解释一个概念。16 万星，GrafRAG 赛道里「反向量」的一股清流。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：在 AI 编程助手里打 /graphify，它把你的整个项目（代码、文档、PDF、图片、视频）映射成一张可查询的知识图谱，你从此查图而不是 grep 文件。给 agent 和人类提供可跨会话复用的代码库上下文。",
+          "它最核心的差异化有三条。第一，代码图免费且完全本地：代码用 tree-sitter AST 解析，确定性、不用 LLM、什么都不出你的机器（文档/PDF/图片/视频才用你助手的模型或配的 API key 做语义处理）。第二，每条边都解释：每个连接标成 EXTRACTED（源码里显式存在）或 INFERRED（graphify 解析推断出来的），你能分清哪些是直接读到的、哪些是推出来的。第三，不是向量索引：没有 embedding、没有 vector store，是一张真正能遍历的图——问问题、追两点之间的路径、解释一个概念。",
+          "产出三个文件：graph.html（浏览器打开，点节点、过滤、搜索）、GRAPHREPORT.md（亮点：关键概念、意外连接、建议问的问题）、graph.json（完整图，随时查询不用重读文件）。持久化图还带 graph.schemaVersion（让集成方能检测格式不兼容）和 graph.graphifyVersion（标明是哪个版本生成的）。",
+          "它对「什么时候用图」有清醒的定位：当你需要理解一个代码库、而不只是通读它的时候。基准数据给得很具体——0.497 recall@10、0 LLM credits，所有系统同一 harness、同模型同预算，评分用对照盲验的 judge（90.6% 一致率、Cohen's kappa 0.81）。这种把评测方法学摊开的做法，比单纯喊分数可信。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Graphify-Labs/graphify（Apache-2.0）"],
+          ["组织", "Graphify-Labs"],
+          ["形态", "代码库知识图谱技能（/graphify）+ CLI"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "159,614 / 15,379"],
+          ["创建 / 最近推送", "2026-04-03 / 2026-12-09"],
+          ["解析方式", "tree-sitter AST，本地确定性，代码解析不用 LLM"],
+          ["边标记", "EXTRACTED / INFERRED + 置信度"],
+          ["基准", "0.497 recall@10，0 LLM credits"],
+          ["官网", "graphify.com"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "作者 safishamsi 一人贡献 1,386 次，是绝对核心；后面跟着一批稳定贡献者。这是 Graphify Labs 公司的开源产品，Apache-2.0 + 另有 MIT 许可文件，商业化与开源并行。",
+        "items": [
+          { "name": "safishamsi", "role": "作者 · 1,386 次提交（核心）", "note": "仓库主导者。", "url": "https://github.com/safishamsi" },
+          { "name": "ayushcodes10", "role": "233 次提交", "note": "第二贡献者。", "url": "https://github.com/ayushcodes10" },
+          { "name": "Deepjyoti-Sarmah", "role": "148 次提交", "note": "", "url": "https://github.com/Deepjyoti-Sarmah" },
+          { "name": "rohit-jsfreaky", "role": "75 次提交", "note": "", "url": "https://github.com/rohit-jsfreaky" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "建图", "desc": "/graphify 把代码 + 文档 + PDF + 图片 + 视频映射成知识图谱，代码部分完全本地、不出网。" },
+          { "title": "解释概念", "desc": "graphify explain \"APIRouter\" 列出节点、社区、度数和所有连接，每条带 EXTRACTED/INFERRED 标记。" },
+          { "title": "追路径", "desc": "graphify path A B 给出两个东西之间的最短路径，路径整体置信度 = 最弱那一跳。" },
+          { "title": "问答", "desc": "graphify query 用自然语言提问，返回限定范围的子图，而不是全文搜索。" },
+          { "title": "跨 agent", "desc": "Claude Code / Cursor / Codex / Gemini CLI / Copilot 等 20+ 助手，一次安装任意平台。" },
+          { "title": "严格模式 hook", "desc": "--strict 让 Read/Grep 在 agent 没先查图 orient 之前被拒，强制 agent 用图而非盲读文件。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "两条命令的 quickstart（装 CLI + 装技能）。不同助手要显式点名平台；Codex 要注意命名空间是 $graphify 而非 /graphify。",
+        "items": [
+          {
+            "title": "装 CLI 与技能",
+            "desc": "uv 装 graphifyy（隔离环境），再跑 graphify install 配置 Claude Code（默认）。需 Python 3.11.5–3.14。",
+            "code": "uv tool install graphifyy\ngraphify install"
+          },
+          {
+            "title": "换平台",
+            "desc": "其它助手显式点名；Codex 用 $graphify 调用。",
+            "code": "graphify cursor install\ngraphify install --platform codex"
+          },
+          {
+            "title": "项目级安装", "desc": "加 --project 把技能装进当前仓库（如 .claude/skills/graphify/SKILL.md），可提交进 git。",
+            "code": "graphify install --project\ngraphify install --project --platform codex"
+          },
+          {
+            "title": "开始查询", "desc": "打开助手打 /graphify；或用 CLI 直接 explain/path/query。",
+            "code": "graphify explain \"APIRouter\"\ngraphify path \"FastAPI\" \"ModelField\"\ngraphify query \"<question>\""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Python 工程，pyproject + uv 管理。技能、hook、工具、AST 解析模块分离，还有大量平台适配文档。",
+        "tree": [
+          "graphify/",
+          "├── graphify/            核心包（AST 解析、图构建、查询）",
+          "├── skills/              各平台技能定义",
+          "├── hooks/               PreToolUse / SessionStart 等 hook（含 strict 策略）",
+          "├── tools/               工具集",
+          "├── worked/              工作示例",
+          "├── docs/                文档（docs.graphify.com）",
+          "├── tests/",
+          "├── ARCHITECTURE.md / BENCHMARKS.md",
+          "├── .claude-plugin/ / .codex-plugin/ / gemini-extension.json",
+          "├── pyproject.toml / uv.lock",
+          "└── LICENSE / LICENSE-MIT / NOTICE"
+        ],
+        "modules": [
+          ["graphify/", "tree-sitter AST 解析与图构建核心；代码解析本地确定性、无 LLM。"],
+          ["hooks/", "严格模式的核心——Read/Grep 在没查图时拒绝，context 压缩后由 SessionStart hook 重置预算。"],
+          ["BENCHMARKS.md", "0.497 recall@10 的完整 per-system 表、code-intelligence 结果和复现命令。"],
+          ["skills/ + 各 plugin 目录", "20+ 平台的技能注册与适配。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "tree-sitter", "知识图谱", "Leiden 社区检测", "MCP"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句 bold 的主张开场（Shared codebase context for agents and humans），然后立刻给出三个差异化点：代码图免费且本地、每条边都解释、不是向量索引。三句话把「我和一堆 RAG 工具有什么不同」讲得明明白白。",
+          "它很懂得用真实输出建立信任：贴了一段 graphify 跑在 FastAPI 代码库上的真实终端输出——explain APIRouter 列出 47 个连接、每个带 [EXTRACTED]/[INFERRED]，path FastAPI→ModelField 给出 3 跳最短路。看得见的输出比抽象描述有说服力得多。",
+          "安装部分把「20+ 助手、任意 OS」这张大表做成折叠，正文只留两条命令的 quickstart，避免劝退新手。展开后逐个平台说明（连 Codex 要开 multiagent、CodeBuddy 和 Claude Code 同机制、Pi 要 0.58.4+ 这种细节都写了），照顾深度用户。",
+          "「Benchmarks: 0.497 recall@10, 0 LLM credits」直接把关键数字放进标题，还说明评分用盲验 judge（两 judge 90.6% 一致、kappa 0.81）。把评测方法学写进 README 是一种自信——它不怕你复查，完整表在 BENCHMARKS.md。",
+          "最技术的一段是 strict 模式 hook 的完整行为说明：Read 和专用 Grep 共享一次拒绝、查图后 30 分钟内放行、context 压缩后重置预算。这种把自己「强制 agent 用图」的机制写到这个粒度的文档，说明作者对 agent 行为的理解很深——他要解决的正是「agent 不肯用工具、只会盲读文件」的真实问题。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "反向量的知识图谱路线：可遍历、边带解释、确定性好审计，不靠 embedding 猜",
+          "代码解析本地确定性、不用 LLM、不出网，隐私和成本都友好",
+          "每条边标 EXTRACTED/INFERRED + 置信度，路径置信度取最弱跳，诚实",
+          "20+ 助手支持、一次安装任意平台，strict hook 强制 agent 用图",
+          "benchmark 方法学公开、数字具体（0.497 recall@10, 0 credits），可信度高"
+        ],
+        "watch": [
+          "建图和查询的心智模型比 grep 复杂，团队要接受「先建图再查」的流程",
+          "文档/PDF/图片/视频的语义处理仍要外部模型/API key，不是全免费",
+          "strict 模式会拒绝 Read/Grep，配置不当会拦住正常操作，要理解策略",
+          "160k 星的增长速度很快，留意项目稳定性和是否存在营销成分",
+          "0.497 recall@10 的绝对数值不算高，别期待它替代所有检索场景"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Graphify-Labs/graphify"],
+          ["官网", "https://graphify.com"],
+          ["文档", "https://docs.graphify.com"],
+          ["架构说明", "https://github.com/Graphify-Labs/graphify/blob/main/ARCHITECTURE.md"],
+          ["基准数据", "https://github.com/Graphify-Labs/graphify/blob/main/BENCHMARKS.md"],
+          ["贡献者", "https://github.com/Graphify-Labs/graphify/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

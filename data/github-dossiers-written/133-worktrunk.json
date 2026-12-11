@@ -1,0 +1,162 @@
+{
+  "max-sixty/worktrunk": {
+    "asOf": "2026-12-11",
+    "verdict": "Worktrunk 是一个专为「并行跑 AI agent」设计的 git worktree 管理 CLI：把 worktree 做得像 branch 一样简单——wt switch 一条命令建分支+建 worktree+切过去，还能顺手启动 Claude/Codex。README 直言痛点是 git 原生 worktree 太啰嗦（开个 worktree 要把分支名敲三遍）。Rust、Apache-2.0、13,010 星，2025-10 建仓。它解决的是多 agent 并行的真实基础设施问题：给每个 agent 独立工作目录、不互相踩改动，还叠了 hooks、LLM 提交信息、共享构建缓存、交互式选择器等一堆顺手功能。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：让 git worktree 像 branch 一样易用的 CLI，专为并行运行 AI agent 设计。README 点出场景——Claude Code、Codex 这类 agent 能无人值守跑长任务，你可以并行管 5–10+ 个；git 原生 worktree 给每个 agent 独立工作目录、互不踩改动，但 UX 很笨：开个 worktree 要把分支名敲三遍（git worktree add -b feat ../repo.feat 再 cd ../repo.feat）。",
+          "它的三个核心命令把这件事压平：wt switch feat 切换 worktree、wt switch -c -x claude feat 新建并启动 Claude、wt remove 清理、wt list 带状态列出。worktree 用分支名寻址，路径由可配置模板算出；接受分支的命令也接受该分支 worktree 的路径。README 用一张对比表逐项展示「Worktrunk vs 原生 git」的命令差异，直观到不需要解释。",
+          "围绕「管理大量并行改动」它堆了一串 quality-of-life 功能：hooks（create/pre-merge/post-merge 等时机跑命令）、LLM 生成提交信息、一条命令完成 squash/rebase/merge/清理的合并工作流、带 CI 状态与 diff/log/PR/评论预览的交互式选择器、共享构建缓存（10 个 worktree 共用 target/、node_modules/，APFS/btrfs/XFS 上靠 copy-on-write，不用重复构建或拷贝）、wt list --full 显示每分支 CI 状态与 AI 摘要、wt switch pr:123 直跳 PR 分支、每个 worktree 独立 dev server 端口（hashport 模板过滤器）、别名与按分支变量。",
+          "上手很快：brew/cargo/winget/pacman/conda/uv 都能装，装完 `wt config shell install` 接好 shell 集成（让命令能切目录）。快速开始用 wt switch --create feature-auth 建分支+worktree 并切过去，wt list 看状态，wt step commit / gh pr create / wt remove 走完 PR 流程，或 wt merge main 本地 squash/rebase/合并/清理一条龙。并行 agent 场景就是连开几个 worktree、每个里面 `wt switch -x claude -c ... -- '任务'`。",
+          "截至 2026-12-11，约 13,010 星、528 fork、30 个开放 issue，2025-10-17 创建、最近推送 2026-12-11。主语言 Rust，Apache-2.0（仓库也含 LICENSE-MIT）。贡献者 max-sixty（4,178）绝对主导，worktrunk-bot、dependabot 等自动化账号在列。issue 只有 30 个，维护状态相当健康。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "max-sixty/worktrunk"],
+          ["形态", "Git worktree 管理 CLI（面向并行 AI agent）"],
+          ["主语言 / 许可证", "Rust / Apache-2.0（含 MIT 许可文件）"],
+          ["Stars / Forks", "13,010 / 528"],
+          ["开放 issues", "30"],
+          ["创建 / 最近推送", "2025-10-17 / 2026-12-11"],
+          ["定位", "让 worktree 像 branch 一样简单，服务并行 agent 工作流"],
+          ["核心命令", "wt switch / wt list / wt merge / wt remove"],
+          ["并行场景", "一条命令建 worktree + 启动 Claude/Codex（-x 指定命令）"],
+          ["hooks", "create / pre-merge / post-merge 等时机自动跑命令"],
+          ["构建缓存", "多 worktree 共享 target/、node_modules/（APFS/btrfs/XFS CoW）"],
+          ["其他能力", "LLM 提交信息、交互式选择器、PR checkout、独立端口、别名/分支变量"],
+          ["安装", "brew / cargo / winget / pacman / conda / uv，需 shell 集成"],
+          ["官网", "worktrunk.dev"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "由 max-sixty 个人主导，自动化 bot 承担发版与依赖更新。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "max-sixty", "role": "4,178 次提交 / 作者", "note": "项目作者与核心维护者。", "url": "https://github.com/max-sixty" },
+          { "name": "worktrunk-bot", "role": "975 次提交 / 自动化", "note": "项目自动化账号。", "url": "https://github.com/max-sixty/worktrunk" },
+          { "name": "dependabot[bot]", "role": "353 次提交 / 自动化", "note": "依赖更新机器人。", "url": "https://github.com/dependabot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "一条命令开 worktree", "desc": "wt switch -c feat 建分支+worktree 并切过去，不用把分支名敲三遍。" },
+          { "title": "建完直接起 agent", "desc": "wt switch -x claude -c feat -- '任务' 建 worktree 后在里面启动 Claude。" },
+          { "title": "并行多 agent", "desc": "连开几个 worktree 各跑一个 agent，独立目录互不踩改动。" },
+          { "title": "共享构建缓存", "desc": "10 个 worktree 共用 target/、node_modules/，CoW 文件系统下不重复构建。" },
+          { "title": "合并工作流", "desc": "wt merge main 一条命令完成生成提交信息、squash/rebase、合并、清理。" },
+          { "title": "交互式选择器", "desc": "带 CI 状态与 diff/log/PR/评论预览地浏览 worktree。" },
+          { "title": "hooks 自动化", "desc": "create/pre-merge/post-merge 等时机自动装依赖、起 dev server。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "装 CLI + 配 shell 集成，然后 wt switch 开工、wt list 看状态、wt merge/remove 收尾。并行 agent 用 -x 起多个。",
+        "items": [
+          {
+            "title": "安装 + shell 集成",
+            "desc": "brew/cargo 等安装后一定跑 wt config shell install，让命令能切目录。",
+            "code": "brew install worktrunk && wt config shell install\n# 或\ncargo install worktrunk && wt config shell install"
+          },
+          {
+            "title": "建 worktree 开工",
+            "desc": "wt switch --create 从当前分支建新分支和 worktree 并切过去。",
+            "code": "$ wt switch --create feature-auth\n✓ Created branch feature-auth from main and worktree @ /repo.feature-auth"
+          },
+          {
+            "title": "看状态",
+            "desc": "wt list 显示各 worktree 的暂存/ahead/未推送/提交信息；@ 表当前，+ 表暂存改动。",
+            "code": "$ wt list\n# Branch Status @± ^↕ ... Remote⇅ Commit Age Message"
+          },
+          {
+            "title": "并行起多个 agent",
+            "desc": "-x 指定建完执行的命令，-- 后是传给它的参数；配 post-start hooks 自动装依赖/起服务。",
+            "code": "wt switch -x claude -c feature-a -- 'Add user authentication'\nwt switch -x claude -c feature-b -- 'Fix the pagination bug'"
+          },
+          {
+            "title": "收尾：PR 或本地合并",
+            "desc": "PR 流程用 wt step commit → gh pr create → wt remove；本地合并用 wt merge main 一条龙。",
+            "code": "wt step commit && gh pr create && wt remove\n# 或\nwt merge main"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 Rust CLI 仓库：src/ 是源码，benches/ tests/ 是基准与测试，还有 skills/、plugins/ 与大量 agent 配置目录。按缓存目录树拆解。",
+        "tree": [
+          "worktrunk/",
+          "├── src/                  CLI 源码",
+          "├── benches/ tests/       基准与测试",
+          "├── templates/            worktree 路径/提交信息等模板",
+          "├── plugins/ skills/      插件与技能",
+          "├── dev/ docs/            开发与文档",
+          "├── .claude-plugin/ .claude/ .codex/ .agents/  各 agent 集成",
+          "├── .config/ .worktreeinclude  配置",
+          "├── Cargo.toml Cargo.lock build.rs   Rust 构建",
+          "├── rust-toolchain.toml   工具链版本",
+          "├── nix/ flake.nix flake.lock  Nix 支持",
+          "├── Taskfile.yaml dist-workspace.toml  任务与分发",
+          "└── AGENTS.md CHANGELOG.md README.md"
+        ],
+        "modules": [
+          ["src/", "CLI 主逻辑：worktree 增删改查、hooks、合并工作流、缓存 sharing。"],
+          ["templates/", "worktree 路径模板、提交信息模板等可配置项。"],
+          [".claude-plugin/ .codex/ .agents/", "与各 coding agent 的集成入口。"],
+          ["benches/ tests/", "性能基准与测试。"]
+        ],
+        "stack": ["Rust", "Cargo", "Git worktree", "copy-on-write（APFS/btrfs/XFS）", "Nix", "shell integration"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一张 logo + 一句话定位开场，紧接着是「why」：先讲清 git worktree 为什么适合并行 agent（各 agent 独立目录不踩改动），再指出 git 原生 UX 的笨（开个 worktree 敲三遍分支名），为工具的存在立论。",
+          "核心说服力来自那张对比表：Switch worktrees、Create + start Claude、Clean up、List with status 四项，左边 wt 命令右边原生 git 命令，差异一眼可见。这是最高效的「卖点可视化」——不讲概念，直接摆命令。",
+          "之后是一长串 quality-of-life 功能清单（hooks、LLM 提交信息、合并工作流、交互选择器、共享缓存、CI 状态、PR checkout、独立端口、别名/变量），用破折号短句密集罗列，体现「围绕大量并行改动」的产品思路。",
+          "Install 段覆盖 brew/cargo/winget/pacman/conda/pixi/uv，还细到 Windows 终端 wt 冲突的解法（winget 额外装成 git-wt 或关掉别名）。Quick start 用真实终端输出演示 wt switch/wt list/wt merge，连状态符号（@ + ↑ ⇡）都解释了——把「看不懂输出」这个入门障碍也拆掉。",
+          "Star history 段甚至解释了为什么嵌入的加密 token 需要 Contents 写权限（作为 collaborator 凭证给 star-history 用）以及它 2027-08 过期后会回退成占位图——这种把运维细节写进 README 的诚实和细致，和工具本身的工程气质一致。整份文档面向「已经在用 agent 并行开发、被 worktree 折磨过」的开发者。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把 git worktree 从「敲三遍分支名」压成一条 wt switch，学习成本极低",
+          "专为并行 agent 设计，-x 建完直接起 Claude/Codex",
+          "hooks + 构建缓存 + 交互选择器 + 合并工作流，把多 worktree 的杂活自动化",
+          "共享构建缓存（CoW）在大量 worktree 下省时省盘",
+          "Rust 实现、启动快，跨平台、多安装渠道",
+          "30 个开放 issue，维护健康"
+        ],
+        "watch": [
+          "价值强绑定「多 worktree 并行」场景，单人单分支开发用不太上",
+          "shell 集成要正确配置（wt config shell install），否则命令不切目录",
+          "共享构建缓存依赖 APFS/btrfs/XFS 等 CoW 文件系统，其他文件系统无此红利",
+          "hooks/模板/别名功能多，全套用起来需要一定配置理解",
+          "dev server 独立端口、PR checkout 等高级功能要配合具体工作流",
+          "个人主导项目，长期维护节奏需观察"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/max-sixty/worktrunk"],
+          ["官网", "https://worktrunk.dev"],
+          ["交互式选择器文档", "https://worktrunk.dev/switch/#interactive-picker"],
+          ["状态与 CI 文档", "https://worktrunk.dev/list/#ci-status"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "laravel/rust-framework": {
+    "asOf": "2026-12-11",
+    "verdict": "laravel/rust-framework 是 Laravel for Rust 的框架实现本体（Rust 侧）——和姊妹仓库 laravel/rust 的「应用骨架」不同，这里放的是真正的 crates、macro 和框架源码。DESC 明说「the framework implementation in Rust」，README 列出的能力（路由、校验、ORM、迁移、队列、并发任务、持久工作流、Inertia 前端集成）与 PHP Laravel 一脉相承。1,257 星、Rust、MIT，2026-10 建仓，ampagent（1,824 次提交）与 taylorotwell（580）主导，是 Laravel 官方把框架内核用 Rust 重写的主战场。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Laravel for Rust 的框架内核。DESC——「Laravel is a web application framework for building ambitious applications. This is the framework implementation in Rust.」如果说 laravel/rust 是给你拿来起项目的骨架，本仓库就是骨架下面那层真正的引擎。",
+          "README 的 About 段与姊妹仓库几乎一致，列出 Laravel 式开箱能力：快速路由、请求校验、多种 session/缓存后端、直观的 ORM、数据库无关迁移、后台队列、并发任务、持久容错工作流、实时事件广播，以及通过 Inertia 做现代全栈前端集成。定位仍是「ambitious applications」——面向认真做产品的人。",
+          "从目录树看这是标准 Rust workspace：Cargo.toml + Cargo.lock、crates/（分 crate）、macros/（过程宏）、src/、tests/、docs/、resources/、scripts/，还有 rustfmt.toml 和 UPGRADE.md（升级指南）。macro 目录的存在说明它走的是「宏驱动的开发体验」路线——用宏把 Laravel 那份表达力（路由、ORM、校验声明）翻译成 Rust。",
+          "两个仓库的分工：laravel/rust（TS 主、3,158 星）偏应用骨架与主入口，laravel/rust-framework（Rust 主、1,257 星、275 fork）是框架实现。两者 2026-10-05 同日建仓、README 文案高度重合，是同一件事的「壳」与「核」。",
+          "截至 2026-12-11，约 1,257 星、275 fork、152 个开放 issue，2026-10-05 创建、最近推送 2026-12-11（抓取当天仍在更新）。主语言 Rust，MIT。贡献者 ampagent（1,824）、taylorotwell（580）断层领先——AI agent 账号提交量最高，Taylor Otwell 亲自下场，核心团队 + AI 高强度推进的特征明显。152 个开放 issue 反映快速实现期的活跃与不稳定。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "laravel/rust-framework"],
+          ["形态", "Laravel for Rust 框架实现本体（Rust workspace）"],
+          ["主语言 / 许可证", "Rust / MIT"],
+          ["Stars / Forks", "1,257 / 275"],
+          ["开放 issues", "152"],
+          ["创建 / 最近推送", "2026-10-05 / 2026-12-11"],
+          ["定位", "Laravel 框架的 Rust 实现，for ambitious applications"],
+          ["核心能力", "路由、校验、ORM、迁移、session/缓存、队列、并发任务、持久工作流、事件广播、Inertia 集成"],
+          ["工程结构", "Cargo workspace：crates/ + macros/ + src/ + tests/ + docs/"],
+          ["姊妹仓库", "laravel/rust（应用骨架，TS 主语言）"],
+          ["升级指南", "含 UPGRADE.md"],
+          ["核心贡献者", "ampagent（1,824）、taylorotwell（580）"],
+          ["背后", "Laravel 官方组织（laravel）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "Laravel 官方组织主导。ampagent 是自动化 agent 账号且提交量第一，说明 AI 辅助编码深度参与了框架实现；Taylor Otwell（Laravel 创始人）亲自提交 580 次，是项目核心。",
+        "items": [
+          { "name": "ampagent", "role": "1,824 次提交 / 自动化核心", "note": "自动化 agent 账号，承担框架实现的绝大部分提交。", "url": "https://github.com/ampagent" },
+          { "name": "taylorotwell", "role": "580 次提交 / 核心", "note": "Taylor Otwell，Laravel 创始人，亲自参与 Rust 实现。", "url": "https://github.com/taylorotwell" },
+          { "name": "sulimanbenhalim", "role": "9 次提交", "note": "贡献者。", "url": "https://github.com/sulimanbenhalim" },
+          { "name": "Mbahmo", "role": "8 次提交", "note": "贡献者。", "url": "https://github.com/Mbahmo" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "Rust 版 Laravel 内核", "desc": "在 Rust 里用 Laravel 的约定写 Web 应用，框架层已用 crate + 宏实现。" },
+          { "title": "宏驱动表达力", "desc": "macros/ 目录说明用过程宏把 Laravel 式声明翻译成 Rust，保留表达力。" },
+          { "title": "全栈能力", "desc": "路由、校验、ORM、迁移、队列、事件广播、Inertia 前端集成一应俱全。" },
+          { "title": "持久容错工作流", "desc": "并发任务 + durable workflow，适合长流程、重业务的后端。" },
+          { "title": "看升级指南", "desc": "仓库带 UPGRADE.md，早期版本迭代快，升级有据可依。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么上手",
+        "intro": "这是框架实现仓库，不是拿来直接起项目的骨架；README 目前只给方向。以下为基于目录结构的理解，安装与 API 以仓库文档为准。",
+        "items": [
+          {
+            "title": "先选对仓库",
+            "desc": "要起项目用 laravel/rust 骨架；要研究/贡献框架内核用本仓库。",
+            "code": "# 框架实现：laravel/rust-framework\n# 应用骨架：laravel/rust"
+          },
+          {
+            "title": "按 Rust workspace 准备环境",
+            "desc": "目录含 Cargo.toml/Cargo.lock、crates、macros，需 Rust 工具链（具体版本以文档为准）。",
+            "code": "# README 未细化版本要求，以仓库文档为准"
+          },
+          {
+            "title": "读 UPGRADE.md",
+            "desc": "项目新、迭代快，升级或跟进版本前先看 UPGRADE.md。",
+            "code": ""
+          },
+          {
+            "title": "关注 issues",
+            "desc": "152 个开放 issue，实现期问题多，遇到坑先搜 issue。",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 Rust workspace 布局：crates 是功能分块，macros 是过程宏，src/tests/docs 是主源码、测试与文档。下面按真实目录树拆解。",
+        "tree": [
+          "laravel/rust-framework/",
+          "├── crates/             分 crate 的框架功能模块",
+          "├── macros/             过程宏（Laravel 式声明的翻译层）",
+          "├── src/                主源码",
+          "├── tests/              测试",
+          "├── docs/               文档",
+          "├── resources/          资源",
+          "├── scripts/            构建/辅助脚本",
+          "├── .cargo/ .github/    cargo 配置与 CI",
+          "├── Cargo.toml Cargo.lock  workspace 清单与锁文件",
+          "├── rustfmt.toml        代码风格",
+          "├── UPGRADE.md          升级指南",
+          "└── LICENSE.md README.md"
+        ],
+        "modules": [
+          ["crates/", "按功能拆分的 crate，是框架能力的实现单元。"],
+          ["macros/", "过程宏，把 Laravel 式声明式 API 翻译成 Rust 代码。"],
+          ["src/ tests/ docs/", "主源码、测试与文档。"],
+          ["UPGRADE.md", "版本升级说明，反映项目处于快速迭代期。"],
+          ["Cargo.toml + Cargo.lock", "workspace 组织与依赖锁定。"]
+        ],
+        "stack": ["Rust", "Cargo workspace", "Proc macros", "Inertia", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 和姊妹仓库 laravel/rust 高度重合：About、Learning Laravel、Code of Conduct、Security Vulnerabilities、License 五段，没有安装命令、没有代码示例。区别只在个别措辞——这里写「The Laravel for Rust framework」，并强调是 framework implementation。",
+          "About 段的能力清单和 PHP Laravel 几乎一一对应，说明项目策略是「心智平移」：先把开发者熟悉的 Laravel 概念搬过来，再在 Rust 里用 crate + 宏逐一实现。对 Rust 生态而言，这是一条降低全栈开发门槛的路线。",
+          "没有 UPGRADE 之外的上手引导，意味着当前 README 面向的是「知道 Laravel、想看 Rust 版」的人，而非零基础读者。真正的用法要跟文档站和源码。",
+          "诚实提示：本档案的 verdict、能力清单与结构描述基于仓库 DESC、README（已清洗）与目录树真实抓取；README 未给出的安装/API 细节未虚构，标注为「以仓库文档为准」。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Laravel 官方的 Rust 框架内核，Taylor Otwell 亲自参与",
+          "把 Laravel 成熟心智 brought to Rust，学习迁移成本低",
+          "crate + 过程宏的工程化组织，表达力强",
+          "全栈能力齐备：ORM、队列、工作流、Inertia 前端集成",
+          "MIT 协议，附 UPGRADE.md，早期迭代有章可循"
+        ],
+        "watch": [
+          "2026-10 建仓，非常早期，152 个开放 issue，稳定性待验证",
+          "README 极简，无安装与示例，上手靠文档与源码",
+          "提交高度依赖自动化 agent（ampagent），代码质量与可维护性需观察",
+          "与 laravel/rust 分工需辨别，起项目别选错仓库",
+          "Rust 全栈本身门槛高，宏抽象也增加了调试复杂度"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/laravel/rust-framework"],
+          ["应用骨架仓库", "https://github.com/laravel/rust"],
+          ["Laravel 官网", "https://laravel.com"],
+          ["升级指南", "https://github.com/laravel/rust-framework/blob/main/UPGRADE.md"]
+        ]
+      }
+    ]
+  }
+}

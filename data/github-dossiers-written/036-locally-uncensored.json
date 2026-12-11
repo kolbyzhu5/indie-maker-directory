@@ -1,0 +1,150 @@
+{
+  "PurpleDoubleD/locally-uncensored": {
+    "asOf": "2026-12-11",
+    "verdict": "桌面上的「全能本地 AI 工作室」：聊天、图像、视频生成和一个编码 agent 全塞进一个免费开源 App，装好选模型就能用，不用 Docker、不用终端、不用配置文件。基于 Tauri，Windows/Linux/macOS/Android 全覆盖，本地模式全在本机跑。AGPL-3.0，7,638 星。名字里的 uncensored 指它在同一菜单里提供「不拒绝」的模型——这点要清醒看待它的两面性。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个桌面 App，把聊天、编码 agent、图像和视频生成整合到你自己的机器上，免费开源（AGPL-3.0），本地用不需要账号，不用 Docker/终端/配置文件。",
+          "它解决的是「本地 AI 太折腾」：首次启动向导会找本机已在跑的 AI 引擎，没有就一键装一个，ComfyUI 也帮你装好（图像视频靠它）；模型管理器标出哪些模型适合你的硬件、一键下载，兼容 Ollama、LM Studio 等已有引擎，能直接关联它们已存的模型而不复制。Chat、Create、Code、Agent 是一个窗口里的几个标签，共用同一批模型。",
+          "功能分得很细。Chat：不过度拒绝的模型与主流模型同菜单、思考过程实时显示、图片问答、本地索引读你自己的文档、语音输入输出、跨会话记忆、切换人格、导入 ChatGPT/Claude/Gemini 导出记录、长对话自动折叠成摘要。Create：通过自动安装维护的 ComfyUI 在本机 GPU 上做文生图、编辑、局部重绘、去背景、视频、图生视频、延长片段、运动控制、会说话的角色、音乐、Character Studio（用自己的卡训练角色放进本地 LoRA 文件夹），LoRA 选择器实时读文件夹、带叠加强度滑杆，作品都进画廊。Code：会建仓库地图、只改你要求的行、应用前显示 diff、跑测试读失败、带类型化 git 工具和 .lurules 项目规则、Ask/Plan/Bypass 模式。Agent：联网搜索抓取、读写文件、shell、代码执行、截图、图像视频生成、接自己的 MCP，长任务丢后台 agent。",
+          "还有两个 Beta 值得单独说：Voice（语音对话，识别/音色/轮次都在本机，15 种英语音色，可打断，模型能带同样权限用 agent 工具）；Computer control（模型看屏幕用鼠标键盘操作你批准的应用，默认关闭、每个新对话问一次、每个动作前询问、绝不碰终端/密码管理器/密码框，发送购买删除都要你点确认，无人值守时移动鼠标会暂停、快捷键随时停）。",
+          "硬件门槛写得很实在：聊天大多数 8GB 内存的 PC 能跑，图像要 6-8GB 显存的卡，大视频模型要 12GB 以上。显存不够可选 LU Cloud——同一 App 里用云 GPU 跑大模型，15 欧充值包无订阅或 19 欧/月，本地模式始终免费。",
+          "名字里的 uncensored 是双刃剑：它确实在同菜单提供「不拒绝、直接回答」的模型，这是一些用户的诉求；但也可能被用来生成不当内容，读者要自己判断用途和合规。作者 PurpleDoubleD 一人主力（386 次提交，第二名 claude 63 次是 AI），项目迭代非常快（v3.1.6，2026 年 12 月），有 CHANGELOG 记录每个版本细节。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "PurpleDoubleD/locally-uncensored（AGPL-3.0）"],
+          ["形态", "全能本地 AI 桌面工作室（Tauri）"],
+          ["主语言 / 协议", "TypeScript / AGPL-3.0"],
+          ["Stars / Forks", "7,638 / 1,093"],
+          ["开放 issues", "42"],
+          ["创建 / 最近推送", "2026-03-24 / 2026-12-10"],
+          ["作者 / 主页", "PurpleDoubleD / locallyuncensored.com"],
+          ["当前版本", "v3.1.6（2026-12）"],
+          ["平台", "Windows 10/11 · macOS 14+ Apple Silicon · Linux · Android"],
+          ["硬件", "聊天 8GB 内存；图像 6-8GB 显存；视频 12GB+"],
+          ["云端选项", "LU Cloud：15 欧充值包 / 19 欧每月，本地模式免费"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，作者 PurpleDoubleD 贡献 386 次绝对主力；第二名 claude（63 次）是 AI 编码助手在提交，说明作者重度用 AI 开发。其余是零星社区贡献。",
+        "items": [
+          { "name": "PurpleDoubleD", "role": "作者 · 386 次提交", "note": "仓库所有者与唯一核心开发者。", "url": "https://github.com/PurpleDoubleD" },
+          { "name": "claude", "role": "63 次提交", "note": "AI 编码助手账号，作者用 AI 开发此项目。", "url": "https://github.com/claude" },
+          { "name": "Kizerfluid", "role": "9 次提交", "note": "", "url": "https://github.com/Kizerfluid" },
+          { "name": "dorengstearns", "role": "3 次提交", "note": "", "url": "https://github.com/dorengstearns" },
+          { "name": "mr-codastic", "role": "2 次提交", "note": "", "url": "https://github.com/mr-codastic" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "本地聊天", "desc": "模型同菜单可选、思考实时显示、图片/文档问答、语音、记忆、人格、导入旧导出、长对话自动摘要。" },
+          { "title": "图像视频创作", "desc": "托管 ComfyUI 无节点图：文生图/局部重绘/去背景/视频/运动控制/角色训练，LoRA 选择器与画廊。" },
+          { "title": "编码 agent", "desc": "建仓库地图、只改指定行、应用前看 diff、跑测试读失败、项目规则、Ask/Plan/Bypass 模式。" },
+          { "title": "通用 Agent", "desc": "联网搜索、读写文件、shell、代码执行、截图、图像视频生成、接 MCP，长任务后台跑。" },
+          { "title": "语音（Beta）", "desc": "本机语音对话，识别/音色/轮次全本地，15 种音色，可打断，Agent 工具同权限。" },
+          { "title": "电脑控制（Beta）", "desc": "看屏幕操作批准的应用，默认关、逐步确认、不碰密码、发送购买删除需点确认。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "下载对应系统安装包，装完向导自动找/装 AI 引擎和 ComfyUI，模型管理器一键下模型，选标签开用。Windows 的 SmartScreen 蓝框和杀毒误报是已知现象，README 教你怎么核验签名。",
+        "items": [
+          {
+            "title": "下载安装", "desc": "Windows setup.exe、macOS .dmg（Apple Silicon 14+）、Linux AppImage/deb/rpm、Android apk。",
+            "code": "# 从 release 下对应平台安装包\n# Windows 若见 SmartScreen 蓝框：更多信息 → 仍要运行"
+          },
+          {
+            "title": "向导配引擎", "desc": "首次启动找本机引擎，没有就一键装；ComfyUI 同样自动装好。",
+            "code": "# 向导自动检测 Ollama/LM Studio 等\n# 一键安装缺失引擎"
+          },
+          {
+            "title": "下模型开用", "desc": "模型管理器标出适配硬件的模型，一键下载；Chat/Create/Code/Agent 标签切换共用模型。",
+            "code": "# 模型管理器：选适配模型 → 一键下载\n# 贴图/视频：Create；编码：Code"
+          },
+          {
+            "title": "源码构建（可选）", "desc": "npm install 后 npm run dev（浏览器开发）或 npm run tauri build（桌面二进制）。",
+            "code": "git clone https://github.com/PurpleDoubleD/locally-uncensored.git\nnpm install && npm run tauri build"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "典型 Tauri 桌面项目：src/ 是前端（React/Vite），src-tauri/ 是 Rust 桌面壳，dev-server/、e2e-stack/、mobile-client/ 分开，还有视频、语音、电脑控制等专项文档和多套 Playwright 配置。",
+        "tree": [
+          "locally-uncensored/",
+          "├── src/                  前端（Chat/Create/Code/Agent 界面）",
+          "├── src-tauri/            Tauri Rust 桌面壳",
+          "├── dev-server/ / e2e-stack/ / e2e/  开发服务器与端到端测试",
+          "├── mobile-client/ / mobile-docs/ / mobile-tests/  移动端",
+          "├── third-party/          第三方（含 ComfyUI 相关）",
+          "├── COMPUTER-CONTROL.md / VOICE.md  两大 Beta 功能的边界说明",
+          "├── playwright.*.config.ts  多套 Playwright 配置",
+          "├── setup.bat/.ps1/.sh / start.bat / update.bat  安装更新脚本",
+          "├── CHANGELOG.md / SECURITY.md / CODE_OF_CONDUCT.md",
+          "└── package.json / vite.config.ts / README.md / LICENSE"
+        ],
+        "modules": [
+          ["src/", "前端界面，四个标签共用模型与状态。"],
+          ["src-tauri/", "Rust 桌面壳，负责本地进程、文件系统、系统集成。"],
+          ["third-party/", "托管的 ComfyUI 等第三方组件，App 自动安装维护。"],
+          ["COMPUTER-CONTROL.md / VOICE.md", "两个 Beta 功能的权限边界与实测说明，安全设计文档。"],
+          ["e2e/ + playwright 配置", "大量端到端测试，覆盖真实 App 行为。"]
+        ],
+        "stack": ["TypeScript", "AGPL-3.0", "Tauri/Rust", "Vite", "ComfyUI", "Ollama/LM Studio", "Playwright"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句定位开场：桌面全能本地 AI 工作室，聊天、图像、视频、编码 agent 一个 App，装好选模型就能用。In short 段把「是什么、给谁、下载平台、硬件要求、云端选项」一口气列清，是新用户最快的入口。",
+          "Download 段难得地坦诚处理信任问题：杀毒误报未签名 NSIS 安装包是误报，安装器由 GitHub Actions 从公开源码构建、更新通道用公开 minisign 密钥签名、SECURITY.md 教你怎么核验；Windows 的 SmartScreen 蓝框是因为还没有代码签名证书，SignPath.io 已免费提供签名、证书到位后蓝框会消失。把「为什么你的杀毒在报毒」写在下载说明里，是很实在的做法。",
+          "接着是大段版本历史（v3.1.6 到 v3.0.1），每个版本列具体改动——这既是 changelog 摘要，也展示了迭代速度。Three steps（装→选模型→Create）把上手流程压到三步。What is in the box 用 Chat/Create/Code/Agent/Voice/Computer control 分块，每块功能列得极细，尤其 Voice 和 Computer control 段把权限边界写得很谨慎（默认关、逐步确认、不碰密码、移动鼠标暂停）。",
+          "移动端、源码构建、模型说明、FAQ 依次展开。整体 README 偏用户手册，语气平和，对安全与信任问题正面回应，对一个「uncensored」命名的项目来说，这种克制反而增加了可信度。当然，读者仍要清醒：提供「不拒绝」模型是把双刃剑，用途与合规责任在使用者自己。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把本地 AI 的全套能力整合进一个零配置桌面 App，上手门槛极低",
+          "Chat/Create/Code/Agent 标签共享模型，ComfyUI 自动托管，体验连贯",
+          "Voice 与 Computer control 的权限边界设计谨慎，默认关闭逐步确认",
+          "全平台覆盖（含 Android），本地模式免费且隐私友好",
+          "迭代飞快、CHANGELOG 详细，对杀毒误报/签名核验正面回应"
+        ],
+        "watch": [
+          "AGPL-3.0 强传染；uncensored 定位有合规与内容风险，用途自负",
+          "图像/视频对显存要求高（6-8GB / 12GB+），低配机体验受限",
+          "Voice 与 Computer control 都是 Beta，README 明说「还粗糙、未在所有 App 验证」",
+          "最新安装包未代码签名，SmartScreen/杀毒误报需手动放行并自行核验",
+          "作者一人主力，功能面铺得极广，长期稳定性待观察"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/PurpleDoubleD/locally-uncensored"],
+          ["官网", "https://locallyuncensored.com"],
+          ["README", "https://github.com/PurpleDoubleD/locally-uncensored/blob/main/README.md"],
+          ["安全与签名核验", "https://github.com/PurpleDoubleD/locally-uncensored/blob/main/SECURITY.md"],
+          ["电脑控制边界", "https://github.com/PurpleDoubleD/locally-uncensored/blob/main/COMPUTER-CONTROL.md"],
+          ["更新记录", "https://github.com/PurpleDoubleD/locally-uncensored/blob/main/CHANGELOG.md"]
+        ]
+      }
+    ]
+  }
+}

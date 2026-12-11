@@ -1,0 +1,179 @@
+{
+  "kunchenguid/firstmate": {
+    "asOf": "2026-12-11",
+    "verdict": "Firstmate 的口号是「跟一个 agent 说话，用一整队 agent 交付」（One liaison, a visible crew）。它不是模型、不是 harness、不是 skill、不是 MCP server、也不是 CLI，而是一个「agent distro」——一个可移植的目录，装着指令、技能、工具、策略与状态约定，把通用编码 agent 变成专门调度 agent 集群的「大副」。你只跟 first mate 对话，它把任务分派给各自的 git worktree 里跑的 crewmate，用零 token 的事件驱动 watcher 监督，最后交给你 PR、本地合并或调查报告。9,496 星、MIT、Shell。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个把单个编码 agent 变成「agent 集群指挥官」的发行版。README 用场景切入：跑一个 agent 很容易，但一旦你想并行做三个项目任务（修复、调查、规划、审计），你就成了「标签页杂耍者」——盯着一堆 session、在 repo 间复制粘贴上下文、忘了哪个终端在跑失败的测试。",
+          "Firstmate 翻转了模型：你只跟一个 agent（first mate / 大副）说话，它替你跑一队 crew。它在可见的 session backend 里派生自主 agent，每个配一个干净的 git worktree，监督它们直到完成，最后交给你完成的 PR、批准的本地合并，或独立的调查报告。",
+          "「agent distro」是它最重要的自我定义：不是 app、不是 CLI，克隆下来的仓库本身就是 distro——AGENTS.md、内置的 firstmate skills、以及任何终端编码 agent 都能照做的辅助脚本。在其中启动一个受支持的 harness 作为主 session，就实例化了你的 first mate，而你就成了船长（captain）。",
+          "对更大舰队，可选持久化的 secondmates：它们仍是普通下属，但从本机或另一台 SSH 可达主机上各自隔离的 firstmate home 运行。有自仓库边界保护——默认以 firstmate user/operator 运行，发现自己 bug 只在本地诊断修补，绝不自行 push/PR/issue/comment 或 fork 上游。",
+          "监督机制是亮点：事件驱动的零 token watcher——一个 bash watcher 在舰队上休眠，只在真正需要你时才唤醒 first mate。它支持 ship tasks（交付授权改动）与 scout tasks（留独立调查报告）两种任务形态，每个项目有明确的 mode（no-mistakes、direct-PR、local-only） autonomy 控制。",
+          "截至 2026-12-11，仓库 9,496 stars、2,883 forks、2,980 issues（issue 数异常高，说明使用广泛或反馈活跃），创建于 2026-06-12，最近推送 2026-12-10。作者 kunchenguid 630 次提交主导。README 极详尽，details 到各 harness 的 hook 机制。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "kunchenguid/firstmate"],
+          ["形态", "agent distro（agent 集群发行版）"],
+          ["主语言 / 许可证", "Shell / MIT"],
+          ["Stars / Forks", "9,496 / 2,883"],
+          ["开放 issues", "2,980"],
+          ["创建 / 最近推送", "2026-06-12 / 2026-12-10"],
+          ["核心概念", "你跟 first mate 对话，它分派并监督一队 crewmate"],
+          ["定位声明", "不是 model/harness/skill/MCP/CLI，是 agent distro"],
+          ["任务形态", "ship task（交付改动）、scout task（调查报告）"],
+          ["项目模式", "no-mistakes、direct-PR、local-only，可选 +yolo / branch= / forge=gerrit / pr=manual"],
+          ["隔离", "每个 crew 一个干净 git worktree（treehouse / Orca）"],
+          ["监督", "事件驱动零 token watcher，只在需要决策时唤醒"],
+          ["后端", "tmux（默认）、Herdr、Zellij（实验）、cmux、Orca、Tern、T3 Code 等"],
+          ["主 harness", "Claude Code、Grok、Pi、Oh My Pi（omp）、Codex、OpenCode、Cursor Agent CLI、Antigravity CLI"],
+          ["平台", "macOS / Linux"],
+          ["可选能力", "secondmates（本地/远程 SSH）、dispatch profiles、Relay（响应公开 @）、自更新"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人主导项目，kunchenguid 提交量远超他人。README 的工程细节（各 harness hook、状态约定、信任边界）显示作者对多 agent 编排有系统性设计。",
+        "items": [
+          { "name": "kunchenguid", "role": "作者 / 630 次提交", "note": "项目创始人，agent distro 概念与架构主导者。", "url": "https://github.com/kunchenguid" },
+          { "name": "tiago-peixoto", "role": "84 次提交", "note": "活跃贡献者。", "url": "https://github.com/tiago-peixoto" },
+          { "name": "karotkriss", "role": "45 次提交", "note": "活跃贡献者。", "url": "https://github.com/karotkriss" },
+          { "name": "Azd325", "role": "31 次提交", "note": "贡献者。", "url": "https://github.com/Azd325" },
+          { "name": "WTF-Am-ID", "role": "26 次提交", "note": "贡献者。", "url": "https://github.com/WTF-Am-ID" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "并行项目任务", "desc": "把修复、调查、规划、审计等任务并行交给一队 agent。" },
+          { "title": "单一对话入口", "desc": "只跟 first mate 对话，它分派、监督、只在真正决策时找你。" },
+          { "title": "可见舰队", "desc": "每个 crewmate 在自己的 tmux/标签窗口里工作，可观察可交互。" },
+          { "title": "worktree 隔离", "desc": "每个任务在干净的 git worktree 里跑，并行不冲突。" },
+          { "title": "ship / scout 任务", "desc": "ship 交付授权改动；scout 留独立调查报告。" },
+          { "title": "多项目模式", "desc": "no-mistakes / direct-PR / local-only + yolo、branch、gerrit、pr 等开关。" },
+          { "title": "持久化 secondmates", "desc": "本机或 SSH 远程主机上的隔离第二次级 agent。" },
+          { "title": "零 token 监督", "desc": "事件驱动 watcher 休眠等待，只在需要你时唤醒。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "克隆仓库就是装好 distro；用 gh 登录，然后在仓库里启动一个受支持的主 harness（Claude Code/Grok/Pi 等），AGENTS.md 会接管。",
+        "items": [
+          {
+            "title": "准备环境",
+            "desc": "一个受支持的主 harness、Git 与已认证的 gh CLI，以及所选后端的依赖（tmux 为参考默认）。",
+            "code": "# 支持：Claude Code、Grok、Pi、omp、Codex、OpenCode、Cursor Agent CLI、Antigravity CLI\n# git + gh auth login + tmux（默认后端）"
+          },
+          {
+            "title": "克隆并启动",
+            "desc": "gh 登录后克隆，在仓库里启动主 harness，AGENTS.md 接管。",
+            "code": "gh auth login\ngit clone https://github.com/kunchenguid/firstmate\ncd firstmate\n# 启动 Claude Code / grok / pi / omp 等（见 README 的具体命令）"
+          },
+          {
+            "title": "首次配置",
+            "desc": "firstmate 检查工具链，安装/升级前先征求你同意，然后克隆项目、派生 worker。",
+            "code": "# firstmate 检查工具链 → 你同意装/升级 → clone 项目到 projects/ → 派生两个隔离 worker"
+          },
+          {
+            "title": "跟它说话",
+            "desc": "用自然语言下达任务，first mate 路由给 crewmate，完成后交 PR。",
+            "code": "# 例如：让两个 worker 分别修 flaky login test 和做某调查\n# 结果：PR ready for review, captain: https://github.com/you/xyz/pull/42"
+          },
+          {
+            "title": "内置技能",
+            "desc": "用户可调用 /bearings 系列技能取摘要或写报告。",
+            "code": "/bearings              # 四段式摘要（仅聊天）\n/bearings include PRs   # 含实时 PR 丰富\n/bearings file          # 写当日状态报告"
+          },
+          {
+            "title": "扩展后端与远程",
+            "desc": "tmux 之外的后端与远程 secondmates 见文档。",
+            "code": "# 后端：herdr、zellij、Orca、cmux、Paseo、Rex、T3 Code、tern、hc\n# 远程：docs/remote-secondmates.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个「约定驱动」的 distro：核心不在某一门语言，而在 AGENTS.md、skills 与状态约定；配置目录覆盖各 harness 与后端。",
+        "tree": [
+          "firstmate/",
+          "├── AGENTS.md CLAUDE.md       核心指令（distro 的灵魂，harness 从此接管）",
+          "├── skills/                    公共可安装 skills（如 stow）",
+          "├── .agents/skills/            agent 内部 reference skills（metadata.internal: true）",
+          "├── bin/                       辅助脚本",
+          "├── docs/                      architecture、configuration、remote-secondmates 等",
+          "├── projects/                  （运行时）被克隆的项目",
+          "├── .claude/ .codex/ .cursor/  各 harness 的 hook 配置",
+          "├── .grok/ .omp/ .opencode/ .pi/  其它 harness 配置",
+          "├── .tasks.toml .no-mistakes.yaml  任务与模式配置",
+          "├── VISION.md CONTRIBUTING.md  愿景与贡献指南",
+          "├── tests/ assets/",
+          "└── LICENSE（MIT）"
+        ],
+        "modules": [
+          ["AGENTS.md / CLAUDE.md", "distro 的核心指令，定义 first mate 如何路由、监督、交付。"],
+          ["skills/（公共）", "可独立安装到任意项目的 skills（如 stow 会话知识清理），不依赖 firstmate。"],
+          [".agents/skills/（内部）", "firstmate 专用 reference skills，带 metadata.internal: true 对安装器隐藏。"],
+          ["各 harness 配置目录", "Claude 的 Stop/StopFailure hooks、Cursor 的 .cursor/hooks.json、Antigravity 的 .agents/hooks.json 等，实现零 token 监督与 turn-end guard。"],
+          ["docs/architecture.md", "监督引擎、worktree 隔离、secondmates、dispatch profiles、项目模式、Relay、fleet sync、自更新的维护者架构。"],
+          ["bin/", "辅助脚本，配合 event-driven watcher 与状态文件。"],
+          ["VISION.md", "项目愿景与设计理念。"]
+        ],
+        "stack": ["Shell", "AGENTS.md 约定", "git worktree", "tmux/多后端", "多 harness hooks", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用「What it is」讲清痛点与翻转：一个 agent 好跑，三个并行任务你就成了 tab-juggler；firstmate 让你只跟大副对话，它派生 agent、给干净 worktree、监督完成、交 PR/合并/报告。然后明确「它不是什么」——不是 model/harness/skill/MCP/CLI，而是 agent distro：可移植的指令、技能、工具、策略、状态约定目录，把通用 agent 变专用。",
+          "Features 段信息量巨大：单一联络人、可见舰队（每个 crewmate 在 tmux/Herdr/Zellij 等窗口，可观察交互）、可丢弃 worktree、两种任务形态、显式项目模式（no-mistakes/direct-PR/local-only + yolo/branch/gerrit/pr 开关）、自仓库边界保护、可选 secondmates、事件驱动零 token 监督。",
+          "Quick start 列要求：受支持的主 harness（Claude Code、Grok、Pi、omp、Codex、OpenCode、Cursor Agent CLI、Antigravity CLI）、git + gh 认证、后端依赖。然后详细讲各 harness 作为 primary 的机制：Claude 用 Stop/StopFailure hooks 做 tokenless watcher 重挂、Grok 用 background-notify、Pi 用 tracked watcher extension、Cursor 用 .cursor/hooks.json（需 --trust）、Antigravity 用 .agents/hooks.json——细节到令人发指。",
+          "「Talk to it」用一段示意对话展示体验：firstmate 检查工具链（装前征求同意）、clone 项目、派生两个隔离 worker，几分钟后交来「PR ready for review, captain: ... (fix flaky login test - risk: low - CI green)」。这种 captain/大副的角色叙事贯穿全文，很有代入感。",
+          "How It Works 用 ASCII 架构图画出 captain → firstmate → crewmateN → worktree 的链路，并说明 scout 任务产出报告、dispatch profiles、Relay、fleet sync 等。Built-in skills 与 Two-tier skill layout 段解释 .agents/skills（内部）与 skills/（公共）的区分——内部技能用 metadata.internal: true 对安装器隐藏，是很讲究的工程细节。",
+          "整体看，这是一份「系统架构文档级别的 README」：它不只是介绍怎么用，而是完整暴露监督协议、信任边界、hook 机制、skill 分层。2,980 个 issue 与这种复杂度相称——这是一个认真做多 agent 编排的项目，不是玩具。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把「多任务并行」从手工 tab 杂耍变成结构化舰队编排",
+          "只跟一个 agent 对话，它分派/监督/只在真决策时找你",
+          "worktree 隔离保证并行任务不冲突",
+          "事件驱动零 token watcher，监督成本极低",
+          "自仓库边界、项目模式、secondmates 等安全与控制设计周到",
+          "多 harness 多后端支持，README 把各机制讲得很透"
+        ],
+        "watch": [
+          "概念新（agent distro、first mate/secondmate），学习曲线陡",
+          "2,980 issues 异常多，说明复杂度高、坑可能不少",
+          "依赖特定 harness 的 hook 机制，配置不当监督失效（如 Cursor 要 --trust）",
+          "作者一人主导 630 提交，bus factor 风险",
+          "仅 macOS/Linux，无 Windows 原生",
+          "部分后端（Zellij/cmux/Orca/T3 Code 等）标注 experimental，稳定性不一"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/kunchenguid/firstmate"],
+          ["README", "https://github.com/kunchenguid/firstmate/blob/main/README.md"],
+          ["架构文档", "https://github.com/kunchenguid/firstmate/blob/main/docs/architecture.md"],
+          ["配置文档", "https://github.com/kunchenguid/firstmate/blob/main/docs/configuration.md"],
+          ["远程 secondmates", "https://github.com/kunchenguid/firstmate/blob/main/docs/remote-secondmates.md"],
+          ["贡献指南", "https://github.com/kunchenguid/firstmate/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

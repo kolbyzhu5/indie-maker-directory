@@ -1,0 +1,159 @@
+{
+  "alirezarezvani/claude-skills": {
+    "asOf": "2026-12-11",
+    "verdict": "面向编码 agent 的「技能超市」——435 个生产级 skill 横跨 21 个领域（工程、产品、营销、合规、财务到 C-level 顾问），覆盖 Claude Code、Codex、Gemini CLI、Cursor 等 13 个平台。3.1 万星，MIT，Python。作者 alirezarezvani（Medium 技术作者）。最大特点是「可验证」：每个 skill 都用自然语言测试是否真的会被加载并公布结果；配套 824 个零依赖 CLI 脚本和 931 份参考文档。从工程到 C-suite 全覆盖，还带 Personas（预置 agent 人格）和跨领域编排协议。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个聚合型 agent 技能库——435 个生产级 skill + 120+ agent + 可定制引用与脚本，装到 13 个编码 agent 上，覆盖工程、营销、产品、合规、C-level 顾问、研究、商业运营、财务和日常效率。",
+          "README 的定位很具体：Claude Code skills（也叫 agent skills 或编码 agent 插件）是模块化指令包，给 AI 编码 agent 补上它开箱不具备的领域专长。每个 skill 包含三部分——SKILL.md（结构化指令、工作流、决策框架）、Python 工具（824 个 CLI 脚本，全部只用标准库、零 pip 安装）、参考文档（931 个模板、清单、领域知识文件）。所有 873 个 Python 工具在任何能跑 Python 的地方都能用。",
+          "一个 repo 支持十三个平台：原生支持 Claude Code 插件、Codex agent skills、Gemini CLI、Hermes Agent、Mistral Vibe skills，并通过 scripts/convert.sh 转换到更多工具（Cursor、Aider、Windsurf、Kilo Code、OpenCode、Augment、Antigravity 等）。Ollama 之外几乎主流 agent 都在列表里。",
+          "三个概念协同：Skills（技能，单一领域能力）、Agents、Personas（预置 agent 人格，带精选 skill 装载、工作流和独特沟通风格——不只是「用这些 skill」，而是定义 agent 怎么思考、排序和交流）。还有一层 Orchestration：一个轻量协议协调跨领域的 persona、skill、agent，无需框架，README 给了「6 周产品发布」的编排例子（第 1-2 周 startup-cto + aws-solution-architect + senior-frontend 构建，第 3-4 周 growth-marketer + launch-strategy + copywriting + seo-audit 准备，第 5-6 周 solo-founder + email-sequence + analytics-tracking 发布迭代）。",
+          "它强调「可验证」：README 说会测试每个 skill 在你用大白话提问时是否真的被加载，并公布结果（VERIFIED.md、STORE.md）。POWERFUL 层里有 Skill Security Auditor（v2.0 新增，安装前审计 skill 的注入/exfiltration/供应链等风险，零依赖返回 PASS/WARN/FAIL）。",
+          "作者 alirezarezvani（主页是 Medium 技术博客）以 1028 次提交主导，有个叫 claude 的账号贡献 639 次（AI 辅助痕迹明显），少数社区成员跟进。3.1 万星、4292 fork，MIT。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "alirezarezvani/claude-skills（MIT）"],
+          ["形态", "聚合型 agent 技能库（skills + agents + personas + 编排）"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "31,163 / 4,292"],
+          ["开放 issues", "18"],
+          ["创建 / 最近推送", "2025-10-19 / 2026-12-05"],
+          ["作者 / 主页", "alirezarezvani / alirezarezvani.medium.com"],
+          ["规模", "435 skills · 120+ agents · 824 CLI 脚本 · 931 参考文档"],
+          ["领域数", "21（工程/产品/营销/合规/财务/C-level/研究/运营…）"],
+          ["平台", "13（Claude Code/Codex/Gemini CLI/Cursor/Aider/Windsurf/OpenCode…）"],
+          ["特色", "自然语言加载测试 + 公布验证结果 + Skill Security Auditor"],
+          ["协议标准", "agentskills.io SKILL.md（无格式转换）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "alirezarezvani 以 1028 次提交主导，账号 claude 贡献 639 次（AI 辅助生成的痕迹明显），社区贡献者较少。这是典型的「一人 + AI」高强度产出型项目。",
+        "items": [
+          { "name": "alirezarezvani", "role": "作者 · 1028 次提交", "note": "项目主导者，Medium 技术作者。", "url": "https://github.com/alirezarezvani" },
+          { "name": "claude", "role": "639 次提交", "note": "AI 辅助账号，大量内容疑似 AI 生成。", "url": "https://github.com/claude" },
+          { "name": "zhengqiuyang", "role": "13 次提交", "note": "", "url": "https://github.com/zhengqiuyang" },
+          { "name": "whatthetaff", "role": "11 次提交", "note": "", "url": "https://github.com/whatthetaff" },
+          { "name": "dhoovDB", "role": "7 次提交", "note": "", "url": "https://github.com/dhoovDB" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "按领域整包安装", "desc": "engineering/product/marketing/ra-qm/pm/c-level/business-growth/finance 九大 bundle，一键装一套领域能力。" },
+          { "title": "Personas 人格", "desc": "startup-cto、growth-marketer 等预置 agent 身份，带 skill 装载、工作流与沟通风格。" },
+          { "title": "跨领域编排", "desc": "轻量协议把 persona/skill/agent 串成多阶段工作流，如 6 周产品发布的团队编排。" },
+          { "title": "Skill 安全审计", "desc": "安装前扫描 skill 的命令注入、代码执行、数据外传、prompt 注入、供应链等风险，返回 PASS/WARN/FAIL。" },
+          { "title": "13 平台覆盖", "desc": "原生插件 + scripts/convert.sh 一键转换到 Cursor/Aider/Windsurf/OpenCode 等 9 个额外工具。" },
+          { "title": "验证过的加载率", "desc": "每个 skill 用大白话测试是否真被加载并公布结果，README 列出「Start with these」保证样本。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Claude Code 用户走 marketplace 插件（按领域装 bundle）；其它 agent 走开源安装器 npx skills add；Hermes/Mistral Vibe 是 BYO-sync（仓库带预生成目录，本地跑一次脚本）。",
+        "items": [
+          {
+            "title": "Claude Code 插件", "desc": "先加 marketplace，再按领域装 bundle 或装独立插件。只有 marketplace.json 里列的名字能装。",
+            "code": "/plugin marketplace add alirezarezvani/claude-skills\n/plugin install engineering-skills@claude-code-skills\n/plugin install c-level-skills@claude-code-skills   # C-suite 全套\n# 独立插件：pw / self-improving-agent / karpathy-coder / grill-me"
+          },
+          {
+            "title": "其它 agent（开源安装器）", "desc": "一行 npx 装到 Codex、Cursor、Gemini CLI、Copilot 等。",
+            "code": "npx skills add alirezarezvani/claude-skills\nnpx agent-skills-cli add alirezarezvani/claude-skills --agent codex"
+          },
+          {
+            "title": "BYO-sync（Hermes / Mistral Vibe）", "desc": "仓库带预生成技能树，本地跑一次同步脚本装到 ~/.hermes/skills，同 SKILL.md 标准无转换。",
+            "code": "python scripts/sync-hermes-skills.py\n./scripts/vibe-install.sh"
+          },
+          {
+            "title": "转换成更多工具", "desc": "一个脚本把所有 skill 转成目标工具的原生格式，安装时带确认。",
+            "code": "./scripts/convert.sh --tool all   # 约 15 秒\n./scripts/install.sh --tool cursor --target /path/to/project\nfind .cursor/rules -name \".mdc\" | wc -l   # 验证每 skill 一个文件"
+          },
+          {
+            "title": "安装前安全审计", "desc": "对任意 skill 目录跑安全审计脚本，零依赖，返回 PASS/WARN/FAIL 与修复建议。",
+            "code": "python3 engineering/skill-security-auditor/scripts/skillsecurityauditor.py /path/to/skill/"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按领域分目录（每个领域一个 skill 集合），配 agent-launcher、编排、标准文档和多平台适配目录；脚本负责转换、安装、同步与验证。",
+        "tree": [
+          "claude-skills/",
+          "├── engineering/ / engineering-team/  工程类 skill（含 skill-security-auditor）",
+          "├── product-team/ / marketing/ / marketing-skill/ / business-growth/  产品营销增长",
+          "├── compliance-os/ / ra-qm-team/ / finance/ / commercial/  合规质量财务商务",
+          "├── c-level-advisor/ / c-level-agents/  C-level 顾问与 agent",
+          "├── research/ / research-ops/ / productivity/ / project-management/  研究/效率/项目管理",
+          "├── agents/ / personas 相关  agent 与人格定义",
+          "├── orchestration/  跨领域编排协议与例子",
+          "├── commands/ / agent-launcher/  命令与启动器",
+          "├── scripts/  转换/安装/同步/验证脚本（convert.sh、install.sh、vibe-install.sh…）",
+          "├── standards/ / templates/ / docs/  标准、模板、文档",
+          "├── .claude/ / .codex/ / .gemini/ / .agents/ / .hermes/ / .vibe/  多平台适配",
+          "├── VERIFIED.md / STORE.md / SKILL-AUTHORING-STANDARD.md / SKILL_PIPELINE.md",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["各领域目录/", "435 个 skill 按 21 领域归档，每个含 SKILL.md + scripts/ + references/。"],
+          ["agents/ 与 personas", "预置 agent 人格与身份，定义思考方式、skill 装载与沟通风格。"],
+          ["orchestration/", "跨领域编排协议，无框架的多阶段协作。"],
+          ["scripts/convert.sh + install.sh", "把 skill 转成 Cursor/Aider/Windsurf 等 9 个工具的原生格式并安装。"],
+          ["VERIFIED.md / STORE.md", "公布每个 skill 的自然语言加载测试结果，是「可验证」卖点的载体。"]
+        ],
+        "stack": ["Python（stdlib only）", "MIT", "Agent Skills", "SKILL.md 标准", "13 平台适配", "Personas", "Orchestration"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇用数字抓人：435 个生产级 skill、13 个编码 agent、覆盖工程到 C-suite，并抛出关键承诺「我们测试每个 skill 在你大白话提问时是否加载，并公布结果」。Works with 一行列出 13 个平台。Install in one minute 给两条最短路径（Claude 插件、npx skills add）。",
+          "Pick your role 按角色引导安装不同 bundle，Start with these 列出验证样本的 skill。What Are Skills 段解释 skill 的三件套（SKILL.md、824 个零依赖 Python 脚本、931 份参考文档），强调一 repo 十三平台、同 SKILL.md 标准无格式转换。",
+          "Skills vs Agents vs Personas 段讲三者协同；Orchestration 给了 6 周产品发布的团队编排实例，把抽象概念落地。Quick Install 为每个平台（Claude Code、Gemini CLI、OpenCode、OpenClaw 等）单独给命令，并解释 BYO-sync 层（Hermes/Mistral Vibe 需本地跑一次同步脚本，用脚注细说）。Multi-Tool Support 讲 convert.sh 一键转 9 个工具、安装带确认、每工具带独立 README。",
+          "POWERFUL Tier 里 Skill Security Auditor 是亮点（v2.0 新增，安装前审计注入/exfiltration/供应链风险，零依赖）。Recently Enhanced 列出近期加强的 skill（git-worktree-manager、mcp-server-builder 等）。结尾 Usage Examples 给「用 senior-architect skill 审查微服务架构」这类示例。整份 README 是「规模展示 + 平台覆盖 + 验证承诺 + 上手路径」的目录型文档，信息密度高但偏堆砌。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "规模与覆盖极少见：435 skill / 21 领域 / 13 平台，从工程到 C-suite 全覆盖",
+          "强调可验证：自然语言加载测试 + 公布结果，不是纯堆 prompt",
+          "824 个零依赖 stdlib 脚本 + 931 份参考文档，skill 有实打实工具支撑",
+          "Skill Security Auditor 提供安装前安全审计，考虑周到",
+          "Personas + 编排协议提供超越单 skill 的组合能力"
+        ],
+        "watch": [
+          "规模巨大意味着质量参差，435 个 skill 的深度和实用性必然不均",
+          "claude 账号 639 次提交，AI 生成痕迹重，需警惕内容同质化与「为凑数而凑数」",
+          "README 有明显重复段落（Quick Install 出现两遍），文档维护不够精细",
+          "一人主导项目，bus factor 低，长期维护可持续性存疑",
+          "领域太宽（含营销/C-level/财务），对只想用工程 skill 的用户是信息噪音"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/alirezarezvani/claude-skills"],
+          ["作者主页", "https://alirezarezvani.medium.com/"],
+          ["README", "https://github.com/alirezarezvani/claude-skills/blob/main/README.md"],
+          ["验证清单", "https://github.com/alirezarezvani/claude-skills/blob/main/VERIFIED.md"],
+          ["技能目录", "https://github.com/alirezarezvani/claude-skills/blob/main/STORE.md"],
+          ["技能编写标准", "https://github.com/alirezarezvani/claude-skills/blob/main/SKILL-AUTHORING-STANDARD.md"],
+          ["贡献者", "https://github.com/alirezarezvani/claude-skills/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

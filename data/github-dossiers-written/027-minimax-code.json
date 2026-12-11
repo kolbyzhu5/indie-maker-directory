@@ -1,0 +1,152 @@
+{
+  "MiniMax-AI/minimax-code": {
+    "asOf": "2026-12-11",
+    "verdict": "MiniMax 官方的终端编码 agent（mcode，v0.8.5），把交互式 agent 和进程内 runtime 打包在一起，MIT 开源。最大卖点有技术报告背书（arXiv:2612.13801）：同一 M4 checkpoint 跑 230 个任务、横跨 8 个主流 harness，在达到 Claude Code 同等前沿质量的同时少用 57% token。核心创新是默认开启的 QuickJS 工具编排（PTC），把一次一调用改成批处理。3,107 星。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：MiniMax 出的终端编码 agent，能配 MiniMax 账号/Token Plan，也能自带 API key 走 OpenAI、Anthropic、Gemini 四种协议；交互终端、CI、Node/Python 应用、ACP 编辑器都能用。",
+          "它不是套壳模型，而是认真做「harness 工程」。技术报告 Core 观点：同一个 M4 checkpoint 跑在 8 个主流编码 harness 上，头部分数趋同，但每个任务的 token 成本差了近三倍。作者提出「whole-system efficiency」——在质量不劣化的门槛下，用稀缺资源换取最多被采纳的工作，分三层：Token 效率（消灭二次上下文重读）、注意力效率（非对称模型协调，把开发者从多窗口盯梢里解放）、杠杆效率（把成熟工作流打包成可复用的 skill/plugin/Mini App）。三层都做之后，MiniMax Code 站在帕累托前沿：质量追平 Claude Code，token 少 57%。",
+          "最硬核的功能是默认开启的 PTC（Programmatic Tool Calling）：agent 在嵌入的 QuickJS WebAssembly worker 里写沙箱 JavaScript 程序，批量并行做 read/grep/glob/webfetch、本地过滤大输出、只把紧凑结构化结果塞回上下文——而不是每轮往返一次工具调用。可以 --no-ptc 关掉走直接调用。上下文工程做 token 预算自动压缩、专用压缩模型、BYOK prompt-cache 前缀复用，还能用 /context、/compact、/fork、/rewind 随时改写历史。",
+          "多 agent 方面支持 subagent（内置 explore/worker/verifier、自定义、插件定义），后台 shell 最长 24 小时，/btw 能在长任务运行时从已提交边界问侧问题而不污染主对话，还有 Plan 模式、/review、/goal、Bunny 多工作线协调器（SQLite 状态账本、Spaces、Assignments）。模型生态开放：MiniMax 账号或四种协议 BYOK、多 key 轮换、多模态（图/PDF/音/视频）、远程 MCP OAuth、Plugin V1、生命周期 Hooks、OS 沙箱。",
+          "这是「模型厂商自己做 agent 工具」的典型：用技术报告建立可信度，用 MIT 开源换生态，用 57% token 节省打差异化。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "MiniMax-AI/minimax-code（MIT）"],
+          ["形态", "终端编码 agent + 进程内 agentic runtime"],
+          ["版本", "mcode v0.8.5"],
+          ["主语言 / 协议", "TypeScript / MIT"],
+          ["Stars / Forks", "3,107 / 424"],
+          ["开放 issues", "224"],
+          ["创建 / 最近推送", "2026-06-01 / 2026-12-10"],
+          ["厂商 / 主页", "MiniMax-AI / code.minimax.cn/about"],
+          ["技术报告", "arXiv:2612.13801《Harness Engineering for Agent Efficiency》"],
+          ["核心差异", "PTC（QuickJS 工具编排）· token 少 57% 追平 Claude Code 质量"],
+          ["协议支持", "MiniMax 或 OpenAI/Anthropic/Google 四种 BYOK 协议"],
+          ["接入面", "CLI · TypeScript/Python SDK · ACP 编辑器"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "厂商主导项目，hetaoBackend 一人贡献 133 次远超其他人，是主力开发者；其余是 MiniMax 团队和少量社区贡献。技术报告作者团队未逐条列在 README。",
+        "items": [
+          { "name": "hetaoBackend", "role": "主力 · 133 次提交", "note": "核心开发者，贡献量占绝对多数。", "url": "https://github.com/hetaoBackend" },
+          { "name": "SaladDay", "role": "17 次提交", "note": "", "url": "https://github.com/SaladDay" },
+          { "name": "yujiachen-y", "role": "13 次提交", "note": "", "url": "https://github.com/yujiachen-y" },
+          { "name": "1anZhang", "role": "10 次提交", "note": "", "url": "https://github.com/1anZhang" },
+          { "name": "zephyr-fallow", "role": "4 次提交", "note": "", "url": "https://github.com/zephyr-fallow" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "PTC 批处理调用", "desc": "在 QuickJS WebAssembly worker 里写沙箱 JS，批量并行工具调用、本地过滤，只回传紧凑结果。" },
+          { "title": "上下文工程", "desc": "token 预算自动压缩、prompt-cache 前缀复用，/context /compact /fork /rewind 随时改写历史。" },
+          { "title": "多 agent 与后台任务", "desc": "内置/自定义/插件 subagent，后台 shell 最长 24 小时，/tasks 看进度，/btw 侧问不打断主流程。" },
+          { "title": "Plan/Review/Goal", "desc": "Plan 模式、/review 审本地 diff、/goal 有界多轮目标、可选第二模型 /advisor 做架构检查。" },
+          { "title": "开放模型生态", "desc": "四种协议 BYOK、多 key 轮换、多模态、MCP OAuth、Plugin V1、Hooks、OS 沙箱。" },
+          { "title": "多接入面", "desc": "交互式 TUI、headless CLI（CI 里 stream-json）、TypeScript/Python SDK、ACP 编辑器。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "官方安装脚本最简单，也支持 npm（Node 22.19+/24.2+/25/26）。装完用 MiniMax 账号登录或配 BYOK key。Alpine/musl 不支持一键脚本。",
+        "items": [
+          {
+            "title": "一键安装",
+            "desc": "官方脚本装最新 CLI，需要时准备兼容 Node 运行时，不用 sudo。装到 ~/.minimax-code（Windows 在 %USERPROFILE%）。",
+            "code": "# macOS/Linux/WSL\ncurl -fsSL https://filecdn.minimax.chat/public/install.sh | bash\n# Windows PowerShell\nirm https://filecdn.minimax.chat/public/install.ps1 | iex"
+          },
+          {
+            "title": "npm 安装", "desc": "已有合适 Node 版本可走 npm，用公共 registry、含可选 SQLite 依赖。",
+            "code": "npm install -g @minimax-ai/code@latest \\\n  --ignore-scripts=false --include=optional \\\n  --allow-scripts=@minimax-ai/code,better-sqlite3"
+          },
+          {
+            "title": "登录并开聊", "desc": "重开终端，mcode 进入交互，选 MiniMax 账号或配 API key。",
+            "code": "mcode        # 交互式\n/mcp         # 管理 MCP\n/context     # 查看/改写上下文"
+          },
+          {
+            "title": "CI/SDK 用法", "desc": "headless 走 stream-json，或装 SDK 在应用里驱动同一 runtime。",
+            "code": "mcode exec --cwd /path/to/repo --permission smart \\\n  --output-format stream-json \"Fix lint errors\"\nnpm install @minimax-ai/code-sdk"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 pnpm monorepo：packages/ 放各包、test-vectors/test 分开、schemas 放公开 JSON Schema、third_party/patches 管理依赖。仓库里同时有 .agents/ 和 AGENTS.md，说明自己也用 agent 驱动开发。",
+        "tree": [
+          "minimax-code/",
+          "├── packages/             各功能包（runtime、code-sdk、code-sdk-python 等）",
+          "├── .agents/ / AGENTS.md  agent 驱动开发的约定",
+          "├── schemas/               Plugin V1 等公开 JSON Schema",
+          "├── docs/ / examples/     文档与示例",
+          "├── test/ / test-vectors/ 测试与测试向量",
+          "├── third_party/ / patches/  第三方依赖与补丁",
+          "├── release/ / scripts/ / tools/  发布与工具脚本",
+          "├── ci/                   CI 配置",
+          "├── pnpm-workspace.yaml / tsconfig.*.json  monorepo 与 TS 配置",
+          "├── README.md / README_ZH.md / AGENTS.md / CONTRIBUTING.md",
+          "└── LICENSE / NOTICE / THIRD_PARTY_NOTICES.md / LICENSE-STATUS.md"
+        ],
+        "modules": [
+          ["packages/code-sdk", "TypeScript SDK，startThread/run/runStreamed/resumeThread。"],
+          ["packages/code-sdk-python", "Python SDK，MCode/ThreadOptions，同步与异步客户端。"],
+          ["packages/local-runtime-v2/.../bunny", "Bunny 多工作线协调器，SQLite 状态账本 + Spaces + Assignments。"],
+          ["schemas/", "Plugin V1 规范与公开 JSON Schema，配合 pnpm check:plugin。"],
+          ["third_party/sandbox-runtime", "原生 OS 沙箱能力。"]
+        ],
+        "stack": ["TypeScript", "MIT", "QuickJS WASM", "pnpm monorepo", "ACP", "MCP"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 由 wordmark 开场，紧接着一段产品定位：mcode v0.8.5 把交互终端编码 agent 和进程内 runtime 配对，支持 MiniMax 账号或四种协议 BYOK，覆盖终端、CI、Node/Python 应用和 ACP 编辑器。",
+          "「Technical Report」是全文最有分量的部分，直接给出 arXiv 编号和多语言 PDF，并把论文核心论点浓缩进 README：8 个 harness 跑同一 checkpoint，分数趋同但 token 成本差近三倍；把「省用户注意力的 agent 只是把账单转嫁成人类注意力税」作为问题意识，提出三层 whole-system efficiency，最后落到「57% fewer tokens、帕累托前沿、MIT 开源」。用论文 + 可复现实验撑起技术可信度。",
+          "Core capabilities 分三大块：Agentic harness & PTC（QuickJS、上下文工程、长任务韧性）、Multi-agent execution（subagent、24h 后台、/btw、Bunny）、Open model ecosystem（四种协议、多模态、MCP OAuth、Plugin/Hooks/沙箱）。每块信息密度极高，用短横线列表把功能点铺开，是典型的工程师向 README。",
+          "后面 Programmatic surfaces 给了 TypeScript 和 Python SDK 的完整代码示例（startThread → run → usage → resumeThread），以及 headless CLI 和 ACP launcher 的用法。Quick start 给官方脚本和 npm 两条路，并明确 Node 版本要求与 Alpine/musl 不支持的限制。整体是一份「技术报告 + 产品手册 + SDK 文档」三合一的 README。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "有技术报告和 230 任务实验背书，57% token 节省不是空口宣称",
+          "PTC（QuickJS 批处理）是实打实的架构创新，直击多轮工具调用的浪费",
+          "模型协议开放，四种 BYOK + MiniMax 账号，不被单一模型绑死",
+          "交互/CI/SDK/ACP 全接入面覆盖，subagent、24h 后台、侧问机制齐全",
+          "MIT 开源，SDK 示例完整，接入门槛低"
+        ],
+        "watch": [
+          "3,107 星但 224 issues，产品较新（2026-06）仍在快速迭代",
+          "核心差异化（PTC、Bunny）依赖 MiniMax 自研栈，深度使用会锁定生态",
+          "一键脚本不支持 Alpine/musl，安装文档对 Node 版本要求较细",
+          "57% token 节省来自自家技术报告，独立第三方复现还不多",
+          "托管服务需网络和账号授权；托管/沙箱可能产生费用"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/MiniMax-AI/minimax-code"],
+          ["产品主页", "https://code.minimax.cn/about"],
+          ["技术报告 arXiv", "https://arxiv.org/abs/2612.13801"],
+          ["README 中文", "https://github.com/MiniMax-AI/minimax-code/blob/main/README_ZH.md"],
+          ["文档", "https://github.com/MiniMax-AI/minimax-code/tree/main/docs"],
+          ["贡献者", "https://github.com/MiniMax-AI/minimax-code/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

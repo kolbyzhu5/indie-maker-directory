@@ -1,0 +1,166 @@
+{
+  "vectorize-io/hindsight": {
+    "asOf": "2026-12-11",
+    "verdict": "这是一个改名前的旧仓库地址：项目原属 Vectorize 公司，现已更名为 Hindsight AI，仓库迁至 github.com/hindsightai/hindsight（本档案库的 097 号已按新地址精写）。Hindsight 是一个「会学习的 agent 记忆系统」——不只召回对话历史，而是让 agent 随时间学到东西，用仿生记忆结构（世界事实/经历/观察/心智模型）取代纯向量检索与知识图谱。它宣称在 LongMemEval 上达到 SOTA，性能被弗吉尼亚理工与《华盛顿邮报》的研究者独立复现。69,888 星、Python、MIT。本条按旧 key 精写，内容与新地址同源。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "先说清楚：这是旧地址",
+        "paras": [
+          "重要背景：Vectorize 已更名为 Hindsight AI——打造 Hindsight 的公司现在以同名对外，官网 hindsight.ai。项目保持 MIT 许可，仓库迁到 github.com/hindsightai/hindsight。本档案对应的是旧 key vectorize-io/hindsight（主库仍保留的自动档案条目），内容与新地址是同一个项目，新地址的精写见 097 号档案。",
+          "一句话定位：Hindsight 是一个为「随时间学习的更聪明 agent」而建的记忆系统。多数 agent 记忆系统专注于召回对话历史，Hindsight 专注于让 agent 学会，而不只是记住。它声称消除了 RAG 与知识图谱等替代方案的短板，在长期记忆任务上达到 state-of-the-art。",
+          "记忆模型是它的核心差异：不用普通向量检索或知识图谱，而用仿生数据结构组织记忆，更像人类记忆的工作方式——世界事实（「炉子是烫的」）、经历（agent 自己的体验「我碰了炉子，真的很痛」）、观察（从大量记忆中提炼的、有证据支撑的信念）、心智模型（从事实与观察综合出的对世界的学习理解）。记忆存放在 bank 里，加入时进入世界事实或经历两条通路，再表示为实体、关系、时间序列与稀疏/密集向量的组合，便于后续召回。",
+          "三个操作构成主循环：retain（用 LLM 抽取事实、时间数据、实体、关系，归一化成规范实体/时间序列/搜索索引）；recall（并行跑语义、关键词 BM25、图谱、时间四种检索，用 reciprocal rank fusion 与 cross-encoder 重排合并，按 token 预算裁剪）；reflect（更彻底的分析，让 agent 在记忆间建立新连接、回答需要深思而非查找的问题）。",
+          "更深的机制包括：observations（后台把相关事实合并成去重信念，保留原话引用与证明计数，新证据到来时精修而非覆盖）；mental models & pages（对一个问题的常驻答案，定义一次、后台随库学习自动重写，读它是纯数据库读、无需检索或 LLM，可投影成普通 markdown）；decision models（用类型化答案回答「这条事实新不新」「哪些记忆与问题相关」等小判断，减少对 LLM 的调用次数，支持八种语言）。",
+          "性能与采用：在广泛使用的 LongMemEval 基准上达到 SOTA，数据由弗吉尼亚理工 Sanghani 人工智能与数据分析中心及《华盛顿邮报》的研究者独立复现（其他厂商分数多为自报）。已被财富 500 强企业与增长的 AI 创业公司用于生产。截至 2026-12-11，69,888 星、8,504 fork、204 个开放 issue，2025-10-30 创建，主语言 Python，MIT。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库（本档案 key）", "vectorize-io/hindsight（改名前的旧地址）"],
+          ["现仓库", "github.com/hindsightai/hindsight（097 号档案已精写）"],
+          ["公司更名", "Vectorize → Hindsight AI"],
+          ["形态", "会学习的 agent 记忆系统"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "69,888 / 8,504"],
+          ["开放 issues", "204"],
+          ["创建 / 最近推送", "2025-10-30 / 2026-12-11"],
+          ["定位", "让 agent 学会，而不只是记住（区别于纯召回/知识图谱）"],
+          ["记忆类型", "世界事实 / 经历 / 观察 / 心智模型（仿生结构）"],
+          ["三个操作", "retain / recall / reflect"],
+          ["recall 策略", "语义 + BM25 关键词 + 图谱 + 时间，四路并行 + RRF 融合 + cross-encoder 重排"],
+          ["高级机制", "observations / mental models & pages / decision models / memory banks"],
+          ["基准与复现", "LongMemEval SOTA；VT Sanghani 中心与华盛顿邮报独立复现"],
+          ["多语言", "事实保留原语言与原文字（张伟保持「张伟」不转拼音）"],
+          ["官网", "hindsight.ai/oss"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "组织名为 hindsightai（原 vectorize-io）；贡献者数据依据缓存，机器人账号未列入。",
+        "items": [
+          { "name": "nicoloboschi", "role": "2,696 次提交 / 主导", "note": "核心贡献者。", "url": "https://github.com/nicoloboschi" },
+          { "name": "cdbartholomew", "role": "434 次提交", "note": "主要贡献者。", "url": "https://github.com/cdbartholomew" },
+          { "name": "benfrank241", "role": "355 次提交", "note": "主要贡献者。", "url": "https://github.com/benfrank241" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "给 agent 持久化记忆", "desc": "一个 bank 就是一个用户/agent/项目的独立「大脑」，严格隔离不串库。" },
+          { "title": "retain 存信息", "desc": "LLM 抽取事实/时间/实体/关系，归一化后建索引，供后续检索。" },
+          { "title": "recall 检索", "desc": "语义+关键词+图谱+时间四路并行，RRF 融合与重排，按预算裁剪。" },
+          { "title": "reflect 深思", "desc": "在记忆间建立新连接，回答需要推理而非查找的问题。" },
+          { "title": "pages 常驻知识", "desc": "常驻答案随库自动重写，读它是纯数据库读，agent 启动即有既定知识。" },
+          { "title": "LLM Wrapper 两行接入", "desc": "把 LLM 客户端包一层，每次调用自动存取记忆，不改其他代码。" },
+          { "title": "编码 agent 长期记忆", "desc": "按仓库自动从 git 历史与会话建 bank，注入架构/约定/在途工作页。" },
+          { "title": "记忆隐私防御", "desc": "可选的按 bank 策略，45 种模式扫描密钥与 PII，打码或拦截。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "下面按 README 整理主干命令；旧地址请使用新仓库 github.com/hindsightai/hindsight 的文档。",
+        "items": [
+          {
+            "title": "启动服务（Docker，推荐）",
+            "desc": "一条 docker run 起服务，映射 8888/9999 端口。",
+            "code": "docker run -it --pull always --name hindsight --restart unless-stopped \\\n  -p 8888:8888 -p 9999:9999 \\\n  -e HINDSIGHT_API_LLM_API_KEY=$OPENAI_API_KEY \\\n  -v hindsight-data:/home/hindsight/.pg0 \\\n  images.hindsight.ai/hindsight:latest"
+          },
+          {
+            "title": "或用托管云",
+            "desc": "Hindsight Cloud 免部署，指向 api.hindsight.ai，按用量计费、有免费额度。",
+            "code": "# 任意客户端指向 https://api.hindsight.ai + 你的 API key"
+          },
+          {
+            "title": "装客户端",
+            "desc": "Python / Node / Go / CLI 多语言客户端。",
+            "code": "pip install hindsight-client -U\nnpm install @vectorize-io/hindsight-client\ngo get github.com/vectorize-io/hindsight/hindsight-clients/go"
+          },
+          {
+            "title": "三个基本操作",
+            "desc": "retain 存、recall 搜、reflect 深思。",
+            "code": "from hindsight_client import Hindsight\nclient = Hindsight(base_url=\"http://localhost:8888\")\nclient.retain(bank_id=\"my-bank\", content=\"Alice works at Google\")\nclient.recall(bank_id=\"my-bank\", query=\"What does Alice do?\")\nclient.reflect(bank_id=\"my-bank\", query=\"Tell me about Alice\")"
+          },
+          {
+            "title": "两行接入现有 agent",
+            "desc": "用 LLM Wrapper 包住现有 OpenAI/Anthropic 客户端。",
+            "code": "from hindsight_litellm import wrap_openai\nclient = wrap_openai(OpenAI(), bank_id=\"user-123\",\n                     hindsight_api_url=\"http://localhost:8888\")"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型多包工程，按缓存目录树拆解；核心是 API、clients、integrations 与各类发行包。",
+        "tree": [
+          "hindsight/",
+          "├── hindsight-api/ hindsight-api-slim/   服务端 API",
+          "├── hindsight-clients/                多语言客户端（Python/Node/Go）",
+          "├── hindsight-integrations/ hindsight-extensions/  集成与扩展",
+          "├── hindsight-control-plane/          控制面",
+          "├── hindsight-cli/ hindsight-embed/   CLI 与嵌入式",
+          "├── hindsight-all* / hindsight-dev/   发行包与开发",
+          "├── hindsight-docs/ cookbook/          文档与示例",
+          "├── hindsight-system-evals/ hindsight-system-tests/  评测与系统测试",
+          "├── docker/ helm/ monitoring/         部署与监控",
+          "├── skills/                           文档技能",
+          "└── pyproject.toml package.json uv.lock  Python/JS 构建"
+        ],
+        "modules": [
+          ["hindsight-api/", "服务端：retain/recall/reflect、bank 隔离、后台整合。"],
+          ["hindsight-clients/", "Python、Node.js、Go、CLI 客户端。"],
+          ["hindsight-integrations/", "60+ 集成，含编码 agent 与 MCP server。"],
+          ["hindsight-system-evals/", "LongMemEval 等记忆性能评测。"]
+        ],
+        "stack": ["Python", "PostgreSQL/pg0", "LiteLLM", "仿生记忆结构", "BM25 + 向量 + 图谱 + 时间检索", "cross-encoder 重排", "MCP"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是文档/集成/Cookbook/基准/论文/Cloud 的链接条，然后一句定义——Hindsight 是让 agent 随时间学习的记忆系统，重点在「learn 而不只是 remember」，并直接对标 RAG 与知识图谱的短板。",
+          "「Memory Performance & Accuracy」用 LongMemEval 基准立信任，且特意说明数据由弗吉尼亚理工 Sanghani 中心与《华盛顿邮报》独立复现、其他厂商分数多为自报——这种区分第三方与自报数据的写法增强了可信度。",
+          "Quick Start 给四条部署路径（Docker 推荐/外部 PostgreSQL/pip 裸机/Kubernetes Helm）加托管 Cloud，并列出 25+ LLM 供应商、现有订阅（ChatGPT Plus/Pro、Claude Pro/Max、Cursor、GitHub Copilot）免 key 用地详尽说明。客户端部分给了 Python/Node/Go/CLI 三操作示例。",
+          "「Adding Hindsight to Your Agent」的 LLM Wrapper 是降低接入门槛的关键：包一层客户端，每次调用自动前后存取记忆；wrap_anthropic 对 Anthropic SDK 同理，底层 LiteLLM 覆盖 100+ 模型。编码 agent 集成一条命令给 CLI agent 长期项目记忆，MCP server 默认每 bank 一个端点。",
+          "Core Concepts 是全文最硬的部分：记忆类型、三操作、observations、mental models/pages、decision models、memory banks 逐层展开，每个机制都解释「为什么这样做」——如 observation 是精修而非覆盖、page 读取是纯数据库读、decision model 用类型化答案减少 LLM 调用。",
+          "来源边界：素材 README 在多处视频标签处被截断（如「Per-User Memories and Chat History」段落后半），本文按可读文本整理；本档案对应旧 key vectorize-io/hindsight，README 中的链接与包名仍保留 vectorize-io（迁移前的命名空间），新仓库为 hindsightai/hindsight，具体以新文档为准。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "「学习而非只记住」的定位清晰，仿生记忆结构区别于纯 RAG/知识图谱",
+          "LongMemEval SOTA 且有第三方独立复现，性能有据",
+          "retain/recall/reflect 三操作 + observations/pages/decision models 机制完整",
+          "LLM Wrapper 两行接入、60+ 集成、MCP server，落地路径多",
+          "多语言保留原文、memory defense 隐私防御，细节考虑周到",
+          "MIT 许可、69,888 星、财富 500 强生产使用"
+        ],
+        "watch": [
+          "这是改名前的旧 key，新地址为 hindsightai/hindsight，引用时注意",
+          "README 素材多处视频标签处被截断，部分用例细节未完整呈现",
+          "系统较复杂（bank/observation/page/decision model 等概念多），上手有学习成本",
+          "生产部署涉及 PostgreSQL/pg0 与向量/图谱索引，运维-weight 不低",
+          "reflect/decision model 依赖 LLM 调用，成本与延迟要评估",
+          "204 个开放 issue，仍在快速演进"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["现仓库（新地址）", "https://github.com/hindsightai/hindsight"],
+          ["旧仓库地址（本档案 key）", "https://github.com/vectorize-io/hindsight"],
+          ["项目官网", "https://hindsight.ai/oss"],
+          ["基准论文", "https://hindsight.ai/paper"]
+        ]
+      }
+    ]
+  }
+}

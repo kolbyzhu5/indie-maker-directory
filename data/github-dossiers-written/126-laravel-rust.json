@@ -1,0 +1,152 @@
+{
+  "laravel/rust": {
+    "asOf": "2026-12-11",
+    "verdict": "laravel/rust 是 Laravel 官方开的「Laravel for Rust」全栈框架主仓库（TS 侧）：把 Laravel 那套「开箱即用、约定优于配置」的开发体验搬到 Rust 生态，前端用 React/Vue + Inertia，README 明确列出路由、请求校验、数据库 ORM、迁移、队列、并发任务、持久工作流、事件广播等全家桶。3,158 星、TypeScript、MIT，2026-10 才建仓，Taylor Otwell（taylorotwell）亲自领衔——是 Laravel 团队向 Rust 全栈下注的官方信号，但 README 目前极简、功能仍在铺开。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Laravel 官方的 Rust 全栈框架。DESC 写得很直白——「Laravel Rust is a full-stack web framework for ambitious applications」，目标是把 PHP Laravel 那套 productive、rewarding 的开发体验原样搬到 Rust。",
+          "README 的 About 段列出了 Laravel 标志性的开箱能力：简单快速的路由引擎、React/Vue 的现代前端（走 Inertia）、表达力强的请求校验、多种 session/缓存后端、直观的数据库 ORM、数据库无关的 schema 迁移、健壮的后台任务处理、并发任务管理、持久且容错的工作流、实时事件广播。定位是「小应用好上手，大应用也扛得住」。",
+          "从目录树看，这是全栈项目骨架：既有 Rust 侧（Cargo.toml、build.rs、src/、database/、tests/、rustfmt.toml），又有前端与构建侧（package.json、vite.config.ts、tsconfig.json、public/、resources/、package-lock.json），还有 .agents/、CLAUDE.md、AGENTS.md——把 AI Agent 的开发约定直接写进了仓库。这也解释了为什么元数据主语言标成 TypeScript。",
+          "注意区分两个仓库：本仓库 laravel/rust（TS 主、3,158 星、169 fork）是全栈框架的应用骨架/主入口；姊妹仓库 laravel/rust-framework（Rust 主、1,257 星、275 fork）是框架实现本体（crates/、macros/）。两者同属 Laravel 官方、2026-10-05 同日建仓，README 文案几乎一致。",
+          "截至 2026-12-11，约 3,158 星、169 fork、41 个开放 issue，2026-10-05 创建、最近推送 2026-12-10。主语言元数据为 TypeScript，MIT 协议。贡献者 taylorotwell（140）与 ampagent（69）领先——前者是 Laravel 创始人 Taylor Otwell，后者是自动化 agent 账号，说明项目高度由核心团队 + AI 辅助推进。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "laravel/rust"],
+          ["形态", "Laravel for Rust 全栈框架（应用骨架/主入口）"],
+          ["主语言 / 许可证", "TypeScript（元数据；含 Rust 全栈骨架） / MIT"],
+          ["Stars / Forks", "3,158 / 169"],
+          ["开放 issues", "41"],
+          ["创建 / 最近推送", "2026-10-05 / 2026-12-10"],
+          ["定位", "Laravel 风格的全栈 Web 框架，for ambitious applications"],
+          ["核心能力", "路由、请求校验、ORM、迁移、session/缓存、队列、并发任务、持久工作流、事件广播"],
+          ["前端", "React / Vue，Inertia 现代全栈集成"],
+          ["姊妹仓库", "laravel/rust-framework（框架实现本体，Rust 主语言）"],
+          ["AI 约定", "含 AGENTS.md / CLAUDE.md / .agents/"],
+          ["核心贡献者", "taylorotwell（140）、ampagent（69）"],
+          ["背后", "Laravel 官方组织（laravel）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "Laravel 官方组织主导。Taylor Otwell 是 Laravel 创始人，亲自参与说明这是官方项目而非社区实验；ampagent 是自动化 agent 账号，反映 AI 辅助开发已被纳入工作流。",
+        "items": [
+          { "name": "taylorotwell", "role": "140 次提交 / 核心", "note": "Taylor Otwell，Laravel 框架创始人，项目领衔者。", "url": "https://github.com/taylorotwell" },
+          { "name": "ampagent", "role": "69 次提交 / 自动化", "note": "自动化 agent 账号，承担大量工程提交。", "url": "https://github.com/ampagent" },
+          { "name": "boracomet", "role": "4 次提交", "note": "贡献者。", "url": "https://github.com/boracomet" },
+          { "name": "Anthony14FR", "role": "4 次提交", "note": "贡献者。", "url": "https://github.com/Anthony14FR" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "Laravel 体验搬到 Rust", "desc": "熟悉 PHP Laravel 的人，用同样的约定与表达力写 Rust 全栈应用。" },
+          { "title": "全栈开箱", "desc": "路由、校验、ORM、迁移、队列、事件广播一次配齐，少造轮子。" },
+          { "title": "React/Vue 前端", "desc": "通过 Inertia 把现代前端和 Rust 后端接在一起。" },
+          { "title": "持久工作流", "desc": "并发任务 + durable、fault-tolerant 工作流，适合长流程业务。" },
+          { "title": "AI 友好", "desc": "仓库自带 AGENTS.md / CLAUDE.md，把给 Agent 的开发约定写进项目。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么上手",
+        "intro": "项目很新、README 目前只给方向，具体安装以仓库文档为准。以下为基于目录结构的理解，不是逐字安装教程。",
+        "items": [
+          {
+            "title": "看仓库定位",
+            "desc": "先读 README 的 About 段，确认它提供的能力是否匹配你的场景。",
+            "code": "# 打开仓库 README\n# https://github.com/laravel/rust"
+          },
+          {
+            "title": "区分两个仓库",
+            "desc": "要应用骨架看 laravel/rust，要看框架实现本体看 laravel/rust-framework。",
+            "code": ""
+          },
+          {
+            "title": "按 Rust 项目准备环境",
+            "desc": "目录含 Cargo.toml、build.rs、rustfmt.toml，需 Rust 工具链；前端含 package.json/vite，需 Node 工具链。",
+            "code": "# 具体版本要求以仓库文档为准（README 未细化）"
+          },
+          {
+            "title": "关注迭代节奏",
+            "desc": "2026-10 才建仓、41 个开放 issue，API 与文档仍在快速变动，升级前看 changelog。",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "骨架同时容纳 Rust 后端与 TS 前端，是一套全栈项目布局；下面按真实目录树拆解。",
+        "tree": [
+          "laravel/rust/",
+          "├── src/                 Rust 源码",
+          "├── database/            数据库迁移/模型相关",
+          "├── resources/           前端资源",
+          "├── public/              静态入口",
+          "├── tests/               测试",
+          "├── .agents/ CLAUDE.md AGENTS.md  给 AI Agent 的开发约定",
+          "├── Cargo.toml build.rs rustfmt.toml   Rust 构建与格式化",
+          "├── package.json package-lock.json    前端依赖",
+          "├── vite.config.ts tsconfig.json       前端构建与 TS 配置",
+          "├── .env.example .cargo/ .github/      配置与 CI",
+          "└── LICENSE.md README.md"
+        ],
+        "modules": [
+          ["src/ database/ tests/", "Rust 后端源码、数据层与测试。"],
+          ["resources/ public/ + vite/tsconfig", "React/Vue 前端资源与构建配置。"],
+          [".agents/ CLAUDE.md AGENTS.md", "面向 AI Agent 的协作与开发约定。"],
+          ["Cargo.toml build.rs rustfmt.toml", "Rust 侧构建与代码风格。"],
+          ["package.json + .github/", "前端依赖与 CI 工作流。"]
+        ],
+        "stack": ["Rust", "TypeScript", "React / Vue", "Inertia", "Vite", "Cargo"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 目前极简，只有 About、Learning Laravel、Code of Conduct、Security Vulnerabilities、License 五段，没有安装命令、没有代码示例、没有截图。这是 2026-10 新建仓的早期状态——方向清楚，细节还没铺开。",
+          "About 段是全部信息量所在：一句话定位 + 一段「我们相信开发应该是高效且有回报的体验」的价值观陈述 + 一长串开箱能力清单。这份清单基本就是 PHP Laravel 功能表的一次平移，说明产品策略是「先把 Laravel 的心智搬过来，再在 Rust 里实现」。",
+          "Learning Laravel 指向安装指南，Code of Conduct 与 Security 是标准社区条款。对想上手的人，README 的指导性很弱，需要跟文档站和姊妹仓库一起看。",
+          "诚实提示：本档案的 verdict 与能力清单基于仓库 DESC、README（已清洗）与目录树真实抓取；README 未提供的安装步骤、API 细节未做虚构，标注为「以仓库文档为准」。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Laravel 官方出品，Taylor Otwell 亲自参与，方向明确",
+          "把成熟的 Laravel 开发体验带到 Rust，学习迁移成本低",
+          "全栈开箱：路由、ORM、队列、工作流、事件广播齐备",
+          "React/Vue + Inertia 前端方案现代",
+          "MIT 协议，开放协作"
+        ],
+        "watch": [
+          "2026-10 才建仓，非常新，API/文档/稳定性都在早期",
+          "README 极简，无安装与示例，上手要靠文档站与源码",
+          "与 laravel/rust-framework 分工需要辨别，别选错仓库",
+          "TS + Rust 双工具链，全栈骨架对新人有一定门槛",
+          "主语言元数据标成 TypeScript，纯 Rust 后端开发者需留意实际构成"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/laravel/rust"],
+          ["框架实现本体", "https://github.com/laravel/rust-framework"],
+          ["Laravel 官网", "https://laravel.com"],
+          ["贡献指南", "https://github.com/laravel/rust/blob/main/README.md"]
+        ]
+      }
+    ]
+  }
+}

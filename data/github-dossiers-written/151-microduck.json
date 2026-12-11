@@ -1,0 +1,160 @@
+{
+  "pollen-robotics/microduck": {
+    "asOf": "2026-12-11",
+    "verdict": "Microduck 是一只 25 厘米、800 克的开源双足机器鸭，仓库装的是它的「大脑」：Rockchip RK3566 上跑一堆 Rust 守护进程，50Hz 控制环用神经策略驱动 15 个舵机，外加无线、摄像头和不刷砖的更新机制。它会走、会滚（装轮子切 roller 模式）、会用喙捡东西、被推倒会自己爬起来，还会踢球、打滚用自己的声音嘎嘎叫。策略在隔壁 microduckrl 用 MuJoCo + PPO 训练、sim2real、导出 ONNX 给这边加载。14,422 星、Apache-2.0，把「小机器人也能跑强化学习」做成了可复现的开源样本。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一只会动的小型双足机器鸭——「A tiny biped duck robot」，用强化学习策略驱动。README 明说「This repo is the duck's brain」：这个仓库是鸭子的大脑，约 25 厘米、800 克的机器人，由 Rockchip RK3566 上的一组守护进程驱动——50Hz 控制环从神经策略驱动 15 个舵机，加上无线电、摄像头，以及能把新软件刷上去而不刷砖的更新机制。",
+          "它会做的事用一张视频表格展示：拿起手柄就能驱动走路；装上轮子、说一句 roller 模式就加载另一套「大脑」来滚；用喙捡东西（喙朝地、手柄按 B）；被推倒会自己爬起来。此外还会坐下、踢球、听指令向前滚、用自己的声音嘎嘎叫。",
+          "策略训练在隔壁仓库 microduckrl：MuJoCo + PPO、sim2real 配方、导出 ONNX 供本仓库加载。也就是说这是「训练—部署」分离的架构，本仓库专注机器人端运行时。",
+          "技术架构（Under the hood）：Rust、无框架、单一 workspace。robotd 管控制环与电机总线；updaterd 安装签名版本、机器人不健康时回滚；configd 管 wifi 与身份；btd 是手机走蓝牙的路径；padd 读手柄；autod 是鸭子自己的「大脑」（开启时）；mediad 用 WebRTC 推摄像头流；tof 服务深度传感器。它们通过 Unix socket 上统一的 JSON-RPC 契约通信，所有客户端（app、控制台、手柄、你的脚本）发完全相同的调用。",
+          "工程文化值得注意：docs/design/ 记录「为什么这样设计」，docs/project/ 记录「出过什么问题、怎么补」。遥测默认开启但克制——只发随机 id、版本、更新/加载策略等事件到 PostHog 欧盟服务器，从不发姓名、IP、位置、wifi、日志、摄像头、音频，可在 app 设置一键关，docs/robot/telemetry.md 列全清单。README 结尾还有一句幽默：「No duck was harmed in the making of this robot. Several were consulted.」",
+          "截至 2026-12-11，约 14,422 星、1,856 fork、124 个开放 issue，2026-07-29 创建、最近推送 2026-12-10。主语言 Rust，Apache-2.0，pollen-robotics 组织维护，pierre-rouanet（1,122 次提交）与 apirrone（506）主导。仓库是一堆以 duck-/d 结尾的守护进程 crate（robotd、configd、btd、updaterd、mediad 等）加运动学、里程计、定位等模块，工程结构完整。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "pollen-robotics/microduck"],
+          ["形态", "开源双足机器鸭的机端软件（大脑）"],
+          ["主语言 / 许可证", "Rust / Apache-2.0"],
+          ["Stars / Forks", "14,422 / 1,856"],
+          ["开放 issues", "124"],
+          ["创建 / 最近推送", "2026-07-29 / 2026-12-10"],
+          ["硬件", "约 25cm、800g，Rockchip RK3566，15 个舵机"],
+          ["定位", "用强化学习策略驱动的小型双足机器人"],
+          ["能力", "走、滚、喙捡物、自起身、坐、踢球、前滚、嘎嘎叫"],
+          ["策略训练", "隔壁 microduckrl：MuJoCo + PPO + sim2real，导出 ONNX"],
+          ["控制环", "50Hz，神经策略驱动舵机"],
+          ["架构", "Rust 无框架单 workspace，多守护进程 + JSON-RPC over Unix socket"],
+          ["更新机制", "updaterd 装签名版本，不健康时自动回滚"],
+          ["遥测", "匿名、默认开、可一键关；只发随机 id/版本/事件到 PostHog EU"],
+          ["官网", "pollen-robotics.com/microduck"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "pollen-robotics 组织维护，pierre-rouanet 与 apirrone 主导。贡献者数据依据缓存。",
+        "items": [
+          { "name": "pierre-rouanet", "role": "1,122 次提交 / 主导", "note": "核心维护者。", "url": "https://github.com/pierre-rouanet" },
+          { "name": "apirrone", "role": "506 次提交", "note": "主要贡献者。", "url": "https://github.com/apirrone" },
+          { "name": "Drenayaz", "role": "78 次提交", "note": "贡献者。", "url": "https://github.com/Drenayaz" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "强化学习走路", "desc": "50Hz 控制环用神经策略驱动 15 个舵机，拿起手柄就能遛鸭。" },
+          { "title": "一鸭多形态", "desc": "装轮子切 roller 模式加载另一套大脑，会走也会滚。" },
+          { "title": "喙部操作", "desc": "喙朝地、手柄一键就能捡起东西。" },
+          { "title": "自恢复", "desc": "被推倒能自己爬起来，系统不健康时更新机制自动回滚版本。" },
+          { "title": "多客户端统一调用", "desc": "app、控制台、手柄、脚本都走同一套 JSON-RPC 契约。" },
+          { "title": "摄像头与深度", "desc": "WebRTC 推摄像头流，深度传感器独立服务。" },
+          { "title": "训练部署分离", "desc": "策略在 microduckrl 用 MuJoCo+PPO 训练，ONNX 导出给机端加载。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么玩 / 怎么建",
+        "intro": "README 把读者分成「你有鸭子」和「你要在它上面开发」两类，下面是按仓库实际结构整理的路径。",
+        "items": [
+          {
+            "title": "有了一只鸭子",
+            "desc": "README 指向「Where to find things → You have a duck」，按文档上手；想买可从官网获取。",
+            "code": "# 上手入口见 README：You have a duck\n# 购买：pollen-robotics.com/microduck"
+          },
+          {
+            "title": "在它上面开发",
+            "desc": "进入「You are building on it」；单 workspace 用 Cargo，各守护进程是独立 crate。",
+            "code": "# 单 workspace，cargo 构建\ncargo build\n# 各守护进程：robotd / configd / btd / updaterd / mediad ..."
+          },
+          {
+            "title": "理解设计决策",
+            "desc": "docs/design/ 是「为什么这样」，docs/project/ 是「出过什么问题、怎么补」。",
+            "code": "# docs/design/  设计取舍\n# docs/project/ 已知问题与收尾项"
+          },
+          {
+            "title": "自己训策略",
+            "desc": "策略不在本仓库，去隔壁 microduckrl：MuJoCo + PPO + sim2real，导出 ONNX。",
+            "code": "# microduckrl：训练策略并导出 ONNX，供本仓库加载"
+          },
+          {
+            "title": "管遥测",
+            "desc": "匿名遥测默认开，可在 app 设置一键关；完整清单与所有关闭方式见文档。",
+            "code": "# app → Settings 关闭遥测\n# 完整清单：docs/robot/telemetry.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：一个 Rust workspace，守护进程与功能 crate 平铺，命名有规律。",
+        "tree": [
+          "microduck/",
+          "├── robotd/ updaterd/ configd/ btd/   控制/更新/配置/蓝牙守护进程",
+          "├── padd/ autod/ mediad/ tof/           手柄/自主大脑/摄像头流/深度",
+          "├── kinematics/ odometry/ mapd/ maploc/  运动学/里程计/地图/定位",
+          "├── duck-auth/ duck-ble/ duck-control/ duck-detect/ duck-ether/  能力 crate",
+          "├── duck-gateway/ duck-ipc-proto/ duckctl/ robotctl/  网关/协议/CLI",
+          "├── netpadd/ nfc/ pad-imu/ pad-map/ pet-detect/ spaces/  外设与感知",
+          "├── Cargo.toml Cargo.lock rust-toolchain（.cargo/）  构建配置",
+          "└── docs/design docs/project docs/robot  设计/项目/机器人文档"
+        ],
+        "modules": [
+          ["robotd/", "控制环与电机总线，50Hz 驱动 15 个舵机。"],
+          ["updaterd/", "安装签名版本、机器人不健康时回滚，防刷砖。"],
+          ["duck-ipc-proto/", "统一 JSON-RPC 契约，所有客户端共用。"],
+          ["kinematics/ odometry/ maploc/", "运动学、里程计与定位等机器人学基础能力。"]
+        ],
+        "stack": ["Rust", "Rockchip RK3566", "ONNX", "MuJoCo + PPO（训练侧）", "WebRTC", "JSON-RPC over Unix socket", "Cargo workspace"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句斜体定位（tiny biped robot that moves using reinforcement learning policies）和一张视频能力表开场，把「它会走、会滚、会捡、会自起身」用最短篇幅 Demonstrate，比文字清单更直观。接着一句「This repo is the duck's brain」划定仓库边界——这是大脑不是外壳，也不是训练代码。",
+          "开头几段把关键事实一次给全：25cm/800g 的硬件、RK3566、15 个舵机、50Hz 控制环、不刷砖的更新；想买给链接；策略在隔壁 microduckrl 训练，MuJoCo+PPO+sim2real+ONNX。这几句把「这鸭子能干嘛、代码在哪、从哪来」讲清楚。",
+          "「Where to find things」把读者分流成「你有鸭子」和「你要在它上面开发」，虽然对应章节在素材清洗后正文为空，但分流思路清楚。「Under the hood」段是技术核心：无框架 Rust 单 workspace，逐个守护进程讲职责，最后落到统一 JSON-RPC 契约——「每个客户端发完全相同的调用」是架构上的关键统一点。",
+          "设计文档分两类（docs/design 为什么、docs/project 出过什么问题）体现工程成熟度；遥测段把「发什么、不发什么、怎么关」写得非常透明，匿名 + 欧盟服务器 + 一键关，是对隐私敏感用户的交代。",
+          "来源边界：README 的能力展示是 HTML 视频表格，「Where to find things」下的两个子章节正文在素材中为空，本文按可读文本转写、未补写不存在的细节；训练细节在外部仓库 microduckrl，未纳入本档案。OWNER 为 pollen-robotics 组织，主页 pollen-robotics.com/microduck。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把强化学习双足机器人做成开源可复现样本，训练/部署分离，结构清晰",
+          "Rust 无框架单 workspace，守护进程职责分明，统一 JSON-RPC 契约",
+          "更新机制带签名与回滚，防刷砖，工程考虑周到",
+          "遥测匿名、默认开但可一键关、说明透明，隐私边界清楚",
+          "文档分设计与问题两类，工程文化成熟",
+          "Apache-2.0，能走能滚能捡能自起身，趣味与硬核兼具"
+        ],
+        "watch": [
+          "需要真实硬件（25cm/800g 的鸭子）才能完整体验，软件仓库只是大脑",
+          "训练侧在另一个仓库 microduckrl，想改策略要跨仓库",
+          "README 中「Where to find things」两节正文在素材中为空，上手细节要查官网文档",
+          "124 个开放 issue，项目较新（2026-07 创建），仍在快速迭代",
+          "守护进程众多、概念（运动学/里程计/定位/ONNX）较多，二次开发有门槛",
+          "遥测默认开启，隐私敏感用户上手第一件事应是去设置里关掉"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/pollen-robotics/microduck"],
+          ["产品主页", "https://pollen-robotics.com/microduck"],
+          ["策略训练仓库 microduckrl", "https://github.com/pollen-robotics/microduckrl"],
+          ["遥测说明", "https://github.com/pollen-robotics/microduck/blob/main/docs/robot/telemetry.md"]
+        ]
+      }
+    ]
+  }
+}

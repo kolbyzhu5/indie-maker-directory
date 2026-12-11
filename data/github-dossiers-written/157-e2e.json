@@ -1,0 +1,162 @@
+{
+  "tester-army/e2e": {
+    "asOf": "2026-12-11",
+    "verdict": "e2e 是「下一代端到端测试框架」——用自然语言描述目标，agent 驱动 web/移动 app 去达成，再用 locator 和 assertion 在同一条测试里检查结果。它最硬的设计是「CI 发布门禁必须每次给同样结果」：精确 locator 的测试不调模型、不要 key；agent.act 步骤录进 .e2e/cache/ 提交，CI 用 --strict-cache 回放、零模型调用。自带订阅/API key/本地模型。TypeScript + Apache-2.0、15,025 星。注意：缓存里的 full_name 是 e2e-inc/e2e，但主库与详情页 repo key 是 tester-army/e2e，本档案按主库 key 写。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：web 与移动 app 的端到端测试框架——「Describe a goal in natural language and an agent drives the app to reach it」。用自然语言描述目标，agent 驱动 app 达成，再用 locator 和 assertion 在同一条测试里检查结果。自带订阅、API key 或本地模型。",
+          "README 给的例子很清楚：test('a member upgrades to Pro') 里先 app.open('/settings/billing')，再 agent.act('upgrade the workspace to the Pro plan')，然后 agent.assert('the invoice preview shows a prorated amount')，最后用 Playwright 风格 expect(screen.getByRole('status')).toContainText('Pro')。也就是说 agent 的模糊动作和精确的 locator 断言写在一条测试里。",
+          "它最有辨识度的设计是「CI release gate」：门禁套件必须在同一个 commit 上每次给相同结果，e2e 让它零模型调用运行。机制有三层：coding agent 写的精确 locator/assertion 测试不调模型不要 key，web 端通过 Playwright 跑 Chromium/Firefox/WebKit；被后续 assertion 验证的 agent.act 步骤会录制动作到 .e2e/cache/ 并提交，CI 用 npx e2e run --strict-cache 回放——没有录制、录制不全、或录制与 app 不再匹配的步骤直接失败，agent.act 绝不调模型；expect(locator) 不调模型，但用内置 agent 时 agent.assert/waitFor/extract 每次都调模型。",
+          "MCP server 是另一条入口：npx e2e mcp 是跑在 stdio 上的 Model Context Protocol server，给 Claude Code、Codex、Cursor 一个 app 的实时会话（web/iOS/Android）——agent 看屏幕、操作、拿回可重复每个动作的测试代码、并跑你的套件；这个 server 不需要模型。",
+          "上手：e2e init 问引擎（web/mobile）和模型供应商，然后写配置和示例测试；examples/ 有 Vite、Next.js、Astro、Angular、Expo、SwiftUI、Jetpack Compose、Kotlin Multiplatform、Flutter、.NET MAUI 等完整可跑项目。文档在 e2e.com/docs，且整个文档随 e2e 包一起发，coding agent 可在 node_modules/e2e/docs 离线读。",
+          "截至 2026-12-11，约 15,025 星、860 fork、190 个开放 issue，2026-07-22 创建、最近推送 2026-12-11。主语言 TypeScript，Apache-2.0 许可，e2e-inc 组织维护，okwasniewski（856 次提交）主导。仓库是 Rust + TypeScript 混合 monorepo（crates/、packages/、apps/、plugins/、skills/），带 .mcp.json、Claude/Cursor 插件目录。",
+          "关键边界（repo key）：素材缓存的 full_name 是 e2e-inc/e2e，但主库 data/github-dossiers.json 与详情页使用的 repo key 是 tester-army/e2e。本档案顶层 key 按主库写为 tester-army/e2e，URL 与官网仍按 README 的 e2e-inc / e2e.com。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "tester-army/e2e"],
+          ["缓存 full_name", "e2e-inc/e2e（与 repo key 不同，按主库 tester-army/e2e 写）"],
+          ["形态", "Web/移动的 AI 端到端测试框架"],
+          ["主语言 / 许可证", "TypeScript（含 Rust crates）/ Apache-2.0"],
+          ["Stars / Forks", "15,025 / 860"],
+          ["开放 issues", "190"],
+          ["创建 / 最近推送", "2026-07-22 / 2026-12-11"],
+          ["定位", "自然语言描述目标，agent 驱动 app，locator + assertion 验结果"],
+          ["CI 门禁", "agent.act 录进 .e2e/cache/，--strict-cache 零模型回放；expect 不调模型"],
+          ["浏览器", "Playwright 驱动 Chromium / Firefox / WebKit"],
+          ["移动", "iOS / Android 实时会话"],
+          ["模型", "自带订阅/API key/本地模型；内置 agent 的 assert/waitFor/extract 每次调模型"],
+          ["MCP", "npx e2e mcp 走 stdio，给 coding agent 实时 app 会话，无需模型"],
+          ["上手", "e2e init 选引擎+模型供应商；examples/ 有 11+ 完整项目"],
+          ["官网", "e2e.com"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "e2e-inc 组织维护，okwasniewski 提交量绝对主导；贡献者数据依据缓存。",
+        "items": [
+          { "name": "okwasniewski", "role": "856 次提交 / 主导", "note": "核心维护者。", "url": "https://github.com/okwasniewski" },
+          { "name": "kacperkapusciak", "role": "189 次提交", "note": "主要贡献者。", "url": "https://github.com/kacperkapusciak" },
+          { "name": "kdy1", "role": "97 次提交", "note": "主要贡献者。", "url": "https://github.com/kdy1" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "自然语言驱动测试", "desc": "用 agent.act 描述目标，agent 自己操作 app 达成。" },
+          { "title": "模糊 + 精确混合", "desc": "agent 动作与 Playwright 风格 locator/assertion 写在同一条测试里。" },
+          { "title": "确定性 CI 门禁", "desc": "录制 agent.act 到 cache 并提交，CI 严格回放、零模型调用。" },
+          { "title": "多浏览器", "desc": "同一套测试跑 Chromium、Firefox、WebKit。" },
+          { "title": "移动端到端", "desc": "iOS/Android 实时会话，agent 看屏幕、操作、生成测试代码。" },
+          { "title": "MCP server", "desc": "给 Claude Code/Codex/Cursor 一个实时 app 会话，不需要模型。" },
+          { "title": "离线文档", "desc": "整套文档随 npm 包发布，coding agent 可在 node_modules 里离线读。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "e2e init 起步，写好测试后把 agent.act 录制提交，CI 用严格回放做门禁。",
+        "items": [
+          {
+            "title": "初始化",
+            "desc": "e2e init 问引擎（web/mobile）与模型供应商，写配置和示例测试。",
+            "code": "npx e2e init\n# 选 engine: web 或 mobile，选 model provider"
+          },
+          {
+            "title": "写测试",
+            "desc": "自然语言 act + 精确 expect 混写。",
+            "code": "import { test, expect } from 'e2e';\ntest('a member upgrades to Pro', async ({ app, agent, screen }) => {\n  await app.open('/settings/billing');\n  await agent.act('upgrade the workspace to the Pro plan');\n  await agent.assert('the invoice preview shows a prorated amount');\n  await expect(screen.getByRole('status')).toContainText('Pro');\n});"
+          },
+          {
+            "title": "录制动作供 CI 回放",
+            "desc": "把 agent.act 录制提交到 .e2e/cache/，CI 用 --strict-cache 零模型运行。",
+            "code": "# 录制写入 .e2e/cache/ 并提交\nnpx e2e run --strict-cache\n# 无录制/不全/与 app 不匹配 → 失败，agent.act 绝不调模型"
+          },
+          {
+            "title": "MCP 接入 coding agent",
+            "desc": "给 Claude Code/Codex/Cursor 配 MCP，拿实时 app 会话。",
+            "code": "{ \"mcpServers\": { \"e2e\": { \"command\": \"npx\", \"args\": [\"e2e\", \"mcp\"] } } }"
+          },
+          {
+            "title": "看示例项目",
+            "desc": "examples/ 有 Vite/Next/Astro/Expo/SwiftUI/Flutter 等完整可跑项目。",
+            "code": "# examples/：Vite, Next.js, Astro, Angular, Expo, SwiftUI,\n# Jetpack Compose, Kotlin Multiplatform, Flutter, .NET MAUI"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Rust + TypeScript 混合 monorepo，按缓存目录树拆解。",
+        "tree": [
+          "e2e/",
+          "├── crates/                Rust 核心（引擎/录制回放）",
+          "├── packages/ apps/        TS 包与应用",
+          "├── plugins/ skills/       插件与技能",
+          "├── examples/              Vite/Next/Expo/SwiftUI 等完整示例",
+          "├── docs/                  文档（随 npm 包离线分发）",
+          "├── .claude/ .claude-plugin/ .cursor-plugin/ .agents/  各 agent 集成",
+          "├── .mcp.json              MCP server 配置",
+          "├── Cargo.toml rust-toolchain.toml  Rust 构建",
+          "└── pnpm-workspace.yaml turbo.json tsconfig.base.json  TS 工作区"
+        ],
+        "modules": [
+          ["crates/", "Rust 实现的引擎与录制/严格回放核心。"],
+          ["packages/", "TS 测试运行时与 locator/assertion API。"],
+          ["plugins/ skills/", "各 coding agent 的插件与技能入口。"],
+          [".mcp.json + npx e2e mcp", "stdio MCP server 配置，给 agent 实时 app 会话。"]
+        ],
+        "stack": ["TypeScript", "Rust", "Playwright", "MCP", "Chromium/Firefox/WebKit", "pnpm workspace", "Turbo"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头一句定义 + 一条完整测试代码，直接把「自然语言 act + 精确 expect 混写」的形态摆出来，再一句「Bring your own subscription, API key, or local model」说明模型来源。用代码当介绍，比文字更快让测试工程师看懂。",
+          "「A release gate in CI」是全篇最有价值的一节：开门见山立原则——门禁套件必须在同一 commit 上给相同结果；然后逐层拆哪些不调模型（精确 locator 测试、expect）、哪些调（内置 agent 的 assert/waitFor/extract）、agent.act 如何录制到 .e2e/cache/ 并由 --strict-cache 零模型回放，以及三种失败情形（无录制、不全、与 app 不匹配）。这段把「AI 测试如何进 CI」讲得可操作。",
+          "Quick start 用 e2e init 一句话起步；MCP server 一节给了配置 JSON 与能力说明（看屏幕、操作、拿回测试代码、跑套件、无需模型）。Packages 分 Core/Integrations/Community，但正文在素材中为空，未展开。",
+          "Documentation 一节点出「整套文档随包发布、agent 可离线读」这个对 coding agent 友好的细节；Join us、Security（security@e2e.com）、Telemetry（匿名、可 npx e2e telemetry disable 关闭）、Status 几节收尾，工程规范到位。",
+          "来源边界：Packages/Core/Integrations/Status 等小节标题在素材中无正文，未展开；README 里的 import 代码在清洗后挤成几行（如 ts // tests/checkout.e2e.ts），本文按语法还原为正常代码片段；repo key 差异（缓存 e2e-inc/e2e vs 主库 tester-army/e2e）已单列说明。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "自然语言 act + 精确 locator 断言混写，兼顾灵活与可验证",
+          "录制回放 + --strict-cache 让 AI 测试能做确定性 CI 门禁，这是核心差异点",
+          "多浏览器 + iOS/Android 覆盖，一套测试跨 web 移动",
+          "MCP server 给 coding agent 实时 app 会话，人机协作顺",
+          "文档随包离线分发，对 agent 友好；自带订阅/本地模型灵活",
+          "Apache-2.0、推送活跃，示例项目齐全"
+        ],
+        "watch": [
+          "190 个开放 issue，项目较新（2026-07 创建），仍在快速演进",
+          "repo key 有坑：缓存 e2e-inc/e2e 与主库 tester-army/e2e 不一致，引用时注意",
+          "内置 agent 的 assert/waitFor/extract 每次都调模型，成本与不确定性要控",
+          "严格回依赖录制与 app 匹配，UI 频繁变动时会频繁失效需重录",
+          "录制缓存 .e2e/cache/ 要提交进仓库，带来一定管理开销",
+          "元数据页 README 里缺失的章节（Packages/Core 等）需到官网文档补齐"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库（主库 key）", "https://github.com/tester-army/e2e"],
+          ["官网与文档", "https://e2e.com"],
+          ["MCP server 文档", "https://e2e.com/docs/mcp"],
+          ["示例项目", "https://github.com/tester-army/e2e/tree/main/examples"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "petergyang/no-ai-slop": {
+    "asOf": "2026-12-11",
+    "verdict": "No AI Slop 是一把「去 AI 味」的编辑技能：从文字里删掉 20+ 种 AI 腔调模式，同时保住你自己的语气不乱。它点名的那些句子你一定见过——「It's not X. It's Y.」「What nobody tells you is…」「The future isn't coming. It's already here.」；AI 编辑还会顺手磨掉你的用词、节奏、幽默和不完美。Python + MIT，14,161 星，作者 petergyang（22 次提交），另有个 tmchow 贡献 1 次。用法极简：把一段安装指令贴给 agent 即可，也能反过来「生成最尬的 AI 味」当反讽素材。注意最近推送停在 2026-09-02。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：从你的文字里移除 20+ 种 AI 味模式，同时不抹平个人声音——「Remove 20+ patterns of AI slop from your writing without flattening your personal voice」。",
+          "问题定义得很准：AI 让生成「干净但千篇一律」的文字变容易，最好的模型也反复产出那几句——「It's not X. It's Y.」「What nobody tells you is…」「The future isn't coming. It's already here.」。更麻烦的是，用 AI 编辑时，它会顺手把让你的文字听起来像「你」的用词、节奏、幽默和不完美一起磨平。",
+          "三种用法：编辑文字（删掉 AI 味、保住个人声音、列出改了什么）；检测 AI 味（/no-ai-slop is this slop? 加你的文字，它会逐条引用发现的模式，不猜是不是 AI 写的）；反向玩梗——用它生成最尬的 AI 味当讽刺素材。",
+          "它检查的 20+ 模式，README 列了十条：二元对立（「It's not X. It's Y.」）、清嗓子式开场（「Here's the thing」「Let me be clear」）、假顿悟铺垫（「What nobody tells you」「The part everyone misses」）、冒号揭示（「The best part: it learns.」）、戏剧性断句（「That's it. That's the whole thing.」）、 superficial 分析（「highlighting the team's commitment to innovation」）、重要性吹嘘（「marks a pivotal moment」「a testament to」）、模糊归因（「experts agree」「studies show」）、同义词轮转（同一对象一会儿 agent 一会儿 assistant）、假深刻结尾（「The future isn't coming. It's already here.」）。此外还查基本功：该先说结论时先说结论、主动语态、理顺难读的句子、具体细节胜过抽象概念。",
+          "安装门槛极低：把「Install the /no-ai-slop skill globally from <仓库地址>」贴进 ChatGPT、Claude Code、Codex 或任意编码 agent 即可；也有 npx skills add 一行命令。包内四个关键文件：SKILL.md（编辑规则与流程）、eval.md（自检项）、.codex-plugin/plugin.json（ChatGPT/Codex 插件元数据）、buildplugin.py（构建与校验插件包）。它也是 ChatGPT 里的插件。",
+          "截至 2026-12-11，约 14,161 星、1,006 fork、29 个开放 issue，2026-07-07 创建、最近推送 2026-09-02。Python 编写，MIT 许可，petergyang（22 次提交）主导、tmchow 贡献 1 次。仓库还带 PRIVACY.md、TERMS.md、plugin-submission.md，并导流到作者的 Behind the Craft 个人 AI 系统与 YouTube/Newsletter。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "petergyang/no-ai-slop"],
+          ["形态", "文字去 AI 味编辑技能（agent skill + 插件）"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "14,161 / 1,006"],
+          ["开放 issues", "29"],
+          ["创建 / 最近推送", "2026-07-07 / 2026-09-02"],
+          ["定位", "移除 20+ 种 AI 味，保留个人声音"],
+          ["三种用法", "编辑文字 / 检测 AI 味 / 反向生成尬味玩梗"],
+          ["模式清单", "二元对立、清嗓子开场、假顿悟、冒号揭示、断句、吹嘘、模糊归因、同义词轮转等 20+"],
+          ["基本功检查", "先说结论、主动语态、理顺难句、具体胜抽象"],
+          ["安装", "贴一句安装指令给 agent，或 npx skills add"],
+          ["核心文件", "SKILL.md / eval.md / .codex-plugin/plugin.json / buildplugin.py"],
+          ["其他渠道", "ChatGPT 插件；Behind the Craft 系统的一部分"],
+          ["作者", "petergyang（22 次提交）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 petergyang 主导，tmchow 少量贡献。贡献者数据依据缓存。",
+        "items": [
+          { "name": "petergyang", "role": "22 次提交 / 作者", "note": "作者与维护者。", "url": "https://github.com/petergyang" },
+          { "name": "tmchow", "role": "1 次提交", "note": "贡献者。", "url": "https://github.com/tmchow" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "去 AI 味编辑", "desc": "删掉 AI 腔调、保住个人声音，还列出它改了什么。" },
+          { "title": "AI 味检测", "desc": "逐条引用它发现的模式，不猜文字是不是 AI 写的。" },
+          { "title": "反向玩梗", "desc": "生成最尬的 AI 味当讽刺素材。" },
+          { "title": "二元对立识别", "desc": "抓「It's not X. It's Y.」这类 AI 最爱的对比句。" },
+          { "title": "假顿悟与吹嘘", "desc": "识别「What nobody tells you」「a testament to」等套路。" },
+          { "title": "基本功体检", "desc": "主动语态、先说结论、具体胜抽象，理顺难读的句子。" },
+          { "title": "零门槛安装", "desc": "一句指令贴给 agent，或 npx 一行命令，无需复杂配置。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "把安装指令贴给 agent 或用 npx 装；之后编辑、检测、玩梗三类用法各一条指令。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "把这句贴给 ChatGPT/Claude Code/Codex/任意 agent，或用 npx。",
+            "code": "Install the /no-ai-slop skill globally from https://github.com/petergyang/no-ai-slop\nnpx skills add petergyang/no-ai-slop --skill no-ai-slop --global --yes"
+          },
+          {
+            "title": "编辑文字",
+            "desc": "让它去 AI 味、保留个人声音，并说明改了什么。",
+            "code": "# 把要改的文字交给 /no-ai-slop，它会删模式、保声音、列改动"
+          },
+          {
+            "title": "检测 AI 味",
+            "desc": "问一句，它逐条引用发现的模式，不判断作者是不是 AI。",
+            "code": "/no-ai-slop is this slop? (你的文字)"
+          },
+          {
+            "title": "反向玩梗",
+            "desc": "让它生成最尬的 AI 味，当讽刺素材。",
+            "code": "# 让它 generate the most cringe AI slop possible as satire"
+          },
+          {
+            "title": "了解自检机制",
+            "desc": "SKILL.md 是规则与流程，eval.md 是它对自己工作跑的检查项。",
+            "code": "# SKILL.md：编辑规则与工作流\n# eval.md：技能对自己工作执行的检查"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "典型 agent skill 仓库，按缓存目录树拆解：技能本体在 skills/，插件元数据与构建脚本齐全。",
+        "tree": [
+          "no-ai-slop/",
+          "├── skills/                 技能本体（SKILL.md、eval.md 等）",
+          "├── .codex-plugin/          plugin.json（ChatGPT/Codex 插件元数据）",
+          "├── scripts/                buildplugin.py（构建与校验插件包）",
+          "├── agents/ assets/         agent 配置与素材",
+          "├── plugin-submission.md    插件提交说明",
+          "├── PRIVACY.md TERMS.md     隐私与条款",
+          "└── README.md LICENSE .gitignore .github/"
+        ],
+        "modules": [
+          ["skills/SKILL.md", "编辑规则与工作流——技能的核心逻辑。"],
+          ["skills/eval.md", "技能对自己工作执行的检查项。"],
+          [".codex-plugin/plugin.json", "ChatGPT 与 Codex 插件元数据。"],
+          ["scripts/buildplugin.py", "构建并校验插件包。"]
+        ],
+        "stack": ["Python", "Agent Skills", "ChatGPT / Codex Plugin", "npx skills", "SKILL.md"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 极短：标题 + 一句话定位（去 20+ 种 AI 味、保住个人声音）+ 演示视频，然后 Problem、安装、用法、模式清单、包内容、导流、License。结构干净，没有多余铺垫。",
+          "Problem 段把痛点讲在读者熟悉的地方：直接列出三句人人见过的 AI 腔——二元对立、假顿悟、假深刻结尾；再点出更隐蔽的伤害——AI 编辑会磨掉你的用词、节奏、幽默和不完美。这一句比单纯列模式更能让人产生共鸣。",
+          "安装段把门槛压到最低：把「Install the /no-ai-slop skill globally from <地址>」贴给任意 agent；再给 npx 一行命令。用法三种并列——编辑、检测、玩梗，每条只一句话，检测那条还强调「逐条引用模式、不猜是不是 AI 写的」，划清能力边界。",
+          "模式清单列了十条并给真实英文例句，从二元对立到假深刻结尾，覆盖结构与措辞两个层面；最后补一句基本功（先说结论、主动语态、理顺难句、具体胜抽象），说明它不只是删套路，也管句子质量。",
+          "「What's inside」四行点清文件职责（SKILL.md/eval.md/plugin.json/buildplugin.py），并说明它也是 ChatGPT 插件。结尾导流到作者的 Behind the Craft 系统与 YouTube/Newsletter。来源边界：README 没有给出完整 20+ 模式清单（只列十条），其余要通过技能文件看；License 一节标题后正文在缓存中为空，仓库根目录有 LICENSE 文件、元数据为 MIT。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "痛点抓得准，例句都是真实高频 AI 腔，一看就懂",
+          "去味同时强调保留个人声音，不是一味抹平，定位克制",
+          "编辑/检测/玩梗三种用法，主功能与调试反讽兼顾",
+          "安装极简，一句指令或一行 npx，跨 ChatGPT/Claude/Codex 通用",
+          "SKILL.md + eval.md 分离规则与自检，结构清楚可复用"
+        ],
+        "watch": [
+          "README 只列 10 条模式，宣称 20+，完整清单要看技能文件",
+          "效果依赖所用模型的理解与执行能力，同一技能不同模型结果会不同",
+          "最近推送停在 2026-09-02，约三个月无更新",
+          "单人项目（作者 22 次提交），维护与迭代带宽有限",
+          "29 个开放 issue 对小型技能仓库不算少",
+          "「不猜是不是 AI 写的」是能力边界也是局限：它是文风检测器，不是出处鉴定器"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/petergyang/no-ai-slop"],
+          ["README", "https://github.com/petergyang/no-ai-slop/blob/main/README.md"],
+          ["作者文章", "https://creatoreconomy.so/p/use-my-no-ai-slop-skill-to-remove-20-ai-slop-patterns"],
+          ["SKILL.md", "https://github.com/petergyang/no-ai-slop/blob/main/skills/no-ai-slop/SKILL.md"]
+        ]
+      }
+    ]
+  }
+}

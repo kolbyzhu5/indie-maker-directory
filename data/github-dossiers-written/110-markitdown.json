@@ -1,0 +1,176 @@
+{
+  "microsoft/markitdown": {
+    "asOf": "2026-12-11",
+    "verdict": "MarkItDown 是微软开源的一个 Python 小工具，把 PDF、Word、PPT、Excel、图片、音频、HTML、CSV/JSON/XML、ZIP、YouTube、EPub 等各种文件统一转成 Markdown，专门喂给 LLM 和文本分析管线。它像 textract，但更在意保留标题、列表、表格、链接这些结构。20 万星、MIT、Python——价值不在转换本身，而在它是「文档进 AI 的标准化入口」：LLM 天生说 Markdown，token 还省。真正的深度在三层可选后端（内置转换器 / Azure Document Intelligence / Azure Content Understanding）和插件生态。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个把各种文件转成 Markdown 的 Python 工具，目标是让文档能被 LLM 和文本分析管线直接消化。README 反复强调，输出「通常给人类看也还行，但它不是为高保真的人类阅读文档转换而设计的」——定位很清楚：机器消费优先。",
+          "为什么是 Markdown？README 给的理由朴素但成立：Markdown 接近纯文本、标记极少，却能表达标题/列表/表格/链接这些文档结构；GPT-4o 这类主流 LLM 原生「说」Markdown，说明训练语料里大量是 Markdown；而且 Markdown 约定 token 效率高。这三点合起来，就是把文档转成 LLM 最容易理解的格式。",
+          "它最像的替代品是 textract，但差别在「保留结构」。很多转换工具把文档碾成一坨纯文本，MarkItDown 努力把标题层级、列表、表格、链接一起带进 Markdown——这直接影响 LLM 对文档的理解质量。",
+          "覆盖面是它的另一个卖点：PDF、PowerPoint、Word、Excel、图片（EXIF 元数据 + 图像描述）、音频（EXIF + 语音转录）、HTML、CSV/JSON/XML、ZIP（遍历内部文件）、YouTube 链接、EPub 等等。注意 README 明确标注：图像描述和语音转录依赖联网的 web 服务，不是纯本地能力。",
+          "截至 2026-12-11，仓库约 20.1 万星、1.5 万 fork、922 个开放 issue，2024-11-13 创建、最近推送 2026-12-03。主语言 Python，MIT 许可。贡献者里 afourney（147 次）、gagb（70 次）领先，是微软开源体系下的项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "microsoft/markitdown"],
+          ["形态", "文件转 Markdown 的 Python 库 + CLI + MCP 包"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "200,852 / 15,367"],
+          ["开放 issues", "922"],
+          ["创建 / 最近推送", "2024-11-13 / 2026-12-03"],
+          ["Python 版本", "3.10 – 3.14"],
+          ["定位", "把文件转成供 LLM / 文本分析消费的 Markdown，类似 textract 但保留文档结构"],
+          ["支持格式", "PDF/PPT/Word/Excel/图片/音频/HTML/CSV/JSON/XML/ZIP/YouTube/EPub 等"],
+          ["转换后端", "内置转换器 / Azure Document Intelligence / Azure Content Understanding"],
+          ["扩展机制", "第三方插件（默认关闭，#markitdown-plugin）"],
+          ["依赖管理", "可选依赖分组 [all]/[pptx]/[docx]/[xlsx]/[pdf]/[audio-transcription] 等"],
+          ["AI 增强", "图像描述用 llmclient+llmmodel；markitdown-ocr 用 LLM Vision 做 OCR"],
+          ["关联包", "markitdown-mcp、markitdown-ocr、markitdown-sample-plugin"],
+          ["CLA", "贡献需签微软 CLA，遵循 Microsoft Open Source Code of Conduct"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "微软开源项目，贡献者呈现明显的「少数核心 + 长尾」结构，afourney 与 gagb 两人贡献量远超其余，dependabot 在列说明依赖更新自动化程度高。",
+        "items": [
+          { "name": "afourney", "role": "147 次提交", "note": "最高产贡献者。", "url": "https://github.com/afourney" },
+          { "name": "gagb", "role": "70 次提交", "note": "核心贡献者。", "url": "https://github.com/gagb" },
+          { "name": "sugatoray", "role": "9 次提交", "note": "活跃贡献者。", "url": "https://github.com/sugatoray" },
+          { "name": "PetrAPConsulting", "role": "8 次提交", "note": "贡献者。", "url": "https://github.com/PetrAPConsulting" },
+          { "name": "Josh-XT", "role": "7 次提交", "note": "贡献者。", "url": "https://github.com/Josh-XT" },
+          { "name": "microsoftopensource", "role": "5 次提交", "note": "微软开源官方账号。", "url": "https://github.com/microsoftopensource" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "文档喂给 LLM", "desc": "把 PDF/Word/PPT/Excel 转成保留结构的 Markdown，作为 RAG 与文本分析的输入。" },
+          { "title": "批量转换", "desc": "CLI 一行命令 markitdown file.pdf -o out.md，ZIP 会遍历内部文件逐个转。" },
+          { "title": "图片与音频", "desc": "提取 EXIF 元数据，接 LLM 做图像描述、音频语音转录（需联网服务）。" },
+          { "title": "云端高精度", "desc": "接 Azure Content Understanding 做结构化字段提取，视频只有这条路。" },
+          { "title": "OCR 增强", "desc": "markitdown-ocr 插件用 LLM Vision 抽取图片内文字，不引入新的 ML 库。" },
+          { "title": "定制扩展", "desc": "第三方插件按需加载，新格式可独立发布安装，不必改主仓库。" },
+          { "title": "MCP 接入", "desc": "markitdown-mcp 包让它能被 Agent 作为工具调用。" },
+          { "title": "Python API", "desc": "MarkItDown().convert() 一行接入代码，支持 convertlocal 只处理本地文件。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "推荐用虚拟环境（uv 或 venv）装，避免依赖冲突。安装时用 uv pip install 而非裸 pip。三层后端按需选择，默认内置转换器足够覆盖常见格式。",
+        "items": [
+          {
+            "title": "建虚拟环境并安装",
+            "desc": "Python 3.10–3.14，推荐 uv。要全格式支持装 [all]，否则按需选分组。",
+            "code": "uv venv --python=3.12 .venv && source .venv/bin/activate\nuv pip install 'markitdown[all]'\n# 或只装 PDF/DOCX/PPTX\nuv pip install 'markitdown[pdf, docx, pptx]'"
+          },
+          {
+            "title": "命令行转换",
+            "desc": "重定向或 -o 输出都行。",
+            "code": "markitdown path-to-file.pdf > document.md\nmarkitdown path-to-file.pdf -o document.md"
+          },
+          {
+            "title": "Python API 与图像描述",
+            "desc": "传 llmclient / llmmodel 让图片走 LLM 描述；maxretries 控制重试。",
+            "code": "from markitdown import MarkItDown\nfrom openai import OpenAI\nmd = MarkItDown(llmclient=OpenAI(max_retries=5), llmmodel='gpt-4o')\nprint(md.convert('example.jpg').markdown)"
+          },
+          {
+            "title": "启用插件与 OCR",
+            "desc": "插件默认关闭，--use-plugins 开启；markitdown-ocr 抽图片文字。",
+            "code": "markitdown --list-plugins\nmarkitdown --use-plugins file.pdf\nuv pip install markitdown-ocr openai"
+          },
+          {
+            "title": "Azure Content Understanding（视频/字段）",
+            "desc": "视频唯一选项，结构化字段走 YAML front matter；每次 convert() 是计费 API 调用。",
+            "code": "export MARKITDOWN_CU_ENDPOINT='<endpoint>'\nmarkitdown report.pdf --use-cu\n# 零配置自动按文件类型选 analyzer"
+          },
+          {
+            "title": "Azure Document Intelligence",
+            "desc": "用 -d 开启，可指定 model、features、query fields；部分 feature 额外计费。",
+            "code": "export AZURE_API_KEY='<key>'\nmarkitdown doc.pdf -d -e '<endpoint>' --use-docintel \\\n  --docintel-features 'ocrHighResolution,styleFont'"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库本身体量克制，核心是 packages/ 下的 monorepo：主库、MCP 包、若干示例插件各占一包。它不是「大而全应用」，而是刻意保持库形态。",
+        "tree": [
+          "markitdown/",
+          "├── packages/",
+          "│   ├── markitdown/            主库：各格式转换器与核心 API",
+          "│   ├── markitdown-mcp/        MCP 服务封装",
+          "│   ├── markitdown-ocr/        LLM Vision OCR 插件",
+          "│   └── markitdown-sample-plugin/  插件开发示例",
+          "├── .devcontainer/           开发容器",
+          "├── .github/                 CI 与贡献流程",
+          "├── Dockerfile               容器构建",
+          "├── README.md / LICENSE / SECURITY.md / SUPPORT.md / CODE_OF_CONDUCT.md",
+          "├── .pre-commit-config.yaml  提交前检查",
+          "└── CONTRIBUTING.md          贡献范围说明（in/out of scope）"
+        ],
+        "modules": [
+          ["packages/markitdown/", "主库，含各格式转换器（PDF/DOCX/PPTX/XLSX/图片/音频/HTML 等）与 MarkItDown 核心类。"],
+          ["packages/markitdown-mcp/", "把转换能力包装成 MCP 工具，供 Agent 调用。"],
+          ["packages/markitdown-ocr/", "用 LLM Vision 从嵌入图片里 OCR 文字，复用 llmclient 模式。"],
+          ["packages/markitdown-sample-plugin/", "第三方插件开发模板，配合 #markitdown-plugin 标签。"],
+          ["CONTRIBUTING.md", "明确划出 in/out of scope——拒绝 Web 服务、前端、桌面/移动应用。"],
+          ["SECURITY.md", "安全须知：以进程权限做 I/O，不可信输入需先校验限制。"]
+        ],
+        "stack": ["Python 3.10–3.14", "Markdown", "Azure Document Intelligence", "Azure Content Understanding", "LLM Vision", "MCP", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头直接给结论：这是把各种文件转 Markdown 给 LLM 用的轻量工具，对标 textract 但保留结构。紧接着用一长串勾选项列出支持的格式，视觉上一眼看清覆盖面。",
+          "「Why Markdown?」是理解产品哲学的一段：从 LLM 原生说 Markdown、训练语料、token 效率三个角度解释为什么选 Markdown 而不是别的中间格式。这不是功能说明，是设计理由。",
+          "安装与用法部分非常工程化：反复提示用 uv pip install、用虚拟环境避免依赖冲突，把可选依赖拆成 [pptx]/[docx]/[xlsx]/[pdf]/[outlook]/[az-doc-intel]/[az-content-understanding]/[audio-transcription]/[youtube-transcription] 等分组，让使用者精确控制装什么。",
+          "篇幅最重的是三个后端：内置转换器、Azure Document Intelligence（-d）、Azure Content Understanding（--use-cu）。README 详细列出各自适用场景——CU 是视频唯一选择、能抽结构化字段为 YAML front matter、零配置自动按类型选 analyzer；DI 支持 model id、features（barcodes/formulas/keyValuePairs/languages/ocrHighResolution/styleFont）和 query fields。还特别提醒每次 CU 路由的 convert() 都是计费 API 调用，可用 cu_file_types 限制只对 PDF 走 CU。",
+          "Python API 段落讲清了 llmclient/llmmodel/llmprompt 做图像描述、maxretries 重试、convertlocal 只处理本地文件这些细节，安全章节进一步强调「不要把不可信输入直接喂给 MarkItDown」——因为转换以当前进程权限做 I/O。",
+          "贡献章节罕见地写明 in/out of scope：欢迎保真改进、bug/性能/安全修复、CLI、MCP、测试文档；明确拒绝 Web 服务、REST API、前端、桌面/移动应用，并建议这些做成依赖 markitdown 的独立项目。这种「画地为牢」让库保持纯粹。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把多格式文档统一成 LLM 友好的 Markdown，保留标题/列表/表格/链接结构",
+          "安装与各后端选择讲得很细，可选依赖分组清晰，工程门槛低",
+          "三层后端（内置 / Document Intelligence / Content Understanding）覆盖从免费本地到云端高精度",
+          "插件机制 + MCP 包，扩展性和 Agent 集成都留了口子",
+          "微软背书 + MIT + 20 万星，生态与可信度高",
+          "安全章节主动提示不可信输入风险，convertlocal 提供最小权限路径"
+        ],
+        "watch": [
+          "图像描述、语音转录依赖联网服务，非纯本地能力",
+          "Azure CU / DI 是计费 API，规模化转换有成本，且需管理密钥与 endpoint",
+          "输出定位是机器消费，不是高保真人类阅读文档，排版还原有限",
+          "922 个开放 issue，迭代快意味着稳定性需自行验证",
+          "贡献者高度集中在两人，bus factor 偏低",
+          "新格式官方新增保守，很多能力要靠第三方插件补齐"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/microsoft/markitdown"],
+          ["README", "https://github.com/microsoft/markitdown/blob/main/README.md"],
+          ["Azure Content Understanding 文档", "https://learn.microsoft.com/azure/ai-services/content-understanding/"],
+          ["插件示例", "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-sample-plugin"],
+          ["MCP 包", "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp"],
+          ["贡献指南", "https://github.com/microsoft/markitdown/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "andrewyng/openworker": {
+    "asOf": "2026-12-11",
+    "verdict": "一个本地优先、自带治理约束的「AI 同事桌面应用」——用你自己的模型和工具，让 agent 帮你调研、写作、审代码、跨工具干活，同时通过审批门禁、审计轨迹和沙箱把自主性死死框住。2.3 万星，MIT，Python。作者是吴恩达（Andrew Ng）——AI 领域最有影响力的学者与创业者之一。核心设计「Governed by design」：agent 不能给自己授权，任何 prompt 都绕不过门禁，危险不可逆操作永远只许人工做。同时提供 Rust 引擎的 harness SDK，让你把 agent 能力嵌进自己的桌面/Web 应用。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个在你机器上运行的 AI 同事（Desktop App）——从一句请求到一份准备好的简报、整理好的文件夹、审过的 PR；同时也是一个 harness SDK，让你用它的 agent 引擎构建自己的桌面/Web 应用。",
+          "README 把两条产品线分开讲：Desktop App 是给日常工作的 AI 同事，自带模型（云的或本地 Ollama）、自选集成权限、命令可在 NVIDIA OpenShell 沙箱里跑，目前 open beta 且自动更新；harness SDK 是给开发者的——用 TypeScript SDK（npm）或把 Rust 引擎嵌进应用，OpenWorker 负责 agent loop、工具调用、审批、流式输出和持久化会话，你专注产品体验，从一个 agent 起步，逐步加子 agent、团队、OpenShell 沙箱和可观测性。",
+          "最核心的设计是「Governed by design」（治理是架构，不是插件）。README 写得很硬：agent 不能给自己授予新权限，任何 prompt 都过不了门禁。四层机制：一是硬底线——一组危险、不可逆的操作永远只许人工做，连 full auto-approve 模式也压不低这条线，一律上报给你；二是挣来的自主性阶梯——操作默认需审批，一次性审批可升级为常驻规则、再升级为配置白名单，每步都显式、可见、可撤销；在 auto-approve 模式下由 reviewer model 放行常规操作、拿不准的升级给人，反复被拒会触发断路器暂停 reviewer、把控制权还给你——reviewer 的判断是判断而非保证，底线和审计才是兜底；三是能回答「谁做了这个、为什么」的审计轨迹——每次工具调用都连同审批来源（自动批准/用户批准/拒绝）和 reviewer 的推理一起记录并随对话持久化；四是给 agent 跑的东西用的沙箱。",
+          "沙箱细节值得记：会话的命令和文件工具可以跑在 NVIDIA OpenShell 沙箱里——每个 agent 一个 Linux 容器，只装本会话的文件夹，没有 key、没有别的文件，只有网络主机白名单；agent loop、模型 key、连接器都在墙外，所以即使 prompt injection 打进命令，也落在一个什么都没有的盒子里。macOS 用系统内置沙箱免安装，Windows 用一个看不到你 profile 的隐藏本地账户。无人值守运行时永不自我批准——请求停在 inbox 等人回答。",
+          "隐私是 local-first：agent loop、对话、连接器 token、模型 key 全在你机器的本地 secret store，唯一的云组件是一个为连接器做 OAuth 握手的小服务；不登录也能用（手动建 credential/API key）。模型随你带：OpenAI、Anthropic、Gemini、OpenRouter 或 Ollama/LM Studio/llama.cpp/vLLM 本地模型。",
+          "作者吴恩达（Andrew Ng）是斯坦福教授、Coursera 与 DeepLearning.AI 联合创始人、Google Brain 创始人之一，AI 教育与实践领域最具影响力的人物之一，主页 openworker.com。实际提交主力是 rohitprasad15（749 次）和 devikaverma（373 次）。项目最早在 aisuite 仓库内开发后独立成家。2.3 万星，MIT。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "andrewyng/openworker（MIT）"],
+          ["形态", "本地优先 AI 同事桌面应用 + agent harness SDK"],
+          ["主语言 / 协议", "Python（引擎）/ Rust（SDK 引擎）/ TypeScript SDK"],
+          ["Stars / Forks", "22,967 / 3,383"],
+          ["开放 issues", "493"],
+          ["创建 / 最近推送", "2026-07-20 / 2026-12-10"],
+          ["作者 / 主页", "andrewyng（吴恩达 Andrew Ng）/ openworker.com"],
+          ["核心设计", "Governed by design：硬底线 + 自主阶梯 + 审计轨迹 + 沙箱"],
+          ["沙箱", "NVIDIA OpenShell（Linux 容器）/ macOS 沙箱 / Windows 隐藏账户"],
+          ["模型", "OpenAI/Anthropic/Gemini/OpenRouter 或 Ollama/LM Studio/llama.cpp/vLLM"],
+          ["连接器", "25+，本地 secret store，不登录可用"],
+          ["技术底座", "引擎基于 aisuite（统一 chat-completions + agents 层）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "挂名作者是吴恩达（Andrew Ng）——AI 领域最具影响力的学者与创业者之一，这给项目带来强背书。日常提交主力是 rohitprasad15 和 devikaverma，其余为社区成员。",
+        "items": [
+          { "name": "andrewyng", "role": "挂名作者 / 发起人", "note": "吴恩达 Andrew Ng，斯坦福教授、Coursera 与 DeepLearning.AI 联合创始人、Google Brain 创始人之一。", "url": "https://github.com/andrewyng" },
+          { "name": "rohitprasad15", "role": "749 次提交", "note": "实际开发主力。", "url": "https://github.com/rohitprasad15" },
+          { "name": "devikaverma", "role": "373 次提交", "note": "核心贡献者。", "url": "https://github.com/devikaverma" },
+          { "name": "rkfshakti", "role": "14 次提交", "note": "", "url": "https://github.com/rkfshakti" },
+          { "name": "Ayushdevo", "role": "12 次提交", "note": "", "url": "https://github.com/Ayushdevo" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "日常 AI 同事", "desc": "从请求到简报、整理好的文件夹、审过的 PR；带工具与指令的专职同事先上安全类。" },
+          { "title": "审批门禁", "desc": "agent 不能自我授权，危险操作永远人工；一次性审批可升级为规则/白名单，全自动模式也有 reviewer + 断路器。" },
+          { "title": "全程审计", "desc": "每次工具调用连同审批来源和 reviewer 推理一起记录，随对话持久化，可答「谁做的、为什么」。" },
+          { "title": "沙箱隔离", "desc": "命令和文件工具跑在 OpenShell 容器/macOS 沙箱/Windows 隐藏账户里，模型 key 与连接器留在墙外。" },
+          { "title": "自带模型", "desc": "接各家云模型或本地 Ollama 等，可切换；local-first，密钥全在本地 secret store。" },
+          { "title": "harness SDK", "desc": "TypeScript SDK 或 Rust 引擎，把 agent loop/工具/审批/流式/持久会话嵌进你自己的应用。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "普通用户直接用 Desktop App（open beta，自动更新）；开发者可从源码跑本地 agent server + GUI，或直接用 harness SDK。",
+        "items": [
+          {
+            "title": "用 Desktop App", "desc": "打开应用→设置里加模型 key 或指向 Ollama→选工作文件夹→提一个真实请求，跟着工具活动和审批提示走。",
+            "code": "# 1. Settings → Models & Keys 连 provider 或本地模型\n# 2. 选一个含几个 txt/Markdown 笔记的文件夹\n# 3. 问：把会议笔记整理成一份 brief.md\n# 续问：把下一步写具体，标出没有 owner 的事项"
+          },
+          {
+            "title": "从源码跑（需 Python 3.10+/Node 20+/Rust）", "desc": "一次性建 venv→起本地 agent server→另开终端起 Vite GUI；或用 Tauri 跑完整桌面壳。",
+            "code": "git clone https://github.com/andrewyng/openworker && cd openworker\n# 一次性 bootstrap 建 .venv\n.venv/bin/python -m coworker.server.run --cwd /some/project --port 8765\ncd surfaces/gui && npm install && npm run dev\n# 完整桌面：npm run tauri dev"
+          },
+          {
+            "title": "直接用 API", "desc": "standalone server 会生成 per-launch token 文件，直接调 API 时用 X-OpenWorker-Token 头。",
+            "code": "# token 在 <state-dir>/sidecar-8765.token（user-only）\n# header: X-OpenWorker-Token: <token>"
+          },
+          {
+            "title": "用 harness SDK 开发", "desc": "TypeScript SDK 从 npm 装，或嵌 Rust 引擎；从一个 agent 起步逐步加子 agent 与沙箱。",
+            "code": "npm i @openworker/harness   # 以实际包名/文档为准\n# 详见 harness SDK README 与 docs-site"
+          },
+          {
+            "title": "跑测试", "desc": "服务端 pytest，GUI 单测 + e2e，桌面包用打包脚本。",
+            "code": ".venv/bin/pytest\ncd surfaces/gui && npm test && npm run e2e"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "桌面应用（Python 引擎 + Tauri/Vite GUI）与 harness SDK（Rust 引擎）双轨；治理、沙箱、连接器是独立模块，便于理解其「治理即架构」。",
+        "tree": [
+          "openworker/",
+          "├── coworker/          Python agent 引擎（本地 agent server，基于 aisuite）",
+          "├── harness/           harness SDK 的 Rust 引擎",
+          "├── surfaces/gui/      Tauri 桌面壳 + Vite GUI（npm test/e2e）",
+          "├── stt/               语音转文字相关",
+          "├── skills/            agent skills",
+          "├── connectors 相关    25+ 连接器与 OAuth 代理",
+          "├── deploy/ / packaging/  部署与打包（builddmg.sh / buildwindows.ps1）",
+          "├── docs/ / docs-site/  文档与文档站",
+          "├── ui-mocks/ / tests/  UI 原型与测试",
+          "├── scripts/           辅助脚本",
+          "└── README.md / LICENSE（MIT）/ CONTRIBUTING.md / SECURITY.md"
+        ],
+        "modules": [
+          ["coworker/", "桌面应用的 Python agent 引擎：tools、connectors、审批与审计，构建在 aisuite 之上。"],
+          ["harness/", "给第三方应用用的 Rust 引擎：agent loop、工具调用、审批、流式、持久会话。"],
+          ["surfaces/gui/", "Tauri 桌面壳与 Vite Web GUI，两种运行形态共享同一 server。"],
+          ["治理相关", "硬底线、自主阶梯、审计轨迹、审批来源记录——README 强调这是架构层而非插件。"],
+          ["沙箱相关", "OpenShell/macOS/Windows 三套沙箱实现，docs/openshell.md 等有专文。"]
+        ],
+        "stack": ["Python（aisuite）", "Rust", "TypeScript", "MIT", "Tauri + Vite", "NVIDIA OpenShell", "Local-first"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头分叉：要么用 Desktop App 干活，要么用 harness SDK 造自己的 agentic 应用。它明确「自带云或本地模型、给 agent 设权限、决定哪些动作要批准」这三个主张，一下子把定位讲清楚。",
+          "Desktop App 段强调它本地运行、带 key 或 Ollama、自选集成、命令可在 OpenShell 沙箱跑，open beta 且自动更新。harness SDK 段说明分工——你做产品体验，OpenWorker 管 agent loop/工具/审批/流式/持久会话，从单 agent 长到子 agent、团队、沙箱、可观测性。",
+          "Try your first task 用「一文件夹会议笔记→出 brief」的具体例子带你走一遍，续问「把下一步写具体、标出没 owner 的」，是很务实的入门设计。Governed by design 是全文核心，把四层治理（硬底线、自主阶梯、审计轨迹、沙箱）逐层展开，并用一句「治理是架构，不是插件——agent 不能给自己授权，prompt 绕不过门禁」定调；沙箱段把 OpenShell 的隔离模型（一 agent 一容器、只装会话文件夹、无 key 无别的文件、网络白名单、key 与连接器在墙外）和 macOS/Windows 的等价实现讲得很具体，还点出无人值守永不自批。",
+          "Bring your own model、Desktop App privacy（local-first、唯一云组件是 OAuth broker、不登录可用）、Development setup（Python 引擎 + Rust SDK 双引擎、源码三步跑起来、token 文件与头、Tauri/打包/测试命令）、Built on aisuite（致谢并说明独立来历）依次展开。Contributing 段很坦诚：欢迎 issue/PR、要附前后截图、但明确说「我们按内部清单开发，可能不采纳已在开发或偏离愿景的功能 PR」——这种直白的边界声明反而让人信任。整份 README 是「产品双线 + 治理深度 + 上手路径」的高质量文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "治理是架构层的硬约束：agent 不能自我授权、危险操作永远人工、全自动也有 reviewer + 断路器",
+          "沙箱隔离设计扎实（OpenShell 容器/macOS/Windows），prompt injection 落点无敏感数据",
+          "全程审计轨迹 + 审批来源记录，可追溯「谁做了、为什么」",
+          "local-first：对话、token、key 全在本地，不登录可用，模型随你带",
+          "吴恩达背书 + Desktop App 与 harness SDK 双线，既能直接用也能二次开发"
+        ],
+        "watch": [
+          "Desktop App 仍是 open beta，粗糙边缘在打磨中",
+          "治理层级多（硬底线/阶梯/审计/沙箱/三种 OS 实现），理解与配置有成本",
+          "SDK 与 App 双引擎（Python + Rust），二次开发要跨语言-context",
+          "贡献政策明确可能拒绝偏离愿景的 PR，社区自定义空间有限",
+          "issues 493 偏高，新项目（2026-07 创建）仍在快速迭代"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/andrewyng/openworker"],
+          ["主页", "http://openworker.com"],
+          ["README", "https://github.com/andrewyng/openworker/blob/main/README.md"],
+          ["文档站", "https://github.com/andrewyng/openworker/tree/main/docs-site"],
+          ["治理与沙箱文档", "https://github.com/andrewyng/openworker/tree/main/docs"],
+          ["安全策略", "https://github.com/andrewyng/openworker/blob/main/SECURITY.md"],
+          ["贡献者", "https://github.com/andrewyng/openworker/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

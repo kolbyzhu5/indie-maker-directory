@@ -1,0 +1,151 @@
+{
+  "openai/skills": {
+    "asOf": "2026-12-11",
+    "verdict": "OpenAI 官方的 Codex skills 目录（Skills Catalog for Codex）。Agent Skills 是「指令 + 脚本 + 资源」的文件夹，AI agent 能发现并用来完成特定任务——写一次、到处用。这个仓库负责收录、分发给 Codex：.system 里的技能随最新版 Codex 自动安装，curated 技能按名字装，experimental 技能要指定文件夹，装完重启 Codex 才生效。29,442 星、Python、no-license（单个技能的许可证在自己目录的 LICENSE.txt）。README 同样极简，是「Catalog + 安装说明」，具体技能要进 skills/ 目录看。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 Codex 用的技能目录。README 先定义 Agent Skills——「folders of instructions, scripts, and resources that AI agents can discover and use to perform specific tasks」，口号是 Write once, use everywhere。Codex 用它把能力打包成团队和个人可重复完成特定任务的单元，这个仓库就是给 Codex 收录和分发技能的 catalog。",
+          "安装机制是全篇重点，分三种情形：skills/.system 里的技能在最新版 Codex 中自动安装；curated（精选）技能用 Codex 内置的 $skill-installer 按名字装，默认来源是 skills/.curated；experimental（实验）技能要显式指定技能文件夹——比如从 .experimental 装 create-plan，或给一个 GitHub 上的具体目录 URL。装完必须重启 Codex 才会识别新技能。",
+          "许可证设计值得注意：仓库本身标注 no-license，但 README 明确说单个技能的许可证放在它自己目录的 LICENSE.txt 里。也就是说许可证是「按技能逐个授予」的，用某个技能要进它目录看自己的 LICENSE.txt，不能拿仓库级许可证一概而论。",
+          "README 给了三条延伸阅读：Using skills in Codex、Create custom skills in Codex、Agent Skills open standard——把「用、造、标准」三件事分开指路，但正文不展开，是典型的目录型文档。",
+          "截至 2026-12-11，约 29,442 星、2,096 fork、306 个开放 issue，2025-11-25 创建、最近推送 2026-10-28。主语言 Python，仓库标注 no-license，贡献者多为 OpenAI 员工账号（dkundel-openai、gverma-openai 等）。目录极简：.gitignore、README.md、contributing.md、skills/。注意：README 没列具体技能清单，要看有哪些技能得进 skills/ 目录。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "openai/skills"],
+          ["形态", "Codex 技能目录（Skills Catalog）"],
+          ["主语言 / 许可证", "Python / no-license（单技能许可证见各自 LICENSE.txt）"],
+          ["Stars / Forks", "29,442 / 2,096"],
+          ["开放 issues", "306"],
+          ["创建 / 最近推送", "2025-11-25 / 2026-10-28"],
+          ["定位", "Skills Catalog for Codex——收录、分发 Codex 用的技能"],
+          ["Agent Skills 定义", "指令 + 脚本 + 资源的文件夹，agent 可发现并使用"],
+          ["自动安装", "skills/.system 下的技能随最新版 Codex 自动安装"],
+          ["精选技能", "$skill-installer 按名字装，默认来源 skills/.curated"],
+          ["实验技能", "需显式指定技能文件夹或 GitHub 目录 URL"],
+          ["生效条件", "安装后重启 Codex"],
+          ["许可证粒度", "逐技能授予，LICENSE.txt 在各自目录"],
+          ["维护方", "OpenAI（贡献者多为员工账号）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "贡献者多为 OpenAI 员工账号（带 -openai / -oai 后缀），数据依据仓库缓存。",
+        "items": [
+          { "name": "dkundel-openai", "role": "17 次提交 / 并列最高", "note": "OpenAI 侧主要贡献者。", "url": "https://github.com/dkundel-openai" },
+          { "name": "gverma-openai", "role": "17 次提交 / 并列最高", "note": "贡献者。", "url": "https://github.com/gverma-openai" },
+          { "name": "vb-openai", "role": "15 次提交", "note": "贡献者。", "url": "https://github.com/vb-openai" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "系统技能自动装", "desc": "skills/.system 下的技能随最新版 Codex 自动就位，零配置。" },
+          { "title": "精选技能按名装", "desc": "$skill-installer 按名字装 curated 技能，默认从 skills/.curated 取。" },
+          { "title": "实验技能指定装", "desc": "experimental 技能要显式给出文件夹或 GitHub 目录 URL。" },
+          { "title": "写一次到处用", "desc": "Agent Skills 是开放标准，同一技能包可在多个支持 agent 间复用。" },
+          { "title": "重启即生效", "desc": "装完重启 Codex 即可识别新技能，流程简单。" },
+          { "title": "逐技能许可证", "desc": "许可证按技能授予，LICENSE.txt 放在各自目录，边界清晰。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么装技能",
+        "intro": "README 给的是安装机制而非具体技能清单；下面是原文描述的三类安装路径。",
+        "items": [
+          {
+            "title": "系统技能：无需操作",
+            "desc": "skills/.system 下的技能随最新版 Codex 自动安装。",
+            "code": "# skills/.system 下的技能随最新版 Codex 自动安装\n# 保持 Codex 为最新版本即可"
+          },
+          {
+            "title": "装精选技能",
+            "desc": "用 Codex 内置的 $skill-installer 按名字装，默认来源是 skills/.curated。",
+            "code": "# 在 Codex 里调用 $skill-installer，按名字安装 curated 技能\n# 默认来源：skills/.curated"
+          },
+          {
+            "title": "装实验技能",
+            "desc": "experimental 技能必须显式指定技能文件夹，可以是本地目录或 GitHub URL。",
+            "code": "$skill-installer install the create-plan skill from the .experimental folder\n$skill-installer install https://github.com/openai/skills/tree/main/skills/.experimental/create-plan"
+          },
+          {
+            "title": "重启生效",
+            "desc": "安装完必须重启 Codex，新技能才会被识别。",
+            "code": "# 安装后重启 Codex 以加载新技能"
+          },
+          {
+            "title": "确认许可证",
+            "desc": "仓库是 no-license；每个技能的许可证在它自己目录的 LICENSE.txt。",
+            "code": "skills/<某技能>/LICENSE.txt   # 用之前先看这里"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：仓库极简，技能实体集中在 skills/，安装与贡献说明在根目录。",
+        "tree": [
+          "openai-skills/",
+          "├── skills/             技能实体（含 .system / .curated / .experimental）",
+          "├── contributing.md     贡献说明",
+          "└── README.md .gitignore"
+        ],
+        "modules": [
+          ["skills/.system/", "随最新版 Codex 自动安装的系统技能。"],
+          ["skills/.curated/", "精选技能默认来源，$skill-installer 按名字装。"],
+          ["skills/.experimental/", "实验技能，需显式指定文件夹或 URL。"],
+          ["skills/<技能>/LICENSE.txt", "单个技能的许可证文件（仓库级为 no-license）。"]
+        ],
+        "stack": ["Python", "Agent Skills 开放标准", "Codex", "$skill-installer", "LICENSE.txt"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 结构极清晰：先定义 Agent Skills 是什么（可发现、可复用的指令/脚本/资源文件夹，Write once, use everywhere），再说明 Codex 为什么用它（把能力打包成可重复使用的单元），最后点出这个仓库的角色——给 Codex 收录和分发技能的 catalog。三段把「是什么、为什么、这仓库干嘛」讲完。",
+          "Learn more 只给三条链接：Using skills in Codex、Create custom skills in Codex、Agent Skills open standard。用、造、标准三条路分开指，正文不展开——把深度内容交给官方文档，符合目录型仓库的定位。",
+          "Installing a skill 段是干货核心：.system 自动装、curated 按名字装（默认 skills/.curated）、experimental 指定文件夹（给了 create-plan 的本地和 GitHub URL 两种写法）、装完重启。命令示例简短但覆盖了最容易卡住的两类情形。",
+          "License 段只有两句话，但很关键：仓库标注 no-license，单个技能的许可证在它自己目录的 LICENSE.txt。把「按技能逐授许可证」这个容易踩坑的点讲在明处。",
+          "来源边界：README 没有列出具体技能清单，也没给贡献流程正文（只在根目录留了 contributing.md）。要确认有哪些技能、各自干什么，得进 skills/ 目录逐个看。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "官方 catalog，技能随 Codex 自动/按需安装，机制简单清晰",
+          "遵循 Agent Skills 开放标准，技能包可跨 agent 复用",
+          "精选按名装、实验指定装，两条路径覆盖不同成熟度技能",
+          "逐技能许可证（LICENSE.txt 在各自目录），授权边界明确",
+          "README 短而完整，安装三种情形一次讲清"
+        ],
+        "watch": [
+          "README 极简，不列具体技能清单，需进 skills/ 目录自己找",
+          "仓库标注 no-license，使用前必须看目标技能的 LICENSE.txt",
+          "306 个开放 issue，目录仍在扩张期",
+          "最近推送 2026-10-28，比 openai/plugins 略早，注意技能时效性",
+          "安装依赖 Codex 内置 $skill-installer 与重启，其他 agent 用法不同",
+          "贡献者多为 OpenAI 员工，外部贡献路径要看 contributing.md"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/openai/skills"],
+          ["README", "https://github.com/openai/skills/blob/main/README.md"],
+          ["贡献说明", "https://github.com/openai/skills/blob/main/contributing.md"],
+          ["技能目录", "https://github.com/openai/skills/tree/main/skills"]
+        ]
+      }
+    ]
+  }
+}

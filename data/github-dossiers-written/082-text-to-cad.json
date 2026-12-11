@@ -1,0 +1,176 @@
+{
+  "earthtojake/text-to-cad": {
+    "asOf": "2026-12-11",
+    "verdict": "text-to-cad 把「用自然语言描述一个零件」变成真正可制造的 CAD 工作流：agent 写出 build123d + OpenCASCADE 的 Python 脚本，生成 STEP/STL/3MF/GLB，还能做制造可行性检查、CalculiX 应力分析、工程图、Blender 渲染、KiCad 电路板、激光切割 DXF 和机器人 URDF/MJCF。28,469 星、MIT、Python。它不是玩具级文本生成模型，而是把 agent 接到 CAD 内核、几何检查、制造服务和 20 多个 coding agent 的插件系统。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 AI agent 装一套本地 CAD 工作流，让它把文字需求写成可构建、可检查、可导出的 3D 模型代码。README 的 Quickstart 很直接：装完后让 agent 要一个 part 或 assembly，它会把模型写成 Python 脚本，运行脚本构建模型，并在 viewer 里展示。",
+          "它不是简单输出 STL 的 prompt 集合。README 说得很清楚：插件给 agent 本地工作流，用 build123d 和 OpenCASCADE 写模型，导出 STEP、STL、3MF、GLB，也导出 DXF profiles 和 flat patterns 供激光/水刀切割，支持机构 joints 和动画，并在 viewer 中实时显示。",
+          "覆盖能力分几大块。Parts and assemblies：实体和装配体建模。Implicit models：用 signed-distance field 定义形状，只在需要时生成，viewer 里每个参数都有滑块，最终网格化成经过检查的 STL/3MF/GLB。Circuit boards：KiCad schematic 和 board，放置布线、ERC/DRC 检查、下单前审查、导出制造文件。Manufacturing checks：判断零件能否机加工、切割折弯、注塑或 3D 打印，按工艺规则检查并指出该改哪里。Stress checks：用 CalculiX 求解零件或粘接装配体的载荷、峰值应力、安全因子和位移，并画回模型。Engineering drawings：从几何自动投影出带尺寸、隐藏线、中心线、孔标注和标题栏的 PDF 工程图。Renders：用 Blender 做照片级静帧、转盘和影片，GPU 渲染，最终渲染前先出草稿。Fabrication services：按 SendCutSend 指南检查 DXF/STEP，再用 OrcaSlicer 切片并送 Bambu Connect/Studio。Robotics：输出 URDF、SRDF、MJCF 供 ROS、MoveIt、MuJoCo 仿真和运动规划。",
+          "安装方式很面向 agent 生态：curl install.sh 或 PowerShell install.ps1，会自动安装 uv（如果缺失）、cad 命令、在机器上发现的各 agent app 插件，并打开自动更新。README 列出支持 Claude Code、Codex、Cursor、Gemini CLI、Grok Build、Antigravity、Devin CLI、Factory Droid、GitHub Copilot CLI、Kimi Code、Muse、Pi、Qwen Code、Amp、Cline、Goose、Hermes Agent、Kilo Code、Kiro CLI、OpenClaw、OpenCode、Roo Code、Trae、Windsurf 等。",
+          "仓库里有 .claude-plugin、.codex-plugin、.cursor-plugin、.antigravity-plugin、.devin-plugin、.grok-plugin、.kimi-plugin、.muse-plugin，说明它不是只对某一个 agent 写技能，而是维护一整套多宿主插件清单。codex.mcp.json 与 gemini-extension.json 进一步说明它同时覆盖 MCP 与扩展机制。",
+          "社区生态里，@amywork777 做了 Studio：一个基于 text-to-cad 的开源桌面 CAD app，让模型、图纸、应力检查和版本与聊天并列，还能手动编辑模型。底层依赖 build123d（Python CAD 建模库）和 OpenCASCADE（几何内核），KiCad 部分用非官方的 kicode/kicad-cli/KiPy。",
+          "截至 2026-12-11，仓库 28,469 stars、2,719 forks、42 issues，创建于 2026-04-22，最近推送 2026-12-11。贡献者 earthtojake 1,240 次绝对主导，github-actions bot 102 次、claude 89 次、warun7 44 次。它默认发送匿名使用统计和 crash report，随机 ID，不含文件、路径或 prompt；README 指向隐私政策和条款，隐私敏感用户要关掉。",
+          "判断：这是 agent skills 在专业工程领域少见的「硬核落地」案例。难点不是让模型画个立方体，而是让生成物进入可制造、可验证、可交付的工程链路。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "earthtojake/text-to-cad（MIT）"],
+          ["形态", "面向 AI agent 的本地 CAD 建模与制造工作流插件"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "28,469 / 2,719"],
+          ["开放 issues", "42"],
+          ["创建 / 最近推送", "2026-04-22 / 2026-12-11"],
+          ["主页", "https://www.texttocad.dev"],
+          ["建模方式", "agent 写 Python 脚本；build123d + OpenCASCADE 构建实体与装配"],
+          ["导出格式", "STEP、STL、3MF、GLB、DXF profiles、flat patterns、PDF 工程图"],
+          ["高级能力", "implicit SDF 模型、ERC/DRC、CalculiX 应力分析、Blender 渲染、机器人 URDF/SRDF/MJCF"],
+          ["制造接入", "SendCutSend 规则检查、OrcaSlicer 切片、Bambu Connect/Studio"],
+          ["支持 agent", "Claude Code、Codex、Cursor、Gemini CLI、Cline、OpenCode、Windsurf 等 20+"],
+          ["安装", "macOS/Linux curl install.sh；Windows PowerShell install.ps1；支持手工逐 app 安装"],
+          ["遥测", "默认发送匿名使用统计与崩溃报告；不含文件、路径或 prompt"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "作者 earthtojake 绝对主导，机器人和 claude 账号承担大量自动维护。README 鼓励用户反馈「skills 哪里错了」，这说明作者把技能质量视为持续优化对象，而非一次性提示词。",
+        "items": [
+          { "name": "earthtojake", "role": "作者 / 主要维护者 / 1,240 次提交", "note": "项目核心作者，维护技能、模型、插件与 CAD 工作流。", "url": "https://github.com/earthtojake" },
+          { "name": "github-actions[bot]", "role": "102 次提交", "note": "CI 自动提交。", "url": "https://github.com/features/actions" },
+          { "name": "claude", "role": "89 次提交", "note": "AI 账号，说明项目自身大量用 agent 维护技能与代码。", "url": "https://github.com/claude" },
+          { "name": "warun7", "role": "44 次提交", "note": "主要外部贡献者。", "url": "https://github.com/warun7" },
+          { "name": "dependabot[bot]", "role": "15 次提交", "note": "依赖更新机器人。", "url": "https://github.com/dependabot" },
+          { "name": "amywork777", "role": "11 次提交 / Studio 作者", "note": "社区桌面 CAD app Studio 的作者。", "url": "https://github.com/amywork777" },
+          { "name": "NgoQuocViet2001", "role": "7 次提交", "note": "社区贡献者。", "url": "https://github.com/NgoQuocViet2001" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "文本生成零件", "desc": "描述一个机械零件，让 agent 写 build123d 脚本并导出 STEP/STL/3MF/GLB。" },
+          { "title": "装配体与机构", "desc": "生成多零件装配、joints 和动画，适合机器人与机械结构设计。" },
+          { "title": "隐式建模", "desc": "用 SDF 定义形状，调参数滑块实时预览，最终导出并检查网格。" },
+          { "title": "KiCad 电路板", "desc": "生成原理图和 PCB，放置布线，跑 ERC/DRC，审查后导出制造文件。" },
+          { "title": "制造可行性检查", "desc": "按机加工、折弯、注塑、3D 打印规则检查几何并给出修改建议。" },
+          { "title": "应力仿真", "desc": "用 CalculiX 计算峰值应力、安全因子、位移并可视化在模型上。" },
+          { "title": "工程图", "desc": "从几何投影出带尺寸、隐藏线、孔标注和标题栏的 PDF 图纸。" },
+          { "title": "机器人仿真描述", "desc": "生成 ROS URDF、MoveIt SRDF、MuJoCo MJCF，用于仿真与运动规划。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "一键安装会同时装 CLI 和各类 agent 插件；之后直接用自然语言提零件或装配需求。专业场景要会用 cad doctor 和模型脚本排错。",
+        "items": [
+          {
+            "title": "一键安装", "desc": "脚本会安装 uv、cad 命令、检测到的 agent 插件，并启用自动更新。",
+            "code": "# macOS / Linux\ncurl -fsSL https://texttocad.dev/install.sh | sh\n\n# Windows PowerShell\nirm https://www.texttocad.dev/install.ps1 | iex"
+          },
+          {
+            "title": "向 agent 要零件", "desc": "直接描述零件或装配体；agent 写模型脚本、运行并在 viewer 展示。",
+            "code": "Design a 40mm drawer pull with two M4 mounting holes\nBuild an assembly with a hinge and animated lid"
+          },
+          {
+            "title": "导出制造文件", "desc": "要求导出 STEP、STL、3MF、GLB 或 DXF flat pattern。",
+            "code": "# 常见输出格式\nSTEP / STL / 3MF / GLB / DXF profiles"
+          },
+          {
+            "title": "做制造与应力检查", "desc": "要求检查机加工/打印可行性，或指定载荷做 CalculiX 分析。",
+            "code": "Check this part for 3D printing and tell me what to change\nRun a stress check with a 100 N load and show safety factor"
+          },
+          {
+            "title": "生成图纸和渲染", "desc": "从几何生成 PDF 工程图，或用 Blender 生成静帧/转盘/影片。",
+            "code": "Create a dimensioned engineering drawing PDF\nRender a turntable video with a quick draft first"
+          },
+          {
+            "title": "排错与贡献", "desc": "bug 报告附模型脚本和 cad doctor 输出最快；新技能放 skills/，示例模型放 models/。",
+            "code": "cad doctor\n# 新仓库能力：skills/\n# 示例模型：models/"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库把 Python CLI、agent skills、示例模型、多宿主插件清单和文档分开管理。大量点开头的插件目录是它支持多 agent 宿主的关键。",
+        "tree": [
+          "text-to-cad/",
+          "├── apps/                       CLI、viewer、Studio 相关应用",
+          "├── packages/                   共享 Python/TS 包与内部库",
+          "├── skills/                     agent skills：CAD 工作流、制造服务、打印机、检查流程",
+          "├── models/                     示例模型脚本",
+          "├── scripts/                    安装、校验、维护脚本",
+          "├── tests/                      测试",
+          "├── docs/                      安装、技能、隐私、贡献等文档",
+          "├── .claude-plugin/ .codex-plugin/ .cursor-plugin/   各 coding agent 插件清单",
+          "├── .antigravity-plugin/ .devin-plugin/ .grok-plugin/ .kimi-plugin/ .muse-plugin/",
+          "├── codex.mcp.json / gemini-extension.json             MCP 与 Gemini 扩展配置",
+          "├── pyproject.toml / uv.lock / package.json           Python 与 Node 依赖",
+          "├── VERSION / AGENTS.md / CONTRIBUTING.md / SECURITY.md",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["skills/", "核心产品资产：教 agent 如何做零件、装配、隐式模型、检查、图纸、渲染和制造服务。"],
+          ["models/", "示例模型脚本，展示 build123d/OpenCASCADE 的真实写法，也供回归测试与学习。"],
+          ["apps/", "CLI 与 viewer 层，负责运行脚本、展示模型、连接桌面 app。"],
+          ["packages/", "跨应用与技能共享的库，减少每个 agent 宿主重复实现。"],
+          ["各 .xxx-plugin/ 目录", "针对不同 agent 宿主的插件 manifest 与安装入口。"],
+          ["codex.mcp.json / gemini-extension.json", "把能力暴露为 MCP server 或 Gemini 扩展。"],
+          ["docs/install.md", "手工逐 app 安装、更新、卸载说明；一键脚本覆盖不到时用它。"],
+          ["CONTRIBUTING.md / SECURITY.md", "本地 setup、agent 在仓库内工作规则，以及安全问题私密报告流程。"]
+        ],
+        "stack": ["Python", "build123d", "OpenCASCADE", "STEP/STL/3MF/GLB/DXF", "CalculiX", "Blender", "KiCad/kicad-cli/KiPy", "MCP", "Multi-agent plugins", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 非常工程化。Quickstart 直接给 macOS/Linux 与 Windows 两条安装命令，并解释脚本会做什么：装 uv、装 cad、识别机器上已有的 agent app 并装插件、打开自动更新。这段减少了用户对一键脚本的疑虑。",
+          "接着它列出支持的所有 agent 名字，长度惊人。这不是炫耀，而是在告诉用户：你用哪个 coding agent，大概率都能用。README 还指向 docs/install.md，说明手工安装、更新和移除方式。",
+          "Features 是全文最重的一段，几乎是一份能力规格书。每个功能都写成可验证的流程：不是「支持 3D 打印」，而是「检查能否机加工、切割折弯、 molded 或 3D printed，按规则衡量，不能时告诉哪里改」；不是「支持仿真」，而是「用 CalculiX 求 peak stress、safety factor、位移，并画在模型上」。这种写法建立了专业可信度。",
+          "Community 段列出 Studio、build123d、OpenCASCADE、kicode 四个生态项目，并明确 kicode 非 KiCad 官方支持。这个披露很重要，避免用户误以为 KiCad 集成是官方能力。",
+          "Contributing 段给出非常实用的 bug 报告要求：附模型脚本和 cad doctor 输出最快；安全问题按 SECURITY.md 私密报告；技能、模型、修复各放哪里。最后一段说明默认遥测内容与关闭方式，并指向隐私政策和服务条款。整份 README 的定位是「专业工具的工程文档」，不是营销落地页。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把自然语言需求落到可执行 CAD 脚本和真实几何内核，而不是只生成描述",
+          "输出格式覆盖 STEP/STL/3MF/GLB/DXF，贴近真实制造链路",
+          "制造可行性、应力、工程图、渲染、KiCad、机器人描述能力非常完整",
+          "支持 20 多个 agent 宿主，一键安装自动识别并配置插件",
+          "MIT 开源，文档明确技能、模型、示例和贡献路径",
+          "README 对第三方生态、遥测、隐私和安全报告边界披露清楚"
+        ],
+        "watch": [
+          "专业 CAD/制造能力意味着学习曲线，不是普通用户一句话就能得到可用零件",
+          "生成脚本和检查结果仍需工程审阅，尤其涉及承载、制造和安全场景",
+          "默认遥测虽匿名，但隐私敏感用户要主动关闭",
+          "KiCad 相关 kicode 是非官方项目，兼容与支持边界有限",
+          "一键安装会改本机多个 agent 配置，企业环境要先评估变更范围",
+          "28,469 星但仅 42 issues，真实使用问题可能更多集中在 Discord 而非公开 issue"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/earthtojake/text-to-cad"],
+          ["README", "https://github.com/earthtojake/text-to-cad/blob/main/README.md"],
+          ["项目主页", "https://www.texttocad.dev"],
+          ["安装文档", "https://github.com/earthtojake/text-to-cad/blob/main/docs/install.md"],
+          ["贡献指南", "https://github.com/earthtojake/text-to-cad/blob/main/CONTRIBUTING.md"],
+          ["build123d", "https://github.com/gumyr/build123d"]
+        ]
+      }
+    ]
+  }
+}

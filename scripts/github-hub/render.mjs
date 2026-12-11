@@ -30,6 +30,18 @@ async function main() {
   let dossiers = {};
   try { dossiers = JSON.parse(await readFile(path.join(SITE, "data/github-dossiers.json"), "utf8")); }
   catch (e) { console.log(`  ⚠ 读不到 data/github-dossiers.json，详情页跳过深度档案：${e.message}`); }
+  // 精写档案覆盖层：人工逐个撰写的深度档案，优先级高于自动生成的版本。
+  // 目录里每个 .json 是一个仓库的档案（文件名 = repoSlug.json），逐个覆盖进去。
+  try {
+    const { readdir } = await import("node:fs/promises");
+    const dir = path.join(SITE, "data/github-dossiers-written");
+    for (const f of (await readdir(dir)).filter((x) => x.endsWith(".json"))) {
+      try {
+        const d = JSON.parse(await readFile(path.join(dir, f), "utf8"));
+        for (const [repo, entry] of Object.entries(d)) dossiers[repo] = entry;
+      } catch (e) { console.log(`  ⚠ 精写档案 ${f} 解析失败：${e.message}`); }
+    }
+  } catch {}
   const weeks = data.weeks || [];
   if (!weeks.length) throw new Error("没有周报数据，请先跑 normalize.mjs --history");
   const latest = weeks[0];

@@ -1,0 +1,178 @@
+{
+  "facebookincubator/muse-gadget-sdk": {
+    "asOf": "2026-12-11",
+    "verdict": "Muse Gadget SDK 是 Meta 开源的一组「自己做 Muse 硬件」的 SDK 和固件：用 ESP32 或 Raspberry Pi/Zephyr 设备，把 Muse 接到屏幕、按钮、传感器、执行器上。它不是普通软件库，而是跨 ESP32、Zephyr、Android、iOS、Linux、Web Flasher 的硬件工具链。3,135 星、Apache-2.0、C，README 语气很 hacker：可能变砖、失去保修、断电甚至破产，风险自负。真正有价值的是 xplat 共享 C 内核、BLE/device/error-report 协议、Web Flasher 和给 coding agent 的 AGENTS.md。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 Muse 做自有硬件的开源 SDK 和固件。README 定义：Muse gadgets are open source devices you build yourself。你可以用现成 ESP32 板，或者配一台 Raspberry Pi，接入 Muse 的 device SDK，然后把 Muse 连到 displays、buttons、sensors、actuators 或工作台上的任何东西。",
+          "它的语气很特别：We open sourced the SDKs and firmware here. It's built by hackers, for hackers, just for fun. Side effects of tinkering may include bricked boards, voided warranties, brownouts, or bankruptcies. Proceed at your own risk! 这不是企业软件 README，而是明确提醒硬件实验风险的玩家工具。",
+          "配对前要先获取 SDK token 并阅读 Gadget SDK Terms。每个 gadget 都需要 token 才能配对。这个设计说明虽然 SDK 开源，但设备接入 Muse 生态仍受服务条款与 token 治理约束。",
+          "安装方式之一是用 Muse Gadget Web Flasher，在桌面 Chrome 或 Edge 中给受支持的 ESP32 固件烧录，不需要搭 ESP-IDF。ESP32 和 Linux gadgets 通过 Muse app 配对：iOS/Android → Settings → Devices，先在 Developer mode 下打开 Allow community devices，再找前缀为 MuseGadget 的设备。Zephyr gadget，以及打开 musegadgets BLE audio 的 ESP32 板，则通过 protocols/ 里的 BLE 协议与 Muse app 通信。",
+          "xplat/ 是关键目录，保存一份共享 C 代码：codecs 和 device session library 供 ESP32 与 Zephyr SDK 构建；Link setup 与 RNG 库给没有自己的实现的 gadget SDK 使用。这个设计避免了各平台固件各写一套协议栈。",
+          "每个 SDK 目录都有 README.md 和 AGENTS.md。前者给人类起步，后者给 Muse Code 这类 coding agent 提供仓库内工作规则。protocols/DEVICE.md 描述 gadget 如何向 Muse 声明自己，protocols/ERRORREPORT.md 描述崩溃后如何上报。README 还提到 battery-input power profiling 的 porting recipe：opt-in diagnostic core 与板无关，板提供 hooks 和 state matrices，powersweep.py 驱动无需 USB 的 sweep；isolated diagnostic 不配对、不需要 SDK token，但 fixture 安全和明确硬件授权仍然是前提。",
+          "截至 2026-12-11，仓库 3,135 stars、755 forks、109 issues，创建于 2026-10-02，最近推送 2026-12-11。贡献者 anantn 97、jerpay-meta 52、shaeberling 31、zakcohen-work 20、gpulkitg 19。项目年轻但迭代很密，硬件生态天然比软件项目更复杂。",
+          "许可证要特别小心。主体 Apache-2.0，但构建时拉的 ESP-IDF components、simulator 的 LVGL/SDL 各按上游许可；Jollybot avatar 不在 Apache 覆盖内；Muse Gadgets Test 的样片来自 Blender Foundation open movies（CC BY 3.0）；测试 app 使用 x264（GPL-2.0）时，生成的 APK/iPhone app 会受 GPL 影响。做商业固件前必须逐项目核对。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "facebookincubator/muse-gadget-sdk"],
+          ["形态", "Muse 自有硬件 Gadget SDK 与固件"],
+          ["主语言 / 许可证", "C / Apache-2.0（含多项第三方许可证例外）"],
+          ["Stars / Forks", "3,135 / 755"],
+          ["开放 issues", "109"],
+          ["创建 / 最近推送", "2026-10-02 / 2026-12-11"],
+          ["主页", "https://gadgets.muse.ai"],
+          ["目标硬件", "ESP32、Raspberry Pi/Linux、Zephyr、Android/iOS 配套 app"],
+          ["能力", "连接显示器、按钮、传感器、执行器等 Muse 外设"],
+          ["烧录", "Muse Gadget Web Flasher，桌面 Chrome/Edge，无需 ESP-IDF"],
+          ["配对", "Muse app → Settings → Devices；Developer mode 打开 Allow community devices"],
+          ["共享内核", "xplat/：codecs、device session、Link setup、RNG"],
+          ["协议", "protocols/DEVICE.md、protocols/ERRORREPORT.md、BLE protocol"],
+          ["诊断", "battery-input power profiling、powersweep.py、PPK2 安全规则"],
+          ["风险", "可能变砖、失去保修、断电；许可证例外多"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Meta/Facebook Incubator 官方开源项目，但 README 明确「built by hackers, for hackers, just for fun」。贡献者不算多但提交密集，说明目前处于高频早期建设阶段。",
+        "items": [
+          { "name": "facebookincubator", "role": "官方组织", "note": "Meta Incubator 组织账号。", "url": "https://github.com/facebookincubator" },
+          { "name": "anantn", "role": "97 次提交", "note": "最高频贡献者。", "url": "https://github.com/anantn" },
+          { "name": "jerpay-meta", "role": "52 次提交", "note": "Meta 账号，核心贡献者。", "url": "https://github.com/jerpay-meta" },
+          { "name": "shaeberling", "role": "31 次提交", "note": "活跃贡献者。", "url": "https://github.com/shaeberling" },
+          { "name": "zakcohen-work", "role": "20 次提交", "note": "活跃贡献者。", "url": "https://github.com/zakcohen-work" },
+          { "name": "gpulkitg", "role": "19 次提交", "note": "活跃贡献者。", "url": "https://github.com/gpulkitg" },
+          { "name": "menemy", "role": "18 次提交", "note": "活跃贡献者。", "url": "https://github.com/menemy" },
+          { "name": "ramanxg", "role": "17 次提交", "note": "活跃贡献者。", "url": "https://github.com/ramanxg" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "自制 Muse 硬件", "desc": "用 ESP32 或 Raspberry Pi 做一个能与 Muse app 配对的社区设备。" },
+          { "title": "Web 烧录", "desc": "用 Web Flasher 给支持的 ESP32 板烧预编译固件，免去 ESP-IDF 环境。" },
+          { "title": "外设扩展", "desc": "把屏幕、按钮、传感器、执行器接入 Muse 生态。" },
+          { "title": "BLE audio gadget", "desc": "ESP32 板打开 musegadgets BLE audio 后，通过 protocols/ 中的 BLE 协议通信。" },
+          { "title": "Zephyr 开发", "desc": "基于 zephyr/ SDK 构建设备固件，并共享 xplat/ C 代码。" },
+          { "title": "Android/iOS 配套测试", "desc": "android/ 与 ios/ 提供 Muse Gadgets Test app 和测试入口。" },
+          { "title": "设备声明与崩溃上报", "desc": "按 protocols/DEVICE.md 和 ERRORREPORT.md 定义设备能力和错误报告。" },
+          { "title": "功耗剖析", "desc": "用 battery-input power profiling recipe 与 powersweep.py 做硬件诊断。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先拿 SDK token 并读条款，再选平台。想最快验证就用 Web Flasher 烧 ESP32，想深入开发就按对应 SDK README 搭工具链。",
+        "items": [
+          {
+            "title": "获取 SDK token", "desc": "README 明确：配对前必须拿 SDK token 并阅读 Gadget SDK Terms。",
+            "code": "# 步骤：\n# 1. 获取 SDK token\n# 2. 阅读 Gadget SDK Terms\n# 3. 再开始 flash 或 pair"
+          },
+          {
+            "title": "Web Flasher 烧录 ESP32", "desc": "在桌面 Chrome/Edge 打开 Web Flasher，烧预编译固件，不需要 ESP-IDF。",
+            "code": "# Muse Gadget Web Flasher\n# 浏览器：Chrome 或 Edge（桌面）"
+          },
+          {
+            "title": "在 Muse app 配对", "desc": "iOS/Android → Settings → Devices；Developer mode 打开 Allow community devices，寻找 MuseGadget 前缀设备。",
+            "code": "Settings > Devices\nDeveloper mode > Allow community devices\n查找前缀: MuseGadget"
+          },
+          {
+            "title": "按平台开发", "desc": "ESP32、Linux、Zephyr、Android、iOS 各有目录，每个 SDK 目录都有 README.md。",
+            "code": "esp32/\nlinux/\nzephyr/\nandroid/\nios/\n# 每个目录读 README.md 起步"
+          },
+          {
+            "title": "给 coding agent 用", "desc": "每个 SDK 目录还有 AGENTS.md，Muse Code 等 agent 可按其中规则修改仓库。",
+            "code": "# 查找各目录下的 AGENTS.md\n# 让 coding agent 先读 AGENTS.md 再动代码"
+          },
+          {
+            "title": "做功耗诊断", "desc": "读 porting recipe；诊断 core 板无关，板提供 hooks/state matrices，powersweep.py 驱动 sweep。",
+            "code": "# 关键前提：fixture safety + explicit hardware authorization\n# 参考 PPK2 rules"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库按平台和共享层切分：xplat 是共享 C 内核，protocols 是通信协议，esp32/zephyr/linux/android/ios 是平台 SDK，web-flasher 是免环境烧录入口，skills 是面向 agent 的工作流。",
+        "tree": [
+          "muse-gadget-sdk/",
+          "├── xplat/                  共享 C：codecs、device session、Link setup、RNG",
+          "├── protocols/              DEVICE.md、ERRORREPORT.md、BLE protocol",
+          "├── esp32/                  ESP32 SDK、固件、simulator、managed components",
+          "├── zephyr/                 Zephyr gadget SDK",
+          "├── linux/                  Raspberry Pi / Linux gadget SDK",
+          "├── android/                Muse Gadgets Test Android app",
+          "├── ios/                    Muse Gadgets Test iOS app",
+          "├── avatar_pixel/           Jollybot avatar 相关；许可证例外",
+          "├── web-flasher/            浏览器烧录工具",
+          "├── skills/                 agent skills",
+          "├── .github/                CI、模板、图片与社区配置",
+          "├── CONTRIBUTING.md / CODE_OF_CONDUCT.md / LICENSE",
+          "└── README.md"
+        ],
+        "modules": [
+          ["xplat/", "共享 C 实现，让 ESP32 与 Zephyr 等 SDK 复用 codec、device session、Link setup 和 RNG。"],
+          ["protocols/DEVICE.md", "设备如何向 Muse 描述自身能力，是社区设备被正确识别的关键。"],
+          ["protocols/ERRORREPORT.md", "设备崩溃后如何向 Muse 上报错误。"],
+          ["esp32/", "最常见的硬件入口；包含固件、simulator 和构建时拉取的 ESP-IDF components。"],
+          ["zephyr/", "Zephyr 设备 SDK，与 ESP32 共享 xplat C 代码。"],
+          ["android/ 与 ios/", "Muse Gadgets Test app，可能牵涉 x264 GPL 等许可证例外。"],
+          ["web-flasher/", "降低入门门槛的浏览器烧录器。"],
+          ["skills/", "给 coding agent 的工作流；配合各目录 AGENTS.md 使用。"]
+        ],
+        "stack": ["C", "ESP-IDF", "Zephyr", "Linux/Raspberry Pi", "Android/iOS", "BLE", "Web Flasher", "Power profiling", "Apache-2.0 with exceptions"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 很短但信息密度高。开头解释 Muse gadgets 是什么：自己构建的开源设备，用 ESP32 或 Raspberry Pi，把 Muse 接到屏幕、按钮、传感器、执行器。紧接着一句 built by hackers, for hackers, just for fun 和变砖/保修/断电/破产警告，直接建立了项目气质。",
+          "Token 与条款部分放在最前面，说明硬件虽然开源，但接入 Muse 需要服务侧授权。Web Flasher、配对流程、Developer mode 与 MuseGadget 前缀都写得具体，用户照着就能做第一次验证。",
+          "协议与共享代码部分非常关键：Zephyr 和 BLE audio ESP32 通过 protocols/ 通信；xplat/ 存一份共享 C，供 ESP32 与 Zephyr SDK 构建 codecs 和 device session，也给其他 SDK 提供 Link setup 与 RNG。每个 SDK 目录有 README.md 和 AGENTS.md；协议文档分别说明设备描述和崩溃上报。这实际上是一套面向人和 agent 的双入口文档体系。",
+          "电源剖析段更硬核：battery-input power profiling、板无关 diagnostic core、板提供 hooks 和 state matrices、powersweep.py 驱动 sweep、不配对且不需要 token，但 fixture 安全和硬件授权优先。README 把安全边界写在功能说明中，而不是藏在附录。",
+          "License 段必须认真读。主体 Apache-2.0，但 ESP-IDF components、LVGL/SDL、Jollybot avatar、Blender open movies 样片、x264 都有各自例外；甚至用测试 app 构建出的 APK/iPhone app 可能受 GPL 影响。对开源硬件项目来说，这种披露是必要的，也提醒商业用户别只看顶层 LICENSE。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Meta 官方开源，硬件 SDK、固件和协议资料相对完整",
+          "Web Flasher 降低 ESP32 入门门槛，不需先搭 ESP-IDF",
+          "xplat 共享 C 内核减少多平台固件重复实现",
+          "protocols/DEVICE.md 与 ERRORREPORT.md 让社区设备行为可规范",
+          "每个 SDK 目录有 README 和 AGENTS，兼顾人类开发者与 coding agent",
+          "功耗诊断和 PPK2 安全规则体现硬件工程严谨性"
+        ],
+        "watch": [
+          "硬件实验天然有变砖、保修、供电与人身/设备安全风险",
+          "每个 gadget 需要 SDK token 并受 Gadget SDK Terms 约束，不是完全无门槛",
+          "许可证例外很多，商业分发尤其 Android/iOS 测试 app 要逐项核对",
+          "项目年轻、issues 109，平台兼容和文档完整性仍快速变化",
+          "BLE audio、Zephyr、Linux/Raspberry Pi 路径门槛明显高于普通软件项目",
+          "Jollybot avatar、第三方样片与 x264 不在 Apache 覆盖内"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/facebookincubator/muse-gadget-sdk"],
+          ["README", "https://github.com/facebookincubator/muse-gadget-sdk/blob/main/README.md"],
+          ["项目主页", "https://gadgets.muse.ai"],
+          ["设备协议", "https://github.com/facebookincubator/muse-gadget-sdk/tree/main/protocols"],
+          ["ESP32 SDK", "https://github.com/facebookincubator/muse-gadget-sdk/tree/main/esp32"],
+          ["贡献指南", "https://github.com/facebookincubator/muse-gadget-sdk/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

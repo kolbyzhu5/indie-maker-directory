@@ -1,0 +1,154 @@
+{
+  "Leonxlnx/taste-skill": {
+    "asOf": "2026-12-11",
+    "verdict": "给 coding agent 装「设计品味」的 Agent Skill——让 Claude/Codex/Cursor 造出 figma.com、x.ai 那种级别的公司官网，而不是千篇一律的 AI landing page。核心不是几句提示词，而是一整套「发牌（配色/字体/布局）→ 单一设计系统 → 真实照片与产品 UI → 真浏览器检查 + finish gate 不放行」的流水线，规则写死在 Node 脚本里。12.8 万星，MIT，作者 Leonxlnx 一人主力，README 挂着 SerpApi 等 6 家赞助——已经商业化。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个 Agent Skill，让写代码 AI 按专业设计师的标准做公司网站，而不是随手拼一个通用落地页。README 直接把目标钉在 figma.com 和 x.ai 的级别。",
+          "它管得很细：用平实的文案、只用一套设计系统、一屏一个 section、左右边距对齐、用真实照片（客户没有就用授权的替代图）、真实品牌图标、真实产品 UI、每页有 hero 入场和一两处精心设计的「瞬间」；shader 特效和滚动场景只对科技/游戏/软件类页面开放，并被限制在四个 WebGL 上下文内。最关键的是——所有产出都在真实浏览器里由 checker 和 finish gate 验收，不达标就不算完成。",
+          "它的路线是明确的「反 AI 烂页面（anti-slop）」。当 AI 生成页面满屏渐变、居中卡片、空洞文案时，这套 skill 把设计品味拆成可执行规则：先给客户业务分类（software/gaming/tech/product/service/place），再逐屏规划，然后才写 markup。",
+          "本质是一个纯 Node 22+ 脚本集合，不装任何东西、不需要 API key。风格发牌走 library/palettes.json 和 library/type.json，布局发牌走 assets/layout/deal.mjs，验收走 consistency.mjs / perf.mjs / shoot.mjs / gate.mjs，并要求本机装 Chrome/Edge/Chromium。",
+          "作者 Leonxlnx 是个人开发者，280 次提交绝对主力（第二多居然是 cursoragent 的 13 次——AI agent 自己也在给这个教 AI 做设计的仓库提代码）。仓库 2026 年 2 月才建，10 个月冲到 12.8 万星、只有 36 个 issue，是典型的爆火型工具。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Leonxlnx/taste-skill（MIT）"],
+          ["形态", "Agent Skill（design-taste-frontend）"],
+          ["主语言 / 协议", "JavaScript / MIT"],
+          ["Stars / Forks", "128,078 / 8,704"],
+          ["开放 issues", "36"],
+          ["创建 / 最近推送", "2026-02-19 / 2026-12-11"],
+          ["作者 / 官网", "Leonxlnx（个人）/ tasteskill.dev"],
+          ["当前版本", "tasteskill 2.5.1"],
+          ["运行环境", "Node 22+ · Chrome/Edge/Chromium（CHROMEPATH）；可选 ffmpeg"],
+          ["支持 agent", "Claude Code · Codex · Cursor"],
+          ["定位", "anti-slop：反 AI 烂页面"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，作者 Leonxlnx 贡献 280 次，绝对主力。有意思的是第二名 cursoragent（13 次）——AI 编码 agent 自己在给这个「教 AI 做设计」的仓库提交改动。其余是少量功能/修正。",
+        "items": [
+          { "name": "Leonxlnx", "role": "作者 · 280 次提交", "note": "仓库所有者，taste-skill 开发者，官网 tasteskill.dev。", "url": "https://github.com/Leonxlnx" },
+          { "name": "cursoragent", "role": "13 次提交", "note": "Cursor 的 AI agent 账号，AI 参与维护这个教 AI 做设计的仓库。", "url": "https://github.com/cursoragent" },
+          { "name": "HugoSpy", "role": "5 次提交", "note": "", "url": "https://github.com/HugoSpy" },
+          { "name": "bougieL", "role": "3 次提交", "note": "", "url": "https://github.com/bougieL" },
+          { "name": "flexi767", "role": "2 次提交", "note": "", "url": "https://github.com/flexi767" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "一句话 brief 出整站", "desc": "给一段客户需求，agent 自动分类业务、逐屏规划，按专业设计系统产出整站。" },
+          { "title": "发牌式设计", "desc": "配色、字体、hero 布局都从预设库里「发牌」，保证专业又不重样。" },
+          { "title": "真实素材", "desc": "用开放图库的真实照片并署名，本地解析真实品牌/界面 SVG，展示改写的真实产品 UI。" },
+          { "title": "克制特效", "desc": "shader 地面、滚动场景、程序化 3D 只对科技/游戏/软件开放，四个 WebGL 上下文封顶，手机和减少动态偏好走静态回退。" },
+          { "title": "浏览器自检", "desc": "1440/1024/768/390 四种宽度渲染检查，抓空视觉、崩坏 shader、对比度下降、列错位、占位文案，gate 卡住直到通过。" },
+          { "title": "多 agent 支持", "desc": "Claude Code、Codex、Cursor 都能装，skill 命名空间隔离不冲突。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "直接用 npx skills 装最省事；Claude Code / Codex 也能走 plugin marketplace；想跟随源码更新就用 install.sh 做软链。装完让 agent 帮你建站或改版即可。",
+        "items": [
+          {
+            "title": "npx skills 安装",
+            "desc": "用官方 skills CLI 装 design-taste-frontend 这一个 skill。",
+            "code": "npx skills add https://github.com/Leonxlnx/taste-skill --skill \"design-taste-frontend\""
+          },
+          {
+            "title": "Claude Code / Codex 插件",
+            "desc": "在对应 agent 里加 marketplace 再安装；Codex 装完要重开会话。",
+            "code": "# Claude Code\n/plugin marketplace add Leonxlnx/taste-skill\n/plugin install taste-skill@taste-skill\n# Codex\ncodex plugin marketplace add Leonxlnx/taste-skill\ncodex plugin add taste-skill@taste-skill"
+          },
+          {
+            "title": "源码软链安装",
+            "desc": "install.sh 把 skill 软链进 agent 目录，git pull 即更新；Windows 用目录联接。",
+            "code": "./install.sh          # Claude Code\n./install.sh --codex     # Codex\n./install.sh --all-agents"
+          },
+          {
+            "title": "建站与验收",
+            "desc": "让 agent 建/改网站，它会自动发牌、起系统、自检；也可手动跑检查命令。",
+            "code": "node scripts/start.mjs deal --page software\nnode scripts/consistency.mjs <url或文件> --page software"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "skill 主体、静态资源、脚本、示例、测试分目录；.claude-plugin / .codex-plugin / .agents 说明它按多 agent 插件规范打包。scripts/ 里全是纯 Node 脚本——规则和执行都在这里，不靠外部依赖。",
+        "tree": [
+          "taste-skill/",
+          "├── skills/              skill 定义主体",
+          "├── assets/              -starter.html / system.css / layout / ui / diagrams / photos / scenes / objects",
+          "├── library/              palettes.json / type.json（配色与字体发牌库）",
+          "├── scripts/              start / consistency / perf / shoot / gate / icons / photos / effects / moments",
+          "├── examples/             v2 示例页面（咖啡店、电子夜场等）",
+          "├── tests/                测试",
+          "├── install.sh            软链安装脚本",
+          "├── .claude-plugin/ / .codex-plugin/ / .agents/   多 agent 插件清单",
+          "├── CHANGELOG.md          版本变更（2.1.x → 2.5）",
+          "└── README.md / LICENSE"
+        ],
+        "modules": [
+          ["library/palettes.json + type.json", "配色与字体配对库，按页面类型发牌。"],
+          ["assets/layout/deal.mjs", "hero 布局发牌：split/centred/product/photo/place/collage/editorial 等。"],
+          ["assets/starter.html + system.css", "单一设计系统的起点：一屏一节、左右等边距、固定导航、单屏收尾 footer。"],
+          ["scripts/consistency.mjs + gate.mjs", "真实浏览器一致性检查与完成门禁，不达标不放行。"],
+          ["scripts/icons.mjs / photos.mjs / effects.mjs", "品牌图标解析、真实照片抓取、shader/特效发牌。"]
+        ],
+        "stack": ["JavaScript", "Node 22+", "MIT", "Agent Skill", "headless Chrome", "anti-slop"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头就是一整块赞助表格——SerpApi、interfaces.dev、React Bits、IMG.LY、Sent.dm、BrandPush.co 六家，还带 utm 追踪参数和「do not auto-extend」的内部注释。这个开头很直白地告诉你：这是个已经商业化的个人项目，靠赞助变现。",
+          "接着一句话给出定位：Taste Skill（2.5.1）是一个 Agent Skill，让 coding agent 造出 figma.com/x.ai 级别的专业公司网站，而不是拼一个通用落地页。紧跟一段极长但信息密集的句子，把设计规则全列出来：plain copy、one design system、one section per screen、等边距、真实照片、真实品牌图标、真实产品 UI、hero 入场、一两处瞬间、shader/滚动场景只对科技游戏软件开放、全部在真浏览器里由 checker 和 finish gate 验收。",
+          "然后用一组 v2 实拍示例图（咖啡店、电子夜场）证明「一句话 brief 出整站」，并强调照片来自开放图库且由 skill 署名（credits）。",
+          "Install 段给了三种装法：npx skills、Claude Code/Codex plugin、install.sh 源码软链，并说明运行环境（Node 22+ 和本机 Chrome/Edge/Chromium，CHROMEPATH，可选 ffmpeg，不装东西、不要 API key）。",
+          "「How 2.5 works」是全文核心，按五步拆：①发牌配色与字体、②从单一设计系统起步、③展示真实产品 UI 和照片、④特效只对科技游戏开放且封顶 WebGL 上下文、⑤在真浏览器里跨四种宽度检查并用 gate 卡住完成。「Moved skills」说明这个仓库只留 design-taste-frontend 一个 skill，其余搬走了。整体是一份把「品味」工程化的说明书。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把「设计品味」编码成可执行规则 + 浏览器验收闭环，不是空泛提示词",
+          "真实照片/UI/图标，强制单系统与等边距，直击 AI 页面千篇一律的痛点",
+          "支持 Claude Code / Codex / Cursor，安装方式灵活，命名空间隔离",
+          "纯 Node 脚本、不装依赖、不要 API key，离线图库也能跑",
+          "12.8 万星、赞助商背书，社区验证充分、维护活跃"
+        ],
+        "watch": [
+          "强依赖 Node 22+ 和本机 Chrome/Edge/Chromium，没浏览器就跑不了验收",
+          "规则很固执（单系统/等边距/一屏一节），风格高度统一，可能压抑个性化需求",
+          "shader/滚动特效只对科技游戏软件类页面开放，其它类型被限制",
+          "仓库建号才 10 个月，star 暴涨但 issue 只有 36，长期维护还要观察",
+          "提交集中在作者一人；README 大量赞助位，注意商业倾向与 utm 追踪"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Leonxlnx/taste-skill"],
+          ["官网", "https://tasteskill.dev"],
+          ["CHANGELOG", "https://github.com/Leonxlnx/taste-skill/blob/main/CHANGELOG.md"],
+          ["示例页面", "https://github.com/Leonxlnx/taste-skill/tree/main/examples"],
+          ["install.sh", "https://github.com/Leonxlnx/taste-skill/blob/main/install.sh"],
+          ["贡献者", "https://github.com/Leonxlnx/taste-skill/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

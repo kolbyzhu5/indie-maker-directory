@@ -1,0 +1,151 @@
+{
+  "ZhuLinsen/daily_stock_analysis": {
+    "asOf": "2026-12-11",
+    "verdict": "LLM 驱动的多市场股票智能分析系统：多源行情 + 实时新闻 + 决策看板 + 自动推送，支持 GitHub Actions 零成本定时运行。A股/港股/美股/台股等都能分析，输出带评分、买卖建议和风险点的决策仪表盘。7.7 万星、6 万 fork（fork 高得异常，说明大量人私有化部署），MIT，Python。作者 ZhuLinsen，有 Web 工作台、Agent 策略问股、回测、持仓管理。明确免责声明：仅供学习研究，不构成投资建议。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：用大模型做股票智能分析的系统——多源行情、实时新闻、决策看板、自动推送，还能用 GitHub Actions 零成本定时跑。",
+          "它覆盖多市场（A股、港股 hk、美股、台股 2330.TW、澳洲 BHP.AX 等），命令示例里 --stocks 600519,hk00700,AAPL,2330.TW,BHP.AX 就是证明。默认每个工作日 18:00（北京时间）自动执行，非交易日（含 A/H/US 节假日）不跑，支持手动触发、强制运行、交易日检查、断点续传。",
+          "输出是「决策仪表盘」式的：分析几只股票，按 🟢买入/🟡观望/🔴卖出 分类，每只给评分和看多/震荡/看空判断，再展开舆情情绪、业绩预期、风险点（如主力资金净卖出、筹码集中度、历史违规）、利好催化、最新动态。还有大盘复盘（上证/深证/创业板指数、涨跌家数、涨停跌停、领涨领跌板块）。README 贴了真实的推送效果截图文字，信息组织得很完整。",
+          "功能面远不止定时推送：Web 工作台（配置管理、任务监控、手动分析、历史报告、完整 Markdown 报告、Agent 问股、回测、持仓管理、智能导入、深浅主题）；Agent 策略问股（均线金叉、缠论、波浪理论、多头趋势、热点题材、事件驱动、成长质量、预期重估等内置策略，可实时调行情/K线/技术指标/新闻/风险，多轮追问、会话导出、自定义策略与多 Agent 编排）；作为 Agent 插件安装（codex/claude 插件市场，stockanalyzer 技能驱动已部署的 DSA，不自带运行时）；只读 MCP server。",
+          "赞助商很显眼——Modelflare（美国 Havenbyte LLC 运营，主打低成本接入 GPT/Claude/Gemini/Grok，给缓存命中率保障和低价解锁）、x6.ai（100+ 模型包月、折扣）、SerpApi（抓实时金融新闻）。说明项目靠模型/数据服务商赞助维持，也侧面反映它的核心成本在 LLM 调用和新闻抓取。",
+          "作者 ZhuLinsen（主页 dsa.zhulinsen.tech）一人主力（630 次提交），massif-01（161 次）等协助。7.7 万星但 6 万 fork——fork 接近 star，是「大家 fork 去自己配 key 定时跑」的典型信号。仓库有 CITATION.cff、SKILL.md、.agents/.claude-plugin 等 agent 生态适配。MIT，免责声明明确：仅供学习研究，不构成投资建议，作者不对损失负责。",
+          "对用户（A股个人投资者）提示：这类工具的价值在信息聚合和纪律化分析框架，不是预测 accuracy。任何买卖建议都要自己核实、结合自己的交易纪律，不能当决策依据。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ZhuLinsen/daily_stock_analysis（MIT）"],
+          ["形态", "LLM 驱动的多市场股票分析系统"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "77,126 / 59,889"],
+          ["开放 issues", "42"],
+          ["创建 / 最近推送", "2026-01-10 / 2026-12-09"],
+          ["作者 / 主页", "ZhuLinsen / dsa.zhulinsen.tech"],
+          ["覆盖市场", "A股 · 港股 · 美股 · 台股 · 澳洲等"],
+          ["默认定时", "工作日 18:00（北京时间），GitHub Actions 零成本"],
+          ["能力", "决策看板 · 大盘复盘 · Web 工作台 · Agent 问股 · 回测 · 持仓"],
+          ["免责", "仅供学习研究，不构成投资建议"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "作者 ZhuLinsen 一人 630 次提交绝对主力，massif-01（161 次）等协助。fork 数接近 star，说明社区以「fork 私有化部署」为主，而非共同开发。",
+        "items": [
+          { "name": "ZhuLinsen", "role": "作者 · 630 次提交", "note": "仓库所有者与核心开发者。", "url": "https://github.com/ZhuLinsen" },
+          { "name": "massif-01", "role": "161 次提交", "note": "主要贡献者。", "url": "https://github.com/massif-01" },
+          { "name": "freesme", "role": "61 次提交", "note": "", "url": "https://github.com/freesme" },
+          { "name": "Activer007", "role": "29 次提交", "note": "", "url": "https://github.com/Activer007" },
+          { "name": "birdxs", "role": "19 次提交", "note": "", "url": "https://github.com/birdxs" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "每日自动分析", "desc": "工作日定时跑，多源行情+实时新闻，按买入/观望/卖出分类给评分和风险点。" },
+          { "title": "大盘复盘", "desc": "主要指数、涨跌家数、涨停跌停、领涨领跌板块一览。" },
+          { "title": "决策仪表盘", "desc": "舆情情绪、业绩预期、风险点、利好催化、最新动态结构化呈现。" },
+          { "title": "Web 工作台", "desc": "配置、任务监控、手动分析、历史报告、回测、持仓管理、智能导入。" },
+          { "title": "Agent 策略问股", "desc": "缠论/波浪/均线金叉等策略，实时调数据、多轮追问、自定义策略。" },
+          { "title": "Agent 插件与 MCP", "desc": "作为 codex/claude 插件装 stockanalyzer 技能，或跑只读 MCP server。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最省是 GitHub Actions：fork 仓库、配 Secrets（一个模型 API key）、启用 Actions、手动测一次。也可本地/Docker 跑，或装成 agent 插件。",
+        "items": [
+          {
+            "title": "Fork 并配 Secrets", "desc": "Fork 仓库，Settings → Secrets → Actions 里加一个模型服务商的 API Key。",
+            "code": "# Settings → Secrets → Actions → New repository secret\n# 填一个模型的 API Key"
+          },
+          {
+            "title": "启用并测试", "desc": "Actions 标签启用 workflow，手动 Run workflow 测一次。",
+            "code": "# Actions → 每日股票分析 → Run workflow"
+          },
+          {
+            "title": "本地运行", "desc": "克隆、装依赖、配 .env，用命令跑分析/大盘/定时。",
+            "code": "git clone https://github.com/ZhuLinsen/dailystockanalysis.git\npython main.py --stocks 600519,hk00700,AAPL\npython main.py --market-review\npython main.py --schedule"
+          },
+          {
+            "title": "Web 界面与插件", "desc": "python main.py --webui 起工作台；或装成 codex/claude 插件。",
+            "code": "python main.py --webui   # http://127.0.0.1:8000\ncodex plugin marketplace add ZhuLinsen/dailystockanalysis"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "功能模块化：data_provider 数据源、strategies 策略、api/server 服务、bot 推送、webui 界面、plugin/skills 作为 agent 插件，还有 evals/eval 评测、docker 部署。",
+        "tree": [
+          "daily_stock_analysis/",
+          "├── data_provider/       多源行情与新闻数据",
+          "├── strategies/          内置分析策略（缠论/波浪/均线等）",
+          "├── src/ / main.py       核心运行时与入口",
+          "├── api/ / server.py / webui.py  API 与 Web 工作台",
+          "├── bot/                 通知推送渠道",
+          "├── plugin/ / skills/ / .agents/ / .claude-plugin/  agent 插件与技能",
+          "├── evals/ / tests/      评测与测试",
+          "├── docker/ / docs/ / templates/  部署、文档、报告模板",
+          "├── SKILL.md / AGENTS.md / CLAUDE.md",
+          "└── CITATION.cff / pyproject.toml / LICENSE"
+        ],
+        "modules": [
+          ["data_provider/", "多市场行情与实时新闻抓取，按优先级配置。"],
+          ["strategies/", "内置分析策略与交易纪律，可自定义。"],
+          ["main.py + src/", "分析流水线：拉取→分析→生成决策看板→推送。"],
+          ["webui.py + server.py", "Web 工作台与 Agent 问股服务。"],
+          ["plugin/skills/stockanalyzer", "agent 插件技能，驱动已部署的 DSA。"]
+        ],
+        "stack": ["Python", "MIT", "LLM", "GitHub Actions", "SerpApi", "MCP"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 标题「股票智能分析系统」，顶部是 star-history 排名徽章和一大块赞助商表格（Modelflare、x6.ai、SerpApi）——对这类高频调用 LLM 和新闻 API 的项目，赞助商就是它的成本结构。",
+          "功能特性、技术栈与数据来源、快速开始几段之后，Quick Start 给出两条主路：GitHub Actions（推荐，配 video 教程链接）——fork、配 Secrets、启用 Actions、手动测试，默认工作日 18:00 自动跑；本地/Docker/客户端——克隆、装依赖、配环境变量、跑命令，还贴心提醒 Windows 源码安装用短路径避免依赖路径过长。",
+          "「作为 Agent 插件安装」段写得很细：提供 agent-agnostic 的市场入口，插件目录 plugin/，stockanalyzer 技能驱动已部署的 DSA、不自带运行时；给了 codex 和 claude 两条安装命令；还说明对话内问股/大盘复盘的参数要求（notify: false、sendnotification: false）和旧版本兼容问题。这种细节说明作者在认真维护多入口的一致性。",
+          "README 用大段篇幅展示「推送效果」——决策仪表盘和大盘复盘的真实输出文字，包含具体股票（中钨高新、永鼎股份、新莱应材）、评分、风险点、利好催化，让新用户一眼知道产出长什么样。配置说明、Web 界面、Agent 策略问股、联系合作依次展开。结尾免责声明明确：仅供学习研究，不构成投资建议，股市有风险，作者不对损失负责。对 A股个人投资者来说，这套系统的正确用法是「信息聚合 + 纪律化分析框架」，而不是把它当预测或交易信号。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "多市场覆盖，GitHub Actions 零成本定时跑，fork 即可私有化部署",
+          "决策看板 + 大盘复盘信息组织完整，舆情/风险/催化一目了然",
+          "Web 工作台 + Agent 问股 + 回测 + 持仓，功能面很全",
+          "agent 插件与 MCP 适配到位，可接进现有工作流",
+          "免责声明清楚，作者定位为学习研究工具"
+        ],
+        "watch": [
+          "AI 分析结果不构成投资建议，评分/买卖点不能当决策依据，务必自行核实",
+          "核心成本在 LLM 与新闻 API，免费额度用完后要付费（赞助商即成本方）",
+          "fork 接近 star，深度共同开发少，作者一人主力",
+          "多入口（CLI/Web/插件/MCP）参数一致性有历史坑，升级要看文档",
+          "数据源稳定性依赖第三方（如 SerpApi），平台变化可能影响抓取"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ZhuLinsen/daily_stock_analysis"],
+          ["产品主页", "https://dsa.zhulinsen.tech"],
+          ["README", "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/README.md"],
+          ["GitHub Actions 教程", "https://www.bilibili.com/video/BV11FEb66EXG/"],
+          ["SKILL.md", "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/SKILL.md"],
+          ["贡献者", "https://github.com/ZhuLinsen/daily_stock_analysis/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

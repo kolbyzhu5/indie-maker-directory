@@ -1,0 +1,180 @@
+{
+  "forcedotcom/sf-skills": {
+    "asOf": "2026-12-11",
+    "verdict": "Salesforce 官方的 agent skills 与插件库：把 Apex、Flow、SOQL、LWC、自定义对象、权限集、UI bundle 等 Salesforce 开发工作流写成可执行的 SKILL.md 包，优先适配 Agentforce Vibes，也兼容 Claude Code、Codex、Cursor、OpenCode 等支持 skills 的工具。1,407 星、Apache-2.0、101 issues。它不只是一个 prompt 集合：builder plugins 还打包 agents、hooks、commands 和 MCP servers，samples 目录同步真实 npm 示例 app。适合要把 Salesforce 开发交给 coding agent 的团队。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Salesforce 官方维护的开发技能库。README 定义：This repository provides Salesforce agent skills, plugins, and sample apps for building applications。覆盖 Agentforce agents、Lightning apps、Flow、Apex、SOQL、LWC、UI bundles、objects and fields、permission sets 以及相关领域。",
+          "这里的 skills 是开放 Agent Skills 规范下的自包含目录：必须有 SKILL.md（指令 + YAML front matter），可选 scripts、references、assets。Skills 把可执行工作流、脚本和参考材料打包，agent 在识别到相应任务时加载。它不是单纯知识文档，而是让 agent 按 Salesforce 平台约束完成具体动作。",
+          "Plugins 比 skills 更重。Salesforce 的 builder plugins 把 skills 与 agents、hooks、commands、MCP servers 等能力打包，由 coding client 根据插件 manifest 安装和加载。Salesforce Development plugin 提供 build/test/deploy 的共享工作流，并带客户端特定命令、hooks 和 MCP 配置。README 明确提醒：Claude Code agents 和 hooks 不会自动在其它 client 可用，完整插件支持取决于 client 与 plugin manifest。",
+          "它优化于 Agentforce Vibes，但 README 明确可在任何支持 skills 的 AI 工具中使用，包括 OpenCode、Claude Code、Codex、Cursor。这个定位很务实：Salesforce 想推自己的 Agentforce Vibes，但不把生态锁死。",
+          "README 展示开发工作流：从自然语言请求到部署到 Salesforce 的 app。短片用 Salesforce Development 2.5.0 录制，展示 terminal workflow 和 finished app；Codex Lightning demo 还用 Experience LWC 0.3.0；React demo 用 Experience React 0.2.1。终端片段和部署后的 app 视图混剪，加速片段有标注，Account 数据都是虚构的。",
+          "samples/ 放同步的示例 app，比如 ui-bundle-template-app-react-sample-b2e 跟踪 npm 包 @salesforce/ui-bundle-template-app-react-sample-b2e，GitHub Actions 在 nightly 或手动触发时同步；版本变化会开 PR。本地同步命令是 npm install && npm run sync-react-b2e-sample。这说明仓库把示例也当制品管理。",
+          "截至 2026-12-11，仓库 1,407 stars、489 forks、101 issues，创建于 2025-11-07，最近推送 2026-12-09。贡献榜由 svc-idee-bot 106、actions-user 84、jeffdonthemic-sfdc 29、k-j-kim 22、hsinghbisht-sfdc 16 等构成，说明自动化同步与 Salesforce 内部团队共同维护。",
+          "关键判断：这是企业级平台把领域知识封装给 coding agent 的样板。它的价值不在 skill 数量，而在把 Salesforce 的对象模型、部署流程、MCP 连接和示例 app 纳入统一的可版本化工作流。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "forcedotcom/sf-skills（Apache-2.0）"],
+          ["形态", "Salesforce agent skills、plugins 与示例 app 库"],
+          ["主语言 / 许可证", "Python / Apache-2.0"],
+          ["Stars / Forks", "1,407 / 489"],
+          ["开放 issues", "101"],
+          ["创建 / 最近推送", "2025-11-07 / 2026-12-09"],
+          ["组织", "Salesforce / forcedotcom"],
+          ["覆盖领域", "Agentforce、Lightning、Flow、Apex、SOQL、LWC、UI bundles、objects/fields、permission sets"],
+          ["优化对象", "Agentforce Vibes"],
+          ["兼容工具", "OpenCode、Claude Code、Codex、Cursor 等支持 skills 的 AI 工具"],
+          ["Skill 规范", "开放 Agent Skills：SKILL.md 必需，scripts/references/assets 可选"],
+          ["Plugin 内容", "skills + agents + hooks + commands + MCP servers"],
+          ["示例同步", "samples/ 从 npm 包同步；GitHub Actions 开 PR"],
+          ["治理", "LICENSE、Code of Conduct、CONTRIBUTING、SECURITY"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "维护由 Salesforce 团队与自动化 bot 共同完成。svc-idee-bot 与 actions-user 提交量最高，说明示例同步、版本更新、仓库自动化很活跃；人类贡献者多为 Salesforce 员工账号。",
+        "items": [
+          { "name": "forcedotcom", "role": "官方组织", "note": "Salesforce 官方开发者组织账号。", "url": "https://github.com/forcedotcom" },
+          { "name": "svc-idee-bot", "role": "106 次提交", "note": "自动化维护 bot。", "url": "https://github.com/forcedotcom" },
+          { "name": "actions-user", "role": "84 次提交", "note": "GitHub Actions 自动提交账号。", "url": "https://github.com/features/actions" },
+          { "name": "jeffdonthemic-sfdc", "role": "29 次提交", "note": "Salesforce 贡献者，Skills/Dev tooling 方向。", "url": "https://github.com/jeffdonthemic-sfdc" },
+          { "name": "k-j-kim", "role": "22 次提交", "note": "Salesforce 贡献者。", "url": "https://github.com/k-j-kim" },
+          { "name": "hsinghbisht-sfdc", "role": "16 次提交", "note": "Salesforce 贡献者。", "url": "https://github.com/hsinghbisht-sfdc" },
+          { "name": "gbockus-sf", "role": "14 次提交", "note": "Salesforce 贡献者。", "url": "https://github.com/gbockus-sf" },
+          { "name": "mohanraj-r", "role": "7 次提交", "note": "社区或内部贡献者。", "url": "https://github.com/mohanraj-r" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "生成 Apex", "desc": "用 platform-apex-generate 类技能按 Salesforce 约定生成 Apex 代码。" },
+          { "title": "创建自定义对象", "desc": "用 platform-custom-object-generate 生成 object/field 配置。" },
+          { "title": "生成 Flow", "desc": "用 automation-flow-generate 把需求转成 Flow 自动化配置。" },
+          { "title": "LWC 与 UI bundle", "desc": "围绕 Lightning Web Components 和 UI bundle 模板构建前端应用。" },
+          { "title": "SOQL", "desc": "让 agent 理解 Salesforce 数据模型并生成/优化 SOQL 查询。" },
+          { "title": "权限集与元数据", "desc": "处理 permission sets、对象和字段相关配置。" },
+          { "title": "构建测试部署", "desc": "Salesforce Development plugin 提供 build、test、deploy 的共享工作流。" },
+          { "title": "MCP 集成", "desc": "builder plugins 可打包 MCP servers，让 coding client 连接 Salesforce 能力。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先按你的 AI client 决定用完整 plugin 还是 standalone skill。Salesforce 官方建议从 Salesforce Development plugin 的 README 和文档入手。",
+        "items": [
+          {
+            "title": "选择接入方式", "desc": "需要 agents/hooks/commands/MCP 就用 builder plugin；只支持 skills 的 client 用 standalone skills。",
+            "code": "# 阅读：\n# plugins/builder/salesforce-development/README.md\n# Salesforce Development plugin documentation"
+          },
+          {
+            "title": "安装插件", "desc": "按 client 的插件机制安装；Claude Code 有插件文档，Codex  setups 看 plugin README。",
+            "code": "# 注意：Claude Code agents/hooks 不会自动在其它 client 可用\n# 完整支持取决于 client 与 plugin manifest"
+          },
+          {
+            "title": "直接加载 skills", "desc": "Cursor、OpenCode 等支持 skills 的 client 可加载 standalone skills。",
+            "code": "skills/platform-apex-generate/\nskills/platform-custom-object-generate/\nskills/automation-flow-generate/"
+          },
+          {
+            "title": "从自然语言开始", "desc": "按 demo 的方式描述需求，让 agent 生成、测试并部署 Salesforce app。",
+            "code": "Build a Lightning app for managing service appointments\nGenerate an Apex class and tests for this requirement"
+          },
+          {
+            "title": "本地同步示例", "desc": "samples/ 的 React B2E 示例由 npm 包同步，可本地重复同步流程。",
+            "code": "npm install\nnpm run sync-react-b2e-sample"
+          },
+          {
+            "title": "贡献与反馈", "desc": "开 issue/PR，或用 GitHub Discussions 与 PR thread 讨论；贡献前读 CONTRIBUTING 和 SECURITY。",
+            "code": "# 反馈入口：\n# Issues / Pull requests / GitHub Discussions"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库结构很清晰：.claude-plugin 是市场目录，plugins 是打包能力，skills 是核心可执行工作流，samples 是同步示例，scripts 负责同步与维护。",
+        "tree": [
+          "sf-skills/",
+          "├── .claude-plugin/marketplace.json    Salesforce plugin marketplace catalog",
+          "├── plugins/builder/                    builder plugins",
+          "│   └── salesforce-development/          Salesforce Development plugin",
+          "├── skills/                             目录式 skills",
+          "│   ├── platform-apex-generate/",
+          "│   ├── platform-custom-object-generate/",
+          "│   └── automation-flow-generate/",
+          "├── samples/                             同步的示例 app",
+          "│   └── ui-bundle-template-app-react-sample-b2e/",
+          "├── scripts/                             同步与维护脚本",
+          "├── docs/                                文档",
+          "├── .github/                             CI 与治理",
+          "├── sfdx-project.json / package.json / package-lock.json",
+          "├── CHANGELOG.md / CODEOWNERS / SECURITY.md / CONTRIBUTING.md",
+          "└── README.md / LICENSE.txt"
+        ],
+        "modules": [
+          ["skills/", "核心资产。每个 skill 是可执行工作流目录，SKILL.md 必需，scripts/references/assets 可选。"],
+          ["platform-apex-generate/", "生成 Apex 代码及相关资产的 skill。"],
+          ["platform-custom-object-generate/", "生成 Salesforce 自定义对象与字段配置的 skill。"],
+          ["automation-flow-generate/", "将自动化需求转成 Flow 的 skill。"],
+          ["plugins/builder/salesforce-development/", "打包 skills、commands、hooks、agents 与 MCP 配置的主插件。"],
+          [".claude-plugin/marketplace.json", "插件市场目录，声明可用插件、描述和 source path。"],
+          ["samples/", "从 npm 同步的示例 app，CI 发现版本变化后开 PR。"],
+          ["scripts/", "示例同步、版本维护等脚本。"]
+        ],
+        "stack": ["Agent Skills", "Salesforce DX", "Apex", "SOQL", "Flow", "LWC", "Agentforce", "MCP", "Claude Code Plugins", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头就把产品边界讲清：skills、plugins、sample apps，覆盖 Agentforce agents、Lightning apps、Flow、Apex、SOQL、LWC、UI bundles、objects/fields、permission sets。builder plugins 把 skills 与 agents、hooks、commands、MCP servers 打包；每个 client 按 manifest 加载支持的组件。",
+          "它明确 skills 来自 Salesforce 与社区，优化于 Agentforce Vibes，但可用于任何支持 skills 的 AI 工具。这个表述同时兼顾官方优先和开放兼容。",
+          "See the development workflow 段用 demo 展示端到端结果：自然语言请求 → Salesforce app 部署。它列出录制时使用的版本（Salesforce Development 2.5.0、Experience LWC 0.3.0、Experience React 0.2.1），说明加速片段标注和 Account 数据虚构。这种细节提高了 demo 的可信度。",
+          "Structure 段直接给目录树：.claude-plugin/marketplace.json、plugins/builder/salesforce-development、skills/platform-apex-generate、samples/ui-bundle-template-app-react-sample-b2e、scripts。读者一眼能找到入口。",
+          "Plugins 段强调 plugin 与 skill 的区别：plugin 把 skills 与其他 client 组件一起安装；Salesforce Development plugin 提供 build/test/deploy 工作流；Claude Code agents/hooks 不自动在其它 client 可用；其它 clients 如 Cursor 可用 standalone skills，完整 plugin 支持取决于客户端和 manifest。这是非常必要的兼容性提醒。",
+          "Agent Skills 段给规范：SKILL.md 必需，scripts/references/assets 可选。Samples 段解释 npm 同步和 GitHub Action 开 PR。Contributing 与 Feedback 段简洁，最后列出 License、Code of Conduct、Contributing、Security。整份 README 是企业平台官方仓库的典型风格：结构清楚、边界明确、demo 驱动。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Salesforce 官方维护，平台知识与部署流程更可信",
+          "覆盖 Apex、SOQL、Flow、LWC、自定义对象、权限集等核心开发面",
+          "skills 与 plugins 双层结构，既能轻量加载也能完整打包 agents/hooks/MCP",
+          "兼容多种支持 skills 的 AI 工具，并优先优化 Agentforce Vibes",
+          "samples 与 npm 包同步，示例不是一次性代码",
+          "Apache-2.0，治理文件齐全，企业采用边界清楚"
+        ],
+        "watch": [
+          "完整 plugin 支持依赖 client 与 manifest，Claude Code 的 agents/hooks 不通用",
+          "101 issues 表明生态仍早期，兼容性和文档可能有缺口",
+          "Salesforce 平台本身复杂，agent 生成物仍需审阅和部署治理",
+          "README 对具体安装命令写得少，用户必须跳 plugin README 和文档",
+          "自动化 bot 提交多，跟进变更时要区分人工内容更新与同步提交",
+          "Agentforce Vibes 优先，其他 client 可能只得到部分能力"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/forcedotcom/sf-skills"],
+          ["README", "https://github.com/forcedotcom/sf-skills/blob/main/README.md"],
+          ["Salesforce Development plugin README", "https://github.com/forcedotcom/sf-skills/tree/main/plugins/builder/salesforce-development"],
+          ["Skills 目录", "https://github.com/forcedotcom/sf-skills/tree/main/skills"],
+          ["Samples", "https://github.com/forcedotcom/sf-skills/tree/main/samples"],
+          ["贡献指南", "https://github.com/forcedotcom/sf-skills/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

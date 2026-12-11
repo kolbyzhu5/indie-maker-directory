@@ -1,0 +1,145 @@
+{
+  "Donchitos/Claude-Code-Game-Studios": {
+    "asOf": "2026-12-11",
+    "verdict": "把 Claude Code 变成一个完整游戏工作室：49 个 AI agent、75 个工作流技能，层级完全照搬真实 studio。你说「做个钓鱼游戏」，它问几个问题、写一页 brief、然后产出一个双击就能玩的浏览器小游戏——而且会在无头浏览器里真跑一遍截图、检查字是否太小/重叠/出屏、卡死没。4.3 万星。README 最动人的一句是交接卡结尾的「Not yet played by a person」。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个你 clone 下来、在 Claude Code 里描述游戏就能开做的模板。流程是「描述 → 几个问题 → 一页 brief → 可玩的首次构建 → 你改、你养、你收尾」。它不是一个成品游戏，而是一整套模拟真实工作室层级的 agent 协作系统——49 个 agent、75 个技能、完整协调机制。",
+          "首次构建的流程设计得很细：先按游戏类型挑一组问题（玩法、手感、美术、难度、目标），每个都有默认答案，「你定」也行；模糊想法先给两三个一句话 pithc 让你选。然后生成 design/game-brief.md，原话保留、加上美术、第一分钟、挑战、功能和「留待以后」。你读过后说「Build it」或先改。接着在 prototypes/<name>/ 出一个双击即玩的浏览器游戏——每个图形都画出来、不用 emoji、不抄别的游戏、也不会简单到没挑战。",
+          "最有意思的是交付前的自检：用脚本在无头浏览器里按几个键，确认能开、有响应；字太小、重叠、出屏、卡屏的修一轮；brief 里每一行按截图和代码标成 built/missing/broken，检查不了就标 not assessed。交接卡会写清什么过了、什么还坏着、什么靠猜，最后一句是「Not yet played by a person」——把「agent 验过」和「人玩过」分得清清楚楚。",
+          "它刻意不在仓库里放样例游戏——作者说别人的游戏在你的 repo 里是杂物，不是证据。README 只用「blind test 里 brief 三次都比手写的更受青睐」这类描述来证明能力，还老实地标出哪些能力（引擎路线 Godot/Unity/Unreal、用设计文档深挖一个系统）建好了但还没做过同等测试。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Donchitos/Claude-Code-Game-Studios（MIT）"],
+          ["作者", "Donchitos"],
+          ["形态", "游戏开发工作室模板（49 agents + 75 skills）"],
+          ["主语言 / 协议", "Shell / MIT"],
+          ["Stars / Forks", "42,881 / 5,645"],
+          ["创建 / 最近推送", "2026-02-12 / 2026-11-09"],
+          ["引擎支持", "默认浏览器；可选 Godot / Unity / Unreal"],
+          ["核心配置", "project.yaml（引擎、命名、modes）"],
+          [" rigor 档位", "minimal（默认）/ standard / full"],
+          ["唯一贡献者", "Donchitos（44 次提交）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "贡献者列表只有作者一人（44 次提交）。这是个高度个人化设计的产品——从 49 个 agent 的层级到 rigor 档位的设计哲学，全是一个人的判断。",
+        "items": [
+          { "name": "Donchitos", "role": "作者 · 44 次提交（唯一贡献者）", "note": "仓库所有者，整套工作室方法论的作者。", "url": "https://github.com/Donchitos" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "/prototype 首个可玩游戏", "desc": "问几个问题 → 一页 brief → 双击即玩的浏览器游戏，构建前经过无头浏览器自检。" },
+          { "title": "边说边改", "desc": "每次改动对照「要保留/要避免」检查，接受的每次改动都是一个可回退 checkpoint；可加每个数值都有滑块的调参面板。" },
+          { "title": "/cut 收尾", "desc": "提出该砍什么、打磨清单、以及游戏上市日期；读 project.goal 判断你要的是 jam 游戏还是卖钱的游戏。" },
+          { "title": "养成正式项目", "desc": "喜欢后长成 Vite + TypeScript 的正式 web 项目，参数进数据文件，有测试和构建，一次加一个功能。" },
+          { "title": "引擎路线", "desc": "/setup-engine 固定引擎版本并写参考文档；Godot/Unity/Unreal 支持已建好但作者标注尚未同等验证。" },
+          { "title": "多入口", "desc": "/start 判断你在哪一步、/next-step 报下一步、/brainstorm 从零探索、/project-stage-detect 分析现有项目。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "clone 或用模板，在项目根目录（有 CLAUDE.md 和 project.yaml 的那层）开 Claude Code，然后 /prototype 加你的想法。作者的细节提醒很到位。",
+        "items": [
+          {
+            "title": "克隆进项目",
+            "desc": "clone 或用 GitHub template 建自己的仓库。",
+            "code": "git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game\ncd my-game"
+          },
+          {
+            "title": "在根目录开 Claude Code", "desc": "必须在有 CLAUDE.md 和 project.yaml 的根目录启动；在 src/ 这种子目录开会跳过项目的 hook、deny 规则和 ask-first 权限模式。",
+            "code": "claude"
+          },
+          {
+            "title": "开始做游戏",
+            "desc": "打 /prototype 加一句话想法；或跑 /start 让它问你在哪一步再引导。/start 不做假设。",
+            "code": "/prototype a fishing game where the rare fish only bite at dusk\n# 或 /start"
+          },
+          {
+            "title": "前置依赖", "desc": "要 Git、Claude Code、Python 3（读 project.yaml，缺了所有设置静默回默认）、Bash（跑 hook）、Chrome/Edge/Chromium（截图自检）；可选 Node.js 和 jq。hook 缺工具会优雅降级，只有一个例外：没 Python 时禁止提交数据 JSON。",
+            "code": "# Python 3, Bash, Chrome/Edge/Chromium 必装；Node.js 与 jq 推荐"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是个「流程即代码」的模板：49 个 agent 和 75 个技能组织在 .claude/ 下，project.yaml 是单一事实源，引擎参数集中在一张 tsv 表里。",
+        "tree": [
+          "Claude-Code-Game-Studios/",
+          "├── .claude/              49 agents + 75 skills + hooks/deny 规则",
+          "├── .claude/engines/engines.tsv   引擎目录与默认命令（单一表）",
+          "├── project.yaml          单一事实源：引擎、命名、modes（严格度）",
+          "├── design/               game-brief.md 等设计文档",
+          "├── production/           养成正式项目后的产物",
+          "├── prototypes/           首次构建的浏览器游戏",
+          "├── src/                  源码",
+          "├── studio-tests/         工作室流程自测",
+          "├── docs/                 文档（含引擎参考）",
+          "├── CLAUDE.md             项目级指令",
+          "└── UPGRADING.md / CHANGELOG.md / SECURITY.md"
+        ],
+        "modules": [
+          [".claude/", "工作室本体：agent 层级、skill 工作流、hook 与 ask-first 权限都在这里。"],
+          ["project.yaml", "行为单一事实源；modes.rigor 是六旋钮（GDD 要求、文档密度、QA、故事粒度、review 人数、团队规模）的前门。"],
+          ["engines.tsv", "每个引擎的目录和默认命令集中一张表，新增引擎改这里。"],
+          ["design/ + prototypes/", "brief 与首次构建产物；游戏本身刻意不随仓库分发，避免杂物。"]
+        ],
+        "stack": ["Shell", "MIT", "Claude Code", "Python 3", "Bash hooks", "Vite/TypeScript（养成后）"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句极简的场景开头——描述一个游戏，Claude Code 问几个问题、写一页 brief、建一个能玩的浏览器游戏，然后你一步步改它、养它、完成它。先让读者看到全流程，再展开每个环节的细节。",
+          "它对「证据」的处理很克制且有分寸：「What it has been shown to do」一节明确区分三类——已验证的（首次构建 brief 盲测胜出、一个游戏养成六 story）、只有一个样本不成规律的、以及「尚未验证」的引擎路线。还直说游戏本身不放在仓库里，因为「别人的游戏在 repo 里是杂物，不是证据」。这种不拿样例撑场面、只拿方法说话的态度，反而更可信。",
+          "配置部分的设计哲学写得很透：为什么默认 minimal（更重的档位成本更高却不产生更好结果，新人接手也拿不到回报），两个逃生舱（systemoverrides 让单个系统走高标准、testing.strict 按测试类型决定缺证据是阻断还是警告），哪些设置是个人可覆盖的（reviewmode、team.size、automation 走 gitignore 的 project.local.yaml）。这不是功能说明书，是设计决策记录。",
+          "前置依赖那段把「缺了会怎样」写得很具体：没 Python 所有设置静默回默认、没 Chrome 自检标 not assessed、Windows 没 Bash hook 自己跳过并在会话开始时提示。把失败模式前置说明，是实践过的人才会写的。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把 agent 协作做成了真实工作室层级，49 agent + 75 skill，流程完整",
+          "brief → 可玩游戏 → 自检 → 养成正式项目的全链路设计，思路清晰",
+          "交付前真在无头浏览器里跑、截图检查 UI 问题，并诚实标「尚未人玩」",
+          "modes.rigor 用六个旋钮的前门设计，简单项目轻、复杂项目可加严",
+          "每个接受的改动都是 checkpoint，可回退，养成后一次一个功能可复现"
+        ],
+        "watch": [
+          "依赖重：Python 3 + Bash + Chrome 必装，缺一个就少一层验证",
+          "引擎路线（Godot/Unity/Unreal）作者自己标注尚未同等验证，别当成熟功能",
+          "唯一贡献者，没有社区缓冲，长期维护看个人投入",
+          "本质是模板，产出质量仍取决于你描述需求的清晰度和 claude 模型能力",
+          "最近推送 2026-11-09，相比其它活跃项目略旧，留意是否仍在迭代"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Donchitos/Claude-Code-Game-Studios"],
+          ["README", "https://github.com/Donchitos/Claude-Code-Game-Studios#readme"],
+          ["升级指南", "https://github.com/Donchitos/Claude-Code-Game-Studios/blob/main/UPGRADING.md"],
+          ["设计哲学", "https://github.com/Donchitos/Claude-Code-Game-Studios/tree/main/docs"],
+          ["贡献说明", "https://github.com/Donchitos/Claude-Code-Game-Studios/blob/main/CONTRIBUTING.md"],
+          ["贡献者", "https://github.com/Donchitos/Claude-Code-Game-Studios/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

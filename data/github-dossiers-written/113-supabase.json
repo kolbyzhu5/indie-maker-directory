@@ -1,0 +1,177 @@
+{
+  "supabase/supabase": {
+    "asOf": "2026-12-11",
+    "verdict": "Supabase 是「用开源工具拼出来的 Firebase」：给每个项目一个专属 Postgres 数据库，再配上认证、自动生成 REST/GraphQL API、实时订阅、函数、文件存储和 AI/向量工具箱。11.6 万星、TypeScript、Apache-2.0。它的哲学写在 README 里——凡是 MIT/Apache 等宽松许可的现成工具就用并支持，没有就自己造且开源；Postgres、PostgREST、GoTrue、Realtime、Storage 各司其职。真正的价值是把一整套后端能力打包成「注册即用」的托管平台，同时允许自托管。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Postgres 开发平台，用企业级开源工具实现 Firebase 的那些能力。README 的定位句很直白——「Supabase is the Postgres development platform. We're building the features of Firebase using enterprise-grade open source tools.」",
+          "它给每个项目一个专属 Postgres 数据库，然后围绕这个数据库堆能力：托管 Postgres、认证与授权、自动生成 API（REST + GraphQL）、实时订阅、数据库函数、Edge Functions、文件存储、AI + 向量/嵌入工具箱、Dashboard。勾选项列出来，基本就是一整套后端即服务（BaaS）。",
+          "「How it works」段讲清架构哲学：Supabase 是若干开源工具的组合，目标是用开源产品做出 Firebase 的体验，但明确「不是和 Firebase 一一映射」。原则是——如果工具已存在且是 MIT/Apache 2 或等价宽松许可，就用它、支持它；如果不存在，就自己造并开源。",
+          "具体分工：Postgres 是 30 多年历史的成熟对象关系数据库；Realtime 是 Elixir 服务，轮询 Postgres 复制槽、把变更转 JSON 经 websocket 广播给授权客户端；PostgREST 把 Postgres 直接变成 RESTful API；GoTrue 是基于 JWT 的认证 API；Storage 是 S3 文件管理 REST API、权限交给 Postgres；pggraphql 提供 GraphQL 扩展；postgres-meta 是管理 Postgres 的 REST API；Envoy 做边缘代理。",
+          "定位是托管平台：注册即用、无需安装；同时支持自托管和本地开发。客户端库走模块化路线，每个子库只对接一个外部系统，覆盖 JavaScript/TypeScript、Flutter、Swift、Python、C#、Kotlin、Go、Java、Ruby 等。",
+          "截至 2026-12-11，约 11.6 万星、1.5 万 fork、1,496 个开放 issue，2019-10-12 创建、最近推送当天。主语言 TypeScript，Apache-2.0。贡献者 joshenlim（5,048）、kiwicopple（3,419）、MildTomato（2,944）领先，是大型活跃社区项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "supabase/supabase"],
+          ["形态", "Postgres 后端即服务平台（托管 + 可自托管）"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0"],
+          ["Stars / Forks", "115,964 / 15,169"],
+          ["开放 issues", "1,496"],
+          ["创建 / 最近推送", "2019-10-12 / 2026-12-11"],
+          ["核心", "每个项目一个专属 Postgres 数据库"],
+          ["能力", "认证授权、REST/GraphQL API、实时订阅、函数、存储、AI/向量工具、Dashboard"],
+          ["架构组件", "Postgres + PostgREST + GoTrue + Realtime(Elixir) + Storage + pggraphql + postgres-meta + Envoy"],
+          ["实时机制", "轮询 Postgres 复制 → 转 JSON → websocket 广播给授权客户端"],
+          ["客户端库", "JS/TS、Flutter、Swift、Python、C#、Kotlin、Go、Java、Ruby 等"],
+          ["客户端策略", "模块化，每个子库对接单一外部系统"],
+          ["使用方式", "注册即用托管平台，也可自托管与本地开发"],
+          ["开发栈", "pnpm workspace + turbo monorepo，Deno/Edge Functions"],
+          ["支持渠道", "社区论坛、GitHub Issues、邮件支持、Discord"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "超大规模开源项目，头部贡献者提交量都在数千级别，joshenlim 一人超 5,000 次提交，说明这是全职团队 + 活跃社区的组合，不是业余项目。",
+        "items": [
+          { "name": "joshenlim", "role": "5,048 次提交", "note": "最高产贡献者。", "url": "https://github.com/joshenlim" },
+          { "name": "kiwicopple", "role": "3,419 次提交", "note": "联合创始人级人物。", "url": "https://github.com/kiwicopple" },
+          { "name": "MildTomato", "role": "2,944 次提交", "note": "核心维护者。", "url": "https://github.com/MildTomato" },
+          { "name": "saltcod", "role": "2,505 次提交", "note": "核心贡献者。", "url": "https://github.com/saltcod" },
+          { "name": "alaister", "role": "1,459 次提交", "note": "核心贡献者。", "url": "https://github.com/alaister" },
+          { "name": "fsansalvadore", "role": "1,280 次提交", "note": "活跃贡献者。", "url": "https://github.com/fsansalvadore" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "当后端用", "desc": "一个 Postgres 数据库 + 认证 + 自动生成 API，省掉自搭后端。" },
+          { "title": "实时应用", "desc": "Realtime 订阅数据库增删改，websocket 推送给授权客户端。" },
+          { "title": "认证授权", "desc": "GoTrue 提供 JWT 认证，支持多种登录与 OAuth。" },
+          { "title": "文件存储", "desc": "Storage 用 S3 存文件、Postgres 管权限。" },
+          { "title": "AI 与向量", "desc": "pgvector 嵌入、向量检索工具箱，做 RAG 和 AI 应用。" },
+          { "title": "Edge Functions", "desc": "Deno 运行时写边缘函数，靠近用户执行。" },
+          { "title": "Firebase 替代", "desc": "用开源栈获得 Firebase 式体验，数据不被单一厂商锁定。" },
+          { "title": "自托管", "desc": "不想用托管就自托管，本地开发同样支持。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快路径是注册 Supabase 托管服务，创建项目即用；想掌控数据就自托管。客户端库按语言选，模块化引入。",
+        "items": [
+          {
+            "title": "创建托管项目",
+            "desc": "官网注册、新建项目，自动获得专属 Postgres 与 Dashboard。",
+            "code": "# supabase.com 注册 → New project\n# 得到 Postgres 数据库 + API URL + anon/service key"
+          },
+          {
+            "title": "建表并自动生成 API",
+            "desc": "在 Dashboard 或 SQL 建表，PostgREST 自动生成 REST API。",
+            "code": "create table notes (\n  id bigint generated always as identity primary key,\n  content text\n);"
+          },
+          {
+            "title": "JS 客户端读写",
+            "desc": "supabase-js 模块化包含 postgrest/auth/realtime/storage/functions 子库。",
+            "code": "import { createClient } from '@supabase/supabase-js'\nconst sb = createClient(URL, ANON_KEY)\nconst { data } = await sb.from('notes').select('*')"
+          },
+          {
+            "title": "开启实时订阅",
+            "desc": "订阅表变更，Realtime 经 websocket 推送。",
+            "code": "sb.channel('notes').on('postgres_changes',\n  { event: '*', schema: 'public', table: 'notes' },\n  payload => console.log(payload)\n).subscribe()"
+          },
+          {
+            "title": "加认证",
+            "desc": "GoTrue 提供邮箱/OAuth 登录与 JWT 会话。",
+            "code": "const { data } = await sb.auth.signInWithPassword({\n  email, password\n})"
+          },
+          {
+            "title": "本地 / 自托管",
+            "desc": "用 CLI 本地起一套，或用 docker 自托管。",
+            "code": "supabase init && supabase start\n# 或 docker compose（仓库 docker/ 目录）"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个 pnpm + turbo 的巨型 monorepo：apps/ 放应用，packages/ 放共享库，各后端组件（auth/realtime/storage/postgrest 等）各有独立目录，i18n、examples、e2e、supabase 目录一应俱全。",
+        "tree": [
+          "supabase/",
+          "├── apps/                 应用（Dashboard、Studio 等）",
+          "├── packages/             共享库与客户端相关包",
+          "├── supabase/             Supabase 平台自身配置/迁移",
+          "├── blocks/               可复用块",
+          "├── examples/             示例项目",
+          "├── i18n/                 国际化",
+          "├── docker/               自托管容器编排",
+          "├── e2e/                  端到端测试",
+          "├── scripts/              脚本",
+          "├── docs/ (外部)          文档在 supabase.com/docs",
+          "├── pnpm-workspace.yaml turbo.jsonc package.json  构建编排",
+          "└── AGENTS.md CLAUDE.md CONTRIBUTING.md DEVELOPERS.md LICENSE(Apache-2.0)"
+        ],
+        "modules": [
+          ["apps/", "Dashboard、Studio 等面向用户的应用层。"],
+          ["packages/", "共享 TypeScript 库，客户端与服务复用。"],
+          ["supabase/", "平台自身的数据库迁移与配置，是「数据库即代码」的落点。"],
+          ["docker/", "自托管所需容器编排，支撑「可自托管」承诺。"],
+          ["blocks/ examples/", "可复用块与示例，降低上手门槛。"],
+          ["pnpm-workspace.yaml turbo.jsonc", "monorepo 构建与任务编排，管理数十个子包。"]
+        ],
+        "stack": ["TypeScript", "Postgres", "PostgREST", "GoTrue", "Realtime(Elixir)", "Storage(S3)", "Deno", "pgvector", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一张功能勾选项清单把能力全景摊开——托管数据库、认证授权、REST/GraphQL、实时、函数、Edge Functions、存储、AI/向量、Dashboard，每个都带 Docs 链接。这种「清单式」开头让人 10 秒判断是否满足需求。",
+          "Community & Support 段按场景分流：论坛适合讨论与最佳实践，GitHub Issues 报 bug，邮件处理数据库/基础设施问题，Discord 社交。分流清晰，减少支持压力。",
+          "How it works 是最有信息量的一段：先讲哲学（用开源工具做 Firebase 体验、宽松许可优先、没有就自己造），再逐个介绍组件（Postgres、Realtime 的复制轮询机制、PostgREST、GoTrue、Storage、pggraphql、postgres-meta、Envoy）。这段本质是架构图文字版。",
+          "Client libraries 用一张大表格列出各语言官方与社区客户端，以及每个子库（postgrest/auth/realtime/storage/functions）的对应实现。表格很长但结构清楚，体现「模块化客户端」策略——每个子库独立对接一个外部系统。",
+          "整体看，README 是「产品能力 + 架构哲学 + 生态地图」三合一。它不教具体用法（都外链到文档站），而是回答三个问题：你能做什么、怎么搭出来的、有哪些语言的客户端。这是成熟平台项目的典型 README 形态。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "一个平台覆盖后端大部分需求，数据库 + 认证 + API + 存储 + 实时 + AI",
+          "以 Postgres 为核心，数据可移植、不被私有格式锁定",
+          "架构组件都是开源可审计工具，可自托管",
+          "自动生成 REST/GraphQL API，开发效率高",
+          "客户端语言覆盖广，模块化引入灵活",
+          "Apache-2.0 + 超大社区，生态与文档成熟"
+        ],
+        "watch": [
+          "托管服务按用量计费，规模化后成本需评估",
+          "能力面广，配置与安全（RLS、密钥管理）需认真学习",
+          "组件多、monorepo 庞大，自托管运维复杂度不低",
+          "1,496 个开放 issue，问题面广",
+          "自动生成 API 的便利伴随权限配置责任，配错易出安全问题",
+          "从 Firebase 迁移有概念映射成本，非一一对应"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/supabase/supabase"],
+          ["官网", "https://supabase.com"],
+          ["文档", "https://supabase.com/docs"],
+          ["Discord 社区", "https://discord.supabase.com"],
+          ["自托管指南", "https://supabase.com/docs/guides/self-hosting"],
+          ["贡献指南", "https://github.com/supabase/supabase/blob/master/DEVELOPERS.md"]
+        ]
+      }
+    ]
+  }
+}

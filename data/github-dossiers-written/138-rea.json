@@ -1,0 +1,165 @@
+{
+  "morluto/rea": {
+    "asOf": "2026-12-11",
+    "verdict": "REA（Reverse Engineer Anything）把「逆向工程」变成 coding agent 的一项能力：你问 agent 某个 app/游戏/网站的一个功能是怎么实现的，REA 让它在没有源码的情况下看进去——查 native 二进制、JavaScript/Electron app、.NET 程序集、网站、Android app、固件——给出带证据和局限的解释，还能照着实现一个版本。通过 MCP 接入 agent，也能 CLI 直接用，分析在你本机跑。TypeScript、MIT、495,980 星、119,339 fork（全站星/fork 量级最高之一），2026-04 建仓。踩中的点是「让 AI 真正看懂已有软件并复刻」——但许可证与合规边界被反复强调，是采用前必须读清的部分。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：让 coding agent 能逆向任何东西——从 app 行为到 native 二进制。README 的标语是「Reverse engineer anything, Reimagine everything」，场景是：你在一个 app 里看到想要的功能，让 agent 用 REA 调查它——在没有源码的情况下检查 app、解释功能怎么工作、给出证据、并为你的项目构建一个版本。",
+          "REA 把 agent 接到一组工具上：检查 native 二进制、JavaScript/Electron app、.NET 程序集、网站，还能用来做 Android app、固件、录制好的运行时与网络活动分析；命令行工具能跑同样的步骤。分析在你本机进行，结果包含每个结论背后的证据和局限。",
+          "工作方式四步：① 你问 agent 关于本机某个 app/游戏/网站的问题；② REA 用 Hopper/Ghidra/IDA 等工具替 agent「看进去」，找到功能背后的代码；③ agent 读证据（代码、用在哪、还有什么未知），可继续追问；④ agent 用学到的解释功能，或为你的项目构建并测试一个版本。agent 通过 MCP 连 REA，CLI 跑同样步骤。",
+          "README 的 Showcases 很能说明能力边界：让 Chrome 小恐龙游戏加速并做个速度滑块（找到加速规则再重建）；追踪 Notion 桌面版如何把文字/HTML 从页面复制到剪贴板；逆向 Aegis 验证器六位登录码的生成并用可调时钟重建；恢复 DX-Ball 砖块位置如何决定击中音效的声像，并用 3,205 个案例对照重建的 C 与原件；解 CTF flag checker（把检查转成方程）；恢复 PC-98 游戏 TH04 的弹幕环排布与瞄准逻辑。每个案例都以「一句提问」开头，附案例研究与验证方式。",
+          "合规是 REA 的重心：免责声明明确用于合法研究、教育、互操作、软件保存和你拥有或获授权分析的软件；商业工具（IDA Pro/Hex-Rays、Hopper、JEB）必须合法取得授权，REA 不授予任何工具许可、密钥或激活；破解版、盗用密钥、未授权共享密钥、绕过许可限制都不被允许。REA 自身代码 MIT，第三方材料保留各自许可。",
+          "截至 2026-12-11，约 495,980 星、119,339 fork、1,272 个开放 issue，2026-04-14 创建、最近推送 2026-12-11。主语言 TypeScript，MIT。贡献者 morluto（6,576）、vincentkoc（2,965）领先。仓库是复杂 monorepo（src/ bridge/ native/ website/ 等 + 多套 vitest 配置 + Frida 验证相关测试），工程规模大。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "morluto/rea"],
+          ["全称", "REA: Reverse Engineer Anything"],
+          ["形态", "逆向工程工具集（MCP server + CLI + agent 技能）"],
+          ["主语言 / 许可证", "TypeScript / MIT（第三方材料各自许可）"],
+          ["Stars / Forks", "495,980 / 119,339"],
+          ["开放 issues", "1,272"],
+          ["创建 / 最近推送", "2026-04-14 / 2026-12-11"],
+          ["定位", "让 agent 在无源码情况下看懂 app/二进制并复刻功能"],
+          ["可分析目标", "native 二进制、JavaScript/Electron、网站、.NET 程序集、Android app、固件、录制运行时/网络活动"],
+          ["深度分析工具", "Hopper / Ghidra / IDA / Kuna（需自行合法取得）"],
+          ["接入方式", "MCP（agent）+ CLI（npx rea-agents）+ 技能"],
+          ["分析位置", "本机运行，结果含证据与局限"],
+          ["附加能力", "CLI 分析、练习环境（Build an RL environment）"],
+          ["合规", "仅限合法研究/教育/互操作/保存/授权分析；不授予商业工具许可"],
+          ["官网", "rea.tools"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "由 morluto 主导，多名贡献者参与，含东方 Project（touhou）相关贡献者（项目 TOPICS 含 touhou、展示案例含 TH04）。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "morluto", "role": "6,576 次提交 / 作者", "note": "项目作者与核心维护者。", "url": "https://github.com/morluto" },
+          { "name": "vincentkoc", "role": "2,965 次提交 / 核心", "note": "核心贡献者。", "url": "https://github.com/vincentkoc" },
+          { "name": "N0zoM1z0", "role": "750 次提交", "note": "贡献者。", "url": "https://github.com/N0zoM1z0" },
+          { "name": "kaoru0822-kitauji", "role": "674 次提交", "note": "贡献者。", "url": "https://github.com/kaoru0822-kitauji" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "看懂一个功能怎么实现", "desc": "没有源码也能查 native 二进制/JS/Electron/.NET/网站，找出功能背后的代码与证据。" },
+          { "title": "照着实现一个版本", "desc": "agent 用学到的东西为你的项目构建并测试一个版本（如小恐龙加速滑块、Aegis 验证码）。" },
+          { "title": "命令行同样能跑", "desc": "npx rea-agents analyze-javascript-application 等命令，终端里做同样分析。" },
+          { "title": "深度反编译", "desc": "接 Hopper/Ghidra/IDA/Kuna 做 native 反编译（需自行合法授权）。" },
+          { "title": "带证据与局限", "desc": "每个结论附代码位置、使用点和未知项，不是黑盒给答案。" },
+          { "title": "练习环境", "desc": "把录制的 web session 或 Linux 桌面 app 做成可复现练习环境，让 agent 练任务并校验结果。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "在 rea.tools 跟着 setup 走（它会给一段 prompt 让 agent 自己装）；装好后向 agent 提一个关于本机 app 的问题即可开始调查。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "跟着 rea.tools 的 setup guide，选 agent、批准计划、重启 agent；setup 会先备份你现有配置。",
+            "code": "# 从 trusted 目录（非待分析项目）运行\nnpx rea-agents@latest setup\n# 选 agent、批准计划、重启 agent"
+          },
+          {
+            "title": "配置深度分析工具（可选）",
+            "desc": "native 反编译需支持目标格式与宿主 OS 的 provider（Hopper/Ghidra/IDA/Kuna）；setup 可在询问后帮你装 Hopper（须自行合法授权）。",
+            "code": "# 已有 Ghidra/IDA？见官方「use Ghidra or IDA with an AI agent」"
+          },
+          {
+            "title": "提出第一个问题",
+            "desc": "问 agent 本机某个 app/游戏/网站的功能怎么实现，REA 会看进去并给出证据。",
+            "code": "# 例如：这个 app 的复制按钮是怎么把 HTML 放进剪贴板的？"
+          },
+          {
+            "title": "用 CLI / 更新",
+            "desc": "终端里也能跑分析；更新就是重跑 setup 或让 agent 更新 REA。",
+            "code": "npx -y rea-agents@latest analyze-javascript-application /path/to/app --json\nnpx rea-agents@latest setup  # 更新"
+          },
+          {
+            "title": "读合规边界",
+            "desc": "只用在你拥有或获授权分析的软件上；商业工具的许可/密钥自行合法取得。",
+            "code": "# 详见 DISCLAIMER.md 与 README License 段"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "复杂的 TypeScript monorepo：src/ 主源码、bridge/ native/ 桥接与原生层、website/ 官网、多套 vitest/stryker 测试配置。按缓存目录树拆解。",
+        "tree": [
+          "rea/",
+          "├── src/                  主源码（工具、provider、MCP/CLI）",
+          "├── bridge/ native/       桥接层与原生分析组件",
+          "├── third_party/ licenses/ 第三方材料与许可",
+          "├── website/ docs/ examples/  官网、文档、示例",
+          "├── scripts/ server.json mcp.json  脚本与 MCP/server 配置",
+          "├── tests/ vitest*.config.ts  单元与多 lane 测试",
+          "├── stryker*.config.mjs    变异测试配置",
+          "├── install.sh turbo.json package.json  安装与构建",
+          "├── .agents/ .claude-plugin/ .codex-plugin/ .cursor-plugin/  各 agent 集成",
+          "└── DISCLAIMER.md SECURITY.md THIRD_PARTY_NOTICES.md  合规与安全"
+        ],
+        "modules": [
+          ["src/", "核心：分析工具、provider 选择、MCP 契约与 CLI。"],
+          ["bridge/ native/", "原生二进制分析桥接与运行时。"
+          ],
+          ["tests/ + vitest/stryker 配置", "多验证 lane（含 reverse-tools 语义/变异测试、Frida 验证）。"],
+          [".claude-plugin/ .codex-plugin/ .cursor-plugin/", "各 coding agent 的插件接入。"]
+        ],
+        "stack": ["TypeScript", "Node.js", "MCP", "Hopper/Ghidra/IDA/Kuna", "Frida", "Vitest", "Stryker", "Turbo"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句话立住愿景（See a feature you like. Understand how it works, down to the binary level.），紧接场景：问 agent 一个 app/游戏/网站，REA 让它看进去、解释、给证据、构建版本。第一屏就把「能干什么」说透。",
+          "What REA does 段把能力范围讲清（native 二进制、JS/Electron、.NET、网站，分析在本机、结果含证据与局限），Get started 段给可粘贴的 setup 流程，并主动照顾新手（beginner's guide / 什么是逆向工程）。",
+          "Showcases 是全文最有说服力的部分：六个案例每个都从「一句提问」开始，配案例研究链接，有的还附重建仓库。小恐龙加速、Notion 复制、Aegis 验证码、DX-Ball 声像（3,205 案例对照）、CTF flag、TH04 弹幕——既有常见 app 也有游戏/CTF，覆盖广度与验证严谨度同时展示。",
+          "How REA works 用四步把「你问 → REA 查 → agent 读证据 → agent 解释/构建」讲成一条链，并点明 agent 走 MCP、CLI 走同样步骤。What you can analyze 列目标类型，Also in the box 补上 CLI 与练习环境。",
+          "Documentation 段按用途分（安装/就绪排障/CLI 与证据/MCP 契约/工具目录），Community 给 Discord/X/issues。最值得注意的是 Disclaimer 与 License：把合法用途、商业工具授权、破解/盗密钥禁止逐条写明——对一个逆向工具，这种把合规边界放在显眼位置的写法，既是对用户负责，也是对自身的保护。",
+          "整体是「能力展示 + 证据导向 + 合规前置」的文档：先用案例证明能耐，再用证据与局限建立可信，最后用免责声明划清边界。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把逆向工程变成 agent 的一项能力，无源码也能解释并复刻功能，场景独特",
+          "覆盖范围广：native 二进制/JS/Electron/.NET/网站/Android/固件/录制活动",
+          "结果带证据与局限，不是黑盒给答案，可信度高",
+          "MCP + CLI 双入口，分析在本机跑",
+          "Showcases 有 3,205 案例对照等严谨验证，MIT 开源",
+          "49.6 万星、11.9 万 fork，社区关注度极高"
+        ],
+        "watch": [
+          "合规风险是首要考量：仅可用于拥有或授权分析的软件，边界被反复强调",
+          "深度反编译依赖 Hopper/Ghidra/IDA/Kuna 等商业工具，需自行合法授权（IDA Pro 等不便宜）",
+          "1,272 个开放 issue，功能与工具链仍在快速演进",
+          "逆向结果带局限，复杂/混淆目标的结论需人工核验",
+          "仓库工程复杂（monorepo + 多套测试 + native 层），自建与排障门槛高",
+          "许可证：REA 代码 MIT，但第三方材料与商业工具各有独立许可，不能一概而论"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/morluto/rea"],
+          ["官网", "https://rea.tools"],
+          ["Discord 社区", "https://discord.gg/reatools"],
+          ["免责声明", "https://github.com/morluto/rea/blob/main/DISCLAIMER.md"],
+          ["贡献指南", "https://github.com/morluto/rea/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

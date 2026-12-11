@@ -1,0 +1,162 @@
+{
+  "storytold/artcraft": {
+    "asOf": "2026-12-11",
+    "verdict": "ArtCraft 是给艺术家、设计师和 filmmakers 的「刻意创作引擎」——一句话定位是交互式 AI 图像与视频创作的 IDE：2D 构图、3D 布景、自选模型，把「抽卡式 prompt」变成可视化、可复现的精工流程。Rust 编写、43,458 星、Apache-2.0（也提供 MIT 双许可）。它是桌面应用，下载 Windows/macOS/Linux 稳定版即可；作者强调对构图、角色一致性和机位的控制——先搭场景再生成。README 的模型清单是 HTML 折叠表格，在素材里被清空，只留下分段标题，本文不臆造具体型号。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：交互式 AI 图像与视频创作的 IDE——「ArtCraft is the IDE for interactive AI image and video creation」。在 2D 里构图、在 3D 里布景、为作品挑合适的模型，用可视化工具把 prompting 变成 crafting，得到精确、可重复的结果。",
+          "产品立场写在开头：艺术家需要对构图、角色身份和机位的控制——「Build the scene before you generate it」。README 用一组预览视频 Demonstrate 高级创作能力（场景排布、画布编辑、场景重打光），并说更多预览在路上。",
+          "上手路径是「先快速探索再精修」：想快速试想法就从一句 prompt 开始，再用画布和场景工具打磨；图像 inpainting 和 image ingredients 等更细的预览还在陆续放出。",
+          "模型与供应商部分按能力的形态分类：图像、视频、音乐与音效（5 个）、3D 网格（11 个）、世界与高斯泼溅（5 个），并标注了「当前已禁用」和「受限、桌面 app 暂不可用」两类。计划接入 Kling、Google、Runway、Luma，也有意通过 OpenArt、Freepik 这类聚合器支持已有订阅。",
+          "下载与文档：稳定版覆盖 Windows、macOS、Linux，GitHub 上有最新构建（含 AppImage、DEB、RPM、Arch、Flatpak 包），也支持从源码构建；文档含开发配置、Linux 打包、开发者文档、桌面构建脚本、Roadmap 与 License。",
+          "截至 2026-12-11，约 43,458 星、6,624 fork、890 个开放 issue，2022-03-31 创建、最近推送 2026-12-10。主语言 Rust，双重许可 MIT 或 Apache-2.0（任选），版权归 2026 ArtCraft Team 与贡献者，第三方材料声明在 NOTICE。storytold 组织维护，dylanmtaylor（37 次提交）与 echelon（20）主导。仓库是大型 Rust 工程（crates/、artcraft-native/、frontend/、_database/ 等），带 SQLX、Sonar、Cranky 等工程配置。",
+          "来源边界：README 的模型清单是 HTML <details> + 表格，素材清洗后表格内容为空，只留下分类标题与注释，因此本文不列具体模型型号；预览视频（user-attachments 链接）在缓存里无法观看，效果描述以 README 文字为准。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "storytold/artcraft"],
+          ["形态", "交互式 AI 图像/视频创作桌面 IDE"],
+          ["主语言 / 许可证", "Rust / MIT 或 Apache-2.0（任选）"],
+          ["Stars / Forks", "43,458 / 6,624"],
+          ["开放 issues", "890"],
+          ["创建 / 最近推送", "2022-03-31 / 2026-12-10"],
+          ["定位", "为艺术家/设计师/影视创作者的刻意创作引擎"],
+          ["核心理念", "先搭场景再生成：控制构图、角色身份、机位"],
+          ["工作流", "prompt 快速探索 → 2D 画布 + 3D 布景精修 → 可复现结果"],
+          ["能力分类", "图像、视频、音乐音效(5)、3D 网格(11)、世界与高斯泼溅(5)"],
+          ["计划接入", "Kling、Google、Runway、Luma；聚合器 OpenArt / Freepik"],
+          ["平台", "Windows、macOS、Linux（含 AppImage/DEB/RPM/Arch/Flatpak）"],
+          ["官网", "getartcraft.com"],
+          ["来源边界", "模型清单为 HTML 表格，素材清洗后为空，未列具体型号"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "storytold 组织维护，dylanmtaylor 与 echelon 提交量领先；贡献者数据依据缓存。",
+        "items": [
+          { "name": "dylanmtaylor", "role": "37 次提交 / 最高", "note": "核心贡献者。", "url": "https://github.com/dylanmtaylor" },
+          { "name": "echelon", "role": "20 次提交", "note": "主要贡献者。", "url": "https://github.com/echelon" },
+          { "name": "FredApps", "role": "10 次提交", "note": "贡献者。", "url": "https://github.com/FredApps" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "2D 构图 + 3D 布景", "desc": "生成前先搭好场景，控制构图、角色身份与机位。" },
+          { "title": "可视化精修", "desc": "从一句 prompt 起步，用画布与场景工具打磨到精确可复现。" },
+          { "title": "场景排布与重打光", "desc": "scene blocking、canvas editing、scene relighting 等创作预览能力。" },
+          { "title": "图像 inpainting", "desc": "局部重绘与 image ingredients 等更细的创作控制（预览陆续放出）。" },
+          { "title": "多模态生成", "desc": "覆盖图像、视频、音乐音效、3D 网格、世界与高斯泼溅。" },
+          { "title": "自选模型供应商", "desc": "按作品挑模型，并计划接入更多供应商与已有订阅聚合器。" },
+          { "title": "桌面与多包分发", "desc": "三大平台稳定版 + Linux 多种包格式 + 源码构建。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么上手",
+        "intro": "README 给的是下载与文档入口；下面是按其描述整理的路径，具体功能以桌面 app 为准。",
+        "items": [
+          {
+            "title": "下载安装",
+            "desc": "取 Windows/macOS/Linux 稳定版，或 GitHub 最新构建。",
+            "code": "# 稳定版：getartcraft.com\n# 最新构建（含 AppImage/DEB/RPM/Arch/Flatpak）：GitHub Releases\n# 或从源码构建（见 README → Build from source）"
+          },
+          {
+            "title": "快速起想法",
+            "desc": "先用一句 prompt 探索方向。",
+            "code": "# 在 app 里输入一句 prompt 快速预览"
+          },
+          {
+            "title": "搭场景精修",
+            "desc": "用画布与 3D 场景工具打磨，先看整体排布再控机位。",
+            "code": "# 2D 画布编辑 + 3D scene blocking + scene relighting"
+          },
+          {
+            "title": "选模型生成",
+            "desc": "按作品类型（图像/视频/音效/3D/世界）挑合适模型。",
+            "code": "# 模型清单见 README 的 Images/Video/Music/3D/Worlds 分类\n# 部分型号标注「已禁用」或「受限，桌面 app 不可用」"
+          },
+          {
+            "title": "查文档",
+            "desc": "开发配置、Linux 打包、桌面构建脚本与 Roadmap 都在文档入口。",
+            "code": "# README → Documentation：Development setup / Linux packaging / Roadmap"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型 Rust 工程 + 前端，按缓存目录树拆解。",
+        "tree": [
+          "artcraft/",
+          "├── crates/                Rust 核心 crate",
+          "├── artcraft-native/       原生层",
+          "├── frontend/              前端界面",
+          "├── _database/ _docs/      数据库与内部文档",
+          "├── docs/ script/ packaging/  文档、脚本、打包",
+          "├── test_data/             测试数据",
+          "├── Cargo.toml Cargo.lock rustfmt.toml Cranky.toml  Rust 构建与检查",
+          "├── .sqlx/                  SQLX 编译期 SQL 校验",
+          "└── LICENSE-APACHE LICENSE-MIT NOTICE ROADMAP.md  许可与路线"
+        ],
+        "modules": [
+          ["crates/", "Rust 核心实现，多 crate 组织。"],
+          ["frontend/", "桌面应用的前端界面层。"],
+          ["artcraft-native/", "原生平台适配层。"],
+          ["_database/ + .sqlx/", "数据持久化与编译期 SQL 校验。"]
+        ],
+        "stack": ["Rust", "Cargo workspace", "SQLX", "前端框架（README 未点名）", "Cranky / Sonar / Coderabbit（工程工具）"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 以一个视频链接开场（主视频在 YouTube，因 GitHub media 问题改用 user-attachments 链接），随后一句定位——交互式 AI 图像与视频创作的 IDE，把 prompting 变成 crafting。开头就把「2D 构图、3D 布景、自选模型、精确可复现」四个关键词交代完。",
+          "「Show, Don't Tell」一节用预览视频代替文字吹嘘，强调艺术家要的是对构图、角色身份、机位的控制——「Build the scene before you generate it」，并诚实标注 scene blocking、canvas editing、scene relighting 等更多预览「coming」。这种诚实标注未完成项的做法，比堆功能清单可信。",
+          "「Quick and Easy Prompting」把入门门槛放低：先一句 prompt 试想法，再用工具精修；inpainting 与 image ingredients 同样标注在路上。",
+          "模型与供应商一节结构清晰，按图像/视频/音效/3D/世界分类并给出数量，脚注区分「已禁用」与「受限、桌面 app 不可用」，还点明未来要接的 Kling/Google/Runway/Luma 与聚合器订阅。",
+          "Downloads、Documentation、License 三节收尾：下载覆盖三平台与多种 Linux 包，文档给开发和打包指引，许可明确双选 MIT/Apache-2.0 并指向 NOTICE 的第三方声明。",
+          "来源边界：模型清单表格与所有预览视频在素材清洗/缓存中均无法读取，本文只写可确认的分类与数量；具体模型型号、界面交互细节未纳入，需到桌面 app 或官网核实。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把 AI 创作从抽卡式 prompt 转向可视化、可复现的精工流程，定位清晰",
+          "强调构图/角色一致性/机位控制，戳中专业创作者真实痛点",
+          "先搭场景再生成、2D+3D 结合，工作流设计有想法",
+          "多模态覆盖广：图像、视频、音效、3D 网格、高斯泼溅",
+          "Rust 实现、双许可 MIT/Apache-2.0、桌面多平台分发",
+          "README 诚实标注未完成预览与受限模型"
+        ],
+        "watch": [
+          "890 个开放 issue，项目体量大、迭代活跃但问题也不少",
+          "README 模型清单与预览视频在缓存中不可读，能力细节需到 app 核实",
+          "部分模型标注「已禁用」或「受限、桌面 app 不可用」，可用性受限",
+          "是桌面 IDE，不是轻量库，资源占用与硬件要求需自行评估",
+          "多个高级预览（scene blocking、inpainting 等）仍在路上，功能未完全落地",
+          "贡献者提交数偏低（最高 37 次），核心开发集中度与节奏需观察"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/storytold/artcraft"],
+          ["官网", "https://getartcraft.com"],
+          ["Roadmap", "https://github.com/storytold/artcraft/blob/main/ROADMAP.md"],
+          ["文档", "https://github.com/storytold/artcraft/tree/main/docs"]
+        ]
+      }
+    ]
+  }
+}

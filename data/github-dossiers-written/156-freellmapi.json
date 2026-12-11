@@ -1,0 +1,167 @@
+{
+  "tashfeenahmed/freellmapi": {
+    "asOf": "2026-12-11",
+    "verdict": "把 87 家免费 LLM 供应商、1,313 个免费模型端点、每月约 101 亿 token 的免费额度，收进一个 OpenAI 兼容的 /v1 端点——这是 FreeLLMAPI。智能路由、自动 failover、密钥加密存储，本地优先、单用户，「仅限个人实验」。TypeScript、MIT、64,359 星。注意：本次素材的 README 被清洗为阿拉伯语版，本文按语义转写中文，细节须对照英文原版核对。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：把 87 家免费 LLM 供应商、1,313 个免费模型端点、每月约 101 亿 token 的免费额度，收进一个 OpenAI 兼容的 /v1 端点。描述里写得很直白——「Smart routing, automatic failover, encrypted keys. Personal experimentation only.」",
+          "问题定义：每家严肃的 AI 实验室都给免费额度——每月几百万 token、每天几千次请求。单看每家都不够用，但加起来约 101 亿 token/月，覆盖 736 个模型家族、1,313 个供应商/模型端点，从轻快小模型到真正有能力的模型都有。麻烦在于手动拼：87 套 SDK、87 套限速、87 个可能失败的点。FreeLLMAPI 把这些收进一个 OpenAI 兼容端点：把任意 OpenAI 客户端指向你的本地服务器，请求就透明地路由到任何你加了 key 的供应商。",
+          "路由器行为：为每个请求选最佳可用模型，触发限速时自动切换到下一个供应商，并按 key 追踪消耗，让你始终保持在每家免费额度之下。密钥加密存储。",
+          "免费额度景观变化很快：供应商随时上新模型、下架模型、悄悄改额度。路由器每天两次从 freellmapi.co 拉取签名目录（Ed25519 验签），新模型、额度变化、兼容性修复自动到本地库，不用 git pull。免费版走月度快照（新模型 30 天后进入），付费版（$19/年或 $49 买断）当天同步——免费版目前落后约 303 个模型。",
+          "接口覆盖面是它的硬实力：全部 OpenAI 接口（/v1/chat/completions、/v1/responses、/v1/completions、/v1/images/generations、/v1/videos/generations、/v1/audio/speech、/v1/audio/transcriptions、/v1/embeddings、/v1/models，流式与非流式）；Anthropic Messages API（/v1/messages，让 Claude Code 和 Anthropic 官方 SDK 直接用）；Gemini 原生 /v1beta；可选的 Ollama 模拟。还有 fusion 多模型合成（默认 fusion 模型把请求并行发给一组免费模型，再由 judge 模型合成单一答案）、六种路由策略、每 key 的 RPM/RPD/TPM/TPD 计数器（自动学习供应商声明的上限）。",
+          "客户端兼容：Claude Code、Codex CLI、Gemini CLI、Cursor、Cline、Roo Code、OpenCode、Aider，以及 Continue、Goose、Qwen Code、Kilo Code、Crush、Zed、JetBrains AI、DeepSeek Harness、MiMo Code、AtomCode、OpenClaw、Hermes Agent、Pi、Reasonix、ZCode 等任何 OpenAI/Anthropic/Gemini/Ollama 兼容客户端。多数 agent 一条命令自配置：npx freellmapi setup-claude --url http://localhost:3001 --api-key <unified-key>。",
+          "截至 2026-12-11，约 64,359 星、9,580 fork、67 个开放 issue，2026-04-21 创建、最近推送 2026-12-10。主语言 TypeScript，MIT 许可，tashfeenahmed（779 次提交）主导。仓库含 server/、client/、cli/、desktop/、shared/、docker/ 等，README 有 12 种语言版本。定位是本地优先、单用户设计：key 存在你的 SQLite 里、加密存储，请求只从你的设备发往你启用的供应商。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "tashfeenahmed/freellmapi"],
+          ["形态", "免费 LLM 额度聚合网关（OpenAI 兼容 /v1）"],
+          ["主语言 / 许可证", "TypeScript / MIT"],
+          ["Stars / Forks", "64,359 / 9,580"],
+          ["开放 issues", "67"],
+          ["创建 / 摘要推送", "2026-04-21 / 2026-12-10"],
+          ["规模", "87 供应商 · 736 模型家族 · 1,313 免费端点 · ~101 亿 token/月"],
+          ["端点构成", "1,137 聊天 · 29 图像 · 41 音频 · 68 嵌入 · 19 转写 · 6 视频 · 13 判决"],
+          ["接口", "OpenAI 全套 + Anthropic /v1/messages + Gemini /v1beta + 可选 Ollama 模拟"],
+          ["路由", "六种策略；429/5xx 自动切换 + 冷却 + 轮换 key"],
+          ["fusion", "多模型并行 + judge 合成单一答案"],
+          ["目录同步", "每天 2 次拉签名目录（Ed25519）；免费版月度快照（落后 ~303 模型）"],
+          ["付费", "$19/年 或 $49 买断（Stripe，随时取消）；仅目录时效差异"],
+          ["客户端", "Claude Code、Codex、Gemini CLI、Cursor、Cline、Roo、OpenCode、Aider 等任意兼容客户端"],
+          ["部署", "Docker 一键脚本；桌面 app（macOS .dmg / Windows .exe / Microsoft Store）"],
+          ["设计立场", "本地优先、单用户；key 加密存 SQLite，请求只发往你启用的供应商"],
+          ["使用边界", "仅限个人实验（Personal experimentation only）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 tashfeenahmed 主导，suantea、tashdroid 次之；贡献者数据依据缓存。",
+        "items": [
+          { "name": "tashfeenahmed", "role": "779 次提交 / 作者", "note": "作者与核心维护者。", "url": "https://github.com/tashfeenahmed" },
+          { "name": "suantea", "role": "109 次提交", "note": "主要贡献者。", "url": "https://github.com/suantea" },
+          { "name": "tashdroid", "role": "85 次提交", "note": "主要贡献者。", "url": "https://github.com/tashdroid" }
+        ]
+      },
+      {
+        "desc": "能拿来干什么",
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "一个端点吃遍免费额度", "desc": "87 家供应商的免费额度收进一个 OpenAI 兼容 /v1。" },
+          { "title": "智能路由 + 自动切换", "desc": "按速度/能力/可靠性打分排序，429/5xx 自动换下一家，带冷却与 key 轮换。" },
+          { "title": "额度追踪", "desc": "每 (platform, model, key) 的 RPM/RPD/TPM/TPD 计数，自动学习供应商上限。" },
+          { "title": "fusion 多模型合成", "desc": "并行问一组免费模型，judge 模型合成单一答案。" },
+          { "title": "编码 agent 直连", "desc": "Claude Code/Codex 等一条命令自配置，或 launch 命令不落盘凭据。" },
+          { "title": "ChatGPT 桥接", "desc": "通过私有 MCP 隧道让 ChatGPT 用你的本地路由器。" },
+          { "title": "桌面 app", "desc": "菜单栏原生 app，本地跑路由器与控制台，实时请求统计。" },
+          { "title": "60 种语言界面", "desc": "控制台 60 种语言，RTL 语言自动翻转布局。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "Docker 一键安装，加 key、排 fallback 链、拿统一 key，然后把任意 OpenAI 客户端指过来。",
+        "items": [
+          {
+            "title": "一键安装",
+            "desc": "需要 Docker；脚本准备目录、生成加密 key、拉镜像、起容器，可安全重跑。",
+            "code": "curl -fsSL https://freellmapi.co/install.sh | bash"
+          },
+          {
+            "title": "配置",
+            "desc": "打开 localhost:3001，加供应商 key、排 Fallback Chain、拿统一 API key。",
+            "code": "# http://localhost:3001 → Keys 页加 key → 排 Fallback Chain → 复制统一 key"
+          },
+          {
+            "title": "接编码 agent",
+            "desc": "多数 agent 一条命令自配置（读目录、备份并合并现有配置）。",
+            "code": "npx freellmapi setup-claude --url http://localhost:3001 --api-key <unified-key>\n# 或 launch/launch-codex：凭据不落盘"
+          },
+          {
+            "title": "接任意 OpenAI 客户端",
+            "desc": "base URL 指到本地 /v1，用统一 key。",
+            "code": "# base URL: http://localhost:3001/v1\n# API key: 控制台给的统一 key"
+          },
+          {
+            "title": "终端管理 key",
+            "desc": "用控制台会话 token 管理供应商 key。",
+            "code": "npx freellmapi keys add|list|remove|test <platform>\n# FREELLMAPIDASHBOARDTOKEN 或 --token"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：server/client/cli/desktop 四层，多语言 README 齐全。",
+        "tree": [
+          "freellmapi/",
+          "├── server/               路由器与服务端",
+          "├── client/               Web 控制台（60 语言 i18n）",
+          "├── cli/                  npx freellmapi 命令行",
+          "├── desktop/              菜单栏桌面 app",
+          "├── shared/               共享代码",
+          "├── docker/ docker-compose.yml docker-entrypoint.sh  容器部署",
+          "├── docs/ examples/       文档与示例",
+          "├── README.md + 11 种语言 README  多语言文档",
+          "└── opencode.json package.json .env.example"
+        ],
+        "modules": [
+          ["server/", "核心路由器：六策略路由、failover、每 key 限速计数、目录同步。"],
+          ["client/", "控制台 UI：Keys 管理、Fallback Chain、i18n。"],
+          ["cli/", "setup-claude / launch / keys 等命令。"],
+          ["desktop/", "macOS/Windows 菜单栏 app，本地全功能。"]
+        ],
+        "stack": ["TypeScript", "Node.js", "SQLite（加密）", "Docker", "Ed25519 签名目录", "MCP", "Stripe（付费目录）"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头就是三行硬数字（101 亿 token/月、87 供应商、1,313 端点）加一句定位，然后立刻给 12 种语言切换与「阿拉伯语翻译可能滞后」的诚实声明——本次素材抽到的正是阿拉伯语版，本文按语义转写中文。",
+          "「为什么有这个项目」把价值逻辑讲得清楚：单家免费额度是玩具，加起来是 101 亿 token 的可用推理能力；手动拼要面对 87 套 SDK/限速/失败点，FreeLLMAPI 收成一个端点。还点出免费额度景观「每周都在变」，路由器自动拉签名目录保持更新。",
+          "供应商表格是 HTML 图片网格，清洗后只剩名字（Groq、Cerebras、OpenCode Zen、Mistral、OpenRouter、Cloudflare、Cohere、Z.ai、NVIDIA、HuggingFace、ModelScope），另支持自定义 OpenAI 兼容端点（llama.cpp、LM Studio、vLLM、Ollama）。",
+          "「怎么比」一节声明「基于公开文档，2026 年 7 月，欢迎纠错」；「优势」一节是全文最长，把接口覆盖、fusion、路由策略、每 key 计数、自更新目录逐条展开，末尾一句「范围故意收窄——见尚不支持的部分」。",
+          "快速开始、桌面 app、OpenAI 兼容客户端三节把部署与接入讲全：一键 Docker 脚本、Microsoft Store 签名版、launch 命令不落盘凭据、ChatGPT 走私有 MCP 隧道、终端 keys 命令。语言一节讲 60 种界面语言与 i18n 贡献路径。",
+          "来源边界：素材为阿拉伯语版且在「Premium」段落末尾被截断（付费细节未读完）；供应商 logo 表格与对比表在缓存中不可读，本文只写可确认的供应商名单；「个人实验专用」的定位说明免费额度的合规边界由各供应商条款决定，使用前自行确认。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把散落各家的免费额度聚合成一个 OpenAI 兼容端点，工程价值直接",
+          "接口覆盖极全：OpenAI 全套 + Anthropic + Gemini + Ollama 模拟",
+          "智能路由 + 自动 failover + 每 key 额度计数，免费额度利用率高",
+          "fusion 多模型合成是差异化功能，免费模型也能出高质量答案",
+          "本地优先、单用户、key 加密存 SQLite，隐私边界清楚",
+          "64,359 星、67 个 issue，社区热度高且问题可控"
+        ],
+        "watch": [
+          "描述明确「Personal experimentation only」，商用/生产使用有合规风险",
+          "免费额度由各供应商条款决定，随时可能收紧或失效，不能当基础设施依赖",
+          "免费版目录走月度快照，落后约 303 个模型，时效敏感场景要考虑付费版",
+          "素材为阿拉伯语版且被截断，本文为语义转写，细节须对照英文原版",
+          "付费版 $19/年或 $49 买断，本质是为目录时效付费，评估值不值",
+          "Docker 一键脚本会执行远程 shell，安装前建议先读脚本内容"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/tashfeenahmed/freellmapi"],
+          ["官网与模型目录", "https://freellmapi.co"],
+          ["安装文档", "https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md"],
+          ["简体中文 README", "https://github.com/tashfeenahmed/freellmapi/blob/main/README.zh-cn.md"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "alibaba/open-code-review": {
+    "asOf": "2026-12-11",
+    "verdict": "阿里巴巴内部 AI 代码审查助手开源版——过去两年服务数万开发者、发现数百万代码缺陷，经大规模验证后孵化成开源项目。5.9 万星，Apache-2.0，Go。核心设计是「确定性工程 × Agent 混合架构」：必须用工程保证的步骤（精确选文件、智能打包、细粒度规则匹配、独立的定位与反思模块）不交给 LLM，agent 只在动态决策与动态上下文检索上发力。直击通用 agent 做 code review 的三大痛点——覆盖不全、位置漂移、质量不稳。配一个模型端点就能用。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个 AI 驱动的代码审查 CLI 工具，读 Git diff、把变更文件交给一个带工具调用能力的 LLM agent，产出精确到行的结构化审查意见。",
+          "它出身不凡：源自阿里巴巴集团内部官方 AI 代码审查助手，过去两年服务数万开发者、发现数百万代码缺陷，在大规模场景下充分验证后才孵化成开源项目。README 强调「配一个模型端点即可开始」。",
+          "它不只是看 diff 的表面反馈——agent 能读完整文件内容、搜索代码库、检查其它变更文件拿上下文，产出深度审查。除 diff 审查外，ocr scan 支持全文件扫描，用于审查陌生代码库或没有有效 diff 的目录。",
+          "最关键的是它解释了「为什么不用通用 agent」。用 Claude Code + Skills 之类做 code review 会遇到三个痛点：覆盖不全（大改动集上 agent 偷懒，只审部分文件）、位置漂移（报的问题和实际代码位置对不上，行号飘）、质量不稳（自然语言驱动的 skill 难调试，prompt 稍变质量就剧烈波动）。根因是：纯语言驱动的架构对审查流程没有硬约束。",
+          "解法是确定性工程与 agent 各司其职。工程侧硬保证：精确选文件（哪些审、哪些过滤，确保不漏）、智能打包（相关文件如 messageen.properties 与 messagezh.properties 打成一个审查单元，每个 bundle 作为隔离上下文的子 agent，分治策略在大改动集上稳定且天然支持并发）、细粒度规则匹配（按每个文件特征匹配规则，模板引擎匹配比纯语言引导更稳定可预测）、独立的定位与反思模块（系统性提升意见的位置准确率和内容准确率）。agent 侧聚焦动态决策与上下文检索：深度为代码审查调优的 prompt 模板、从大规模生产数据的工具调用轨迹（调用频率、单工具重复率、新工具对调用链的影响）蒸馏出的专用工具集。",
+          "主力提交是 lizhengfeng101（331 次），wu21-web、chethanuk、Qiyuanqiii 等跟进。项目提供了多语言 README（中/日/韩/俄/土/法/越/印尼/葡）、AACR-Bench 基准评测、担任治理与保障文档。5.9 万星，Apache-2.0，官网 open-codereview.ai。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "alibaba/open-code-review（Apache-2.0）"],
+          ["形态", "AI 代码审查 CLI + Agent Skills + MCP Server"],
+          ["主语言 / 协议", "Go / Apache-2.0"],
+          ["Stars / Forks", "59,209 / 4,682"],
+          ["开放 issues", "319"],
+          ["创建 / 最近推送", "2026-05-18 / 2026-12-10"],
+          ["组织 / 主页", "alibaba（Organization）/ open-codereview.ai"],
+          ["出身", "阿里内部官方 AI 审查助手，2 年服务数万开发者、发现数百万缺陷"],
+          ["核心架构", "确定性工程（选文件/打包/规则/定位反思）+ Agent（动态决策/检索）"],
+          ["审查模式", "diff 审查 · 全文件 scan · 委派模式（用宿主 agent 模型）"],
+          ["评测", "AACR-Bench（真实 PR，多语言，资深工程师交叉校验）"],
+          ["前置要求", "Git >= 2.41；Win/macOS/Linux"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由阿里巴巴集团发起并开源，lizhengfeng101 是提交主力。这是企业背书的项目——有治理文件（GOVERNANCE.md）、保障案例（ASSURANCE_CASE.md）和路线图，维护偏组织化而非个人英雄。",
+        "items": [
+          { "name": "lizhengfeng101", "role": "331 次提交", "note": "提交主力，核心实现者。", "url": "https://github.com/lizhengfeng101" },
+          { "name": "wu21-web", "role": "41 次提交", "note": "", "url": "https://github.com/wu21-web" },
+          { "name": "chethanuk", "role": "40 次提交", "note": "", "url": "https://github.com/chethanuk" },
+          { "name": "Qiyuanqiii", "role": "28 次提交", "note": "", "url": "https://github.com/Qiyuanqiii" },
+          { "name": "stay-foolish-forever", "role": "23 次提交", "note": "", "url": "https://github.com/stay-foolish-forever" },
+          { "name": "alibaba", "role": "发起组织", "note": "阿里巴巴集团，项目开源方与背书方。", "url": "https://github.com/alibaba" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "行级精准审查", "desc": "读 Git diff + 完整文件 + 代码库上下文，产出精确到行的结构化意见，独立定位模块减少位置漂移。" },
+          { "title": "内置多语言规则", "desc": "NPE、线程安全、XSS、SQL 注入等规则按文件特征细粒度匹配，来源阿里大规模实践。" },
+          { "title": "大改动集稳定", "desc": "智能文件打包 + 子 agent 隔离上下文，分治并发，避免通用 agent 在大 diff 上偷懒漏审。" },
+          { "title": "全文件 scan", "desc": "ocr scan 审查整个仓库或指定目录，适合接手陌生代码库、没有有意义 diff 的场景。" },
+          { "title": "两种模型路径", "desc": "原生模式用 OCR 自己的 provider 配置；委派模式直接借用宿主 agent（如 Claude Code）的模型与认证，无需单独配 key。" },
+          { "title": "多 agent 集成", "desc": "以 Agent Skills 形式装进 Claude Code、Codex、Cursor、Antigravity、Kimi Code 等，也可用 CLI 或 MCP Server。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "两条主路径：装成 agent skill（推荐先试委派模式，不用配模型 key），或全局装 OCR CLI 原生审查（需配 provider）。都需要 Git >= 2.41。",
+        "items": [
+          {
+            "title": "装成 skill", "desc": "在要审查的项目里运行，安装器会引导选 skill 和 agent；缺 ocr 会引导安装。",
+            "code": "npx skills add alibaba/open-code-review\n# 或全局预装：npm install -g @alibaba-group/open-code-review"
+          },
+          {
+            "title": "委派模式（免配模型）", "desc": "OCR 负责选文件和规则解析，宿主 agent 负责分析定位报告，用宿主自己的模型和认证。",
+            "code": "ocr delegate preview\nocr delegate rule src/main.go src/handler.go\n# 对应命令 /open-code-review:delegate-review"
+          },
+          {
+            "title": "原生模式（配 provider）", "desc": "交互式引导选 provider、填 key、选模型，并自动测连通性。注意用的是 OCR 自己的配置，不是 Claude Code 订阅登录。",
+            "code": "npm install -g @alibaba-group/open-code-review\nocr config provider\nocr config model\nocr review"
+          },
+          {
+            "title": "常见审查场景", "desc": "工作区全量、当前分支、分支范围、单 commit、全文件扫描、断点续审、结果存 JSON。",
+            "code": "ocr review                              # 工作区全部变更\nocr review --from main --to feature-branch\nocr scan --path internal/agent             # 全文件扫描\nocr review --format json --output result.json\nocr session list                           # 续审"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Go 主工程（cmd/internal/acp）+ 多 agent 适配（skills/plugins + 各 *-plugin 目录）+ npm 分发 + 文档与基准，工程化治理文件齐备。",
+        "tree": [
+          "open-code-review/",
+          "├── cmd/ / internal/   Go CLI 与核心审查逻辑（选文件、打包、规则、定位、反思）",
+          "├── acp/               agent 相关协议/组件",
+          "├── skills/            Agent Skills（含委派技能）",
+          "├── plugins/ / .claude/ / .codex/ / .kimi-plugin/ / .antigravity-plugin/  多 agent 插件",
+          "├── npm/ / package.json / install.sh / install.ps1  分发与安装",
+          "├── extensions/ / integration 相关  扩展",
+          "├── docs/              文档、i18n 多语言 README、基准说明",
+          "├── examples/ / pages/ 例子与站点页面",
+          "├── scripts/ / bin/ / Makefile  构建与脚本",
+          "├── ASSURANCE_CASE.md / GOVERNANCE.md / ROADMAP.md  保障案例、治理、路线图",
+          "└── README.md（9 语言）/ LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["internal/", "确定性工程核心：文件选择、智能打包、规则匹配、独立定位与反思模块。"],
+          ["cmd/", "CLI 入口：review、scan、config、session、delegate 等子命令。"],
+          ["skills/", "给宿主 agent 用的技能包，委派模式的关键载体。"],
+          ["docs/i18n/", "9 种语言的 README，可见其国际化投入。"],
+          ["AACR-Bench 相关", "用真实开源 PR 评测审查质量，开发者意见与 AI 意见清洗后由资深工程师交叉校验。"]
+        ],
+        "stack": ["Go", "Apache-2.0", "Agent Skills", "MCP Server", "LLM Agent", "确定性工程", "多语言规则集"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头就放多语言切换（中/日/韩/俄/土/法/越/印尼/葡），可见国际化是认真做的。What is 段讲清出身：阿里内部官方 AI 审查助手，两年数万开发者、数百万缺陷，大规模验证后开源，配一个模型端点就能用；并说明它能读完整文件、搜代码库、看其它变更文件，不只是 diff 表面反馈，ocr scan 还能全文件审。",
+          "Benchmark 段介绍 AACR-Bench：用真实开源 PR 跨多语言评测，开发者评论与多个 AI 模型生成的评论都清洗后，由资深工程师交叉校验缺陷标注——这是它敢谈「质量」的底气。",
+          "Why 段是全篇最值得读的：先列通用 agent 做 review 的三痛点（覆盖不全、位置漂移、质量不稳）并点出根因「纯语言驱动缺乏硬约束」，再展开 Core Design 的确定性工程 × Agent 混合架构。工程侧四条硬保证（精确选文件、智能打包分治、细粒度规则匹配、独立定位与反思），agent 侧两块聚焦（场景调优 prompt、从生产工具调用轨迹蒸馏的专用工具集）。这段把「为什么不是又一个 prompt 工具」讲得非常有说服力。",
+          "How to Use 分 Agent Skills 和 CLI 两条路，并专门解释委派模式与原生模式的区别，反复提醒订阅登录不等于 API credential（Claude Code Team/Pro 不能直接拿来跑原生模式）。Quick Start 给了工作区/分支/分支范围/单 commit/全文件/续审/JSON 输出等完整场景命令。Documentation 指向官网 docs。整份 README 是一份「出身背书 + 评测 + 方法论 + 上手」的完整工程文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "阿里内部大规模验证出身（数万开发者、数百万缺陷），不是玩具项目",
+          "确定性工程 + Agent 混合架构直击通用 agent 三大痛点，方法论扎实",
+          "内置 NPE/线程安全/XSS/SQL 注入等多语言规则，开箱有沉淀",
+          "委派模式用宿主 agent 模型免配 key，门槛低；原生模式又可深度控制",
+          "AACR-Bench 基准 + 9 语言文档 + 治理/保障/路线图文件，企业工程完备度高"
+        ],
+        "watch": [
+          "原生模式需自己配 provider 与 key，且订阅登录不能直接当 API 凭据，易踩坑",
+          "工具较重：Go CLI + ocr + skills + Git 2.41+，安装链条比纯 skill 长",
+          "规则集偏传统缺陷（NPE/注入等），业务语义级问题仍需模型能力",
+          "项目较新（2026-05 创建），社区生态与第三方集成还在早期",
+          "两种模式能力不同（委派不跑 OCR 完整原生管线），需按场景选对"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/alibaba/open-code-review"],
+          ["官网", "https://open-codereview.ai"],
+          ["文档", "https://open-codereview.ai/docs"],
+          ["中文 README", "https://github.com/alibaba/open-code-review/blob/main/docs/i18n/README.zh-CN.md"],
+          ["治理文件", "https://github.com/alibaba/open-code-review/blob/main/GOVERNANCE.md"],
+          ["AACR-Bench 说明", "https://github.com/alibaba/open-code-review/blob/main/README.md#benchmark"],
+          ["贡献者", "https://github.com/alibaba/open-code-review/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

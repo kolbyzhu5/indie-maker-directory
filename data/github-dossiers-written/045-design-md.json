@@ -1,0 +1,141 @@
+{
+  "VoltAgent/awesome-design-md": {
+    "asOf": "2026-12-11",
+    "verdict": "一份「 DESIGN.md 设计系统」合集：把 Anthropic、Claude、Vercel、Linear、Figma、Notion、Stripe 等上百个知名网站的设计语言，分析成纯文本的 DESIGN.md 文件——拷进项目、告诉 AI「照这个风格建个页面」，就能生成视觉一致的 UI。13.9 万星、1.5 万 fork，MIT。核心洞察：Markdown 是 LLM 读得最好的格式，不需要 Figma 导出、JSON schema 或专门工具。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个精选的 DESIGN.md 合集——把开发者向网站的真实设计系统分析成 Markdown 文件，让 AI agent 照着生成一致风格的 UI。",
+          "用法极简：拷一个 DESIGN.md 到项目里，跟 AI 说「build me a page that looks like this」，就能生成与设计语言保持一致的高质量 UI。README 强调它有「真正的设计深度」——分析过的模式、token 和规则，而不是表面功夫。",
+          "什么是 DESIGN.md：一个纯文本设计系统文档，供 AI agent 读取以生成一致的 UI。就是个 Markdown 文件，没有 Figma 导出、没有 JSON schema、没有专门工具。丢到项目根目录，任何 AI 编码 agent 或 Google Stitch 立刻就懂你的 UI 该长什么样。因为 Markdown 是 LLM 读得最好的格式，没什么要解析或配置的。这个仓库提供从真实网站提取好的、开箱即用的 DESIGN.md。",
+          "合集按类别组织：AI & LLM Platforms（Anthropic、Character.AI、Claude、Cohere、DeepSeek、ElevenLabs、Gemini、Hugging Face、LangChain、Midjourney、OpenAI、Perplexity、Runway、v0 等）、Developer Tools & IDEs（Cursor、GitHub、GitLab、Raycast、Replit、Superhuman、Vercel、Warp 等）、Backend/Database/DevOps（Algolia、ClickHouse、Docker、MongoDB、PlanetScale、PostHog、Supabase 等）、Productivity & SaaS（Arc、Basecamp、Cal.com、Linear、Notion、Todoist、Zapier 等）、Design & Creative Tools（Airtable、Clay、Dribbble、Figma、Framer、Miro 等）。每一条不只给名字，还用一句话抓住设计精髓——比如 Linear 是「极简精确、紫色强调」，Vercel 是「黑白精确、Geist 字体」，Supabase 是「深翡翠主题、代码优先」。这种一句话画像本身就很有信息量。",
+          "还提供服务：可以请求指定网站的 DESIGN.md，包括私密专属交付；首页有把你的产品和开发者、设计师、vibecoder 一起展示的合作位。主页 getdesign.md 之类（这里是 getdesign.md/design-md-pro）暗示有商业化的 pro 版本。",
+          "贡献者很少（necatiozmen 68 次，其余个位数），但 13.9 万星、1.5 万 fork——说明它是「内容型爆款」：价值集中在合集本身，而非代码迭代。归属 VoltAgent 组织，MIT 开源。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "VoltAgent/awesome-design-md（MIT）"],
+          ["形态", "DESIGN.md 设计系统文档合集"],
+          ["主语言 / 协议", "文档合集（仓库标记 ?）/ MIT"],
+          ["Stars / Forks", "138,840 / 15,128"],
+          ["开放 issues", "309"],
+          ["创建 / 最近推送", "2026-03-31 / 2026-12-06"],
+          ["组织 / 主页", "VoltAgent / getdesign.md"],
+          ["核心格式", "DESIGN.md（纯 Markdown 设计系统）"],
+          ["覆盖类别", "AI/LLM · 开发工具 · 后端数据库 · SaaS · 设计工具"],
+          ["用法", "拷进项目 → 让 agent 照着生成一致风格 UI"],
+          ["特色", "可请求指定网站 / 私密专属交付"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "内容型项目，贡献者很少：necatiozmen 68 次为主力，其余都是 1-2 次的零星贡献。价值集中在合集内容而非代码，star/fork 极高说明需求旺盛。",
+        "items": [
+          { "name": "necatiozmen", "role": "主力 · 68 次提交", "note": "核心贡献者，合集主要维护者。", "url": "https://github.com/necatiozmen" },
+          { "name": "omeraplak", "role": "2 次提交", "note": "", "url": "https://github.com/omeraplak" },
+          { "name": "doanbactam", "role": "1 次提交", "note": "", "url": "https://github.com/doanbactam" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "风格一致 UI", "desc": "拷一个 DESIGN.md 进项目，让 agent 照着生成视觉一致的页面，不跑偏。" },
+          { "title": "真实设计深度", "desc": "每份含分析过的模式、token 和规则，是生产级设计语言提炼，不是表面描述。" },
+          { "title": "零工具链", "desc": "纯 Markdown，不要 Figma 导出/JSON schema/专门工具，丢进根目录即可。" },
+          { "title": "上百个品牌", "desc": "覆盖 Anthropic、Vercel、Linear、Figma、Notion、Supabase 等上百个知名网站。" },
+          { "title": "一句话画像", "desc": "每个品牌配一句设计精髓（配色、字体、CTA 风格），本身就是速查参考。" },
+          { "title": "定制请求", "desc": "可请求指定网站的 DESIGN.md，支持私密专属交付。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "浏览合集挑一个喜欢的品牌，把对应的 DESIGN.md 拷进项目根目录，然后让 AI agent 照着它建页面。",
+        "items": [
+          {
+            "title": "挑设计风格", "desc": "在合集里按类别浏览，找符合你产品气质的品牌 DESIGN.md。",
+            "code": "# 浏览 design-md/ 目录，按类别挑品牌"
+          },
+          {
+            "title": "拷进项目", "desc": "把选中的 DESIGN.md 放到项目根目录。",
+            "code": "cp design-md/<品牌>/DESIGN.md ./DESIGN.md"
+          },
+          {
+            "title": "让 agent 建页", "desc": "告诉 AI 照这个设计系统建页面。",
+            "code": "build me a page that looks like this (per DESIGN.md)"
+          },
+          {
+            "title": "请求定制（可选）", "desc": "想要特定网站、尤其是私密的，可走请求服务专属交付。",
+            "code": "# 见 README 的 Request a DESIGN.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个内容仓库，核心资产是 design-md/ 目录里的 Markdown 文件，没有复杂代码结构。",
+        "tree": [
+          "awesome-design-md/",
+          "├── design-md/            各品牌 DESIGN.md 文件（按类别组织）",
+          "├── README.md             合集索引（分类别列出品牌 + 一句话画像）",
+          "├── CONTRIBUTING.md       贡献指南",
+          "├── .github/              GitHub 模板与工作流",
+          "└── LICENSE（MIT）"
+        ],
+        "modules": [
+          ["design-md/", "核心资产：每个品牌一个 DESIGN.md，含分析过的模式、token、规则。"],
+          ["README.md", "分类索引，每条品牌配一句设计精髓速查。"],
+          ["CONTRIBUTING.md", "如何贡献新的 DESIGN.md。"]
+        ],
+        "stack": ["Markdown", "MIT", "DESIGN.md", "AI 编码 agent", "vibe coding"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头一句话说清用法：拷一个 DESIGN.md 进项目、告诉 AI「照这个建页面」，就能生成和设计语言一致的高质量 UI。然后解释 DESIGN.md 是什么——纯文本设计系统，Markdown 是 LLM 读得最好的格式，没有 Figma 导出/JSON schema/专门工具，丢进根目录任何 agent 或 Google Stitch 立刻懂。",
+          "「Request a DESIGN.md」提供服务入口：可请求指定网站，包括私密专属交付；还有一个把你的产品和开发者设计师一起展示的合作位。",
+          "Collection 是 README 的主体，按五大类列出上百个品牌：AI & LLM Platforms、Developer Tools & IDEs、Backend/Database & DevOps、Productivity & SaaS、Design & Creative Tools。每一条都用一句话精准抓住设计精髓——比如 Anthropic「暖象牙纸、无衬线引入接衬线句子、燕麦色药丸」、Vercel「黑白精确、Geist 字体」、Linear「极简精确、紫色强调」、Supabase「深翡翠主题、代码优先」。这种高密度的一句话画像，让 README 本身就成了一份值得收藏的设计速查表。",
+          "整体 README 是「理念 + 用法 + 大而全索引 + 服务入口」的结构，价值全在内容合集里。它精准踩中了 vibe coding 的痛点——AI 生成的页面风格杂乱，用一个 DESIGN.md 就能拉齐，所以它 star 暴涨到 13.9 万。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "纯 Markdown 零工具链，任何 AI agent 都能读，接入成本极低",
+          "上百个知名网站的设计系统提炼，覆盖面广、开箱即用",
+          "每份有真正的设计深度（模式/token/规则），不是表面描述",
+          "一句话品牌画像本身就是高质量设计速查参考",
+          "支持定制请求和私密交付，有商业化路径"
+        ],
+        "watch": [
+          "是内容合集而非工具，价值取决于 DESIGN.md 质量和是否覆盖你的目标风格",
+          "贡献者极少（主力 68 次），合集维护和更新节奏要看少数人",
+          "DESIGN.md 只解决风格一致性，不解决可访问性/响应式等工程问题",
+          "部分品牌设计描述基于特定时期快照，网站改版后可能过时",
+          "pro 版本/商业服务的定价和权益要看清楚再用"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/VoltAgent/awesome-design-md"],
+          ["主页", "https://getdesign.md/"],
+          ["DESIGN.md 合集", "https://github.com/VoltAgent/awesome-design-md/tree/main/design-md"],
+          ["README", "https://github.com/VoltAgent/awesome-design-md/blob/main/README.md"],
+          ["贡献指南", "https://github.com/VoltAgent/awesome-design-md/blob/main/CONTRIBUTING.md"],
+          ["贡献者", "https://github.com/VoltAgent/awesome-design-md/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

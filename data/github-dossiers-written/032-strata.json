@@ -1,0 +1,149 @@
+{
+  "Niko1221/Strata": {
+    "asOf": "2026-12-11",
+    "verdict": "把大模型搬到消费级硬件上跑的推理引擎：Windows/Linux/Mac 一键安装，支持 Intel、AMD、Nvidia、Apple 全平台。个人开发者 Niko1221 一人贡献近万次提交（占绝对主导），2026 年 9 月才建仓就冲到 6 万星。6GiB 显卡或 16GiB 内存的 Mac 就能起步，支持 Claude Code、Codex、OpenCode 等工具通过兼容 API 接入。MIT，赞助驱动开发。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：在你自己的电脑上跑强大 AI——免费、开源、免账号，桌面用或接编码工具用都行。",
+          "它的核心主张是「任何消费级硬件跑大模型」：一个安装器搞定 Windows/Linux/Mac，Strata 推理引擎支持 Intel、AMD、Nvidia 和 Apple 全平台硬件。桌面 App 一次安装，选个模型就能聊，首次启动时会按你的显卡自动下载对应引擎；也提供终端 App（strata launch）和源码/Docker 构建。",
+          "模型这块它做了「模型包（packs）」的抽象，按显存/内存分档。README 推荐 ISTA-DASLab 优先，其次 Unsloth 等。列举的模型很有意思：Qwen4-35B-A3B（6GiB 显卡或 16GiB Mac 起步）、Qwen3.8-Flash-Next、腾讯 Hy4-Flash（名字里的数字就是为其配置的内存）、Qwen3.6-35B-A3B / Ornith-1.5-35B-A3B（Unsloth 的 UD-Q4KXL/Q6KXL/Q80、Ornith 的 Q4KM/Q5KM/Q6K/Q80）、Thinking Machines 的 Inkling 2 Mini（SQ-20 对 24GiB、SQ-15 对 16GiB、SQ-10 对 12GiB，4GiB 卡也能起步）。名字里的数字直接对应所需显存/内存，选卡很直观。",
+          "它能接的工具很多：Claude Code、Codex CLI、OpenCode、oh-my-pi、pi.dev、Hermes Agent、OpenClaw 等，通过 OpenAI 和 Anthropic 兼容 API 接入，跑 strata connect 看各工具的配置说明。这让它不只是聊天玩具，而是本地 coding 的后端。",
+          "作者 Niko1221 是绝对主力（9,882 次提交，第二名人只有 63 次），是典型的个人英雄项目。仓库 2026 年 9 月才建，3 个月冲到 6 万星，靠的是踩中「本地跑大模型 + 一键安装 + 全硬件支持」的痛点。项目靠 GitHub Sponsors 和硬件合作维持，README 有赞助商区和 loyal supporters 列表，邮箱 niko.veit@outlook.com 谈合作。MIT 开源。",
+          "需要注意：这些模型名（Qwen4、Qwen3.8、Hy4-Flash、Inkling 2）看起来是面向未来/演示性质的命名，README 里的模型生态描述比较超前，实际可用模型以项目 release 为准。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Niko1221/Strata（MIT）"],
+          ["形态", "本地大模型推理引擎 + 桌面/终端 App"],
+          ["主语言 / 协议", "C++ / MIT"],
+          ["Stars / Forks", "60,047 / 6,933"],
+          ["开放 issues", "2,329"],
+          ["创建 / 最近推送", "2026-09-24 / 2026-12-10"],
+          ["作者", "Niko1221（个人，niko.veit@outlook.com）"],
+          ["硬件支持", "Intel · AMD · Nvidia · Apple 全平台"],
+          ["起步门槛", "6GiB 显卡 或 16GiB Mac（视模型包）"],
+          ["接入工具", "Claude Code · Codex · OpenCode · Hermes 等（兼容 API）"],
+          ["模式", "桌面 App · 终端 · 源码构建 · Docker"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "极端个人项目：作者 Niko1221 一人 9,882 次提交，占绝对主导；第二名仅 63 次。项目高度依赖作者一人，好处是方向统一、迭代快，风险是巴士因子极高。",
+        "items": [
+          { "name": "Niko1221", "role": "作者 · 9,882 次提交", "note": "仓库所有者与唯一核心开发者，靠赞助维持开发。", "url": "https://github.com/Niko1221" },
+          { "name": "zacharyblasczyk", "role": "63 次提交", "note": "", "url": "https://github.com/zacharyblasczyk" },
+          { "name": "LaurentZuijdwijk", "role": "35 次提交", "note": "", "url": "https://github.com/LaurentZuijdwijk" },
+          { "name": "havok2-htwo", "role": "29 次提交", "note": "", "url": "https://github.com/havok2-htwo" },
+          { "name": "j-luwierski", "role": "23 次提交", "note": "", "url": "https://github.com/j-luwierski" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "本地聊天", "desc": "桌面 App 选模型即聊，聊天、文件、实时预览在一个窗口，首次启动自动下引擎。" },
+          { "title": "全硬件支持", "desc": "一套安装覆盖 Intel/AMD/Nvidia/Apple，按显卡/内存选模型包。" },
+          { "title": "分档模型包", "desc": "模型名里的数字对应所需显存/内存，6GiB 卡起步，越小档跑得越广。" },
+          { "title": "接编码工具", "desc": "通过 OpenAI/Anthropic 兼容 API 接 Claude Code、Codex、OpenCode 等。" },
+          { "title": "终端模式", "desc": "strata launch 启动，运行时可视化看模型和硬件占用。" },
+          { "title": "免账号免数据上传", "desc": "本机运行，不需要账号，数据留在自己机器上。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最省事是下对应系统的桌面 App，装完选模型即可；终端用户用安装脚本装完跑 strata launch；接编码工具跑 strata connect 看配置。",
+        "items": [
+          {
+            "title": "装桌面 App", "desc": "从 release 下 Windows/Linux/Mac 各一个安装器，装完选模型开聊；首次启动自动下引擎。",
+            "code": "# 下载对应系统的 Strata 安装器\n# 安装 → 选模型 → 开始聊天"
+          },
+          {
+            "title": "终端安装（macOS/Linux）", "desc": "用脚本装，装完在新终端跑 strata launch 按提示下模型。",
+            "code": "curl -fsSL --connect-timeout 15 --max-time 120 \\\n  https://github.com/Niko1221/Strata/releases/latest/download/install.sh \\\n  -o install.sh && sh install.sh"
+          },
+          {
+            "title": "终端安装（Windows）", "desc": "PowerShell 装，装完开新终端。",
+            "code": "irm -TimeoutSec 120 \\\n  https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex"
+          },
+          {
+            "title": "接编码工具", "desc": "跑 strata connect 查看各工具配置说明，通过兼容 API 接入。",
+            "code": "strata connect   # 查看 Claude Code/Codex/OpenCode 等配置"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "C++ 引擎为核心，目录按 app（桌面宿主）、engine（推理引擎）、terminal（终端 App）、tools、docs 分块，根目录带一键安装/更新脚本和 START-HERE.bat。",
+        "tree": [
+          "Strata/",
+          "├── engine/              推理引擎核心（C++）",
+          "├── app/                 桌面 App（app/host/public/brand 等资源）",
+          "├── terminal/            终端 App（strata launch/connect）",
+          "├── tools/               工具脚本",
+          "├── docs/                文档、模型指南、媒体资源",
+          "├── notices/             声明与模型许可证",
+          "├── START-HERE.bat / UPDATE.bat / setup.sh  一键脚本",
+          "├── SUPPORTERS.md        赞助人与支持方式",
+          "├── AGENTS.md / LICENSE / README.md"
+        ],
+        "modules": [
+          ["engine/", "C++ 推理引擎，负责多硬件后端的模型加载与推理。"],
+          ["app/", "桌面 App 宿主，聊天/文件/预览界面与引擎桥接。"],
+          ["terminal/", "strata CLI：launch 启动模型、connect 生成工具配置。"],
+          ["docs/", "模型选择、兼容性、benchmarks、故障排查文档。"],
+          ["SUPPORTERS.md", "赞助与支持渠道，反映项目的赞助驱动模式。"]
+        ],
+        "stack": ["C++", "MIT", "多硬件后端", "GGUF", "OpenAI/Anthropic 兼容 API", "赞助驱动"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用居中大标题「Run powerful AI on your own computer」定调，副标题强调免费、开源、免账号。定位一句话说清：桌面或编码工具里都能用。",
+          "Models 段是重头：先给推荐顺序（ISTA-DASLab → Unsloth），再用一串折叠块列出模型——每个模型名配一行说明（多少显存/内存起步、用哪种量化档）。Qwen4-35B-A3B、Hy4-Flash、Inkling 2 Mini 等，信息组织成「名字即规格」，选硬件时很直观。",
+          "Install 段分桌面 App 和终端 App 两条：桌面下安装器、选模型、首启下引擎；终端给 sh 和 powershell 两条安装命令，Windows 装完要开新终端，然后 strata launch 按提示走。Hardware、Tools、Help 各一段，Tools 里列出能接的编码工具长名单和 strata connect。",
+          "结尾 Sponsors / Support Strata / Loyal supporters 三段，明说 GitHub 赞助和咖啡钱用于「在更多硬件上开发和测试」，并给赞助邮箱。把商业模式和目标（覆盖更多硬件）直接挂钩，读者能理解赞助去向。整体 README 简洁、偏用户向，把「选哪个模型、怎么装、怎么接工具」三件事讲清楚，没有过多炫技。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "一键安装覆盖全平台全硬件，本地跑大模型门槛降到很低",
+          "模型包按显存/内存分档，6GiB 卡起步，选型直观",
+          "能接 Claude Code/Codex/OpenCode 等主流工具，本地 coding 后端可用",
+          "免账号、数据本地，MIT 开源，隐私友好",
+          "3 个月 6 万星，迭代快，踩中了本地 AI 的强需求"
+        ],
+        "watch": [
+          "极度依赖作者一人（近万次提交），巴士因子非常高",
+          "issues 2,329，仓库很新（2026-09），稳定性和长期维护待观察",
+          "README 里模型名（Qwen4/Qwen3.8/Hy4-Flash 等）较超前，实际可用以 release 为准",
+          "模型效果和速度强依赖硬件，低配机体验有限",
+          "赞助驱动，硬件覆盖路线受资金支持影响"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Niko1221/Strata"],
+          ["README", "https://github.com/Niko1221/Strata/blob/main/README.md"],
+          ["模型指南", "https://github.com/Niko1221/Strata/tree/main/docs"],
+          ["Releases 下载", "https://github.com/Niko1221/Strata/releases"],
+          ["赞助与支持", "https://github.com/Niko1221/Strata/blob/main/SUPPORTERS.md"],
+          ["贡献者", "https://github.com/Niko1221/Strata/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

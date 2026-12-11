@@ -1,0 +1,178 @@
+{
+  "vercel-labs/agent-browser": {
+    "asOf": "2026-12-11",
+    "verdict": "agent-browser 是给 AI Agent 用的浏览器自动化 CLI（Vercel Labs 出品）：一个原生 Rust 命令行工具，让 Agent 一次一条命令地驱动浏览器——snapshot 把页面读成紧凑的无障碍树（每个元素带 @e1 这样的 ref），Agent 对 ref 点击/输入，再读一次页面看结果，循环推进；浏览器在命令之间保持打开。5.6 万星、Rust、Apache-2.0。它解决的是 Playwright/Puppeteer 对 Agent 太重的问题：把浏览器交互压缩成「短 shell 调用 + 文本快照」的极简闭环，还自带 skills、MCP server 与安全策略（auth vault、域名白名单、动作策略）。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 AI Agent 驱动的浏览器自动化 CLI。README 定义——Browser automation for AI agents：打开页面、把页面读成无障碍树（accessibility tree）、从 shell 对元素操作。",
+          "核心循环非常克制：snapshot 返回一个紧凑文本页面，每个元素带一个 ref（如 @e1）；Agent 对 ref 操作（点、填、取），再读一次页面核对结果，重复。浏览器在命令之间保持打开，所以每一步就是一次短 shell 调用。ref 只在当次 snapshot 时有效——导航或 DOM 变化后要重新 snapshot。",
+          "它的失败处理很诚实：点击目标如果隐藏、禁用、在视口外，或被同意横幅之类的元素遮挡，命令会失败而不是误报成功——README 明确说「Dismiss the covering element, take a new snapshot, and retry」。这种设计对 Agent 正确性至关重要。",
+          "架构上：CLI 把命令发给后台 daemon（首次命令时启动），daemon 通过 Chrome DevTools Protocol 控制浏览器；每个 --session 有独立 daemon 和浏览器；默认闲置一小时后关闭无头浏览器退出（配置持久化时先存状态）。默认浏览器是 Chrome for Testing，也可用 --cdp/--auto-connect 附着到运行中的 Chrome、用 --engine 选 Lightpanda/Obscura 引擎、驱动 iOS 模拟器的 Mobile Safari，或接云浏览器供应商（Browserbase、Browserless、Browser Use、Kernel、AgentCore）。",
+          "对 Agent 生态的适配是一等公民：CLI 自带与版本匹配的 skills（agent-browser skills get core 拿核心循环、命令参考、模板），可从 skills.sh 安装发现 skill（npx skills add vercel-labs/agent-browser）；可写进 AGENTS.md；agent-browser mcp 提供 stdio MCP server。",
+          "截至 2026-12-11，约 5.6 万星、3,909 fork、445 个开放 issue，2026-01-11 创建（很新但涨星快）、最近推送当天。主语言 Rust，Apache-2.0。贡献者 ctate（430）、Railly（161）、lahfir（123）领先，petehunt 等 Vercel 相关人员参与，是 Vercel Labs 的团队项目。",
+          "安全是明确主题：文档里有专门的 Security 页，覆盖 auth vault（凭据保管）、域名白名单、动作策略、内容边界；原生二进制覆盖 macOS（ARM64/x64）、Linux（ARM64/x64，glibc/musl）、Windows（x64），npm 包自动选对应二进制。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "vercel-labs/agent-browser"],
+          ["形态", "给 AI Agent 用的浏览器自动化 CLI（原生 Rust）"],
+          ["主语言 / 许可证", "Rust / Apache-2.0"],
+          ["Stars / Forks", "56,069 / 3,909"],
+          ["开放 issues", "445"],
+          ["创建 / 最近推送", "2026-01-11 / 2026-12-11"],
+          ["出品方", "Vercel Labs"],
+          ["核心循环", "snapshot 读无障碍树 → 对 ref 操作 → 再 snapshot 核对 → 重复"],
+          ["后台架构", "CLI → daemon（首命令启动）→ Chrome DevTools Protocol 控浏览器"],
+          ["会话隔离", "每个 --session 独立 daemon 与浏览器，闲置一小时自动退出"],
+          ["浏览器", "默认 Chrome for Testing；支持 CDP 附着、Lightpanda/Obscura、iOS Safari、云浏览器"],
+          ["定位器", "ref、CSS、文本、XPath、语义 locator（如 find role button --name）"],
+          ["Agent 适配", "自带 skills、skills.sh 安装、AGENTS.md 集成、stdio MCP server"],
+          ["安全", "auth vault、域名白名单、动作策略、内容边界"],
+          ["平台", "macOS/Linux/Windows 原生二进制（含 ARM64、musl）"],
+          ["官网", "https://agent-browser.dev"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Vercel Labs 团队项目，创始人级贡献者 ctate 领先，petehunt（Vercel 联合创始人）等参与。项目很新但增长极快。",
+        "items": [
+          { "name": "ctate", "role": "430 次提交 / 核心", "note": "最高产贡献者。", "url": "https://github.com/ctate" },
+          { "name": "Railly", "role": "161 次提交", "note": "核心贡献者。", "url": "https://github.com/Railly" },
+          { "name": "lahfir", "role": "123 次提交", "note": "核心贡献者。", "url": "https://github.com/lahfir" },
+          { "name": "github-actions[bot]", "role": "68 次提交", "note": "自动化账号。", "url": "https://github.com/vercel-labs" },
+          { "name": "petehunt", "role": "9 次提交", "note": "Vercel 联合创始人，参与贡献。", "url": "https://github.com/petehunt" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "Agent 控浏览器", "desc": "一条命令一步，短 shell 调用驱动浏览器。" },
+          { "title": "文本化页面", "desc": "snapshot 把页面读成带 ref 的紧凑无障碍树，省 token。" },
+          { "title": "可靠点击", "desc": "遮挡/隐藏/禁用会失败而非误报成功，逼 Agent 重新 snapshot。" },
+          { "title": "多定位器", "desc": "ref、CSS、文本、XPath、语义 locator 都支持。" },
+          { "title": "多浏览器后端", "desc": "Chrome for Testing、CDP 附着、Lightpanda/Obscura、iOS Safari、云浏览器。" },
+          { "title": "会话隔离", "desc": "每 session 独立浏览器，闲置自动清理。" },
+          { "title": "MCP 集成", "desc": "agent-browser mcp 起 stdio MCP server，接入 Agent 框架。" },
+          { "title": "安全策略", "desc": "auth vault、域名白名单、动作策略、内容边界。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "npm 全局装 + 首次下载 Chrome，然后 open → snapshot → 对 ref 操作 → 核对 → close。给 Agent 用先让它加载 core skill。",
+        "items": [
+          {
+            "title": "安装",
+            "desc": "npm 全局装，首次下载 Chrome for Testing；免安装可用 npx。",
+            "code": "npm install -g agent-browser\nagent-browser install   # 下载 Chrome for Testing（首次）\n# Homebrew: brew install agent-browser && agent-browser install\n# 免安装: npx agent-browser open example.com"
+          },
+          {
+            "title": "快速开始",
+            "desc": "open → snapshot -i 拿可交互元素 ref → 点 ref → 核对。",
+            "code": "agent-browser open example.com\nagent-browser snapshot -i        # 可交互元素，每个带 ref\nagent-browser click @e1          # 对 ref 操作\nagent-browser get url            # 核对结果\nagent-browser close"
+          },
+          {
+            "title": "用语义定位器",
+            "desc": "除 ref 外可用 role/text/CSS/XPath。",
+            "code": "agent-browser find role button click --name \"Submit\"\n# DOM 变化后重新 snapshot 再拿新 ref"
+          },
+          {
+            "title": "给 Agent 加载 skill",
+            "desc": "core skill 教它核心循环、ref、等待与常见工作流。",
+            "code": "agent-browser skills get core\nagent-browser skills get core --full   # 完整命令参考与模板\n# AGENTS.md 里写：首次使用前跑 agent-browser skills get core"
+          },
+          {
+            "title": "接入 MCP 客户端",
+            "desc": "起一个 stdio MCP server。",
+            "code": "agent-browser mcp\n# 或从 skills.sh 装发现 skill：\nnpx skills add vercel-labs/agent-browser"
+          },
+          {
+            "title": "换浏览器后端",
+            "desc": "CDP 附着、换引擎、iOS 模拟器或云浏览器。",
+            "code": "agent-browser --cdp ...        # 附着运行中的 Chrome\nagent-browser --engine lightpanda ...\n# 云供应商：Browserbase/Browserless/Browser Use/Kernel/AgentCore"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Rust 原生 CLI + TS 生态包：cli/ bin/ 是 Rust 命令与二进制，packages/ 是 JS 侧，skills/ skill-data/ 是给 Agent 的技能数据，还有 evals/benchmarks 与安全相关配置。",
+        "tree": [
+          "agent-browser/",
+          "├── cli/ bin/              Rust CLI 与原生二进制",
+          "├── packages/              JS/TS 包（npm 分发、平台二进制选择）",
+          "├── skills/ skill-data/    给 Agent 的 skills 与数据",
+          "├── .claude-plugin/        Claude 插件",
+          "├── docs/                  文档（命令、配置、安全、MCP）",
+          "├── evals/ benchmarks/ test/  评估与基准测试",
+          "├── examples/              示例",
+          "├── docker/ patches/       容器与依赖补丁",
+          "├── agent-browser.schema.json  配置 schema",
+          "├── Cargo 相关 / pnpm-workspace.yaml  Rust 与 pnpm 工作区",
+          "└── AGENTS.md CHANGELOG.md LICENSE(Apache-2.0)"
+        ],
+        "modules": [
+          ["cli/ bin/", "Rust 实现：命令解析、daemon 通信、CDP 控制、snapshot 生成。"],
+          ["skills/ skill-data/", "版本匹配的 Agent skills，core 循环与命令参考。"],
+          ["packages/", "npm 包与平台二进制选择逻辑。"],
+          ["docs/", "命令、配置、安全（auth vault/白名单/动作策略）、MCP server。"],
+          ["evals/ benchmarks/", "Agent 浏览器任务的评估与性能基准。"],
+          [".claude-plugin/", "Claude Code 插件适配。"]
+        ],
+        "stack": ["Rust", "Chrome DevTools Protocol", "TypeScript", "MCP", "skills.sh", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头一句话定义产品，紧接着用一段讲清核心循环：snapshot 返回带 ref 的紧凑文本、Agent 对 ref 操作再读页面、浏览器在命令间保持打开。这段是理解整个工具的钥匙。",
+          "Install 极简：npm 全局装 + agent-browser install 下 Chrome，Linux 可 --with-deps，免安装用 npx；还列了 Homebrew 与源码构建入口。",
+          "Quick start 用 6 条命令走完 open→snapshot→click→get url→close，并补了两条关键规则：ref 只在当次 snapshot 有效（导航/DOM 变化后重新 snapshot）；点击隐藏/禁用/遮挡元素会失败而非误报成功。这种「失败语义」的说明比功能列表更重要。",
+          "How it works 揭示架构：CLI→后台 daemon→CDP，session 隔离、闲置一小时退出；默认 Chrome for Testing，也能 CDP 附着、换引擎（Lightpanda/Obscura）、iOS Safari、云浏览器供应商。这解释了它为什么快、为什么适合 Agent。",
+          "For AI agents 是差异化章节：自带版本匹配的 skills、skills.sh 安装、AGENTS.md 集成片段、stdio MCP server。它不只是工具，还替 Agent 准备好「怎么用它」的说明——这是 Agent-native 设计的体现。",
+          "结尾是 Commands、Platforms（各平台原生二进制）、Development（Node 24/pnpm 11/Rust，cargo fmt/clippy/test/e2e）、Documentation（含 Security 页：auth vault、域名白名单、动作策略、内容边界）、License。整体是一份「先把循环讲透、再讲架构与安全」的克制型 README。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把浏览器自动化压缩成短 shell 调用 + 文本快照，极适合 Agent",
+          "失败语义诚实（遮挡/隐藏会失败），避免 Agent 误判成功",
+          "snapshot 无障碍树省 token，ref + 多定位器灵活",
+          "session 隔离、闲置清理、多浏览器与云供应商支持",
+          "自带 skills + MCP server + AGENTS.md 集成，Agent-native",
+          "Rust 原生 + 多平台二进制，Apache-2.0，Vercel 背书"
+        ],
+        "watch": [
+          "很新（2026-01 创建），445 个开放 issue，成熟度在爬升",
+          "默认依赖 Chrome for Testing，首次需下载浏览器",
+          "ref 瞬时有效，Agent 必须频繁重新 snapshot，逻辑要写对",
+          "安全策略（白名单、动作策略）需主动配置才有意义",
+          "无障碍树快照可能丢失视觉信息，复杂 UI 场景需补充截图",
+          "部分后端（iOS、云浏览器）依赖额外环境或账号"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/vercel-labs/agent-browser"],
+          ["官网", "https://agent-browser.dev"],
+          ["文档", "https://agent-browser.dev/docs"],
+          ["安全说明", "https://agent-browser.dev/docs/security"],
+          ["MCP server", "https://agent-browser.dev/docs/mcp"],
+          ["skills.sh", "https://skills.sh/vercel-labs/agent-browser"]
+        ]
+      }
+    ]
+  }
+}

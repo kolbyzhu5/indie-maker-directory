@@ -1,0 +1,1258 @@
+{
+  "elementalsouls/Claude-BugHunter": {
+    "asOf": "2026-12-11",
+    "verdict": "把资深漏洞猎手脑子里的东西，做成一套 Claude Code 能自动加载的技能包。85 个技能、16 条斜杠命令、681 份真实 HackerOne 报告提炼出的攻击模式——不是教你挖洞，是让 Agent 按老手的方法论自己挖。MIT 协议，纯内容资产（Skill bundle），2 万多条提交之外更值钱的是那套「思考→打 Web→打边界→交付」的四层流程。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 Claude Code 装的「漏洞猎人技能包」。你用自然语言描述在测什么，相关的 skill 自动加载——不用记命令名。它把 Claude Code 从聊天机器人变成一个懂方法论、懂链模板、懂 VRT 定级、懂证据卫生的资深研究员。",
+          "作者 Sachin Sharma 在 README 里把这套东西拆成四层：① Think——bb-methodology + redteam-mindset，五阶段非线性工作流和批判性思维框架；② Hunt webapps——从 681 份公开的 HackerOne 报告里提炼出 58 个 hunt-* 技能，每个含检测模式、payload、绕过表和链模板；③ Hit the perimeter——企业平台攻击链（M365/Entra、Okta、vCenter、SSL-VPN、SharePoint、云 IAM），覆盖 2024–2026 的 CVE 链和凭证后的提权；④ Ship it——triage-validation、reporting、证据 hygiene，含 7-Question Gate、VRT 感知的严重性定级、越界反驳、PII 脱敏。",
+          "关键设计是「按主题自动触发」：不靠你喊技能名，而是你描述测试目标时，相关 skill 自己加载。这让它更像一个会主动调度的队友，而不是一堆要手动翻的命令手册。",
+          "值得注意的点：它明确服务于「授权范围内」的红队和漏洞悬赏——README 反复强调 stays in scope（留在授权范围内）、证据卫生、PII 脱敏。这不是无差别攻击工具，是把合规流程也编码进了技能里。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "作者",
+            "Sachin Sharma（漏洞挖掘与 GenAI 安全研究）"
+          ],
+          [
+            "仓库",
+            "elementalsouls/Claude-BugHunter（MIT，内容另有 LICENSE-CONTENT）"
+          ],
+          [
+            "形态",
+            "Claude Code Skill bundle（85 skills + 16 slash commands）"
+          ],
+          [
+            "数据规模",
+            "681 份公开报告，跨 24 类核心漏洞，633 份已逐条引用可审计"
+          ],
+          [
+            "主语言 / 协议",
+            "Python / MIT"
+          ],
+          [
+            "Stars / Forks",
+            "37,432 / 3,505"
+          ],
+          [
+            "创建 / 最近推送",
+            "2026-05-05 / 2026-12-11"
+          ],
+          [
+            "官网",
+            "elementalsouls.github.io/Claude-BugHunter"
+          ],
+          [
+            "配套集成",
+            "Burp MCP；可选 HackerOne MCP（读私有项目与你自己的报告）"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "按 GitHub contributors 累计提交排序，机器人账号已标注。这个项目提交高度集中在作者本人，属于「个人作品 + 少量社区贡献」型。",
+        "items": [
+          {
+            "name": "elementalsouls",
+            "role": "作者 · 166 次提交",
+            "note": "即 Sachin Sharma，README 署名作者，仓库所有者。",
+            "url": "https://github.com/elementalsouls"
+          },
+          {
+            "name": "injectifytest",
+            "role": "93 次提交",
+            "note": "主要外部贡献者。",
+            "url": "https://github.com/injectifytest"
+          },
+          {
+            "name": "rudycelekli",
+            "role": "55 次提交",
+            "note": "",
+            "url": "https://github.com/rudycelekli"
+          },
+          {
+            "name": "github-actions [bot]",
+            "role": "121 次提交（自动化）",
+            "note": "CI 机器人，不算人力。",
+            "url": "https://github.com/apps/github-actions"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "Web 应用漏洞挖掘",
+            "desc": "58 个 hunt-* 技能覆盖各类漏洞的检测模式、payload、绕过表和链模板，按主题自动加载。"
+          },
+          {
+            "title": "企业边界打点",
+            "desc": "M365/Entra、Okta、vCenter、SSL-VPN 等平台的最新 CVE 链与凭证后提权路径。"
+          },
+          {
+            "title": "报告与证据 hygiene",
+            "desc": "7-Question Gate、VRT 严重性定级、越界反驳、PII 脱敏，产出符合悬赏平台要求的报告。"
+          },
+          {
+            "title": "Burp / HackerOne 联动",
+            "desc": "Burp MCP 集成；HackerOne MCP 可只读访问你的私有项目和报告（可留空不用）。"
+          },
+          {
+            "title": "方法论训练",
+            "desc": "bb-methodology + redteam-mindset 把五阶段工作流和红队纪律固化进 Agent 行为。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "摘自 README 的 Quickstart。推荐用插件方式安装，升级时技能会自动更新，不用手动拷文件。",
+        "items": [
+          {
+            "title": "插件安装（推荐）",
+            "desc": "在 Claude Code 里执行两条命令，把 marketplace 加进来再装技能。所有技能和命令会以 claude-bughunter: 命名空间加载。",
+            "code": "/plugin marketplace add elementalsouls/Claude-BugHunter\n/plugin install claude-bughunter@elementalsouls"
+          },
+          {
+            "title": "HackerOne 凭证（可选）",
+            "desc": "安装时会问 HackerOne API 用户名和 token，只用于 MCP 读私有项目和你的报告。不需要就都留空——所有技能、命令和 MCP 的公开工具（重复搜索、项目 scope）照样能用。"
+          },
+          {
+            "title": "开始挖洞",
+            "desc": "用英文描述你要测的目标和范围，相关技能会自动加载。全程在授权范围内操作，报告按 VRT 定级。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个「内容型」仓库——值钱的不是代码量，而是 skills/ 和 commands/ 里的方法论文本。目录按用途分得很清楚。",
+        "tree": [
+          "Claude-BugHunter/",
+          "├── skills/          85 个技能定义（核心资产：方法论 + 检测模式 + 链模板）",
+          "├── commands/        16 条斜杠命令",
+          "├── engine/          技能引擎 / 触发逻辑",
+          "├── cbh/             项目脚手架生成",
+          "├── mcp/             Burp / HackerOne MCP 集成",
+          "├── research/        681 份报告的研究与提炼材料",
+          "├── eval/            效果评测",
+          "├── docs/            文档（含 INSTALL / USAGE / SECURITY / ENGAGEMENTS）",
+          "├── scripts/         辅助脚本",
+          "├── tests/           测试",
+          "└── pyproject.toml   Python 项目配置"
+        ],
+        "modules": [
+          [
+            "skills/",
+            "整个项目的灵魂。每个 skill 是一段结构化的方法论文本，按主题自动触发，不是可执行的 Python 逻辑。"
+          ],
+          [
+            "research/",
+            "681 份公开 HackerOne 报告的提炼来源，633 份已逐条引用，是「可审计」这条承诺的实物支撑。"
+          ],
+          [
+            "mcp/",
+            "对接 Burp 和 HackerOne 的 MCP 服务，让 Agent 能读扫描结果和私有项目 scope。"
+          ],
+          [
+            "docs/",
+            "INSTALL.md / USAGE.md / SECURITY.md / ENGAGEMENTS.md 分得很细，把合规和授权流程单独成文。"
+          ]
+        ],
+        "stack": [
+          "Python",
+          "MIT",
+          "Claude Code Skills",
+          "Burp MCP",
+          "HackerOne MCP"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 的写法很「安全研究者」：开篇直接署名作者、亮出 85 skills / 681 patterns 这些硬数字，然后用 What is this? 讲清四层架构，再用 Quickstart 给两条命令的安装路径。",
+          "它没有堆 API 文档，而是把「怎么装、要不要填凭证、怎么开始」这三个新手最关心的问题按序回答——包括明确告诉你 HackerOne 凭证可以留空。这种「降低心理门槛」的写法，比罗列功能更实用。",
+          "配套文档拆成 INSTALL.md、USAGE.md、SECURITY.md、ENGAGEMENTS.md、CONTRIBUTING.md、CHANGELOG.md 等独立文件，README 只做导航。对这种合规敏感的工具，把安全与授权单独成文是必要的克制。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "85 个技能 + 681 份真实报告提炼，内容密度在同类 Skill 包里属于第一梯队",
+          "按主题自动触发，不用记命令名，Agent 会自己调度",
+          "把 VRT 定级、证据卫生、授权边界都编码进去，适合认真做悬赏的人",
+          "插件方式安装，升级自动同步，不用手动维护文件",
+          "HackerOne 凭证可选，不填也能用大部分功能"
+        ],
+        "watch": [
+          "面向的是「授权范围内」的红队与漏洞悬赏，别拿它做未授权测试",
+          "提交高度集中在作者本人（elementalsouls 166 次），-bus factor 偏高",
+          "主要服务 Claude Code skills 系统，换个 Agent harness 能不能用要自己验证",
+          "安全工具本身要审慎：MCP 会读你的扫描数据和私有项目，接入前看清权限范围",
+          "[bot] 提交 121 次，统计贡献量时要把自动化剔除"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/elementalsouls/Claude-BugHunter"
+          ],
+          [
+            "项目官网",
+            "https://elementalsouls.github.io/Claude-BugHunter/"
+          ],
+          [
+            "README",
+            "https://github.com/elementalsouls/Claude-BugHunter#readme"
+          ],
+          [
+            "安装说明",
+            "https://github.com/elementalsouls/Claude-BugHunter/blob/main/INSTALL.md"
+          ],
+          [
+            "安全与授权",
+            "https://github.com/elementalsouls/Claude-BugHunter/blob/main/SECURITY.md"
+          ],
+          [
+            "贡献者",
+            "https://github.com/elementalsouls/Claude-BugHunter/graphs/contributors"
+          ]
+        ]
+      }
+    ]
+  },
+  "bitcoin/bitcoin": {
+    "asOf": "2026-12-11",
+    "verdict": "比特币协议的参考实现，也是加密世界运行了 16 年的「活化石级」工程。Bitcoin Core 不只客户端，它定义了什么是有效的区块和交易——全节点自己下载、独立验证，不信任任何人。9.2 万星、4 万 fork、877 个 open issues，代码审查是瓶颈而非开发：这是少数「合并前必须全平台 CI 通过、改动可能让人亏钱」的项目。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：比特币的参考客户端和协议守门人。Bitcoin Core 连入比特币 P2P 网络，下载并完整验证区块和交易；它同时带一个可选的钱包和图形界面。它的重要之处不在「是个 App」，而在于它定义了整个网络认定交易有效性的规则。",
+          "README 反复强调一个工程现实：测试和代码审查才是瓶颈，PR 多到来不及审。它明说「这是安全关键项目，任何错误都可能让别人损失金钱」——这句话决定了它整个开发节奏：慢、谨慎、以稳定优先。master 分支定期构建测试但不保证完全稳定；真正的稳定版从 release 分支打 tag。",
+          "一个容易被忽略的细节：GUI 在独立的 bitcoin-core/gui 仓库开发，monotree 里 master 分支保持一致，但那边没有 release 分支和 tag——README 特意提醒别去 fork 那个仓库。这种「多仓库 monotree」结构，是大型项目多年演进留下的工程遗迹。",
+          "翻译流程也很特别：不接受 GitHub PR 改翻译，只走 Transifex，因为下一次 Transifex 拉取会把 PR 改动覆盖掉。这类「反直觉的规则」恰恰是长期维护大型开源项目的经验结晶。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "bitcoin/bitcoin（MIT）"
+          ],
+          [
+            "它是什么",
+            "比特币协议参考实现 + 全节点客户端（含可选钱包与 GUI）"
+          ],
+          [
+            "主语言",
+            "C++"
+          ],
+          [
+            "创建时间",
+            "2010-12-19（开源史上最长寿的活跃项目之一）"
+          ],
+          [
+            "最近推送",
+            "2026-12-10"
+          ],
+          [
+            "Stars / Forks",
+            "92,334 / 39,882"
+          ],
+          [
+            "Open Issues",
+            "877"
+          ],
+          [
+            "官网",
+            "bitcoincore.org/en/download"
+          ],
+          [
+            "Topics",
+            "bitcoin · c-plus-plus · cryptocurrency · cryptography · p2p"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors 累计提交排序（截至 2026-12-11）。这些是 Bitcoin Core 长期核心开发者，提交数跨越十余年。",
+        "items": [
+          {
+            "name": "laanwj",
+            "role": "7,406 次提交",
+            "note": "Wladimir J. van der Laan，长期首席维护者。",
+            "url": "https://github.com/laanwj"
+          },
+          {
+            "name": "fanquake",
+            "role": "5,912 次提交",
+            "note": "",
+            "url": "https://github.com/fanquake"
+          },
+          {
+            "name": "achow101",
+            "role": "2,597 次提交",
+            "note": "",
+            "url": "https://github.com/achow101"
+          },
+          {
+            "name": "sipa",
+            "role": "2,414 次提交",
+            "note": "Pieter Wuille，密码学方向的知名贡献者。",
+            "url": "https://github.com/sipa"
+          },
+          {
+            "name": "hebasto",
+            "role": "2,385 次提交",
+            "note": "",
+            "url": "https://github.com/hebasto"
+          },
+          {
+            "name": "gavinandresen",
+            "role": "1,101 次提交",
+            "note": "Gavin Andresen，早期核心开发者。",
+            "url": "https://github.com/gavinandresen"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "跑全节点",
+            "desc": "下载完整区块链、独立验证所有区块与交易，不依赖任何第三方信任。"
+          },
+          {
+            "title": "协议守门人",
+            "desc": "定义全网认定交易有效性的权威规则；master 为测试构建，稳定版从 release 分支打 tag。"
+          },
+          {
+            "title": "钱包 + GUI",
+            "desc": "自带可选钱包和图形界面；GUI 在独立的 bitcoin-core/gui 仓库开发（别 fork 它）。"
+          },
+          {
+            "title": "参与底层开发",
+            "desc": "安全关键项目、重代码审查、稳定优先——适合想啃真实协议工程的人，不适合追求快速合并。"
+          },
+          {
+            "title": "工程考古",
+            "desc": "16 年活化石级 C++ 工程，monotree 多仓库结构、Transifex 翻译流程，满是长期踩坑结晶。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "典型的 C++ 大型工程：CMake 构建、src 是核心、test 分单元和集成、contrib/depends 放外部依赖。根目录的 .md 文件多是治理规则而非使用说明。",
+        "tree": [
+          "bitcoin/",
+          "├── src/                 核心：共识逻辑、P2P、钱包、RPC",
+          "├── test/                单元测试 + Python 功能/回归测试",
+          "├── cmake/ ci/           CMake 构建配置与 CI",
+          "├── contrib/              contrib 工具（含 GUI 相关）",
+          "├── depends/             外部依赖构建系统",
+          "├── share/                共享数据（翻译、种子节点等）",
+          "├── doc/                  设计与开发者文档（含 build-*.md）",
+          "├── CMakeLists.txt       主构建入口",
+          "├── CONTRIBUTING.md       贡献流程（审查是瓶颈）",
+          "├── COPYING              MIT 协议全文",
+          "└── SECURITY.md           安全披露政策"
+        ],
+        "modules": [
+          [
+            "src/",
+            "心脏。共识规则、区块验证、P2P 网络、钱包、RPC 接口都在这里；任何改动都可能影响全网对交易有效性的判定。"
+          ],
+          [
+            "test/",
+            "分两层：C++ 单元测试用 ctest 跑；Python 功能/回归测试用 build/test/functional/testrunner.py。README 强烈要求为新代码写单测，也给老代码补。"
+          ],
+          [
+            "doc/",
+            "真正的「使用文档」在这里，README 只是入口。build-*.md 按平台讲编译，developer-notes.md 给开发者提示。"
+          ],
+          [
+            "contrib/ depends/",
+            "构建与打包生态。depends 是独立的依赖构建系统，保证各平台编译出的二进制一致。"
+          ]
+        ],
+        "stack": [
+          "C++",
+          "MIT",
+          "CMake",
+          "Python（测试）",
+          "P2P",
+          "Cryptography"
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "注意区分「用软件」和「参与开发」。普通用户直接下二进制，开发者才需要编译——README 对两者给了完全不同的路径。",
+        "items": [
+          {
+            "title": "普通用户：直接下二进制",
+            "desc": "别自己编译。README 第一句就指向官方下载页拿可直接运行的 Bitcoin Core。",
+            "code": "https://bitcoincore.org/en/download/"
+          },
+          {
+            "title": "开发者：从源码编译",
+            "desc": "master 分支定期构建测试但不保证稳定；正式稳定版请用 release 分支打的 tag。具体步骤看 doc/build-*.md。",
+            "code": "cmake -B build && cmake --build build   # 概览，详见 doc/build-*.md"
+          },
+          {
+            "title": "跑测试",
+            "desc": "单测用 ctest，功能/回归测试是 Python。CI 会在 Windows/Linux/macOS 全平台测每个 PR，合并前必须全绿。",
+            "code": "ctest\nbuild/test/functional/testrunner.py"
+          },
+          {
+            "title": "参与贡献",
+            "desc": "先看 CONTRIBUTING.md。审查是瓶颈，请耐心，并主动帮别人测 PR。翻译只走 Transifex，别发 GitHub PR。"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "这份 README 的定位很克制：它不是教程，而是「导航 + 治理声明」。开篇给二进制下载链接，接着用一小节解释 What is Bitcoin Core，然后把剩余篇幅全给了开发治理——测试、QA、翻译流程、贡献规则。",
+          "最有信息量的是那段「Testing and code review is the bottleneck」——它坦白项目不缺提交、缺审查耐心，并提醒这是安全关键项目。这种诚实把项目的真实运行方式摆出来，比任何贡献者指南都管用。",
+          "README 里藏着一条工程智慧：翻译不接受 GitHub PR。原因很实际——下次 Transifex 拉取会覆盖掉。这类规则背后是十几年踩坑的答案，是老项目 README 最值钱的部分。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "比特币协议的权威参考实现，想真正理解比特币绕不开它",
+          "16 年持续活跃，代码质量和审查纪律经过时间检验",
+          "全节点自己验证，是「don't trust, verify」精神的实体化",
+          "MIT 协议，贡献者众多（前列均千人级提交），无单点依赖",
+          "文档与治理规则极其成熟，是大型开源项目的教科书"
+        ],
+        "watch": [
+          "不是「装了就能炒币」的钱包 App——普通用户该去下二进制，别碰源码",
+          "自己编译门槛高，master 不保证稳定，必须用 release tag",
+          "877 个 open issues 且审查是瓶颈，提 PR 要有长期战的准备",
+          "安全关键项目，任何改动都「可能让人亏钱」，容错率极低",
+          "GUI 在独立仓库，monotree 结构容易让新人困惑"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/bitcoin/bitcoin"
+          ],
+          [
+            "官方下载",
+            "https://bitcoincore.org/en/download"
+          ],
+          [
+            "贡献指南",
+            "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+          ],
+          [
+            "开发者文档",
+            "https://github.com/bitcoin/bitcoin/tree/master/doc"
+          ],
+          [
+            "安全政策",
+            "https://github.com/bitcoin/bitcoin/blob/master/SECURITY.md"
+          ],
+          [
+            "GUI 仓库",
+            "https://github.com/bitcoin-core/gui"
+          ]
+        ]
+      }
+    ]
+  },
+  "anthropics/formal-math": {
+    "asOf": "2026-12-11",
+    "verdict": "Anthropic 用 Lean 4 做的形式化数学证明集——把论文里的定理写成机器可验证的代码，一个 sorry（未证明占位）都不许留。6 个子项目各自独立、锁死工具链，接入 Palomar 基准做自动验收。2416 星、41 issues，是「AI 公司如何用形式化方法给数学结论上硬保险」的一手样本。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Anthropic 发布的、经过机器检查的 Lean 4 形式化数学证明集合。每个子目录是一个自包含的 Lake 项目，自带工具链锁定、README 和构建说明。它不是教程，也不是库——是「这些数学命题，我已经用机器验证过了」的一手证据。",
+          "仓库目前有 6 个子项目：3sum-apsp、eth、isp-hilbert-spaces、lattices、vp-vnp、zeta23。它们遵循 Palomar 投稿模板的布局（Challenge.lean / Solution.lean / comparator.json / formalization.yaml 在项目根），提交到 Palomar 时把子目录作为选定项目。",
+          "一个有意思的例外：lattices/ 目前不提交到 Palomar，它没有 formalization.yaml，CI 只在手动触发时验证它（用自己锁定的工具链 .github/pins/lattices.env）。这种「半成品单独隔离」的处理，说明仓库在严格验收之外还留了实验空间。",
+          "验收标准极其硬：lake build 成功、trusted comparator 文件之外不许有 sorry，还要过 Palomar registry 的 acceptance check（lean4export + 独立 nanoda 内核 + landrun 沙箱），每个 comparator 配置都打印 'Your solution is okay!' 才算通过。这是把「数学证明对不对」交给机器而非同行评议的做法。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "anthropics/formal-math（Apache-2.0）"
+          ],
+          [
+            "所属",
+            "Anthropic（组织账号）"
+          ],
+          [
+            "它是什么",
+            "机器可验证的 Lean 4 形式化数学证明集"
+          ],
+          [
+            "主语言",
+            "Lean"
+          ],
+          [
+            "子项目",
+            "6 个（3sum-apsp / eth / isp-hilbert-spaces / lattices / vp-vnp / zeta23）"
+          ],
+          [
+            "Stars / Forks",
+            "2,416 / 296"
+          ],
+          [
+            "Open Issues",
+            "41"
+          ],
+          [
+            "创建 / 最近推送",
+            "2026-08-06 / 2026-12-02"
+          ],
+          [
+            "验收体系",
+            "Palomar benchmark + comparator + 独立内核 + 沙箱"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors 累计提交排序。规模不大，且带 Anthropic 内部账号特征（eeeasley、juliwind、ecprice-ant、zygi-anthropic 等）。",
+        "items": [
+          {
+            "name": "eeeasley",
+            "role": "11 次提交",
+            "note": "提交最多。",
+            "url": "https://github.com/eeeasley"
+          },
+          {
+            "name": "jleder3",
+            "role": "8 次提交",
+            "note": "",
+            "url": "https://github.com/jleder3"
+          },
+          {
+            "name": "claude",
+            "role": "7 次提交",
+            "note": "以 Claude 名义的提交（AI 辅助创作痕迹）。",
+            "url": "https://github.com/claude"
+          },
+          {
+            "name": "rfurman",
+            "role": "4 次提交",
+            "note": "",
+            "url": "https://github.com/rfurman"
+          },
+          {
+            "name": "steinke-ant",
+            "role": "4 次提交",
+            "note": "",
+            "url": "https://github.com/steinke-ant"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "数学证明的机器验证",
+            "desc": "把论文定理写成 Lean 4 代码，用独立内核检查，杜绝未证明的占位（sorry）。"
+          },
+          {
+            "title": "算法复杂度形式化",
+            "desc": "3sum-apsp、vp-vnp 等子项目把算法与复杂度结论做成可验证命题。"
+          },
+          {
+            "title": "信息论 / 几何 / 数论",
+            "desc": "isp-hilbert-spaces、zeta23、eth 覆盖多个数学分支的形式化尝试。"
+          },
+          {
+            "title": "Palomar 基准对照",
+            "desc": "每个项目配 comparator 配置，接入 Palomar registry 做标准化验收。"
+          },
+          {
+            "title": "形式化工程范式参考",
+            "desc": "从 CI 分层、工具链锁定到 CI 复用 Lake 构建，是一套可直接抄的工程模板。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "注意：这是研究资产不是应用。README 的「用法」主要是「怎么构建和验证这些证明」。",
+        "items": [
+          {
+            "title": "进入某个子项目构建",
+            "desc": "每个子目录是自包含 Lake 项目，必须进去构建，不能在根目录统一构建。工具链由 lean-toolchain 锁定。",
+            "code": "cd zeta23 && lake build"
+          },
+          {
+            "title": "本地跑验收对照",
+            "desc": "用仓库自带的 comparator-check.sh，在对应子目录里跑。",
+            "code": "cd <project> && bash ../.github/scripts/comparator-check.sh"
+          },
+          {
+            "title": "新增一个项目",
+            "desc": "建顶层目录，含 lakefile、lean-toolchain、lakefile 清单、只声明头条定理的 Mathlib-only Challenge 模块、给出证明的 Solution 模块，以及至少一个 comparator 配置。"
+          },
+          {
+            "title": "CI 行为",
+            "desc": "PR 和 push 到 main 只对改动的項目跑验证；改 CI 配置或文档不触发；全量验证要从 Actions 手动触发（workflow_dispatch, projects=all）。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "结构极简——根目录就是 6 个平行子项目 + CI 配置。每个子项目是独立的 Lake 项目，这种「多项目单仓库」布局是为了统一投稿和验收。",
+        "tree": [
+          "formal-math/",
+          "├── 3sum-apsp/            3SUM / APSP 相关形式化",
+          "├── eth/                  eth 主题项目",
+          "├── isp-hilbert-spaces/   Hilbert 空间相关",
+          "├── lattices/             格相关（暂不提交 Palomar，手动验证）",
+          "├── vp-vnp/               VP vs VNP 复杂度结论",
+          "├── zeta23/               zeta(3) 相关",
+          "├── .github/              CI 工作流 + pins（工具链锁定）+ 脚本",
+          "└── LICENSE              Apache-2.0"
+        ],
+        "modules": [
+          [
+            "各子项目/",
+            "每个含 Challenge.lean（声明定理）、Solution.lean（给出证明）、comparator.json、formalization.yaml、lean-toolchain——遵循 Palomar 投稿模板。"
+          ],
+          [
+            ".github/pins/",
+            "每个项目单独锁定工具链版本；lattices 有自己的 pins，改 pins 会触发对应项目验证。"
+          ],
+          [
+            ".github/scripts/comparator-check.sh",
+            "验收脚本，可在本地复现 Palomar 的 acceptance check。"
+          ],
+          [
+            ".github/workflows/lean-projects.yml",
+            "CI：只验证改动的项目，PR 复用上次 Lake 构建，merge 和手动全量则从零构建。"
+          ]
+        ],
+        "stack": [
+          "Lean 4",
+          "Apache-2.0",
+          "Lake",
+          "Mathlib",
+          "Palomar",
+          "nanoda",
+          "landrun"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "这份 README 几乎是一份「验收规格说明书」——大段篇幅在讲 CI 什么时候触发、什么叫通过、怎么加新项目。对普通读者门槛极高，但对同行来说信息密度罕见：工具链锁定、构建复用、split jobs、manual-only 项目，全写清楚了。",
+          "最值得抄的是它对「通过」的严格定义：lake build 成功 + comparator 文件之外无 sorry + 独立内核和沙箱跑出的 acceptance check 全绿。这种把验收标准写到可机器执行程度的做法，是形式化项目应有的严谨。",
+          "README 也诚实标出了例外（lattices 暂不投稿、手动验证），没有假装所有子项目都在同一水准——这种透明度在研究型仓库里很加分。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "机器验证的数学证明，结论可信度远高于同行评议",
+          "6 个平行子项目 + Palomar 验收，组织方式清晰可复用",
+          "工具链逐项目锁定，避免「在我机器上能编译」的尴尬",
+          "CI 分层设计（只验改动项目、PR 复用构建）是大型形式化工程的范本",
+          "Apache-2.0，来自 Anthropic，有持续维护迹象"
+        ],
+        "watch": [
+          "这是研究资产，不是能装来用的库或 App——不搞形式化验证的人基本用不上",
+          "门槛极高：要懂 Lean、Mathlib、Lake 才能读得动改得动",
+          "提交里有 claude 名义的账号，AI 辅助创作的成分要自己判断",
+          "lattices 等子项目尚未完成验收，仓库内部质量不齐",
+          "issues 只有 41，社区规模小，遇到问题可能得靠自己"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/anthropics/formal-math"
+          ],
+          [
+            "README",
+            "https://github.com/anthropics/formal-math#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/anthropics/formal-math/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/anthropics/formal-math/issues"
+          ],
+          [
+            "CI 工作流",
+            "https://github.com/anthropics/formal-math/blob/main/.github/workflows/lean-projects.yml"
+          ]
+        ]
+      }
+    ]
+  },
+  "thesysdev/openui": {
+    "asOf": "2026-12-11",
+    "verdict": "生成式 UI 的开放标准：用一种叫 OpenUI Lang 的紧凑流式语言，让大模型直接吐出可渲染的界面，而不是 markdown 文字。比等价 JSON 省最多 67% token，React/Vue/Svelte/Angular/SwiftUI/Compose 全端覆盖，还能把同一份输出渲染成 Slack/Teams/Discord 的原生卡片。2.25 万星，是「模型输出不止是文字」这条路线上最完整的开源实现之一。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个框架无关的全栈生成式 UI 框架，核心是一种叫 OpenUI Lang 的流式语言。传统做法里模型输出只有文字；OpenUI 让你定义组件库、从组件库生成 prompt 指令，然后模型直接吐出结构化 UI，边流边渲染。",
+          "它的中心是 OpenUI Lang——为「模型生成的 UI」设计的紧凑流式语言。README 给出的工作流很清晰：① 定义或复用组件库 → ② 从组件库生成 system prompt → ③ 把 prompt 发给模型 → ④ 模型流式返回 OpenUI Lang → ⑤ Renderer 渐进渲染成实时 UI。组件的属性和结构用 Zod schema 预先定义，输出被限制在你注册过的组件内，杜绝模型乱造。",
+          "覆盖广度是它最大的卖点：framework-agnostic 核心之上，第一方 runtime 覆盖 React、Vue、Svelte、Angular、SwiftUI、Jetpack Compose；@openuidev/channels 还能把同一份输出编译成 Slack Block Kit、Teams Adaptive Cards、Discord Components V2、Telegram 富消息、WhatsApp 交互消息。React 还额外提供内置组件库和现成聊天界面。",
+          "Token 效率是硬指标：README 明确说 OpenUI Lang 比等价 JSON 省最多 67% token，并提供 tiktoken（GPT-5 encoder）在 7 个 UI 场景下的 benchmark 和复现步骤。这不是营销话术，是可复现的测量。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "thesysdev/openui（MIT）"
+          ],
+          [
+            "它是什么",
+            "生成式 UI 开放标准 + 全栈框架"
+          ],
+          [
+            "核心语言",
+            "OpenUI Lang（紧凑、流式、比 JSON 省最多 67% token）"
+          ],
+          [
+            "主语言",
+            "TypeScript"
+          ],
+          [
+            "覆盖端",
+            "React / Vue / Svelte / Angular / SwiftUI / Jetpack Compose"
+          ],
+          [
+            "聊天平台",
+            "Slack / Teams / Discord / Telegram / WhatsApp（原生交互卡片）"
+          ],
+          [
+            "Stars / Forks",
+            "22,530 / 1,752"
+          ],
+          [
+            "Open Issues",
+            "247"
+          ],
+          [
+            "创建 / 最近推送",
+            "2024-12-02 / 2026-12-11"
+          ],
+          [
+            "官网",
+            "openui.com"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors 累计提交排序。提交分布在多名 thesys 团队成员手上，是组织化维护的项目。",
+        "items": [
+          {
+            "name": "i-subham23",
+            "role": "178 次提交",
+            "note": "提交最多。",
+            "url": "https://github.com/i-subham23"
+          },
+          {
+            "name": "AbhinRustagi",
+            "role": "163 次提交",
+            "note": "",
+            "url": "https://github.com/AbhinRustagi"
+          },
+          {
+            "name": "ankit-thesys",
+            "role": "140 次提交",
+            "note": "thesys 团队账号。",
+            "url": "https://github.com/ankit-thesys"
+          },
+          {
+            "name": "abhithesys",
+            "role": "121 次提交",
+            "note": "thesys 团队账号。",
+            "url": "https://github.com/abhithesys"
+          },
+          {
+            "name": "zahlekhan",
+            "role": "105 次提交",
+            "note": "",
+            "url": "https://github.com/zahlekhan"
+          },
+          {
+            "name": "devin-ai-integration [bot]",
+            "role": "88 次提交（自动化）",
+            "note": "机器人账号。",
+            "url": "https://github.com"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "流式生成 UI",
+            "desc": "模型边吐边渲染，不用等完整 JSON。组件用 Zod 定义，输出被限制在注册过的组件内。"
+          },
+          {
+            "title": "多端一套代码",
+            "desc": "核心框架无关，React/Vue/Svelte/Angular/SwiftUI/Compose 都有第一方 runtime。"
+          },
+          {
+            "title": "聊天平台原生卡片",
+            "desc": "同一份输出编译成 Slack/Teams/Discord/Telegram/WhatsApp 的交互消息，不是 markdown。"
+          },
+          {
+            "title": "从组件库生成 prompt",
+            "desc": "直接从你允许的组件集生成模型指令，避免模型生成不支持的东西。"
+          },
+          {
+            "title": "省 token",
+            "desc": "比等价 JSON 省最多 67% token，附 tiktoken 七场景 benchmark 与复现步骤。"
+          },
+          {
+            "title": "Agent Skill",
+            "desc": "随仓库提供 Agent Skill，让 Claude Code/Codex/Cursor 帮你搭建和调试 Generative UI 应用。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "摘自 README 的 Quick Start 与 Packages。最快路径是用 CLI 一条命令脚手架一个完整应用。",
+        "items": [
+          {
+            "title": "脚手架一个应用",
+            "desc": "最快上手方式，生成一个含流式、内置 UI、OpenUI Lang 支持的端到端起点。",
+            "code": "npx @openuidev/cli@latest create --name genui-chat-app"
+          },
+          {
+            "title": "按端安装 runtime",
+            "desc": "React 装 react-lang + react-ui；Vue/Svelte/Angular 各有对应 lang 包；SwiftUI/Compose 用 Swift Package Manager / Gradle。",
+            "code": "npm install @openuidev/react-lang @openuidev/react-ui"
+          },
+          {
+            "title": "接入 agent 框架或聊天平台",
+            "desc": "LangChain/LangGraph 用 @openuidev/langchain；聊天平台 bot 用 @openuidev/channels；Python 服务端用 PyPI 的 openui-server。"
+          },
+          {
+            "title": "组件库驱动",
+            "desc": "定义组件（Zod schema）→ 生成 prompt → 发给模型 → 流式返回 OpenUI Lang → Renderer 渐进渲染。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 pnpm monorepo，packages/ 下按端和用途拆了二十多个包，README 自带完整结构说明——这在开源项目里很少见，省了你翻目录的功夫。",
+        "tree": [
+          "openui/",
+          "├── packages/",
+          "│   ├── lang-core/        框架无关的 parser / prompt / runtime",
+          "│   ├── react-lang/       React 核心运行时",
+          "│   ├── react-ui/         预建聊天布局与组件库",
+          "│   ├── vue-lang/ svelte-lang/ angular-lang/   各端 runtime",
+          "│   ├── swift-lang/ kotlin-lang/   SwiftUI / Compose 渲染器",
+          "│   ├── channels/         Slack/Teams/Discord/Telegram/WhatsApp",
+          "│   ├── langchain/        LangChain/LangGraph 集成",
+          "│   ├── libraries/        组件库（Web/SwiftUI/Compose/仪表盘）",
+          "│   ├── server/ py-server/   服务端工具（后者上 PyPI）",
+          "│   └── openui-cli/       脚手架与 prompt 生成 CLI",
+          "├── examples/            cookbook 与集成参考实现",
+          "├── docs/                文档站（openui.com）",
+          "├── benchmarks/          token 效率基准",
+          "└── spec/                OpenUI Lang 规范"
+        ],
+        "modules": [
+          [
+            "lang-core/",
+            "框架无关的核心：解析器、prompt 生成、运行时层。其他端的 lang 包都是它的绑定。"
+          ],
+          [
+            "channels/",
+            "把 OpenUI Lang 输出编译成各聊天平台的原生交互格式，是「一套输出多处渲染」的关键。"
+          ],
+          [
+            "libraries/",
+            "组件库定义——决定了模型能生成什么。Zod schema 在这里约束组件属性。"
+          ],
+          [
+            "benchmarks/",
+            "token 效率的可复现测量，用 tiktoken GPT-5 encoder 对比 7 个场景。"
+          ],
+          [
+            "openui-cli/",
+            "一条命令脚手架应用，是新人最快的入口。"
+          ]
+        ],
+        "stack": [
+          "TypeScript",
+          "MIT",
+          "pnpm workspace",
+          "React / Vue / Svelte / Angular",
+          "SwiftUI / Compose",
+          "Zod",
+          "LangChain"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 的写法很「标准制定者」：开篇一句话定位 + 核心语言介绍 + 覆盖清单，然后 Quick Start、How it works（带 mermaid 流程图）、Packages、Why OpenUI Lang、benchmark、Repository structure、Community、Adopters。层次完整，既是文档也是品牌陈述。",
+          "最实用的是 Repository structure 直接贴出完整目录树并逐行注释——这在开源项目里不常见，但对想贡献或深度集成的人非常友好。配合 ADOPTERS.md 维护采用者名单，是在有意识地经营生态。",
+          "benchmark 部分没有含糊其辞，给出具体 encoder（tiktoken GPT-5）和复现步骤。对主打「省 token」的项目，把测量方法摊开是必要的诚实。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "覆盖端极广，一套 OpenUI Lang 打通 Web 各框架 + 移动原生 + 聊天平台",
+          "比 JSON 省最多 67% token，且有可复现 benchmark 支撑",
+          "组件库驱动 + Zod 约束，输出可控，模型造不出未注册的组件",
+          "流式优先，边生成边渲染，体验贴近真实对话",
+          "README 自带完整目录结构和 cookbook，上手路径清晰"
+        ],
+        "watch": [
+          "引入自有语言 OpenUI Lang，团队要额外学一套语法和工具链",
+          "生态仍在早期（2024 年底建仓），长期标准地位未定",
+          "247 个 open issues，迭代快意味着 API 可能变动",
+          "聊天平台原生卡片依赖各平台格式（Block Kit/Adaptive Cards 等），平台改版要跟进",
+          "提交里有 devin-ai-integration、thesys-pr-creator 等 bot，统计贡献时要剔除"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/thesysdev/openui"
+          ],
+          [
+            "官网 / 文档",
+            "https://www.openui.com"
+          ],
+          [
+            "README",
+            "https://github.com/thesysdev/openui#readme"
+          ],
+          [
+            "采用者名单",
+            "https://github.com/thesysdev/openui/blob/main/ADOPTERS.md"
+          ],
+          [
+            "贡献指南",
+            "https://github.com/thesysdev/openui/blob/main/CONTRIBUTING.md"
+          ],
+          [
+            "examples",
+            "https://github.com/thesysdev/openui/tree/main/examples"
+          ]
+        ]
+      }
+    ]
+  },
+  "obra/superpowers": {
+    "asOf": "2026-12-11",
+    "verdict": "给编程 Agent 装一套「真正会做软件工程」的方法论：不是堆技能，而是强制 Agent 先问清需求、出规格、写计划、再交给 subagent 执行，全程 TDD + YAGNI + DRY。33.6 万星、3 万 fork，是全站最火的项目之一。它的洞察很值钱——Agent 不缺能力，缺的是「先别急着写代码」的纪律。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一套可组合的 skills + 初始指令，让你的编程 Agent 遵守一套完整的软件开发方法论。它自动触发，你不用做任何特别的事——Agent 装了 Superpowers 就有了这套纪律。",
+          "README 把核心流程讲得很具体：① Agent 一发现你在做东西，不会立刻写代码，而是先退一步问你到底想做什么；② 从对话里挤出规格后，分块展示给你看（短到你真能读进去）；③ 你签字确认设计后，它写一份清晰到「一个没品味、没判断力、没项目背景、讨厌测试的热情初级工程师都能照着做」的实现计划，强调真正的红绿 TDD、YAGNI、DRY；④ 你说 go，它启动 subagent-driven-development，让多个 agent 分任务干活、互相检查、持续推进——README 说 Agent 自主干上两小时不偏离计划是常事。",
+          "它的设计精髓是「技能自动触发」：不需要你喊命令名，Agent 在合适的时机自己加载合适的 skill。这把「方法论」从文档变成了 Agent 的行为习惯。",
+          "覆盖面极广：Claude Code、Antigravity、Codex App/CLI、Cursor、Devin、Factory Droid、Gemini CLI、GitHub Copilot CLI、Grok、Kimi、OpenCode、Pi、Qwen、Hermes、Muse——几乎主流 harness 都有安装方式。README 明确说「如果你用多个，每个都要单独装」。",
+          "作者还提供商业服务（企业支持、额外工具、托管支出，联系 sales@primeradiant.com），说明这是个有人认真运营、有商业模式的项目，不是玩票。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "obra/superpowers（MIT）"
+          ],
+          [
+            "作者",
+            "obra（Jesse Vincent）"
+          ],
+          [
+            "它是什么",
+            "Agentic skills 框架 + 软件开发方法论"
+          ],
+          [
+            "主语言",
+            "Shell（技能与钩子为主）"
+          ],
+          [
+            "Stars / Forks",
+            "336,104 / 30,017"
+          ],
+          [
+            "Open Issues",
+            "233"
+          ],
+          [
+            "创建 / 最近推送",
+            "2025-10-09 / 2026-12-11"
+          ],
+          [
+            "支持 harness",
+            "Claude Code / Codex / Cursor / Gemini / Copilot / Grok 等 15+"
+          ],
+          [
+            "商业支持",
+            "sales@primeradiant.com（企业版）"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors 累计提交排序。提交高度集中在作者 obra 本人——这是个人项目演变成现象级开源典型案例。",
+        "items": [
+          {
+            "name": "obra",
+            "role": "作者 · 529 次提交",
+            "note": "Jesse Vincent，项目核心与灵魂人物。",
+            "url": "https://github.com/obra"
+          },
+          {
+            "name": "arittr",
+            "role": "79 次提交",
+            "note": "主要外部贡献者。",
+            "url": "https://github.com/arittr"
+          },
+          {
+            "name": "clkao",
+            "role": "8 次提交",
+            "note": "",
+            "url": "https://github.com/clkao"
+          },
+          {
+            "name": "mvanhorn",
+            "role": "3 次提交",
+            "note": "",
+            "url": "https://github.com/mvanhorn"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "强制先想清楚再动手",
+            "desc": "Agent 先问你真正想做什么，挤出规格、分块给你确认，不直接跳进写代码。"
+          },
+          {
+            "title": "可执行的实现计划",
+            "desc": "计划细到「初级工程师也能照着做」，强调红绿 TDD、YAGNI、DRY。"
+          },
+          {
+            "title": "Subagent 驱动开发",
+            "desc": "多个 agent 分任务干活、互相审查检查，可自主推进数小时不偏离计划。"
+          },
+          {
+            "title": "自动触发的技能",
+            "desc": "技能在合适时机自动加载，不用记命令名，Agent 自己调度。"
+          },
+          {
+            "title": "多 harness 覆盖",
+            "desc": "主流编程 Agent 都有安装方式，一处学习多处使用。"
+          },
+          {
+            "title": "出错处理流程",
+            "desc": "README 专门有 When Something Goes Wrong，把异常路径也纳入方法论。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "安装方式按 harness 各有不同，且用多个 harness 要分别装。这里摘 Claude Code 的官方市场路径作为代表。",
+        "items": [
+          {
+            "title": "Claude Code 安装",
+            "desc": "从 Anthropic 官方插件市场装，或从 Superpowers 自己的市场装（含其他相关插件）。",
+            "code": "/plugin install superpowers@claude-plugins-official\n# 或自带市场\n/plugin marketplace add obra/superpowers-marketplace\n/plugin install superpowers@superpowers-marketplace"
+          },
+          {
+            "title": "其他 harness",
+            "desc": "Antigravity 用 agy plugin install，Codex 从插件市场或 App 侧栏装，Cursor 在插件市场搜 superpowers，Gemini 用 gemini extensions install，Devin/Droid/Grok/Kimi 等各有命令。"
+          },
+          {
+            "title": "基本工作流",
+            "desc": "开始做东西 → Agent 问清需求 → 出规格给你确认 → 写实现计划 → 你说 go → subagent 驱动执行与互审。"
+          },
+          {
+            "title": "更新",
+            "desc": "README 有 Updating 小节；重装同一命令通常即可更新。"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是个「方法论即代码」的仓库——值钱的是 skills/ 里的技能文本和各 harness 的插件配置，而非传统业务逻辑。根目录一堆 .xxx-plugin/ 目录对应不同 Agent 平台。",
+        "tree": [
+          "superpowers/",
+          "├── skills/              核心资产：可组合的技能定义",
+          "├── hooks/               Agent 钩子（触发技能加载等）",
+          "├── .claude-plugin/      Claude Code 插件配置",
+          "├── .codex-plugin/       Codex 插件配置",
+          "├── .cursor-plugin/      Cursor 插件配置",
+          "├── .gemini-plugin/      Gemini 扩展配置",
+          "├── .agents/ .opencode/ .pi/ 等   其他 harness 适配",
+          "├── docs/                文档与 visualize companion",
+          "├── scripts/ tests/      脚本与测试",
+          "├── AGENTS.md GEMINI.md  给 Agent 看的仓库约定",
+          "├── index.js package.json  入口与 npm 配置",
+          "└── RELEASE-NOTES.md     版本发布说明"
+        ],
+        "modules": [
+          [
+            "skills/",
+            "整个项目的灵魂：一组可组合技能，覆盖 brainstorming、规划、TDD、subagent 开发、出错处理等。"
+          ],
+          [
+            "hooks/",
+            "钩子机制，确保在对话开始时加载 using-superpowers 技能——这是「自动触发」的技术基础。"
+          ],
+          [
+            ".*-plugin/",
+            "每个目录对应一个 Agent harness 的插件清单，解释为什么「用多个要分别装」。"
+          ],
+          [
+            "AGENTS.md / GEMINI.md",
+            "给不同 Agent 读的仓库约定，体现了「给 Agent 写代码」的元层次。"
+          ],
+          [
+            "docs/",
+            "含 Philosophy、What's Inside、Visual companion telemetry 等，方法论的解释层。"
+          ]
+        ],
+        "stack": [
+          "Shell",
+          "MIT",
+          "Claude Code Skills",
+          "Subagent Development",
+          "TDD",
+          "YAGNI",
+          "DRY"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 的说服路径很聪明：先用 How it works 讲一段「Agent 不直接写代码而是先问你」的场景，让读者立刻产生共鸣；再用一长串支持 harness 名单降低「我这边能不能用」的顾虑；最后才是安装、工作流、社区、哲学。",
+          "那句「计划要清晰到一个没品味、没判断力、没项目背景、讨厌测试的初级工程师也能照着做」是全篇最有记忆点的表达——它精准说明了好计划的标准，比抽象说「计划要详细」有力得多。",
+          "README 还直白给出商业服务邮箱，把开源项目和企业支持的关系摆在明面上。这种「开源核心 + 商业支持」的模式，是这类方法论项目能长期维护的现实基础。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "抓住了 Agent 编程的真痛点：不是能力不够，是缺先想清楚再动手的纪律",
+          "33.6 万星，社区验证充分，是当前最火的 Agent 方法论项目",
+          "技能自动触发，接入后不改变你的日常操作习惯",
+          "支持 15+ 主流 harness，一处习得处处可用",
+          "TDD + YAGNI + DRY 不是口号，被写进了执行流程"
+        ],
+        "watch": [
+          "方法论很重，强制走规格→计划→执行的流程，简单任务会觉得繁琐",
+          "提交高度集中在作者 obra（529 次），bus factor 偏高",
+          "多个 harness 要分别安装维护，配置分散",
+          "33 万星项目，issues 和 PR 压力大，跟进节奏要自己把握",
+          "本质是一套约定和文本技能，效果依赖你用的 Agent 是否认真遵守"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/obra/superpowers"
+          ],
+          [
+            "README",
+            "https://github.com/obra/superpowers#readme"
+          ],
+          [
+            "技能目录",
+            "https://github.com/obra/superpowers/tree/main/skills"
+          ],
+          [
+            "哲学说明",
+            "https://github.com/obra/superpowers#philosophy"
+          ],
+          [
+            "插件市场",
+            "https://github.com/obra/superpowers-marketplace"
+          ],
+          [
+            "贡献者",
+            "https://github.com/obra/superpowers/graphs/contributors"
+          ]
+        ]
+      }
+    ]
+  }
+}

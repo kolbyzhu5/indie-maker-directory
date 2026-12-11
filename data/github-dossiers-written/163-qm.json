@@ -1,0 +1,164 @@
+{
+  "yc-software/qm": {
+    "asOf": "2026-12-11",
+    "verdict": "QM（Quietly Mad？）是 Y Combinator 出的「多人 agent harness」——_self-host always-on agents in your own cloud, with your own model keys_：团队在 Slack 和网页里给 agent 派活，agent 跑代码、查工具、发内部 web app、定时/webhook 触发自动化。和 ChatGPT Dots、Grok Bot 这类厂商托管 agent 相反，core、Postgres、沙箱全跑在你自己的基础设施、用你自己的模型 key。每个人/频道/共享聊天/机器人各有隔离 scope（记忆、文件、权限、cron、沙箱）。TypeScript、MIT、16,595 星。作者明确说这是 early、experimental 软件，隔离与审批是纵深防御而非形式化的多租户保证。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：团队在 Slack 和网页上用的多人 agent harness——把自己的常驻 agent 自托管在自己的云里，用你自己的模型 key。团队成员在 Slack 或 web app 里给 QM 发消息，让它跑代码、查询连接的工具、发布内部 web app、自动化定时任务或 webhook 触发的工作。",
+          "隔离模型是核心设计：每个人、频道、共享聊天、机器人各有独立 scope（记忆、文件、权限、cron、按需沙箱）；Postgres 在你的云里保存对话记录与状态；每一轮调用你选定的模型供应商。这与厂商托管 agent（ChatGPT Dots、Grok Bot）的最大不同在于——core、Postgres、自托管沙箱都跑在你自己的基础设施上、用你自己的 key。",
+          "技术架构（README 的 mermaid 图）：Postgres 存 sessions/memory/queue；headless core 里有 API（身份、策略、调度器）与 agent loop（用 Pi，多供应商 agent 循环），两者双向通信；每个 scope 一个 sandbox（文件、工具、登录态服务）。core 在 Node 上直接跑 TypeScript、用 Fastify 起 HTTP、通过 Pi 调模型、暴露一个小的固定工具面（含 execute，在 scope 隔离沙箱里跑命令）。core 同时是公共前门：登录、可选内置 auth broker、用 Vite + Lit 做的 web UI；Slack 是可选的进程内插件。",
+          "能力清单：个人与共享 scope（私有工作区 + Slack 频道/共享聊天/机器人协作）；Slack 与 web 双界面，身份/记录/设置互通；管理员控制（组织级安全 posture、共享策略、命令审批、允许模型）；内部 web app（agent 构建并发布限定人可见或 capability link 的应用）；共享 skills 与连接器（scope 拥有、按 grant 共享、管理员可提升到组织、支持 git skill-pack 导入、外部服务走 MCP 或可选 Composio）；后台工作（cron 与 watch 定时跑、webhook 到即触发，做收件箱分类、仓库测试与 PR、频道更新）。",
+          "安全 posture 是重点：QM 像本地编码 agent（OpenCode、Codex、Claude Code）一样——agent 以它所服务的人的身份行动、用其凭据与权限，安全相关动作记入审计日志。组织设定基线 HARNESS_SECURITY_POSTURE，更窄的 scope 只能收紧不能放松：strict（每次工具调用含 MCP 都暂停等人批准，除少数只读/撤销类）、auto（默认，跳过 posture 级逐工具暂停但保留显式审批与命令策略、在沙箱强制 egress 时阻断私网访问）、dangerous（禁用 posture 级工具门、内容筛查降为 observe）。另有 HARNESS_SHARING_POSTURE（isolated 默认/open）管跨 scope 文件与 skill 召回，个人记忆保持私有。",
+          "贡献方式很特别：只接受「人手写的文本」作为功能贡献——在 adrs/ 下加一个非正式 .txt/.md 描述想法，方向一致他们来实现，不接受直接的代码 PR。这是把产品方向牢牢攥在核心团队手里的治理选择。",
+          "截至 2026-12-11，约 16,595 星、2,056 fork、1,245 个开放 issue，2026-07-29 创建、最近推送 2026-12-11。主语言 TypeScript，MIT 许可，yc-software 组织（Y Combinator）维护，ReganBell（1,759 次提交）主导，garrytan 也在贡献者之列。官网 labs.ycombinator.com/qm。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "yc-software/qm"],
+          ["形态", "多人 agent harness（自托管常驻 agent）"],
+          ["主语言 / 许可证", "TypeScript / MIT"],
+          ["Stars / Forks", "16,595 / 2,056"],
+          ["开放 issues", "1,245"],
+          ["创建 / 最近推送", "2026-07-29 / 2026-12-11"],
+          ["定位", "团队在 Slack/Web 上运行自己的常驻 agent，自带云与模型 key"],
+          ["架构", "headless core（Fastify + Pi agent loop）+ Postgres + 每 scope 沙箱"],
+          ["界面", "Slack 插件 + Vite/Lit web UI，身份/记录/设置互通"],
+          ["隔离", "每人/频道/共享聊天/机器人独立 scope，记忆文件权限 cron 沙箱隔离"],
+          ["安全 posture", "strict / auto(默认) / dangerous；HARNESS_SECURITY_POSTURE 基线只收紧"],
+          ["共享 posture", "isolated(默认) / open，管跨 scope 共享，个人记忆私有"],
+          ["技能与连接器", "scope 拥有 + grant 共享 + 管理员提升 + git skill-pack + MCP/Composio"],
+          ["后台工作", "cron / watch / webhook：收件箱分类、仓库测试与 PR、频道更新"],
+          ["贡献方式", "只收 adrs/ 下的手写文本提案，核心团队实现，不收代码 PR"],
+          ["成熟度", "early、experimental；隔离与审批是纵深防御非正式多租户保证"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "yc-software 组织（Y Combinator）维护，ReganBell 主导，garrytan 参与；贡献者数据依据缓存。",
+        "items": [
+          { "name": "ReganBell", "role": "1,759 次提交 / 主导", "note": "核心维护者。", "url": "https://github.com/ReganBell" },
+          { "name": "16francej", "role": "607 次提交", "note": "主要贡献者。", "url": "https://github.com/16francej" },
+          { "name": "garrytan", "role": "217 次提交", "note": "贡献者（YC 合伙人）。", "url": "https://github.com/garrytan" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "团队常驻 agent", "desc": "在 Slack 频道里像同事一样给 agent 派活，跑代码、查工具。" },
+          { "title": "自己的基础设施", "desc": "core、Postgres、沙箱全自托管，用你自己的模型 key。" },
+          { "title": "按 scope 隔离", "desc": "每人/频道/机器人独立记忆、文件、权限、cron 与沙箱。" },
+          { "title": "发布内部 web app", "desc": "agent 构建并发布限定人可见的内部应用或 capability link。" },
+          { "title": "安全 posture", "desc": "strict/auto/dangerous 三档，组织设基线，scope 只能收紧。" },
+          { "title": "后台自动化", "desc": "cron、watch、webhook 做收件箱分类、仓库测试与 PR、频道更新。" },
+          { "title": "共享技能库", "desc": "skills 按 scope 拥有、grant 共享、管理员提升，支持 git 导入。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么上手",
+        "intro": "本地 Docker 路径最省事：qm init 脚手架 → check 验证 → setup 配密钥 → up 启动。",
+        "items": [
+          {
+            "title": "前置",
+            "desc": "Node.js >=24.22.1、npm >=11.10.0、Docker（本地 Unix socket）、模型供应商 API key。",
+            "code": "# ANTHROPIC_API_KEY（默认）或 --model-provider openai/openrouter"
+          },
+          {
+            "title": "脚手架并验证",
+            "desc": "空目录里用 qm init 起本地 Docker 部署，qm check 验证配置。",
+            "code": "npm exec --yes --package=@yc-software/qm@latest -- \\\n  qm init . --org acme --target docker\nnpm install\nnpm exec qm -- check ./sandbox/tools/example-tool/example-tool Ada"
+          },
+          {
+            "title": "配密钥并启动",
+            "desc": "设 sandbox backend 为 local，setup 配 key 与管理授权，up 启动栈。",
+            "code": "# qm.config.jsonc 加 \"sandbox\": { \"backend\": \"local\" }\nnpm exec qm -- setup   # 提示 provider key、ADMIN_GRANTS、PUBLIC_API_URL\nnpm exec qm -- up      # 起 Postgres/core/web，http://localhost:8082\nnpm exec qm -- admin-login  # 5 分钟单次管理员登录链接"
+          },
+          {
+            "title": "跑第一轮",
+            "desc": "打开登录链接，让 agent 在沙箱里跑条命令。",
+            "code": "# 例如：Run uname -a in my sandbox"
+          },
+          {
+            "title": "云部署与本地开发",
+            "desc": "支持 AWS/Render/Fly 初始化与自跑模板；本地开发需 Docker + 一次性 Postgres 16。",
+            "code": "qm init . --org <slug> --target <aws|render|fly>\n# 本地：npm ci → npm test → npm run dev-instance:web|slack|both"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript monorepo，按缓存目录树拆解。",
+        "tree": [
+          "qm/",
+          "├── src/                    headless core（API、agent loop、策略、调度）",
+          "├── cli/                    qm 命令行（init/check/setup/up 等）",
+          "├── db/                     Postgres 迁移与状态",
+          "├── plugins/ plugins/       Slack 等插件",
+          "├── desktop/ ios/          客户端",
+          "├── deploy/ local/ fly/ porter/ superserve/  部署层",
+          "├── skills-seed/ apps-seed/  种子技能与应用",
+          "├── docs/ adrs/            文档与架构决策记录",
+          "├── test/ test/             测试",
+          "└── package.json tsconfig.json oxlintrc  构建与检查"
+        ],
+        "modules": [
+          ["src/", "core：身份、策略、调度、Pi agent loop、沙箱执行。"],
+          ["cli/", "qm init/check/setup/up/admin-login 等运维命令。"],
+          ["db/", "Postgres 会话、记忆、队列与持久状态。"],
+          ["deploy/ + docs/deploy-directory.md", "部署目录与多种目标（Docker/AWS/Render/Fly）。"]
+        ],
+        "stack": ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "Pi（多供应商 agent loop）", "Vite + Lit", "Slack Bolt", "Docker"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头一句定位（多人 agent harness for teams in Slack and on the web）+ 一句价值主张（自己的云、自己的模型 key，常驻 agent 自托管），然后用一段讲清隔离模型与「不同于厂商托管 agent」的差异。",
+          "Quickstart 用脚手架走全程：qm init 起部署 → qm check 验证 → 配 sandbox backend 与密钥 → qm up 启动 → qm admin-login 拿登录链接 → 让 agent 跑 uname -a。每步都有预期输出（check passed、登录链接等），可照抄。",
+          "Cloud deploys 一节给 AWS/Render/Fly 的 init 命令与自跑模板（DigitalOcean、E2B、Render、Superserve），还给了「告诉你的 coding agent『让我们部署这个仓库』」的自然语言路径；Hosted 选项包括 Agent 37 与托管意向登记。",
+          "「How it works」用 mermaid 图 + 文字讲架构：Postgres、headless core（API + Pi loop）、每 scope 沙箱、公共前门、Slack 插件、部署目录；「Security and secrets」是全篇最重的一节，讲三档 posture、共享 posture、筛查与命令策略、以及明确的能力边界（early/experimental、纵深防御非形式化保证、模型供应商收到 prompt、浏览器供应商收到流量、交互面假定单一组织认证用户、模型输出不是披露过滤器）。",
+          "Contributing 的「只收手写文本提案、不收代码 PR」是罕见治理声明；License 为 MIT（除另有说明）。",
+          "来源边界：README 里若干「Going deeper」链接与图片在素材中无正文，本文只按可读文本整理；具体命令参数与最新 posture 语义以官方 SECURITY.md 与文档为准。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "自托管常驻 agent，基础设施与模型 key 自主，数据边界清晰",
+          "Slack + Web 双界面，团队在熟悉的地方给 agent 派活",
+          "每 scope 隔离 + 三档安全 posture + 审计，治理设计认真",
+          "内部 web app、共享 skills、cron/webhook 后台自动化，场景完整",
+          "YC 背书、MIT、推送活跃，架构与文档清晰"
+        ],
+        "watch": [
+          "作者明说 early、experimental，隔离与审批是纵深防御非正式多租户保证",
+          "1,245 个开放 issue，项目很新（2026-07）仍在剧烈演进",
+          "前置要求高：Node 24+、Docker、Postgres 16、模型 key，运维负担不低",
+          "只收文本提案不收代码 PR，外部贡献者无法直接改代码",
+          "与 Slack 生态绑定较深，团队不用 Slack 价值打折",
+          "posture 配置复杂（strict/auto/dangerous + 共享 posture + 命令策略），配错有风险"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/yc-software/qm"],
+          ["官网", "https://labs.ycombinator.com/qm"],
+          ["安全说明", "https://github.com/yc-software/qm/blob/main/SECURITY.md"],
+          ["快速开始", "https://github.com/yc-software/qm/blob/main/docs/getting-started.md"]
+        ]
+      }
+    ]
+  }
+}

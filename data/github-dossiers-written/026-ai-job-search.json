@@ -1,0 +1,152 @@
+{
+  "MadsLorentzen/ai-job-search": {
+    "asOf": "2026-12-11",
+    "verdict": "跑在自己机器上的 AI 求职框架，基于 Claude Code：评估职位、定制简历、写求职信、准备面试。最硬的是作者自证——MadsLorentzen 是地球物理学家出身，2025 年底岗位被裁后用自己的框架找工作，69 份定制申请换来 20 个初面，2026 年 6 月签下 AI 工程师的 offer，然后把整套流程开源。7.5 万星。仓库现已迁到 ai-job-search-dev 组织。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：把 Claude Code 变成一个完整的求职助理，六个命令从空白个人档案走到有跟踪结果。核心是自画像、匹配度评估、以及「起草-审阅」双 agent 的申请流水线。",
+          "作者背景是这个项目最有说服力的部分。README 开篇就自证：我是地球物理学家，2025 年底岗位被裁，就为了自己找工作做了这套框架——仓库里的 /scrape、/apply、/interview 工作流每周都在我自己的求职上真实使用。我对每个雇主都坦白用了它，非但没减分，反而常常引发真正的技术交流。69 份定制申请、20 个初面、1 份签约合同之后，我 2026 年 6 月开始做 AI 工程师。别人一直问我这东西到底有没有用，它把我送进了职场。现在它归你了。",
+          "设计上刻意做了「与语言、国家无关」：核心工作流通用，职位网站搜索能力放在 community-portals，一个文件夹一个招聘网站，由使用者自己维护——你要么拷进适合你市场的，要么用 /add-portal 自己建。框架还编码了求职指导的最佳实践：结构化评估标准、前瞻性的求职信措辞、可选的薪资基准比对。",
+          "工程上有不少讲究：职位列表先过一道确定性完整性门禁（隐藏文字、不可见字符、指令形状的行、隐藏链接），再让 agent 评估；抓取和审阅的 agent 都是只读的。默认不内置任何招聘网站 CLI，没有就用 WebSearch。LaTeX 编译简历用 lualatex、求职信用 xelatex，PDF 文本抽取用 BSD 协议的 pypdf，Poppler 作后备。",
+          "它把求职这件高频、私密、又容易重复劳动的事，做成了一套可 fork、可自托管的流水线。7.5 万星、2.4 万 fork——fork 数接近 star 的三分之一，说明大量人是真的拿去私有化使用了。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "MadsLorentzen/ai-job-search（现 ai-job-search-dev/ai-job-search，MIT）"],
+          ["形态", "基于 Claude Code 的 AI 求职框架"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "75,443 / 23,879"],
+          ["开放 issues", "7"],
+          ["创建 / 最近推送", "2026-03-18 / 2026-12-07"],
+          ["作者", "MadsLorentzen（地球物理学家 → AI 工程师）"],
+          ["核心命令", "/setup · /scrape · /apply · /interview 等"],
+          ["扩展命令", "/rank · /outcome · /notion-sync · /gmail-sync · /html-report"],
+          ["文档引擎", "lualatex（CV）· xelatex（求职信）"],
+          ["兼容 agent", "Claude Code 为主；AGENTS.md 支持 Codex/Gemini CLI 等"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "作者本人 132 次提交领衔，其余是社区贡献者。真实身份和求职战绩是项目可信度的核心——这不是营销案例，是作者自己跑通的流程。",
+        "items": [
+          { "name": "MadsLorentzen", "role": "作者 · 132 次提交", "note": "地球物理学家转 AI 工程师，用这套框架拿下 offer 后开源。", "url": "https://github.com/MadsLorentzen" },
+          { "name": "ayobamiseun", "role": "85 次提交", "note": "主要社区贡献者。", "url": "https://github.com/ayobamiseun" },
+          { "name": "rudycelekli", "role": "54 次提交", "note": "", "url": "https://github.com/rudycelekli" },
+          { "name": "oscarbol09", "role": "33 次提交", "note": "", "url": "https://github.com/oscarbol09" },
+          { "name": "jakob1379", "role": "17 次提交", "note": "", "url": "https://github.com/jakob1379" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "自画像", "desc": "/setup 读 documents/ 里的简历、LinkedIn 导出、学历、推荐信，或粘贴单份简历、或访谈式录入，建立个人档案。" },
+          { "title": "搜职位", "desc": "/scrape 跨多个招聘网站搜索匹配职位、去重、按匹配度排序；/rank 可批量打分出候选清单。" },
+          { "title": "定制申请", "desc": "/apply 评估匹配度、起草简历和求职信、第二个 agent 审阅、修订，输出成品。" },
+          { "title": "面试准备", "desc": "/interview 基于该申请档案生成分阶段面试包，查公司与面试官（先验证再用），把问题映射到你的 STAR 案例，支持模拟面试。" },
+          { "title": "结果跟踪", "desc": "/outcome 记录面试阶段、offer、拒绝、沉默，归档材料；followup 自动催进度（只起草不发送）。" },
+          { "title": "报告与同步", "desc": "/html-report 离线深度看板，/notion-sync 单向同步到 Notion，/gmail-sync 读 Gmail 抓状态信号。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "先 fork 成私有仓库（求职材料私密），装好依赖，跑 /setup 建档案，然后 /scrape → /apply → /interview。默认不带招聘网站 CLI，可按需从 community-portals 拷入或用 WebSearch。",
+        "items": [
+          {
+            "title": "Fork 成私有仓库",
+            "desc": "求职材料私密，从私有副本起步；要回馈改动就正常 fork。",
+            "code": "gh repo clone ai-job-search-dev/ai-job-search\ngh repo create ai-job-search --private --source=. --remote=origin --push"
+          },
+          {
+            "title": "选招聘网站（可选）", "desc": "从 community-portals 拷入你市场的网站技能，或用 /add-portal 自建；没有 CLI 时用 WebSearch。",
+            "code": "# 拷入 portals/<国家>/ 或 portals/global/ 的文件夹\n/setup   # 会为你命名的网站打印安装提示"
+          },
+          {
+            "title": "建个人档案", "desc": "在 Claude Code 里跑 /setup，选 documents 文件夹 / 粘贴简历 / 访谈三条路径之一。",
+            "code": "# Claude Code 里：\n/setup"
+          },
+          {
+            "title": "搜索并申请", "desc": "/scrape 找职位，挑一个直接 /apply；职位链接抓不到就粘贴 JD 全文。",
+            "code": "/scrape\n/apply https://boards.greenhouse.io/acme/jobs/1234567\n# 或 /apply <粘贴完整 JD>"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库把求职流程、职位抓取、文档、公司研究、技能、工具分目录，.claude/ 和 CLAUDE.md/AGENTS.md 说明它是围绕 Claude Code 命令构建的 agent 工作流。",
+        "tree": [
+          "ai-job-search/",
+          "├── .claude/               Claude Code 命令与技能定义",
+          "├── job_scraper/           职位抓取逻辑",
+          "├── company_research/      公司与面试官研究",
+          "├── cv/ / cover_letters/   简历与求职信产出",
+          "├── documents/             个人材料输入（可复跑）",
+          "├── templates/             简历/求职信模板",
+          "├── tools/                 辅助工具",
+          "├── upskill/               技能提升相关",
+          "├── salary_lookup.py       薪资基准查询",
+          "├── CLAUDE.md / AGENTS.md  agent 约定（支持多 agent）",
+          "├── SETUP.md / CHANGELOG.md / CONTRIBUTING.md",
+          "└── README.md / SECURITY.md / LICENSE"
+        ],
+        "modules": [
+          [".claude/", "六个核心命令加十余个扩展命令的定义，整个框架的控制中枢。"],
+          ["job_scraper/", "职位搜索、去重、匹配度打分；community-portals 里一个网站一个文件夹。"],
+          ["documents/", "个人材料输入区，/setup 的 documents 模式幂等可重跑。"],
+          ["cv/ + cover_letters/", "定制产出，LaTeX 编译成 PDF。"],
+          ["salary_lookup.py", "可选薪资基准比对。"]
+        ],
+        "stack": ["Python", "MIT", "Claude Code", "LaTeX", "pypdf", "bun"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 一上来就是全项目最动人的一段自证：地球物理学家、被裁、自建框架、坦白告诉雇主、69 份申请→20 初面→1 offer、2026 年 6 月成为 AI 工程师。用真实战绩替代空口吹嘘，可信度一下拉满。结尾用一句轻松的「省了一个周日写求职信？consider a coffee；拿到 offer？maybe two」收尾，很有人味。",
+          "「What this is」讲清定位：把 Claude Code 变成全栈求职助理，六个命令走完全程；核心工作流语言和国家无关，招聘网站能力交给社区维护，框架编码了求职最佳实践。",
+          "Quick start 走得很实：先 fork 成私有仓库（强调私密），可选拷入招聘网站技能，/setup 建档案，/scrape 搜职位、/apply 申请，再逐步展开 /interview、/outcome、/notion-sync 等十余个命令。每个命令都说明了输入输出和边界，比如 /outcome 的 followup 明确「只起草不发送、每个申请最多两次」。",
+          "「Fine print」那段把坑提前说清：其他 agent 从 AGENTS.md 起步、LaTeX 引擎选 lualatex/xelatex 的原因、PDF 抽取 pypdf/Poppler 的 fallback、两者都缺时降级为肉眼关键词审查。安装脚本那段更细——自动发现的 CLI、--ignore-scripts、遇到生命周期脚本就跳过并报告、--dry-run。这种对安全边界的洁癖，在一个要处理个人敏感材料的工具里尤其难得。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "作者真实求职战绩背书，不是纸上谈兵",
+          "全流程覆盖：画像→搜索→评估→申请→面试→结果跟踪",
+          "双 agent 起草-审阅 + 职位完整性门禁，质量与安全都有设计",
+          "语言/国家无关，招聘网站交给社区，适配性强",
+          "默认私有 fork、只起草不发送、安装脚本安全护栏，尊重隐私"
+        ],
+        "watch": [
+          "依赖 Claude Code，中文/国内招聘网站需自己接 community-portals",
+          "简历求职信走 LaTeX，有编译引擎学习成本（lualatex/xelatex）",
+          "七万星但 only 7 issues，社区体量相对 fork 偏小，反馈渠道集中",
+          "仓库已迁组织（MadsLorentzen → ai-job-search-dev），注意跟进新地址",
+          "AI 生成申请材料务必人工核对，虚假内容后果自负"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ai-job-search-dev/ai-job-search"],
+          ["原仓库", "https://github.com/MadsLorentzen/ai-job-search"],
+          ["README", "https://github.com/ai-job-search-dev/ai-job-search/blob/main/README.md"],
+          ["SETUP 指南", "https://github.com/ai-job-search-dev/ai-job-search/blob/main/SETUP.md"],
+          ["社区招聘网站", "https://github.com/ai-job-search-dev/ai-job-search/tree/main/community-portals"],
+          ["贡献者", "https://github.com/ai-job-search-dev/ai-job-search/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

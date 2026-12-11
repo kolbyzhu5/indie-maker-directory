@@ -1,0 +1,178 @@
+{
+  "unslothai/unsloth": {
+    "asOf": "2026-12-11",
+    "verdict": "Unsloth 最早以「2 倍速度、省 70% 显存、无精度损失的 LLM 微调」出名，如今已长成一个本地运行 + 训练模型的完整桌面平台：Unsloth Desktop（桌面 App）、Unsloth Studio（Web UI）、Unsloth Core（代码库）三种形态，支持 GGUF/MLX/NVFP4/FP8、Qwen4/DeepSeek-V4/Gemma 4 等一大串新模型，还能让 Claude Code、Codex 通过 MCP 用上本地模型。8.3 万星、Python、Apache-2.0。一句话：把「微调+本地推理+Agent 接入」打包成一栈式体验。注意 README 里的版本号（Qwen4、DeepSeek-V4.1 等）来自项目自述，代表其支持的前沿模型。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：第一个能运行并训练模型的桌面应用，也是一套高效的 LLM/扩散模型微调工具。README 主标题直接写 Unsloth is the first desktop app to run and train models。",
+          "三种使用形态：Unsloth Desktop（推荐的桌面 App，Windows/macOS/Linux 都有原生安装包）、Unsloth Studio（Web UI，Docker 或脚本安装）、Unsloth Core（代码版，pip/uv 安装库）。这种「桌面 + Web + 代码」三形态覆盖了从零基础到开发者的全部人群。",
+          "核心能力分两类。「Run & Build with AI」：运行/训练 LLM、MLX、GGUF、NVFP4、FP8、扩散模型、决策/嵌入/音频模型，支持 Qwen4、GLM-5.3-Flash、Kimi K3、MiniMax-H3、DeepSeek-V4、Gemma 4 等；本地模型可接 Claude Code、Codex 与 MCP，带工具调用和代码执行；还能浏览器/电脑操作、搜索与 RAG、远程与 LAN 访问、OpenAI 兼容 API。「Train & Deploy」：微调速度 2 倍、显存少 70% 且无精度损失，支持强化学习、LoRA、QLoRA、全量微调、预训练、GRPO、DPO、FP8，导出 GGUF/NVFP4/FP8 等格式。",
+          "Unsloth Start 是一个亮点：一条命令把 Claude Code、Codex 等 Agent 接到本地模型——unsloth start claude --model ...，还提供 --lean 轻量模式用于小上下文的常规编辑。这把它和纯微调工具区分开：它是 Agent 时代的本地模型底座。",
+          "安装方式极多：桌面安装包、install.sh/install.ps1 脚本、Homebrew、Winget、Docker（含 AMD 的 unsloth/unsloth-rocm 镜像）。远程访问支持 Cloudflare HTTPS 全球链接、LAN 访问、反向代理与自签证书；暴露到网络时会强制设置管理员密码，README 反复提醒服务端工具默认开启、注意安全。",
+          "截至 2026-12-11，约 8.32 万星、8,004 fork、770 个开放 issue，2023-11-29 创建、最近推送当天。主语言 Python，Apache-2.0。贡献者 danielhanchen（11,559 次提交）绝对主导——这是创始人 Daniel Han 的个人/小团队项目，上万级别的提交量说明长期高强度投入。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "unslothai/unsloth"],
+          ["形态", "本地 LLM 运行 + 训练桌面平台（桌面 App / Web UI / 代码库）"],
+          ["主语言 / 许可证", "Python / Apache-2.0"],
+          ["Stars / Forks", "83,226 / 8,004"],
+          ["开放 issues", "770"],
+          ["创建 / 最近推送", "2023-11-29 / 2026-12-11"],
+          ["三种形态", "Unsloth Desktop（桌面）/ Studio（Web UI）/ Core（代码）"],
+          ["微调效率", "2× 速度、省 70% 显存、无精度损失（项目自述）"],
+          ["训练方式", "LoRA、QLoRA、全量微调、预训练、RL、GRPO、DPO、FP8"],
+          ["运行格式", "GGUF、MLX、NVFP4、FP8、扩散/嵌入/音频模型"],
+          ["Agent 接入", "Claude Code、Codex、MCP，工具调用与代码执行"],
+          ["硬件", "NVIDIA/AMD/Intel GPU、CPU、Vulkan 后端、多 GPU"],
+          ["导出", "GGUF、NVFP4、FP8 等"],
+          ["远程访问", "Cloudflare HTTPS、LAN、反向代理、自签证书"],
+          ["API", "OpenAI 兼容 API"],
+          ["创始人", "Daniel Han（danielhanchen，11,559 次提交）"],
+          ["官网", "https://unsloth.ai"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "极度中心化的个人主导项目：创始人 danielhanchen 一人超 1.1 万次提交，第二名刚过千。这种结构迭代极快，但 bus factor 风险很高。",
+        "items": [
+          { "name": "danielhanchen", "role": "11,559 次提交 / 创始人", "note": "Daniel Han，项目绝对核心，提交量断层领先。", "url": "https://github.com/danielhanchen" },
+          { "name": "shimmyshimmer", "role": "1,106 次提交", "note": "核心贡献者（Michael Han）。", "url": "https://github.com/shimmyshimmer" },
+          { "name": "NilayYadav", "role": "1,085 次提交", "note": "核心贡献者。", "url": "https://github.com/NilayYadav" },
+          { "name": "rolandtannous", "role": "683 次提交", "note": "核心贡献者。", "url": "https://github.com/rolandtannous" },
+          { "name": "oobabooga", "role": "585 次提交", "note": "text-generation-webui 作者，社区重量级贡献者。", "url": "https://github.com/oobabooga" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "本地跑模型", "desc": "桌面 App 一键运行 GGUF/MLX/NVFP4/FP8 等格式的大模型。" },
+          { "title": "高效微调", "desc": "2× 速度、省 70% 显存微调 LLM/扩散/TTS/嵌入模型。" },
+          { "title": "Agent 底座", "desc": "一条命令把 Claude Code/Codex 接到本地模型，含工具调用。" },
+          { "title": "训练全方法", "desc": "LoRA/QLoRA/全量/预训练/RL/GRPO/DPO 全覆盖。" },
+          { "title": "搜索与 RAG", "desc": "私有无限网页搜索、深度研究、滚动上下文、RAG。" },
+          { "title": "多模态", "desc": "图片/视频扩散模型、多模态模型，语音/音乐/TTS。" },
+          { "title": "远程访问", "desc": "Cloudflare HTTPS 全球链接、LAN 访问、反向代理。" },
+          { "title": "OpenAI 兼容 API", "desc": "把本地模型包装成标准 API，现成应用直接接。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "新手走 Desktop，开发者走 Core，想 Web 界面走 Studio。把 Claude Code/Codex 接本地模型用 Unsloth Start。",
+        "items": [
+          {
+            "title": "桌面安装（推荐）",
+            "desc": "按系统下载原生安装包。",
+            "code": "# Windows: Unsloth-Desktop-Windows.exe\n# macOS: Unsloth-Desktop-MacOS.dmg\n# Linux: .deb / AppImage（含 ARM64）"
+          },
+          {
+            "title": "Studio / Core 脚本安装",
+            "desc": "macOS/Linux/WSL 用脚本，Windows 用 PowerShell。",
+            "code": "curl -fsSL https://unsloth.ai/install.sh | sh\n# Windows: irm https://unsloth.ai/install.ps1 | iex"
+          },
+          {
+            "title": "Docker 部署",
+            "desc": "官方镜像，Linux/Mac 需先配 GPU 访问。",
+            "code": "docker run -d --name unsloth --gpus all --ipc=host \\\n  -p 8000:8000 -p 8888:8888 unsloth/unsloth\n# AMD 用 unsloth/unsloth-rocm"
+          },
+          {
+            "title": "一条命令接 Agent",
+            "desc": "Unsloth Start 把 Claude Code 接到本地模型。",
+            "code": "unsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4XS\n# 轻量模式：unsloth start claude --lean"
+          },
+          {
+            "title": "Core 代码安装与微调",
+            "desc": "uv + Python 3.13，装 unsloth 后即可微调。",
+            "code": "uv venv unslothenv --python 3.13 && source unslothenv/bin/activate\nuv pip install unsloth --torch-backend=auto\n# Windows 需先装 torchao"
+          },
+          {
+            "title": "远程访问与安全",
+            "desc": "暴露到网络会强制设密码，服务端工具默认开启需谨慎。",
+            "code": "unsloth studio --secure -H 0.0.0.0   # Cloudflare 全球链接\nUNSLOTHSTUDIOPASSWORD='...' unsloth studio --secure  # 无头启动\nunsloth studio reset-password"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库同时包含桌面 App、Web Studio、核心训练库与 CLI：studio/ 是 Web UI，unsloth/ 与 unsloth_cli/ 是核心库与命令行，docker/ 与各平台 install 脚本负责分发。",
+        "tree": [
+          "unsloth/",
+          "├── unsloth/             核心训练库（微调内核、模型补丁）",
+          "├── unsloth_cli/ unsloth-cli.py cli.py  命令行工具",
+          "├── studio/               Unsloth Studio Web UI",
+          "├── docker/               容器镜像（含 ROCm 等）",
+          "├── scripts/              安装/卸载/工具脚本",
+          "├── bin/                  可执行入口",
+          "├── tests/                测试",
+          "├── images/               素材",
+          "├── install.sh install.ps1 build.sh  安装与构建",
+          "├── pyproject.toml MANIFEST.in  打包配置",
+          "└── LICENSE COPYING（Apache-2.0）"
+        ],
+        "modules": [
+          ["unsloth/", "核心：高效微调内核，对主流模型做 patch 实现省显存与加速。"],
+          ["studio/", "Web UI，提供本地模型的图形化运行、训练与管理。"],
+          ["unsloth_cli/ cli.py", "CLI 入口，Unsloth Start、studio 启动、密码管理、Agent 接入都走这里。"],
+          ["docker/", "官方镜像，含 NVIDIA 版与 AMD ROCm 版。"],
+          ["scripts/install.sh install.ps1", "跨平台安装器，含众多环境变量选项（跳过 PyTorch、音频组件等）。"],
+          ["bin/", "桌面/命令行可执行入口。"]
+        ],
+        "stack": ["Python", "PyTorch", "TRL/PEFT", "GGUF/MLX", "Docker", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一句「first desktop app to run and train models」定调，紧接着是 Get started——一张各平台桌面安装包表格（Windows x64/ARM64、macOS、Linux deb/AppImage），把「下载就能用」放在最前面。",
+          "安装章节极其详尽：桌面、Studio（脚本/Homebrew/Winget/Docker）、Core（uv + Python 3.13）三条线分别说明，还专门提醒 Windows 要先装 torchao，否则 --torch-backend=auto 会静默装到旧版 Unsloth。这种「踩坑预警」很实用。",
+          "Features 段是信息密度最高的部分：用「Run & Build with AI」和「Train & Deploy」两组罗列全部能力——运行格式、Agent 集成、浏览器/电脑操作、沙箱、搜索与 RAG、图像视频多模态、远程与 LAN、OpenAI API，以及微调的 2×/省 70%/全方法支持。README 里的模型名（Qwen4、DeepSeek-V4.1、Gemma 4 等）是项目自述的前沿模型支持。",
+          "Unsloth Start 单独成节，因为它是差异化卖点：一条命令把 Claude Code/Codex 接本地模型，并解释 --lean 模式的要求（Codex 0.147.0+、跳过可选工具）。",
+          "远程访问章节篇幅最大也最谨慎：Cloudflare HTTPS、LAN、反向代理、自签证书逐项讲配置，反复强调「服务端工具默认开启，注意密码安全」「Ctrl+C 会中止而非暴露自动生成的密码」。这种把安全放在显眼位置的做法值得肯定。",
+          "结尾是免费 notebook、高级安装（开发者/nightly 从源码构建）、卸载、删除模型文件、社区与论文引用。整体是一份「产品功能 + 全平台安装 + 安全须知」三合一的超长 README，工程量可见一斑。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "微调效率高（2× 速度、省 70% 显存，项目自述），降低本地训练门槛",
+          "三形态覆盖桌面/Web/代码全人群，开箱即用",
+          "一条命令把 Claude Code/Codex 接本地模型，契合 Agent 需求",
+          "运行与训练格式广，模型支持前沿（Qwen4/DeepSeek-V4/Gemma 4 等）",
+          "远程访问方案完整（Cloudflare/LAN/反向代理），API 兼容 OpenAI",
+          "Apache-2.0，社区大（8.3 万星），文档详尽"
+        ],
+        "watch": [
+          "创始人一人 1.1 万+ 提交，bus factor 风险极高",
+          "770 个开放 issue，功能面广意味着问题面广",
+          "README 版本号（Qwen4/DeepSeek-V4.1 等）为项目自述，实际支持需以官方最新为准",
+          "服务端工具默认开启，暴露网络时安全配置责任在用户",
+          "功能极多，从微调到桌面 App，学习和排障成本不低",
+          "本地体验强依赖硬件（GPU/显存），CPU/Vulkan 场景性能有限"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/unslothai/unsloth"],
+          ["官网", "https://unsloth.ai"],
+          ["文档", "https://docs.unsloth.ai"],
+          ["Docker Hub", "https://hub.docker.com/r/unsloth/unsloth"],
+          ["免费 Notebook", "https://docs.unsloth.ai/get-started/unsloth-notebooks"],
+          ["模型与量化列表", "https://huggingface.co/unsloth"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "obsidianmd/obsidian-skills": {
+    "asOf": "2026-12-11",
+    "verdict": "Obsidian 官方出的 Agent Skills 包，一句话定位——「教你的 agent 用 Obsidian 和开放格式（Markdown、Bases、JSON Canvas）」。它不是 Obsidian 软件本身，而是一组遵循 Agent Skills 规范的「说明 + 脚本 + 资源」，写一次到处用：Claude、ChatGPT/Codex/Dots、Cursor、Copilot、Grok Bot、Hermes、Kiro、Muse、OpenCode 都能装。57,995 星、MIT、开放 issue 只有 10 个，典型的「官方小仓库、高关注、低维护负担」。但 README 极简，缓存里的 Skills 小节标题下没有具体内容——能力细节得进仓库翻具体 skill 目录，别指望 README 讲全。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：教 agent 使用 Obsidian 与开放格式（Markdown、Bases、JSON Canvas）的官方技能包。README 第一句就点明遵循 Agent Skills 规范，因此「兼容任何支持 skills 的 agent」——Claude Code、Claude、ChatGPT、Antigravity、Cursor、GitHub Copilot、Grok Bot、Hermes Agent、Kiro、Muse、OpenCode 等都在列。",
+          "它不是 Obsidian 客户端，也不是插件本体，而是一套可被 agent 发现、加载的「文件夹式能力」：指令、脚本、资源打包在一起，Write once, use everywhere。安装路径分两类：主流 agent（Claude、ChatGPT、Dots、Cursor、Grok Bot、Hermes、Kiro）有官方插件目录可直接装；其余走 npx skills add 或手动把 plugins/obsidian/skills/ 下的文件夹复制进 agent 的 skills 目录。",
+          "README 对云端与本地能力差异讲得诚实：Muse 运行在 Meta 云端，obsidian-cli skill 在那边不工作；在 Muse 里用 Obsidian Headless 则是在 Meta 云里登录并同步 vault。这类「哪里能用、哪里不能用」的标注，比堆功能清单更有用。",
+          "维护侧也有明确规范：用脚本统一更新所有 manifest 的版本号；Gemini CLI 只从最新 GitHub release 安装，因此每个版本都要发一条带版本号 tag 的 release，并且只挂一个 obsidian-gemini.tar.gz 附件——挂多了 Gemini CLI 会回退到没有 Gemini manifest 的源码包。本地可用 scripts/package-gemini.sh 构建。",
+          "截至 2026-12-11，约 57,995 星、4,048 fork、10 个开放 issue，2026-01-02 创建、最近推送 2026-11-26。Shell 为主、MIT 许可，obsidianmd 组织维护，kepano（73 次提交）主导。仓库结构很轻：plugins/、scripts/、.claude-plugin/、.cursor-plugin/、.agents/、.github/，加上 README 与 LICENSE。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "obsidianmd/obsidian-skills"],
+          ["形态", "Agent Skills 官方技能包（指令 + 脚本 + 资源）"],
+          ["主语言 / 许可证", "Shell / MIT"],
+          ["Stars / Forks", "57,995 / 4,048"],
+          ["开放 issues", "10"],
+          ["创建 / 最近推送", "2026-01-02 / 2026-11-26"],
+          ["定位", "教 agent 使用 Obsidian 与 Markdown、Bases、JSON Canvas 等开放格式"],
+          ["遵循规范", "Agent Skills specification"],
+          ["覆盖能力（据 topics）", "obsidian、markdown、bases、jsoncanvas、defuddle、knap"],
+          ["兼容 agent", "Claude Code、Claude、ChatGPT、Antigravity、Cursor、Copilot、Grok Bot、Hermes、Kiro、Muse、OpenCode 等"],
+          ["官方插件目录直装", "Claude、ChatGPT、Dots、Cursor、Grok Bot、Hermes、Kiro"],
+          ["通用安装", "npx skills add https://github.com/obsidianmd/obsidian-skills"],
+          ["维护方", "obsidianmd 组织（kepano 主导）"],
+          ["发版要点", "每个版本发 release 并只挂 obsidian-gemini.tar.gz 一个附件"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "obsidianmd 组织维护，kepano 提交量绝对主导。贡献者数据依据仓库缓存。",
+        "items": [
+          { "name": "kepano", "role": "73 次提交 / 主导维护", "note": "Obsidian 侧核心维护者。", "url": "https://github.com/kepano" },
+          { "name": "kpeez", "role": "7 次提交", "note": "贡献者。", "url": "https://github.com/kpeez" },
+          { "name": "bencharoenwong", "role": "2 次提交", "note": "贡献者。", "url": "https://github.com/bencharoenwong" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "官方 Obsidian 能力", "desc": "让 agent 会操作 Obsidian vault，而不是靠人肉描述目录结构。" },
+          { "title": "开放格式覆盖", "desc": "Markdown、Bases、JSON Canvas 等 Obsidian 生态的开放文件格式。" },
+          { "title": "写一次到处用", "desc": "遵循 Agent Skills 规范，装进任意支持 skills 的 agent，不绑定单一家。" },
+          { "title": "官方目录直装", "desc": "Claude、ChatGPT/Dots、Cursor、Grok Bot、Hermes、Kiro 从插件目录一键装。" },
+          { "title": "通用 npx 安装", "desc": "Copilot、OpenCode 等走 npx skills add，或手动复制 skills 文件夹。" },
+          { "title": "云端边界透明", "desc": "明确标注 Muse 云端下 obsidian-cli skill 不工作，不掩盖限制。" },
+          { "title": "发版脚本化", "desc": "统一更新 manifest 版本，Gemini CLI 走 release 附件，避免装到缺 manifest 的包。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么装",
+        "intro": "按你用的 agent 选路径：官方插件目录最省事，其余用 npx skills add 或手动复制。装完记得更新时用 update 命令。",
+        "items": [
+          {
+            "title": "Claude Code / Claude",
+            "desc": "从官方插件目录添加并安装 obsidian。",
+            "code": "claude plugin marketplace add obsidianmd/obsidian-skills\nclaude plugin install obsidian@obsidian-skills\n# 后续更新：claude plugin update obsidian@obsidian-skills"
+          },
+          {
+            "title": "ChatGPT / Codex / Dots",
+            "desc": "先加 marketplace，再从 Codex 或 ChatGPT 桌面端的插件目录装 Obsidian。",
+            "code": "codex plugin marketplace add obsidianmd/obsidian-skills\n# 然后在 Codex 或 ChatGPT 桌面端插件目录里安装 Obsidian"
+          },
+          {
+            "title": "其他 agent（Copilot / OpenCode 等）",
+            "desc": "用 npx skills 安装，它会问你要装进哪个 agent。",
+            "code": "npx skills add https://github.com/obsidianmd/obsidian-skills"
+          },
+          {
+            "title": "手动安装",
+            "desc": "把 plugins/obsidian/skills/ 下的文件夹复制进 agent 的 skills 目录。",
+            "code": "# 例如 GitHub Copilot：\ncp -r plugins/obsidian/skills/* ~/.copilot/skills/"
+          },
+          {
+            "title": "Antigravity / Muse / Grok Bot",
+            "desc": "各家入口不同：Antigravity 用 agy 命令，Muse 让 agent 自己装，Grok Bot 在页面点 Add。",
+            "code": "agy plugin install https://github.com/obsidianmd/obsidian-skills\n# Muse：让它从仓库地址安装 skills（注意云端下 cli skill 不可用）\n# Grok Bot：打开 Obsidian 页面选 Add to Grok Bot"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库很轻，按缓存目录树拆解：实体 skills 在 plugins/ 下，scripts/ 管打包发版，各 agent 插件清单独立成目录。",
+        "tree": [
+          "obsidian-skills/",
+          "├── plugins/                skills 实体（plugins/obsidian/skills/）",
+          "├── scripts/                打包 / 发版脚本（package-gemini.sh 等）",
+          "├── .claude-plugin/ .cursor-plugin/ .agents/  各 agent 插件清单",
+          "├── .github/                CI / release workflow",
+          "└── README.md LICENSE .gitignore"
+        ],
+        "modules": [
+          ["plugins/obsidian/skills/", "真正的技能文件夹，手动安装时复制这里的目录。"],
+          ["scripts/package-gemini.sh", "本地构建 obsidian-gemini.tar.gz 发版包。"],
+          [".claude-plugin/ .cursor-plugin/ .agents/", "各 agent 的插件清单与集成配置。"],
+          [".github/", "release workflow：打包 Gemini 附件并挂到对应 tag。"]
+        ],
+        "stack": ["Shell", "Agent Skills 规范", "Markdown", "Obsidian Bases", "JSON Canvas", "npx skills", "GitHub Releases"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开门见山：这些 skills 遵循 Agent Skills 规范，所以兼容任何支持 skills 的 agent，然后一口气列出支持名单。第一句就把「写一次到处用」的核心卖点说完，不铺垫。",
+          "Installation 按 agent 分小节列命令，官方插件目录优先（Claude、ChatGPT/Dots、Cursor、Grok Bot、Hermes、Kiro），其余走 npx 或手动复制。每节只给命令和一句说明，几乎不解释——面向知道自己在做什么的用户。Kiro 一节甚至只有标题没有内容。",
+          "最值得注意的是边界说明：Muse 段直说「Muse 跑在 Meta 云端，obsidian-cli skill 不能用」，并解释在 Muse 里用 Obsidian Headless 是在云端登录同步 vault。这种主动露短，在这类「全家桶兼容」宣传里少见。",
+          "Release maintenance 是写给维护者的：用脚本更新每个 manifest 的版本，Gemini CLI 从最新 release 装且要求 release 只挂一个 obsidian-gemini.tar.gz——挂多了会回退到没有 Gemini manifest 的源码包。把发版的坑写进 README，避免后人踩。",
+          "最后「### Skills」标题下在缓存里没有具体内容——素材边界在此。要确认到底有哪些 skill（topics 显示涉及 defuddle、knap、bases、jsoncanvas 等），得直接进仓库 plugins/obsidian/skills/ 目录看，不能凭 README 补全。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "官方组织维护、MIT 许可，issues 仅 10 个，维护负担低",
+          "遵循 Agent Skills 开放规范，不被单一 agent 绑死",
+          "主流 agent 有官方插件目录直装，安装门槛低",
+          "覆盖 Obsidian 与 Markdown / Bases / JSON Canvas 开放格式",
+          "主动标注云端/本地能力边界（Muse 下 cli skill 不可用）",
+          "发版流程标准化，Gemini CLI 安装路径有保障"
+        ],
+        "watch": [
+          "README 极简，Skills 小节在缓存中无内容，能力细节要自己翻目录",
+          "以 Shell 脚本为主，二次开发方式和典型 TypeScript skill 不同",
+          "各 agent 的安装入口不统一（plugin / agy / npx / 手动复制）",
+          "最近推送 2026-11-26，比同批其他项目略旧，装前看版本",
+          "依赖目标 agent 对 skills 规范的支持程度，老版本 agent 可能不认",
+          "57,995 星但只有 10 个开放 issue，也可能是关注度高于实际使用量"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/obsidianmd/obsidian-skills"],
+          ["Skills 目录", "https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills"],
+          ["Gemini 打包脚本", "https://github.com/obsidianmd/obsidian-skills/blob/main/scripts/package-gemini.sh"],
+          ["Obsidian 官网", "https://obsidian.md"]
+        ]
+      }
+    ]
+  }
+}

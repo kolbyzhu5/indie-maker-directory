@@ -1,0 +1,151 @@
+{
+  "THU-MAIC/OpenMAIC": {
+    "asOf": "2026-12-11",
+    "verdict": "清华 MAIC 团队出的开源 AI 互动课堂平台（Open Multi-Agent Interactive Classroom）：一句话或一份文档，几分钟生成含幻灯片、测验、交互模拟、PBL 项目的完整课堂，由 AI 老师和 AI 同学语音讲解、白板绘图、实时讨论。4.7 万星，MIT。v1.6.1（2026-12），迭代极快，还有一堆 GHSA 安全公告——是个认真做工程的多智能体教育项目。内置 Skill 能接 OpenClaw/Codex/WorkBuddy 等，在飞书/Slack/Telegram 里直接生成课堂。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：把任何主题或文档变成丰富互动学习体验的开源 AI 课堂平台。基于多智能体协作引擎，自动生成演示幻灯片、测验、交互式模拟实验和项目制学习活动，由 AI 教师和 AI 同学语音讲解、白板绘图，并和你实时讨论。",
+          "出身是清华大学 MAIC 团队（THU-MAIC 组织），2026 年 3 月建仓，到 12 月已迭代到 v1.6.1，README 的动态列表从 v0.1.0 一路记到 v1.6.1，几乎每周一更。4.7 万星、7,155 fork。主力开发者 wyuc（441 次提交），是团队项目。",
+          "核心亮点：一键生成课堂（描述主题或附材料，几分钟构建完整课堂）、多智能体课堂（AI 老师和同学实时授课讨论互动）、丰富场景（幻灯片、测验、HTML 交互模拟、PBL 项目制学习）、白板与语音（智能体实时画图写公式语音讲解）、灵活导出（.pptx、可离线播放的单 HTML、可迁移的课堂 ZIP）、Agent 工作台集成（OpenMAIC Skill 支持 OpenClaw/Codex/DeepSeek/WorkBuddy 等，在飞书/Slack/Telegram 或 IDE 里生成课堂）。",
+          "工程上很扎实。服务端优先架构（v1.2.0 起）：课程生成在服务端比请求活得更久的进程里跑，关页面不中断；模型统一在 openmaic.yml 配置；课堂可导出 PPTX 和 HTML。持久化用 PostgreSQL（课程、对话、学习者会话、媒体），浏览器只留设备本地数据。支持超多模型厂商（OpenAI、Azure、Anthropic 系外还有 DeepSeek、Qwen、智谱、混元、Gemini、MiniMax、NVIDIA、LiteLLM、Ollama 等 31 家）。",
+          "值得称道的是安全与运维的成熟度：README 动态里连着好几条 GHSA 安全公告（GHSA-6c52、g87c、cpjc 等），修过 SSRF、DNS 重绑定、Next.js RCE、provider 请求重定向、文档解析加固等；有 ACCESS_CODE 门禁（至少 16 位随机值）、身份模式、多工作区 RBAC 四角色、审计日志、Langfuse 追踪。还专门做了中国大陆构建加速（ALPINEMIRROR / NPMREGISTRY 用清华 TUNA 镜像）。",
+          "定位上它从「课堂生成」演进成「工作台」——v1.5.0 首页就是工作台，课程在对话旁边长出来，全屏课堂里既能学也能改。PBL v3 让学生在 AI 导师带领下按里程碑做出能跑的项目。这是一个把多智能体协作真正落在教育场景、且工程质量在线的开源项目。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "THU-MAIC/OpenMAIC（MIT）"],
+          ["形态", "开源 AI 多智能体互动课堂平台"],
+          ["主语言 / 协议", "TypeScript / MIT"],
+          ["Stars / Forks", "46,752 / 7,155"],
+          ["开放 issues", "64"],
+          ["创建 / 最近推送", "2026-03-11 / 2026-12-10"],
+          ["团队 / 出处", "清华大学 MAIC 团队"],
+          ["当前版本", "v1.6.1（2026-12-04）"],
+          ["场景类型", "幻灯片 · 测验 · 交互模拟 · PBL 项目制学习"],
+          ["服务端", "常驻 Node.js 进程 + PostgreSQL 16"],
+          ["模型支持", "31 家厂商（含 Ollama/本地 Lemonade）"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "清华 MAIC 团队项目，wyuc 一人 441 次提交远超其他，是主力开发；cosarah、YizukiAme、LING-6150 等构成核心团队。有 MAINTAINING.md、CONTRIBUTING.md、CHANGELOG 和多条 GHSA 安全公告，团队工程规范完整。",
+        "items": [
+          { "name": "wyuc", "role": "主力 · 441 次提交", "note": "核心开发者，贡献量占绝对多数。", "url": "https://github.com/wyuc" },
+          { "name": "cosarah", "role": "81 次提交", "note": "", "url": "https://github.com/cosarah" },
+          { "name": "YizukiAme", "role": "76 次提交", "note": "", "url": "https://github.com/YizukiAme" },
+          { "name": "LING-6150", "role": "73 次提交", "note": "", "url": "https://github.com/LING-6150" },
+          { "name": "Irisdai517", "role": "42 次提交", "note": "", "url": "https://github.com/Irisdai517" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "一键生成课堂", "desc": "描述主题或附学习材料，几分钟内构建含幻灯片、测验、模拟、PBL 的完整课堂。" },
+          { "title": "多智能体授课", "desc": "AI 老师和智能体同学实时授课、讨论、互动，白板绘图写公式、语音讲解。" },
+          { "title": "深度交互", "desc": "3D、模拟实验、游戏、思维导图、在线编程等交互场景。" },
+          { "title": "知识库", "desc": "上传资料长期保存、建文件夹、@ 引用；联网调研（Kimi/DeepSeek/Firecrawl 搜索 + webFetch）。" },
+          { "title": "灵活导出", "desc": "保留全部场景的 .pptx、离线播放的单 HTML、迁移用的课堂 ZIP。" },
+          { "title": "Agent 集成", "desc": "内置 Skill 接 OpenClaw/Codex/WorkBuddy 等，在 20+ 聊天应用或 IDE 里生成课堂。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "本地开发要 Node 22.19+、pnpm 10+、PostgreSQL 16。克隆后配 .env.local（API key）和 openmaic.yml（模型槽位），起数据库，pnpm dev 即可；生产用 Docker Compose 或 pnpm build + start。",
+        "items": [
+          {
+            "title": "克隆并安装", "desc": "克隆仓库、pnpm install。",
+            "code": "git clone https://github.com/THU-MAIC/OpenMAIC.git\ncd OpenMAIC && pnpm install"
+          },
+          {
+            "title": "配 key 与模型", "desc": "复制 .env.example 填 OPENAI_API_KEY，复制 openmaic.example.yml 配各槽位模型。",
+            "code": "cp .env.example .env.local\ncp openmaic.example.yml openmaic.yml"
+          },
+          {
+            "title": "起数据库并启动", "desc": "pnpm db:up 起本地 PostgreSQL，取消 .env.local 里 DATABASE_URL 注释，启动。",
+            "code": "pnpm db:up\n# 取消 DATABASE_URL 注释\npnpm dev   # http://localhost:3000"
+          },
+          {
+            "title": "Docker 部署", "desc": "填 key 后 docker compose up -d；共享部署务必设足够长的 ACCESS_CODE 并改数据库密码。",
+            "code": "docker compose up -d\n# 共享部署：设 ACCESS_CODE、PERSISTENCE_POSTGRES_PASSWORD"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "pnpm monorepo（packages/），Next.js 主应用 + render-service + skills + eval，Docker/Helm 部署齐全，有 AGENTS.md 和中英双语 README。",
+        "tree": [
+          "OpenMAIC/",
+          "├── app/ / components/ / lib/   Next.js 主应用与组件库",
+          "├── packages/               monorepo 子包（含 @openmaic/generation、SDK）",
+          "├── render-service/        视频导出渲染服务",
+          "├── skills/                OpenMAIC Skill（接各 agent 工作台）",
+          "├── eval/ / e2e/ / tests/  评测与端到端测试",
+          "├── community/ / examples/ 社区内容与示例",
+          "├── configs/ / openmaic.example.yml  模型与服务端配置",
+          "├── docker-compose*.yml / Dockerfile / helm/  部署",
+          "├── migrations/            数据库迁移",
+          "├── AGENTS.md / MAINTAINING.md / CONTRIBUTING.md",
+          "└── README.md / README-zh.md / CHANGELOG.md"
+        ],
+        "modules": [
+          ["app/ + components/", "课堂工作台、对话、白板、幻灯片渲染界面。"],
+          ["packages/", "可复用包：@openmaic SDK、generation 生成引擎。"],
+          ["render-service/", "视频导出队列与渲染（v1.6.0 起支持 PostgreSQL 持久队列）。"],
+          ["skills/", "OpenMAIC Skill，让 agent 工作台里能直接生成课堂。"],
+          ["eval/", "课堂生成质量评测。"]
+        ],
+        "stack": ["TypeScript", "MIT", "Next.js", "pnpm monorepo", "PostgreSQL", "多 LLM 厂商"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 以「动态」开篇，用时间倒序逐条列版本——从 2026-12-04 的 v1.6.1 一路到 2026-03-26 的 v0.1.0，每条写清新增/移除/修复。这份动态本身就是项目成熟度的证明：功能迭代、安全修复、破坏性变更（升级不可回退/请读 Behavior Changes）都记录在案。",
+          "「项目简介」给出定义：开源 AI 互动课堂平台，把主题/文档变成互动学习体验，多智能体协作引擎自动生成幻灯片/测验/模拟/PBL，AI 师生语音讲解白板绘图实时讨论，并说明内置 Skill 可接 OpenClaw/Codex/DeepSeek/WorkBuddy，在飞书/Slack/Telegram 或 IDE 里生成课堂。核心亮点用五个要点列出。",
+          "快速开始写得很细：环境要求、克隆安装、配置（.env.local 放 key、openmaic.yml 用槽位声明每个 AI 环节用哪个模型，key 用 ${VAR} 引用）、起数据库、启动、生产构建。还给了 Token Plan、小米 MiMo、智谱 GLM、Amazon Bedrock 等多个配置示例，并明确中国大陆构建加速用 ALPINEMIRROR/NPMREGISTRY 参数。",
+          "服务端持久化、身份模式、ACCESS_CODE、Lemonade 本地服务商几段体现了对企业部署的认真：课程存 PostgreSQL、浏览器只留本地数据、配置无效直接拒绝启动并说明原因、共享部署必须设 16 位以上访问码、多工作区 RBAC 四角色、审计日志、Langfuse 追踪。配合动态里一串 GHSA 安全公告，能看出这是个把安全当回事的团队项目。README 中英双语，细节密度很高。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "清华团队出品，多智能体协作真正落地教育场景，工程规范、迭代飞快",
+          "一键生成完整课堂，场景丰富（幻灯片/测验/模拟/PBL），导出灵活",
+          "服务端优先，关页面不中断；31 家模型厂商可选，厂商中立",
+          "安全与运维成熟：RBAC、访问码、审计、Langfuse、多条 GHSA 修复",
+          "中国用户友好：中文文档、大陆构建镜像加速、DeepSeek/混元/智谱等原生支持"
+        ],
+        "watch": [
+          "必须常驻 Node.js 进程 + PostgreSQL，Vercel 等 Serverless 不再支持",
+          "1.2.0 起多个升级不可回退，升级前要读 Behavior/Breaking Changes",
+          "配置和模型槽位体系较复杂，初次部署门槛不低",
+          "共享部署必须自己设强访问码和数据库密码，否则门户大开",
+          "生成内容的准确性仍需教师把关，AI 讲解不能全信"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/THU-MAIC/OpenMAIC"],
+          ["README 中文", "https://github.com/THU-MAIC/OpenMAIC/blob/main/README-zh.md"],
+          ["更新记录", "https://github.com/THU-MAIC/OpenMAIC/blob/main/CHANGELOG.md"],
+          ["贡献指南", "https://github.com/THU-MAIC/OpenMAIC/blob/main/CONTRIBUTING.md"],
+          ["Skills", "https://github.com/THU-MAIC/OpenMAIC/tree/main/skills"],
+          ["贡献者", "https://github.com/THU-MAIC/OpenMAIC/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

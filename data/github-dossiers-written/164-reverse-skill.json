@@ -1,0 +1,159 @@
+{
+  "zhaoxuya520/reverse-skill": {
+    "asOf": "2026-12-11",
+    "verdict": "reverse-skill 是一个「逆向/授权渗透测试/安全研究」的技能路由包：AI 自动路由 + 按需自举工具链 + 自动进化经验库，支持 Claude Code、Kiro、Cursor、Cline 等编码 AI 客户端。核心思路是给 AI 一个 MASTER-ROUTING 路由表和 skills/ops 的 scope 门，任务来了自动选技能、缺工具就按需装、经验沉淀进知识库。PowerShell、MIT、46,085 星。它能通过 Kali Linux 入口工作（专门的 README-kali/RULES-kali 与工具索引刷新脚本）。来源边界：缓存里 README 清洗后只剩 Kali 入口短跳转，主体内容未读到，本文按可读文本 + 元数据 + 目录结构撰写。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：逆向工程 / 授权渗透测试 / 安全研究的技能路由包（Skill Router Pack）。官方描述点出三大机制——AI-powered routing（AI 自动路由）、on-demand toolchain bootstrapping（按需自举工具链）、self-evolving knowledge base（自动进化经验库），支持 Claude Code、Kiro、Cursor、Cline 等主流编码 AI 客户端。",
+          "它解决的问题是：安全/逆向任务工具链庞杂、场景多变，让 AI 直接干容易乱。这个包把能力拆成一个个 skill，用一个总路由（skills/MASTER-ROUTING.md）决定任务该走哪个技能，用 skills/ops 的 scope 门控制边界，缺什么工具就按需引导安装（bootstrap），过程中积累的经验回写进知识库，越用越顺。",
+          "两套入口：Windows 通用入口（README_AI.md / README.md / RULES.md）和 Kali Linux 入口。Kali 入口 README 给 AI 和人的两套说明——AI 读完后立即执行的步骤是：① 检测包根目录（含 README.md / skills/ 的目录）；② 读 kali/README-kali.md，再读 kali/RULES-kali.md 并执行；③ 跑 kali/scripts/refresh-tool-index.sh 刷新工具索引；④ 任务路由与 Windows 共用 skills/MASTER-ROUTING.md 与 skills/ops（scope 门）；⑤ 向用户报告配置结果。人的 30 秒上手是进目录后直接跑 refresh-tool-index.sh。",
+          "目录结构印证设计：kali/（Kali 专用文档与脚本）、burp-mcp-full/（Burp Suite MCP 集成）、CTF-Sandbox-Orchestrator/（CTF 沙箱编排）、skills/（技能本体）、plugins/、scripts/、reports/、docker/、docs/，还有多份 RULES/SECURITY 文档（含 zh 中文版），说明它对规则约束与安全边界有明确设计。",
+          "截至 2026-12-11，约 46,085 星、6,943 fork、106 个开放 issue，2026-05-13 创建、最近推送 2026-11-14。主语言 PowerShell，MIT 许可，作者 zhaoxuya520（98 次提交）主导，jhuang-tw 与 dhicoc（各 36）次之。",
+          "来源边界（重要）：缓存里根目录 README 清洗后只剩「Kali Linux 入口」短跳转那一小段，主包正文（README.md、README_AI.md、RULES.md 等内容）未进入素材。本文对机制的描述基于官方 DESC、可读的 Kali 段落与目录/文件名推断，细节请以仓库内 README.md、README_AI.md、RULES.md 原文为准；涉及渗透测试的内容仅面向授权场景，使用者须自行确保合法授权。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "zhaoxuya520/reverse-skill"],
+          ["形态", "逆向/渗透/安全研究技能路由包"],
+          ["主语言 / 许可证", "PowerShell / MIT"],
+          ["Stars / Forks", "46,085 / 6,943"],
+          ["开放 issues", "106"],
+          ["创建 / 最近推送", "2026-05-13 / 2026-11-14"],
+          ["三大机制", "AI 自动路由 / 按需自举工具链 / 自动进化经验库"],
+          ["支持客户端", "Claude Code、Kiro、Cursor、Cline 等编码 AI"],
+          ["路由核心", "skills/MASTER-ROUTING.md + skills/ops（scope 门）"],
+          ["Kali 入口", "kali/README-kali.md + RULES-kali.md + refresh-tool-index.sh"],
+          ["集成", "burp-mcp-full（Burp MCP）、CTF-Sandbox-Orchestrator、docker"],
+          ["文档", "README.md / README_AI.md / README_zh.md / RULES.md(+zh) / SECURITY.md"],
+          ["适用边界", "授权渗透测试与安全研究；须合法授权"],
+          ["来源边界", "缓存 README 仅剩 Kali 入口短跳转，主体未读到"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 zhaoxuya520 主导；贡献者数据依据缓存。",
+        "items": [
+          { "name": "zhaoxuya520", "role": "98 次提交 / 作者", "note": "作者与核心维护者。", "url": "https://github.com/zhaoxuya520" },
+          { "name": "jhuang-tw", "role": "36 次提交", "note": "主要贡献者。", "url": "https://github.com/jhuang-tw" },
+          { "name": "dhicoc", "role": "36 次提交", "note": "主要贡献者。", "url": "https://github.com/dhicoc" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "AI 自动路由", "desc": "MASTER-ROUTING 按任务自动选合适的安全/逆向技能。" },
+          { "title": "按需自举工具链", "desc": "缺什么工具引导装什么，Kali 下有专门的索引刷新脚本。" },
+          { "title": "自动进化经验库", "desc": "过程经验沉淀回知识库，越用越顺。" },
+          { "title": "scope 门控", "desc": "skills/ops 的 scope 门约束技能边界。" },
+          { "title": "Kali Linux 支持", "desc": "专属入口文档与规则，跑 refresh-tool-index.sh 即配置。" },
+          { "title": "Burp MCP 集成", "desc": "burp-mcp-full 目录，接入 Burp Suite 的 MCP 能力。" },
+          { "title": "CTF 沙箱编排", "desc": "CTF-Sandbox-Orchestrator 目录，面向 CTF 场景的沙箱编排。" },
+          { "title": "多客户端", "desc": "Claude Code、Kiro、Cursor、Cline 等都能挂。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么上手",
+        "intro": "缓存只给到 Kali 30 秒上手路径；下面照原文整理，通用入口细节以仓库 README_AI.md 为准。",
+        "items": [
+          {
+            "title": "Kali：人用 30 秒上手",
+            "desc": "进包目录，跑工具索引刷新脚本。",
+            "code": "cd /path/to/reverse-skill\nbash kali/scripts/refresh-tool-index.sh"
+          },
+          {
+            "title": "Kali：AI 读完立即执行",
+            "desc": "五步：检测包根目录 → 读两份 Kali 文档并执行 → 刷新索引 → 任务路由 → 报告配置结果。",
+            "code": "# 1. 检测含 README.md / skills/ 的包根目录\n# 2. 读 kali/README-kali.md → kali/RULES-kali.md 并执行\n# 3. bash kali/scripts/refresh-tool-index.sh\n# 4. 路由：skills/MASTER-ROUTING.md + skills/ops（scope 门）\n# 5. 向用户报告配置结果"
+          },
+          {
+            "title": "通用入口（Windows 等）",
+            "desc": "看 README.md / README_AI.md / RULES.md（含中文版 RULES_zh.md）。",
+            "code": "# 通用 AI 引导见 README_AI.md；选 Kali 分支时转 kali/ 文档"
+          },
+          {
+            "title": "挂到编码 AI 客户端",
+            "desc": "按 README 把技能挂到 Claude Code / Kiro / Cursor / Cline。",
+            "code": "# 具体挂载方式见仓库 README（本次素材未含）"
+          },
+          {
+            "title": "合法授权提醒",
+            "desc": "仅用于授权渗透测试与安全研究，使用前确保有合法授权。",
+            "code": "# 阅读 SECURITY.md / RULES.md 了解边界"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：技能包、Kali 集成、Burp MCP、CTF 沙箱是几大块。",
+        "tree": [
+          "reverse-skill/",
+          "├── skills/                技能本体 + MASTER-ROUTING.md + ops（scope 门）",
+          "├── kali/                  Kali 入口文档与 refresh-tool-index.sh",
+          "├── burp-mcp-full/         Burp Suite MCP 集成",
+          "├── CTF-Sandbox-Orchestrator/  CTF 沙箱编排",
+          "├── plugins/ scripts/ docker/ docs/ examples/ reports/  插件/脚本/容器/文档/示例/报告",
+          "├── README.md README_AI.md README_zh.md README-kali.md  多入口文档",
+          "├── RULES.md RULES_zh.md SECURITY.md AGENTS.md CLAUDE.md  规则与安全",
+          "├── orca.yaml VERSION CHANGELOG.md"
+        ],
+        "modules": [
+          ["skills/MASTER-ROUTING.md", "技能总路由，决定任务走哪个 skill。"],
+          ["skills/ops/", "scope 门，控制技能作用边界。"],
+          ["kali/", "Kali 专用入口文档与工具索引刷新脚本。"],
+          ["burp-mcp-full/ + CTF-Sandbox-Orchestrator/", "Burp MCP 集成与 CTF 沙箱编排。"]
+        ],
+        "stack": ["PowerShell", "Agent Skills", "Kali Linux", "Burp Suite MCP", "Docker", "MASTER-ROUTING"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "来源边界先行：缓存里根目录 README 清洗后只剩「Kali Linux 入口（短跳转）」这一节，主包正文（README.md、README_AI.md、RULES.md 等）没有进入素材。因此本节只转写可读到的 Kali 段落，不对主包做臆造式解读。",
+          "可读到的 Kali 入口分「AI」和「人」两条：给 AI 的是五步执行清单（检测包根目录 → 读 kali/README-kali.md 与 RULES-kali.md 并执行 → 刷新工具索引 → 用 MASTER-ROUTING 与 skills/ops 做路由 → 报告配置结果）；给人的是 30 秒上手——进目录跑 refresh-tool-index.sh。",
+          "「与主包关系」一句点明：通用 AI 引导见 README_AI.md，选 Kali 分支时转到本目录文档。这说明项目把 Windows 通用与 Kali 两套入口做了分离，共享同一套路由与 scope 门。",
+          "从 DESC 与目录能补充的：三大机制是 AI 自动路由、按需自举工具链、自动进化经验库；有 Burp MCP 集成与 CTF 沙箱编排；支持多家编码 AI 客户端。具体技能清单、路由规则、经验库结构以仓库内文档为准。",
+          "合规提醒：项目定位包含授权渗透测试，使用者必须确保对目标有合法授权；SECURITY.md 与 RULES.md 应在动手前阅读。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把安全/逆向能力拆成可路由的技能包，AI 自动选型 + 按需装工具，思路清晰",
+          "自动进化经验库，越用越顺，适合反复做同类任务",
+          "Kali/Windows 双入口 + Burp MCP + CTF 沙箱，场景覆盖广",
+          "46,085 星，社区关注度很高",
+          "MIT 许可，多客户端支持"
+        ],
+        "watch": [
+          "缓存 README 只剩 Kali 短跳转，主包内容未读到，细节须查仓库原文",
+          "涉及渗透测试，必须在合法授权下使用，合规风险高",
+          "最近推送停在 2026-11-14，约一个月未更新",
+          "PowerShell 为主，跨平台体验依各客户端而异",
+          "经验库「自动进化」的质量与安全性需自行审视，避免被污染",
+          "106 个开放 issue，工具链复杂场景下稳定性需实测"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/zhaoxuya520/reverse-skill"],
+          ["README（英文）", "https://github.com/zhaoxuya520/reverse-skill/blob/main/README.md"],
+          ["README（中文）", "https://github.com/zhaoxuya520/reverse-skill/blob/main/README_zh.md"],
+          ["安全说明", "https://github.com/zhaoxuya520/reverse-skill/blob/main/SECURITY.md"]
+        ]
+      }
+    ]
+  }
+}

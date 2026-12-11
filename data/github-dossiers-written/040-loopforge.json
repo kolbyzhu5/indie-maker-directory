@@ -1,0 +1,152 @@
+{
+  "Tencent/LoopForge": {
+    "asOf": "2026-12-11",
+    "verdict": "腾讯开源的自托管工作流引擎，用来把编码 agent 的交付过程「工程化」：在聊天里描述需求，Main Bot 开 Docker 沙箱、检出仓库、派给项目角色、开 PR；一套验证有效的做法存成 LOOP（可复用的 agent+脚本+人工门禁交付流程），下个需求照同样方式交付。10 种编码 agent CLI（CodeBuddy/Codex/Claude Code 等）作执行器。Go 编写，6,631 星。注意许可证是 NOASSERTION（虽然 README 说 MIT）。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个自托管的工作空间，让你的团队用编码 agent 交付软件——把「一次性跑得不错」变成「每次都一样可靠」。",
+          "它解决的是 agent 交付的可靠性问题。README 说得直白：让编码 agent「修这个 bug」，结果全看那一次运行——它可能跳过计划、忘了测试、自己审自己的代码、半途而废还没人发现。做个 demo 没关系，但团队不是这么交付软件的。LoopForge 的答案是把做法固化成可复用的 LOOP：同样的阶段、同样的检查、带内建的审查与审批。",
+          "工作方式：在聊天里跟 Main Bot 描述需求，它开 Docker 沙箱、检出你的仓库、委派给项目角色（规划、实现、审查、测试各有自己的 prompt、执行器、模型、规则、Skills 和 MCP 工具）、最后开 PR。每条路径都追踪同一个需求，无论聊天里做的还是 LOOP 做的，每个变更都能追溯到要求、计入交付和成本报告。LOOP 还支持条件路由和分支汇合。",
+          "「Human on the loop」是关键设计：agent 自主跑，你可以监督，随时暂停、引导、接管；审批门禁在必须人做决定的地方停下——批准，或把工作打回指定步骤。可观测可恢复：节点状态、工具轨迹、日志、产物集中在一处，可暂停、重试失败步骤、从任意节点重跑。",
+          "执行器开放：10 种编码 agent CLI（CodeBuddy、Codex、Claude Code、OpenCode、Cursor CLI、Antigravity、Kimi Code、Pi、DeepSeek Harness、ZCode），GitHub、Skills、MCP 作工具，Docker 沙箱或自己的机器作运行时，全在你自己的基础设施上。",
+          "归属腾讯（Tencent 组织），有中文 README（README.zh-CN.md），主力 Robert0622（191 次提交）、crispinhu27（136 次）。 starters 很贴心：新账号加入 demo 项目，有一个纯脚本+人工门禁的 LOOP，无需 API key 就能体验「脚本写报告→审批门禁→继续到最终产物」的完整流程。注意许可证标注 NOASSERTION，虽然 README 说 MIT，商用前要核实 LICENSE 原文。6,631 星、660 issues，较新（2026-07）。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Tencent/LoopForge（NOASSERTION，README 称 MIT）"],
+          ["形态", "自托管编码 agent 交付工作流引擎"],
+          ["主语言 / 协议", "Go / NOASSERTION"],
+          ["Stars / Forks", "6,631 / 935"],
+          ["开放 issues", "660"],
+          ["创建 / 最近推送", "2026-07-28 / 2026-12-11"],
+          ["厂商 / 主页", "腾讯 / loopforge.cn"],
+          ["核心抽象", "LOOP（可复用的 agent+脚本+人工门禁交付流程）"],
+          ["执行器", "10 种编码 agent CLI（CodeBuddy/Codex/Claude Code 等）"],
+          ["运行方式", "Docker 沙箱或自有机器，自托管"],
+          ["关键设计", "角色分离 · 人工门禁 · 可观测可恢复 · 需求追溯"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "腾讯团队项目，Robert0622（191 次）和 crispinhu27（136 次）是主力，newexploreor、cocofhu 等构成团队。有中英双语 README/CONTRIBUTING/SECURITY、design.md、CHANGELOG，工程规范完整。",
+        "items": [
+          { "name": "Robert0622", "role": "主力 · 191 次提交", "note": "核心开发者。", "url": "https://github.com/Robert0622" },
+          { "name": "crispinhu27", "role": "主力 · 136 次提交", "note": "核心开发者。", "url": "https://github.com/crispinhu27" },
+          { "name": "newexploreor", "role": "64 次提交", "note": "", "url": "https://github.com/newexploreor" },
+          { "name": "cocofhu", "role": "28 次提交", "note": "", "url": "https://github.com/cocofhu" },
+          { "name": "Zhong-Chenchen", "role": "5 次提交", "note": "", "url": "https://github.com/Zhong-Chenchen" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "聊天驱动交付", "desc": "跟 Main Bot 描述需求，它开沙箱、检仓库、派角色、开 PR。" },
+          { "title": "可复用 LOOP", "desc": "把有效的做法存成 LOOP，下个需求同样阶段同样检查，支持条件路由和分支汇合。" },
+          { "title": "角色分离", "desc": "规划/实现/审查/测试各有自己的 prompt、执行器、模型、规则、Skills、MCP。" },
+          { "title": "人工门禁", "desc": "审批点停下等人决定：批准或打回指定步骤，可暂停/引导/接管。" },
+          { "title": "可观测可恢复", "desc": "节点状态、工具轨迹、日志、产物集中，可重试失败步骤、从任意节点重跑。" },
+          { "title": "多执行器自托管", "desc": "10 种 agent CLI 任选，Docker 沙箱或自有机器，全在自己的基础设施。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "装好 Git 克隆仓库，跑 ./start.sh（安装器会查 Docker/Compose/Python 3/curl 并补装缺失项）。默认监听 0.0.0.0:8090，创建账号（首个为管理员），再配模型 key 和 GitHub 授权。",
+        "items": [
+          {
+            "title": "克隆并启动", "desc": "装 Git、克隆、跑 start.sh；它拉 compose.yaml 固定的 GHCR 镜像，不需要本地 Go/Node。",
+            "code": "git clone https://github.com/Tencent/LoopForge.git\ncd LoopForge && ./start.sh"
+          },
+          {
+            "title": "建账号并配置", "desc": "打开安装器打印的地址建账号（首个是管理员），按首页指南加模型 key、连仓库、选 LOOP。",
+            "code": "# http://<host>:8090\n# 建议先设强 ACCESS 限制到自己的 IP"
+          },
+          {
+            "title": "免 key 体验 demo", "desc": "加入 demo 项目，跑「Platform check · script & approval」LOOP，走到审批门禁再批准。",
+            "code": "# Templates → Platform check · script & approval → Run LOOP"
+          },
+          {
+            "title": "连 GitHub 实战", "desc": "个人设置里 Connect GitHub（设备码授权，内置 OAuth App 无需 PAT），选仓库跑项目 LOOP 或让 Main Bot 改代码开 PR。",
+            "code": "# 个人设置 → Connect GitHub → 选仓库"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "Go 后端 + web 前端 + chatbot + local 模式，cmd/internal 是标准 Go 布局，migrations 数据库迁移，部署与文档齐全，还有 skills/ 和 design.md。",
+        "tree": [
+          "LoopForge/",
+          "├── cmd/ / internal/      Go 后端入口与内部实现",
+          "├── web/ / webtest/       前端与前端测试",
+          "├── chatbot/              Main Bot 对话入口",
+          "├── local/                本地工作流（编码助手用）",
+          "├── skills/               内置 skills",
+          "├── migrations/           数据库迁移",
+          "├── deploy/ / compose.yaml / Dockerfile / start.sh  部署",
+          "├── docs/ / design.md     文档与设计说明",
+          "├── e2e/ / third_party/   端到端测试与第三方",
+          "├── README.md / README.zh-CN.md / design.md",
+          "└── Makefile / go.mod / LICENSE（NOASSERTION）"
+        ],
+        "modules": [
+          ["internal/", "工作流引擎核心：LOOP 编排、角色执行器、审批门禁、沙箱管理。"],
+          ["chatbot/", "Main Bot，聊天驱动的入口。"],
+          ["local/", "Local workflows，让编码助手本地运行工作流。"],
+          ["skills/", "内置交付 LOOP 与技能（backend/frontend/bug-fix/product）。"],
+          ["design.md", "架构与设计决策说明。"],
+          ["migrations/", "MySQL 数据库迁移（Compose 用 MySQL）。"]
+        ],
+        "stack": ["Go", "NOASSERTION", "Docker", "MySQL", "10 种 agent CLI", "MCP"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 中英双语，开篇用 hero 图 + 一句话定位：自托管工作空间，团队用编码 agent 交付软件。接着讲完整流程——跟 Main Bot 描述需求，它开 Docker 沙箱、检出仓库、委派项目角色、开 PR；做法验证了就存成 LOOP，下个需求照同样方式交付，带审查审批。并点明 10 种编码 agent CLI 作执行器，LoopForge 加角色、沙箱、检查点、历史，全在自有基础设施上，MIT 许可（与 NOASSERTION 标注有出入）。",
+          "「Two ways to work」讲两条路径（聊天 / LOOP）追踪同一需求。「Why LoopForge」直击痛点：让 agent 修 bug 全看那次运行，可能跳计划、忘测试、自审自、半途而废——demo 行，团队交付不行。然后用五个词概括价值：Repeatable、Separated roles、Human on the loop、Observable and resumable、Your stack your servers。",
+          "Quick start 极细：装 Git clone、start.sh 查依赖并补装、拉固定 GHCR 镜像、建 MySQL 与平台服务、生成配置。特别写了国内场景——ghcr.io 卡住时用南京大学镜像 ghcr.nju.edu.cn，且只在 manifest digest 匹配时才用、按官方名回打标签，MIRROR 参数可强制，并强调 docker.nju.edu.cn 那种 registry-mirrors 不是 MIRROR 的值。这种细节说明作者认真考虑了中国用户。",
+          "「Try it without an API key」用 demo 项目让人零成本体验审批门禁。「What you need for real work」用折叠块讲执行器、GitHub、沙箱、访问模型，包括 WeCom 通知（镜像内置 wecom-cli）、GitHub 可选、Docker socket 访问等于控制宿主 daemon（所以适合可信团队不是多租户隔离）。整体是一份面向团队工程落地、细节扎实的 README，安全边界和资源模型都交代清楚。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把 agent 交付从「看运气」变成可复用 LOOP + 角色分离 + 人工门禁，工程化思路对",
+          "10 种编码 agent CLI 任选，厂商中立，全自托管数据自主",
+          "可观测可恢复、需求可追溯、成本报告，团队管理友好",
+          "国内下载镜像适配、WeCom 通知、中英文档，对中国团队友好",
+          "腾讯团队维护，迭代活跃，有完整设计文档"
+        ],
+        "watch": [
+          "许可证标注 NOASSERTION 与 README 的 MIT 说法不一致，商用前必须核实 LICENSE",
+          "依赖 Docker socket（等于控制宿主 daemon），只适合可信团队，不是多租户隔离",
+          "较新项目（2026-07）、660 issues，稳定性和文档细节还在完善",
+          "自建 + 配模型 + 配 GitHub + 沙箱，部署门槛对个人或小团队偏高",
+          "强依赖多个 agent CLI，执行器配置与凭证管理较复杂"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Tencent/LoopForge"],
+          ["产品主页", "https://loopforge.cn"],
+          ["README 中文", "https://github.com/Tencent/LoopForge/blob/main/README.zh-CN.md"],
+          ["设计说明", "https://github.com/Tencent/LoopForge/blob/main/design.md"],
+          ["文档", "https://github.com/Tencent/LoopForge/tree/main/docs"],
+          ["贡献者", "https://github.com/Tencent/LoopForge/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

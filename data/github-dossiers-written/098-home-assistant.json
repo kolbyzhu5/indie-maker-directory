@@ -1,0 +1,181 @@
+{
+  "home-assistant/core": {
+    "asOf": "2026-12-11",
+    "verdict": "Home Assistant 是开源家庭自动化平台的核心仓库，旗帜鲜明地把「本地控制与隐私优先」放在第一位，由全球 DIY 爱好者社区驱动，最适合跑在树莓派或本地服务器上。92,771 星、Apache-2.0、Python，是 IoT/家庭自动化领域最大的开源项目之一。它是模块化架构——设备与功能的支持都以集成（integration）形式实现，方便扩展。项目隶属 Open Home Foundation。README 极简，真正的文档、安装、教程全在 home-assistant.io。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：本地优先、隐私优先的开源家庭自动化平台核心。README 第一句就把价值观亮出来——Open source home automation that puts local control and privacy first，由全世界的 tinkerer 和 DIY 爱好者社区驱动，最适合跑在树莓派或本地服务器上。",
+          "这里要澄清一个常见误解：home-assistant/core 不是完整的 Home Assistant 产品，而是它的核心引擎与集成仓库。真正的发行版、安装器、文档在 home-assistant.io，本仓库只放核心代码（homeassistant/ 目录）与上千个集成。",
+          "架构上它采用模块化设计：对新设备或新动作的支持都以「集成」形式实现，README 明确链接到架构总览与「创建你自己的组件」文档。这是它能支持海量设备、又保持核心精简的关键。",
+          "README 极简，几乎是一张导航卡：指向 demo、getting-started、automation 教程、文档、帮助页面，配上几张截图与 Discord 状态徽章。它把「内容在官网」这件事做到极致。",
+          "归属上，Home Assistant 是 Open Home Foundation 旗下的项目（README 有该基金会徽章），这保证了它在商业利益之外的中立治理。",
+          "截至 2026-12-11，仓库 92,771 stars、39,539 forks、4,093 issues，创建于 2013-09-17（十多年老项目），最近推送 2026-12-11。贡献榜 balloob 9,381、bdraco 9,087、epenet 8,798、frenck 6,456——是一个大型、成熟、多人协作的核心团队。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "home-assistant/core"],
+          ["形态", "开源家庭自动化平台核心 + 集成仓库"],
+          ["主语言 / 许可证", "Python / Apache-2.0"],
+          ["Stars / Forks", "92,771 / 39,539"],
+          ["开放 issues", "4,093"],
+          ["创建 / 最近推送", "2013-09-17 / 2026-12-11"],
+          ["治理", "Open Home Foundation 旗下项目"],
+          ["核心理念", "本地控制与隐私优先"],
+          ["架构", "模块化，设备/动作以 integration 形式实现"],
+          ["典型部署", "树莓派或本地服务器"],
+          ["生态", "MQTT、IoT、asyncio、Raspberry Pi"],
+          ["社区", "全球 DIY / tinkerer 社区，Discord 活跃"],
+          ["文档站", "https://home-assistant.io"],
+          ["贡献指南", "contributors.home-assistant.io"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "成熟的大型社区项目，核心贡献者众多且提交量都在数千级别，没有单人绝对主导。Paulus Schoutsen（balloob）是项目创始人，其余为核心维护者与高频贡献者。",
+        "items": [
+          { "name": "home-assistant", "role": "官方组织", "note": "Home Assistant 项目组织账号。", "url": "https://github.com/home-assistant" },
+          { "name": "balloob", "role": "9,381 次提交", "note": "Paulus Schoutsen，Home Assistant 创始人。", "url": "https://github.com/balloob" },
+          { "name": "bdraco", "role": "9,087 次提交", "note": "核心维护者，大量集成与核心模块贡献。", "url": "https://github.com/bdraco" },
+          { "name": "epenet", "role": "8,798 次提交", "note": "核心维护者。", "url": "https://github.com/epenet" },
+          { "name": "frenck", "role": "6,456 次提交", "note": "核心维护者、社区活跃人物。", "url": "https://github.com/frenck" },
+          { "name": "emontnemery", "role": "6,164 次提交", "note": "核心贡献者。", "url": "https://github.com/emontnemery" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "本地家庭自动化", "desc": "在本地服务器/树莓派上集中控制智能设备，不依赖云端。" },
+          { "title": "海量设备集成", "desc": "以 integration 形式支持形形色色的设备与协议。" },
+          { "title": "自动化编排", "desc": "把设备、条件、动作编成自动化流程。" },
+          { "title": "隐私优先", "desc": "本地控制为核心，数据留在自己家里。" },
+          { "title": "DIY 扩展", "desc": "自己写集成/组件，把新设备接进系统。" },
+          { "title": "MQTT / IoT", "desc": "与 MQTT、各类 IoT 设备深度集成。" },
+          { "title": "生态联动", "desc": "连接大量第三方服务与平台，形成统一控制面。" },
+          { "title": "社区支持", "desc": "庞大的社区与文档，问题容易找到答案。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "普通用户不直接装这个 core 仓库，而是按官网 getting-started 安装完整 Home Assistant；开发者才 clone core 做集成开发或二次开发。",
+        "items": [
+          {
+            "title": "普通用户安装",
+            "desc": "按官网 getting-started 在树莓派/本地服务器安装完整 Home Assistant。",
+            "code": "# https://home-assistant.io/getting-started/"
+          },
+          {
+            "title": "先在线体验",
+            "desc": "用官方 demo 看界面与能力，再决定要不要本地部署。",
+            "code": "# https://demo.home-assistant.io"
+          },
+          {
+            "title": "开发者 clone 核心",
+            "desc": "clone core 仓库，看开发者文档了解架构与贡献流程。",
+            "code": "git clone https://github.com/home-assistant/core.git\ncd core\n# 开发者文档：contributors.home-assistant.io"
+          },
+          {
+            "title": "创建一个集成",
+            "desc": "按「creating your own components」文档写自己的集成。",
+            "code": "# https://contributors.home-assistant.io/core/integrations/create/"
+          },
+          {
+            "title": "开发者容器",
+            "desc": "用 Dockerfile.dev 与 devcontainer 起一致的开发环境。",
+            "code": "# 见仓库 Dockerfile.dev / .devcontainer/"
+          },
+          {
+            "title": "求助",
+            "desc": "使用中或开发中遇到问题，走官网 help 页面与 Discord。",
+            "code": "# https://home-assistant.io/help/ 和 Discord 社区"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "核心引擎、集成、测试、开发/容器配置是仓库主线。homeassistant/ 是核心代码，集成以目录组织，脚本与测试体系非常完整。",
+        "tree": [
+          "core/",
+          "├── homeassistant/            核心引擎与全部集成（components）",
+          "├── tests/                    庞大的测试套件",
+          "├── script/                   开发/质量检查脚本",
+          "├── requirements*.txt         运行时与测试依赖（含 requirements_all）",
+          "├── pyproject.toml mypy.ini   项目配置与类型检查",
+          "├── .strict-typing            严格类型标记",
+          "├── machine/ rootfs/          容器/系统镜像相关",
+          "├── stubs/ mypy_plugins/      类型存根与 mypy 插件",
+          "├── benchmarks/               性能测试",
+          "├── .devcontainer/ .vscode/   开发环境配置",
+          "├── AGENTS.md AI_POLICY.md    面向 AI agent 的政策",
+          "├── CLA.md CODE_OF_CONDUCT.md  贡献者协议与行为准则",
+          "├── README.rst                极简入口文档",
+          "└── LICENSE.md / Apache-2.0"
+        ],
+        "modules": [
+          ["homeassistant/", "核心：事件循环、实体/状态模型、自动化引擎，以及 components/ 下上千个集成。"],
+          ["tests/", "覆盖核心与集成的大规模测试，是高质量迭代的保障。"],
+          ["requirements_all.txt", "聚合所有集成的依赖，体现生态规模。"],
+          [".strict-typing / mypy.ini", "渐进式严格类型检查，反映大型 Python 项目的工程治理。"],
+          ["script/", "lint、测试、翻译、生成等开发自动化脚本。"],
+          ["machine/ rootfs/", "Home Assistant OS/容器镜像的构建素材。"],
+          ["AGENTS.md / AI_POLICY.md", "对 AI 参与贡献的规范，大项目开始重视的治理面。"],
+          ["README.rst", "用 reStructuredText 写的极简入口，把内容导向官网。"]
+        ],
+        "stack": ["Python", "asyncio", "MQTT", "Raspberry Pi", "Docker", "mypy", "pytest", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是 reStructuredText（README.rst），极短。开头一句定位：本地控制与隐私优先的开源家庭自动化，社区驱动，适合树莓派或本地服务器。随后直接把读者导向官网——demo、安装、自动化教程、文档。",
+          "「Featured integrations」段只有几行，讲清模块化架构：系统用模块化方式构建，因此对新设备或动作的支持很容易实现，并链接架构总览与「创建你自己的组件」文档。",
+          "最后一段是求助指引：使用中或开发组件遇到问题，去官网 help 页面。整个 README 没有任何安装命令、配置示例或功能清单——它完全是一张「home-assistant.io 导航卡」。",
+          "页脚是一堆徽章与链接定义：Discord 状态、截图、Open Home Foundation 徽章，以及 Install/Quick Start/Configure/Contribute 等链接目标。信息密度低，但每个链接都指向正确的地方。",
+          "这种极简 README 对一个十多年、9 万星的项目是合理的：文档体系成熟完整，README 只需完成「这是什么 + 去哪找细节 + 归属谁」三件事。把一个庞大项目的入口做到如此克制，本身是一种工程自信。",
+          "值得注意的是归属声明：通过 Open Home Foundation 徽章表明项目由基金会治理，强调其中立与社区所有，而非某家公司私有——这与「隐私优先」的价值主张一脉相承。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "本地控制、隐私优先，数据留在自己家里",
+          "模块化架构，集成数量庞大，几乎什么设备都能接",
+          "十多年老项目、9 万星、多人核心团队，稳定且活跃",
+          "Open Home Foundation 治理，中立且社区驱动",
+          "文档与社区极其完善，上手与排障资源充足",
+          "树莓派/本地服务器可跑，成本可控"
+        ],
+        "watch": [
+          "core 仓库不是完整产品，普通用户要去官网装发行版，容易搞混",
+          "4,093 issues 反映设备兼容性问题面极广，集成质量参差",
+          "海量集成意味着升级时个别集成可能出问题，需关注 breaking changes",
+          "本地部署要自己维护服务器，硬件与网络有一定门槛",
+          "Python 项目体量大，二次开发理解成本高",
+          "部分云设备依赖厂商接口，本地优先的理想与现实有落差"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/home-assistant/core"],
+          ["README", "https://github.com/home-assistant/core/blob/dev/README.rst"],
+          ["官网", "https://home-assistant.io"],
+          ["在线 Demo", "https://demo.home-assistant.io"],
+          ["开发者文档", "https://contributors.home-assistant.io"],
+          ["帮助中心", "https://home-assistant.io/help/"]
+        ]
+      }
+    ]
+  }
+}

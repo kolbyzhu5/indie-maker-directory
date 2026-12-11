@@ -1,0 +1,180 @@
+{
+  "jundot/omlx": {
+    "asOf": "2026-12-11",
+    "verdict": "OMLX 是一个跑在 Apple Silicon 上的 LLM 推理服务器：基于 MLX，提供连续批处理（continuous batching）与 SSD 缓存，并可从 macOS 菜单栏直接管理。25,407 星、Apache-2.0、Python。它把「本地模型服务」做成了一个原生 Mac 体验——下载 .dmg 拖进应用即可，内置自动更新，还装一个轻量 CLI shim 让你从终端或快捷指令控制由 App 管理的服务器。支持 OpenAI API 与 MCP，有 6 种语言 README。作者 jundot 一人 2,471 次提交绝对主导。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Apple Silicon 上的 LLM 推理服务器，带连续批处理与 SSD 缓存，从 macOS 菜单栏管理。README（抓取到的是法语版）标题下的描述写得很清楚：LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar。",
+          "技术栈是 MLX（Apple 的机器学习框架）+ Python，定位是「本地推理服务」。连续批处理让多个请求高效并发，SSD 缓存则把模型/数据缓存在固态硬盘上，缓解 Mac 统一内存的容量压力——这是 Mac 跑大模型的核心痛点之一。它对外说 OpenAI API，并有可选的 MCP 支持。",
+          "产品形态是本次精写里最有「Mac 味」的：主推 .dmg 应用，下载后拖进 Applications 即可，内置自动更新、未来一键升级；App 还会在 ~/.omlx/bin/omlx 装一个轻量 CLI shim，让你从终端或 Apple Shortcuts 控制由 App 管理的服务器。这把「服务管理」变成了菜单栏里的小图标操作。",
+          "除 App 外还有 Homebrew 与源码两条路：brew tap 后 brew install omlx，可选 --with-custom-kernel 装原生内核（需要完整 Xcode）；make install 做可编辑安装（含 Web UI 与原生内核）。可选 make mcp 或 pip 安装 mcp 来启用 MCP 支持。",
+          "要求明确：macOS 15.0+（Sequoia）、Python 3.11–3.13、Apple Silicon（M1/M2/M3/M4/M5）。",
+          "截至 2026-12-11，仓库 25,407 stars、2,633 forks、552 issues，创建于 2026-02-13，最近推送 2026-12-11。贡献榜 jundot 2,471 次提交绝对主导，cfbraun 85、LXD-8 78。README 有英/法/意/日/韩/中六种语言，国际化做得用心。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "jundot/omlx"],
+          ["形态", "Apple Silicon 本地 LLM 推理服务器"],
+          ["主语言 / 许可证", "Python / Apache-2.0"],
+          ["Stars / Forks", "25,407 / 2,633"],
+          ["开放 issues", "552"],
+          ["创建 / 最近推送", "2026-02-13 / 2026-12-11"],
+          ["作者", "jundot（个人项目，2,471 次提交主导）"],
+          ["底层框架", "Apple MLX"],
+          ["核心特性", "连续批处理（continuous batching）、SSD 缓存"],
+          ["API", "OpenAI 兼容 API，可选 MCP 支持"],
+          ["管理方式", "macOS 菜单栏 App + CLI shim（~/.omlx/bin/omlx）+ Apple Shortcuts"],
+          ["安装方式", ".dmg App / Homebrew / 源码（make install）"],
+          ["系统要求", "macOS 15.0+（Sequoia）、Python 3.11–3.13、Apple Silicon M1–M5"],
+          ["原生内核", "可选 --with-custom-kernel / make install（需完整 Xcode）"],
+          ["多语言 README", "英、法、意、日、韩、中"],
+          ["主页", "https://omlx.ai"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人主导项目，jundot 一人提交量占绝对多数。产品体验（菜单栏 App、CLI shim、多语言）做得细致，体现作者对 Mac 本地 AI 体验的完整构思。",
+        "items": [
+          { "name": "jundot", "role": "作者 / 2,471 次提交", "note": "项目创始人，核心实现与产品体验主导者。", "url": "https://github.com/jundot" },
+          { "name": "cfbraun", "role": "85 次提交", "note": "第二活跃贡献者。", "url": "https://github.com/cfbraun" },
+          { "name": "LXD-8", "role": "78 次提交", "note": "活跃贡献者。", "url": "https://github.com/LXD-8" },
+          { "name": "jonathan308", "role": "51 次提交", "note": "活跃贡献者。", "url": "https://github.com/jonathan308" },
+          { "name": "github-actions[bot]", "role": "47 次提交", "note": "CI 自动化 bot。", "url": "https://github.com/jundot" },
+          { "name": "JimStenstrom", "role": "36 次提交", "note": "贡献者。", "url": "https://github.com/JimStenstrom" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "Mac 本地 LLM 服务", "desc": "在 Apple Silicon 上起一个 OpenAI 兼容的推理服务。" },
+          { "title": "连续批处理", "desc": "多个请求高效并发，提升吞吐。" },
+          { "title": "SSD 缓存", "desc": "把模型/数据缓存到固态硬盘，缓解统一内存压力。" },
+          { "title": "菜单栏管理", "desc": "从 macOS 菜单栏直接管理服务器状态。" },
+          { "title": "终端/快捷指令控制", "desc": "用 ~/.omlx/bin/omlx shim 从终端或 Apple Shortcuts 控制。" },
+          { "title": "后台服务", "desc": "作为后台服务运行，崩溃自动重启。" },
+          { "title": "MCP 支持", "desc": "可选启用 Model Context Protocol，接入 MCP 客户端。" },
+          { "title": "Web UI", "desc": "源码安装的 make install 包含 Web 界面。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Mac 用户最简单是下 .dmg 拖进 Applications；极客用 Homebrew 或源码。装原生内核需完整 Xcode；MCP 为可选。",
+        "items": [
+          {
+            "title": "App 安装（最简单）",
+            "desc": "从 Releases 下 .dmg，拖进 Applications，内置自动更新。",
+            "code": "# https://github.com/jundot/omlx/releases 下载 .dmg\n# 拖入 Applications 即可；App 会装 ~/.omlx/bin/omlx CLI shim"
+          },
+          {
+            "title": "Homebrew 安装",
+            "desc": "brew tap 后安装，可选原生内核。",
+            "code": "brew tap jundot/omlx https://github.com/jundot/omlx\nbrew install omlx --with-custom-kernel   # 需完整 Xcode；不加则不装内核"
+          },
+          {
+            "title": "作为后台服务",
+            "desc": "以服务方式运行，崩溃自动重启。",
+            "code": "# 见 README「Lancer en service en arrière-plan」段与文档"
+          },
+          {
+            "title": "启用 MCP（可选）",
+            "desc": "装 mcp 包后重启服务加载。",
+            "code": "/opt/homebrew/opt/omlx/libexec/bin/pip install mcp\nomlx restart"
+          },
+          {
+            "title": "源码安装",
+            "desc": "clone 后 make install（可编辑安装，含 Web UI 与原生内核）。",
+            "code": "git clone https://github.com/jundot/omlx.git\ncd omlx\nmake install          # 或 make install-no-kernels\nmake mcp              # 可选 MCP 支持"
+          },
+          {
+            "title": "确认要求",
+            "desc": "macOS 15.0+、Python 3.11–3.13、Apple Silicon M1–M5。",
+            "code": "# 不满足 macOS 15+ 或 Intel Mac 无法使用"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库分成 Python 包 omlx、macOS 应用 apps、打包配置、Homebrew Formula、文档与多语言 README。",
+        "tree": [
+          "omlx/",
+          "├── omlx/                   Python 包：推理服务器、连续批处理、SSD 缓存、OpenAI API",
+          "├── apps/                   macOS 菜单栏应用",
+          "├── Formula/                Homebrew formula",
+          "├── packaging/              打包与分发配置",
+          "├── docs/                   文档",
+          "├── scripts/ tests/         脚本与测试",
+          "├── mcp.example.json        MCP 配置示例",
+          "├── setup.py pyproject.toml Makefile  Python 包与构建",
+          "├── README.md / .fr/.it/.ja/.ko/.zh  六语言文档",
+          "├── SECURITY.md AGENTS.md  安全与 agent 说明",
+          "└── LICENSE（Apache-2.0）/ NOTICE"
+        ],
+        "modules": [
+          ["omlx/", "推理服务器核心：MLX 后端、连续批处理调度、SSD 缓存、OpenAI 兼容 API、MCP 端点。"],
+          ["apps/", "macOS 菜单栏 App，提供原生管理体验与自动更新。"],
+          ["Formula/", "Homebrew 分发，含 --with-custom-kernel 原生内核选项。"],
+          ["packaging/", ".dmg 等应用打包与发布配置。"],
+          ["mcp.example.json", "MCP 客户端接入示例配置。"],
+          ["docs/", "安装、运行、配置文档。"],
+          ["README.zh.md", "简体中文文档，国内 Mac 用户友好。"],
+          ["tests/", "服务器与批处理逻辑的测试。"]
+        ],
+        "stack": ["Python", "Apple MLX", "macOS 菜单栏 App", "OpenAI API", "MCP", "Homebrew", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "抓取到的是法语版 README（README.fr.md），它自己声明是英文版的译文，标题、命令、工具数量都与英文版通过 tests/testcontract.py 做了对照，如有出入以英文版为准——这种「用测试保证多语言文档一致性」的做法很工程化。",
+          "Installation 段分三种方式。macOS 应用：从 Releases 下 .dmg 拖进 Applications，内置自动更新，并装一个 ~/.omlx/bin/omlx CLI shim 让你从终端或快捷指令控制 App 管理的服务器。Homebrew：brew tap 后 brew install omlx，可加 --with-custom-kernel 装原生内核（需完整 Xcode）。源码：make install 做可编辑安装（含 Web UI 与原生内核）。",
+          "README 还给了「作为后台服务运行（崩溃自动重启）」「可选 MCP 支持并重启加载」的命令，并明确要求 macOS 15.0+（Sequoia）、Python 3.11–3.13、Apple Silicon M1/M2/M3/M4/M5。",
+          "六种语言 README（英/法/意/日/韩/中）说明作者认真经营国际化用户群。对一个 Apple Silicon 专属工具，覆盖中文尤其合理——Mac 在本地 AI 爱好者里受众广。",
+          "这份 README 的特别之处在于「产品化」：它不是纯技术文档，而是把 .dmg、菜单栏、CLI shim、快捷指令、自动更新这些「App 体验」讲清楚。服务器类开源项目做到这个完成度的不多。",
+          "25,407 星、552 issues（对一个 2 月才创建的项目算多），说明用户活跃、反馈也多；jundot 一人 2,471 次提交主导，是产品快速推进但 bus factor 集中的典型。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Apple Silicon 专属优化，连续批处理 + SSD 缓存针对 Mac 痛点",
+          ".dmg 安装 + 菜单栏管理 + 自动更新，本地模型服务里少见的原生体验",
+          "CLI shim 支持终端与 Apple Shortcuts 控制",
+          "OpenAI 兼容 API + 可选 MCP，接入生态方便",
+          "Homebrew/源码/App 三条安装路，多语言文档（含中文）",
+          "2.5 万星、活跃开发，MLX 生态里的热门选择"
+        ],
+        "watch": [
+          "仅限 Apple Silicon + macOS 15+，Intel Mac 与其它系统用户无缘",
+          "原生内核需完整 Xcode，体积与门槛较高",
+          "作者一人 2,471 提交主导，bus factor 风险明显",
+          "552 issues 对新项目偏多，长尾问题与兼容矩阵仍在磨合",
+          "SSD 缓存依赖硬盘空间与速度，实际收益因机器而异",
+          "项目年轻（2026-02 创建），API 与功能可能快速变化"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/jundot/omlx"],
+          ["README 中文", "https://github.com/jundot/omlx/blob/main/README.zh.md"],
+          ["官网", "https://omlx.ai"],
+          ["Releases", "https://github.com/jundot/omlx/releases"],
+          ["文档", "https://github.com/jundot/omlx/tree/main/docs"],
+          ["MCP 配置示例", "https://github.com/jundot/omlx/blob/main/mcp.example.json"]
+        ]
+      }
+    ]
+  }
+}

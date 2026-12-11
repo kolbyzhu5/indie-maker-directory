@@ -1,0 +1,178 @@
+{
+  "jesdga95/basalt": {
+    "asOf": "2026-12-11",
+    "verdict": "Basalt 是专为 NVIDIA Blackwell GPU 优化的本地 LLM 推理引擎：把 Qwen4-35B-A3B、DeepSeek-V4.1-Flash 等模型跑在 sm120（RTX 50 系）和 DGX Spark/RTX Spark 的集成 Blackwell（sm121）上，装不进显存的 MoE 专家放进系统内存，服务器同时说 OpenAI 和 Anthropic 两种 API。5,781 星、MIT、C++。它是 Strata 项目的 fork，融合了 Infernix/ggml/llama.cpp/NInfer 的内核，用 NVFP4 量化与 STQ-Trellis 混合位宽量化压低显存占用。项目很新（2026-10 创建）但增长快，作者 jesdga95 一人 3,278 次提交绝对主导，README 还在公开征集 Blackwell 算力做测试。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：面向 NVIDIA Blackwell 架构的本地大模型推理引擎。README 开篇列出支持的模型——Qwen3.8-Flash-Next、DeepSeek-V4.1-Flash、Qwen3.8-27B、Qwen4-35B-A3B、Qwen3.6-35B-A3B、Hy4-flash（腾讯）、Inkling 2 Mini（Thinking Machines Lab）、ERNIE-5.5-Flash（百度）、Gemma 4（Google）、GLM-5.3-Flash。",
+          "硬件定位非常明确：跑在 NVIDIA Blackwell GPU（sm120）上的 Linux/Windows x64，以及 DGX Spark 和 RTX Spark 的集成 Blackwell（Arm64、sm121），还可以多 GPU。关键设计是「装不进显存的 MoE 专家放系统内存」——这让大参数 MoE 模型能在消费级 Blackwell 卡上跑起来。",
+          "服务器同时说 OpenAI 和 Anthropic 两种 API 协议，这意味着现有 OpenAI/Anthropic 客户端改个 base URL 就能接本地模型。官网 basalt.jgulfo.com。",
+          "血统上它是 Strata 的 fork（MIT），内核适配自 Infernix（Apache-2.0）、ggml/llama.cpp（MIT）、NInfer（FP8/int8/专家内核，Apache-2.0）；模型量化用 NVIDIA 的 NVFP4 checkpoints、Unsloth 的 GGUF、QUASAR-QAT 的 NVFP4 27B、z-lab 的 DFlash 2 drafter。Credits 段把代码与模型来源列得清清楚楚。",
+          "量化技术是卖点：STQ-Trellis (v8) 打包用每专家混合位宽 trellis 量化（1.50–4.00 bpw）压缩 VRAM/RAM 占用，已支持 DeepSeek-V4.1-Flash（单卡与双卡 --gpu-mode split）和 Qwen4-35B-A3B（单卡）。",
+          "截至 2026-12-11，仓库 5,781 stars、1,060 forks、408 issues，创建于 2026-10-06（仅两个月），最近推送 2026-12-11。贡献榜 jesdga95 3,278 次提交绝对主导，Niko1221 534、giveen 432。README 明确「Help wanted: spare Blackwell compute for testing?」——还在征集测试算力，处于快速成长期。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "jesdga95/basalt"],
+          ["形态", "Blackwell 优化的本地 LLM 推理引擎"],
+          ["主语言 / 许可证", "C++ / MIT"],
+          ["Stars / Forks", "5,781 / 1,060"],
+          ["开放 issues", "408"],
+          ["创建 / 最近推送", "2026-10-06 / 2026-12-11"],
+          ["硬件要求", "NVIDIA Blackwell GPU（sm120）或 DGX Spark/RTX Spark（sm121，Arm64）"],
+          ["系统", "Linux x86-64（AVX2）/ Windows 10 1903+ x64 / Arm64"],
+          ["CUDA", "CUDA 13（RTX Spark 需 13.4+）"],
+          ["构建", "CMake 3.24+、Ninja、GCC 13+（Linux）、Python 3.12+"],
+          ["API", "OpenAI 兼容 + Anthropic 兼容"],
+          ["支持模型", "Qwen4-35B-A3B、DeepSeek-V4.1-Flash、Qwen3.8-27B、Hy4-flash、ERNIE-5.5-Flash、Gemma 4、GLM-5.3-Flash 等"],
+          ["量化", "NVFP4、STQ-Trellis 混合位宽（1.50–4.00 bpw）"],
+          ["血统", "Strata fork；内核来自 Infernix/ggml/llama.cpp/NInfer"],
+          ["预编译包要求", "glibc 2.38 + GLIBCXX_3.4.32（Ubuntu 22.04 不支持，需源码构建或容器）"],
+          ["主页", "https://basalt.jgulfo.com"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人主导的新项目，jesdga95 提交量占绝对多数。两个月 5,781 星说明 Blackwell 本地推理是真实刚需；README 公开征集测试算力，社区以测试与反馈为主。",
+        "items": [
+          { "name": "jesdga95", "role": "作者 / 3,278 次提交", "note": "项目创始人，核心引擎与内核优化主导者。", "url": "https://github.com/jesdga95" },
+          { "name": "Niko1221", "role": "534 次提交", "note": "第二活跃贡献者。", "url": "https://github.com/Niko1221" },
+          { "name": "giveen", "role": "432 次提交", "note": "活跃贡献者。", "url": "https://github.com/giveen" },
+          { "name": "xyehya", "role": "220 次提交", "note": "活跃贡献者。", "url": "https://github.com/xyehya" },
+          { "name": "Icehunter", "role": "25 次提交", "note": "贡献者。", "url": "https://github.com/Icehunter" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "Blackwell 本地推理", "desc": "在 RTX 50 系（sm120）上跑最新开源大模型。" },
+          { "title": "DGX Spark / RTX Spark", "desc": "在 GB10/N1X 的集成 Blackwell（sm121）上推理。" },
+          { "title": "MoE 大模型本地跑", "desc": "专家放系统内存，让装不进显存的 MoE 模型跑起来。" },
+          { "title": "OpenAI/Anthropic 双协议", "desc": "现有客户端改 base URL 即接本地模型。" },
+          { "title": "多模态输入", "desc": "所有模型读 PDF/文本文档；部分模型读视频（NVDEC GPU 解码或 CPU 解码）。" },
+          { "title": "投机解码", "desc": "drafter 默认开启（DFlash 2），加速生成。" },
+          { "title": "多 GPU", "desc": "支持 --gpu-mode split/peer 等多卡模式。" },
+          { "title": "基准与视觉工具", "desc": "构建产出 basalt、basalt-bench、basalt-vision 三个二进制。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是下载 Releases 的预编译包；或源码构建。前提是 Blackwell GPU + CUDA 13；预编译 Linux 包要求 glibc 2.38（Ubuntu 22.04 不行，用容器或源码构建）。",
+        "items": [
+          {
+            "title": "确认硬件与依赖",
+            "desc": "Blackwell GPU（sm120/sm121）、CUDA 13、CMake 3.24+、Ninja、GCC 13+、Python 3.12+，以及足够的系统内存放 MoE 专家。",
+            "code": "# 检查 compute capability：nvidia-smi --query-gpu=compute_cap --format=csv"
+          },
+          {
+            "title": "下载预编译包（推荐）",
+            "desc": "Releases 提供 Linux/Windows 的 x64 与 Arm64 预编译包。",
+            "code": "# https://github.com/jesdga95/basalt/releases\n# Windows 需先把 CUDA 13 runtime 与 cuBLAS 加入 PATH"
+          },
+          {
+            "title": "源码构建",
+            "desc": "clone 后 CMake+Ninja 构建，-DBASALT_MODELS 必填。",
+            "code": "git clone https://github.com/jesdga95/basalt && cd basalt\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=all\ncmake --build build\n# 产出 bin/basalt、bin/basalt-bench、bin/basalt-vision"
+          },
+          {
+            "title": "下载模型包",
+            "desc": "用 hf 下载 NVFP4 量化包，例如 Qwen4-35B-A3B。",
+            "code": "hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models"
+          },
+          {
+            "title": "写配置并启动服务",
+            "desc": "JSON 配置模型路径/别名/GPU/KV 量化/上下文，然后 serve。",
+            "code": "# basaltconfig.json: {\"version\":2,\"models\":[{\"model\":\"models/Qwen4-35B-A3B-NVFP4.basalt\",\"alias\":\"qwen4\",\"gpu\":0,\"kv\":\"int8\",\"max-context\":8192}],\"server\":{\"port\":8080}}\nbin/basalt serve --config basaltconfig.json\n# 就绪检查：http://127.0.0.1:8080/health 的 loaded 字段"
+          },
+          {
+            "title": "发第一条消息",
+            "desc": "OpenAI 兼容 API 直接调用。",
+            "code": "curl -sS http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"qwen4\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the word ready.\"}],\"max_tokens\":32,\"reasoning_effort\":\"none\"}'"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "C++ 引擎的典型布局：src/include 是核心，serve 是服务层，tools/tests 辅助，docs 完整覆盖运行、模型、质量与构建。",
+        "tree": [
+          "basalt/",
+          "├── src/ include/           引擎核心：CUDA 内核、模型加载、推理循环",
+          "├── serve/                  OpenAI/Anthropic 兼容服务器",
+          "├── tools/                  basalt-bench、basalt-vision 等工具",
+          "├── tests/                  测试（requirements-test.txt）",
+          "├── cmake/ CMakeLists.txt   构建系统",
+          "├── docs/                   platforms、building、models、quality、run 等文档",
+          "├── data/ assets/           数据与素材",
+          "├── THIRD_PARTY_LICENSES    第三方许可汇总",
+          "├── Dockerfile              容器镜像",
+          "├── AGENTS.md CONTRIBUTING.md  agent 说明与贡献指南",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["src/ include/", "推理引擎核心：Blackwell CUDA 内核、NVFP4/STQ-Trellis 量化、MoE 专家内存管理、KV cache。"],
+          ["serve/", "HTTP 服务器，同时暴露 OpenAI 与 Anthropic 兼容 API，含 /health 就绪检查。"],
+          ["tools/", "基准测试（basalt-bench）与视觉工具（basalt-vision）。"],
+          ["docs/", "按 About/Run/Models/Quality/Build 分区，覆盖平台矩阵、多 GPU、量化方法。"],
+          ["THIRD_PARTY_LICENSES", "Strata/Infernix/ggml/llama.cpp/NInfer 内核与各模型的许可汇总，合规意识强。"],
+          ["Dockerfile", "为 glibc 较旧的发行版提供容器运行方案。"],
+          ["tests/", "内核与服务的自动化测试。"]
+        ],
+        "stack": ["C++", "CUDA 13", "Blackwell (sm120/sm121)", "NVFP4", "STQ-Trellis 量化", "MoE + 系统内存专家", "CMake/Ninja", "OpenAI/Anthropic API", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇一段话完成定位：Basalt 是本地 LLM 推理引擎，列出十个支持的模型名，说明硬件（Blackwell sm120、DGX Spark/RTX Spark 的 sm121）、内存策略（MoE 专家放系统 RAM）、可选多 GPU、双 API 协议（OpenAI + Anthropic），并给出官网。信息密度极高，没有废话。",
+          "第二段直接「求援」：Help wanted——有闲置 Blackwell 算力帮忙测试吗？见 Contributing。还有 Discord 社区。这种坦诚的求助在早期项目里很常见，也说明测试覆盖仍是短板。",
+          "Requirements 段把硬件/系统/工具链门槛列得非常细：Linux x86-64 要 AVX2，Windows 10 1903+，Blackwell sm120；DGX Spark/GB10 是 Arm64 + sm121；RTX Spark 是 Windows on Arm + N1X 集成 Blackwell + CUDA 13.4+；预编译 Linux 包要 glibc 2.38 和 GLIBCXX_3.4.32，明确说 Ubuntu 22.04（glibc 2.35）跑不了，要么源码构建要么用容器。这种「提前说清楚跑不了」的写法能省掉大量 issue。",
+          "Quick start 给两条路：预编译包（Windows 要先把 CUDA 13 runtime 和 cuBLAS 加 PATH）或源码构建（CMake+Ninja，-DBASALT_MODELS 必填）。然后用 hf 下载 Qwen4 NVFP4 包，写 JSON 配置（模型路径、别名、GPU、KV int8、上下文），bin/basalt serve 启动，/health 的 loaded 字段确认就绪，再用 curl 发 OpenAI 兼容请求。整个流程完整可复制。",
+          "Models 段说明每个模型都读文档（PDF/文本）、drafter（投机解码）默认开启；STQ-Trellis (v8) 用每专家混合位宽（1.50–4.00 bpw）压缩占用，已支持 DeepSeek-V4.1-Flash 与 Qwen4-35B-A3B。Video 段明确哪些模型读视频、解码在 GPU（NVDEC）还是 CPU、需要 --vision 与 FFmpeg。",
+          "Credits 段是全 README 最见诚意的部分：代码来自 Strata fork、Infernix/ggml/llama.cpp/NInfer 内核适配，模型来自 Qwen/DeepSeek/腾讯/Thinking Machines/百度/Google，量化来自 Unsloth GGUF、NVIDIA NVFP4、QUASAR-QAT、z-lab DFlash 2——每个来源都标了许可证并汇总在 THIRD_PARTY_LICENSES。整体是一份「工程诚实型」README。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Blackwell（RTX 50 系/DGX Spark）本地推理的少数专门优化方案",
+          "MoE 专家放系统内存，消费级显存也能跑大参数模型",
+          "同时说 OpenAI 和 Anthropic 两种 API，客户端零改造接入",
+          "NVFP4 + STQ-Trellis 混合位宽量化，显存/内存占用低",
+          "投机解码默认开启，多模态（文档/图像/部分视频）支持",
+          "MIT 许可，来源与许可汇总清晰，文档覆盖平台矩阵"
+        ],
+        "watch": [
+          "硬件门槛高：仅 Blackwell（sm120/sm121），老卡用户无缘",
+          "预编译包要求 glibc 2.38，Ubuntu 22.04 等发行版需源码构建或容器",
+          "项目仅两个月大（408 issues），稳定性与模型覆盖仍在快速迭代",
+          "作者一人主导 3,278 次提交，bus factor 风险高",
+          "仍在征集测试算力，说明长尾硬件/模型组合的验证不足",
+          "Windows on Arm（RTX Spark）路径较新，坑可能较多"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/jesdga95/basalt"],
+          ["README", "https://github.com/jesdga95/basalt/blob/main/README.md"],
+          ["官网", "https://basalt.jgulfo.com"],
+          ["Releases", "https://github.com/jesdga95/basalt/releases"],
+          ["平台与构建文档", "https://github.com/jesdga95/basalt/tree/main/docs"],
+          ["Discord 社区", "https://basalt.jgulfo.com"]
+        ]
+      }
+    ]
+  }
+}

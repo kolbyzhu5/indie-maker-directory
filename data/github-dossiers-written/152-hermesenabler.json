@@ -1,0 +1,155 @@
+{
+  "pookjw/HermesEnabler": {
+    "asOf": "2026-12-11",
+    "verdict": "HermesEnabler 2 干一件很具体的事：让任意 Apple Watch 用上爱马仕（Hermès）联名表盘。原理是通过侧载装一个含 iPhone 宿主 app + Watch app 的 IPA，开启开发者模式，再由 Watch 上的 app 把表盘解锁。Objective-C、MIT、2,836 星，作者 pookjw 主导。它把 macOS（Sideloadly 或 Xcode 直建）和 Windows（社区工具 WatchBridge）两套路径写得极细，还反复警告 watchOS 26 不支持、Bundle Identifier 必须固定、删 app 前务必恢复 MobileGestalt 备份。注意：本次素材里的 README 被清洗成德语版，本文按语义转写中文。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：在任意 Apple Watch 设备上启用 Hermès（爱马仕）联名表盘——「Enable Hermès Watch Faces on any Apple Watch devices」。Hermès 表盘本是苹果与爱马仕联名款专属，这个项目用侧载 + 开发者模式的办法把它放到普通表上。当前版本是 HermesEnabler 2。",
+          "核心机制：装一个同时包含 iPhone 宿主 app 与 Watch app 的 IPA，在 iPhone 和 Watch 两端都开启开发者模式并信任开发者证书，然后在 Watch 上打开 HermesEnabler2，按 app 内步骤走完解锁。",
+          "两条安装路径。macOS：用 Sideloadly 装现成 IPA，或直接用 Xcode 从 HermesEnabler2.xcodeproj 构建（选 Apple Watch 为运行目标）。前提都是 iPhone 与目标 Watch 已配对、Watch 跑受支持的 watchOS 版本。Windows：用社区工具 WatchBridge——它准备开发者模式并安装含宿主 + Watch app 的 IPA；项目明确说明 WatchBridge 与苹果和本项目都无官方关联。",
+          "README 的注意事项很实用且带风险提示：watchOS 26 不支持；Sideloadly 里要关掉「Use automatic bundle ID」、用固定 Bundle Identifier，且每次更新沿用同一 Bundle ID 和 Apple ID 以保住已有数据和备份；若 iPhone 装了但 Watch app 不现，去 Sideloadly 日志查「Watch apps will be stripped from the IPA」，说明内嵌 Watch app 被剥掉了，改用 Xcode 装；删 app 前务必通过 HermesEnabler2 app 恢复 MobileGestalt 备份。",
+          "截至 2026-12-11，约 2,836 星、220 fork、98 个开放 issue，2024-12-14 创建、最近推送 2026-11-30。主语言 Objective-C，MIT 许可，pookjw（87 次提交）主导。仓库含 HermesCompanion/、HermesEnabler2/、HermesEnabler2.xcodeproj/、Research/、obsolete/、plugins/、scripts/、tests/，以及 10 种语言 README（含简中、繁中）。贡献者列表里还有 claude、codex 各 1 次提交——连 AI 也来打了下手。",
+          "来源边界：本次素材中的 README 正文被清洗成德语版（原仓库有德语 README），本文按语义转写为中文；英文原版内容以各步骤为准，措辞可能与原文有出入。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "pookjw/HermesEnabler"],
+          ["形态", "Apple Watch 表盘解锁工具（侧载 IPA + 开发者模式）"],
+          ["主语言 / 许可证", "Objective-C / MIT"],
+          ["Stars / Forks", "2,836 / 220"],
+          ["开放 issues", "98"],
+          ["创建 / 最近推送", "2024-12-14 / 2026-11-30"],
+          ["定位", "让任意 Apple Watch 启用 Hermès 联名表盘"],
+          ["当前版本", "HermesEnabler 2"],
+          ["macOS 路径", "Sideloadly 装 IPA 或 Xcode 从 .xcodeproj 构建"],
+          ["Windows 路径", "社区工具 WatchBridge（与苹果/本项目无官方关联）"],
+          ["前提", "iPhone 与目标 Watch 已配对；Watch 跑受支持 watchOS"],
+          ["关键限制", "watchOS 26 不支持；Bundle Identifier 必须固定"],
+          ["风险提示", "删 app 前先恢复 MobileGestalt 备份"],
+          ["README 语言", "10 种（含简中/繁中）；本次素材为德语版，已转写中文"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 pookjw 主导，metalnodeug 次要贡献；贡献者数据依据缓存。",
+        "items": [
+          { "name": "pookjw", "role": "87 次提交 / 作者", "note": "作者与维护者。", "url": "https://github.com/pookjw" },
+          { "name": "metalnodeug", "role": "13 次提交", "note": "次要贡献者。", "url": "https://github.com/metalnodeug" },
+          { "name": "AVGThor", "role": "1 次提交", "note": "贡献者。", "url": "https://github.com/AVGThor" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "解锁 Hermès 表盘", "desc": "让普通 Apple Watch 用上爱马仕联名表盘。" },
+          { "title": "macOS 侧载", "desc": "Sideloadly 装现成 IPA，或 Xcode 直接构建 Watch app。" },
+          { "title": "Windows 支持", "desc": "用社区工具 WatchBridge 准备开发者模式并装含双 app 的 IPA。" },
+          { "title": "双语端安装", "desc": "IPA 同时含 iPhone 宿主 app 与 Watch app，两端都要开开发者模式。" },
+          { "title": "数据保全提示", "desc": "固定 Bundle ID + Apple ID 保住备份；删前恢复 MobileGestalt。" },
+          { "title": "多语言文档", "desc": "README 有 10 种语言版本。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么装（macOS）",
+        "intro": "以 Sideloadly 路径为例；Xcode 路径更简单但需开发者环境。注意素材为德语版，步骤按语义转写。",
+        "items": [
+          {
+            "title": "准备",
+            "desc": "下载 Releases 里的 IPA；iPhone 与目标 Watch 已配对、Watch 跑受支持 watchOS。",
+            "code": "# 1. 下载 Releases 的 IPA\n# 2. Mac 装 Sideloadly，iPhone 有线连接并选中"
+          },
+          {
+            "title": "签名安装",
+            "desc": "拖 IPA 进 Sideloadly，填 Apple ID，关掉自动 Bundle ID、设固定标识后签名。",
+            "code": "# 拖入 IPA → 填 Apple ID\n# 关闭 Use automatic bundle ID → 设固定 Bundle Identifier → 签名"
+          },
+          {
+            "title": "iPhone 信任开发者",
+            "desc": "设置 → 通用 → VPN 与设备管理，信任开发者证书；再开开发者模式并重启确认。",
+            "code": "# 设置 → 通用 → VPN & 设备管理 → 信任证书\n# 设置 → 隐私与安全 → 开发者模式 → 开启/重启/确认"
+          },
+          {
+            "title": "装 Watch app",
+            "desc": "iPhone 的 Watch app → 我的手表 → App，安装 HermesEnabler2 到手表。",
+            "code": "# iPhone Watch app → My Watch → Apps → 安装 HermesEnabler2"
+          },
+          {
+            "title": "Watch 端开启并解锁",
+            "desc": "Watch 设置里开开发者模式（没这选项先装 Watch app 再看），然后打开 app 按步骤走。",
+            "code": "# Watch 设置 → 隐私与安全 → 开发者模式 → 开启/重启/确认\n# 打开 HermesEnabler2 → 按 app 内步骤操作"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "典型 Xcode 双端项目，按缓存目录树拆解。",
+        "tree": [
+          "HermesEnabler/",
+          "├── HermesEnabler2/          watchOS app 主体（表盘解锁逻辑）",
+          "├── HermesCompanion/         iPhone 宿主 companion app",
+          "├── HermesEnabler2.xcodeproj/  Xcode 工程",
+          "├── Research/ obsolete/     研究资料与废弃代码",
+          "├── plugins/ scripts/ tests/  插件、脚本、测试",
+          "├── README.md + 9 种语言 README  多语言文档",
+          "└── LICENSE .gitignore"
+        ],
+        "modules": [
+          ["HermesEnabler2/", "watchOS 端，实际执行表盘启用。"],
+          ["HermesCompanion/", "iPhone 宿主端，配合 Watch app 安装与通信。"],
+          ["Research/", "逆向与技术调研资料。"],
+          ["scripts/ tests/", "辅助脚本与测试。"]
+        ],
+        "stack": ["Objective-C", "watchOS", "Xcode", "Sideloadly / WatchBridge", "IPA sideloading", "MobileGestalt"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是多语言结构：开头一行语言切换（英/越/韩/简中/繁中/日/西/法/德/葡），然后 Installation 按 macOS、Windows 分平台。本次素材抽到的是德语版正文，本文按语义转写中文，措辞与英文原版可能有出入。",
+          "macOS 部分给两条路：Sideloadly 装现成 IPA（八步，从下载、连接、签名、信任证书、开开发者模式、装 Watch app 到 Watch 端解锁），以及 Xcode 从 .xcodeproj 构建（三步，选 Watch 为运行目标）。Windows 部分用 WatchBridge（八步），并明确声明这个社区工具与苹果和本项目都无官方关联——把第三方工具的边界划清。",
+          "「Hinweise」（注意事项）一段是全文最有价值的实操经验：watchOS 26 不支持、关自动 Bundle ID 用固定标识、更新沿用同一 ID 和 Apple ID 保住数据、Watch app 不现时查 Sideloadly 日志里「Watch apps will be stripped」、删 app 前恢复 MobileGestalt 备份。这些都是踩过坑才写得出的细节。",
+          "来源边界：素材中「Danksagung」（致谢）节标题下无正文，故未展开；图片（image.png）在缓存中无法读取，表盘效果无法用文字还原；本文所有步骤为德语语义转写，操作前建议对照英文原版 README 或简中版核对。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把「任意 Apple Watch 用 Hermès 表盘」这件事做成可操作步骤，需求明确",
+          "macOS/Windows 双平台路径都覆盖，步骤细到具体设置菜单",
+          "风险提示到位：watchOS 26 不支持、固定 Bundle ID、删前恢复备份",
+          "明确声明 WatchBridge 等第三方工具的非官方边界",
+          "10 种语言文档，MIT 开源"
+        ],
+        "watch": [
+          "需侧载 + 开发者模式，操作和合规门槛高，普通用户不一定适合",
+          "watchOS 26 不支持，苹果系统更新可能让项目失效",
+          "98 个开放 issue，问题量不小，兼容性维护压力大",
+          "依赖 Apple ID 签名，存在账号与设备风险，删前必须恢复 MobileGestalt 备份",
+          "本次素材 README 为德语版，本文为语义转写，操作前应对照原版核对",
+          "Objective-C 老项目，贡献者少（作者 87 次提交主导）"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/pookjw/HermesEnabler"],
+          ["README（英文）", "https://github.com/pookjw/HermesEnabler/blob/main/README.md"],
+          ["README（简体中文）", "https://github.com/pookjw/HermesEnabler/blob/main/README.zh-CN.md"],
+          ["Releases（IPA 下载）", "https://github.com/pookjw/HermesEnabler/releases"]
+        ]
+      }
+    ]
+  }
+}

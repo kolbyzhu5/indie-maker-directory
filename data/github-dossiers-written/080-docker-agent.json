@@ -1,0 +1,178 @@
+{
+  "docker/docker-agent": {
+    "asOf": "2026-12-11",
+    "verdict": "Docker Agent 是 Docker 官方出的 AI agent 构建器和运行时：不是让你写框架代码，而是用 YAML 定义 agent、给它工具、组成多 agent 团队，然后像运行容器一样通过 docker agent 跑起来。它是 Docker CLI 插件，支持 MCP、多模型 provider、RAG、think/todo/memory 工具，并能把 agent 打包推到 OCI registry。4,740 星、Go、Apache-2.0，Docker Desktop 4.63+ 已预装。它的真正卖点是「agent 分发标准化」：YAML 定义 + OCI 仓库，比每个团队自建 agent 脚本更适合复用。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Docker 官方的 AI agent CLI 插件和运行时。README 定义：docker-agent lets you create and run intelligent AI agents that collaborate to solve complex problems — no code required。你用 YAML 声明 agent 的模型、描述、指令和工具，然后通过 docker agent 运行。",
+          "它不是一个聊天 UI，也不是一个低代码拖拽平台。它更接近「agent 的 Docker 化」：配置文件声明 agent，CLI 负责运行，OCI registry 负责分发。README 给的 YAML 很典型：agents.root.model 用 openai/gpt-5-mini，description 写 A helpful AI assistant，instruction 写行为要求，toolsets 里用 type: mcp、ref: docker:duckduckgo 挂 MCP 工具。",
+          "核心能力分成几块。Multi-agent architecture：创建专业化 agent 团队并自动委派任务。Rich tool ecosystem：内置工具加任意 MCP server，本地、远程或 Docker-based。AI provider agnostic：OpenAI、Anthropic、Gemini、AWS Bedrock、Mistral、xAI、Docker Model Runner 等。YAML configuration：声明式、可版本化、可分享。Advanced reasoning：内置 think、todo、memory 工具。RAG：可插拔检索，支持 BM25、embeddings、hybrid search 和 reranking。Package & share：把 agent 推到任意 OCI registry，随处 pull and run。",
+          "安装路径很 Docker。Docker Desktop 4.63+ 已预装 CLI 插件，直接 docker agent；Homebrew 用 brew install docker-agent；也可以下二进制并软链到 Docker CLI plugin 目录；至少设置一个模型 API key，或者用 Docker Model Runner 跑本地模型。",
+          "README 里有一句很能说明工程文化的话：We use docker-agent to build docker-agent，并给出 docker agent run ./golangdeveloper.yaml。也就是说，项目自己就用 agent 参与开发，仓库根目录的 golang_developer.yaml 不是示例，而是内部工作流的一部分。",
+          "截至 2026-12-11，仓库 4,740 stars、604 forks、84 issues，创建于 2025-09-01，最近推送 2026-12-10。贡献榜前三是 dgageot 6,754、rumpl 1,538、aheritier 1,118，都是 Docker 资深工程线人物；还有 docker-read-write bot 与 github-actions bot，说明官方维护体系成熟。",
+          "关键判断：Docker Agent 的价值不在单个 agent 有多聪明，而在它把 agent 的定义、工具依赖、运行时和分发统一进 Docker 生态。如果你们已经用 OCI registry 管制品，这个路径比自造 agent 部署系统顺手得多。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "docker/docker-agent（Apache-2.0）"],
+          ["形态", "Docker CLI 插件 / AI agent 构建器与运行时"],
+          ["主语言 / 许可证", "Go / Apache-2.0"],
+          ["Stars / Forks", "4,740 / 604"],
+          ["开放 issues", "84"],
+          ["创建 / 最近推送", "2025-09-01 / 2026-12-10"],
+          ["组织", "Docker"],
+          ["运行入口", "docker agent；也可直接运行 docker-agent 二进制"],
+          ["配置方式", "YAML agent 定义 + agent-schema.json"],
+          ["工具生态", "内置工具 + MCP server（本地/远程/Docker-based）"],
+          ["模型支持", "OpenAI、Anthropic、Gemini、AWS Bedrock、Mistral、xAI、Docker Model Runner 等"],
+          ["Agent 能力", "多 agent 委派、think/todo/memory、RAG、BM25/embeddings/hybrid/reranking"],
+          ["分发方式", "Push agent 到任意 OCI registry，pull 后运行"],
+          ["安装前提", "Docker Desktop 4.63+ 或 Homebrew/二进制；模型 API key 或本地模型"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Docker 官方强维护项目，前三名提交者贡献量都在千次级。dgageot 是绝对主力，rumpl 与 aheritier 也是 Docker 体系里的核心工程人物。大量提交不一定是频繁功能迭代，也可能来自 monorepo 内工具、文档和自动生成内容。",
+        "items": [
+          { "name": "docker", "role": "官方组织", "note": "Docker 官方组织账号。", "url": "https://github.com/docker" },
+          { "name": "dgageot", "role": "6,754 次提交", "note": "最高频维护者，Docker 工程体系核心人物。", "url": "https://github.com/dgageot" },
+          { "name": "rumpl", "role": "1,538 次提交", "note": "核心维护者。", "url": "https://github.com/rumpl" },
+          { "name": "aheritier", "role": "1,118 次提交", "note": "核心维护者。", "url": "https://github.com/aheritier" },
+          { "name": "Sayt-0", "role": "507 次提交", "note": "活跃贡献者。", "url": "https://github.com/Sayt-0" },
+          { "name": "trungutt", "role": "346 次提交", "note": "活跃贡献者。", "url": "https://github.com/trungutt" },
+          { "name": "krissetto", "role": "323 次提交", "note": "活跃贡献者。", "url": "https://github.com/krissetto" },
+          { "name": "docker-read-write[bot]", "role": "104 次提交", "note": "Docker 自动化 bot。", "url": "https://github.com/docker" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "无代码定义 agent", "desc": "用 YAML 写模型、描述、instruction 和 toolsets，不写框架代码。" },
+          { "title": "多 agent 协作", "desc": "创建专业 agent 团队，由 root agent 自动委派任务。" },
+          { "title": "MCP 工具接入", "desc": "挂本地、远程或 Docker-based MCP server，复用现有工具生态。" },
+          { "title": "多模型切换", "desc": "同一套 agent 配置可换 OpenAI、Anthropic、Gemini、Bedrock、Mistral、xAI 或本地模型。" },
+          { "title": "内置推理工具", "desc": "think、todo、memory 工具支撑规划、任务跟踪和记忆。" },
+          { "title": "RAG", "desc": "可插拔 BM25、embeddings、hybrid search 与 reranking。" },
+          { "title": "OCI 分发", "desc": "把 agent 推到任意 OCI registry，其他环境 pull 后直接运行。" },
+          { "title": "self-hosting 开发", "desc": "项目自己用 docker-agent 与 golang_developer.yaml 构建 docker-agent。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Docker Desktop 用户最省事；没有 Desktop 就用 Homebrew 或二进制。真正上手要理解 YAML schema 和工具引用。",
+        "items": [
+          {
+            "title": "安装 CLI 插件", "desc": "Docker Desktop 4.63+ 已预装；否则用 Homebrew 或二进制。",
+            "code": "# Docker Desktop 4.63+\ndocker agent\n\n# Homebrew\nbrew install docker-agent\n\n# 二进制软链为 Docker CLI plugin\n# <binary> -> ~/.docker/cli-plugins/docker-agent"
+          },
+          {
+            "title": "配置模型", "desc": "设置至少一个 provider API key，或改用 Docker Model Runner 的本地模型。",
+            "code": "export OPENAI_API_KEY=sk-...\n# 或 ANTHROPIC_API_KEY / GOOGLE_API_KEY 等"
+          },
+          {
+            "title": "运行默认 agent", "desc": "不写配置也能先跑默认 agent，确认 CLI 与模型连接正常。",
+            "code": "docker agent run"
+          },
+          {
+            "title": "写自己的 YAML", "desc": "按 agent-schema.json 定义模型、描述、instruction 与 toolsets。",
+            "code": "agents:\n  root:\n    model: openai/gpt-5-mini\n    description: A helpful AI assistant\n    instruction: |\n      You are a knowledgeable assistant.\n    toolsets:\n      - type: mcp\n        ref: docker:duckduckgo"
+          },
+          {
+            "title": "运行自己的配置", "desc": "把 YAML 交给 docker agent run。",
+            "code": "docker agent run ./golang_developer.yaml"
+          },
+          {
+            "title": "从 OCI registry 运行", "desc": "把 agent 当制品分发；团队内部可复用同一份配置与工具引用。",
+            "code": "# 流程：push agent 到 OCI registry -> 其他环境 pull -> docker agent run\n# 具体命令以 docs 为准"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "典型 Go CLI 工程：main.go 是入口，cmd 放命令，pkg 放核心运行时，sdk 提供编程接口，agent-schema.json 约束 YAML，docs/examples/e2e 构成文档与测试闭环。",
+        "tree": [
+          "docker-agent/",
+          "├── main.go                    CLI 入口",
+          "├── cmd/                       Docker CLI 插件命令实现",
+          "├── pkg/                       agent 运行时、模型、工具、RAG、编排等核心包",
+          "├── sdk/                       Go SDK，供程序化构建/运行 agent",
+          "├── agent-schema.json          YAML 配置 schema",
+          "├── docs/                      安装、模型、agents、tools、multi-agent、RAG、CLI/TUI/MCP 文档",
+          "├── examples/                  示例 agent 配置",
+          "├── e2e/                       端到端测试",
+          "├── golang_developer.yaml      项目自己使用的 agent 配置",
+          "├── Taskfile.yml               开发任务入口",
+          "├── Dockerfile / docker-compose.yaml   容器化开发与运行",
+          "├── .agents/                   仓库内 agent 工作流配置",
+          "├── .github/                   CI 与协作模板",
+          "├── lint/ scripts/             静态检查与辅助脚本",
+          "└── README.md / CHANGELOG.md / SECURITY.md / LICENSE"
+        ],
+        "modules": [
+          ["cmd/", "实现 docker agent 的子命令，作为 Docker CLI plugin 暴露给用户。"],
+          ["pkg/", "核心运行时：YAML 解析、agent 编排、工具调用、provider 适配、RAG 与记忆。"],
+          ["sdk/", "把能力暴露给 Go 程序，便于把 agent 嵌入其他工具链。"],
+          ["agent-schema.json", "配置契约。写 YAML 时应对照它判断字段与层级。"],
+          ["docs/", "覆盖 Installation、Set Up a Model、Quick Start、Agents、Models、Tools、Multi-Agent、RAG、MCP Mode 等。"],
+          ["examples/ 与 golang_developer.yaml", "从简单示例到项目自用工作流，展示 YAML agent 的真实写法。"],
+          ["e2e/", "验证 CLI 插件在不同命令与运行模式下的行为。"],
+          ["Taskfile.yml", "Go 项目的构建、测试与 lint 任务入口。"]
+        ],
+        "stack": ["Go", "Docker CLI Plugin", "YAML Schema", "MCP", "OCI Registry", "RAG", "Multi-agent orchestration", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 很短，几乎是一份产品落地板。标题 🤖 Docker Agent 🤖 后直接问 What is Docker Agent?，回答只有四句：创建并运行智能 agent、多 agent 协作、无需代码、是 Docker CLI plugin、YAML 定义、给工具、让它工作。没有宏大叙事，符合 Docker 工程工具风格。",
+          "紧接着的 YAML 例子是全文核心。它展示了 agents.root 结构、model 命名方式、description、instruction 和 toolsets 中 MCP 的引用格式。读者看这一段就知道 agent 配置长什么样，不必先读文档。",
+          "Key Features 用七个 bullet 把差异化讲完：multi-agent、rich tools、provider agnostic、YAML、advanced reasoning、RAG、package & share。尤其 package & share 提到 push 到任意 OCI registry，这是 Docker Agent 相比普通 agent framework 最独特的点。",
+          "Install 和 Quick Start 分成 Docker Desktop、Homebrew、Binary、API key、默认 agent、OCI registry、交互生成、运行自有 config。README 没把所有命令展开，而是把细节交给文档目录。Contributing 段用 docker agent run ./golangdeveloper.yaml 展示 dogfooding，Telemetry 段坦白收集匿名使用数据，Community 指向 Docker Slack。",
+          "这份 README 的优点是短、清楚、把 YAML 例子前置；缺点是对 RAG、MCP、TUI、MCP Mode、headless/CI/CD 等能力只列名不解释，用户必须跳文档。它假设读者懂 Docker CLI 和基本 agent 概念。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Docker 官方维护，Go 实现，Apache-2.0，企业级采用障碍低",
+          "YAML 声明式定义 agent，配置可版本化、可审阅、可复用",
+          "Docker CLI 插件体验自然，Docker Desktop 用户零安装成本",
+          "支持 MCP、多 provider、多 agent、RAG 与内置推理工具，能力面完整",
+          "OCI registry 分发 agent，是比脚本目录更规范的共享方式",
+          "项目自己用 docker-agent 开发，dogfooding 信号强"
+        ],
+        "watch": [
+          "功能仍快速演进，84 issues 与近期高频提交意味着行为可能变化",
+          "README 对很多能力只列名，RAG/MCP/TUI/headless 细节要读文档",
+          "需要模型 API key 或 Docker Model Runner，成本与本地硬件仍需评估",
+          "telemetry 默认开启，虽是匿名数据，企业环境要确认策略",
+          "OCI registry 分发很强，但也要求团队已有制品仓库与权限治理",
+          "多 agent 自动委派并不等于稳定可控，复杂任务仍需设计边界与验证"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/docker/docker-agent"],
+          ["README", "https://github.com/docker/docker-agent/blob/main/README.md"],
+          ["项目文档站", "https://docker.github.io/docker-agent/"],
+          ["agent-schema.json", "https://github.com/docker/docker-agent/blob/main/agent-schema.json"],
+          ["示例目录", "https://github.com/docker/docker-agent/tree/main/examples"],
+          ["贡献指南", "https://github.com/docker/docker-agent/blob/main/docs/contributing.md"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "AgriciDaniel/claude-seo": {
+    "asOf": "2026-12-11",
+    "verdict": "把一整套 SEO 咨询公司的活儿，塞进 Claude Code 的一个插件里。29 个子技能 + 20 个专职 agent，跑一次审计最多 18 个 agent 并行铺开——技术、内容、Schema、速度、AI 搜索各管一摊。作者自己就是做 AI 营销培训的（homepage 挂着他付费社群 skool.com/ai-marketing-hub-pro），这插件既是产品也是社群的引流钩子。最妙的证据是：他拿自己站点 claude-seo.md 当小白鼠，12 周跑出 1.08 万次 Search Console 点击、移动端 PageSpeed 99 分。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给 Claude Code 装的一整套 SEO 审计团队。你丢一个网址进去，它不是吐一堆告警，而是让一群 agent 分头查技术 SEO、内容质量、Schema 结构化数据、Core Web Vitals、AI 搜索就绪度，最后交一份按优先级排好的行动计划。每条建议都会告诉你「依据是什么、依赖什么、怎么验证生效」。",
+          "规模是它和同类 skill 拉开差距的地方：29 个子技能、20 个 agent、30 条命令分六组（审计规划 / 技术 SEO / 内容与 E-E-A-T / Schema 与 AI 搜索 / 本地链接电商 / 扩展）。一次完整审计最多 18 个 agent 同时铺开。它还接了 11 个可选扩展去拿实时数据——SERanking、Profound、Bing IndexNow、unLighthouse 这些。",
+          "值得注意的是它对「AI 搜索」的态度：不是赶时髦加个模块，而是专门做了 GEO/AEO（Google AI Overviews、AI Mode、ChatGPT、Perplexity、Gemini 的引用概率）和 agent readiness（Lighthouse Agentic Browsing、WebMCP、llms.txt、Markdown 可抓取性）。这跟作者的 AI 营销背景是一条线——他清楚客户现在最焦虑的就是「怎么被 AI 引用」。",
+          "它有个很人类的小细节：README 里放了一份真实 Schema 审计报告，指出 rankenstein.pro/about 页面的 founder 属性只写了 Daniel Agrici、漏了联合创始人 Benjamin Samar。拿自己合作项目的页面当 demo，还顺手把错误亮出来——这种「敢自曝」在工具 README 里不多见，反而比罗列功能更能让人信。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "AgriciDaniel/claude-seo（MIT）"],
+          ["作者", "Agrici Daniel（Daniel Agrici）"],
+          ["形态", "Claude Code 插件：29 sub-skills + 20 specialist agents + 30 命令"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "35,410 / 4,546"],
+          ["创建 / 最近推送", "2026-02-07 / 2026-12-01"],
+          ["当前版本", "v2.7.1（README 安装示例所引版本）"],
+          ["运行要求", "Claude Code 1.0.33+；自带隔离 Python 环境 + 无头 Chromium"],
+          ["作者主页", "skool.com/ai-marketing-hub-pro（AI 营销付费社群）"],
+          ["自证数据", "claude-seo.md：12 周 10.8K GSC 点击，移动端 PageSpeed 99"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "提交高度集中在作者本人，是典型的「个人作品 + 社群驱动」型项目。dependabot 负责依赖更新，rudycelekli 在这批榜单的多个仓库里反复出现，属于活跃的社区贡献者。",
+        "items": [
+          { "name": "AgriciDaniel", "role": "作者 · 569 次提交（绝对主力）", "note": "即 Daniel Agrici，README 与 schema 案例里的署名，经营 AI 营销付费社群。", "url": "https://github.com/AgriciDaniel" },
+          { "name": "Afloat16", "role": "72 次提交", "note": "主要外部贡献者。", "url": "https://github.com/Afloat16" },
+          { "name": "Nordalux", "role": "20 次提交", "note": "", "url": "https://github.com/Nordalux" },
+          { "name": "rudycelekli", "role": "15 次提交", "note": "这批 AI Skill 榜单里的常客贡献者。", "url": "https://github.com/rudycelekli" },
+          { "name": "dependabot[bot]", "role": "16 次提交（自动化）", "note": "依赖更新机器人，不算人力。", "url": "https://github.com/dependabot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "全站 SEO 审计", "desc": "/seo audit <url> 让 agent 铺开查抓取、索引、sitemap、robots、重定向、Core Web Vitals，出一份排序后的行动清单。" },
+          { "title": "技术 SEO 深挖", "desc": "9 大类技术检查；sitemap 分析与生成、图片优化、hreflang 国际化、programmatic SEO、SEO drift 快照监控。" },
+          { "title": "AI 搜索就绪度", "desc": "/seo geo 评估被 AI Overviews / ChatGPT / Perplexity 引用的概率；/seo agentic 查 llms.txt、WebMCP、Agentic Browsing 适配。" },
+          { "title": "Schema 结构化数据", "desc": "发现、校验、生成 Schema.org 标记，对着 rich results 要求挑错。" },
+          { "title": "本地 / 电商 / 外链", "desc": "Google Business Profile、评论、map pack；产品页；外链画像（Moz / Bing / Common Crawl）。" },
+          { "title": "报告导出", "desc": "Markdown 打底，/seo google report 转成 PDF、交互 HTML 或 Excel。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 的 Install 一段给得非常明确：需要 Claude Code 1.0.33 或更新，三条命令搞定，运行时完全隔离，不碰系统其它部分。",
+        "items": [
+          {
+            "title": "插件安装（推荐）",
+            "desc": "在 Claude Code 里依次执行三条命令：注册 marketplace、装插件、跑 setup 准备隔离的 Python 环境和无头浏览器。",
+            "code": "/plugin marketplace add AgriciDaniel/claude-seo\n/plugin install claude-seo@agricidaniel-claude-seo\n/seo setup"
+          },
+          {
+            "title": "体检运行时",
+            "desc": "/seo doctor 随时检查环境是否就绪，不改系统任何东西。setup 用独立 Python 环境 + 无头浏览器，不会污染你本机。",
+            "code": "/seo doctor"
+          },
+          {
+            "title": "跑第一次审计",
+            "desc": "全站审计、单页深挖、AI 搜索就绪度、Schema 检查各有命令。README 给的四条是最常用的入口。",
+            "code": "/seo audit https://example.com\n/seo page https://example.com/pricing\n/seo geo https://example.com\n/seo schema https://example.com"
+          },
+          {
+            "title": "手动安装（macOS / Linux）",
+            "desc": "README 特意提醒：clone 只是为了让你先读 install.sh；脚本实际下载的是里面 pin 死的 release tag，不是从 clone 装。可用 CLAUDESEOTAG 指定其它 tag 或分支。",
+            "code": "git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git\nbash claude-seo/install.sh"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "又是一个「内容资产」型仓库——值钱的是 skills/、agents/、extensions/ 里的提示词与工作流，不是算法代码。目录按职能切得很细，还带完整的安装/卸载双平台脚本。",
+        "tree": [
+          "claude-seo/",
+          "├── skills/          29 个子技能定义（核心资产）",
+          "├── agents/          20 个专职 SEO agent",
+          "├── extensions/      11 个可选实时数据扩展（SERanking/Profound/Bing…）",
+          "├── commands/        命令定义",
+          "├── hooks/           Claude Code 钩子",
+          "├── schema/          Schema.org 校验与生成逻辑",
+          "├── data/            数据字典与规则",
+          "├── scripts/         辅助脚本",
+          "├── docs/            文档（含方法论与架构说明）",
+          "├── tests/           测试",
+          "├── install.sh / install.ps1    一键安装（Unix / Windows）",
+          "├── uninstall.sh / uninstall.ps1 一键卸载",
+          "├── pyproject.toml / requirements.txt / uv.lock  Python 依赖",
+          "└── .claude-plugin/  Claude Code 插件清单"
+        ],
+        "modules": [
+          ["skills/", "29 个子技能是产品本体，覆盖技术 SEO、E-E-A-T、Schema、GEO、本地、电商、国际化、Google API、报告导出。"],
+          ["agents/", "20 个 specialist agents，一次审计最多 18 个并行，各自负责一个维度。"],
+          ["extensions/", "可选扩展，接实时 SEO 数据；不用也能跑基础审计，用了才有 SERanking / Bing 这类实时信号。"],
+          ["install.sh / .ps1", "双平台安装卸载脚本齐全，且刻意让 clone 与安装解耦——先读脚本再执行，安全上做了设计。"]
+        ],
+        "stack": ["Python", "MIT", "Claude Code Skills", "Chromium 无头浏览器", "Google GSC/PageSpeed/CrUX/GA4 API"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开场就把商业价值拍在桌上：free、open-source、Rank higher in Google and get cited by AI search。一句话点明它同时管传统 SEO 和 AI 搜索引用——这是它区别于普通 SEO 工具的核心卖点。",
+          "它很会用「社会证明」：先放两段视频（4 分钟导览 + 47 分钟 masterclass，两个真实站点），再放自证数据（12 周 1.08 万点击、PageSpeed 99），最后放一份真实 Schema 审计报告。视频 → 数字 → 案例，三层递进，把「这东西真能用」钉死。",
+          "命令部分用 <details> 折叠成六组，30 条命令一条不漏但默认收起，不吓人。FAQ 和 Pricing 也折叠——注意它有付费层级（README 有 Pricing 章节但正文未在素材里展开），免费开源是引流，进阶功能可能是商业化出口。",
+          "安装段的信息密度和诚实度都高：版本门槛、三条命令、setup 做了什么、doctor 怎么查、手动安装为什么先 clone 再读脚本、Windows 走 PowerShell——把新手会卡的地方一个个按住。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "29 技能 + 20 agent + 30 命令，覆盖面在 SEO 类 skill 里属于天花板级",
+          "AI 搜索就绪度（GEO/AEO、llms.txt、WebMCP）做得早且成体系，踩中当下焦虑",
+          "作者拿自己站点做长期自证，12 周数据可查，不是空口吹",
+          "安装/卸载/体检脚本齐全，运行时隔离，工程细节到位",
+          "报告能导出 PDF/HTML/Excel，直接能交客户"
+        ],
+        "watch": [
+          "有 Pricing 章节，免费开源很可能是引流，进阶功能要看清付费边界",
+          "提交极度集中在作者一人（569 次），bus factor 偏高",
+          "审计质量依赖 Google API 配额和实时数据扩展，不配扩展时深度打折",
+          "本质是 Claude Code 插件，换个 agent harness 得自己验证",
+          "SEO 建议再自动也要人判断——别把 agent 的优先级排序当圣旨"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/AgriciDaniel/claude-seo"],
+          ["自证案例站", "https://claude-seo.md"],
+          ["作者 AI 营销社群", "https://skool.com/ai-marketing-hub-pro"],
+          ["README", "https://github.com/AgriciDaniel/claude-seo#readme"],
+          ["安装脚本（审阅用）", "https://raw.githubusercontent.com/AgriciDaniel/claude-seo/v2.7.1/install.sh"],
+          ["贡献者", "https://github.com/AgriciDaniel/claude-seo/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "Infisical/infisical": {
+    "asOf": "2026-12-11",
+    "verdict": "开源的安全基础设施平台——把 secrets 管理、证书管理、KMS、特权访问（PAM）和 AI agent 凭证访问全做进一个平台。最与时俱进的是 Agent Vault：agent 通过代理调用 API，真实凭证在网络边界才被附上，被 prompt injection 的 agent 根本无密可泄。3.3 万星，926 个 open issue 说明体量和活跃度都很大。核心是 MIT 风格开源（ee 目录另有企业版授权）。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：团队用来保护 secrets、证书、特权访问和 AI agent 访问的开源安全平台。它的使命写得很明确——让安全工具对所有人可用，而不只是安全团队，这意味着要从头重设开发者体验。",
+          "能力分成六大块。Secrets Management：集中管理跨环境的 secrets 和配置，带版本、轮换、防泄漏；Secret Scanning：扫已提交的密钥、阻止新提交；Certificate Management：从内部或外部 CA 签发、追踪、续期 X.509 证书；KMS：把加密密钥放在平台里，应用通过 API 用，永不持有密钥；PAM：把用户身份和基础设施凭证解耦，SSO 登录 + just-in-time 访问数据库/SSH/K8s/AD；Agent Vault：给 AI agent 访问 API 的能力而不交出真实凭证。",
+          "AI 这块的设计很值得说：Agent Vault 让 agent 通过一个代理发请求，真实凭证在网络边界才被附上——所以一个被 prompt injection 的 agent 没有秘密可泄露。支持 Claude Code、Codex、OpenCode 及自建 agent。配合 Access Bundles（分组 agent 能调的服务）、Sessions（限时授权）、Session Logs（加密记录每个请求存到你自己的 S3）。这是把「agent 安全」当成一等公民来做的平台。",
+          "它是「开源核心 + 企业版」模式：仓库主体是 MIT 风格授权，ee/ 目录是企业版高级功能，需要 Infisical license；另有托管云和自托管企业版。这个模式在安全/DevSecOps 领域很常见——核心开源引流，企业功能变现。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Infisical/infisical（NOASSERTION：主体 MIT 风格 + ee/ 企业版授权）"],
+          ["组织", "Infisical"],
+          ["形态", "安全基础设施平台（secrets/证书/KMS/PAM/agent 安全）"],
+          ["主语言 / 协议", "TypeScript / 主体 MIT 风格，ee/ 商业授权"],
+          ["Stars / Forks", "33,692 / 2,930"],
+          ["创建 / 最近推送", "2022-08-05 / 2026-12-11"],
+          ["Open Issues", "925（体量大、活跃度高）"],
+          ["SDK 语言", "Node/Python/Go/Ruby/Java/.NET/PHP/Rust/C++"],
+          ["认证方式", "SSO/LDAP/SCIM + K8s/GCP/Azure/AWS/OIDC/Universal Auth"],
+          ["官网", "infisical.com"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "贡献者阵容非常均衡——前十名都在 1,100~3,700 次提交区间，没有一人独大。这是真正的团队协作型项目，工程组织成熟。",
+        "items": [
+          { "name": "varonix0", "role": "3,708 次提交（最多）", "note": "核心贡献者之一。", "url": "https://github.com/varonix0" },
+          { "name": "maidul98", "role": "3,298 次提交", "note": "", "url": "https://github.com/maidul98" },
+          { "name": "akhilmhdh", "role": "2,668 次提交", "note": "", "url": "https://github.com/akhilmhdh" },
+          { "name": "scott-ray-wilson", "role": "2,609 次提交", "note": "", "url": "https://github.com/scott-ray-wilson" },
+          { "name": "andrewhuhh", "role": "2,570 次提交", "note": "", "url": "https://github.com/andrewhuhh" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "Secrets 管理", "desc": "集中管理跨环境 secrets，版本、轮换、动态密钥、限时分享链接、K8s Operator、Agent 注入、蜜罐 token。" },
+          { "title": "Secret 扫描", "desc": "扫 140+ 种密钥类型，扫 GitHub/GitLab/Bitbucket 全历史与每次 push，装 pre-commit hook 阻止含密钥的提交。" },
+          { "title": "证书管理", "desc": "内部 CA 层级、接 Let's Encrypt/DigiCert/AD CS，ACME/EST/SCEP 签发，发现、同步、告警、代码签名。" },
+          { "title": "KMS", "desc": "密钥托管在平台，通过 API 加解密/签名/验签/MAC，支持 KMIP、K8s 静态加密、Sigstore Cosign。" },
+          { "title": "PAM 特权访问", "desc": "SSO + just-in-time 访问 PostgreSQL/SSH/K8s/AD，会话录制回放、凭证轮换、访问审批。" },
+          { "title": "Agent Vault", "desc": "agent 经代理调 API、真实凭证边界注入，防 prompt injection 泄密；限时 session + 加密日志。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "本地跑只需 Git + Docker；生产用 docker-compose.prod.yml。开源自托管和功能边界要看清 ee/ 目录。",
+        "items": [
+          {
+            "title": "本地起服务",
+            "desc": "克隆、拷环境变量、用 prod compose 起服务，然后在 localhost:80 建账号。",
+            "code": "git clone https://github.com/Infisical/infisical\ncd infisical\ncp .env.example .env\ndocker compose -f docker-compose.prod.yml up"
+          },
+          {
+            "title": "扫密钥泄漏",
+            "desc": "用 CLI 扫文件/目录/git 仓库里的 140+ 种密钥；装 pre-commit hook 阻止含密钥提交。",
+            "code": "infisical scan install --pre-commit-hook"
+          },
+          {
+            "title": "接 Agent Vault",
+            "desc": "把 Claude Code/Codex 等 agent 指向代理，配置 Access Bundle 和限时 session，agent 无需持有真实凭证。",
+            "code": "# 见 docs Agent Vault / Access Bundles 章节"
+          },
+          {
+            "title": "确认授权边界",
+            "desc": "仓库主体 MIT 风格，ee/ 目录是企业版高级功能需 Infisical license；托管云/自托管企业版另有商业方案。",
+            "code": "# 见 README 'Open-source vs. paid'"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "TypeScript monorepo，前后端 + 大量部署/集成配置。工程化程度很高（多 compose 变体、FIPS 镜像、helm、terraform cloudformation、otel）。",
+        "tree": [
+          "infisical/",
+          "├── backend/             后端服务",
+          "├── frontend/            前端",
+          "├── ee/                  企业版功能（需 license）",
+          "├── sink/ / wasm/",
+          "├── docker/ / standalone-entrypoint.sh   容器化",
+          "├── helm-charts/ / cloudformation/ / docker-swarm/   部署",
+          "├── otel-collector-config.yaml / prometheus.dev.yml   可观测性",
+          "├── e2e/ / tests/ / cypress.config.js",
+          "├── Dockerfile.fips.standalone-infisical   FIPS 合规镜像",
+          "└── docs/ / DESIGN.md / SECURITY.md"
+        ],
+        "modules": [
+          ["backend/ + frontend/", "平台主应用，六大安全能力都在这里。"],
+          ["ee/", "企业版高级功能，商业授权——开源与付费的边界。"],
+          ["sink/", "日志/审计数据接收（配合 Agent session logs 等）。"],
+          ["helm-charts/ + cloudformation/", "生产部署与云资源编排。"]
+        ],
+        "stack": ["TypeScript", "React", "PostgreSQL", "Docker", "K8s/Helm", "OpenTelemetry"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是一份结构化的产品能力目录：Introduction 后按 Features 分成六大块，每块下面用项目符号列具体能力，信息密度很高但分类清楚。这种写法适合「平台型」产品——让读者快速确认「我要的能力它有没有」。",
+          "Agent Vault 那段的措辞很精准：「a prompt-injected agent has no secret to leak」——一句话讲清了核心价值。它能立刻让人理解为什么 agent 安全需要专门的基础设施，而不是沿用旧的 secrets 管理思路。",
+          "「Open-source vs. paid」一段把授权边界讲得很清楚：主体 MIT 风格，ee/ 目录是企业功能需 license。对一个安全平台，把商业边界摆在 README 里是必要的诚实——用户需要知道哪些能自由用、哪些要付费。",
+          "Getting started 极简（Git + Docker 两条命令），然后立刻给「扫密钥泄漏」的实用命令（infisical scan install --pre-commit-hook）。先让你跑起来、再给你一个马上能用的功能——这种 onboarding 顺序很懂开发者。",
+          "Security 段落明确说别在公开 issue/论坛报漏洞——安全平台的基本自律。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "六大安全能力一体化，覆盖 secrets/证书/KMS/PAM/agent 安全，平台化程度高",
+          "Agent Vault 的边界注入设计直击 agent 时代泄密痛点，思路先进",
+          "贡献者分布均衡、工程配置齐全，项目组织成熟",
+          "开源核心 + 企业版边界清晰，自托管友好，SDK 覆盖 9 种语言",
+          "926 open issue 反映活跃度，功能迭代快"
+        ],
+        "watch": [
+          "授权是 NOASSERTION：主体 MIT 风格但 ee/ 商业授权，用前要看清边界",
+          "平台功能面极大，完整部署和运维门槛不低",
+          "926 open issue 也意味着问题面广，要有自己排查的准备",
+          "安全平台本身是高危目标，自托管的安全加固责任在自己",
+          "证书/PAM/KMS 等企业能力多在 ee/，开源版可能不够用"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Infisical/infisical"],
+          ["官网", "https://infisical.com"],
+          ["README", "https://github.com/Infisical/infisical#readme"],
+          ["文档", "https://infisical.com/docs"],
+          ["安全说明", "https://github.com/Infisical/infisical/blob/main/SECURITY.md"],
+          ["贡献者", "https://github.com/Infisical/infisical/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

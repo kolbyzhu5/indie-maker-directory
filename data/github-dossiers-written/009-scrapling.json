@@ -1,0 +1,151 @@
+{
+  "D4Vinci/Scrapling": {
+    "asOf": "2026-12-11",
+    "verdict": "一个把「单条请求到全站爬取」全包了的 Python 爬虫框架，10.9 万星。它不只发请求——TLS 指纹模拟、Cloudflare Turnstile 绕过、JS 渲染、自适应元素追踪、并发爬虫、代理轮换、暂停续爬，再加 MCP server 和 Agent Skill 让 AI 也能爬。作者 D4Vinci 一人 1,769 次提交，文档做了 10 个语种（含中文），92% 测试覆盖率。这是那种「一个人把一件事做到极致」的项目。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：现代化的 Python 网页抓取框架，把快速 HTTP 请求、隐身浏览器、强解析和并发爬虫塞进一个库。静态页面直接请求、动态页面渲染 JS、与网站交互、甚至抓取背后 API 的数据——从提几个字段到把整站转成干净的 Markdown，一套搞定。",
+          "它的护城河是「反检测 + 自适应」两件事。Fetcher 能模拟浏览器 TLS 指纹、headers、支持 HTTP/3；StealthyFetcher 用 Playwright 的 Chromium 或 Google Chrome 做 JS 渲染和指纹欺骗，能过各种 Cloudflare Turnstile/Interstitial。解析器这边有「智能元素追踪」——网站改版后用相似度算法重新定位元素；还有相似元素匹配、CSS/XPath/文本/正则多方式选择。",
+          "爬虫部分是完整的 Scrapy-like 框架：定义 start_urls 和 async parse 回调，配置并发、每域限速、代理轮换、自动重试、暂停续爬（Ctrl+C 存盘再续）、流式模式、开发模式（首次缓存响应、后续重放，改解析逻辑不用重新打目标站）。还有一堆现成模板：CrawlSpider、SitemapSpider、XMLFeedSpider、ShopifySpider。",
+          "它对 AI 时代是认真适配的：一个 MCP server 让 Claude/Cursor 等 agent 通过它浏览和抓数据（内置防 Prompt Injection、默认屏蔽内网 IP 降 SSRF 风险），一个 Agent Skill 教 coding agent 按当前 API 写正确代码，还有 RAG-ready 的 Markdown——一行 page.markdown() 或 ContentSpider 把整站变成 LLM 能直接吃的语料，全程不需要 LLM 参与。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "D4Vinci/Scrapling（BSD-3-Clause）"],
+          ["作者", "D4Vinci"],
+          ["形态", "Python 爬虫框架（HTTP + 隐身浏览器 + 解析 + 并发爬虫 + MCP）"],
+          ["主语言 / 协议", "Python / BSD-3-Clause"],
+          ["Stars / Forks", "108,968 / 11,479"],
+          ["创建 / 最近推送", "2024-10-13 / 2026-12-08"],
+          ["测试覆盖", "92% 测试覆盖 + 完整类型标注"],
+          ["文档语种", "10 种（含 zensical.zh.yml 中文）"],
+          ["AI 集成", "MCP server + Agent Skill + RAG-ready Markdown"],
+          ["文档站", "scrapling.readthedocs.io"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "提交量高度集中在作者一人（1,769 次），第二名只有 18 次——这是「单人旗舰项目」的极端案例。好处是方向统一、迭代快，风险是 bus factor 极高。",
+        "items": [
+          { "name": "D4Vinci", "role": "作者 · 1,769 次提交（绝对核心）", "note": "仓库所有者，几乎所有代码和文档出自其手。", "url": "https://github.com/D4Vinci" },
+          { "name": "yetval", "role": "18 次提交", "note": "最多的外部贡献者。", "url": "https://github.com/yetval" },
+          { "name": "AbdullahY36", "role": "10 次提交", "note": "", "url": "https://github.com/AbdullahY36" },
+          { "name": "SulimanAbdulrazzaq", "role": "10 次提交", "note": "", "url": "https://github.com/SulimanAbdulrazzaq" },
+          { "name": "ImgBotApp", "role": "2 次提交（自动化）", "note": "图片压缩机器人。", "url": "https://github.com/ImgBotApp" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "隐身抓取", "desc": "Fetcher 模拟 TLS 指纹/headers/HTTP3；StealthyFetcher 渲染 JS、过 Cloudflare Turnstile/Interstitial、指纹欺骗。" },
+          { "title": "强解析与自适应", "desc": "CSS/XPath/文本/正则搜索、网站改版后智能重新定位元素、相似元素匹配、干净 Markdown 输出。" },
+          { "title": "全功能爬虫", "desc": "Scrapy-like Spider API、并发与限速、代理轮换、自动重试、AutoThrottle、暂停续爬、流式模式、现成模板。" },
+          { "title": "后台 API 捕获", "desc": "recordrequests=True 存下浏览器会话的响应，session.network.search() 检索，不用重发请求。" },
+          { "title": "AI 集成", "desc": "MCP server 让 agent 抓取（防注入、默认屏蔽内网）、Agent Skill 教 agent 写对代码、一行转 RAG-ready Markdown。" },
+          { "title": "终端与交互 shell", "desc": "CLI 命令 + 可选 IPython shell + 多格式导出（JSON/JSONL/CSV/XML）。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 给了从「三行发请求」到「定义 Spider 爬取」的快速示例，上手曲线很平。",
+        "items": [
+          {
+            "title": "发一个请求提字段",
+            "desc": "用 Fetcher.get 拿页面，CSS 选择器提取文本。",
+            "code": "from scrapling.fetchers import Fetcher\npage = Fetcher.get('https://quotes.toscrape.com/')\nquotes = page.css('.quote .text::text').getall()\nprint(quotes)"
+          },
+          {
+            "title": "定义一个 Spider",
+            "desc": "Scrapy 风格：start_urls + async parse 回调，yield 字典，结束导出 JSON。",
+            "code": "from scrapling.spiders import Spider, Response\nclass QuotesSpider(Spider):\n    name = \"quotes\"\n    start_urls = [\"https://quotes.toscrape.com/\"]\n    async def parse(self, response: Response):\n        for quote in response.css('.quote'):\n            yield {\"text\": quote.css('.text::text').get()}\nresult = QuotesSpider().start()\nresult.items.to_json(\"quotes.json\")"
+          },
+          {
+            "title": "转成 Markdown 语料",
+            "desc": "一行把页面变成干净 LLM-ready Markdown，或用 ContentSpider 爬整站成语料。",
+            "code": "page.markdown()  # 干净 Markdown"
+          },
+          {
+            "title": "给 AI agent 用",
+            "desc": "配 MCP server 让 Claude/Cursor 抓取；装 Agent Skill 让 agent 按当前 API 写代码。",
+            "code": "# 见 README 的 MCP Server / Agent Skill 章节"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "结构围绕三层能力组织：fetchers（抓取）、解析、spiders（爬虫），再加 MCP/agent-skill 的 AI 层。国际化和文档配置做得很全（一堆 zensical.*.yml）。",
+        "tree": [
+          "Scrapling/",
+          "├── scrapling/            核心库（fetchers / spiders / parsers）",
+          "├── agent-skill/          Agent Skill 定义（教 agent 用对本版 API）",
+          "├── server.json           MCP server 元数据",
+          "├── docs/                 文档",
+          "├── tests/                测试（92% 覆盖）",
+          "├── benchmarks.py        性能基准",
+          "├── zensical.yml + zensical.*.yml   10 语种文档站配置",
+          "├── AI_POLICY.md          AI 使用政策",
+          "├── ROADMAP.md / CONTRIBUTING.md",
+          "├── pyproject.toml / setup.cfg / requirements",
+          "└── Dockerfile / .github/   容器与 CI"
+        ],
+        "modules": [
+          ["scrapling/fetchers/", "Fetcher / StealthyFetcher / 各类 Session，负责 HTTP、隐身浏览器、TLS 指纹、反检测。"],
+          ["scrapling/spiders/", "Scrapy-like 爬虫框架：并发、限速、暂停续爬、流式、模板。"],
+          ["parsers（在 scrapling 内）", "智能元素追踪、相似匹配、CSS/XPath/文本/正则、Markdown 输出。"],
+          ["agent-skill/ + server.json", "AI 层：Agent Skill 和 MCP server，让 coding agent 和 LLM 正确接入。"]
+        ],
+        "stack": ["Python", "BSD-3-Clause", "Playwright", "HTTP/3", "MCP", "Scrapy-like"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头一句定位（Effortless Web Scraping for the Modern Web）后立刻上代码例子——Fetcher 三行提字段、Spider 定义爬取，让读者 30 秒内看到「这东西怎么用」。然后才铺开「What you can do」「Key Features」。",
+          "功能部分是密集的项目符号清单，按抓取/解析/爬虫/AI 分块，每块都堆满具体能力（AutoThrottle、DNS-over-HTTPS、CDP 远程浏览器、后台 API 捕获……）。信息量大但对目标用户友好——爬虫用户就爱看这种能力清单。",
+          "它很懂得借势背书：放 Platinum Sponsors（Scraper API、DataImpulse）和 The Web Scraping Club（号称爬虫领域第一的 newsletter）的评测链接。既拿到赞助，又用第三方评测给自己增信。",
+          "安全和工程质量的证据放在显眼处：92% 测试覆盖、完整类型标注、10x JSON 序列化、AI POLICY.md、MCP 默认屏蔽内网 IP + 防 Prompt Injection。这些细节说明作者不只是追求功能多，也在认真对待「被大量爬虫用户日常依赖」这件事。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "抓取/解析/爬虫/AI 一条龙，从单请求到全站覆盖，能力密度高",
+          "反检测（TLS 指纹、Cloudflare 绕过）和自适应元素追踪是真实痛点解决方案",
+          "MCP + Agent Skill + RAG Markdown 紧跟 AI 潮流，agent 集成做得早",
+          "92% 测试覆盖 + 10 语种文档 + 工程细节，质量在爬虫库里属上乘",
+          "BSD-3 协议宽松，商业使用友好"
+        ],
+        "watch": [
+          "提交几乎全靠作者一人（1,769 vs 18），bus factor 极高",
+          "反检测能力用于绕过 Cloudflare 等，务必遵守目标站 robots 和当地法律法规",
+          "功能面非常广，全面掌握需要时间，简单需求可能用不着这么重的框架",
+          "隐身/代理/AI 相关的部分能力可能依赖赞助商或外部服务",
+          "爬虫工具本身注意合规：别抓敏感数据、别对目标站造成压力"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/D4Vinci/Scrapling"],
+          ["文档站", "https://scrapling.readthedocs.io/en/latest/"],
+          ["README", "https://github.com/D4Vinci/Scrapling#readme"],
+          ["AI 使用政策", "https://github.com/D4Vinci/Scrapling/blob/main/AI_POLICY.md"],
+          ["路线图", "https://github.com/D4Vinci/Scrapling/blob/main/ROADMAP.md"],
+          ["贡献者", "https://github.com/D4Vinci/Scrapling/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "BitterSecurity/Decepticon": {
+    "asOf": "2026-12-11",
+    "verdict": "一支真正按 kill chain 打的自主红队 agent，不是跑 nmap 出报告的 demo。16 个专家 agent 按攻击阶段分工，每条命令跑在持久 tmux 会话里——遇到 msfconsole、sliver 这种交互工具能自动识别提示符继续下令。作者的目标喊得很远：把自主红队做成针对 AI 时代威胁的「Offensive Vaccine」。韩国团队出品，有 README_KO，代码在 BitterSecurity 组织下。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：专业的自主红队 agent。README 开门见山就把竞品踩了一遍——「AI + hacking 这片全是跑 nmap 然后打印报告的 demo，那不是我们」。它执行的是真实攻击链：侦察、利用、提权、横向移动、C2，像真对手一样随机应变、串技术，而不是像扫描器那样打勾。",
+          "几个设计直击真实渗透的痛点。第一，交互式 shell 真的能用：msfconsole、sliver-client、evil-winrm 这些都是交互工具，Decepticon 把每条命令跑在持久 tmux 会话里、自动检测提示符，工具掉进交互提示时 agent 能接着发后续命令，不用绕过。第二，隔离够硬：所有命令在专用操作网（sandbox-net）的 Kali 沙箱里跑，和管理平面（decepticon-net）分开。第三，16 个专家 agent 按 kill chain 阶段组织，每个目标用全新上下文窗口——不累积噪音。",
+          "它是双网络架构：常驻的管理平面（LiteLLM、PostgreSQL、Skillogy、LangGraph）和常驻沙箱平面全程在线，其它都是动态生成——专家负载（BloodHound CE、Sliver C2、REA/Ghidra）只在 orchestrator 调 opsstart(...) 时起来。Neo4j 双宿主，让管理网的 agent 能持久化沙箱内写出的发现。",
+          "有个值得注意的愿景叫 Offensive Vaccine（进攻性疫苗）：把发现通过 attack → defend → verify 循环转成防御改进。README 用「还在建」的措辞（planned / will turn），说明这是方向不是已交付功能——看它时要分清现在能用的和未来画饼的。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "BitterSecurity/Decepticon（Apache-2.0）"],
+          ["作者", "BitterSecurity（组织，韩国团队；有 README_KO）"],
+          ["形态", "自主红队 agent（Docker 栈 + CLI + 可选 Web 工作台）"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "10,739 / 1,974"],
+          ["创建 / 最近推送", "2025-06-06 / 2026-12-09"],
+          ["专家 agent 数", "16 个，按 kill chain 阶段组织"],
+          ["编排框架", "LangGraph"],
+          ["核心组件", "LiteLLM / PostgreSQL / Neo4j / Skillogy / Kali 沙箱"],
+          ["官网", "decepticon.red"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "提交集中在两名核心开发者手里，claude 作为贡献者也出现在榜单（说明有大量 AI 辅助开发）。这是 BitterSecurity 组织的开源项目，非个人独角戏。",
+        "items": [
+          { "name": "PurpleCHOIms", "role": "第一作者 · 1,230 次提交", "note": "核心开发者。", "url": "https://github.com/PurpleCHOIms" },
+          { "name": "NetVar1337", "role": "1,097 级别 · 409 次提交", "note": "第二核心开发者。", "url": "https://github.com/NetVar1337" },
+          { "name": "claude", "role": "20 次提交（AI 辅助）", "note": "以账号身份出现在贡献者里，反映 AI 辅助开发痕迹。", "url": "https://github.com/claude" },
+          { "name": "ChazyTheBest", "role": "9 次提交", "note": "", "url": "https://github.com/ChazyTheBest" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "真实攻击链执行", "desc": "读 OPPLAN，通过开放的路径追目标——pivot、适配、串技术，不是打勾式扫描。" },
+          { "title": "交互式工具支持", "desc": "msfconsole / sliver-client / evil-winrm 等，在持久 tmux 会话里自动识别提示符并续发命令。" },
+          { "title": "16 专家 agent", "desc": "编排、侦察、利用、后利用、漏洞研究、领域专家（AD / 云 / 智能合约 / 逆向 / 分析）。" },
+          { "title": "分层模型 fallback", "desc": "声明你有哪些凭证，Decepticon 在每一层自动构 primary→fallback 链；订阅 OAuth（Claude Max/Pro、ChatGPT、Gemini Advanced 等）都支持。" },
+          { "title": "多入口调用", "desc": "CLI、Claude Code / Codex 通过 MCP 调用、PyPI SDK（pip install decepticon）做二次开发。" },
+          { "title": "Web 工作台", "desc": "免费自托管 Docker 镜像，把终端、浏览器、Ghidra、BloodHound 汇到一起，浏览器里实时看 agent 操作。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 的 Install 走一键脚本 + onboard 向导，跨平台（macOS Apple Silicon/Intel、Linux amd64/arm64、Windows 原生 PowerShell 或 WSL2）。前提只要 Docker + Compose v2。",
+        "items": [
+          {
+            "title": "一键安装",
+            "desc": "curl 脚本安装当前 OSS 版本，launcher 用 Docker Compose 起服务并打开终端 CLI。Windows 用 PowerShell。",
+            "code": "curl -fsSL https://decepticon.red/install | bash\ndecepticon onboard   # 交互式向导：provider / API key / 模型 profile\ndecepticon           # 起核心栈，进入终端 CLI"
+          },
+          {
+            "title": "Windows（PowerShell）",
+            "desc": "原生 PowerShell 或 WSL2（Ubuntu/Kali）都支持。",
+            "code": "irm https://decepticon.red/install.ps1 | iex\ndecepticon onboard\ndecepticon"
+          },
+          {
+            "title": "在 Claude Code / Codex 里调",
+            "desc": "注册 MCP server，再装 operator guide skill。",
+            "code": "claude mcp add --scope user decepticon -- decepticon mcp serve\ncodex mcp add decepticon -- decepticon mcp serve\ndecepticon skill install"
+          },
+          {
+            "title": "当 SDK 用",
+            "desc": "从 PyPI 装核心 SDK 或带 Neo4j 知识图谱工具的版本；它是 client SDK，LLM 调用和沙箱执行仍走 runtime 服务。",
+            "code": "pip install decepticon\npip install \"decepticon[neo4j]\""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "工程很大，配置/运维工具链异常齐全（一堆 linter 配置、.pre-commit、telemetry gateway），看得出是个认真做工程质量的项目。运行时和 SDK 分离，专家负载按需动态起。",
+        "tree": [
+          "Decepticon/",
+          "├── agents/ / packages/      agent 工厂与核心包",
+          "├── runtime/                 runtime 服务（LLM proxy / sandbox 路由）",
+          "├── clients/                 CLI 与各端客户端",
+          "├── skills/                  operator guide 与技能定义",
+          "├── model-catalog/           模型与 provider 目录",
+          "├── containers/              Kali 沙箱等容器定义",
+          "├── telemetry-gateway/       遥测网关",
+          "├── benchmark/               与竞品对比的基准",
+          "├── config/ / langgraph.json 编排配置",
+          "├── docker-compose.yml / .dev / .havoc / .watch  多场景编排",
+          "├── pyproject.toml / uv.lock  Python 依赖",
+          "└── README_KO.md             韩语文档"
+        ],
+        "modules": [
+          ["agents/ + packages/", "agent 工厂、middleware、tools、skills；SDK 把工厂暴露出来供二次开发。"],
+          ["runtime/", "client SDK 把 LLM 调用和沙箱执行路由到这里（DECEPTICON_LLM_PROXY_URL / SANDBOX_URL）。"],
+          ["containers/", "Kali 沙箱与专项负载定义，配合双网络设计做隔离。"],
+          ["benchmark/", "与 Strix、PentestGPT、MAPTA、Cyber-AutoAgent、XBOW 等做对比的基准材料。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "LangGraph", "Neo4j", "PostgreSQL", "Docker", "tmux", "Kali Linux"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 的信息架构很聪明：最上面先放「Coming soon: 自托管 Web 工作台」和 WEB DEMO 视频——先把最吸引眼球的东西摆出来，再讲安装、CLI、调用方式，最后才回到「What is Decepticon?」讲理念。先用产品钩住你，再讲价值。",
+          "「What is Decepticon?」和「Why Decepticon?」两段是全文的魂：前者用「不是 demo」划清界限，后者用四条硬指标（真 kill chain、交互 shell、硬隔离、进攻服务防御）立住专业性。每条都对应一个竞品做不到的具体痛点。",
+          "它对「当前状态」的诚实值得称道：明说新的 CLI 快捷键描述的是 main 分支、含未发布改动，源码 merge 不会更新已装镜像；Web 工作台是「coming soon」；Offensive Vaccine 是「planned」。把做过和没做ones分开写，比含糊其辞可信得多。",
+          "Disclaimer 那段毫不含糊：没有系统所有者明确书面授权，别在任何系统/网络上用；未授权访问违法；后果自负。攻击工具的 README 把这句放在显眼位置，是基本的行业自律。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "真 kill chain + 交互式 shell 支持，比扫描器式工具更接近真实红队",
+          "双网络 + Kali 沙箱隔离，安全边界设计到位",
+          "16 专家 agent 分阶段、每目标全新上下文，避免噪音累积",
+          "模型 fallback 体系完整，订阅 OAuth 和本地模型都覆盖",
+          "CLI / MCP / PyPI SDK 多入口，能用也能二次开发"
+        ],
+        "watch": [
+          "必须明确书面授权才能用——这是红线，不是建议",
+          "组件多（LiteLLM/Neo4j/Skillogy/LangGraph…），Docker 栈不轻",
+          "Web 工作台和 Offensive Vaccine 还是 coming soon / planned，别当已交付",
+          "提交高度集中在两名开发者，bus factor 偏高",
+          "claude 以账号身份参与提交，AI 生成代码的可靠性要自己审"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/BitterSecurity/Decepticon"],
+          ["官网", "https://decepticon.red"],
+          ["README", "https://github.com/BitterSecurity/Decepticon#readme"],
+          ["架构说明", "https://github.com/BitterSecurity/Decepticon/tree/main/docs"],
+          ["Benchmark", "https://github.com/BitterSecurity/Decepticon/tree/main/benchmark"],
+          ["贡献者", "https://github.com/BitterSecurity/Decepticon/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

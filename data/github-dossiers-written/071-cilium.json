@@ -1,0 +1,159 @@
+{
+  "cilium/cilium": {
+    "asOf": "2026-12-11",
+    "verdict": "CNCF 毕业项目、云原生网络/安全/可观测性基石——基于 eBPF 的数据平面，为 Kubernetes 提供扁平三层网络、基于身份的安全策略（L3-L7）、分布式负载均衡（可完全替代 kube-proxy）、服务网格和多集群 ClusterMesh。2.6 万星，Apache-2.0，Go，2015 年创建的老牌基础设施项目。核心创新是用 eBPF 把网络/安全/可见性逻辑动态注入内核各挂载点（网络 IO、socket、tracepoint），用高效哈希表实现几乎无限的扩展能力。Cilium 社区维护最近三个 minor 稳定版本，镜像支持 AMD64/AArch64，1.13 起所有镜像带 SPDX 格式 SBOM。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个基于 eBPF 数据平面的网络、可观测性和安全解决方案，为 Kubernetes 提供扁平三层网络，支持原生路由或 overlay 跨集群，能感知 L7 协议并用与网络寻址解耦的基于身份的安全模型在 L3-L7 执行网络策略。2.6 万星，Apache-2.0，Go，CNCF 毕业项目，2015 年至今。",
+          "它实现分布式负载均衡（pod 之间、到外部服务），能完全替代 kube-proxy——用 eBPF 高效哈希表做到近乎无限的规模；还支持集成的 ingress/egress 网关、带宽管理、服务网格，以及深度的网络与安全可见性。",
+          "根基是 eBPF 这项 Linux 内核技术：支持在网络 IO、应用 socket、tracepoint 等多个集成点动态注入 eBPF 字节码，实现安全、网络和可见性逻辑，高效且灵活。",
+          "CNI（容器网络接口）能力是它最常用的部分：Overlay 模式用 VXLAN/Geneve 封装，只要求主机间 IP 连通，几乎能在任何网络基础设施上跑；Native routing 模式用 Linux 主机路由表，要求网络能路由容器 IP，可与云路由器、路由守护进程和 IPv6 原生基础设施集成；还有灵活的路由选项（L2 邻居发现、BGP 跨三层边界）。负载均衡分东西向（在 socket 层 connect() 改写服务连接，避免每包 NAT 开销，完全替代 kube-proxy）和南北向（XDP 高吞吐、L4 负载均衡、DSR 直接服务器返回、Maglev 一致性哈希）。",
+          "安全模型是它的核心差异：传统容器防火墙按源 IP 过滤，容器一启动就要改所有服务器的防火墙，难以扩展；Cilium 给共享相同安全策略的容器组分配安全身份，身份关联到容器发出的每个网络包，在接收节点验证身份——摆脱脆弱的 IP 依赖。策略覆盖 L3/L4（标签/协议/端口）、DNS（FQDN/通配符，适合出网管控）、L7（HTTP 方法/URL 路径/gRPC、请求头正则）、CIDR 进出。",
+          "ClusterMesh 让多 Kubernetes 集群安全无缝互通：全局服务发现（跨集群像本地一样发现服务，自动故障转移到其它集群后端，共享日志/认证/数据库）、统一身份模型（跨集群按身份而非 IP 执行策略）。Service Mesh 侧提供 IPsec/WireGuard/ztunnel 透明加密、L7 策略、与 Kubernetes Gateway API 深度集成（作为合规数据面，用 CRD 声明式管理 ingress、流量切分和路由）。还有 Hubble 提供深度可观测性。",
+          "运维严谨：维护最近三个 minor 稳定版本，更早的 EOL；镜像支持 AMD64/AArch64；1.13 起所有镜像带 SPDX 格式 SBOM；还有从 main 分支构建的 snapshot/RC/CI 镜像供测试（明确不用于生产）。贡献者都是资深内核/网络工程师——aanm（4094）、tgraf（2754）、joestringer（2510）等。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "cilium/cilium（Apache-2.0）"],
+          ["形态", "eBPF 网络/安全/可观测性平台（CNCF 毕业项目）"],
+          ["主语言 / 协议", "Go（数据平面 C/eBPF）/ Apache-2.0"],
+          ["Stars / Forks", "25,991 / 4,283"],
+          ["开放 issues", "1,054"],
+          ["创建 / 最近推送", "2015-12-16 / 2026-12-11"],
+          ["组织 / 主页", "cilium / cilium.io"],
+          ["数据平面", "eBPF（网络 IO/socket/tracepoint 注入 + 高效哈希表）"],
+          ["网络模式", "Overlay（VXLAN/Geneve）· Native routing · BGP/L2 路由学习"],
+          ["负载均衡", "东西向 socket 改写替代 kube-proxy；南北向 XDP/DSR/Maglev"],
+          ["安全", "基于身份的 L3-L7 策略 · DNS/CIDR · IPsec/WireGuard/ztunnel 加密"],
+          ["多集群", "ClusterMesh 全局服务发现 + 统一身份"],
+          ["供应链", "1.13+ 镜像带 SPDX SBOM；AMD64/AArch64；最近 3 个 minor 维护"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Cilium 社区/Isovalent（现属 Cisco）维护的成熟项目，贡献者多为内核与网络领域资深工程师，提交量分布均衡，是典型的健康开源治理结构。tgraf（Thomas Graf）是 Cilium 创始人之一。",
+        "items": [
+          { "name": "aanm", "role": "4094 次提交", "note": "核心维护者。", "url": "https://github.com/aanm" },
+          { "name": "tgraf", "role": "2754 次提交", "note": "Thomas Graf，Cilium 创始人之一。", "url": "https://github.com/tgraf" },
+          { "name": "joestringer", "role": "2510 次提交", "note": "核心维护者。", "url": "https://github.com/joestringer" },
+          { "name": "tklauser", "role": "1968 次提交", "note": "", "url": "https://github.com/tklauser" },
+          { "name": "jrajahalme", "role": "1675 次提交", "note": "", "url": "https://github.com/jrajahalme" },
+          { "name": "pchaigno", "role": "1559 次提交", "note": "", "url": "https://github.com/pchaigno" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "K8s CNI", "desc": "Overlay 或原生路由给集群提供快速可扩展网络，几乎兼容任何基础设施。" },
+          { "title": "替代 kube-proxy", "desc": "eBPF socket 层改写服务连接，避免每包 NAT，近乎无限规模。" },
+          { "title": "基于身份的安全", "desc": "L3-L7 策略按身份而非 IP，DNS/HTTP/gRPC/CIDR 精细控制，摆脱 IP 脆弱性。" },
+          { "title": "多集群 ClusterMesh", "desc": "跨集群全局服务发现、自动故障转移、统一身份策略。" },
+          { "title": "服务网格", "desc": "透明加密（IPsec/WireGuard/ztunnel）+ Gateway API 合规数据面，无传统 sidecar 复杂度。" },
+          { "title": "可观测性", "desc": "Hubble 提供深度网络与安全可见性、监控和故障排查。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "典型路径是在 K8s 集群里部署 Cilium 作为 CNI，再按需启用负载均衡/网络策略/ClusterMesh/服务网格。具体命令以官网安装文档为准。",
+        "items": [
+          {
+            "title": "安装为 CNI", "desc": "按官网 installation 文档用 Helm/cilium-cli 部署到集群，选 overlay 或 native routing。",
+            "code": "# 详见 cilium.io/docs 的 Installation\n# helm install cilium cilium/cilium ... 或 cilium install"
+          },
+          {
+            "title": "配网络模式", "desc": "Overlay（VXLAN/Geneve，低要求）或 Native routing（接云路由/BGP/IPv6）。",
+            "code": "# overlay：要求主机间 IP 连通\n# native routing：网络能路由容器 IP，可配 BGP"
+          },
+          {
+            "title": "写网络策略", "desc": "用 CiliumNetworkPolicy 按标签/身份写 L3-L7 规则，含 DNS 与 HTTP。",
+            "code": "# 例：只允许 GET /public/..，要求 X-Token 头匹配正则\n# 详见 docs 的 Network Policy 章节"
+          },
+          {
+            "title": "替代 kube-proxy", "desc": "启用 socket LB 完全替换 kube-proxy；南北向可用 XDP/DSR/Maglev。",
+            "code": "# kube-proxy replacement（文档有专门 use-case 页）"
+          },
+          {
+            "title": "多集群/服务网格", "desc": "配 ClusterMesh 连通多集群；启用加密与 Gateway API 数据面。",
+            "code": "# Cluster Mesh + Service Mesh / Gateway API（见 use-cases）"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "大型成熟工程：Go 控制面 + eBPF C 数据面 + CLI/Operator/Hubble 等组件，文档与测试体系完备。",
+        "tree": [
+          "cilium/",
+          "├── bpf/                eBPF C 数据面程序",
+          "├── daemon/             Cilium agent（控制面核心）",
+          "├── operator/           Kubernetes Operator",
+          "├── pkg/                共享 Go 库（策略、负载均衡、身份等）",
+          "├── api/ / cilium-cli/ / cilium-dbg/ / cilium-health/  API 与 CLI 工具",
+          "├── hubble/ / hubble-relay/ / clustermesh-apiserver/  可观测性与多集群",
+          "├── install/ / plugins/ / standalone-dns-proxy/  部署与插件",
+          "├── test/ / Documentation/  测试与文档",
+          "├── Makefile* / VERSION / stable.txt  构建与版本",
+          "├── CONTRIBUTING.md / MAINTAINERS.md / USERS.md / SECURITY.md / SECURITY-INSIGHTS.yml",
+          "└── LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["bpf/", "eBPF 数据面：在网络 IO/socket/tracepoint 注入的程序，性能核心。"],
+          ["daemon/ + operator/", "控制面：策略计算、身份分配、K8s 资源协调。"],
+          ["pkg/", "共享库：身份模型、负载均衡、策略执行、路由等。"],
+          ["hubble/", "可观测性：流日志、监控与故障排查。"],
+          ["Documentation/", "完整文档站，含 use-cases、升级指南、SBOM 说明。"]
+        ],
+        "stack": ["Go", "eBPF/C", "Kubernetes CNI", "Apache-2.0", "XDP", "Hubble", "CNCF Graduated"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 以 RST 格式写成，开篇用几段把定位讲全：eBPF 数据平面的网络/可观测/安全方案、扁平三层网络、L7 感知、基于身份的策略、完全替代 kube-proxy 的分布式负载均衡、服务网格与深度可见性，然后专门解释 eBPF 为什么是根基（动态注入内核挂载点、高效灵活）。",
+          "接着是版本维护策略的表格：维护最近三个 minor 稳定版本（更早 EOL）、列活跃分支/最新 patch/镜像 tag/发布说明；镜像支持 AMD64/AArch64；1.13 起镜像带 SPDX SBOM；还有从 main 构建的 snapshot/RC/CI 镜像（明确标注不用于生产）。这段体现成熟项目的运维纪律。",
+          "Functionality Overview 是技术主体：CNI（overlay/native/BGP 各模式及取舍）、分布式负载均衡（东西向 socket 改写、南北向 XDP/DSR/Maglev）、ClusterMesh（全局服务发现/统一身份）、Cilium Network Policy（身份模型、L3/L4、DNS、L7、CIDR）、Service Mesh（透明加密、Gateway API 集成）、Observability（Hubble）。",
+          "整体 README 是「定位 + eBPF 原理 + 版本/供应链 + 功能全景」的严谨工程文档，不含营销辞藻，面向运维与架构师。想深入要在 cilium.io/docs 继续读 use-case 与升级指南。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "CNCF 毕业、十年打磨的云原生网络基石，生产级可靠性高",
+          "eBPF 数据平面性能强，完全替代 kube-proxy，近乎无限扩展",
+          "基于身份的 L3-L7 安全模型摆脱 IP 脆弱性，策略表达力强",
+          "ClusterMesh + 服务网格 + Hubble，功能体系完整",
+          "治理健康（多资深维护者）、供应链严谨（SBOM/多架构/版本策略）"
+        ],
+        "watch": [
+          "eBPF 依赖较新 Linux 内核，老内核/受限环境可能不支持全部特性",
+          "概念与配置复杂（模式/身份/策略/多集群），学习曲线陡",
+          "issues 1054 数量不小，问题定位需要网络/内核功底",
+          "从其它 CNI 迁移需仔细规划（官方有专门 Upgrade Guide）",
+          "功能面极广，全量启用运维成本高，需按场景取用"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/cilium/cilium"],
+          ["官网", "https://cilium.io"],
+          ["README", "https://github.com/cilium/cilium/blob/main/README.rst"],
+          ["文档", "https://docs.cilium.io"],
+          ["升级指南", "https://docs.cilium.io/en/stable/operations/upgrade/"],
+          ["贡献者", "https://github.com/cilium/cilium/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

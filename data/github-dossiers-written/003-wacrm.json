@@ -1,0 +1,149 @@
+{
+  "ArnasDon/wacrm": {
+    "asOf": "2026-12-11",
+    "verdict": "一个「拿走就改」的 WhatsApp CRM 模板，不是让你 star、是让你 fork。数据很诚实：fork 7,856 反超 star 4,334——人们不是收藏它，是克隆一份自己部署、自己贴牌。作者的定位说得极白：This is a template, not a product；技术栈刻意选得无聊（Next.js + Supabase + Tailwind），就为让学习曲线短、一个下午能立起来。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个自托管的 WhatsApp CRM 模板。你 fork 一份、贴上自己的品牌、部署到自己的域名和 Supabase 项目上，就有一套完整的客服/销售系统——共享收件箱、联系人、销售管线、群发、无代码自动化。代码、数据、域名全归你，没有 SaaS 锁死、没有按席位收费。",
+          "它跑在官方 WhatsApp Business API（Meta Cloud API）上，所以是「合规的正路」而不是走灰色协议。共享收件箱支持多个 agent 共用一个号码、按会话分配、状态和备注；销售管线做成 Kanban，deal 直接挂在会话上；群发用 Meta 审核过的模板，带送达/已读追踪和逐人变量替换。",
+          "AI 这块的设计很克制：自带 OpenAI 或 Anthropic 的 key（加密存储），按你看，没有按席位收 AI 费，数据留在你自己的库里。收件箱一键 AI 起草回复，另有可选自动回复机器人（每会话有上限、能干净地转人工），还能挂知识库做混合检索（Postgres 全文，配了 embeddings key 就用 pgvector 语义检索）。",
+          "作者把「为什么 fork」讲得很透：完全掌控、完全可定制、零运维起步（Hostinger 几点击就能部署，不用 Docker/K8s/运维团队）、真实的安全原语（AES-256-GCM token 加密、每表 RLS、HMAC 校验 webhook、CSP、限流）。这不是框架、不是 SDK，是一套能跑起来再改造成你的 CRM。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ArnasDon/wacrm（MIT）"],
+          ["作者", "ArnasDon"],
+          ["形态", "自托管 WhatsApp CRM 模板（fork → 定制 → 部署）"],
+          ["主语言 / 协议", "TypeScript / MIT"],
+          ["Stars / Forks", "4,334 / 7,856（fork 反超 star）"],
+          ["创建 / 最近推送", "2026-04-16 / 2026-12-10"],
+          ["技术栈", "Next.js 16 App Router + React 19 + Supabase + Tailwind v4"],
+          ["WhatsApp 接入", "Meta Cloud API（官方 WhatsApp Business API）"],
+          ["界面语言", "英语、韩语、巴西葡萄牙语、西班牙语"],
+          ["官网", "wacrm.tech"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "提交几乎由作者一人完成，外部贡献很少。作者明确说这是模板不是协作型产品——预期流程是 fork 走自己改，而不是往上游提功能 PR。",
+        "items": [
+          { "name": "ArnasDon", "role": "作者 · 841 次提交（绝对主力）", "note": "仓库所有者，产品定位、文档、部署路径都出自他手。", "url": "https://github.com/ArnasDon" },
+          { "name": "ivanmercedes", "role": "23 次提交", "note": "主要外部贡献者。", "url": "https://github.com/ivanmercedes" },
+          { "name": "opastorello", "role": "17 次提交", "note": "", "url": "https://github.com/opastorello" },
+          { "name": "dependabot[bot]", "role": "71 次提交（自动化）", "note": "依赖更新机器人，不算人力。", "url": "https://github.com/dependabot" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "共享收件箱", "desc": "多个 agent 共用一个 WhatsApp Business 号码，按会话分配、状态、内部备注，团队共用一套 inbox。" },
+          { "title": "联系人与销售管线", "desc": "联系人 + 标签 + 自定义字段、CSV 导入、去重；Kanban 式 deal 直接关联会话。" },
+          { "title": "群发广播", "desc": "用 Meta 审核模板群发，带送达/已读追踪、逐人变量替换。" },
+          { "title": "无代码自动化", "desc": "可视化编排：入站消息、新联系人、关键词、定时触发；条件分支、等待、标签、webhook。" },
+          { "title": "AI 回复助手", "desc": "自带模型 key、加密存储、无按席位费用；一键起草 + 可选自动回复机器人 + 知识库混合检索。" },
+          { "title": "开放接口与 MCP", "desc": "/api/v1 REST API（可撤销的 scoped key）+ MCP server，能从 Claude、Cursor 等 AI 助手驱动 CRM，默认只读、写入需显式开启。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "README 的主推路径是先 fork（因为这是模板），然后本地跑起来；生产部署它强烈推荐 Hostinger——这是它测试、文档化、推荐的路径。",
+        "items": [
+          {
+            "title": "先 fork 再本地起",
+            "desc": "在 GitHub 上 fork 到你自己的账号，克隆、装依赖、拷环境变量填 Supabase 和 Meta 凭证，然后 npm run dev。",
+            "code": "git clone https://github.com/<your-username>/wacrm.git\ncd wacrm\nnpm install\ncp .env.example .env.local   # 填 Supabase + Meta 凭证\nnpm run dev"
+          },
+          {
+            "title": "打开并切换语言",
+            "desc": "访问 localhost:3000，会跳到 /login。界面默认是英语，设 NEXTPUBLICAPPLOCALE 为 en / ko / pt / es 可切语言，词条在 messages/ 目录。",
+            "code": "NEXTPUBLICAPPLOCALE=ko"
+          },
+          {
+            "title": "部署到 Hostinger（推荐）",
+            "desc": "fork 后在 hPanel 里建 Web App 导入你的 fork，Hostinger 自动识别 Next.js 和 Node 22；填 Supabase + Meta 环境变量，点 Deploy。作者说测试部署 1 分钟上线，之后每次 push main 自动重部署。",
+            "code": "# hPanel → Websites → Create site → Web App → 导入 fork\n# Review build settings 里填 Supabase + Meta 环境变量\n# Deploy"
+          },
+          {
+            "title": "容器路线",
+            "desc": "不想用托管平台就走 Docker，docs/docker.md 有 Dockerfile + Docker Compose 的完整配置。",
+            "code": "# 见 docs/docker.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 Next.js 16 App Router 工程，数据层压在 Supabase 上，WhatsApp 走 Meta 官方 API。值得注意的是它把 MCP server 单独拎成一个目录，还带了 messages/ 做国际化。",
+        "tree": [
+          "wacrm/",
+          "├── src/                  Next.js 应用主体（App Router）",
+          "├── mcp-server/           独立 MCP server（供 AI 助手驱动 CRM）",
+          "├── supabase/             Supabase migrations / RLS 策略",
+          "├── messages/             国际化词条（en/ko/pt/es）",
+          "├── docs/                 自托管文档（部署/架构/排障）",
+          "├── public/               静态资源",
+          "├── Dockerfile / docker-compose.yml   容器化部署",
+          "├── .env.example          环境变量模板",
+          "├── next.config.ts / tsconfig.json / tailwind 配置",
+          "└── package.json / vitest.config.ts"
+        ],
+        "modules": [
+          ["src/", "应用主体，共享收件箱、管线、群发、自动化、AI 助手都在这里。"],
+          ["supabase/", "数据库迁移和 RLS 策略——每表 RLS 是它宣称的安全原语之一。"],
+          ["mcp-server/", "MCP server，让 Claude / Cursor 等 AI 助手通过标准协议读写 CRM，默认只读。"],
+          ["messages/", "四语言词条（英/韩/巴西葡/西），国际化是一等公民。"]
+        ],
+        "stack": ["TypeScript", "Next.js 16", "React 19", "Supabase", "Tailwind v4", "Meta Cloud API"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 第一句就_self-identify_为「You can fork, brand, host it」，把使用模式写在最前——它不是让你当用户的产品，是让你当老板的模板。接着用一整段「What you get out of the box」把功能列全，信息密度高但分类清楚。",
+          "「Why fork this?」是全文最值钱的一段：完全掌控、完全定制、零运维起步、真实安全原语，四条理由对应四类顾虑（锁死/难改/难部署/不安全）。这种按「用户顾虑」而不是按「功能列表」组织文案的写法，是做过增长的人才会的。",
+          "它很舍得给「比较页」：vs Kommo、vs Trengo、vs Chatwoot、vs respond.io、vs WATI、vs Interakt，还明说「where each competitor is the better pick」——连竞品更适合的场景都写。这种诚实反而建立信任，也说明它是认真要在 SEO 上跟竞品抢词的。",
+          "FAQ 之外还有一份「WhatsApp 连接排障」文档，把每个 Save Configuration 报错对应到 Meta 的 code / trace id，甚至告诉你要拿哪个 code 去找 Meta 支持。这种细节只有在真被用户反复卡过之后才会写。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "fork 反超 star，说明是真的被拿去用，不是收藏吃灰",
+          "完全自托管、数据自控，避开 SaaS 按席位收费和锁死",
+          "技术栈刻意选「无聊」的 Next.js + Supabase，学习曲线短",
+          "安全原语扎实：AES-256-GCM、每表 RLS、HMAC webhook、CSP、限流",
+          "AI 助手自带 key、无按席位费、密钥加密、数据留本地"
+        ],
+        "watch": [
+          "是模板不是成品，得自己部署、自己填 Supabase 和 Meta 凭证，不是开箱即用 SaaS",
+          "要合规用官方 WhatsApp Business API，得走 Meta 审核，有资质门槛",
+          "提交高度集中在作者一人，社区贡献少，长期维护看作者投入",
+          "四语言界面里没有简体中文（en/ko/pt/es），中文用户要自己加词条",
+          "自动化和 AI 都依赖你自己配 key、自己运维 Supabase，省了钱但费了工"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ArnasDon/wacrm"],
+          ["官网与文档", "https://wacrm.tech"],
+          ["README", "https://github.com/ArnasDon/wacrm#readme"],
+          ["部署文档", "https://wacrm.tech/docs"],
+          ["MCP 说明", "https://github.com/ArnasDon/wacrm/blob/main/docs/mcp.md"],
+          ["贡献说明", "https://github.com/ArnasDon/wacrm/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

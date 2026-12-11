@@ -1,0 +1,161 @@
+{
+  "ranxianglei/billion-context": {
+    "asOf": "2026-12-11",
+    "verdict": "billion-context 是一个「上下文压缩代理」，夹在任意 agent 和它的模型 API 之间，用 acp-kernel 改写 Anthropic/OpenAI 流：什么时候压、压哪些，由模型自己决定，不是固定截断。目标是让单会话跑上几个月（数十亿 token）、10 万上下文就够用。它给 agent 注入四个工具（compress/decompress/searchcontext/acpstatus），压缩可逆、对前缀缓存友好。有生产级实证：4.5 个月、17.4 万次调用、187.6 亿输入 token、20.48 万窗口零溢出。9,282 星，但 1,912 个开放 issue 和极度复杂的多客户端安装/端口/双压缩说明，暴露它仍是很硬核的工程品。注意：本次素材 README 被清洗成日语版且超长被截断。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：给长到以月计的单一会话用的上下文压缩插件——「a context-compression plugin for month-long single sessions (billions of tokens)」，小到 10 万上下文也够，口号是「billion-context is all you need」。",
+          "工作原理：它夹在任意 agent 与模型 API 之间，用 acp-kernel 压缩重写 Anthropic/OpenAI 的流；何时压缩、压哪些到高保真摘要，由模型自己决定，而不是固定截断上限。压缩针对「已消费的对话」做分层摘要，把会话拆成小段写摘要，需要时能重新展开，且保留前缀缓存——所以一个会话能跑好几天、一个上下文窗口处理数十亿 token。",
+          "它给对话注入四个上下文管理工具，随上下文增长由模型自己调用：compress（把一段消息折叠成详细摘要）、decompress（再需要精确细节时恢复）、searchcontext（在压缩摘要和当前消息里按关键词搜）、acpstatus（看上下文用量与还能压哪些段）。压缩在服务端执行，折叠段在历史里保持摘要态直到恢复。",
+          "实证数据很硬：一篇预印本《Model-Driven Incremental Hierarchical Compression》记录生产规模研究——4.5 个月、3 台主机、174,327 次模型调用、累计 187.6 亿输入 token（全主机约 247 亿）、20.48 万 token 窗口零超限、8,584–12,049 次调用的马拉松会话。独立第三方基准（1,500 项，LongMemEval-S / ContextBench / MemoryAgentBench）对比 full context 与三种 RAG：ContextBench 第一（Utilized F1 0.3097、成本比 full 低 58.3%）、LongMemEval-S 比最佳 RAG 高 16.6%（79.20% vs 62.60%）、148 万 token 的 MemoryAgentBench TTL 存活率 100%（full 199/199 全败）、稳态 30 倍压缩。",
+          "安装与使用形态极多：全局装 bili 命令（npm install -g billion-context --prefix=~/.local），再选三种接入——原生插件（bili plugin install <client>，代理长进客户端内部）、启动器（bili <client> 一条命令同时起代理和客户端、不改真实配置）、URL 改写（客户端 baseURL 前加代理 origin + /bili/）。原生插件支持 pi、omp、opencode、dsh、kimi、hermes、zcode、claude 等；启动器覆盖二十多种客户端（pi/codex/claude/omp/opencode/hermes/dsh/codebuddy/qoder/trae/jcode/kimi/gemini/iflow/qwen/antigravity/mcode/aider/copilot/amp/goose/kiro）。",
+          "截至 2026-12-11，约 9,282 星、747 fork、1,912 个开放 issue，2026-08-06 创建、最近推送 2026-12-10。主语言 TypeScript，许可证标注 NOASSERTION（未在常规 SPDX 中明确，需查 LICENSE），作者 ranxianglei（5,100 次提交）绝对主导。仓库有大量文档与技术说明（README 多语言、TECHNICAL-NOTES、UNIFIED_LOOP_SPEC、paper/、benchmarks/、proof/ 等）。",
+          "来源边界：本次素材 README 被清洗成日语版，本文按语义转写中文；且原文超长，素材在「方法 2 启动器」段落中被截断，后半部分（各客户端细节、Docker、更多方法）未纳入本文。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "ranxianglei/billion-context"],
+          ["形态", "上下文压缩代理（agent 与模型 API 之间）"],
+          ["主语言 / 许可证", "TypeScript / NOASSERTION（需查 LICENSE）"],
+          ["Stars / Forks", "9,282 / 747"],
+          ["开放 issues", "1,912"],
+          ["创建 / 最近推送", "2026-08-06 / 2026-12-10"],
+          ["定位", "月级单会话（数十亿 token）的分层上下文压缩"],
+          ["核心机制", "acp-kernel 改写 Anthropic/OpenAI 流，模型决定何时压什么"],
+          ["注入工具", "compress / decompress / searchcontext / acpstatus"],
+          ["压缩特性", "分层、可逆、前缀缓存友好、服务端执行"],
+          ["生产实证", "4.5 个月、17.4 万次调用、187.6 亿输入 token、20.48 万窗口零溢出"],
+          ["第三方基准", "ContextBench 第一；LongMemEval-S 超最佳 RAG 16.6%；TTL 存活率 100%"],
+          ["接入方式", "原生插件 / 启动器 / URL 改写；命令行 bili"],
+          ["端口策略", "手动 bili start 用 8787；自动 lane 用 18787 起自管理段，冲突 +1"],
+          ["来源边界", "素材 README 为日语版且超长被截断，本文按语义转写"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在做",
+        "note": "作者 ranxianglei 绝对主导，Afloat16 次之；贡献者数据依据缓存。",
+        "items": [
+          { "name": "ranxianglei", "role": "5,100 次提交 / 作者", "note": "作者与核心维护者。", "url": "https://github.com/ranxianglei" },
+          { "name": "Afloat16", "role": "255 次提交", "note": "主要贡献者。", "url": "https://github.com/Afloat16" },
+          { "name": "YunzhouLi-hub", "role": "50 次提交", "note": "贡献者。", "url": "https://github.com/YunzhouLi-hub" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "月级会话", "desc": "让单个编码会话跑几周几个月，不因上下文膨胀而劣化或停摆。" },
+          { "title": "模型自决压缩", "desc": "何时压、压哪些由模型判断，不是固定截断，保高保真摘要。" },
+          { "title": "可逆压缩", "desc": "compress 折叠、decompress 恢复，段落在历史里保持摘要态。" },
+          { "title": "上下文搜索", "desc": "searchcontext 在摘要和当前消息里按关键词找内容。" },
+          { "title": "前缀缓存友好", "desc": "小段写摘要、保留缓存前缀，压缩不破坏缓存命中。" },
+          { "title": "生产级实证", "desc": "4.5 个月生产数据 + 1,500 项独立第三方基准，数据公开。" },
+          { "title": "多客户端接入", "desc": "原生插件/启动器/URL 改写三形态，覆盖二十多种 agent 客户端。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用",
+        "intro": "README 给了三种接入方式；下面按原文整理主干，具体客户端细节以官方文档为准。",
+        "items": [
+          {
+            "title": "安装 bili",
+            "desc": "用户级前缀安装，免 sudo、不改 npm 配置。",
+            "code": "npm install -g billion-context --prefix=~/.local\n# bili 命令在 ~/.local/bin；nvm/Homebrew/Windows 下普通 npm install -g 即可"
+          },
+          {
+            "title": "方式一：原生插件",
+            "desc": "代理长进客户端，装完照常启动客户端，无需启动器/环境变量/改 URL。",
+            "code": "bili plugin install pi       # 也支持 omp/opencode/dsh/kimi/hermes/zcode/claude\nbili plugin remove <client>  # 撤销，配置快照存到 .bili-bak"
+          },
+          {
+            "title": "方式二：启动器",
+            "desc": "一条命令同时起独立代理和客户端，不改真实配置；遵循代理/CA 环境变量则走 MITM。",
+            "code": "bili pi\nbili codex\nbili claude\n# 还覆盖 omp/opencode/hermes/dsh/codebuddy/qoder/trae/... 等二十多种"
+          },
+          {
+            "title": "方式三：URL 改写",
+            "desc": "最通用：在客户端 baseURL 前加代理 origin + /bili/。",
+            "code": "# 客户端 baseURL 前加：http(s)://<bili-origin>/bili/"
+          },
+          {
+            "title": "避免双重压缩",
+            "desc": "原生插件与单体扩展不能同时开；否则会双重压缩。安装器会替换旧项并快照到 .bili-bak。",
+            "code": "# 不要同时启用 native 插件与 billion-context-pi/opencode-acp\n# 切换由安装器处理；pi 侧需 billion-context-pi 0.1.72+ 才认 BILIONCONTEXT_NATIVE 标记"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "按缓存目录树拆解：文档与多语言说明极多，核心实现在 src/、kernel/、plugins/。",
+        "tree": [
+          "billion-context/",
+          "├── src/ kernel/            核心与 acp-kernel 压缩引擎",
+          "├── plugins/ commands/ hermes-plugin/ pi-subagents/  各端插件与命令",
+          "├── tools/ scripts/          工具与脚本",
+          "├── benchmarks/ proof/ verif/ evals/  基准、证明、验证、评测",
+          "├── paper/ research/ reference/ devlog/  论文、研究、参考、开发日志",
+          "├── docs/ website/           文档与站点",
+          "├── advisories/ announcements/ gate-reports/  公告与门禁报告",
+          "├── README*.md TECHNICAL-NOTES.md UNIFIED_LOOP_SPEC.md  多语言与技术说明",
+          "├── package.json tsup.config.json Dockerfile  构建与容器"
+        ],
+        "modules": [
+          ["kernel/", "acp-kernel 压缩引擎，改写模型流、执行分层摘要。"],
+          ["src/", "代理主体、工具注入与多客户端路由逻辑。"],
+          ["plugins/ commands/", "各客户端的原生插件与 bili 命令实现。"],
+          ["benchmarks/ paper/ proof/", "第三方基准、论文与可验证的生产数据。"]
+        ],
+        "stack": ["TypeScript", "acp-kernel", "Anthropic/OpenAI API 流改写", "JSON-RPC / MCP", "Unix socket", "前缀缓存"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头直接给安装命令与社区 QQ 群，然后甩出论文与第三方基准两节——用生产数据（4.5 个月、187.6 亿 token、零超限）和独立评测（ContextBench 第一）立信任，这是技术型项目最硬的开场。",
+          "「为什么需要」段把痛点说清：长会话上下文膨胀、按 token 计费、超窗劣化或停摆；差异化在「分层、可逆、前缀缓存友好」，区别于宿主自带的摘要。",
+          "「四个工具」段讲清 compress/decompress/searchcontext/acpstatus 的职责与服务端执行机制；「用哪个」段开始 exploded——原生插件与单体扩展不能同时用、安装器如何替换旧项并快照 .bili-bak、项目本地安装要手动删。",
+          "端口与多客户端部分是 README 最硬核也最冗长的：手动 bili start 用 8787、自动 lane 用 18787 起、冲突 +1 并记录；原生插件逐客户端讲 config 写入方式（pi 的 settings、omp 的 config.yml、opencode 真配置 + 关自动压缩、dsh 逐 profile、kimi 的 plugin.json、hermes 的 Python 插件、zcode 的 hooks、claude 的托管配置块 + SessionStart 钩子 + MCP shell）；codex 被点名为「唯一不能只靠插件自立」的客户端，因为只能靠环境变量转向、MCP 服务器不能给父进程注入环境变量。",
+          "来源边界：素材 README 为日语版，本文按语义转写中文；原文在「方法 2 启动器」段落超长被截断，后半（各客户端 launch 细节、Docker、更多方法）未纳入；许可证字段为 NOASSERTION，商用前须查仓库 LICENSE；1,912 个开放 issue 与频繁的版本/端口/双压缩说明，说明它是仍在剧烈演进的硬核工程品。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "生产级实证扎实：4.5 个月、数十亿 token 零超窗，第三方基准多项第一",
+          "压缩由模型自决、分层可逆、前缀缓存友好，设计比固定截断更聪明",
+          "注入四个工具形成完整的压缩—恢复—搜索—状态闭环",
+          "接入形态多（原生插件/启动器/URL 改写），覆盖二十多种客户端",
+          "技术文档与论文齐全，benchmarks/proof/verif 可复核，开放度低但透明度高"
+        ],
+        "watch": [
+          "1,912 个开放 issue，项目极新（2026-08 创建），仍在剧烈演进",
+          "安装与使用复杂度极高：多客户端、端口段、环境变量、MITM、双压缩冲突，上手门槛陡",
+          "许可证标注 NOASSERTION，商用/再分发前必须确认 LICENSE 条款",
+          "原生插件与单体扩展互斥、codex 等客户端有已知限制，配置错易出问题",
+          "README 素材为日语版且超长被截断，本文为语义转写，细节须对照原版",
+          "代理改写模型流、介入认证与流量，安全与隐私边界要自行评估"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/ranxianglei/billion-context"],
+          ["README（英文）", "https://github.com/ranxianglei/billion-context/blob/main/README.md"],
+          ["客户端文档", "https://github.com/ranxianglei/billion-context/blob/main/CLIENTS.md"],
+          ["技术说明", "https://github.com/ranxianglei/billion-context/blob/main/TECHNICAL-NOTES.md"]
+        ]
+      }
+    ]
+  }
+}

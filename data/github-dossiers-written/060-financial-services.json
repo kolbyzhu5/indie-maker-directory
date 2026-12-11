@@ -1,0 +1,156 @@
+{
+  "anthropics/financial-services": {
+    "asOf": "2026-12-11",
+    "verdict": "Anthropic 官方出的金融服务参考 agent、skill 和数据连接器库——覆盖投行、股票研究、私募股权、财富管理这几类最常见的 FSI 工作流。4.2 万星，Apache-2.0，Python。核心设计是一份内容、两种部署：既可以作为 Claude Cowork 插件装，也可以通过 Claude Managed Agents API（/v1/agents）部署到你自己的工作流引擎后面——同一套 system prompt、同一套 skills，你只选在哪跑。内置 Pitch Agent、Market Researcher、GL Reconciler 等端到端 agent，以及 /comps、/dcf、/earnings 等垂直 skill。还有 LSEG、S&P Global 等合作伙伴插件。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Anthropic 官方为金融服务场景提供的参考 agent、skills 和数据连接器，覆盖他们看到最多的 FSI 工作流——投资银行、股票研究、私募股权、财富管理。4.2 万星，Apache-2.0。",
+          "最重要的设计是「一份内容、两种部署」：这里的一切都可以从同一个源头以两种方式使用——作为 Claude Cowork 插件安装，或通过 Claude Managed Agents API 部署到你自己的工作流引擎后面。同一套 system prompt、同一套 skills，你只决定它跑在哪。",
+          "内容分两类：Agents（有名字的端到端工作流 agent，如 Pitch Agent、Market Researcher、GL Reconciler）——每个既是 Cowork 插件，也是可通过 /v1/agents 部署的 Managed Agent 模板；Vertical plugins（按 FSI 垂直行业打包的底层 skills、slash 命令和数据连接器）——如果你只想要 /comps、/dcf、/earnings 和连接器，不需要完整 agent，可以直接装这些。每个 agent 插件都是自包含的，捆绑了它用到的 skills，装 agent 就够了。",
+          "安装方式：Cowork 里 Settings → Plugins → Add plugin，可以贴仓库 URL 从市场挑，或上传 plugins/ 下任意目录（如 plugins/agent-plugins/pitch-agent/）打成的 zip；Claude Code 里先 claude plugin marketplace add anthropics/financial-services，再按需装——先装核心 financial-analysis（含共享建模 skills 和所有数据连接器），再挑 named agents（pitch-agent、gl-reconciler、market-researcher）和垂直 bundle（investment-banking、equity-research）。装好后 agent 出现在 Cowork dispatch，skill 在相关时自动触发，slash 命令在会话里可用。",
+          "托管部署走 scripts/deploy-managed-agent.sh（设 ANTHROPIC_API_KEY 后传 agent slug），脚本解析文件引用、上传 skills、创建 leaf-worker 子 agent，并把 orchestrator POST 到 /v1/agents；scripts/orchestrate.py 是参考事件循环，展示如何通过你自己的编排层在 agent 间路由 handoffrequest 事件。managed-agent-cookbooks/ 每个目录对应一个 agent 的部署配方。",
+          "还有一块是企业落地工具：claude-for-msft-365-install/ 是给 IT 管理员的工具，用于把 Claude Microsoft 365 插件（Excel/PowerPoint/Word/Outlook 里的 Claude）配置到你自己的云（Vertex AI、Bedrock 或内部 LLM 网关），而不是 Anthropic 的 API——它引导生成定制插件 manifest、授予 Azure 管理员同意、通过 Microsoft Graph 写 per-user 路由配置。",
+          " customize 空间很大：换连接器（改 .mcp.json 指向你的数据供应商和内部系统）、加公司语境（把术语、流程、格式标准放进 skill 文件）、带自己的模板（/ppt-template 教 Claude 你的品牌 PPT 版式）、调 agent 范围（编辑 agents/<slug>.md）。所有东西都是 file-based（markdown + JSON，无 build 步骤）。贡献也简单：fork-edit-PR，新 skill 放到 vertical-plugins/<vertical>/skills/ 后跑 sync-agent-skills.py 传播，push 前跑 check.py 校验所有 manifest 和跨文件引用。提交主力是 mihilmy、cxyback、manar-ant 等 Anthropic 团队账号。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "anthropics/financial-services（Apache-2.0）"],
+          ["形态", "金融服务参考 agent/skill/连接器库"],
+          ["主语言 / 协议", "Python / Apache-2.0"],
+          ["Stars / Forks", "41,787 / 5,845"],
+          ["开放 issues", "240"],
+          ["创建 / 最近推送", "2026-02-23 / 2026-11-30"],
+          ["组织", "Anthropic"],
+          ["场景", "投资银行 · 股票研究 · 私募股权 · 财富管理"],
+          ["两类资产", "Named agents（Pitch/Market Researcher/GL Reconciler）+ Vertical plugins"],
+          ["部署", "Cowork 插件 或 Claude Managed Agents API（/v1/agents）"],
+          ["核心命令", "/comps · /dcf · /earnings · /ic-memo"],
+          ["合作伙伴", "LSEG · S&P Global 等 partner-built 插件"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "由 Anthropic 官方金融行业团队维护，提交者多为 Anthropic 员工（部分带 -ant 后缀）。这是官方行业解决方案，不是社区项目。",
+        "items": [
+          { "name": "anthropics", "role": "官方组织", "note": "Anthropic 公司，FSI 参考方案发布方。", "url": "https://github.com/anthropics" },
+          { "name": "mihilmy", "role": "19 次提交", "note": "主要贡献者。", "url": "https://github.com/mihilmy" },
+          { "name": "cxyback", "role": "17 次提交", "note": "", "url": "https://github.com/cxyback" },
+          { "name": "manar-ant", "role": "12 次提交", "note": "Anthropic 员工。", "url": "https://github.com/manar-ant" },
+          { "name": "tobinsouth", "role": "8 次提交", "note": "", "url": "https://github.com/tobinsouth" },
+          { "name": "viveknair", "role": "5 次提交", "note": "", "url": "https://github.com/viveknair" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "投行材料", "desc": "Pitch Agent 端到端做 pitchbook 等材料；/comps、/dcf、/ic-memo 等命令覆盖建模与投委会场景。" },
+          { "title": "股票研究", "desc": "Market Researcher agent + equity-research 垂直包，覆盖覆盖跟踪与发布流程。" },
+          { "title": "财务核对", "desc": "GL Reconciler agent 做总账核对，可走 Managed Agent API 部署到你自己的引擎。" },
+          { "title": "两种部署", "desc": "同一套 prompt/skills，选 Cowork 插件或 /v1/agents 托管部署，灵活适配企业架构。" },
+          { "title": "数据连接器", "desc": "核心 financial-analysis 插件集中管理所有 MCP 连接器，LSEG、S&P Global 等合作伙伴插件可用。" },
+          { "title": "企业定制", "desc": "换连接器指向内部系统、注入公司术语流程、带品牌 PPT 模板，让 Claude 像为你的团队定制。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "Cowork 用户走 Settings → Plugins；Claude Code 用户走 marketplace 命令；企业托管部署走 deploy 脚本。都从核心 financial-analysis 插件起步。",
+        "items": [
+          {
+            "title": "Cowork 安装", "desc": "Settings → Plugins → Add plugin，贴仓库 URL 从市场挑，或上传 plugins/ 下某目录的 zip。",
+            "code": "# 1. Settings → Plugins → Add plugin\n# 2. 粘贴 https://github.com/anthropics/financial-services 挑插件\n#    或上传 plugins/agent-plugins/pitch-agent/ 打成的 zip"
+          },
+          {
+            "title": "Claude Code 安装", "desc": "先加市场，再装核心、命名 agent、垂直 bundle。",
+            "code": "claude plugin marketplace add anthropics/financial-services\nclaude plugin install financial-analysis@claude-for-financial-services\nclaude plugin install pitch-agent@claude-for-financial-services\nclaude plugin install investment-banking@claude-for-financial-services"
+          },
+          {
+            "title": "Managed Agent 部署", "desc": "设 API key 后跑 deploy 脚本，它上传 skills、建子 agent、POST orchestrator 到 /v1/agents。",
+            "code": "export ANTHROPIC_API_KEY=sk-ant-...\nscripts/deploy-managed-agent.sh gl-reconciler\n# 参考事件循环：scripts/orchestrate.py"
+          },
+          {
+            "title": "定制成你的", "desc": "改 .mcp.json 换连接器、在 skill 文件加公司术语格式、编辑 agents/<slug>.md 调范围。",
+            "code": "# /ppt-template 教 Claude 你的品牌 PPT 版式\n# 新 skill 后跑：python3 scripts/sync-agent-skills.py"
+          },
+          {
+            "title": "贡献前校验", "desc": "fork-edit-PR，push 前跑 check.py 校验 manifest 与跨文件引用一致性。",
+            "code": "python3 scripts/check.py"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "全 file-based（markdown + JSON，无 build），按 agent 插件、垂直插件、合作伙伴、托管配方、企业工具分层。",
+        "tree": [
+          "financial-services/",
+          "├── plugins/agent-plugins/     命名 agent（每个自包含插件）",
+          "├── plugins/vertical-plugins/  按 FSI 垂直打包的 skill+命令+连接器",
+          "├── plugins/partner-built/     合作伙伴插件（LSEG、S&P Global）",
+          "├── managed-agent-cookbooks/   每个 agent 的 Managed Agent 部署配方",
+          "├── claude-for-msft-365-install/  M365 插件企业配置工具",
+          "├── scripts/                   deploy/orchestrate/check/validate/sync 脚本",
+          "├── .claude-plugin/            marketplace 清单",
+          "├── .githooks/ / .github/      校验工作流",
+          "├── CLAUDE.md / README.md / LICENSE（Apache-2.0）"
+        ],
+        "modules": [
+          ["agent-plugins/", "Pitch Agent、Market Researcher、GL Reconciler 等端到端 agent，各自捆绑所需 skills。"],
+          ["vertical-plugins/", "financial-analysis 核心（建模 + 连接器）+ investment-banking/equity-research/private-equity 等垂直包。"],
+          ["managed-agent-cookbooks/", "agent.yaml、leaf-worker 子 agent、steering 事件示例、每 agent 安全说明。"],
+          ["scripts/", "部署、编排参考、check.py 校验（lint manifest、验证跨文件引用、检测 skill drift）。"],
+          ["claude-for-msft-365-install/", "IT 管理员工具：生成插件 manifest、Azure 同意、Microsoft Graph 路由配置。"]
+        ],
+        "stack": ["Python", "Apache-2.0", "Markdown + JSON（无 build）", "Claude Cowork", "Managed Agents API", "MCP", "Microsoft Graph"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头给定位（FSI 场景参考 agent/skill/连接器）和核心设计（一份内容两种部署：Cowork 插件 或 Managed Agents API，同一 prompt/skills）。接着讲两类资产——Named agents 与 Vertical plugins，并强调每个 agent 插件自包含。",
+          "Repository Layout 用注释把每个目录的作用写清楚（agent-plugins、vertical-plugins、partner-built、managed-agent-cookbooks、claude-for-msft-365-install、scripts）。Getting Started 分 Cowork 和 Claude Code 两条安装路径，命令齐全；Managed Agents 段给部署命令和 orchestrate.py 参考事件循环的说明。",
+          "How It Fits Together 强调 file-based、无 build 步骤；Vertical Plugins 建议从 financial-analysis 起步（含共享建模 skills 与全部连接器）；MCP Integrations 说明连接器集中管理共享。M365 安装工具那段专门讲给 IT 管理员——配置到自己的云而非 Anthropic API，是大型企业落地的关键。",
+          "Making It Yours 列出定制四法（换连接器、加公司语境、带模板、调 agent 范围）；Skill & Command Reference 用折叠块列出四大垂直包的技能；Contributing 讲清新 skill/新 agent 的落地流程和 check.py 校验。整份 README 是「行业方案 + 部署双路径 + 企业定制 + 贡献规范」的完整文档，专业度高。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "Anthropic 官方 FSI 行业方案，覆盖投行/研报/PE/财富管理四大高频场景",
+          "一份资产两种部署（Cowork + Managed Agents API），企业集成灵活",
+          "全 file-based、自包含 agent 插件、集中连接器，工程结构清晰",
+          "内置 LSEG/S&P Global 等合作伙伴插件与 M365 企业配置工具",
+          "定制空间大（连接器、术语、模板、范围），check.py 保证一致性"
+        ],
+        "watch": [
+          "是参考模板而非开箱成品，需按你公司的流程与术语定制才好用",
+          "涉及金融数据连接器与 API key，合规与安全边界需自行评估",
+          "Managed Agents 部署涉及 /v1/agents、子 agent、事件编排，工程门槛较高",
+          "创建较新（2026-02）且最近推送稍早（11-30），迭代节奏需观察",
+          "提交者多为 Anthropic 员工，社区贡献空间相对有限"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/anthropics/financial-services"],
+          ["README", "https://github.com/anthropics/financial-services/blob/main/README.md"],
+          ["Managed Agent Cookbooks", "https://github.com/anthropics/financial-services/tree/main/managed-agent-cookbooks"],
+          ["垂直插件", "https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins"],
+          ["M365 安装工具", "https://github.com/anthropics/financial-services/tree/main/claude-for-msft-365-install"],
+          ["贡献者", "https://github.com/anthropics/financial-services/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

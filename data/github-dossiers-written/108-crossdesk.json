@@ -1,0 +1,180 @@
+{
+  "kunkundi/crossdesk": {
+    "asOf": "2026-12-11",
+    "verdict": "CrossDesk 是一款轻量跨平台远程桌面软件，支持从桌面、浏览器、手机、终端连接被控电脑，还带一个「桌面墙」DeskHub 同时看控多台设备。13,361 星、GPL-3.0、C++。它基于自研 MiniRTC（libdatachannel/WebRTC），支持自托管、直连 IP、可信设备、H.265/AV1 硬件编解码、双栏文件传输，还额外提供终端 CLI（ANSI/Kitty/Sixel 渲染远程桌面）和 Agent/MCP 能力——让 agent 观察和操作远程电脑。作者 kunkundi 一人 2,129 次提交主导。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：轻量跨平台远程桌面，支持 Web 客户端访问，并带多设备桌面墙。README 概述——CrossDesk 让你从桌面、浏览器、手机和终端连接电脑，配一个桌面墙同时查看和控制多台设备；基于 MiniRTC，支持自托管。",
+          "平台覆盖广：可从电脑/浏览器/iOS/Android 原生客户端控制 Windows、macOS、Linux 桌面；HarmonyOS PC 与手机客户端开发中。视频默认两端都支持时优先 H.265、否则 H.264，也可选 AV1；兼容的 Windows 与 CUDA Linux x86-64 可硬件编解码 AV1，支持的 Mac 可硬解 AV1；原生移动客户端可硬解 HEVC 收 H.265。会话控制含远程音频、质量、最高 144 FPS 捕获率、远程分辨率。",
+          "连接方式是双轨：ID 模式（9 位 ID + 密码，经信令服务器，可生成限时/限次的临时密码邀请）与直连 IP（局域网内用 IP/主机名 + 端口 + 密码，默认端口 52888，主机本地验证）。可信设备是可选的第二道锁——除密码外还要证明持有主机认可的配对私钥，配对信息只含公钥/设备名/ID。",
+          "最有特色的是终端 CLI 与 Agent/MCP：crossdesk-cli 按 9 位 ID 连接，默认只读静默，标准终端用 ANSI 字符渲染，支持 Kitty/Sixel 图形协议的终端可显示像素（README 用 Ghostty 举例），可缩放平移、选监视器、可选键鼠控制，且独立于桌面 GUI 构建。Agent/MCP 则授权 agent 通过本地 MCP 服务观察和操作远程电脑，带实时监控、人工接管、多会话、剪贴板与文件工具。",
+          "DeskHub 是「桌面墙」：多设备实时预览、分组、放大控制、组输入、批量发文件；可设共享视频带宽预算，放大视图优先于缩略图。文件传输用双栏浏览器，支持双向传文件/文件夹、拖拽，甚至与本地文件管理器（资源管理器/Finder/GNOME Files）互拖。",
+          "截至 2026-12-11，仓库 13,361 stars、1,463 forks、273 issues，创建于 2023-11-20，最近推送 2026-12-11。作者 kunkundi 2,129 次提交绝对主导。多语言 README（中/英/日/俄）， GPL-3.0，主页 crossdesk.cn。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "kunkundi/crossdesk"],
+          ["形态", "轻量跨平台远程桌面 + 桌面墙 + 终端 CLI + MCP"],
+          ["主语言 / 许可证", "C++ / GPL-3.0"],
+          ["Stars / Forks", "13,361 / 1,463"],
+          ["开放 issues", "273"],
+          ["创建 / 最近推送", "2023-11-20 / 2026-12-11"],
+          ["作者", "kunkundi（个人项目，2,129 次提交主导）"],
+          ["底层", "MiniRTC（基于 libdatachannel / WebRTC，RTP）"],
+          ["连接模式", "ID 模式（信令服务器）、直连 IP（局域网，默认端口 52888）"],
+          ["编解码", "H.265（优先）/ H.264 / AV1，支持硬件编解码"],
+          ["客户端", "Windows/macOS/Linux 桌面、Web、iOS/Android 原生、HarmonyOS（开发中）、终端 CLI"],
+          ["桌面墙", "DeskHub：多设备预览、分组、组输入、批量发文件"],
+          ["终端渲染", "ANSI / Kitty / Sixel，独立于 GUI 构建"],
+          ["Agent / MCP", "本地 MCP 授权 agent 观察/操作远程电脑"],
+          ["安全", "密码 + 可选可信设备（配对私钥），临时密码邀请"],
+          ["构建", "Xmake 3.1.1+"],
+          ["主页", "https://www.crossdesk.cn"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人主导项目，kunkundi 一人提交量远超他人。项目工程完成度高（多平台客户端、自研 RTC、终端渲染、MCP），是作者长期投入的成果。",
+        "items": [
+          { "name": "kunkundi", "role": "作者 / 2,129 次提交", "note": "项目创始人，核心实现主导者。", "url": "https://github.com/kunkundi" },
+          { "name": "pzcn", "role": "20 次提交", "note": "活跃贡献者。", "url": "https://github.com/pzcn" },
+          { "name": "kaipol", "role": "14 次提交", "note": "贡献者。", "url": "https://github.com/kaipol" },
+          { "name": "Altairpaca", "role": "8 次提交", "note": "贡献者。", "url": "https://github.com/Altairpaca" },
+          { "name": "jihtsan", "role": "8 次提交", "note": "贡献者。", "url": "https://github.com/jihtsan" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "远程控制", "desc": "从桌面/浏览器/手机控制 Windows/macOS/Linux 电脑。" },
+          { "title": "局域网直连", "desc": "用 IP/主机名 + 端口 + 密码直连，不经信令服务器。" },
+          { "title": "桌面墙 DeskHub", "desc": "多设备实时预览、分组、放大控制、组输入、批量发文件。" },
+          { "title": "终端远程", "desc": "crossdesk-cli 在终端用 ANSI/Kitty/Sixel 看控远程桌面。" },
+          { "title": "Agent / MCP 操作", "desc": "授权 agent 观察和操作远程电脑，带人工接管。" },
+          { "title": "双向文件传输", "desc": "双栏文件浏览器、拖拽传输、与本地文件管理器互拖。" },
+          { "title": "可信设备", "desc": "密码之外再验配对私钥，防止未知设备接入。" },
+          { "title": "自托管", "desc": "直连 P2P、TURN relay、自托管服务器，数据自控。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "从官网或 Releases 下对应平台包，Web 客户端可直接使用；ID 模式最省事，局域网优先直连 IP。构建用 Xmake。",
+        "items": [
+          {
+            "title": "下载安装",
+            "desc": "按 OS/CPU 取包，或直接用 Web Client。README 描述的是 dev 分支，注意 release notes。",
+            "code": "# https://www.crossdesk.cn 或 GitHub Releases\n# Web Client 直接打开即可"
+          },
+          {
+            "title": "ID 模式连接",
+            "desc": "被控端选 ID 模式、拿到 9 位 ID 与密码；控制端输 ID → 验密码。",
+            "code": "# 1. 主机：ID 模式 → Local Desktop 下看 ID 与密码\n# 2. 控制端：输 9 位 ID → Connect → 输密码"
+          },
+          {
+            "title": "临时密码邀请",
+            "desc": "主机开 Fixed password → Temporary password，设过期与次数，生成并复制邀请。",
+            "code": "# 过期/撤销阻止新连接，不影响已建立会话\n# ID 邀请需兼容的信令服务器"
+          },
+          {
+            "title": "直连 IP",
+            "desc": "主机切 IP 模式看地址端口；控制端输 IPv4/IPv6/主机名，默认 52888。",
+            "code": "# 例：192.168.1.20:52888、[2001:db8::20]:52888、home.example.net\n# 局域网/VPN 需允许 TCP+UDP"
+          },
+          {
+            "title": "可信设备（可选）",
+            "desc": "控制端复制配对信息，主机添加并开启「只允许可信设备」。",
+            "code": "# 设置 → 通用 → 隐私 → 管理可信设备\n# 配对信息只含公钥/设备名/ID，信任是单向的"
+          },
+          {
+            "title": "终端 CLI 与源码构建",
+            "desc": "CLI 用 npm 装或独立构建；源码用 Xmake（需 3.1.1+）。",
+            "code": "git clone --recurse-submodules https://github.com/kunkundi/crossdesk.git\ncd crossdesk\n# Xmake 构建，见各平台 build guide"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "C++ 多平台工程：apps 是各端应用，libs/deps 是依赖与自研 RTC，plugins 含 MCP 等，本地化与多语言文档齐备。",
+        "tree": [
+          "crossdesk/",
+          "├── apps/                  各端应用（桌面/Web/移动/CLI 等）",
+          "├── libs/ deps/            依赖与自研库（MiniRTC、libdatachannel 等）",
+          "├── plugins/               MCP 等插件",
+          "├── localization/          多语言",
+          "├── docker/ scripts/       容器与脚本",
+          "├── docs/                  各平台构建、用户指南、FAQ",
+          "├── xmake.lua              Xmake 构建定义",
+          "├── .claude-plugin/ .agents/  agent 插件配置",
+          "├── README.md README_ZH.md README_EN.md README_JA.md README_RU.md  多语言文档",
+          "├── PRIVACY.md LICENSE（GPL-3.0）",
+          "└── .gitmodules"
+        ],
+        "modules": [
+          ["apps/", "桌面、Web、移动端与终端 CLI 的应用层实现。"],
+          ["libs/ deps/", "MiniRTC 实时通信核心（基于 libdatachannel/WebRTC/RTP），视频编解码与传输。"],
+          ["plugins/", "MCP 服务与其它扩展，让 agent 观察/操作远程电脑。"],
+          ["localization/", "多语言资源，配合多语言 README。"],
+          ["xmake.lua", "跨平台构建入口，覆盖 Windows/macOS/Linux 与各移动端。"],
+          ["docs/", "各平台安装/构建/权限/FAQ，文档非常细致。"],
+          ["PRIVACY.md", "隐私说明，配合自托管与可信设备的安全定位。"],
+          [".claude-plugin/ .agents/", "为编码 agent 提供的插件清单，呼应 Agent/MCP 能力。"]
+        ],
+        "stack": ["C++", "MiniRTC / WebRTC", "libdatachannel", "Slint", "Xmake", "H.265/H.264/AV1", "MCP", "GPL-3.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头是赞助商表格，然后 Overview 定位：CrossDesk 连接桌面/浏览器/手机/终端客户端，带桌面墙同时看控多设备，基于 MiniRTC、支持自托管。随后是一长串目录导航（功能、下载、构建、快速开始、终端 CLI、Agent/MCP、直连 IP、可信设备、预览、自托管等）。",
+          "Features 段密度极高：跨平台访问（含 HarmonyOS 开发中）、直连 IP、终端控制器（ANSI/Kitty/Sixel、缩放平移、持久命令模式）、DeskHub、音视频（H.265/H.264/AV1 与硬件编解码、最高 144 FPS、远程音频）、日常控制（监视器切换、键鼠、剪贴板、双栏文件传输）、Agent/MCP（授权 agent 观察操作远程电脑）、可信设备、部署（P2P/TURN/自托管）。",
+          "Quick start 分 ID 模式与直连 IP 两条完整路径，步骤清晰到「输 9 位 ID → 验密码」「生成临时密码邀请」「默认端口 52888」这种程度，还讲了代理配置（系统代理或 HTTP/SOCKS5，需同时放行信令与 TURN）。",
+          "可信设备段是全篇最讲安全的地方：默认关闭，开启后除密码还要配对私钥；配对信息只含公钥/设备名/ID、不含私钥或密码；信任是单向的，互控要双向添加；移除信任即时断开会话；旧客户端/CLI/MCP 不能连开启限制的主机。这种把安全模型讲透的写法值得称道。",
+          "终端 CLI 段用两张对比图展示 ANSI（字符）与 Kitty（像素）渲染，并点出 Ghostty 等支持 Kitty 协议的终端可显示像素。Agent/MCP 与桌面墙、文件传输、会话控制各段都配了截图与操作路径。",
+          "整体看，这是一份「功能百科式」README：横跨多平台、多连接模式、多安全层级、多客户端形态，却用清晰的目录与分节组织起来。中文项目里把远程桌面做到这个完成度与文档细致度的不多。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "多平台覆盖（桌面/Web/移动/HarmonyOS），自托管与直连 IP 灵活",
+          "自研 MiniRTC + H.265/AV1 硬解，视频体验好、最高 144 FPS",
+          "终端 CLI（ANSI/Kitty/Sixel）在多远程工具里独树一帜",
+          "Agent/MCP 让 agent 操作远程电脑，带人工接管",
+          "可信设备 + 临时密码，安全模型设计周到",
+          "桌面墙 DeskHub 与双栏文件传输，多设备管理与传文件方便"
+        ],
+        "watch": [
+          "GPL-3.0 强 copyleft，商业闭源集成需注意",
+          "作者一人 2,129 提交主导，bus factor 风险",
+          "HarmonyOS 与部分新特性仍在开发中，成熟度不一",
+          "可信设备限制下旧客户端/CLI/MCP 无法连接，兼容性受限",
+          "ID 模式依赖信令服务器，自托管要自己维护",
+          "Wayland/XWayland 下远程分辨率调整不支持（需 X11）"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/kunkundi/crossdesk"],
+          ["README 中文", "https://github.com/kunkundi/crossdesk/blob/main/README_ZH.md"],
+          ["官网", "https://www.crossdesk.cn"],
+          ["文档", "https://github.com/kunkundi/crossdesk/tree/main/docs"],
+          ["自托管指南", "https://github.com/kunkundi/crossdesk/blob/main/docs/self-hosting.md"],
+          ["终端 CLI 指南", "https://github.com/kunkundi/crossdesk/blob/main/docs/cli.md"]
+        ]
+      }
+    ]
+  }
+}

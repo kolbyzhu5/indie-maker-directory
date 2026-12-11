@@ -1,0 +1,185 @@
+{
+  "flutter/flutter": {
+    "asOf": "2026-12-11",
+    "verdict": "Flutter 是 Google 的跨平台 UI SDK：一套 Dart 代码覆盖 iOS、Android、Web、Windows、macOS、Linux，也可作为平台 UI toolkit 嵌入。181,641 星、BSD-3-Clause、13,717 issues，是GitHub上最大的客户端框架仓库之一。README 把卖点压成四组：Beautiful（分层架构、逐像素控制、Cupertino/Material widgets）、Fast（Skia/Impeller、Dart AOT 到 ARM/x64/JS/Wasm）、Productive（stateful hot reload）、Extensible（编辑器插件、pub.dev 包、FFI 与 platform channels）。注意从 GitHub 安装会触发工具下载 Dart SDK，使用时同意 Google Terms。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：Google 的 UI SDK，用一套代码构建移动、Web 和桌面应用。README 定义：Flutter is Google's SDK for crafting beautiful, fast user experiences for mobile, web, and desktop from a single codebase。它强调能与既有代码协同、被全球开发者和组织使用、免费且开源。",
+          "Flutter 的核心不是「用 Dart 写一次到处跑」这么简单。README 说它能作为 UI toolkit 嵌入任意平台，覆盖 iOS、Android、web、Windows、macOS、Linux。它的分层架构让开发者能控制屏幕上每个像素，合成能力可以无限制叠加和动画化 graphics、video、text、controls。",
+          "Beautiful user experiences 部分讲设计表达：设计师不必因框架限制而稀释创意；Flutter 自带完整 widgets，既支持 iOS 风格 Cupertino，也支持 Material，并可定制或创造全新视觉组件。这个定位是Flutter区别于很多跨平台框架的关键——它自带渲染和组件体系，不依赖原生控件外观。",
+          "Fast results 部分讲性能：底层用 Skia 和 Impeller 这类硬件加速 2D 图形库，目标是 glitch-free、jank-free、接近设备原生速度。Dart 可编译成 iOS/Android 的 32/64 位 ARM machine code，Web 的 JavaScript 与 WebAssembly，桌面的 Intel x64 与 ARM。",
+          "Productive development 的杀手锏是 stateful hot reload：改代码后立刻看到结果，不重启应用、不丢状态。这不是普通刷新，而是 Flutter 开发体验的核心卖点。",
+          "Extensible and open 部分讲生态：Flutter 能用任意开发工具，也有 VS Code 与 IntelliJ/Android Studio 插件；pub.dev 有 tens of thousands of packages；访问原生代码可以用 FFI（Android、iOS、macOS、Linux、Windows）或 platform channels。README 最后强调完全开源、欢迎贡献。",
+          "Terms of service 必须注意：Flutter tool 偶尔会从 Google 服务器下载资源。从 GitHub 安装（而非预打包 archive）时，首次运行会立刻下载 Dart SDK 用来执行 flutter 工具；flutter upgrade 也会触发。下载或使用 Flutter SDK 即同意 Google Terms of Service。",
+          "截至 2026-12-11，仓库 181,641 stars、32,001 forks、13,717 issues，2015-03-06 创建，最近推送 2026-12-11。贡献榜前两位是 skia-flutter-autoroll 18,512 与 engine-flutter-autoroll 14,633，说明大量提交来自引擎/Skia 自动同步；abarth、jonahwilliams、Hixie、jason-simmons 等是长期核心贡献者。",
+          "判断：Flutter 是成熟、完整、生态巨大的 UI 工程体系。适合重视跨端一致体验、性能和开发效率的产品；不适合只想写网页或只想用原生控件的人。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "flutter/flutter"],
+          ["形态", "跨平台 UI SDK / 客户端应用框架"],
+          ["主语言 / 许可证", "Dart / BSD-3-Clause"],
+          ["Stars / Forks", "181,641 / 32,001"],
+          ["开放 issues", "13,717"],
+          ["创建 / 最近推送", "2015-03-06 / 2026-12-11"],
+          ["组织", "Google / Flutter"],
+          ["目标平台", "iOS、Android、Web、Windows、macOS、Linux，以及嵌入式平台 UI toolkit"],
+          ["图形引擎", "Skia、Impeller"],
+          ["语言", "Dart；可编译 ARM 32/64、x64、JavaScript、WebAssembly"],
+          ["开发体验", "stateful hot reload；VS Code 与 IntelliJ/Android Studio 插件"],
+          ["原生互操作", "FFI、platform channels"],
+          ["包生态", "pub.dev / Flutter packages"],
+          ["服务条款", "工具会从 Google 服务器下载 Dart SDK 等资源；使用即同意 Google Terms"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "Flutter 贡献榜被 autoroll 机器人占据前两位，反映其引擎与 Skia 依赖同步的巨大工程量。人类贡献者中 abarth、Hixie、jonahwilliams 等是长期框架/引擎核心人物。",
+        "items": [
+          { "name": "flutter", "role": "官方组织", "note": "Google Flutter 官方组织账号。", "url": "https://github.com/flutter" },
+          { "name": "skia-flutter-autoroll", "role": "18,512 次提交", "note": "Skia 依赖自动同步账号。", "url": "https://github.com/flutter" },
+          { "name": "engine-flutter-autoroll", "role": "14,633 次提交", "note": "Flutter engine 自动同步账号。", "url": "https://github.com/flutter" },
+          { "name": "abarth", "role": "3,425 次提交", "note": "长期核心贡献者，Flutter 早期架构关键人物。", "url": "https://github.com/abarth" },
+          { "name": "jonahwilliams", "role": "3,335 次提交", "note": "核心维护者。", "url": "https://github.com/jonahwilliams" },
+          { "name": "Hixie", "role": "2,509 次提交", "note": "Flutter 核心人物，框架与社区影响深远。", "url": "https://github.com/Hixie" },
+          { "name": "jason-simmons", "role": "2,045 次提交", "note": "引擎与工具链核心贡献者。", "url": "https://github.com/jason-simmons" },
+          { "name": "chinmaygarde", "role": "1,783 次提交", "note": "引擎与渲染核心贡献者。", "url": "https://github.com/chinmaygarde" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "跨平台移动应用", "desc": "一套 Dart 代码构建 iOS 与 Android 应用，共享 UI 和业务逻辑。" },
+          { "title": "Web 应用", "desc": "Dart 编译为 JavaScript/WebAssembly，在 Web 上运行 Flutter UI。" },
+          { "title": "桌面应用", "desc": "支持 Windows、macOS、Linux，编译到 x64 与 ARM。" },
+          { "title": "高保真设计实现", "desc": "Material 与 Cupertino widgets、逐像素控制和强合成能力，服务设计规范落地。" },
+          { "title": "高性能动画与图形", "desc": "Skia/Impeller 硬件加速，适合复杂动画、图形、视频和文本叠加。" },
+          { "title": "热重载开发", "desc": "stateful hot reload 保持状态快速迭代 UI。" },
+          { "title": "原生能力接入", "desc": "FFI 调 native code，platform channels 调平台 API。" },
+          { "title": "嵌入式 UI toolkit", "desc": "可作为平台 UI toolkit 嵌入自研系统或设备。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "按官方文档安装 SDK 最稳；从 GitHub clone 会触发首次下载 Dart SDK。创建项目后通常用 flutter run 启动并配合热重载开发。",
+        "items": [
+          {
+            "title": "安装 Flutter", "desc": "优先按 flutter.dev 的安装文档；从 GitHub 安装会在首次运行时下载 Dart SDK。",
+            "code": "# 官方安装文档\nhttps://docs.flutter.dev/get-started/install"
+          },
+          {
+            "title": "验证工具链", "desc": "安装后用 flutter doctor 检查 SDK、平台工具与编辑器插件。",
+            "code": "flutter doctor"
+          },
+          {
+            "title": "创建项目", "desc": "创建一个 Flutter app，默认包含 Material/Cupertino 示例结构。",
+            "code": "flutter create my_app\ncd my_app"
+          },
+          {
+            "title": "运行与热重载", "desc": "运行到模拟器/设备/浏览器；修改代码后按 r 热重载，保持状态。",
+            "code": "flutter run\n# 在 flutter run 会话中按 r 触发 hot reload"
+          },
+          {
+            "title": "引入包", "desc": "从 pub.dev 找包，用 flutter pub add 添加依赖。",
+            "code": "flutter pub add some_package\nflutter pub get"
+          },
+          {
+            "title": "接入原生代码", "desc": "平台 API 用 platform channels，C/C++ 等 native library 用 FFI。",
+            "code": "# 示例：examples/platformchannel\n# 文档：platform-integration/platform-channels"
+          },
+          {
+            "title": "跟进 breaking changes", "desc": "Flutter 文档维护 breaking changes 页面，升级前必看。",
+            "code": "https://docs.flutter.dev/release/breaking-changes"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这个仓库不是单个 app 模板，而是 Flutter SDK 本体：framework、engine、工具、示例、测试、文档和大量 third_party 依赖都在里面。",
+        "tree": [
+          "flutter/",
+          "├── packages/                  Flutter framework 与核心 packages",
+          "├── engine/                    引擎相关配置与源码引用（实际 engine 通常是独立仓库）",
+          "├── dev/                       开发工具、测试与 device lab 支持",
+          "├── bin/                       flutter 命令行工具入口",
+          "├── buildtools/                构建工具",
+          "├── docs/                      仓库内文档与贡献指南",
+          "├── examples/                  示例项目，包括 platformchannel",
+          "├── third_party/               第三方依赖",
+          "├── .ci.yaml / .github/        CI 与协作配置",
+          "├── .agents/ .claude/ .gemini/ agent 协作说明",
+          "├── pubspec.yaml / pubspec.lock Dart 包配置",
+          "├── DEPS / CODEOWNERS / TESTOWNERS  依赖与所有权",
+          "├── analysis_options*.yaml    Dart 静态分析配置",
+          "└── README.md / AUTHORS / LICENSE / PATENT_GRANT"
+        ],
+        "modules": [
+          ["packages/", "Flutter framework 主体：widgets、rendering、painting、foundation、services 等包。"],
+          ["bin/", "flutter CLI 工具，负责 doctor、create、run、build 等命令。"],
+          ["dev/", "开发工具、测试脚本、设备实验室支持和 SDK 内部自动化。"],
+          ["engine/", "引擎集成入口；README 中提到的 Skia/Impeller 属于 Flutter 渲染体系。"],
+          ["examples/", "示例项目，如 platformchannel，用于展示原生互操作。"],
+          ["docs/", "贡献、架构、聊天与社区文档。"],
+          ["third_party/ 与 DEPS", "大型 SDK 的依赖管理，解释为什么 autoroll 机器人提交量巨大。"],
+          ["LICENSE 与 PATENT_GRANT", "BSD-3-Clause 外还有专利授权文件，企业采用要一起看。"]
+        ],
+        "stack": ["Dart", "Skia", "Impeller", "Flutter Engine", "Material Design", "Cupertino", "FFI", "Platform Channels", "VS Code / IntelliJ", "pub.dev"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 一开始是一句产品定义，然后给 Documentation、Install、Development wiki、Contributing 和 mailing list。简洁得像官网首页，目的就是让新用户快速跳到正确入口。Terms of service 紧随其后，明确工具会从 Google 服务器下载资源，GitHub 安装首次运行会下载 Dart SDK，升级也会触发。",
+          "About Flutter 是价值观陈述：帮助开发者创建 beautiful、fast apps，开发模型 productive、extensible、open，目标覆盖 iOS/Android/web/桌面或嵌入式 UI toolkit。它没有列具体 API，而是讲框架想解决的问题。",
+          "Beautiful user experiences 段强调设计表达和逐像素控制。它把 layered architecture、compositing、widget catalog、Cupertino、Material 串起来，说明 Flutter 为什么能实现高保真、跨端一致的设计。",
+          "Fast results 段把 Skia/Impeller 和 Dart 编译目标写清楚。这里不只是说「性能好」，而是说明底层图形库和编译产物。Productive development 只讲 hot reload，但抓住了 Flutter 开发体验的核心。",
+          "Extensible and open model 是最实用的部分：任意开发工具、VS Code/IntelliJ 插件、tens of thousands packages、FFI 与 platform channels、完全开源。最后是一长串链接定义，几乎覆盖所有关键概念。",
+          "README 的弱点是它更像产品介绍，不展开 SDK 安装细节、架构图或贡献流程；这些都跳到 docs.flutter.dev。对一个 18 万星、13,717 issues 的成熟项目来说，这种分层合理：README 负责定位，文档站负责教程。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "一套代码覆盖移动、Web、桌面，跨端 UI 一致性极强",
+          "自带渲染引擎与 widgets，不依赖原生控件外观",
+          "Skia/Impeller + Dart AOT/WebAssembly，性能路径清晰",
+          "stateful hot reload 显著提升 UI 迭代效率",
+          "pub.dev 包生态、编辑器插件、FFI 与 platform channels 生态完整",
+          "BSD-3-Clause，开源许可清晰，并有 PATENT_GRANT 文件"
+        ],
+        "watch": [
+          "13,717 issues 反映项目规模巨大，问题面和升级复杂度都很高",
+          "需要接受 Dart 语言和 Flutter 自己的 widget/rendering 体系",
+          "GitHub 安装与升级会下载 Dart SDK 等资源，并受 Google Terms 约束",
+          "Web/桌面端体验与移动端成熟度不完全一致，需按目标平台实测",
+          "引擎/Skia autoroll 提交量巨大，跟进 main 分支并不现实，生产应锁版本",
+          "原生深度集成仍要理解 FFI、platform channels 和各平台构建链"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/flutter/flutter"],
+          ["README", "https://github.com/flutter/flutter/blob/main/README.md"],
+          ["官网", "https://flutter.dev"],
+          ["安装文档", "https://docs.flutter.dev/get-started/install"],
+          ["Breaking changes", "https://docs.flutter.dev/release/breaking-changes"],
+          ["架构概览", "https://docs.flutter.dev/resources/architectural-overview"],
+          ["pub.dev", "https://pub.dev/flutter"]
+        ]
+      }
+    ]
+  }
+}

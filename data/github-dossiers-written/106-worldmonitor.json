@@ -1,0 +1,186 @@
+{
+  "koala73/worldmonitor": {
+    "asOf": "2026-12-11",
+    "verdict": "World Monitor 是一个开源的实时全球情报仪表盘：把 AI 新闻聚合、地缘政治监控、航运咽喉追踪、市场与国家风险整合成统一的态势感知界面。92,456 星、AGPL-3.0、TypeScript。它既有 3D 地球（globe.gl）+ WebGL 平面地图（deck.gl）双引擎，也有 REST API 与 MCP server（Streamable HTTP），还有 CLI、多语言 SDK 和桌面应用（Tauri 2）。最有价值的能力是跨流关联分析（军事/经济/灾害/升级信号收敛）与国家不稳定指数（CII）。可完全用 Ollama 本地跑、免 API Key。作者 koala73 一人近万次提交绝对主导。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：实时全球情报仪表盘 + REST API + MCP server，聚焦地缘政治、冲突、航运咽喉、市场与国家风险。README 日语版的定位句写得很清楚——把 AI 新闻聚合、地缘政治监控、基础设施追踪，整合进一个统一的态势感知（situational awareness）界面。TOPICS 里有 palantir、osint、situation 等标签，野心是「平民版 Palantir」。",
+          "功能相当完整：精选新闻流（AI 摘要成简报）、双地图引擎（3D 地球 globe.gl 与 WebGL 平面地图 deck.gl，共享图层目录）、跨流关联分析（ detecting 军事/经济/灾害/升级信号的收敛）、国家不稳定指数 CII（Tier-1 registry，服务端确定的 CII v14 压力评分）、金融雷达（证券交易所、大宗商品、加密货币、7 信号市场综合）。",
+          "隐私与本地化是卖点：可用 Ollama 完全本地运行、无需 API Key；单一代码库构建多个站点变体（world、tech、finance、commodity、happy、energy）；原生桌面应用用 Tauri 2，覆盖 macOS/Windows/Linux；多语言支持含原生 feed 与 RTL。",
+          "它不只是网页，而是为 agent 与脚本设计：MCP server 在 https://worldmonitor.app/mcp（Streamable HTTP，tools/list 公开、tools/call 要 X-WorldMonitor-Key 或 OAuth）、REST API（https://api.worldmonitor.app，OpenAPI spec）、CLI（npm 包 worldmonitor / wm）、零依赖 SDK（Python/Ruby/Go）。还提供 llms.txt、agent-skills manifest、api-catalog 等发现文件。",
+          "数据来自聚合的地缘政治、金融、能源、气候、航空、网络、军事、基础设施、新闻情报等外部 provider 与 API，由精选 feed 与新鲜度监控追踪。飞行数据由 ADS-B 方案 Wingbits 提供，Web 应用与 API 跑在 Vercel 上。",
+          "截至 2026-12-11，仓库 92,456 stars、14,507 forks、349 issues，创建于 2026-01-08（不到一年就 9 万星），最近推送 2026-12-11。作者 Elie Habib（koala73），一人 9,992 次提交绝对主导。许可证 AGPL-3.0-only，商用需遵守 copyleft，另售商业许可证。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "koala73/worldmonitor"],
+          ["形态", "实时全球情报仪表盘 + API + MCP server + 桌面应用"],
+          ["主语言 / 许可证", "TypeScript / AGPL-3.0-only（另有商用许可）"],
+          ["Stars / Forks", "92,456 / 14,507"],
+          ["开放 issues", "349"],
+          ["创建 / 最近推送", "2026-01-08 / 2026-12-11"],
+          ["作者", "Elie Habib（koala73，9,992 次提交主导）"],
+          ["地图引擎", "globe.gl（3D 地球）+ deck.gl（WebGL 平面地图）"],
+          ["核心分析", "跨流关联分析、国家不稳定指数 CII v14、金融雷达（7 信号）"],
+          ["本地 AI", "Ollama，免 API Key"],
+          ["站点变体", "world / tech / finance / commodity / happy / energy"],
+          ["桌面应用", "Tauri 2（macOS / Windows / Linux）"],
+          ["agent 接入", "MCP server（Streamable HTTP）、REST API、CLI（worldmonitor/wm）、SDK（Python/Ruby/Go）"],
+          ["发现文件", "llms.txt、agent-skills manifest、api-catalog"],
+          ["部署", "Vercel / Docker / 静态托管"],
+          ["主页", "https://www.worldmonitor.app"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人主导项目，Elie Habib（koala73）一人近万次提交，产品规模与迭代速度惊人。其余多为 bot 与少量社区贡献。",
+        "items": [
+          { "name": "koala73", "role": "作者 / 9,992 次提交", "note": "Elie Habib，项目创始人，产品与工程主导者，README 版权署名。", "url": "https://github.com/koala73" },
+          { "name": "dependabot[bot]", "role": "122 次提交", "note": "依赖更新 bot。", "url": "https://github.com/dependabot" },
+          { "name": "ayobamiseun", "role": "103 次提交", "note": "活跃贡献者。", "url": "https://github.com/ayobamiseun" },
+          { "name": "SebastienMelki", "role": "84 次提交", "note": "活跃贡献者。", "url": "https://github.com/SebastienMelki" },
+          { "name": "claude", "role": "53 次提交", "note": "Claude agent 参与提交的痕迹。", "url": "https://github.com/koala73" },
+          { "name": "yzxcj797", "role": "48 次提交", "note": "贡献者。", "url": "https://github.com/yzxcj797" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "全球态势感知", "desc": "在一个仪表盘里看地缘政治、冲突、航运咽喉、市场与国家风险。" },
+          { "title": "AI 新闻简报", "desc": "多类别精选新闻由 AI 摘要成简报。" },
+          { "title": "双地图可视化", "desc": "3D 地球与 WebGL 平面地图，共享图层目录。" },
+          { "title": "跨流关联", "desc": "检测军事、经济、灾害、升级信号的收敛。" },
+          { "title": "国家风险评分", "desc": "CII v14 服务端压力评分，覆盖 Tier-1 registry。" },
+          { "title": "金融雷达", "desc": "交易所、大宗商品、加密与 7 信号市场综合。" },
+          { "title": "agent / 脚本接入", "desc": "MCP server、REST API、CLI、多语言 SDK，带 llms.txt 发现文件。" },
+          { "title": "本地与桌面", "desc": "Ollama 本地 AI 免 Key；Tauri 2 原生桌面应用。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快是 git clone + npm install + npm run dev，无需环境变量即可在 localhost:3000 打开；agent 用 MCP/CLI/SDK 接入。",
+        "items": [
+          {
+            "title": "本地启动",
+            "desc": "clone、装依赖、开发模式启动，无需环境变量。",
+            "code": "git clone https://github.com/koala73/worldmonitor.git\ncd worldmonitor\nnpm install\nnpm run dev\n# 打开 http://localhost:3000，端口可用 .env.local 的 DEVPORT 改"
+          },
+          {
+            "title": "切站点变体",
+            "desc": "不同 subject 用不同 dev 命令。",
+            "code": "npm run dev:tech      # tech.worldmonitor.app\nnpm run dev:finance   # finance.worldmonitor.app\nnpm run dev:commodity\nnpm run dev:happy\nnpm run dev:energy"
+          },
+          {
+            "title": "MCP server 接入",
+            "desc": "Streamable HTTP，tools/list 公开、tools/call 要 Key 或 OAuth。",
+            "code": "# MCP: https://worldmonitor.app/mcp\n# REST: https://api.worldmonitor.app（OpenAPI spec）\n# Key: https://worldmonitor.app/pro 获取"
+          },
+          {
+            "title": "CLI 即查",
+            "desc": "npx 免安装列工具，或全局装 worldmonitor/wm。",
+            "code": "npx worldmonitor tools   # 免 Key 列出所有 MCP 工具\nnpm install -g worldmonitor   # 或 brew install worldmonitor\nworldmonitor risk IR --api-key wmxxx"
+          },
+          {
+            "title": "SDK 集成",
+            "desc": "零依赖官方客户端：Python/Ruby/Go。",
+            "code": "# Python: worldmonitor-sdk\n# Ruby: worldmonitor\n# Go: github.com/koala73/worldmonitor/sdk/go"
+          },
+          {
+            "title": "自托管 / 构建",
+            "desc": "Vercel、Docker、静态托管；构建前跑 typecheck 与 build:full。",
+            "code": "npm run typecheck\nnpm run build:full\n# 详见 SELF_HOSTING.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个庞大的 monorepo：Web 应用、API、桌面、CLI、SDK、MCP、多个 Dockerfile 与 worker 都在一个代码库，支撑多站点变体与多形态分发。",
+        "tree": [
+          "worldmonitor/",
+          "├── src/                     Web 应用前端（React/Vite，多站点变体）",
+          "├── api/ server/ middleware.ts  API 与服务端",
+          "├── convex/                  后端数据层（Convex）",
+          "├── workers/                 后台任务",
+          "├── src-tauri/                Tauri 2 桌面应用",
+          "├── cli/                     worldmonitor CLI",
+          "├── sdk/                     Python / Ruby / Go SDK",
+          "├── mcp/ server.json mcp.json MCP server 与配置",
+          "├── data/ proto/            数据与协议定义",
+          "├── skills/ claude-plugin/ antigravity-plugin/  agent skills 与插件",
+          "├── docs/ CONCEPTS.md ARCHITECTURE.md  文档",
+          "├── Dockerfile* docker-compose.yml  多用途容器",
+          "├── gemini-extension.json glama.json plugin.json  各平台扩展清单",
+          "├── index.html country.html market.html 等  多页面入口",
+          "├── llms.txt / agent-skills manifest / api-catalog  发现文件",
+          "├── tests/ e2e/ playwright.config.ts  测试",
+          "└── README.md（多语言）/ LICENSE（AGPL-3.0）"
+        ],
+        "modules": [
+          ["src/ + 多页面 HTML", "Web 仪表盘与站点变体，共享地图图层目录与组件。"],
+          ["api/ server/ convex/", "REST API、MCP server 后端、Convex 数据层与服务端 CII 计算。"],
+          ["src-tauri/", "Tauri 2 原生桌面应用，覆盖三大桌面平台。"],
+          ["cli/ + sdk/", "命令行为与多语言零依赖 SDK，支撑程序化访问。"],
+          ["workers/ + 多个 Dockerfile", "数据抓取、种子 bundle、digest 通知、umami 等后台任务。"],
+          ["skills/ + 各 plugin 目录", "面向 Claude/Gemini/Antigravity 的 agent skills 与插件清单。"],
+          ["llms.txt / api-catalog", "agent 发现文件，体现为 AI 优先的设计。"],
+          ["docs/ CONCEPTS.md ARCHITECTURE.md", "功能全表、架构、数据源、算法说明。"]
+        ],
+        "stack": ["TypeScript", "React/Vite", "globe.gl / deck.gl", "Tauri 2", "Convex", "MCP", "Ollama", "AGPL-3.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "抓取到的是日语版 README。开头定位：实时全球情报仪表盘，把 AI 新闻聚合、地缘政治监控、基础设施追踪整合进统一态势感知界面。主功能一长串：精选新闻、双地图引擎、跨流关联、CII、金融雷达、本地 AI、站点变体、桌面应用、多语言 RTL。",
+          "「支持状况」段列出各站点变体与桌面二进制的维护状态表，明确哪些形态可放心依赖，并把所有 issue 汇入同一 backlog triage。这种「坦白哪些稳、哪些 experimental」的写法对用户负责。",
+          "Quick start 很干脆：clone → npm install → npm run dev → localhost:3000，并强调「无需环境变量即可运行」，部分数据源才需要凭据（见 .env.example）。随后给出各站点变体的 dev 命令与部署指南（Vercel/Docker/静态）。",
+          "「程序化访问」段是为 agent 时代准备的：MCP server（Streamable HTTP，tools/list 公开、tools/call 鉴权）、REST API（OpenAPI spec）、CLI（npx 即查、全局装、Homebrew）、零依赖 SDK（Python/Ruby/Go），以及 llms.txt、agent-skills manifest、api-catalog 三类发现文件。",
+          "数据、致谢与版权段很仔细：飞行数据由 Wingbits 提供，Web/API 由 Vercel 支持，数据源分类目录链接，贡献指南，AGPL-3.0-only 授权与商用许可说明，版权归 Elie Habib。安全致谢段公开致谢一位研究者披露的三个安全问题（IPC 命令暴露、信任边界、凭据注入），体现对安全的重视。",
+          "整体看，这是一份「产品矩阵型」README：它要同时讲清一个代码库衍生出的网页、变体、桌面、API、CLI、SDK、MCP 七种形态。9 万星、作者一人主导，把这么复杂的信息架构组织得条理清晰，本身就是产品能力的体现。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "地缘政治/冲突/航运/市场/国家风险一屏统览，态势感知能力强",
+          "双地图引擎 + 跨流关联 + CII + 金融雷达，分析深度在同类里突出",
+          "MCP + REST + CLI + SDK + llms.txt，agent 与脚本接入完整",
+          "Ollama 本地跑、免 API Key，隐私与成本友好",
+          "单代码库多站点变体 + Tauri 桌面应用，形态丰富",
+          "9 万星、活跃迭代、文档与数据源目录齐全"
+        ],
+        "watch": [
+          "AGPL-3.0 传染性强，商用集成要看清条款或买商业许可",
+          "作者一人近万提交，bus factor 风险高",
+          "数据源众多，个别 feed 的可靠性/时效性需自行评估",
+          "MCP tools/call 与部分功能要 API Key（worldmonitor.app/pro）",
+          "项目不到一年、迭代极快，API 与功能可能变动",
+          "349 issues 中部分站点变体/桌面二进制可能不如主站稳定，需看支持状况表"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/koala73/worldmonitor"],
+          ["README", "https://github.com/koala73/worldmonitor/blob/main/README.md"],
+          ["官网", "https://www.worldmonitor.app"],
+          ["MCP server", "https://worldmonitor.app/mcp"],
+          ["REST API", "https://api.worldmonitor.app"],
+          ["自托管指南", "https://github.com/koala73/worldmonitor/blob/main/SELF_HOSTING.md"]
+        ]
+      }
+    ]
+  }
+}

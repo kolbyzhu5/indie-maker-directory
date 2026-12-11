@@ -1,0 +1,182 @@
+{
+  "dream-num/univer": {
+    "asOf": "2026-12-11",
+    "verdict": "Univer 不是一个在线 Office 产品，而是一套让你把 Office 编辑、计算、协作与文件处理嵌进自己产品的 SDK，并且明确面向人和 AI agent。它把 Web SDK 核心以 Apache-2.0 开源：内容模型、插件系统、命令系统、公式引擎、渲染引擎、Facade APIs、Sheets 与 Docs 编辑能力都在这里；Server SDK、商业 Web SDK 插件和 AI SDK 扩展单独授权。它的技术深度在架构：Feature/Product/Core 三层插件、Command/Mutation/Operation 区分、跨功能撤销重做、Facade API、Headless 复用、Worktree/Facade 驱动 Agent 编辑。32,625 星，适合要做 AI Office 底座的团队，不适合只想找一个现成 Excel 替代品的人。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：用来自建 Office 应用的 SDK。README 的定位是 Build your own AI office with Univer Office SDK，把 editing、calculation、collaboration、file processing 带进你的产品，服务人类用户和 AI agent。产品族覆盖 spreadsheets、documents、presentations、relational tables、canvases 和 PDFs。",
+          "必须先把产品边界讲清。这个仓库提供的是 Web SDK 核心，Apache-2.0，包括内容模型与 snapshot 格式、插件与依赖管理、命令系统、公式与渲染引擎、Facade APIs、UI foundation、Sheets 和 Docs 编辑能力。商业 Web SDK 插件、Server SDK、商业 AI SDK 扩展单独分发和授权。换句话说，开源部分已经能做可嵌入的表格/文档编辑器，但完整 Office 产品能力不是全开源。",
+          "Web SDK 是基础层：内容模型、编辑、渲染、公式计算、Facade APIs。你可以把插件组合成嵌入式编辑器，也可以复用内容模型、commands 和 calculation 做 Headless 处理。Server SDK 增加实时协作、编辑历史和 Office 文件导入导出；AI SDK 把 Office 能力接给现有 agent 和 workflow，提供内容工具、执行与审阅集成。",
+          "它的架构不是「一个 giant editor 组件」，而是插件组合。README 把插件分三层：Feature Plugins 如 sheets-filter、sheets-data-validation；Product Plugins 如 sheets、sheets-ui；Core Framework & Plugins 如 Core、Render Engine、Formula Engine、UI Plugin。逻辑插件负责模型、服务、controller、command/mutation 和 Facade API；UI 插件负责 view、menu、shortcut、panel 和交互。",
+          "最能体现工程深度的是跨功能编辑与撤销重做。README 举例：在 filter range 中插入行，既改变基础表格内容，也改变 filter range；撤销必须一起恢复。Univer 用 Command 编排业务动作，Mutation 改 snapshot 中可序列化的内容，Operation 改临时状态；每个 feature 提供 forward/inverse mutations，IUndoRedoService 把它们合成一条用户可撤销记录。Interceptor 和 reference-range handler 给 feature 协作留出明确扩展点。",
+          "应用与 Agent 不应直接依赖内部服务，而应通过 Facade APIs。FWorkbook、FWorksheet、FRange 是应用侧对象；univerAPI.Event 与 univerAPI.Enum 提供 typed events 和枚举；BeforeCommandExecute 可以检查或取消执行，CommandExecuted 用于监听。AI SDK 则基于 Headless 内容模型、commands、calculation 和 Facade APIs，让 Agent 可以 inspect、find API、执行读写、捕获 mutations、截图验证渲染结果，并在 Worktree draft 中多轮编辑后交人工 review。",
+          "截至 2026-12-11，仓库 32,625 stars、2,842 forks、187 issues，创建于 2022-09-29，最近推送 2026-12-11。贡献榜前列 jikkai、DR-Univer、wpxp123456、wzhudev、Dushusir、weird94、Jocs，明显是团队化长期维护。运行时兼容 Edge/Chrome >=88、Firefox >=90、Safari >=14.1、Electron >=12、Node Headless >=18.17、仓库开发 Node >=22.18。",
+          "判断：Univer 是「AI Office 基础设施」而不是「AI Office 成品」。如果你要在产品里嵌入真正可编辑、可协作、可被 agent 操作的 Office 内容，它非常值得研究；如果你只是想 opensource 版 Excel，它会被商业边界和复杂度劝退。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "dream-num/univer（Apache-2.0）"],
+          ["形态", "可嵌入 Office SDK / AI Office 基础架构"],
+          ["主语言 / 许可证", "TypeScript / Apache-2.0（本仓库开源核心）"],
+          ["Stars / Forks", "32,625 / 2,842"],
+          ["开放 issues", "187"],
+          ["创建 / 最近推送", "2022-09-29 / 2026-12-11"],
+          ["官网", "https://univer.ai"],
+          ["开源核心", "内容模型、snapshot、插件/DI、命令系统、公式引擎、渲染引擎、Facade APIs、Sheets/Docs 编辑"],
+          ["商业边界", "商业 Web SDK 插件、Server SDK、AI SDK 扩展、Slides/Boards 等单独授权"],
+          ["产品族", "Sheets、Docs、Slides、Relational Tables、Canvases、PDF"],
+          ["架构分层", "Core Framework、Product Plugins、Feature Plugins、UI Plugins"],
+          ["编辑模型", "Command / Mutation / Operation + IUndoRedoService + Interceptors"],
+          ["Agent 能力", "Headless 编辑、Facade APIs、事件、API reference、渲染截图、Worktree draft、AI SDK"],
+          ["运行时", "Edge/Chrome >=88、Firefox >=90、Safari >=14.1、Electron >=12、Node Headless >=18.17"],
+          ["开发栈", "pnpm workspace、Turbo、Vitest、React 18 view layer、ESLint、Storybook"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "贡献榜显示这是团队化、长期维护的大型基础设施项目。jikkai 以 1,371 次提交领先，DR-Univer 680 次，wpxp123456 655 次，wzhudev 574 次，Dushusir 547 次。多人高强度提交说明它不是个人实验，而是持续产品化工程。",
+        "items": [
+          { "name": "dream-num", "role": "组织", "note": "Univer / DreamNum 官方组织。", "url": "https://github.com/dream-num" },
+          { "name": "jikkai", "role": "1,371 次提交", "note": "最高频贡献者，核心工程主力。", "url": "https://github.com/jikkai" },
+          { "name": "DR-Univer", "role": "680 次提交", "note": "团队账号或核心贡献者。", "url": "https://github.com/DR-Univer" },
+          { "name": "wpxp123456", "role": "655 次提交", "note": "核心贡献者。", "url": "https://github.com/wpxp123456" },
+          { "name": "wzhudev", "role": "574 次提交", "note": "核心贡献者。", "url": "https://github.com/wzhudev" },
+          { "name": "Dushusir", "role": "547 次提交", "note": "核心贡献者。", "url": "https://github.com/Dushusir" },
+          { "name": "weird94", "role": "442 次提交", "note": "核心贡献者。", "url": "https://github.com/weird94" },
+          { "name": "Jocs", "role": "349 次提交", "note": "核心贡献者。", "url": "https://github.com/Jocs" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "嵌入表格编辑器", "desc": "用 @univerjs/presets 与 @univerjs/preset-sheets-core 在 Vite/React 等应用里嵌入可编辑 Sheet。" },
+          { "title": "嵌入文档编辑器", "desc": "复用 Docs 富文本、段落、列表、超链接、评论与绘图能力。" },
+          { "title": "Headless 内容处理", "desc": "在 Node.js 中复用内容插件、模型、commands 和计算，做自动编辑、snapshot 生成与批处理。" },
+          { "title": "复杂撤销重做", "desc": "Command 组合跨 feature mutations，让插入行等影响多个模块的操作一次撤销。" },
+          { "title": "协作与文件转换", "desc": "通过 Server SDK 做实时协作、历史、XLSX/DOCX/PPTX 导入导出（商业边界需确认）。" },
+          { "title": "Agent 编辑 Office", "desc": "AI SDK 基于 Facade 和 Headless 能力，让 agent 检查、编辑、截图验证并交付草稿。" },
+          { "title": "自建 Office 产品", "desc": "复用 engines、UI components、DI、command/undo 系统开发自己的编辑器或垂直 Office 应用。" },
+          { "title": "应用数据绑定", "desc": "通过 Facade APIs 把业务数据写入 cell，读取公式结果，保存 JSON snapshot。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "大多数场景用 Preset；只有需要精细控制插件、locale 和 Facade 注册时才上 Plugin Mode。不要混用两者。",
+        "items": [
+          {
+            "title": "安装 Preset", "desc": "快速开始只需要开源包，不需要商业 license 或 Server SDK。",
+            "code": "pnpm add @univerjs/presets @univerjs/preset-sheets-core"
+          },
+          {
+            "title": "初始化表格编辑器", "desc": "页面先准备容器，再 createUniver；返回 univerAPI 用于读写内容。",
+            "code": "import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core'\nimport UniverPresetSheetsCoreEnUS from '@univerjs/preset-sheets-core/locales/en-US'\nimport { createUniver, LocaleType, mergeLocales } from '@univerjs/presets'\nimport '@univerjs/preset-sheets-core/lib/index.css'\n\nconst { univerAPI, univer } = createUniver({\n  locale: LocaleType.EN_US,\n  locales: { [LocaleType.EN_US]: mergeLocales(UniverPresetSheetsCoreEnUS) },\n  presets: [UniverSheetsCorePreset({ container: 'app' })]\n})\nuniverAPI.createWorkbook({})"
+          },
+          {
+            "title": "写入并读取公式结果", "desc": "等生命周期进入 Steady 后再编辑新 workbook；用 onCalculationResultApplied 读取重算结果。",
+            "code": "const workbook = univerAPI.getActiveWorkbook()!\nconst sheet = workbook.getActiveSheet()\nsheet.getRange('A1:D4').setValues([\n  ['Item', 'Quantity', 'Unit price', 'Amount'],\n  ['Seats', 2, 25, '=B2*C2'],\n  ['Support', 1, 100, '=B3*C3'],\n  ['Total', '', '', '=SUM(D2:D3)']\n])\nsheet.getRange('B2').setValue(4)\nuniverAPI.getFormula().onCalculationResultApplied().then(() => {\n  console.log(sheet.getRange('D4').getValue())\n  localStorage.setItem('quotation', JSON.stringify(workbook.save()))\n})"
+          },
+          {
+            "title": "恢复 snapshot", "desc": "workbook.save() 返回 JSON snapshot，不等同于 XLSX 文件转换；恢复时用 snapshot 创建 workbook。",
+            "code": "const saved = localStorage.getItem('quotation')\nif (saved) univerAPI.createWorkbook(JSON.parse(saved))"
+          },
+          {
+            "title": "组件卸载时 dispose", "desc": "React/Vue 等组件 frameworks 要保留 univer 实例并在 unmount 时销毁。",
+            "code": "univer.dispose()"
+          },
+          {
+            "title": "Plugin Mode", "desc": "需要精细控制时手动安装 @univerjs/core、design、docs、sheets、formula、render、ui 等包，并注册 Facade extensions；不要与 Preset 同时用。",
+            "code": "const univer = new Univer({ ... })\nuniver.registerPlugin(...)\nconst univerAPI = FUniver.newAPI(univer)\nuniverAPI.createWorkbook({})"
+          },
+          {
+            "title": "Headless 与 Agent", "desc": "Node Headless 至少 18.17；AI SDK/Agent 集成通过 Facade APIs、事件、渲染截图和 Worktree review 完成。",
+            "code": "# 文档：Headless Univer / AI SDK / API Stability Policy\n# 保持 @univerjs/* 协调发布包版本一致"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "monorepo 结构非常标准：packages 放核心引擎和插件，presets 放组合好的安装入口，examples 是 Vite workbench，common 是内部工具，tests 是集成测试，docs 是架构说明与图片。",
+        "tree": [
+          "univer/",
+          "├── packages/                 Core、 engines、document types、UI plugins、feature plugins",
+          "├── presets/                  Sheets Core 等组合式预设",
+          "├── examples/                 all-in-one Vite workbench",
+          "├── common/                   内部工具、Storybook 与共享配置",
+          "├── tests/                    额外集成测试项目",
+          "├── docs/                     架构说明、图片、API stability 与仓库文档",
+          "├── scripts/                  构建、校验与发布脚本",
+          "├── pnpm-workspace.yaml / turbo.json / vitest.workspace.ts   monorepo 工程配置",
+          "├── eslint.config.ts / commitlint.config.cjs / verso.toml   代码与版本规范",
+          "├── DREAMNUM.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md",
+          "└── README.md / LICENSE / CHANGELOG.md"
+        ],
+        "modules": [
+          ["packages/core", "内容模型、snapshot、插件管理、依赖注入、命令系统与生命周期。"],
+          ["packages/engine-formula", "公式计算引擎；Facade 的 getFormula() 与 onCalculationResultApplied 依赖它。"],
+          ["packages/engine-render", "Canvas 渲染与布局引擎；Docs 富文本与 Sheet 渲染共享底层能力。"],
+          ["packages/sheets / sheets-ui / sheets-formula", "Sheet 产品插件和 UI/公式扩展。"],
+          ["packages/docs / docs-ui", "Docs 内容模型、富文本编辑与 UI。"],
+          ["presets/", "把插件、locale 和 Facade 注册组合成 createUniver 可直接使用的入口。"],
+          ["examples/", "本地浏览器开发 workbench，启动 pnpm dev 后可直接调试 Sheets/Docs。"],
+          ["docs/API_STABILITY.md", "扩展点稳定性政策；依赖内部机制前必须读。"]
+        ],
+        "stack": ["TypeScript", "pnpm workspace", "Turbo", "Vitest", "React 18", "Canvas rendering", "Formula engine", "DAG/Plugin DI", "OT collaboration", "Facade APIs", "Apache-2.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头直接给结论：Build your own AI office with Univer Office SDK。紧接着说明它提供 editing、calculation、collaboration、file processing，面向 people and existing agents，用你自己的数据和权限。这个定位比「开源 Excel」高一层：它卖的是 Office 能力底座。",
+          "What is Univer? 把产品拆成 Web SDK、Server SDK、AI SDK 三层。Web SDK 是 foundation，提供内容模型、编辑、渲染、公式和 Facade APIs；Server SDK 提供实时协作、历史和文件转换；AI SDK 把 Office 能力交给现有 agent 和 workflow。随后明确本仓库开源范围与商业边界，这一段对选型极其重要。",
+          "Open-source capabilities 用表格列出开源能力：Sheets 编辑与布局（样式、合并单元格、富文本、冻结、浮动图片、撤销重做），Sheets 数据与计算（公式、命名范围、筛选、排序、数据验证、条件格式、超链接、评论、查找替换），Docs（富文本、段落、列表、链接、评论、绘图）。README 还提醒 demo 展示的是更宽的 Office SDK，包含商业能力，别误以为都在开源包里。",
+          "Quick start 用 @univerjs/presets 和 @univerjs/preset-sheets-core 几行代码起一个 Sheet 编辑器；Connect your application to editable content 则用报价单例子讲 Facade APIs、公式重算、snapshot 保存。这个例子很实用，因为它展示了业务数据、公式计算和应用持久化之间的闭环。",
+          "Open-source architecture 是 README 的技术高潮。它讲三层插件、逻辑/UI 插件职责、DependentOn、DI、instance-scoped injector、disposable registration、feature 内部结构、Command/Mutation/Operation、跨功能 undo/redo、interceptor、reference-range handler 和测试策略。对做复杂编辑器的团队，这部分比快速开始更有价值。",
+          "后半部分讲 AI SDK、CLI 与生态（Univer CLI、DeepSeek Harness、WorkBuddy、OpenClaw、SDK Skills）、Workspace 参考应用、文档社区、安全、赞助和许可。许可证边界和运行时兼容写得非常细，说明项目在认真处理企业接入问题。整份 README 像一份产品白皮书加架构指南，信息密度高，但不适合完全新手。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "开源核心范围大，内容模型、公式、渲染、插件、Facade、Sheets/Docs 都能用",
+          "架构严谨，Command/Mutation/Operation 与跨 feature undo/redo 适合复杂编辑器",
+          "Facade APIs 给应用与 Agent 稳定入口，避免依赖内部服务",
+          "Headless 与 Web SDK 复用同一套模型和命令，适合服务端自动化与 AI 工作流",
+          "AI SDK、Worktree、渲染截图与审阅流程说明项目认真面向 agent 场景",
+          "文档、许可证边界、运行时兼容与 API stability policy 都写得很清楚"
+        ],
+        "watch": [
+          "商业边界复杂：Server SDK、AI SDK 扩展、Slides/Boards、XLSX/DOCX/PPTX 转换等多处需单独授权",
+          "架构复杂，插件、DI、命令系统、Facade 扩展的学习曲线不低",
+          "Preset 与 Plugin Mode 不能混用，版本一致性和 locale/style/Facade 注册容易出错",
+          "workbook.save() 是 JSON snapshot，不是 XLSX 导入导出，概念不能混淆",
+          "React 18/19 支持好，但 16.9/17 只是最小兼容；旧构建工具可能要 path mapping",
+          "187 issues 和快速迭代意味着 API 稳定性仍需靠 API Stability Policy 与版本锁定管理"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/dream-num/univer"],
+          ["README", "https://github.com/dream-num/univer/blob/main/README.md"],
+          ["官网", "https://univer.ai/"],
+          ["文档", "https://docs.univer.ai/"],
+          ["功能对比", "https://univer.ai/compare"],
+          ["API Reference", "https://docs.univer.ai/reference/classes/univer"],
+          ["贡献指南", "https://github.com/dream-num/univer/blob/main/CONTRIBUTING.md"]
+        ]
+      }
+    ]
+  }
+}

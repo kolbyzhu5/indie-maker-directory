@@ -1,0 +1,161 @@
+{
+  "backnotprop/plannotator": {
+    "asOf": "2026-12-11",
+    "verdict": "你和编码 agent 之间缺失的「审阅层」——一个本地、浏览器驱动的审阅界面，当 agent 提出决策、计划、HTML 或干完活时自动弹出，让你在上面标注、评论、改代码，一键把反馈发回 agent 继续干。1.7 万星，Apache-2.0，TypeScript，作者 backnotprop（个人开发者，近 1.6 万次提交）。支持 Claude Code、Codex、Copilot CLI、Gemini CLI、OpenCode、Kiro、Droid、Amp 等几乎所有主流 agent；新推出的 Plannotator Inbox 还能接个人助理（Grok Bot、Muse、Hermes、OpenClaw）。覆盖文档/计划审阅、代码审查（diff 评论、建议代码，支持 Git/GitButler/Jujutsu/Perforce/GitHub/GitLab）、HTML 实时站点标注、引导式审查（agent 把 diff 按重要性分章）。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个本地的、浏览器驱动的审阅界面，让你在 AI 编码 agent 工作时始终「在环」（in the loop）——agent 提计划、做决策、生成 HTML 或干完活，界面自动打开，你标注评论后一键把反馈发回 agent 执行。1.7 万星，Apache-2.0。",
+          "README 的新功能公告很关键：Plannotator Inbox 是你与多 agent 工作之间缺失的审阅层——它把决策、原型、变体、计划等一切你需要跟进的东西聚合呈现，支持所有编码 agent 和个人助理。核心理念是「stay in the loop and on top of agents」：不是让 agent 自顾自跑，而是给人一个明确的审阅/决策入口。",
+          "它通过插件、hooks 和命令直接嵌进你的 agent。当 agent 提出决策、计划、HTML 或完成工作时，app 在浏览器里打开，你标注、评论、直接把反馈发给 agent 去执行。支持面极广：Claude Code、Codex、Copilot CLI、Gemini CLI、OpenCode、Kiro、Droid、Amp、DeepSeek Harness、ZCode、Pi；Inbox 还接个人助理（Grok Bot、Muse、Hermes、OpenClaw）。",
+          "三大能力面。一是文档/计划/消息审阅：标注计划、规格、消息、HTML，把反馈发回 agent；Plan mode 无需命令——通过各 harness 的 hooks 接入，agent 一创建计划，Markdown 审阅界面就打开。二是代码审查：审本地改动或远端 PR，在 diff 上评论、建议代码，评论回到 agent；支持 Git、GitButler、Jujutsu(jj)、Perforce(p4)、GitHub、GitLab；大改动可以按 Guide（Cmd/Ctrl+Shift+G），让 agent 把 diff 按重要性分章——核心改动在前，然后是影响面，最后是胶水代码，每章配简短概览。三是 HTML artifacts 与实时站点：标注渲染后的 HTML 文件或本机跑的站点，本地地址通过代理打开真实页面、hot reload 保持可用（plannotator annotate http://localhost:5173）。",
+          "Inbox 是新的重点：一个本地窗口，agent 边干活边给你留消息、问题、文件和引导式审查，你点一下回答问题、标注文件、准备好就按 Send，回复回到发起的会话——你操作时不会占着 agent 会话。Claude Code、Pi、OpenCode 通过插件连，其它 agent 用 MCP（plannotator inbox mcp），plannotator inbox --help 是给 agent 读的指南。",
+          "还有终端形态：Herdr Annotate 把 Plannotator 式审阅带进终端（在 Herdr 里标注终端文本、审阅整份 Markdown 和 agent 回复，反馈直接作为 agent 下一条消息）；也可单独装 plannotator-tui（brew install plannotator/tap/plannotator-tui）。共享功能：把计划发成链接，同事标注后你导入反馈给 agent；小分享放在链接里，大分享加密上传、7 天过期，可用 PLANNOTATOR_SHARE=disabled 关掉。团队有 Workspaces 等候名单。",
+          "安装一个脚本覆盖几乎所有 agent：curl -fsSL https://plannotator.ai/install.sh | bash（Windows 用 install.ps1），它装二进制、自动检测已装 agent、为每个配置 hooks/skills/slash 命令；--minimal 只装二进制。卸载逻辑写得很细：默认保留本地计划/历史/草稿/设置，--purge 全删（需在提示里输入 purge，本地数据不可恢复），--dry-run 预览，非交互需 --yes。作者 backnotprop 一人贡献近 1.6 万次提交（绝对个人项目），有中文/越南语 README、spec/、adr/、多 worktree 的 bun monorepo。官网 plannotator.ai。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "backnotprop/plannotator（Apache-2.0，另有 MIT 文件）"],
+          ["形态", "本地浏览器审阅界面 + Inbox + TUI + CLI"],
+          ["主语言 / 协议", "TypeScript（bun monorepo）/ Apache-2.0"],
+          ["Stars / Forks", "17,168 / 1,401"],
+          ["开放 issues", "178"],
+          ["创建 / 最近推送", "2025-12-28 / 2026-12-11"],
+          ["作者 / 主页", "backnotprop / plannotator.ai"],
+          ["支持 agent", "Claude/Codex/Copilot CLI/Gemini/OpenCode/Kiro/Droid/Amp/DeepSeek/ZCode/Pi 等"],
+          ["三大审阅", "文档计划 · 代码审查 · HTML 实时站点"],
+          ["代码审查后端", "Git · GitButler · Jujutsu · Perforce · GitHub · GitLab"],
+          ["Inbox", "本地窗口聚合 agent 消息/问题/文件；插件或 MCP 接入"],
+          ["共享", "链接分享，大内容加密上传 7 天过期，可关闭"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "极强的个人项目——backnotprop 一人贡献 15924 次提交，其余贡献者都在几十次量级。这类高强度单人项目迭代快，但 bus factor 极低。",
+        "items": [
+          { "name": "backnotprop", "role": "作者 · 15924 次提交", "note": "绝对主力，项目设计者与实现者。", "url": "https://github.com/backnotprop" },
+          { "name": "Juupeee", "role": "53 次提交", "note": "", "url": "https://github.com/Juupeee" },
+          { "name": "rudycelekli", "role": "35 次提交", "note": "", "url": "https://github.com/rudycelekli" },
+          { "name": "bendrucker", "role": "27 次提交", "note": "", "url": "https://github.com/bendrucker" },
+          { "name": "leoreisdias", "role": "24 次提交", "note": "", "url": "https://github.com/leoreisdias" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "计划审阅", "desc": "agent 一创建计划，Markdown 审阅界面自动打开，标注后发回；Plan mode 走各 harness hooks，无需命令。" },
+          { "title": "代码审查", "desc": "审本地改动/远端 PR，diff 评论 + 建议代码，支持 Git/GitButler/jj/p4/GitHub/GitLab。" },
+          { "title": "引导式审查", "desc": "按 Guide 让 agent 把 diff 按重要性分章，核心改动优先，每章配概览。" },
+          { "title": "HTML 实时标注", "desc": "标注本机站点或 HTML 文件，本地代理打开真实页面且 hot reload 可用。" },
+          { "title": "Plannotator Inbox", "desc": "一个本地窗口收 agent 的消息/问题/文件，点一下回复即回到对应会话，不占着 agent。" },
+          { "title": "终端 + 分享", "desc": "Herdr Annotate/TUI 在终端审阅；计划发链接给同事标注后导入，大分享加密 7 天过期。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "一个安装脚本覆盖几乎所有 agent；装好后 agent 提计划/完成工作时界面自动弹出，或用 slash 命令主动标注。",
+        "items": [
+          {
+            "title": "安装（Mac/Linux/WSL）", "desc": "一个脚本装二进制并自动为检测到的 agent 配 hooks/skills/命令。",
+            "code": "curl -fsSL https://plannotator.ai/install.sh | bash\n# Windows: irm https://plannotator.ai/install.ps1 | iex\n# 只装二进制：加 --minimal 或 export PLANNOTATOR_MINIMAL=1"
+          },
+          {
+            "title": "标注文档/计划", "desc": "slash 命令标注本地文件、目录、URL 或 agent 最后一条消息。",
+            "code": "/plannotator-annotate README.md\n/plannotator-annotate src/\n/plannotator-annotate https://docs.rs/...\n/plannotator-last   # 标注 agent 最后一条消息"
+          },
+          {
+            "title": "代码审查", "desc": "审未提交改动、GitHub PR、GitLab MR，或 GitButler 工作区/静态 diff。",
+            "code": "/plannotator-review\n/plannotator-review <github-pr-url>\nplannotator review --gitbutler\nplannotator review --patch-file reading.diff"
+          },
+          {
+            "title": "HTML 实时站点", "desc": "本地代理打开真实页面，hot reload 保持可用。",
+            "code": "plannotator annotate http://localhost:5173"
+          },
+          {
+            "title": "Inbox / CLI", "desc": "agent 用 MCP 或插件连 Inbox；CLI 管理会话与归档。",
+            "code": "plannotator inbox mcp\nplannotator inbox --help   # 给 agent 读的指南\nplannotator sessions\nplannotator sessions --open 1\nplannotator archive"
+          },
+          {
+            "title": "卸载", "desc": "默认保留本地数据；--purge 需输入 purge 确认，--dry-run 预览，非交互需 --yes。",
+            "code": "# plannotator uninstall [--purge] [--dry-run] [--yes]"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "bun + turbo monorepo，apps/ 放应用、packages/ 放共享包，配 spec、adr、多 agent 插件目录与打包产物。",
+        "tree": [
+          "plannotator/",
+          "├── apps/                应用（浏览器审阅界面、Inbox、TUI 等）",
+          "├── packages/            共享包（agent 适配、MCP、核心逻辑）",
+          "├── bin/ / build/        二进制入口与构建",
+          "├── spec/ / adr/         规格与架构决策记录",
+          "├── .agents/ / .claude-plugin/ / .factory-plugin/  多 agent 插件",
+          "├── docs/                文档",
+          "├── scripts/ / patches/ / vendor/  脚本、补丁、依赖",
+          "├── tests/               测试",
+          "├── openpackage.yml / bun.lock / bunfig.toml / turbo.json",
+          "├── README.md / README.zh-CN.md / README.vi.md / SECURITY.md",
+          "└── LICENSE-APACHE / LICENSE-MIT"
+        ],
+        "modules": [
+          ["apps/", "审阅界面、Inbox、TUI 等应用形态，本地浏览器驱动。"],
+          ["packages/", "agent 插件适配、MCP server（plannotator inbox mcp）、共享逻辑。"],
+          ["spec/ + adr/", "规格与架构决策记录，说明设计取舍。"],
+          ["多 agent 插件目录", "为 Claude/Codex/Pi/OpenCode 等配置 hooks、skills、slash 命令。"],
+          ["bin/ + build/", "安装脚本分发的二进制，跨平台安装路径。"]
+        ],
+        "stack": ["TypeScript", "Bun", "Turbo monorepo", "Apache-2.0/MIT", "MCP", "多 agent hooks", "本地浏览器"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 是多语言的（English / 简体中文 / Tiếng Việt），开头用三行概括：你需要的一切标注与跟进工具、Inbox Surface + Artifacts + Code Review。NEW 公告把 Plannotator Inbox 定位为「你与多 agent 工作之间缺失的审阅层」，并列支持的所有 agent 与个人助理。",
+          "接下来三段讲三大能力：Review documents/plans/messages（标注后发回 agent）；Code Review（diff 评论、建议代码、多 VCS 支持、引导式审查）；Plannotator Inbox（本地窗口聚合 agent 消息，点击回复不占会话，插件/MCP 接入）。Herdr Annotate 段讲终端形态，HTML artifacts 段讲实时站点标注与 guided reviews。",
+          "Commands 段按 Annotate、Code review、Plan mode、CLI、AI built in、Sharing 分类给完整命令；Sharing 段把隐私边界讲清楚（小分享在链接里、大分享加密上传 7 天过期、持有链接可读、可关闭）。Install 段最详细：一个脚本覆盖所有 agent、--minimal 只装二进制、pin 版本的行为、更新路径（尤其 Claude 插件需 marketplace update + plugin update + 重启）、Claude Code 2.1.287+ 的非阻塞改进行为与 PLANNOTATOR_CLAUDE_MOD 开关。",
+          "Uninstall 段把卸载的精细规则写得极认真：默认保留本地数据、--purge 需输入确认词、本地数据不可恢复、非交互需 --yes、host 集成总是卸载一部分、遇到无法安全清理的 host 会点名阻塞的插件管理器并停下——这种对「不可逆操作要强确认、默认否定」的坚持，与 ai-memory 等同类项目一致，体现作者对数据安全的重视。整份 README 功能密集但结构清晰，是「产品能力 + 命令手册 + 安装/卸载边界」的完整文档。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "精准补上人机协作的「审阅层」，让 agent 工作始终可控在环",
+          "支持面极广（十余种编码 agent + 个人助理），一个安装脚本全覆盖",
+          "三大审阅 + Inbox + 引导式审查 + 终端形态，功能立体完整",
+          "共享与卸载的隐私/不可逆边界设计得很细致谨慎",
+          "Apache-2.0、多语言文档、spec/adr 齐备，工程质量高"
+        ],
+        "watch": [
+          "强个人项目（作者近 1.6 万次提交），bus factor 极低",
+          "需要在浏览器里审阅，习惯纯终端工作流的人要适应（虽有 TUI 补充）",
+          "功能很多（Inbox/引导审查/共享/MCP），学习与配置面不小",
+          "host 插件变动可能影响 hook 集成，更新时要留意 Claude 插件两步更新规则",
+          "分享功能默认持有链接可读，敏感计划需注意分享范围"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/backnotprop/plannotator"],
+          ["官网", "https://plannotator.ai"],
+          ["中文 README", "https://github.com/backnotprop/plannotator/blob/main/README.zh-CN.md"],
+          ["安装文档", "https://github.com/backnotprop/plannotator/tree/main/docs"],
+          ["规格", "https://github.com/backnotprop/plannotator/tree/main/spec"],
+          ["Workspaces 等候名单", "https://plannotator.ai/workspaces"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "danyuchn/asd-ste100-skill": {
+    "asOf": "2026-12-11",
+    "verdict": "这是一个很小但很硬的 Claude Code skill：把航空与国防领域的 ASD-STE100 Simplified Technical English 规则改造成 agent 输出清洗器，专门减少 agent 写给另一个 agent 的英文歧义。它不是普通「写简单点」提示词，而是带 strict / STE-flavored 两种模式、逐句违规标注、确定性 linter 和明确边界的控制语言工具。7,358 星、MIT、Python、0 issues。它最诚实的地方是承认：不内置 ASD 官方 900 词词典，linter 也不证明语义等价，只检查结构性规则。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：一个 Claude Code skill，把 dense、ambiguous 的英文改写成 ASD-STE100 Simplified Technical English，让下游 AI agent 更不容易误读。ASD-STE100 是航空与国防业的控制语言标准，原本目标是让飞机维修说明不被误读，尤其服务非母语读者、没有作者可追问的场景。这个 skill 的洞察是：agent 解析另一个 agent 的输出时，处境惊人地相似——没有反向提问通道，也没有人能解释「你是指 X 还是 Y」。",
+          "它把 STE 的原则迁移到 agent 文本：one meaning per word、active voice、simple tenses、one instruction per sentence、short sentences、no dropped words。换句话说，它追求的不是文采，而是可被机器稳定解析的清晰度。",
+          "技能提供两种模式。Strict 覆盖 procedures、error messages、tool descriptions，要求严格；STE-flavored 覆盖 READMEs、PR descriptions、explanatory prose，保留句子纪律但不锁定固定词汇表。这个区分很关键：如果所有文档都按航空维修手册写，可读性会变得机械；但如果工具描述和错误码解释有歧义，下游 agent 会直接做错事。",
+          "它的输出流程很具体：先选模式，再按意义读输入英文，逐句标记违规——ambiguous word choice、present-perfect/complex tense、actor 不明的被动语态、一句多指令、过大名词簇、省略词、超长句、phrasal verbs、名词化、分号、hedge stacks、营销形容词。然后逐句改写，但不能丢掉任何事实、条件和范围限定。如果更短的表达会损失精度，它保留长句并说明取舍，而不是偷偷简化。",
+          "默认输出只有改写后的文本，没有前言、模式说明或变更总结；另有 Kept as-is 行记录故意未简化的地方。只有用户主动要求 show the diff 或 which rules did it break，它才输出逐条规则命名的 before/after 表。这个设计很适合 agent 间传递：少噪声，少误解。",
+          "仓库还带一个 Python 确定性 linter（scripts/ste-lint.py）。README 明确边界：linter 只查结构模式，不比较原文与改写、不验证 requirement strength、不证明语义保持；零违规只表示配置的结构检查没发现问题。它检查分号、少量 soft phrasal verbs、名词化、营销形容词、被动语态、present-perfect、长句、同义词轮换、列表项 dangling conjunctions；不查名词簇长度，因为需要词性标注；不认识列表外的 phrasal verb；不检查 hedges 或 modality。",
+          "截至 2026-12-11，仓库 7,358 stars、425 forks、0 issues，创建于 2026-07-20，最近推送 2026-12-04。贡献很集中：danyuchn 29 次、yupasik 20 次、mathiasesn 10 次，还有 claude、KevinGriffin-new、abankowski 等少量提交。0 issues 说明范围小、规则明确，也说明用户反馈入口不活跃。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "danyuchn/asd-ste100-skill（MIT）"],
+          ["形态", "Claude Code skill + 确定性 Python linter"],
+          ["主语言 / 许可证", "Python / MIT"],
+          ["Stars / Forks", "7,358 / 425"],
+          ["开放 issues", "0"],
+          ["创建 / 最近推送", "2026-07-20 / 2026-12-04"],
+          ["标准来源", "ASD-STE100 Simplified Technical English"],
+          ["目标读者", "AI agent 解析的 agent 输出、工具描述、错误信息、跨 agent 指令"],
+          ["模式", "strict / STE-flavored"],
+          ["核心规则", "一词一义、主动语态、简单时态、一句一指令、短句、不省略词"],
+          ["检查项", "歧义词、复杂时态、被动语态、多指令、名词簇、长句、phrasal verbs、名词化、hedge、营销形容词等"],
+          ["Linter 边界", "只查结构模式，不证明语义等价、不比较原文与改写的约束强度"],
+          ["词典边界", "不内置 ASD 官方 900 词批准词典；标准允许复制范围有限"],
+          ["安装", "npx skills add 或 clone 到 .claude/skills/"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "项目作者 danyuchn 主导，yupasik 与 mathiasesn 是主要协作者。贡献榜里出现 claude 账号，说明技能本身也由 AI 参与开发或改写。规模不大，但主题极窄，维护集中在规则与 linter 边界上。",
+        "items": [
+          { "name": "danyuchn", "role": "作者 / 主要维护者 / 29 次提交", "note": "项目核心作者，负责把 ASD-STE100 思路转成 agent-facing skill。", "url": "https://github.com/danyuchn" },
+          { "name": "yupasik", "role": "20 次提交", "note": "第二活跃贡献者。", "url": "https://github.com/yupasik" },
+          { "name": "mathiasesn", "role": "10 次提交", "note": "活跃贡献者。", "url": "https://github.com/mathiasesn" },
+          { "name": "claude", "role": "3 次提交", "note": "AI 账号，说明项目开发过程本身使用 Claude。", "url": "https://github.com/claude" },
+          { "name": "KevinGriffin-new", "role": "3 次提交", "note": "社区贡献者。", "url": "https://github.com/KevinGriffin-new" },
+          { "name": "abankowski", "role": "3 次提交", "note": "社区贡献者。", "url": "https://github.com/abankowski" },
+          { "name": "couimet", "role": "2 次提交", "note": "社区贡献者。", "url": "https://github.com/couimet" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "清洗工具描述", "desc": "把 MCP tool description 或 API 工具说明改写成 agent 不易误读的英文。" },
+          { "title": "重写错误信息", "desc": "让错误信息一句一义、主动明确，减少下游 agent 根据错误文本做错决策。" },
+          { "title": "规范跨 agent 指令", "desc": "把 agent 发给 agent 的任务说明、handoff、delegation 文本降到低歧义表达。" },
+          { "title": "流程文档严格化", "desc": "用 strict 模式处理 procedures 和 SOP 类文本。" },
+          { "title": "README/PR 轻度整理", "desc": "用 STE-flavored 保留句子纪律，但不把说明文写成航空手册。" },
+          { "title": "结构检查", "desc": "运行 ste-lint.py 检查分号、长句、被动语态、名词化、营销形容词等模式。" },
+          { "title": "规则讨论", "desc": "要求 show the diff 或 which rules did it break，输出逐条 before/after 规则表。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "最快用 npx skills 安装；想贡献或改规则就 clone 到全局 skills 目录。触发方式是直接要求简化、消歧或应用 STE100。",
+        "items": [
+          {
+            "title": "CLI 安装", "desc": "从项目根目录运行 skills CLI。CLI 会发送匿名安装遥测，可用 DISABLETELEMETRY=1 关闭。",
+            "code": "npx skills add danyuchn/asd-ste100-skill\nDISABLETELEMETRY=1 npx skills add danyuchn/asd-ste100-skill"
+          },
+          {
+            "title": "Clone 安装", "desc": "适合 contributor 或需要 git pull 跟进更新的用户。",
+            "code": "git clone https://github.com/danyuchn/asd-ste100-skill ~/.claude/skills/asd-ste100"
+          },
+          {
+            "title": "直接触发改写", "desc": "用自然语言说明要消歧或应用 STE100。",
+            "code": "Disambiguate this tool description\nRewrite this error message so an agent cannot misparse it\nApply ASD-STE100 to this instruction"
+          },
+          {
+            "title": "要规则明细", "desc": "默认只给改写结果；要看逐句规则，明确追问。",
+            "code": "Show the diff\nWhich rules did it break?"
+          },
+          {
+            "title": "跑 linter", "desc": "用 scripts/ste-lint.py 做结构检查；仓库自身文档不是 lint clean，README 建议把结果当例子而非缺陷。",
+            "code": "python scripts/ste-lint.py --baseline 36 SKILL.md\npython scripts/ste-lint.py examples/linter-edge-cases.md"
+          },
+          {
+            "title": "读规则参考", "desc": "完整规则摘要与引用在 references/writing-rules.md；更多 before/after 在 examples/before-after.md。",
+            "code": "references/writing-rules.md\nexamples/before-after.md\nexamples/linter-edge-cases.md"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库极简：SKILL.md 是技能本体，README.md 是产品说明与诚实边界，references/ 是规则考据，examples/ 是样例与 linter 边界测试，scripts/ 是确定性检查器，.claude-plugin/ 负责插件分发。",
+        "tree": [
+          "asd-ste100-skill/",
+          "├── SKILL.md                       技能入口：模式选择、改写流程、输出契约",
+          "├── README.md                      产品说明、Before/After、能力边界、安装用法",
+          "├── .claude-plugin/                Claude Code 插件 manifest",
+          "├── references/                     writing-rules.md 等规则摘要与引用",
+          "├── examples/                      before-after.md、linter-edge-cases.md 等样例",
+          "├── scripts/                       ste-lint.py 确定性结构检查器",
+          "└── LICENSE                        MIT"
+        ],
+        "modules": [
+          ["SKILL.md", "定义 strict 与 STE-flavored 模式、逐句检查项、改写约束与输出格式。"],
+          ["references/writing-rules.md", "规则摘要与 ASD-STE100 引用，是技能判断的考据来源。"],
+          ["examples/before-after.md", "展示改写前后效果，并解释官方 STE 规则。"],
+          ["examples/linter-edge-cases.md", "故意不合规的 Markdown 测试夹具，用于验证 linter 的预期 findings。"],
+          ["scripts/ste-lint.py", "确定性 linter：分号、phrasal verbs、名词化、营销形容词、被动语态、长句等同义词轮换等。"],
+          [".claude-plugin/", "把 skill 包装成 Claude Code 可分发的插件。"],
+          ["LICENSE", "MIT；但 ASD 官方标准词典不能随仓库再分发。"]
+        ],
+        "stack": ["Claude Code Skill", "Python 3", "ASD-STE100", "Markdown linting", "Deterministic checks", "MIT"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头把应用场景讲得很准：航空维修说明被误读会死人，而 LLM agent 解析另一个 agent 输出时也无法追问。这个类比立刻让一个看似冷门的控制语言标准变得和 AI engineering 相关。",
+          "Why STE, and Why for Agents 是全文的理论核心。它把 STE 的解决方式映射到 agent 文本：一词一义、主动语态、简单时态、一句一指令、短句、不省略词。这段没有堆术语，而是把动机和规则绑定起来。",
+          "What This Skill Does 是最值得逐句读的部分。五步流程从选模式到读意义、逐句标注、保真改写、输出裸文本，明确说明不丢事实/条件/范围限定，精度优先于简短，Kept as-is 记录取舍。它还说明用户要 diff 时才给规则表，默认输出保持干净。",
+          "README 对 linter 边界的诚实程度很高。它说结构规则可以指向具体词或标点，依赖 ASD 词典的规则只是 advisory，依赖品味的交给人；linter 不证明语义保持、不比较 requirement strength、不查名词簇长度、不认识列表外的 phrasal verb、不检查 hedges 或 modality。它还详细定义 word 的计算口径、列表项 dangling conjunction 规则、CommonMark fence 和 HTML block 行为。这种细节在技能仓库里非常少见。",
+          "Installation 和 Usage 很短：npx skills add、git clone、触发短语。最后一段法律边界也关键：仓库不复制 ASD 官方 900 词批准词典，因为标准免费获取但不免费再分发；要 certified STE-compliant documentation 必须用真正标准。整份 README 的气质是克制、边界清楚、不过度承诺。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "把航空级控制语言原则迁移到 agent 文本，问题定义清晰",
+          "strict 与 STE-flavored 双模式，兼顾工具描述和一般文档",
+          "逐句违规标注 + 保真改写，不只是泛泛「说人话」",
+          "默认输出干净，适合 agent 间机器消费；需要 diff 时又能展开规则",
+          "自带确定性 linter，且把能查/不能查写得非常清楚",
+          "不内置官方词典、不假装认证合规，法律与能力边界诚实"
+        ],
+        "watch": [
+          "ASD-STE100 原文标准不是仓库自带，想做严格合规仍需购买/获取官方标准",
+          "linter 只查结构，不证明语义等价，也不验证约束强度保持",
+          "不查名词簇长度、不识别 phrasal verb 全表、不检查 hedges/modality，覆盖有限",
+          "STE 风格会显得机械，不适合所有面向人类的创意或情绪化文本",
+          "README 自身都不 lint clean，说明标准与仓库文档之间存在张力",
+          "0 issues 不代表无问题，可能只是用户反馈少"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/danyuchn/asd-ste100-skill"],
+          ["README", "https://github.com/danyuchn/asd-ste100-skill/blob/main/README.md"],
+          ["SKILL.md", "https://github.com/danyuchn/asd-ste100-skill/blob/main/SKILL.md"],
+          ["规则参考", "https://github.com/danyuchn/asd-ste100-skill/tree/main/references"],
+          ["Before/After 示例", "https://github.com/danyuchn/asd-ste100-skill/blob/main/examples/before-after.md"],
+          ["Linter 脚本", "https://github.com/danyuchn/asd-ste100-skill/blob/main/scripts/ste-lint.py"]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "Renhuai123/ziwei-doushu": {
+    "asOf": "2026-12-11",
+    "verdict": "开源紫微斗数排盘引擎，基于倪海厦《天纪》体系：完整排盘算法、四化系统、格局知识库、古籍原文数据，外加一个 51.84 万命盘样本 + 67.5 万命盘 × 13 主题（877 万条解读、约 204 亿字、56.6GB）的解读数据集。2.1 万星，MIT。作者的立场很鲜明——算法是传统智慧，不该被锁在墙后；真正价值在解读深度和日复一日的服务。这是一个把传统术数用现代工程方法（还拉了三个 AI 交叉校对古籍）系统性数字化的项目。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：遵循倪海厦《天纪》教学体系的紫微斗数（Purple Star Astrology）排盘引擎，含完整排盘算法、四化、格局知识库和公有领域古籍原文。",
+          "哲学是它最鲜明的部分。README 直说：紫微斗数是中国传统占星的瑰宝，倪海厦在《天纪》里讲了它的正统体系，希望技术让更多人学它；算法是公开共享的传统智慧，不该被锁在墙后，所以把排盘算法和知识库开源——真正的价值在解读深度、精心打磨的体验、以及日复一日运营服务积累的东西。",
+          "数据规模是硬功夫。v4.0（2026-10-15）：51.84 万命盘样本 + 67.5 万命盘 × 13 主题的解读数据集，合计 877 万条解读、约 204 亿字、56.6GB 未压缩（v3.0 是 51.84 万命盘、33.1GB）。这个仓库是 renhaia.cn 背后引擎的开源快照，定期从生产同步。",
+          "最有考据价值的是它对倪海厦 17 集紫微斗数讲座的处理。2026-12-01 更新让三个 AI（GPT-6.2 Astra、Kimi K3.1 Pro、DeepSeek V4.1 Flash）各自独立学习 23,282 行字幕（每行配一帧视频、切成 613 个块），彼此看不到对方的笔记，逐块写康奈尔笔记，产出 51 份笔记（3 AI × 17 讲）、3,121 张 AI 自己用代码画的图、每讲一份三方对照。2026-12-06 的最终合并版把三家对同一点的写法排起来、逐条对着字幕或视频核对：613 个块、26,337 条陈述，标出 26,141 条确定、84 条可能、112 条未定；采用 Astra 措辞 18,412 条、Kimi 3,874 条、DeepSeek 1,426 条，其余 2,625 条来自重新核对源材料。三家都错的就重新写。剩下 196 条实在定不了的逐条列在「open questions」（中文），还有网页版在课堂画面上用红圈标出听不清的地方，请能看清/听清的人回报。",
+          "这种「三个 AI 独立学 → 交叉对照 → 逐条对源核对 → 标注置信度和措辞来源 → 公开存疑清单请众包」的方法，本质上是一套严肃的文献考据流程，只是用 AI 当初级研究员、人来定夺。对一个依赖口述讲义、版本混乱的领域，这比「让 AI 总结一遍」可信得多。",
+          "作者 Renhuai123 一人主力（142 次提交，其余多是 dependabot 和零星贡献）。项目多语 README（中/英/日/繁中），有 DATASET-LICENSE 单独说明数据集授权，站点在 ouranic.cn。2.1 万星、4,124 fork。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "Renhuai123/ziwei-doushu（MIT）"],
+          ["形态", "紫微斗数排盘引擎 + 知识库 + 解读数据集"],
+          ["主语言 / 协议", "TypeScript / MIT（数据集另有 DATASET-LICENSE）"],
+          ["Stars / Forks", "21,180 / 4,124"],
+          ["开放 issues", "8"],
+          ["创建 / 最近推送", "2026-05-01 / 2026-12-10"],
+          ["作者 / 站点", "Renhuai123 / ouranic.cn"],
+          ["理论依据", "倪海厦《天纪》紫微斗数体系"],
+          ["数据集 v4.0", "51.84 万命盘样本 + 67.5 万命盘 ×13 主题解读"],
+          ["数据规模", "877 万条解读 · 约 204 亿字 · 56.6GB 未压缩"],
+          ["古籍考据", "17 集讲座 · 613 块 · 26,337 条陈述逐条核对"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，作者 Renhuai123 贡献 142 次，绝对主力；其余几乎都是 dependabot 和零星翻译/修正。这是作者运营 ouranic.cn 服务的开源快照，重心在生产服务与数据集而非多人协作开发。",
+        "items": [
+          { "name": "Renhuai123", "role": "作者 · 142 次提交", "note": "仓库所有者，ouranic.cn 运营者，排盘引擎与数据集作者。", "url": "https://github.com/Renhuai123" },
+          { "name": "dependabot[bot]", "role": "4 次提交", "note": "依赖更新机器人。", "url": "https://github.com/dependabot" },
+          { "name": "sakura168899-debug", "role": "2 次提交", "note": "", "url": "https://github.com/sakura168899-debug" },
+          { "name": "xunguangzlj-cloud", "role": "2 次提交", "note": "", "url": "https://github.com/xunguangzlj-cloud" },
+          { "name": "tyk-bitt", "role": "2 次提交", "note": "", "url": "https://github.com/tyk-bitt" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "紫微排盘", "desc": "按《天纪》体系完整排盘，含各宫位、星曜、四化。" },
+          { "title": "四化系统", "desc": "化禄、化权、化科、化忌的完整计算与呈现。" },
+          { "title": "格局知识库", "desc": "格局判读的知识库，配公有领域古籍原文数据。" },
+          { "title": "海量解读数据集", "desc": "67.5 万命盘 ×13 主题解读、877 万条，可用于研究或训练。" },
+          { "title": "古籍数字化考据", "desc": "三个 AI 独立学 17 集讲座、交叉对照、逐条对源核对，标注置信度与措辞来源。" },
+          { "title": "多语文档", "desc": "README 有中文、英文、日文、繁体中文版本，数据集授权单独说明。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "这是一个 Next.js 项目，也是 ouranic.cn 的开源快照。想用现成排盘直接访问站点；想研究算法和数据集就克隆仓库看 app/lib/components/research。",
+        "items": [
+          {
+            "title": "在线使用", "desc": "访问 ouranic.cn 用现成的排盘与解读服务。",
+            "code": "# https://ouranic.cn/"
+          },
+          {
+            "title": "本地克隆", "desc": "克隆仓库、按 .env.example 配环境、安装依赖启动。",
+            "code": "git clone https://github.com/Renhuai123/ziwei-doushu.git\ncd ziwei-doushu\ncp .env.example .env && npm install && npm run dev"
+          },
+          {
+            "title": "看算法与数据", "desc": "排盘算法在 lib/，数据集与古籍考据在 research/，各有 DATASET-LICENSE。",
+            "code": "# lib/ 排盘与四化算法\n# research/ 讲座笔记与解读数据集\n# DATASET-LICENSE 数据集授权"
+          },
+          {
+            "title": "参与考据", "desc": "存疑的 196 条列在 open questions，能看清/听清的可用回报链接提交。",
+            "code": "# 网页版红圈标出听不清处 → 点回报"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "标准 Next.js 项目（app/components/lib），research/ 放考据笔记和数据集，docs/ 有最终版进度与对照网页，多语 README 和独立的数据集许可证。",
+        "tree": [
+          "ziwei-doushu/",
+          "├── app/                  Next.js 页面与路由",
+          "├── components/           UI 组件（排盘、星曜、宫位展示）",
+          "├── lib/                  核心：排盘算法、四化、格局判断",
+          "├── research/             古籍考据：三家 AI 笔记、最终版、对照图",
+          "├── docs/                 进度页与网页版对照（最终版 P01/P03...）",
+          "├── scripts/              数据处理脚本",
+          "├── DATASET-LICENSE       数据集授权说明",
+          "├── README.md / README.en.md / README.ja.md / README.zh-Hant.md",
+          "└── package.json / next.config.js / tailwind.config.ts"
+        ],
+        "modules": [
+          ["lib/", "排盘算法核心：安星、四化、宫位、格局判断。"],
+          ["research/nishi-video-reading-final/", "最终合并版讲座笔记（中文）与结构化 JSON，26,337 条陈述逐条标注。"],
+          ["research/nishi-video-reading-sanjia/", "三家 AI 独立笔记与 3,121 张对照图。"],
+          ["docs/final-progress/", "考据进度可视化与网页版对照。"],
+          ["DATASET-LICENSE", "数据集与代码授权分开， MIT 只覆盖代码。"]
+        ],
+        "stack": ["TypeScript", "Next.js", "MIT", "Tailwind", "紫微斗数", "多 AI 交叉考据"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 用一句立场开场：算法是公开共享的传统智慧，不该被锁在墙后。 philosophy 段讲清为什么开源——希望技术让更多人学倪海厦《天纪》的正统体系，真正价值在解读深度、体验和日复一日的服务。",
+          "「About the project」给出项目定义和数据规模，用具体数字（51.84 万命盘、67.5 万×13 主题、877 万条、204 亿字、56.6GB）建立分量感，并说明这是 ouranic.cn 引擎的开源快照。",
+          "篇幅最重的是两次更新说明。2026-12-06 最终合并版讲清整套考据方法：把倪海厦 17 集讲座的 613 个块、26,337 条陈述，用三个 AI 的写法排起来逐条对字幕/视频核对，标注确定/可能/未定和措辞来源，三家都错就重写，剩下 196 条公开列疑请众包。2026-12-01 更新讲三家 AI 如何独立学习（彼此看不到对方笔记）、产出 51 份康奈尔笔记和 3,121 张自画图，并附 80 个同一时刻三方对照案例。",
+          "这套写法的价值在于把「AI 整理古籍」这件容易糊弄的事，做出了可审计的流程——每条陈述有来源、有置信度、有对照、有存疑清单、有众包纠错通道。对一个术数领域的项目，这种严谨度是难得的，也体现了作者「开源算法、众包考据」的思路。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "排盘算法、四化、格局、古籍数据完整开源，立场清晰",
+          "数据集规模巨大（877 万条解读），有研究和训练价值",
+          "三个 AI 交叉考据 + 逐条对源 + 标置信度 + 公开存疑，方法严谨可审计",
+          "多语文档、数据集授权单独说明，工程规范",
+          "把传统术数系统性数字化，领域内少见"
+        ],
+        "watch": [
+          "紫微斗数属传统术数，非科学验证，结果仅供文化娱乐参考",
+          "基于倪海厦一家体系，不同流派排法可能有差异",
+          "仓库是生产服务快照，本地完整复现需理解 Next.js 与数据集",
+          "数据集 56.6GB，下载和本地存储成本高",
+          "作者一人主力，数据集授权（DATASET-LICENSE）要单独看清再用"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/Renhuai123/ziwei-doushu"],
+          ["在线站点", "https://ouranic.cn/"],
+          ["README 中文", "https://github.com/Renhuai123/ziwei-doushu/blob/main/README.md"],
+          ["考据笔记", "https://github.com/Renhuai123/ziwei-doushu/tree/main/research"],
+          ["数据集授权", "https://github.com/Renhuai123/ziwei-doushu/blob/main/DATASET-LICENSE"],
+          ["贡献者", "https://github.com/Renhuai123/ziwei-doushu/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

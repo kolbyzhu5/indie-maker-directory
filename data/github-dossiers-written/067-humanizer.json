@@ -1,0 +1,151 @@
+{
+  "blader/humanizer": {
+    "asOf": "2026-12-11",
+    "verdict": "一个「给 AI 文本去 AI 味」的编码 agent 技能——不改变内容含义，只让文字听起来像人写的。7.9 万星，MIT，Python，作者 blader（个人开发者）。基于维基百科的「AI 写作痕迹」（Wikipedia editors 用来识别 AI 生成文本的指南）。核心是 26 种模式、五大最明显痕迹（不是X而是Y、单行金句收尾、故作深刻的格言、铺垫式开场、跟空气辩论）。盲测中评委 16 次全部更喜欢 Humanizer 的改写而非原文。诚实声明：不是为了骗过 AI 检测器，检测器仍能标记多数输出。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：让 AI 写的文字听起来像人写的，而不改变它说了什么。7.9 万星，MIT。",
+          "它的理论基础很扎实——建立在维基百科的「Signs of AI writing」之上，那是维基百科编辑用来识别 AI 生成文本的指南，由 WikiProject AI Cleanup 维护。另一个来源是 2026 年一篇跨领域跨模型分析 AI 生成英语文本语言特征的论文（El Attar 等），支撑了「多数信号会随模型和文本类型变化」的谨慎态度。",
+          "效果有盲测背书：在一个盲测里，评委 16 次里有 16 次更喜欢 Humanizer 的改写而非原始 AI 文本（issue #229）。但 README 特别诚实——Humanizer 为人类读者改写，不试图骗过 AI 检测器，检测器仍然会标记它的多数输出。这点把它的定位钉死了：为「人读起来自然」服务，不是为「绕过检测」服务。",
+          "五大最强痕迹（看到就改）：1）Not X but Y（「这不只是一个功能，而是一次转变」）；2）单行收尾金句（「Let that sink in」）；3）故作深刻的格言（「说到底，真正重要的是……」）；4）铺垫式开场（「Here's the thing」「Honestly?」「The hard part is...」）；5）跟没有人辩论（「我不是说 X，但是……」）。26 种模式从最强最常见到最弱编号排列，前五种见一次就改，弱模式只有在同段出现其它痕迹时才动手——因为细心的作者可能是故意用的。模式分六组：A 铺垫而非陈述、B 按规则制造节奏、C  inflation 与借来的权威、D 按规则格式化、E 聊天和草稿的残留、F 为错误的读者写。",
+          "工作原理讲得很透：语言模型写的是「最可能接下什么」，因此默认选择适合最广读者和主题的写法；人是为一个读者、一个主题做选择。Humanizer 找的每种痕迹本质都是这种默认选择——一个表示重要而非增加事实的句子、按规则施加的节奏或格式、普通事实被打扮成关键事实、聊天残留、重复解释读者已知内容的回复。它会标出发现的每个痕迹（最强的优先），起草改写（按需合并/拆分/重排句子段落），然后在写入终稿前对照模式和原始论断检查草稿。文字空洞时，它会补一个它确知为真的具体细节，并保留原文的每个论断。",
+          "使用方式灵活：可以把文本贴进去让它 show work（第一次改写、残留痕迹清单、终稿），也可以指一个文件让它只改散文、保留代码/数据/frontmatter/链接目标。支持提供你自己的写作样本做风格匹配（节奏、用词、标点、刻意的怪癖，包括破折号）。个人写作保持作者观点和怪癖，技术/参考散文保持中性平实；非正式的人类文本（聊天、吐槽、愤怒评论）除非两个不相关痕迹同时出现否则不动，且保留原作者的愤怒强度。",
+          "安装覆盖广：Claude Code 插件（需 2.1.142+，老版本用 npx skills add --global --agent claude-code）、Codex、pi（pi install git:...）、Claude.ai/Desktop（下载 ZIP 上传为 skill）、其它 agent（npx skills add --global --agent ''，覆盖 Gemini CLI、Copilot、Windsurf 等）；Skils CLI 未覆盖的就把 SKILL.md 拷进技能目录。作者 blader 78 次提交，社区有少量贡献者。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "blader/humanizer（MIT）"],
+          ["形态", "AI 文本去味 agent skill"],
+          ["主语言 / 协议", "Python / MIT"],
+          ["Stars / Forks", "79,302 / 6,280"],
+          ["开放 issues", "22"],
+          ["创建 / 最近推送", "2026-01-18 / 2026-11-19"],
+          ["作者 / 主页", "blader / skills.sh/blader/humanizer"],
+          ["理论基础", "维基百科 Signs of AI writing + WikiProject AI Cleanup + 2026 语言特征论文"],
+          ["模式库", "26 种（分 A-F 六组，五大痕迹见一次就改）"],
+          ["盲测", "16/16 评委更偏爱改写版（issue #229）"],
+          ["边界", "不骗 AI 检测器；检测器仍标记多数输出"],
+          ["安装", "Claude Code 插件 2.1.142+ / npx skills add / pi / ZIP 上传"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "个人项目，blader 一人主导（78 次提交）。mvanhorn、Scott-Emberson 等社区成员少量贡献。7.9 万星说明「去 AI 味」是极强共鸣的痛点。",
+        "items": [
+          { "name": "blader", "role": "作者 · 78 次提交", "note": "项目主导者，规则体系设计者。", "url": "https://github.com/blader" },
+          { "name": "mvanhorn", "role": "5 次提交", "note": "社区贡献者（也参与 diagram-design）。", "url": "https://github.com/mvanhorn" },
+          { "name": "Scott-Emberson", "role": "5 次提交", "note": "", "url": "https://github.com/Scott-Emberson" },
+          { "name": "Kutomore", "role": "2 次提交", "note": "", "url": "https://github.com/Kutomore" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "去 AI 味", "desc": "按 26 种模式标出并改写 AI 写作痕迹，保留所有原始论断。" },
+          { "title": "五大痕迹秒改", "desc": "「不是X而是Y」、单行金句、故作深刻格言、铺垫开场、跟空气辩论，见一次就改。" },
+          { "title": "风格匹配", "desc": "贴 2-3 段你自己的文字，Humanizer 学你的节奏/用词/标点/怪癖。" },
+          { "title": "文件级改写", "desc": "只改散文，代码/数据/frontmatter/链接目标不动，并报告覆盖了哪些章节。" },
+          { "title": "展示过程", "desc": "贴文本会显示第一次改写、残留痕迹、终稿三步，透明可验。" },
+          { "title": "边界诚实", "desc": "只为人读起来自然服务，明确不承诺绕过 AI 检测器。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "按你的 agent 装好技能，然后用自然语言让它 humanize 文件或文本；想贴合自己的声音就附写作样本。",
+        "items": [
+          {
+            "title": "Claude Code 装插件", "desc": "2.1.142+ 走 marketplace；老版本走 npx skills add。",
+            "code": "/plugin marketplace add blader/humanizer\n/plugin install humanizer@humanizer\n# 老版本：npx skills add blader/humanizer --global --agent claude-code"
+          },
+          {
+            "title": "其它 agent", "desc": "Codex、pi、Copilot、Gemini CLI、Windsurf 等都能装。",
+            "code": "npx skills add blader/humanizer --global --agent codex\npi install git:github.com/blader/humanizer\n# 全覆盖：npx skills add blader/humanizer --global --agent ''"
+          },
+          {
+            "title": "Claude.ai / Desktop", "desc": "下载仓库 ZIP，在设置里作为 skill 上传。",
+            "code": "# Code → Download ZIP → Settings 上传为 skill"
+          },
+          {
+            "title": "用起来", "desc": "指文件让它改写，或贴文本看它展示过程。",
+            "code": "Humanize the prose in docs/launch-post.md\n# 贴文本：Humanizer 显示第一次改写 + 残留痕迹 + 终稿"
+          },
+          {
+            "title": "匹配你的声音", "desc": "先给写作样本，再让它改写目标文本。",
+            "code": "Here's a sample of my writing for voice matching: [贴 2-3 段]\nNow humanize this text: [贴 AI 文本]"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "以 SKILL.md 为核心的轻量技能仓库，配模式参考、脚本、多 agent 插件清单与 agents/ 定义。",
+        "tree": [
+          "humanizer/",
+          "├── SKILL.md              技能本体（26 模式 + 工作流，核心资产）",
+          "├── agents/               agent 定义",
+          "├── scripts/              辅助脚本",
+          "├── .claude-plugin/ / .cursor-plugin/  Claude/Cursor 插件清单",
+          "├── .github/              CI 与贡献流程",
+          "├── AGENTS.md / CHANGELOG.md / package.json",
+          "└── README.md / LICENSE（MIT）"
+        ],
+        "modules": [
+          ["SKILL.md", "核心：26 种模式清单（A-F 六组）、五大强痕迹、改写工作流与保留论断的约束。"],
+          ["agents/", "agent 定义，配合技能运行。"],
+          ["scripts/", "辅助脚本，支撑技能的检查/批处理。"],
+          ["多插件清单", "Claude/Cursor 等市场安装入口。"]
+        ],
+        "stack": ["Python", "MIT", "Agent Skills", "维基百科 Signs of AI writing", "多 agent 适配"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开篇定位（让 AI 文本像人写但不改含义）+ 理论背书（维基百科 AI 写作痕迹）+ 盲测战绩（16/16）+ 诚实边界（不为骗检测器，检测器仍标记多数输出）。四句话把「是什么、凭什么、效果、边界」全部交代，非常有信息效率。",
+          "The five strongest tells 列出五大痕迹并给例子；Installation 按 Claude Code/Codex/pi/Claude.ai/其它 agent 分别给命令，细节到位（如插件需 2.1.142+、pi 的 -l 本地安装与 update 路径、省略 --global 只装当前项目）。Usage 用一行命令示范；Match your voice 给风格匹配的提示词模板。",
+          "How it works 是全篇思想含量最高的部分——用「语言模型选最广适配、人选一个读者」的对比解释每种痕迹的根源，再讲标痕迹→起草→对照检查→补具体细节→保留论断的流程，最后讲文件级改写和不同文本类型（个人写作/技术散文/非正式文本）的处理差异。The 26 patterns 分组列出；Full example、Sources（维基百科 + 论文）、Version history、License 收尾，License 段还俏皮地求星。",
+          "整份 README 是「定位 + 战绩 + 边界 + 模式 + 安装 + 原理 + 来源」的完整文档，既有营销说服力又有技术诚实度——尤其主动声明骗不过检测器，反而增强了可信度。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "基于维基百科权威规则 + 26 模式体系，不是拍脑袋的提示词",
+          "盲测 16/16 偏爱改写版，效果有实证",
+          "保留所有论断、只改散文不动代码、展示改写过程，可控透明",
+          "支持风格匹配，能学你自己的声音（含破折号等怪癖）",
+          "主动声明不骗检测器、检测器仍标记多数输出，边界诚实"
+        ],
+        "watch": [
+          "「去 AI 味」是主观判断，26 模式是启发式，可能误伤刻意风格",
+          "模式信号会随模型与文本类型变化（官方引用论文已提醒）",
+          "补「具体细节」依赖模型确知为真，仍有幻觉引入风险",
+          "个人项目（作者 78 次提交），长期维护靠一人",
+          "不能帮过 AI 检测器——如果你的目标是这个，它会让你失望"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/blader/humanizer"],
+          ["技能页", "https://skills.sh/blader/humanizer"],
+          ["README", "https://github.com/blader/humanizer/blob/main/README.md"],
+          ["SKILL.md", "https://github.com/blader/humanizer/blob/main/SKILL.md"],
+          ["维基百科 AI 写作痕迹", "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"],
+          ["贡献者", "https://github.com/blader/humanizer/graphs/contributors"]
+        ]
+      }
+    ]
+  }
+}

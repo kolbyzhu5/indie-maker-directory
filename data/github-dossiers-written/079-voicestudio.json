@@ -1,0 +1,180 @@
+{
+  "debpalash/VoiceStudio": {
+    "asOf": "2026-12-11",
+    "verdict": "VoiceStudio 是一个本地优先的开源 AI 语音工作台，直接对标 ElevenLabs：声音克隆、声音设计、视频配音、听写、转写、有声书制作，覆盖 646 种语言，默认引擎来自 k2-fsa/OmniVoice，也可切换几十种模型。12.5 万星、AGPL-3.0、Python，支持 macOS/Windows/Linux/Docker/Android/iOS。它的核心卖点不是「又一个 TTS UI」，而是把模型下载、引擎选择、GPU 加速、桌面应用、移动应用、本地 API、MCP 和自动化配方整合成一个完全本地的工作室。代价是 AGPL、平台矩阵复杂、GPU 与模型配置门槛不低。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "一句话：跑在你自己设备上的 AI 语音工作室。README 的口号是 AI voice studio. On your device.，并给出能力清单：Clone, design, dub, dictate, transcribe and narrate in 646 languages。它把自己定位成 open-source, fully-local ElevenLabs alternative，但范围比 ElevenLabs 更偏「工作流工作台」：除了语音合成，还包括视频配音、听写、批量有声书和自动化。",
+          "它能做的事情包括：用干净参考录音做 voice cloning；用文字描述生成声音（voice design）；翻译并给视频配音，尽量让语音与原视频时间对齐；浮动听写控件和本地 transcribe；把故事、书籍、批量任务排成队列；通过本地 API、MCP、可复用 recipes 和 watch folders 做自动化。默认引擎是 VoiceStudio，由 k2-fsa/OmniVoice 驱动，也可以在 Model Manager 中选其他引擎。",
+          "它强烈强调 local-first：README 说上述能力免费、运行在你的硬件上、不需要账号。Pro 和 Cloud 是可选增强：Pro 给商业许可、多设备使用、把任务发送到其他 GPU、优先获得新功能；Cloud 是托管语音与配音 API，支持带同意的声音克隆、配音、转写、有声书和长任务。也就是说，它采用开源核心 + 可选商业服务的模式。",
+          "平台覆盖非常宽。macOS 稳定支持 Apple Silicon、macOS 13.3+，本地引擎用 Metal/MPS；Intel Mac 只能跑 UI 并连接远端 backend。Windows x64 支持 CUDA、可选 AMD ROCm 和 CPU，Windows on ARM 是实验性 UI + x64 Python backend 模拟。Linux x64 支持 CUDA、CPU，以及部分 GGUF 引擎的 Vulkan。Docker 有 CPU、NVIDIA CUDA、AMD ROCm 镜像；Android 10+ 与 iOS/iPadOS 17+ 是预览版，模型下载后可离线。",
+          "README 对硬件兼容性的描述异常细。Windows ROCm 支持部分 RDNA 2 RX 6000 GPU，目标 gfx1030/gfx1031/gfx1032，排除 RX 6500 XT（gfx1034）；GPU transcription 使用从上游源码构建并按 hash 固定的 CTranslate2，安装检查会验证真实 GPU kernel 执行。性能预设在保存前会用离线子进程验证引擎选择，确保运行时失败时保留 fallback。Native GGUF 引擎在 AMD、Intel、NVIDIA GPU 上支持 Vulkan 加速，OmniVoice GGUF 在 Windows/Linux 自动选择 GPU 和模型大小，桌面版如果缺少 Vulkan 模块会直接失败而不是静默降级。",
+          "截至 2026-12-11，仓库 125,782 stars、14,151 forks、70 issues，创建于 2026-04-09，最近推送 2026-12-11。贡献榜由 debpalash 6277 次绝对主导，velixio 1164 次第二，DeryFerd、kevin9327、rudycelekli 等参与。这个仓库热度极高、迭代极快，平台矩阵复杂，生产使用前要认真看对应平台文档。",
+          "许可证是 AGPL-3.0。对个人本地使用友好，但如果你把它嵌入网络服务或做商业分发，必须理解 AGPL 的开源义务；README 另卖 Commercial License，说明团队自己也很清楚这一点。"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          ["仓库", "debpalash/VoiceStudio（AGPL-3.0）"],
+          ["形态", "本地优先开源 AI 语音工作台"],
+          ["主语言 / 许可证", "Python / AGPL-3.0"],
+          ["Stars / Forks", "125,782 / 14,151"],
+          ["开放 issues", "70"],
+          ["创建 / 最近推送", "2026-04-09 / 2026-12-11"],
+          ["官网", "https://voicestudio.sh"],
+          ["语言覆盖", "646 种语言"],
+          ["核心能力", "voice cloning、voice design、video dubbing、dictation、transcription、audiobook、batch jobs"],
+          ["默认引擎", "VoiceStudio，由 k2-fsa/OmniVoice 驱动"],
+          ["扩展引擎", "Model Manager 中几十种引擎，支持 GGUF、Vulkan、CUDA、ROCm、Metal/MPS"],
+          ["桌面平台", "macOS Apple Silicon、Windows x64、Linux x64"],
+          ["移动平台", "Android 10+ 与 iOS/iPadOS 17+ 预览，模型下载后可离线"],
+          ["自动化", "Local API、MCP、recipes、watch folders"],
+          ["商业模式", "核心免费本地；Pro 商业许可与多设备；Cloud 托管 API  Coming soon"]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "作者与维护",
+        "note": "这是一个强作者项目：debpalash 的贡献量超过 6,000 次，velixio 超过 1,100 次，其他贡献者差距很大。高密度提交和跨平台矩阵说明维护强度极高，也意味着项目方向高度依赖核心作者判断。",
+        "items": [
+          { "name": "debpalash", "role": "作者 / 主要维护者 / 6,277 次提交", "note": "项目核心作者，同时关联 voicestudio.sh、Homebrew tap 与 Docker 镜像。", "url": "https://github.com/debpalash" },
+          { "name": "velixio", "role": "1,164 次提交", "note": "第二主力贡献者，深度参与大规模工程迭代。", "url": "https://github.com/velixio" },
+          { "name": "DeryFerd", "role": "90 次提交", "note": "活跃贡献者。", "url": "https://github.com/DeryFerd" },
+          { "name": "kevin9327", "role": "74 次提交", "note": "活跃贡献者。", "url": "https://github.com/kevin9327" },
+          { "name": "rudycelekli", "role": "62 次提交", "note": "跨多个 AI 仓库出现的活跃贡献者。", "url": "https://github.com/rudycelekli" },
+          { "name": "dependabot[bot]", "role": "46 次提交", "note": "依赖更新机器人。", "url": "https://github.com/dependabot" },
+          { "name": "psiberfunk", "role": "42 次提交", "note": "社区贡献者。", "url": "https://github.com/psiberfunk" }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          { "title": "声音克隆", "desc": "用一段干净参考录音生成熟悉声音，适合在本地做可控配音。" },
+          { "title": "声音设计", "desc": "用自然语言描述声音特征并生成新声音。" },
+          { "title": "视频配音", "desc": "翻译视频并生成与原片时间对齐的语音，适合多语种内容分发。" },
+          { "title": "听写与转写", "desc": "浮动听写 widget 与本地 transcription，减少云端音频上传。" },
+          { "title": "有声书与批量任务", "desc": "把故事、书籍、队列任务批量合成，适合长内容生产。" },
+          { "title": "本地自动化", "desc": "通过 Local API、MCP、recipes 和 watch folders 把语音能力接入工作流。" },
+          { "title": "多引擎模型管理", "desc": "默认用 OmniVoice，也可从 Model Manager 选择几十种引擎按需求下载模型。" },
+          { "title": "跨平台使用", "desc": "桌面、Docker、Android、iOS 多端覆盖，部分平台仍为实验预览。" }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "普通用户按平台安装包最快；开发者或服务器场景可用 Docker；想接自动化就用 Local API 或 MCP。",
+        "items": [
+          {
+            "title": "macOS 安装", "desc": "Apple Silicon 稳定支持；可用 Homebrew、DMG 或一键脚本。",
+            "code": "brew tap debpalash/tap\nbrew trust --cask debpalash/tap/voicestudio\nbrew install --cask debpalash/tap/voicestudio\n\ncurl -fsSL https://voicestudio.sh/install | sh"
+          },
+          {
+            "title": "Windows 安装", "desc": "Windows 10/11 x64，支持 CUDA 与可选 ROCm；PowerShell 一键安装或 EXE。",
+            "code": "irm https://voicestudio.sh/install.ps1 | iex"
+          },
+          {
+            "title": "Linux 安装", "desc": "支持 AUR、DEB、Snap、AppImage、Nix，按发行版选择。",
+            "code": "paru -S voicestudio-bin\nsudo apt install ./VoiceStudio--linux-x64.deb\nchmod +x VoiceStudio--linux-x64.AppImage && ./VoiceStudio--linux-x64.AppImage"
+          },
+          {
+            "title": "Docker 启动", "desc": "用 API key 保护本地服务，数据卷单独挂载。",
+            "code": "export OMNIVOICE_API_KEY=\"$(openssl rand -hex 32)\"\ndocker run -d --name omnivoice \\\n  -p 127.0.0.1:3900:3900 \\\n  -e OMNIVOICE_API_KEY \\\n  -e OMNIVOICE_DATA_DIR=/app/omnivoicedata \\\n  -v omnivoice-data:/app/omnivoicedata \\\n  ghcr.io/debpalash/voicestudio:stable"
+          },
+          {
+            "title": "源码开发", "desc": "Nix 提供 FHS 开发环境，前端/桌面壳与 Python backend 分离。",
+            "code": "git clone https://github.com/debpalash/VoiceStudio.git\ncd VoiceStudio\nnix develop .#fhs\nbun run dev"
+          },
+          {
+            "title": "接入自动化", "desc": "用 Local API、MCP 或 watch folders 把语音任务接到自己的工作流。",
+            "code": "# Docker 服务地址: http://localhost:3900\n# 使用启动时打印的 API key 调用"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "这是一个横跨 Python backend、Electron 桌面、CLI、移动原生、模型引擎、打包、文档和自动化技能的大型 monorepo。README 中出现的 .agents/、.claude/、skills/、skills-lock.json 说明仓库本身也在用 agent skills 维护。",
+        "tree": [
+          "VoiceStudio/",
+          "├── backend/                 Python 后端：TTS/STT、模型管理、任务与本地 API",
+          "├── electron/                桌面应用外壳与 UI 集成",
+          "├── cli/                     命令行入口",
+          "├── mobile/ native/          Android / iOS 与原生层",
+          "├── omnivoice/               OmniVoice 默认引擎相关实现",
+          "├── skills/ skills-lock.json 项目自身使用的 agent skills 与锁定版本",
+          "├── config/                  引擎、模型、性能预设配置",
+          "├── deploy/ packaging/ snap/ store/   部署与多平台打包",
+          "├── docs/                    多语言 README、截图、平台与引擎文档",
+          "├── examples/                使用示例",
+          "├── scripts/ bin/            构建、安装、检查脚本",
+          "├── tests/ conftest.py       测试与 pytest 配置",
+          "├── dagger/ dagger.json      Dagger 构建管线",
+          "├── vendor/ patches/         第三方依赖与补丁",
+          "├── pyproject.toml / uv.lock / bun.lock / package.json   多语言依赖管理",
+          "└── README.md / LICENSE / LICENSE-NOTICE.md / CHANGELOG.md"
+        ],
+        "modules": [
+          ["backend/", "语音能力核心：模型下载、引擎选择、合成/转写/配音任务、本地 API 与权限。"],
+          ["electron/", "桌面工作台 UI：录音、声音克隆、模型包、批量队列与预览。"],
+          ["omnivoice/", "默认引擎层，对接 k2-fsa/OmniVoice，是 README 所谓 VoiceStudio default 的来源。"],
+          ["mobile/ 与 native/", "Android 与 iOS 预览能力，模型下载后离线运行。"],
+          ["config/", "性能预设、引擎选择与 GPU fallback 规则；README 强调保存前离线子进程验证。"],
+          ["deploy/ 与 packaging/", "Docker、Homebrew、DMG、EXE、DEB、Snap、AppImage、Nix、AUR 等多渠道交付。"],
+          ["docs/", "多语言 README、平台指南、音频质量、dubbing、voice design、模型下载说明。"],
+          ["scripts/ 与 dagger/", "构建、测试、安装和可重复流水线。"]
+        ],
+        "stack": ["Python", "Electron", "Bun/Node.js", "PyTorch / CTranslate2", "OmniVoice", "Whisper/ASR/TTS 多引擎", "CUDA / ROCm / Vulkan / Metal MPS", "Docker", "MCP", "AGPL-3.0"]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 开头用一句 AI voice studio. On your device. 定调，然后列出 646 languages 和完整能力清单。紧接着是中、日、韩、俄、阿、德、西、法、印地等多语言 README 链接，说明它从一开始就把全球用户当目标。",
+          "What you can do 用表格和截图把 voice cloning、video dubbing、voice design、local models、dictate/transcribe、narrate/batch、connect/automate 分成几组。它不止讲功能名，还解释每个功能的实际用途，比如把干净参考录音变成熟悉声音、翻译并给视频配音、用语言描述生成声音。",
+          "Pro and Cloud 段很诚实：上面的能力免费、本地、无需账号；Pro 是商业许可、多设备、多 GPU、优先更新；Cloud 是 coming soon 的托管 API。这个结构让个人用户知道不会被强迫上云，也让商业用户知道 AGPL 之外还有付费路径。",
+          "Platforms 段是 README 最长、最工程化的部分。它详细解释 Windows ROCm 的 GPU 型号目标、CTranslate2 hash 固定、安装时检查真实 kernel、性能预设离线验证、GGUF 的 Vulkan 加速、macOS Apple Silicon 的 Metal/MPS、Intel Mac 的远端 backend 限制、Android/iOS 预览状态。对普通用户来说信息量很大，但对判断项目是否靠谱很重要。",
+          "安装部分覆盖 Homebrew、DMG、一键脚本、PowerShell、AUR、DEB、Snap、AppImage、Nix、Docker、F-Droid、Obtainium、adb、App Store，几乎是一条平台流水线。README 不只是说支持，而是把命令和限制写出来。",
+          "整体看，这是一份非常「产品化」的 README：口号、功能、截图、商业模式、平台矩阵、安装命令、自动化入口齐全。缺点是信息过密，且硬件细节太多，新手要先跳到自己平台那一段读。"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "本地优先、无需账号，音频和模型数据可控",
+          "能力覆盖克隆、设计、配音、听写、转写、有声书和批量任务，范围比普通 TTS 工具大",
+          "646 语言与多引擎模型管理，适合多语种内容生产",
+          "默认 OmniVoice，同时可切换多种引擎，模型选择灵活",
+          "桌面、Docker、Android、iOS、多 Linux 发行版覆盖，交付渠道完整",
+          "Local API、MCP、recipes、watch folders 让语音能力可接入自动化工作流"
+        ],
+        "watch": [
+          "AGPL-3.0 对商业集成和网络服务有传染性义务，商用前必须评估或购买 Pro 许可",
+          "平台矩阵复杂，Intel Mac、Windows ARM、ROCm、Vulkan 等都有明显限制或实验状态",
+          "模型下载与 GPU 加速配置门槛不低，性能高度依赖硬件",
+          "12.5 万星但仅 70 issues，反馈与问题追踪是否完全覆盖真实使用存疑",
+          "Cloud 仍 coming soon，不要把托管 API 当已稳定能力",
+          "默认引擎和多语言质量需要用自己的真实音频验证，README 数字不能替代实测"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          ["GitHub 仓库", "https://github.com/debpalash/VoiceStudio"],
+          ["README", "https://github.com/debpalash/VoiceStudio/blob/main/README.md"],
+          ["官网", "https://voicestudio.sh"],
+          ["中文 README", "https://github.com/debpalash/VoiceStudio/blob/main/docs/readme/READMECN.md"],
+          ["Pro 计划", "https://voicestudio.sh/pro"],
+          ["Docker 镜像", "https://github.com/debpalash/VoiceStudio/pkgs/container/voicestudio"]
+        ]
+      }
+    ]
+  }
+}
