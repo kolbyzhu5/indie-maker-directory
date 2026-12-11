@@ -245,9 +245,14 @@ function syncURL() {
 }
 
 // ── 搜索行为结构化埋点 ────────────────────────────────────────────────
-// 约束：Umami 免费版 /events 接口【不返回自定义事件的 data 字段】（2026-11-30 实测：
-// site-filter 的 kind、lang-switch 的 to 全部丢失）。所以搜索词必须编进【事件名】本身，
-// 否则拉不回来看不到。URL 的 ?q= 作为第二信源（syncURL 已写入，日报可交叉验证）。
+// 历史约束（结论已被推翻，保留记录）：2026-11-30 认为「Umami 免费版 /events 接口不返回自定义
+// 事件的 data 字段 → site-filter 的 kind、lang-switch 的 to 全部丢失」。
+// 2026-12-03 实测：data 是存下来的（/events 每条事件带 hasData=1，只是列表接口不回 payload），
+// 用 /event-data/values?eventName=&propertyName= 可完整取回（当日 outbound 的 placement/target
+// 已能按值计数，日报已接入）。→ 事件名里塞参数是为了成对/兼容旧报表，不是必须；
+// 新埋点优先用 data-umami-event-* 属性。
+// 搜索词仍编进【事件名】，因为 search-log 解析器按 search|<词> 解析，改格式要同步 umami-report.mjs。
+// URL 的 ?q= 作为第二信源（syncURL 已写入，日报可交叉验证）。
 //
 // 事件名规范（search-log 解析器依赖此格式，改动必须同步 umami-report.mjs）：
 //   search|<词>         用户提交了一次搜索（source=input/scene/suggest 放 URL 无法带，见下）
@@ -1123,9 +1128,13 @@ async function init() {
     // 数据加载完后再根据 IP 智能切换（仅在用户没手动选过、且当前与 IP 推断不同时）。
     // fire-and-forget：这是增强项，不该让 init 收尾去等一个外部接口；
     // detectLocaleByIP 自带 800ms 硬超时与会话级缓存，失败静默降级到浏览器语言。
+    // 2026-12-03 修正：IP 只用来「补中文」，不允许把中文浏览器降级成英文。
+    // 旧逻辑只要 IP 语言 ≠ 当前语言就切换 → 海外（JP/US/SG）中文浏览器用户第一跳被翻成英文，
+    // 点任何卡片都跳 /en/p/（实测 12/3 会话 1e1ea119：JP·zh-CN 在 / 搜中文「湾区 AI 日报」→ 落 /en/p/ai-3207e9）。
+    // 与既定优先级「用户选择 > 浏览器 > IP」对齐：中文浏览器保持中文，非中文浏览器在 CN 才升中文。
     if (!englishHome && !explicitChinese && !explicitEnglish && !saved) {
       void detectLocaleByIP().then((ipLocale) => {
-        if (ipLocale && getCurrentLocale() === initial && ipLocale !== initial) {
+        if (ipLocale === "zh" && getCurrentLocale() === initial && ipLocale !== initial) {
           setLocale(ipLocale);
           applyLocale();
           renderLocaleDependent();
