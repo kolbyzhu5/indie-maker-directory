@@ -4,27 +4,27 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-11T05:48:44.226Z",
+  "generatedAt": "2026-12-11T06:21:13.936Z",
   "upstreamHash": "54dd092a0f0d47641d22c0f1b93733261a9f8a53cc1450501dac5f15a862c287",
   "counts": {
-    "total": 4223,
-    "main": 3471,
+    "total": 4224,
+    "main": 3472,
     "programmer": 527,
     "game": 225,
-    "custom": 86
+    "custom": 87
   },
   "categoryCounts": {
     "AI 工具": 1482,
     "图片工具": 815,
     "浏览器扩展": 522,
-    "免费工具": 1116,
+    "免费工具": 1117,
     "文档办公": 447,
     "教育学习": 239,
     "音视频": 769,
     "开发工具": 866,
     "游戏娱乐": 243,
     "效率工具": 594,
-    "生活服务": 146,
+    "生活服务": 147,
     "社交社区": 150
   },
   "projects": [
@@ -407,6 +407,24 @@
       "url": "https://bahcalculators.com/",
       "status": "online",
       "description": "Free US military BAH housing allowance calculator",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-86",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "DIY Concrete Calc",
+      "url": "https://diyconcretecalc.com/",
+      "status": "online",
+      "description": "Concrete slab, footing, and bag calculator for DIYers",
       "extraLinks": [],
       "categories": [
         "免费工具",
