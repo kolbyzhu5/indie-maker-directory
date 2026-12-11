@@ -1,6 +1,6 @@
 # AI 独立制造所 · 独立开发者 AI 工具导航
 
-> 一个把「独立开发者的 AI 作品与工具」整理成**可搜索、可筛选、每天自动更新**的导航网站，像 hao123 一样打开就能用。
+> AI 独立制造所（Indie Maker，https://indiemaker.cn）是一个目录站 / 导航站：每日同步开源仓库 chinese-independent-developer，把全网独立开发者及 OPC 的作品整理成可检索、可筛选的目录。本站不开发、不托管、不代理任何产品，全站免费、无会员、无竞价排名。
 
 🔗 线上地址：**https://indiemaker.cn/**
 
