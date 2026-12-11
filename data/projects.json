@@ -4,30 +4,190 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-11T06:21:13.936Z",
-  "upstreamHash": "54dd092a0f0d47641d22c0f1b93733261a9f8a53cc1450501dac5f15a862c287",
+  "generatedAt": "2026-12-11T12:37:05.301Z",
+  "upstreamHash": "515e6496dce130af219f0c158d18a9204e47b270d1193147ac264a4d5b0f6af1",
   "counts": {
-    "total": 4224,
-    "main": 3472,
-    "programmer": 527,
+    "total": 4241,
+    "main": 3488,
+    "programmer": 528,
     "game": 225,
-    "custom": 87
+    "custom": 98
   },
   "categoryCounts": {
-    "AI 工具": 1482,
-    "图片工具": 815,
-    "浏览器扩展": 522,
-    "免费工具": 1117,
-    "文档办公": 447,
-    "教育学习": 239,
-    "音视频": 769,
-    "开发工具": 866,
-    "游戏娱乐": 243,
-    "效率工具": 594,
-    "生活服务": 147,
-    "社交社区": 150
+    "文档办公": 451,
+    "开发工具": 870,
+    "图片工具": 820,
+    "浏览器扩展": 525,
+    "免费工具": 1121,
+    "AI 工具": 1490,
+    "教育学习": 241,
+    "音视频": 772,
+    "效率工具": 595,
+    "游戏娱乐": 244,
+    "生活服务": 148,
+    "社交社区": 151
   },
   "projects": [
+    {
+      "id": "main-20261211-陈陈-订单表合并器",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "陈陈",
+      "city": "",
+      "makerLinks": [],
+      "name": "订单表合并器",
+      "url": "https://mbd.pub/o/bread/YZaXk55vag==",
+      "status": "online",
+      "description": "Windows 11 x64 离线工具，批量合并 Excel 订单表，按订单号和 SKU 去重并单独列出金额冲突，保留原文件，一次性购买 ¥9.90",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-ka-ggg-证件照换底色小工具",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "happy",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ka-ggg"
+        }
+      ],
+      "name": "证件照换底色小工具",
+      "url": "https://ka-ggg.github.io/id-photo-bg/",
+      "status": "online",
+      "description": "把纯色背景证件照换成白底/蓝底/红底（可自定义颜色），可裁一寸/二寸/小二寸下载；纯浏览器本地处理、照片不上传，免注册打开即用",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/ka-ggg/id-photo-bg"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-andywang201212-design-gpt-image-2",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "GPT Image 2 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/andywang201212-design"
+        }
+      ],
+      "name": "GPT Image 2",
+      "url": "https://gpt-image2.net",
+      "status": "online",
+      "description": "AI 图片生成与编辑网站，文字渲染准确率 95% 以上，适合海报、商品标签、信息图和界面草图；支持文生图和用一句话改图（换背景、去物体），最高 4K 输出，可导出透明背景 PNG",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-jackiejlzw-兰桥远控",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "丁俊凯",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JackieJLZW"
+        }
+      ],
+      "name": "兰桥远控",
+      "url": "https://lanbridge.com.cn/",
+      "status": "online",
+      "description": "跨平台远程桌面与挂机看守工具，被控 Win10+（x64）或 Apple 芯片 Mac（macOS 14+）安装客户端在线后，另一台电脑、平板或手机打开浏览器即可 WebRTC 直控，支持 1 GiB 文件传输与需本人点击批准才执行的小兰 AI 排障；免费版无弹窗广告、不误判商用踢线（公网 1080p/30FPS + 1 条进程退出告警），VIP 首发 ¥12.90/月（含公网 2K、2×2 四机监控墙、本地只读 OCR 邮件告警与 Windows 无显示器虚拟桌面） - [更多介绍](https://lanbridge.com.cn/web-remote.html) · [国际站](https://lanbridge.cc/)",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://lanbridge.com.cn/web-remote.html"
+        },
+        {
+          "label": "国际站",
+          "url": "https://lanbridge.cc/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-yueve-wu-chatvault",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Yueve-Wu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Yueve-Wu"
+        }
+      ],
+      "name": "ChatVault",
+      "url": "https://yueve-tools.pages.dev",
+      "status": "online",
+      "description": "AI 对话整理与导出工具，纯本地解析 ChatGPT/Claude/DeepSeek 导出记录并转成 Obsidian Markdown 或知识卡片长图，免注册不上传",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/Yueve-Wu/chatvault"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261211-yueve-wu-markcard-墨卡",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Yueve-Wu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Yueve-Wu"
+        }
+      ],
+      "name": "MarkCard 墨卡",
+      "url": "https://yueve-tools.pages.dev/markcard/",
+      "status": "online",
+      "description": "Markdown 公众号排版与小红书 3:4 多页卡片生成器，写一遍文章同时产出富文本排版与多页滑动配图，纯本地渲染免注册",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/Yueve-Wu/markcard"
+        }
+      ],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261211-wujieli0207-depthmapai",
       "edition": "main",
@@ -236,6 +396,41 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261211-secure-typex-bosagent",
+      "edition": "programmer",
+      "addedAt": "2026-12-11",
+      "maker": "BosAgent 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/secure-typex"
+        }
+      ],
+      "name": "BosAgent",
+      "url": "https://bosagent.ai/",
+      "status": "online",
+      "description": "运行在自己电脑上的本地 AI 编程与工作流智能体工作台（macOS / Windows + iOS / Android），直接读写本地 Git 仓库、跑测试并在内置浏览器核验页面，接入自有 Claude、GPT、DeepSeek API Key（零加价）或本地免费 Ollama；离开工位时用端到端加密配对的手机随时语音派单、逐字审批越界终端命令并查看 50 轮文件级 Diff 回执，个人免费版永久免费（本地桌面执行核心 MIT 开源） - [中文官网](https://bosagent.cn/) · [开源仓库](https://github.com/secure-typex/bos-agent-ai)",
+      "extraLinks": [
+        {
+          "label": "中文官网",
+          "url": "https://bosagent.cn/"
+        },
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/secure-typex/bos-agent-ai"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "效率工具",
+        "开发工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "custom-20261211-76",
       "edition": "main",
       "addedAt": "2026-12-11",
@@ -429,6 +624,183 @@
       "categories": [
         "免费工具",
         "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-87",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "StoriesDownload",
+      "url": "https://storiesdownload.org/",
+      "status": "online",
+      "description": "Free online viewer and saver for public social stories",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-88",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI Glass Review",
+      "url": "https://aiglassreview.com/",
+      "status": "online",
+      "description": "Independent specs and reviews for AI smart glasses",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "教育学习"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-89",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "China Abroad Guide",
+      "url": "https://chinaabroadguide.com/",
+      "status": "online",
+      "description": "Practical travel guide for foreign visitors in China",
+      "extraLinks": [],
+      "categories": [
+        "生活服务",
+        "教育学习"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-90",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "Paper Generator",
+      "url": "https://paper-generator.com/",
+      "status": "online",
+      "description": "Free printable lined, grid, dot, and music paper PDFs",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-91",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "IndieVoice",
+      "city": "",
+      "makerLinks": [],
+      "name": "IndieVoice",
+      "url": "https://indievoice.app/",
+      "status": "online",
+      "description": "发现独立软件、阅读创始人访谈并交换同行反馈,Claude 评估点评的参考价值。",
+      "extraLinks": [],
+      "categories": [
+        "社交社区"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-92",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "AI Video Generator",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI Video Generator",
+      "url": "https://aivideogenerator.video/",
+      "status": "online",
+      "description": "上传照片选模板,几秒生成适合 TikTok 的竖版短视频,可下载发布。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-93",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Createimg.ai",
+      "city": "",
+      "makerLinks": [],
+      "name": "Createimg.ai",
+      "url": "https://createimg.ai/",
+      "status": "online",
+      "description": "把文字或参考图变成可用的图片素材,附带移除背景、画质增强等常用修图工具,方便快速做出社媒和商品视觉。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-94",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "NextReset Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "NextReset",
+      "url": "https://nextreset.org/",
+      "status": "online",
+      "description": "独立追踪 Codex 和 Antigravity 的公开重置公告、原始来源及完成记录,帮助开发者安排下一次编码任务。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-95",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "Cloudsphere Innovation Limited",
+      "city": "",
+      "makerLinks": [],
+      "name": "RemovePhotos",
+      "url": "https://remove.photos/",
+      "status": "online",
+      "description": "在线图片编辑工具,支持去背景、去除多余物体、图片放大和老照片修复,提供免费额度和可选 Pro 方案。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261211-96",
+      "edition": "main",
+      "addedAt": "2026-12-11",
+      "maker": "陈陈",
+      "city": "",
+      "makerLinks": [],
+      "name": "末班声带",
+      "url": "https://mbd.pub/o/bread/YZaXk55vaA==",
+      "status": "online",
+      "description": "原创双人聊天推理游戏,两人分别读线索、对照时间线调查旧渡口电台的最后一次重播。页面可先读免费试玩,完整版为中文 PDF 玩家包,¥2.90 一次购买。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
       ],
       "source": "custom"
     },
