@@ -141,6 +141,27 @@ h1 em { font-family: var(--display); font-weight: 700; color: var(--red); font-s
 }
 .detail-tags a:hover { background: var(--red); color: #fff; border-color: var(--red); }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* 首屏「入选榜单 / 同类精选」chips（2026-12-11）。
+   背景：详情页此前一条榜单内链都没有，而「榜单 → 详情 → 出站」是唯一反复验证的转化链
+   （12/5、12/8、12/10、12/11 同向）。这里在 CTA 下面给一条回榜单的路，位置在首屏内。 */
+.detail-rankings {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin: 20px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line);
+}
+.dr-label { font-size: 12.5px; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+.dr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dr-chip {
+  display: inline-flex; align-items: center;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff;
+  font-size: 13px; line-height: 1.5; color: var(--ink); text-decoration: none;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.dr-chip:hover { background: var(--red); border-color: var(--red); color: #fff; }
+@media (max-width: 640px) {
+  .detail-rankings { margin-top: 16px; padding-top: 12px; }
+  .dr-chip { font-size: 12.5px; padding: 5px 10px; }
+}
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 15px; font-weight: 600; color: #fff;

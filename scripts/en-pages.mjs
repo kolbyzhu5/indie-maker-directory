@@ -37,6 +37,10 @@ import { localeText } from "../i18n.js";
 import { renderAffiliates } from "./affiliates.mjs";
 import { NAV_ITEMS, renderHeaderNav } from "./nav-items.mjs";
 import { BRAND_MARK } from "./brand.mjs";
+import { rankingLinksFor } from "./rankings-index.mjs";
+
+// 详情页首屏「精选榜单」chips 的反查索引（build.mjs 传入；未传入时该区块不渲染）
+let RANKING_INDEX = null;
 
 // ── 分类名中 → 英（与 i18n.js 的 CATEGORY_I18N 保持一致）──
 export const EN_CATEGORY = {
@@ -1089,6 +1093,7 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
         <span><b>Tags</b>${tagLinks}</span>
       </div>
       <p class="detail-actions"><a class="btn-primary" href="${esc(p.url)}" target="_blank" rel="noreferrer"${outbound}>Visit official site ↗</a>${extraLinks}</p>
+      ${rankingLinksFor(p, RANKING_INDEX, { lang: "en" })}
       ${shot ? `<figure class="detail-shot"><img src="${shot}" alt="${name} — official site preview" loading="lazy" decoding="async"></figure>` : ""}
     </article>
     ${originalBlock}
@@ -1186,6 +1191,8 @@ export function buildEnglishDeepPages(ctx) {
   if (ctx.makerEnMap) makerEnMap = ctx.makerEnMap;
   // 封面图索引由 build.mjs 传入（它已经读过一次 data/shots.json，不重复读盘）
   SHOTS = ctx.shots || {};
+  // 2026-12-11：榜单反查索引由 build.mjs 传入（与中文页共用同一份 RANKINGS 反查结果）
+  RANKING_INDEX = ctx.rankingIndex || null;
   const { siteUrl, umamiScript, organizationLd, projects, slugMap, categorySlugs, descEnMap, relatedMap, primaryCatMap, allCats } = ctx;
   const base = { siteUrl, umamiScript, organizationLd, categorySlugs };
   const pages = [];

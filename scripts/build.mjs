@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, cardMediaMarkup } from "../discover-ui.js";
 import { renderAffiliates, validateAffiliates } from "./affiliates.mjs";
 import { renderHeaderNav } from "./nav-items.mjs";
+import { buildRankingIndex, rankingLinksFor } from "./rankings-index.mjs";
 import { BRAND_MARK } from "./brand.mjs";
 // slug 算法已抽到 scripts/slug-map.mjs 单一实现（抓图脚本也要用同一套）
 import { asciiSlug, hash8, buildSlugMap } from "./slug-map.mjs";
@@ -651,6 +652,7 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
         ${extraLinks}
         ${relatedCards ? '<a class="btn-ghost" href="#related" data-i18n="detailMoreLikeThis">看同类产品 ↓</a>' : ""}
       </div>
+      ${rankingLinksFor(project, RANKING_INDEX, { lang: "zh", rankLabels: RANKING_LABELS })}
       ${shot ? `<figure class="detail-shot"><img src="${shot}" alt="${escapeHTML(project.name)} 官网界面预览" loading="lazy" decoding="async"></figure>` : ""}
     </article>
     ${uniqueContent}
@@ -1301,6 +1303,12 @@ const RANKINGS = [
     ],
   },
 ];
+
+// 榜单反查索引（2026-12-11）：详情页首屏「入选榜单 / 同类精选」chips 用。
+// 此前详情页一条榜单内链都没有（curl /p/flowpick.html 命中 0 次），而
+// 「榜单 → 详情 → 出站」是唯一反复验证的转化链（12/5 起第 6 次同向）。
+const RANKING_INDEX = buildRankingIndex(RANKINGS);
+const RANKING_LABELS = Object.fromEntries(RANKINGS.map((r) => [r.slug, r.navLabel]));
 
 function renderRankingPage(cfg, allProjects, slugMap) {
   const byName = new Map(allProjects.map((p) => [p.name, p]));
@@ -3021,6 +3029,7 @@ ${sections}
     relatedMap,
     primaryCatMap,
     allCats: enAllCats,
+    rankingIndex: RANKING_INDEX,
     // 中英文共用同一份封面图索引（slug 相同 → 同一张图），不重复读盘
     shots: SHOTS
   });
