@@ -4,30 +4,414 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-11T12:37:05.301Z",
-  "upstreamHash": "515e6496dce130af219f0c158d18a9204e47b270d1193147ac264a4d5b0f6af1",
+  "generatedAt": "2026-12-12T06:31:45.814Z",
+  "upstreamHash": "94f4225fa7d90570af8e7e5e8aa4afbd76791f047af8608c50b504510c81140f",
   "counts": {
-    "total": 4241,
-    "main": 3488,
-    "programmer": 528,
-    "game": 225,
+    "total": 4255,
+    "main": 3499,
+    "programmer": 529,
+    "game": 227,
     "custom": 98
   },
   "categoryCounts": {
+    "AI 工具": 1497,
+    "图片工具": 827,
+    "音视频": 775,
+    "浏览器扩展": 531,
+    "免费工具": 1128,
+    "开发工具": 873,
+    "游戏娱乐": 245,
     "文档办公": 451,
-    "开发工具": 870,
-    "图片工具": 820,
-    "浏览器扩展": 525,
-    "免费工具": 1121,
-    "AI 工具": 1490,
     "教育学习": 241,
-    "音视频": 772,
     "效率工具": 595,
-    "游戏娱乐": 244,
     "生活服务": 148,
     "社交社区": 151
   },
   "projects": [
+    {
+      "id": "main-20261212-i-mufeng-muffin-aurora",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "i-mufeng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/i-mufeng"
+        }
+      ],
+      "name": "Muffin Aurora",
+      "url": "https://aimg.imufeng.cn/",
+      "status": "online",
+      "description": "中文 AI 绘图工作台，从灵感画廊选图带入提示词，出图后可用一句话修改画面，也可沿用上次的提示词和设置再画一版",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-andywang201212-design-flux-3",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "andywang201212-design",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/andywang201212-design"
+        }
+      ],
+      "name": "Flux 3",
+      "url": "https://flux3-ai.com/",
+      "status": "online",
+      "description": "在线 AI 图片与视频生成网站，图片模式支持文生图和参考图改图，可选 1K/2K/4K 画质、画幅比例、一次最多 4 张；视频模式支持文生视频、图生视频、视频续写和关键帧控制",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-andywang201212-design-ai-image-editor-aggiii",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "andywang201212-design",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/andywang201212-design"
+        }
+      ],
+      "name": "AI Image Editor - Aggiii",
+      "url": "https://aggiii.com/",
+      "status": "online",
+      "description": "浏览器里的 AI 修图网站，上传图片后用一句话描述修改即可，支持换背景、去物体和水印、换装、模糊照片变清晰、照片转卡通或油画、生成式填充和扩图",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-gourdinthramer406-cyber-h3img",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "gourdinthramer406-cyber",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gourdinthramer406-cyber"
+        }
+      ],
+      "name": "H3Img",
+      "url": "https://h3img.com/",
+      "status": "online",
+      "description": "基于浏览器的 MiniMax H3 图像生成与编辑工作区，用提示词出图、最多 16 张参考图改图，可选五种画幅比例与 2K/4K 输出",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-gourdinthramer406-cyber-ghost-mannequin-tool",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "gourdinthramer406-cyber",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gourdinthramer406-cyber"
+        }
+      ],
+      "name": "Ghost Mannequin Tool",
+      "url": "https://www.ghostmannequintool.com/",
+      "status": "online",
+      "description": "面向服装卖家的 AI 商品图工具，把衣架、平铺或人台穿着的服装照片转成隐形人台图或平铺商品图，支持服装换色与预设时尚模特；新账号首张免费，之后一次性图片包 10 张 $2.99 起",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-gourdinthramer406-cyber-gifslim",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "gourdinthramer406-cyber",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gourdinthramer406-cyber"
+        }
+      ],
+      "name": "GifSlim",
+      "url": "https://gifslim.com/",
+      "status": "online",
+      "description": "浏览器里的 GIF 压缩与视频转 GIF 工具，可设目标体积压缩并预览对比前后效果，媒体文件不会上传",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-gourdinthramer406-cyber-gifbloom",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "gourdinthramer406-cyber",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gourdinthramer406-cyber"
+        }
+      ],
+      "name": "GIFBloom",
+      "url": "https://gifbloom.com/",
+      "status": "online",
+      "description": "在线 GIF、APNG 与静态图片工具，可压缩、编辑帧、制作动画和转换格式，文件在浏览器本地处理、无需注册（免费）",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-indielucas-checkpassportphoto",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "Jiguang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/indielucas"
+        }
+      ],
+      "name": "CheckPassportPhoto",
+      "url": "https://checkpassportphoto.com/",
+      "status": "online",
+      "description": "美国护照与签证照片在线自查工具，按纸质护照、网上换发或签证抽签上传选对应规则，在本地量头围、眼睛位置、倾斜、背景和清晰度，拿不准的项标注待人工确认；免费预览与证件照裁剪，可选付费包拿无水印高清 JPEG 与打印排版",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-catkingac-indieperks",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "CatKing",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/CatKingAC"
+        }
+      ],
+      "name": "IndiePerks",
+      "url": "https://indieperks.dev/zh/",
+      "status": "online",
+      "description": "独立开发者的创业额度清单，收录 AWS、Cloudflare、Vercel、Supabase 等云服务的免费额度与创业优惠，每条标注最后核验日期、超额后是停服还是扣费、能不能自己申请，每天自动比对官方定价页更新，中英双语、开源免费",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/CatKingAC/indieperks"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-yanhua1010-to3dmodel",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "yanhua1010",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yanhua1010"
+        }
+      ],
+      "name": "to3dmodel",
+      "url": "https://to3dmodel.com/",
+      "status": "online",
+      "description": "AI 图片转 3D 模型网站，上传一张照片或手绘图生成带贴图的 3D 模型，也支持一句话文字生成 3D，可下载 STL、GLB、OBJ、USDZ；第一个模型免注册，注册再送 5 次免费草稿，允许商用",
+      "extraLinks": [
+        {
+          "label": "中文版",
+          "url": "https://to3dmodel.com/zh/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-yanhua1010-stl-splitter",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "yanhua1010",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yanhua1010"
+        }
+      ],
+      "name": "STL Splitter",
+      "url": "https://stlsplitter.com/",
+      "status": "online",
+      "description": "3D 打印模型切块工具，把超出打印机尺寸的 STL、3MF、OBJ 按打印床大小切成小块并自动加定位销，内置拓竹、Prusa、创想三维、Elegoo 等机型预设；免注册，模型在浏览器本地处理不上传",
+      "extraLinks": [
+        {
+          "label": "中文版",
+          "url": "https://stlsplitter.com/zh/"
+        }
+      ],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-ayithub-voice-for-you",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "weiyuan zhou",
+      "city": "Seattle",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ayithub"
+        }
+      ],
+      "name": "Voice for You",
+      "url": "https://v4u.io/",
+      "status": "online",
+      "description": "浏览器里的 AI 音乐与音频创作工作室，输入提示词或歌词生成歌曲，也支持翻唱、音乐视频、文字转语音、音频编辑、人声移除和分轨",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://v4u.io/zh/about-us"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261212-tiebanshenshuapp-bot-tokenapix",
+      "edition": "programmer",
+      "addedAt": "2026-12-12",
+      "maker": "TokenAPIX 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tiebanshenshuapp-bot"
+        }
+      ],
+      "name": "TokenAPIX",
+      "url": "https://tokenapix.com",
+      "status": "online",
+      "description": "把 108 款大模型统一成一套接口，改一行 base_url 就能换模型，兼容 OpenAI、Claude、Gemini 协议；人民币计价、支付宝充值，余额不足时直接拒绝请求不会调着调着欠费，定价接口免登录可查",
+      "extraLinks": [
+        {
+          "label": "定价",
+          "url": "https://tokenapix.com/api/pricing"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261212-liuzhen264-anime-pixel-legends-wiki",
+      "edition": "game",
+      "addedAt": "2026-12-12",
+      "maker": "liuzhen264",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/liuzhen264"
+        }
+      ],
+      "name": "Anime Pixel Legends Wiki",
+      "url": "https://animepixellegends-game.wiki/",
+      "status": "online",
+      "description": "面向《Anime Pixel Legends》玩家的英文攻略站，整理角色强度榜、配队、装备、兑换码和按等级走的成长路线，站内宝石计算器可按预算估算抽取次数并比较结果",
+      "extraLinks": [
+        {
+          "label": "计算器",
+          "url": "https://animepixellegends-game.wiki/gems"
+        }
+      ],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261212-elonsparkaisolutions-wq-星星点灯",
+      "edition": "game",
+      "addedAt": "2026-12-12",
+      "maker": "ELONSPARK",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/elonsparkaisolutions-wq"
+        }
+      ],
+      "name": "星星点灯",
+      "url": "https://lumen-keeper-demo-20261130.songelon.chatgpt.site/",
+      "status": "developing",
+      "description": "中文推灯解谜小游戏，在花园里把金色星灯推到花形灯座点亮居民的心愿，十关单机益智、30 颗挑战星，支持撤回与提示，开发中免费试玩",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://gogashare.u-zu.co.jp/?game=g38552f97"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261211-陈陈-订单表合并器",
       "edition": "main",
@@ -517,23 +901,6 @@
       "categories": [
         "音视频",
         "免费工具"
-      ],
-      "source": "custom"
-    },
-    {
-      "id": "custom-20261211-81",
-      "edition": "main",
-      "addedAt": "2026-12-11",
-      "maker": "H3Img Team",
-      "city": "",
-      "makerLinks": [],
-      "name": "H3Img",
-      "url": "https://h3img.com/",
-      "status": "online",
-      "description": "Independent browser studio using MiniMax H3 Image to generate images from text or edit photos with up to 16 reference images, in 2K or 4K. Credit cost shown bef",
-      "extraLinks": [],
-      "categories": [
-        "图片工具"
       ],
       "source": "custom"
     },
@@ -49985,6 +50352,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260506-tnt-likely-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-05-06",
+      "maker": "TNT-Likely",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/TNT-Likely"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260506-tnt-likely-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-05-06",
+      "maker": "TNT-Likely",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/TNT-Likely"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260506-tnt-likely-独立星球",
+      "edition": "main",
+      "addedAt": "2026-05-06",
+      "maker": "TNT-Likely",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/TNT-Likely"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260506-tnt-likely-独立观察",
+      "edition": "main",
+      "addedAt": "2026-05-06",
+      "maker": "TNT-Likely",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/TNT-Likely"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260504-retryu-recentfollowed",
       "edition": "main",
       "addedAt": "2026-05-04",
@@ -50229,117 +50707,6 @@
       "categories": [
         "AI 工具",
         "音视频"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260430-yvonuk-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-04-30",
-      "maker": "yvonuk",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "推特",
-          "url": "https://x.com/mcwangcn"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260430-yvonuk-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-04-30",
-      "maker": "yvonuk",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "推特",
-          "url": "https://x.com/mcwangcn"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260430-yvonuk-独立星球",
-      "edition": "main",
-      "addedAt": "2026-04-30",
-      "maker": "yvonuk",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "推特",
-          "url": "https://x.com/mcwangcn"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260430-yvonuk-独立观察",
-      "edition": "main",
-      "addedAt": "2026-04-30",
-      "maker": "yvonuk",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "推特",
-          "url": "https://x.com/mcwangcn"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
