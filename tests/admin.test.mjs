@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { onRequest, shapeIssue } from "../edge-functions/api/admin.js";
+import { onRequest, shapeIssue, __analyticsCacheForTests as dashCache } from "../edge-functions/api/admin.js";
 import { makeIssueBody, parseIssueBody } from "../submit-fields.js";
 
 const base = "https://indiemaker.cn";
@@ -193,6 +193,7 @@ test("绑定 ADMIN_RATE_KV 时失败计数写入 KV，可在 isolate 之外共�
 const freshIssue = (over = {}) => issue({ created_at: new Date().toISOString(), user: { login: "kolbyzhu5" }, ...over });
 
 test("analytics 需要会话、只拉 submission 队列且不下发 PAT", async () => {
+  dashCache.reset();
   const cookie = await login();
   assert.equal((await call({ action: "analytics" })).status, 401);
   const seen = [];
@@ -213,7 +214,8 @@ test("analytics 需要会话、只拉 submission 队列且不下发 PAT", async 
   assert.equal(seen.length, 1);
   assert.ok(!JSON.stringify(body).includes(env.GITHUB_SUBMIT_TOKEN), "看板响应不得包含凭据");
   assert.ok(!JSON.stringify(body).includes(env.ADMIN_PASSCODE));
-  // 非法 range 回退到 30d；上游报错时不返回缓存或空看板伪装成功。
+  // 非法 range 回退到 30d；冷启动时上游报错，不返回空看板伪装成功。
+  dashCache.reset();
   const bad = await call({ action: "analytics", range: "bogus" }, { Cookie: `imd_admin=${cookie}` }, async (url) => {
     assert.match(url, /page=1/);
     return jsonResponse({}, 500);
@@ -226,13 +228,17 @@ test("analytics 分页拉全量并在短页停止", async () => {
   const cookie = await login();
   const headers = { Cookie: `imd_admin=${cookie}` };
   const seen = [];
+  dashCache.reset();
   const paged = await call({ action: "analytics", range: "30d" }, headers, async (url) => {
     seen.push(url);
-    return jsonResponse(url.includes("page=1&") ? Array.from({ length: 100 }, () => freshIssue()) : [freshIssue({ number: 200 })]);
+    const page = Number(url.match(/[?&]page=(\d+)/)[1]);
+    return jsonResponse(page === 1 ? Array.from({ length: 100 }, (_, i) => freshIssue({ number: i + 1 })) : [freshIssue({ number: 200 + page })]);
   });
   assert.equal(paged.status, 200);
-  assert.equal(seen.length, 2);
-  assert.match(seen[1], /page=2/);
+  // 首页单独拉；满页后第 2~4 页并发一批，第 2 页即为短页，之后的页结果不计入
+  assert.equal(seen.length, 4);
+  assert.match(seen[0], /page=1&/);
+  assert.match(seen[1], /page=2&/);
   const pagedBody = await paged.json();
   assert.equal(pagedBody.analytics.meta.scanned, 101);
   assert.equal(pagedBody.analytics.meta.truncated, false);
@@ -242,12 +248,17 @@ test("analytics 分页拉全量并在短页停止", async () => {
 test("analytics 60s 缓存与 review 后失效", async () => {
   const cookie = await login();
   const headers = { Cookie: `imd_admin=${cookie}` };
+  dashCache.reset();
   let hits = 0;
-  const upstream = async () => { hits++; return jsonResponse([freshIssue()]); };
+  const urls = [];
+  const upstream = async (url) => { hits++; urls.push(url); return jsonResponse([freshIssue()]); };
   const first = await call({ action: "analytics", range: "90d" }, headers, upstream);
   assert.equal((await first.json()).analytics.kpi.applications, 1);
   const second = await call({ action: "analytics", range: "90d" }, headers, upstream);
   assert.equal((await second.json()).cached, true);
+  // 切换区间共用同一份明细缓存，不再重拉 GitHub
+  const otherRange = await call({ action: "analytics", range: "7d" }, headers, upstream);
+  assert.equal((await otherRange.json()).cached, true);
   assert.equal(hits, 1);
   // 审核动作清空缓存，下一次聚合必须重新拉 GitHub
   const reviewed = await call({ action: "review", number: 12, decision: "approved" }, headers, async (url) => {
@@ -259,6 +270,59 @@ test("analytics 60s 缓存与 review 后失效", async () => {
   assert.equal(third.status, 200);
   assert.equal((await third.json()).cached, undefined);
   assert.equal(hits, 2);
+  // review 后走增量同步（since=上次同步时间），而不是整份全量重拉
+  assert.match(urls[1], /since=/);
+  assert.match(urls[1], /sort=updated/);
+});
+
+test("analytics 增量同步按 number 合并：新提交加入、已审核单据结果更新", async () => {
+  dashCache.reset();
+  const cookie = await login();
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  const full = await call({ action: "analytics", range: "30d" }, headers,
+    async () => jsonResponse([freshIssue({ number: 1 }), freshIssue({ number: 2 })]));
+  assert.equal((await full.json()).analytics.outcomes.pending, 2);
+  dashCache.expire();
+  const seen = [];
+  const delta = await call({ action: "analytics", range: "30d" }, headers, async (url) => {
+    seen.push(url);
+    return jsonResponse([
+      freshIssue({ number: 2, labels: [{ name: "submission" }, { name: "approved" }] }),
+      freshIssue({ number: 3 })
+    ]);
+  });
+  const body = await delta.json();
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /since=/);
+  assert.equal(body.analytics.kpi.applications, 3);
+  assert.equal(body.analytics.outcomes.approved, 1);
+  assert.equal(body.analytics.outcomes.pending, 2);
+  // 增量失败时报错，不拿半份数据伪装成功
+  dashCache.expire();
+  const failed = await call({ action: "analytics", range: "30d" }, headers, async () => jsonResponse({}, 500));
+  assert.equal(failed.status, 502);
+});
+
+test("analytics 绑定 KV 时明细快照跨 isolate 共享：冷启动只做增量，不全量重拉", async () => {
+  dashCache.reset();
+  const store = new Map();
+  const kv = { get: async (k) => store.get(k) ?? null, put: async (k, v) => { store.set(k, v); }, delete: async (k) => { store.delete(k); } };
+  const kvEnv = { ...env, ADMIN_CACHE_KV: kv };
+  const cookie = await login(kvEnv);
+  const headers = { Cookie: `imd_admin=${cookie}` };
+  await call({ action: "analytics", range: "30d" }, headers,
+    async () => jsonResponse([freshIssue({ number: 1 })]), kvEnv);
+  assert.equal(store.size, 1);
+  assert.ok(!store.values().next().value.includes(env.GITHUB_SUBMIT_TOKEN), "KV 快照不得包含凭据");
+  dashCache.reset(); // 模拟另一个 isolate 冷启动
+  const seen = [];
+  const res = await call({ action: "analytics", range: "30d" }, headers, async (url) => {
+    seen.push(url); return jsonResponse([freshIssue({ number: 5 })]);
+  }, kvEnv);
+  assert.equal(res.status, 200);
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /since=/);
+  assert.equal((await res.json()).analytics.kpi.applications, 2);
 });
 
 test("dry-run 看板不发外联，且能给出多天、多结果的可演练样例", async () => {
@@ -421,10 +485,15 @@ test("dry-run 回显分类纠错与驳回原因动作标记，不产生外联", 
 });
 
 test("analytics 达到分页上限时如实标记 truncated，不假装数据完整", async () => {
+  dashCache.reset();
   const cookie = await login();
   let pages = 0;
   const res = await call({ action: "analytics", range: "all" }, { Cookie: `imd_admin=${cookie}` },
-    async () => { pages++; return jsonResponse(Array.from({ length: 100 }, () => freshIssue())); });
+    async (url) => {
+      pages++;
+      const page = Number(url.match(/[?&]page=(\d+)/)[1]);
+      return jsonResponse(Array.from({ length: 100 }, (_, i) => freshIssue({ number: page * 1000 + i })));
+    });
   assert.equal(res.status, 200);
   assert.equal(pages, 10);
   const body = await res.json();

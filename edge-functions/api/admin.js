@@ -37,10 +37,20 @@ const UPSTREAM_TIMEOUT = 9000;
 // 登录失败锁定：10 分钟窗口内错 5 次，锁到窗口结束；成功登录立刻清零。
 const LOGIN_WINDOW = 10 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 5;
-// 看板聚合：分页拉全量 submission Issues，短缓存 60s，总预算仍是 9s。
+// 看板聚合（v2 性能改造）：
+//   - 缓存的是「Issue 明细」而不是「某个 range 的聚合结果」，7d/30d/90d/all 共用一份，切区间不再重拉；
+//   - 60s 内直接用缓存；过期后只按 since=上次同步时间 增量拉「有变动的 Issue」（通常 1 次请求、几条数据）；
+//   - 每 6 小时做一次全量重建，兜住「标签被移除 / Issue 被删」这类增量看不到的变化；
+//   - 全量重建时首页单独拉，满页再按 3 页一批并发拉后续页，耗时从 N×RTT 降到约 N/3×RTT；
+//   - 绑定了 KV（ADMIN_CACHE_KV，没有则复用 ADMIN_RATE_KV）时把明细快照写进 KV，跨 isolate / 冷启动共享。
+// 总预算仍是 9s。
 const ANALYTICS_TTL = 60_000;
+const ANALYTICS_FULL_REBUILD = 6 * 60 * 60 * 1000;
+const ANALYTICS_SINCE_SKEW = 5 * 60 * 1000; // since 回拨 5 分钟，吸收 GitHub updated_at 与本地时钟误差
 const ANALYTICS_PER_PAGE = 100;
 const ANALYTICS_MAX_PAGES = 10;
+const ANALYTICS_PAGE_BATCH = 3;
+const ANALYTICS_KV_KEY = "admin-analytics:issues:v1";
 const BASE_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -58,8 +68,9 @@ let requests = 0;
 // per-isolate 失败计数；绑定了 ADMIN_RATE_KV 时优先用 KV 做跨 isolate 全局限流。
 // key 是 HMAC(secret, 客户端 IP) 的十六进制串，不落明文 IP。
 const loginFailures = new Map();
-// 看板结果按 range 缓存；review 成功后清空，避免刚审核完还看到旧构成。
-const analyticsCache = new Map();
+// 看板明细缓存（所有 range 共用）：{ items, at, fullAt, syncedAt, truncated }。
+// review 成功后只把 at 置 0，下一次请求走增量同步，而不是丢掉整份明细去全量重拉。
+let issueCache = null;
 
 // 固定长度比较，避免用 === 提前退出泄露口令/签名前缀。
 function safeEqual(a, b) {
@@ -311,21 +322,113 @@ function devAnalyticsItems() {
   });
 }
 
-// 分页拉全量 submission Issues；GitHub 单页上限 100，最多 10 页（1000 条），
-// 到上限就标记 truncated，让前端知道趋势可能被截断，而不是假装数据完整。
-async function fetchAnalyticsIssues(env, upstreamFetch, signal) {
-  const all = [];
-  for (let page = 1; page <= ANALYTICS_MAX_PAGES; page++) {
-    const response = await github(env, upstreamFetch,
-      `/issues?labels=submission&state=all&per_page=${ANALYTICS_PER_PAGE}&page=${page}&sort=created&direction=desc`, { signal });
-    if (!response.ok) return { status: response.status === 429 ? 429 : 502 };
-    const issues = await response.json();
-    if (!Array.isArray(issues)) return { status: 502 };
-    all.push(...issues);
-    if (issues.length < ANALYTICS_PER_PAGE) return { items: all.map(shapeIssue), truncated: false };
-  }
-  return { items: all.map(shapeIssue), truncated: true };
+function analyticsKv(env) {
+  const kv = env.ADMIN_CACHE_KV || env.ADMIN_RATE_KV;
+  return kv && typeof kv.get === "function" && typeof kv.put === "function" ? kv : null;
 }
+
+async function readIssueSnapshot(env) {
+  const kv = analyticsKv(env);
+  if (!kv) return null;
+  try {
+    const raw = await kv.get(ANALYTICS_KV_KEY);
+    const snap = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (snap && Array.isArray(snap.items) && Number.isFinite(snap.fullAt) && typeof snap.syncedAt === "string") return snap;
+  } catch { /* KV 异常降级为全量拉取 */ }
+  return null;
+}
+
+async function writeIssueSnapshot(env, snap) {
+  const kv = analyticsKv(env);
+  if (!kv) return;
+  try { await kv.put(ANALYTICS_KV_KEY, JSON.stringify(snap)); } catch { /* 内存副本已更新，忽略 KV 异常 */ }
+}
+
+function issuesPath(page, extra = "") {
+  return `/issues?labels=submission&state=all&per_page=${ANALYTICS_PER_PAGE}&page=${page}${extra}`;
+}
+
+async function fetchIssuePage(env, upstreamFetch, path, signal) {
+  const response = await github(env, upstreamFetch, path, { signal });
+  if (!response.ok) return { status: response.status === 429 ? 429 : 502 };
+  const issues = await response.json();
+  if (!Array.isArray(issues)) return { status: 502 };
+  return { issues };
+}
+
+// 全量：第 1 页单独拉（绝大多数时候 1 页就够）；满页后按 ANALYTICS_PAGE_BATCH 并发拉后续页。
+// GitHub 单页上限 100，最多 10 页（1000 条），到上限就标记 truncated。
+// 页码分页在拉取期间若有新 Issue 插入可能出现重复，最终按 number 去重。
+async function fetchAllIssues(env, upstreamFetch, signal) {
+  const sort = "&sort=created&direction=desc";
+  const first = await fetchIssuePage(env, upstreamFetch, issuesPath(1, sort), signal);
+  if (first.status) return first;
+  const all = [...first.issues];
+  let done = first.issues.length < ANALYTICS_PER_PAGE;
+  for (let page = 2; !done && page <= ANALYTICS_MAX_PAGES; page += ANALYTICS_PAGE_BATCH) {
+    const pages = [];
+    for (let p = page; p < page + ANALYTICS_PAGE_BATCH && p <= ANALYTICS_MAX_PAGES; p++) pages.push(p);
+    const results = await Promise.all(pages.map((p) => fetchIssuePage(env, upstreamFetch, issuesPath(p, sort), signal)));
+    for (const r of results) {
+      if (r.status) return r;
+      all.push(...r.issues);
+      if (r.issues.length < ANALYTICS_PER_PAGE) { done = true; break; }
+    }
+  }
+  const byNumber = new Map();
+  for (const issue of all) byNumber.set(issue.number, shapeIssue(issue));
+  return { items: [...byNumber.values()], truncated: !done };
+}
+
+// 增量：只拉 since 之后有更新的 submission Issue（新提交、打标签、关单都会刷新 updated_at），按 number 合并。
+async function fetchChangedIssues(env, upstreamFetch, since, signal) {
+  const changed = [];
+  const extra = `&sort=updated&direction=desc&since=${encodeURIComponent(since)}`;
+  for (let page = 1; page <= ANALYTICS_MAX_PAGES; page++) {
+    const r = await fetchIssuePage(env, upstreamFetch, issuesPath(page, extra), signal);
+    if (r.status) return r;
+    changed.push(...r.issues);
+    if (r.issues.length < ANALYTICS_PER_PAGE) return { items: changed.map(shapeIssue) };
+  }
+  return { overflow: true }; // 变动过多，交给全量重建
+}
+
+function mergeIssues(items, changed) {
+  const byNumber = new Map(items.map((i) => [i.number, i]));
+  for (const item of changed) byNumber.set(item.number, item);
+  return [...byNumber.values()];
+}
+
+async function loadIssues(env, upstreamFetch, signal) {
+  const now = Date.now();
+  if (!issueCache) {
+    const snap = await readIssueSnapshot(env);
+    if (snap) issueCache = { ...snap, at: 0 };
+  }
+  if (issueCache && now - issueCache.at < ANALYTICS_TTL) return { ...issueCache, cached: true };
+
+  const syncStart = new Date(now - ANALYTICS_SINCE_SKEW).toISOString();
+  if (issueCache && now - issueCache.fullAt < ANALYTICS_FULL_REBUILD) {
+    const delta = await fetchChangedIssues(env, upstreamFetch, issueCache.syncedAt, signal);
+    if (delta.status) return delta;
+    if (!delta.overflow) {
+      issueCache = { ...issueCache, items: mergeIssues(issueCache.items, delta.items), at: now, syncedAt: syncStart };
+      await writeIssueSnapshot(env, { items: issueCache.items, fullAt: issueCache.fullAt, syncedAt: issueCache.syncedAt, truncated: issueCache.truncated });
+      return issueCache;
+    }
+  }
+  const full = await fetchAllIssues(env, upstreamFetch, signal);
+  if (full.status) return full;
+  issueCache = { items: full.items, truncated: full.truncated, at: now, fullAt: now, syncedAt: syncStart };
+  await writeIssueSnapshot(env, { items: issueCache.items, fullAt: now, syncedAt: syncStart, truncated: full.truncated });
+  return issueCache;
+}
+
+// 仅供单元测试：模拟冷启动（reset）或缓存过期（expire），生产代码不调用。
+export const __analyticsCacheForTests = {
+  reset() { issueCache = null; },
+  expire() { if (issueCache) issueCache.at = 0; }
+};
 
 async function analytics(input, env, upstreamFetch) {
   const range = RANGES.includes(input.range) ? input.range : "30d";
@@ -333,20 +436,16 @@ async function analytics(input, env, upstreamFetch) {
     const items = devAnalyticsItems();
     return reply(200, { ok: true, dryRun: true, analytics: aggregateAnalytics(items, { range, scanned: items.length }) });
   }
-  const cached = analyticsCache.get(range);
-  if (cached && Date.now() - cached.at < ANALYTICS_TTL) {
-    return reply(200, { ok: true, cached: true, analytics: cached.analytics });
-  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT);
   try {
-    const result = await fetchAnalyticsIssues(env, upstreamFetch, controller.signal);
+    const result = await loadIssues(env, upstreamFetch, controller.signal);
     if (result.status) return reply(result.status, { error: "upstream" });
+    // 聚合是纯内存计算（千条级 < 10ms），每次按 range 现算，不再按 range 分别缓存。
     const data = aggregateAnalytics(result.items, {
       range, scanned: result.items.length, truncated: result.truncated
     });
-    analyticsCache.set(range, { at: Date.now(), analytics: data });
-    return reply(200, { ok: true, analytics: data });
+    return reply(200, { ok: true, ...(result.cached ? { cached: true } : {}), analytics: data });
   } catch { return reply(controller.signal.aborted ? 504 : 502, { error: "upstream" }); }
   finally { clearTimeout(timer); }
 }
@@ -453,7 +552,7 @@ async function review(input, env, upstreamFetch) {
     const response = await github(env, upstreamFetch, `/issues/${number}/labels`,
       { method: "POST", body: { labels: [decision] }, signal: controller.signal });
     if (!response.ok) return reply(response.status === 429 ? 429 : 502, { error: "upstream" });
-    analyticsCache.clear(); // 审核结果变了，看板下一次请求必须重新聚合
+    if (issueCache) issueCache.at = 0; // 审核结果变了：下一次看板请求走增量同步拿到新标签，不整份重拉
     return reply(200, { ok: true, number, decision, categoriesUpdated, reasonPosted,
       url: `https://github.com/${env.ADMIN_REPO || REPO_DEFAULT}/issues/${number}` });
   } catch { return reply(controller.signal.aborted ? 504 : 502, { error: "upstream" }); }
