@@ -4,27 +4,27 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-12T15:13:26.995Z",
+  "generatedAt": "2026-12-12T15:21:45.369Z",
   "upstreamHash": "94f4225fa7d90570af8e7e5e8aa4afbd76791f047af8608c50b504510c81140f",
   "counts": {
-    "total": 4265,
-    "main": 3509,
+    "total": 4270,
+    "main": 3514,
     "programmer": 529,
     "game": 227,
-    "custom": 108
+    "custom": 113
   },
   "categoryCounts": {
-    "AI 工具": 1501,
-    "图片工具": 828,
+    "AI 工具": 1504,
+    "图片工具": 829,
     "音视频": 778,
     "浏览器扩展": 531,
-    "免费工具": 1129,
-    "开发工具": 876,
+    "免费工具": 1131,
+    "开发工具": 878,
     "游戏娱乐": 245,
-    "教育学习": 243,
+    "教育学习": 244,
     "文档办公": 452,
+    "生活服务": 149,
     "效率工具": 595,
-    "生活服务": 148,
     "社交社区": 151
   },
   "projects": [
@@ -584,6 +584,96 @@
       "extraLinks": [],
       "categories": [
         "开发工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-108",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "QCode 运营团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "QCode",
+      "url": "https://qcode.cc/",
+      "status": "online",
+      "description": "我是运营者。独立 API 服务,面向 Claude Code、Codex CLI、Gemini CLI、Cursor、Cline;30 天 ¥63 / $9,另有批发白标分销计划。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-109",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "一路API",
+      "city": "",
+      "makerLinks": [],
+      "name": "一路API",
+      "url": "https://yiluapi.top/",
+      "status": "online",
+      "description": "GPT-Pro模型API服务,接口https://yiluapi.top/v1,¥1=$1,倍率0.16,支付宝¥10起充,可开票,未消费余额可退。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-110",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "AppsOut",
+      "city": "",
+      "makerLinks": [],
+      "name": "AppsOut MCP Connector",
+      "url": "https://www.appsout.app/mcp",
+      "status": "online",
+      "description": "让支持 MCP 的 AI 客户端查询 iOS 和 Android 应用的下载与收入估算、已有广告素材和录制的上手流程,便于移动应用开发者进行竞品研究。连接器需符合条件的 AppsOut 订阅。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-111",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "PhiRatio team",
+      "city": "",
+      "makerLinks": [],
+      "name": "PhiRatio",
+      "url": "https://phiratio.app/",
+      "status": "online",
+      "description": "在浏览器里测量面部比例的黄金比例计算器,照片不上传。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-112",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "水景集团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "水景集",
+      "url": "https://www.ibenkuo.com/pc",
+      "status": "online",
+      "description": "水族爱好者可以先在浏览器中规划3D鱼缸造景、构思石材沉木与水草布局,再查阅鱼类水草等物种百科和养护指南;PC端全部功能免费,支持中文和英文。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "教育学习",
+        "生活服务"
       ],
       "source": "custom"
     },
