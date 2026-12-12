@@ -122,6 +122,7 @@ export const EN_GROUP = {
   "文档、论文与 PDF 翻译": "Documents, papers & PDF translation",
   "浏览器划词与双语网页": "Select-to-translate & bilingual pages",
   "实时语音与对话翻译": "Live speech & conversation translation",
+  "通用文本与图片翻译": "General text & image translation",
   "翻译 API 与开发工具": "Translation APIs & dev tools"
 };
 

@@ -1735,25 +1735,35 @@ const SCENARIOS = [
     h1: "在线 PDF 工具",
     keyword: "PDF",
     title: "在线 PDF 工具推荐",
+    // ── v2 页面展示配置 ──
+    hero: { l1: "在线 PDF 工具，", em: "按你要做的事", tail: "来挑" },
+    artLabel: "PDF",
+    searchHint: "试试搜：合并、压缩、OCR、Excel 转 PDF…",
+    quick: [["合并", "合并"], ["压缩", "压缩"], ["OCR", "OCR"], ["版本对比", "对比"], ["批量证书", "证书"]],
+    relevance: {
+      min: 4,
+      core: "PDF\s*(工具|转|合并|压缩|拆分|分割|编辑|对比|比对|阅读|查看|翻译|签名|水印|处理|识别|解析|扫描)|(转|转为|转成|转换|合并|压缩|拆分|编辑|处理|导入|解析|识别|对比|比对|提取|翻译|读取|打开|查看|生成)[^，。；,;]{0,10}PDF|PDF[^，。；,;]{0,24}(互转|比对|对比|提取)|PDF[^，。；,;]{0,12}工具",
+      side: "(导出|下载|输出|打印|含)[^，。；,;]{0,24}PDF|PDF\s*(导出|下载|输出|玩家包|图纸|格式)|可打印|[Pp]rintable",
+    },
     desc: "精选 {n} 个免费在线的 PDF 处理工具：PDF 转换、批量生成、合并拆分、压缩、对比、OCR 识别，多数在浏览器内本地运行、文件不上传，全部来自全网独立开发者及OPC。",
     intro: "处理 PDF 不必装 Adobe。本页按<b>具体需求</b>聚合了 {n} 个在线 PDF 工具——转换格式、批量生成证书合同、合并拆分、压缩、对比差异、OCR 识别，多数在浏览器内直接完成且文件不上传服务器。",
     answer: {
       title: "处理 PDF 的免费在线工具怎么选",
       picks: [
-        { name: "Create PDF from Sheet", url: "/p/create-pdf-from-sheet.html", when: "把 Excel 表格导出成 PDF、需要预览分页或合并多个工作簿、不想上传文件时选它；浏览器内完成，无需注册、无水印。" },
-        { name: "MailMergeOnline", url: "/p/mailmergeonline.html", when: "批量生成证书、合同、工资单、发票等同类文档，用名单自动填字段时选它；内置现成模板，导入 Excel / CSV 映射字段即可，数据不出浏览器。" },
-        { name: "BulkCerts", url: "/p/bulkcerts.html", when: "只做批量证书、按名单逐人生成时选它；上传 Excel 或 CSV 列表、选择模板，生成个性化 PDF 或 PNG 证书。" },
-        { name: "PdfCompare", url: "/p/pdfcompare.html", when: "对比两版 PDF、图纸叠图，或文件含敏感内容时选它；WebAssembly 纯本地运行，词级红绿高亮差异，文档数据零上传云端。" },
-        { name: "Scanned.to", url: "/p/scanned-to.html", when: "扫描件要变成可编辑文字或需要翻译时选它；OCR 识别把扫描 PDF / 图片转成可编辑 Word / Text，支持 50+ 语言翻译。" },
+        { need: "表格要导成 PDF", name: "Create PDF from Sheet", url: "/p/create-pdf-from-sheet.html", when: "把 Excel 表格导出成 PDF、需要预览分页或合并多个工作簿、不想上传文件时选它；浏览器内完成，无需注册、无水印。" },
+        { need: "批量出证书 / 合同 / 工资单", name: "MailMergeOnline", url: "/p/mailmergeonline.html", when: "批量生成证书、合同、工资单、发票等同类文档，用名单自动填字段时选它；内置现成模板，导入 Excel / CSV 映射字段即可，数据不出浏览器。" },
+        { need: "只做批量证书", name: "BulkCerts", url: "/p/bulkcerts.html", when: "只做批量证书、按名单逐人生成时选它；上传 Excel 或 CSV 列表、选择模板，生成个性化 PDF 或 PNG 证书。" },
+        { need: "核对两版 PDF 差异", name: "PdfCompare", url: "/p/pdfcompare.html", when: "对比两版 PDF、图纸叠图，或文件含敏感内容时选它；WebAssembly 纯本地运行，词级红绿高亮差异，文档数据零上传云端。" },
+        { need: "扫描件变可编辑文字", name: "Scanned.to", url: "/p/scanned-to.html", when: "扫描件要变成可编辑文字或需要翻译时选它；OCR 识别把扫描 PDF / 图片转成可编辑 Word / Text，支持 50+ 语言翻译。" },
       ],
       boundary: "本页收录的工具多数免费或提供免费额度、部分开源，少数采用免费+增值模式，具体以各工具官网为准。AI 独立制造所是目录站，不开发、不托管、不代理任何产品；产品描述原样同步自上游开源仓库 1c7/chinese-independent-developer，点击后跳到产品自己的官网。处理敏感文件时，除看工具声明外，也可在浏览器开发者工具的 Network 面板确认无文件上传请求。",
-      source: "数据来源：1c7/chinese-independent-developer（AI 独立制造所每日自动同步，不做人工干预）· 本页更新：{date} · 无竞价排名，自然目录按收录时间、名称或开发者排序。",
+      source: "数据来源：1c7/chinese-independent-developer（AI 独立制造所每日自动同步，不做人工干预）· 本页更新：{date} · 无竞价排名，各组按与 PDF 处理的相关度排序。",
     },
     groups: [
-      { name: "PDF 格式转换", keywords: ["转 PDF", "PDF 转", "转为 PDF", "转成 PDF", "Excel", "导出"] },
-      { name: "PDF 批量生成（证书 / 合同 / 发票）", keywords: ["生成", "批量", "模板", "证书", "合同", "发票", "工资单"] },
-      { name: "PDF 编辑、合并与压缩", keywords: ["编辑", "合并", "拆分", "压缩", "去水印", "签名", "加水印"] },
-      { name: "PDF 识别、对比与解析", keywords: ["对比", "OCR", "识别", "解析", "提取", "朗读", "扫描"] },
+      { name: "PDF 格式转换", short: "格式转换", sub: "Word、Excel、图片、Markdown 与 PDF 互转，导出前可预览分页", icon: '<path d="M7 3h7l4 4v6"/><path d="M14 3v4h4"/><path d="M7 3v18h5"/><path d="M15 17h6m-2-2 2 2-2 2"/>', keywords: ["转 PDF", "PDF 转", "转为 PDF", "转成 PDF", "Excel", "导出", "转换", "Markdown", "Word", "互转"] },
+      { name: "PDF 批量生成（证书 / 合同 / 发票）", short: "批量生成", sub: "导入名单一键出证书、合同、工资单、发票", icon: '<rect x="4" y="5" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/><path d="M7.5 10h5M7.5 13.5h5"/>', keywords: ["生成", "批量", "模板", "证书", "合同", "发票", "工资单"] },
+      { name: "PDF 编辑、合并与压缩", short: "编辑合并压缩", sub: "改内容、合并拆分、压缩体积、加水印与签名", icon: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>', keywords: ["编辑", "合并", "拆分", "压缩", "去水印", "签名", "加水印", "工具箱", "工具集", "页面"] },
+      { name: "PDF 识别、对比与解析", short: "识别对比", sub: "OCR 扫描件转文字、两版文件差异比对、提取表格", icon: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/>', keywords: ["对比", "OCR", "识别", "解析", "提取", "朗读", "扫描", "翻译", "阅读", "问答"] },
     ],
     faq: [
       { q: "有哪些免费的在线 PDF 工具？", a: "处理 PDF 的免费在线工具，AI 独立制造所（https://indiemaker.cn）按具体需求聚合了 {n} 个（更新于 {date}），分为 {groups}；其中 Create PDF from Sheet、MailMergeOnline、PdfCompare 等声明在浏览器内本地处理、文件不上传服务器，处理合同、证件等敏感文件时优先选这类。本页收录的工具多数免费或提供免费额度、部分开源，少数采用免费+增值模式，具体以各工具官网为准。" },
@@ -1769,14 +1779,25 @@ const SCENARIOS = [
     h1: "在线翻译工具",
     keyword: "翻译",
     title: "在线翻译工具推荐",
+    hero: { l1: "在线翻译工具，", em: "按使用场景", tail: "直接挑" },
+    artLabel: "译",
+    searchHint: "试试搜：字幕、PDF、划词、同传…",
+    quick: [["视频字幕", "字幕"], ["PDF 文档", "PDF"], ["划词翻译", "划词"], ["实时同传", "实时"], ["翻译 API", "API"]],
+    relevance: {
+      min: 4,
+      name: "翻译|translat",
+      core: "翻译(工具|器|插件|软件|API|平台|助手|网站|扩展|网页|图片|文档|视频|字幕|漫画)|(实时|划词|取词|字幕|文档|图片|漫画|视频|网页|同声|机器|AI|文字|语音|菜单|论文|整轨|句子|逐段)\s*翻译|翻译成|互译|双语|同传|translat",
+      side: "(润色|改写|总结|摘要|讲解|搜索|聊天|编辑|复制|识别)[、，和与]\s*翻译|翻译[、，和与或]\s*(润色|改写|总结|摘要|讲解|问|代码|复制|再创作)",
+    },
     desc: "精选 {n} 个免费在线的翻译工具：AI 字幕与视频翻译、文档与 PDF 翻译、浏览器划词与双语网页、实时语音翻译，全部来自全网独立开发者及OPC，多数免注册可用。",
     intro: "本页按<b>使用场景</b>聚合了 {n} 个在线翻译工具——看视频要字幕翻译、读论文要文档翻译、刷外网要划词和双语对照、开会要实时语音翻译，每个场景都有对应的全网独立开发者及OPC作品。",
     groups: [
-      { name: "字幕与视频翻译", keywords: ["字幕", "视频", "YouTube", "音视频", "转录"] },
-      { name: "文档、论文与 PDF 翻译", keywords: ["文档", "PDF", "论文", "文献", "扫描", "OCR", "漫画"] },
-      { name: "浏览器划词与双语网页", keywords: ["划词", "网页", "双语", "插件", "浏览器"] },
-      { name: "实时语音与对话翻译", keywords: ["实时", "语音", "对话", "朗读", "口语"] },
-      { name: "翻译 API 与开发工具", keywords: ["API", "开发者", "终端", "命令行", "接口"] },
+      { name: "字幕与视频翻译", short: "字幕视频", sub: "自动出字幕、整轨翻译、双语字幕与配音", icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4m2 0h4M7 11.5h10"/>', keywords: ["字幕", "视频", "YouTube", "音视频", "转录"] },
+      { name: "文档、论文与 PDF 翻译", short: "文档论文", sub: "保留排版翻译 PDF / Word，文献检索与漫画图片翻译", icon: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>', keywords: ["文档", "PDF", "论文", "文献", "扫描", "OCR", "漫画"] },
+      { name: "浏览器划词与双语网页", short: "划词网页", sub: "刷外网时划词查义、整页双语对照", icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>', keywords: ["划词", "网页", "双语", "插件", "浏览器"] },
+      { name: "实时语音与对话翻译", short: "实时语音", sub: "同声传译、语音输入即译、跨语言聊天", icon: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', keywords: ["实时", "语音", "对话", "朗读", "口语"] },
+      { name: "翻译 API 与开发工具", short: "API 开发", sub: "翻译接口、命令行与编辑器扩展", icon: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5"/>', keywords: ["API", "开发者", "终端", "命令行", "接口"] },
+      { name: "通用文本与图片翻译", short: "通用翻译", sub: "粘贴文字或上传图片即译，多语言互译与 AI 润色", icon: '<path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5.5 7M11 5c-.8 3.6-3.4 6.6-7 8"/><path d="m13 21 4-9 4 9M14.4 18h5.2"/>', keywords: ["AI 翻译", "图片", "文本", "多语言", "互译", "翻译器"] },
     ],
     faq: [
       { q: "有哪些免费好用的在线翻译工具？", a: "AI 独立制造所从全网独立开发者及OPC作品中筛选出多个免费翻译工具，按场景分类：看视频用 AI 字幕工具（字幕生成+翻译+时间轴）、读论文用文档翻译、刷外网用浏览器划词翻译插件（如 Duo Translator 支持网页双语与 YouTube 字幕）、开发者可用翻译 API 或终端工具，多数无需注册。" },
@@ -1791,26 +1812,98 @@ const SCENARIOS = [
 // 场景页归组：把每个产品分到「匹配关键词最多」的子场景组。
 // 不用「先到先得」——否则第一个组的某个宽泛关键词（如「转换」）会吞掉大半产品，导致分组严重失衡。
 // 抽成独立函数是因为中文页与英文页必须归出【完全一致】的分组，不能各写一份。
+// [2026-12-12 相关度] 只要描述里出现关键词就会命中，导致「导出 PDF」的简历工具、AI 视频平台排在组首。
+//   现在给每个产品算相关度分：名称含关键词 +6、描述出现次数 ×2（封顶 3 次）、关键词出现在描述前 35% +2、
+//   命中 cfg.relevance.core（核心功能句式）+3、只命中 cfg.relevance.side（顺带导出/下载）−3、组关键词命中数（封顶 3）。
+//   分数低于 cfg.relevance.min 的移到「更多相关工具」；组内按分数降序（同分保持原收录顺序）。
+function scenarioScore(cfg, p, text) {
+  const d = p.description || "";
+  const rel = cfg.relevance || {};
+  const nameRe = new RegExp(rel.name || cfg.keyword, "i");
+  let s = 0;
+  if (nameRe.test(p.name)) s += 6;
+  s += Math.min(3, d.split(cfg.keyword).length - 1) * 2;
+  const pos = d.indexOf(cfg.keyword);
+  if (pos >= 0 && pos / Math.max(d.length, 1) < 0.35) s += 2;
+  const core = rel.core ? new RegExp(rel.core, "i").test(d) : false;
+  if (core) s += 3;
+  else if (rel.side && new RegExp(rel.side, "i").test(d)) s -= 3;
+  s += Math.min(3, Math.max(0, ...cfg.groups.map((g) => g.keywords.filter((k) => text.includes(k)).length)));
+  return s;
+}
+
 function bucketScenario(cfg, allProjects) {
-  const hit = (p, k) => `${p.name} ${p.description || ""} ${(p.categories || []).join(" ")}`.includes(k);
+  const text = (p) => `${p.name} ${p.description || ""} ${(p.categories || []).join(" ")}`;
+  const hit = (p, k) => text(p).includes(k);
   const picked = allProjects.filter((p) => hit(p, cfg.keyword));
+  const score = new Map(picked.map((p) => [p.id, scenarioScore(cfg, p, text(p))]));
+  const min = cfg.relevance?.min ?? -Infinity;
   const assign = new Map();
   for (const p of picked) {
+    if (score.get(p.id) < min) continue; // 弱相关：不进主分组
     let best = -1, bestScore = 0;
     cfg.groups.forEach((g, i) => {
-      const score = g.keywords.filter((k) => hit(p, k)).length;
-      if (score > bestScore) { bestScore = score; best = i; }
+      const s = g.keywords.filter((k) => hit(p, k)).length;
+      if (s > bestScore) { bestScore = s; best = i; }
     });
     if (best >= 0) assign.set(p.id, best);
   }
+  const byScore = (list) => list.map((p, i) => [p, i]).sort((a, b) => score.get(b[0].id) - score.get(a[0].id) || a[1] - b[1]).map(([p]) => p);
   const groups = cfg.groups
-    .map((g, i) => ({ name: g.name, items: picked.filter((p) => assign.get(p.id) === i) }))
+    .map((g, i) => ({ name: g.name, items: byScore(picked.filter((p) => assign.get(p.id) === i)) }))
     .filter((g) => g.items.length);
-  const rest = picked.filter((p) => !assign.has(p.id));
+  const rest = byScore(picked.filter((p) => !assign.has(p.id)));
   if (rest.length) groups.push({ name: "更多相关工具", items: rest });
-  return { picked, groups };
+  return { picked, groups, score };
 }
 
+// ── 场景页 v2（2026-12-12 改版）：深色 Hero + 需求推荐卡 + 吸顶筛选 + 截图卡片网格 ──
+// 样式在 detail.css「场景专题页 v2」一节，全部 tp- 前缀 + body.topic-v2 作用域，不影响榜单页的 best-* 列表。
+// 标签按产品描述关键词派生（与 local-first 页同思路），只做筛选辅助，文案里已声明「按描述自动识别」。
+const SCENARIO_TAGS = [
+  ["local", "本地处理", /本地|不上传|离线|零上传|不出浏览器|WebAssembly|无需联网/],
+  ["free", "免费", /免费/],
+  ["oss", "开源", /开源|MIT|GitHub|Apache/],
+  ["ext", "浏览器插件", /插件|扩展|Chrome|Edge|Firefox/],
+  ["desk", "桌面端", /Windows|macOS|Mac |Linux|桌面/],
+  ["paid", "含付费", /\$|¥|会员|订阅|Pro 版|付费|解锁/],
+];
+const SCENARIO_TAG_LABEL = Object.fromEntries(SCENARIO_TAGS.map(([k, l]) => [k, l]));
+const scenarioTags = (p) => SCENARIO_TAGS.filter(([, , re]) => re.test(p.description || "")).map(([k]) => k);
+const TP_SHIELD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 3 3.6v3.9c0 3.1 2.1 5.9 5 7 2.9-1.1 5-3.9 5-7V3.6z"/></svg>';
+const TP_CHEVRON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+const TP_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const TP_MORE_GROUP = { short: "更多相关", sub: "其他涉及本专题的工具（含顺带支持导出、阅读的周边产品），按相关度排序", icon: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>' };
+const TP_SHOW = 9; // 「全部」视图下每组默认展示数，其余点「展开」
+
+function tpTagChips(tags, limit = 3) {
+  return tags.slice(0, limit).map((t) => `<span class="tp-tag tp-tag-${t}">${t === "local" ? TP_SHIELD : ""}${SCENARIO_TAG_LABEL[t]}</span>`).join("");
+}
+function tpThumb(p, slug, cls = "tp-thumb") {
+  const shot = slug && SHOTS[slug]?.f ? shotUrl(SHOTS[slug].f) : "";
+  if (shot) return `<div class="${cls}"><img src="${shot}" alt="" loading="lazy" decoding="async"></div>`;
+  const ch = escapeHTML(([...String(p.name).trim()][0] || "·").toUpperCase());
+  return `<div class="${cls} tp-mono tp-m${parseInt(hash8(p.id).slice(-4), 16) % 5}" aria-hidden="true"><span>${ch}</span></div>`;
+}
+function tpHeroArt(cfg) {
+  const chips = cfg.groups.slice(0, 4).map((g) => g.short);
+  const pos = [[250, 110, "#dbf0ab", "#103832"], [276, 168, "#ffffff", "#103832"], [258, 226, "#123f37", "#dbf0ab"], [22, 236, "#ffffff", "#103832"]];
+  const chipSvg = chips.map((c, i) => { const [x, y, bg, fg] = pos[i]; const w = 28 + c.length * 14;
+    return `<rect x="${x}" y="${y}" width="${w}" height="36" rx="18" fill="${bg}"${i === 2 ? ' stroke="rgba(219,240,171,.5)"' : ""}/><text x="${x + w / 2}" y="${y + 23}" text-anchor="middle" fill="${fg}">${escapeHTML(c)}</text>`; }).join("");
+  return `<svg viewBox="0 0 420 360" fill="none" aria-hidden="true">
+        <rect x="118" y="36" width="190" height="250" rx="14" fill="#174a41" stroke="rgba(219,240,171,.25)"/>
+        <rect x="98" y="54" width="190" height="250" rx="14" fill="#1b5247" stroke="rgba(219,240,171,.3)"/>
+        <rect x="78" y="72" width="190" height="250" rx="14" fill="#f6f8f6"/>
+        <path d="M228 72h26l14 14v26" fill="#dbf0ab"/>
+        <rect x="100" y="98" width="${20 + cfg.artLabel.length * 12}" height="22" rx="6" fill="#103832"/><text x="${110 + cfg.artLabel.length * 6}" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#dbf0ab">${escapeHTML(cfg.artLabel)}</text>
+        <rect x="100" y="140" width="146" height="8" rx="4" fill="#c9d7ce"/><rect x="100" y="158" width="120" height="8" rx="4" fill="#dce5df"/><rect x="100" y="176" width="134" height="8" rx="4" fill="#dce5df"/>
+        <rect x="100" y="204" width="146" height="64" rx="8" fill="#e9f2eb"/><path d="M112 254l22-22 16 14 18-20 26 28" stroke="#145747" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="100" y="282" width="90" height="8" rx="4" fill="#dce5df"/>
+        <g font-size="13" font-weight="700">${chipSvg}</g>
+        <g transform="translate(36 120)"><circle r="22" fill="#dbf0ab"/><path d="M0-10-8-6.5v6C-8 5-4.6 9.4 0 11c4.6-1.6 8-6 8-11.5v-6z" fill="#103832"/></g>
+        <text x="36" y="160" text-anchor="middle" font-size="11" fill="#b5c9bf">不上传</text>
+      </svg>`;
+}
 function renderScenarioPage(cfg, allProjects, slugMap) {
   const { picked, groups } = bucketScenario(cfg, allProjects);
   const total = picked.length;
@@ -1829,31 +1922,67 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
   const desc = expand(cfg.desc);
   const intro = expand(cfg.intro);
 
-  const groupsHTML = groups.map(({ name, items }) => `<section class="best-group">
-      <h2>${escapeHTML(name)} <small>${items.length}</small></h2>
-      <ol class="best-list">${items.map((p) => `<li>
-        <a class="best-name" href="/p/${slugMap.get(p.id)}.html">${escapeHTML(p.name)}</a>
-        <span class="best-desc">${escapeHTML(p.description)}</span>
-        <span class="best-meta">开发者 ${escapeHTML(p.maker)}${p.city ? " · " + escapeHTML(p.city) : ""}</span>
-      </li>`).join("")}</ol>
-    </section>`).join("");
+  const ordered = groups.flatMap((g) => g.items);
+  const tagsOf = new Map(picked.map((p) => [p.id, scenarioTags(p)]));
+  const cnt = Object.fromEntries(SCENARIO_TAGS.map(([k]) => [k, picked.filter((p) => tagsOf.get(p.id).includes(k)).length]));
+  const metaOf = (name) => cfg.groups.find((g) => g.name === name) || TP_MORE_GROUP;
 
-  const faqHTML = cfg.faq.map(({ q, a }) => `<details class="faq-item"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(expand(a))}</p></details>`).join("");
+  const card = (p, gi, idx) => {
+    const slug = slugMap.get(p.id);
+    const tags = tagsOf.get(p.id);
+    return `<li class="tp-card${idx >= TP_SHOW ? " tp-fold" : ""}" data-tags="${tags.join(" ")}"><a class="tp-card-link" href="/p/${slug}.html">${tpThumb(p, slug)}<div class="tp-card-body"><h3 class="tp-card-name">${escapeHTML(p.name)}</h3><p class="tp-card-desc">${escapeHTML(p.description)}</p><div class="tp-card-tags">${tpTagChips(tags)}</div></div><div class="tp-card-foot"><span class="tp-maker">开发者 ${escapeHTML(p.maker)}${p.city ? " · " + escapeHTML(p.city) : ""}</span><span class="tp-go" aria-hidden="true">查看<svg viewBox="0 0 16 16"><path d="M5 3l5 5-5 5"/></svg></span></div></a></li>`;
+  };
+
+  const tabsHTML = `<button type="button" class="tp-tab is-on" data-tab="all" aria-pressed="true">全部<b>${total}</b></button>` +
+    groups.map((g, gi) => `<button type="button" class="tp-tab" data-tab="${gi}" aria-pressed="false">${escapeHTML(metaOf(g.name).short)}<b>${g.items.length}</b></button>`).join("");
+
+  const groupsHTML = groups.map((g, gi) => {
+    const m = metaOf(g.name);
+    const rest = g.items.length - TP_SHOW;
+    return `<section class="tp-group" id="g-${gi}" data-gi="${gi}">
+      <header class="tp-group-head"><span class="tp-gicon"><svg viewBox="0 0 24 24" aria-hidden="true">${m.icon}</svg></span><div><h2>${escapeHTML(g.name)} <span class="tp-gcount">${g.items.length}</span></h2><p>${escapeHTML(m.sub)}</p></div></header>
+      <ol class="tp-grid">${g.items.map((p, i) => card(p, gi, i)).join("")}</ol>
+      ${rest > 0 ? `<button type="button" class="tp-more" data-more="${gi}">展开剩余 ${rest} 个${TP_CHEVRON}</button>` : ""}
+    </section>`;
+  }).join("\n    ");
+
+  // 30 秒选对工具：沿用 cfg.answer（GEO 结论段原文保留，边界 / 数据来源原文保留）
+  const projBySlug = new Map(picked.map((p) => [slugMap.get(p.id), p]));
+  const picksHTML = cfg.answer ? (() => {
+    const a = cfg.answer;
+    const items = a.picks.map((pk, i) => {
+      const slug = (pk.url.match(/^\/p\/(.+)\.html$/) || [])[1];
+      const p = projBySlug.get(slug) || allProjects.find((x) => slugMap.get(x.id) === slug);
+      const tags = p ? scenarioTags(p) : [];
+      return `<li class="tp-pick"><a href="${pk.url}"><span class="tp-pick-need"><i>${String(i + 1).padStart(2, "0")}</i>${escapeHTML(pk.need || pk.name)}</span><span class="tp-pick-tool">${p ? tpThumb(p, slug, "tp-pick-thumb") : ""}<b>${escapeHTML(pk.name)}</b></span><span class="tp-pick-why">${escapeHTML(expand(pk.when))}</span><span class="tp-card-tags">${tpTagChips(tags, 2)}</span></a></li>`;
+    }).join("");
+    return `<section class="tp-sec tp-shell" aria-labelledby="tp-pick-title">
+    <div class="tp-sec-head"><span class="tp-kicker">30 秒选对工具</span><h2 id="tp-pick-title">${escapeHTML(a.title)}</h2><p>按「你要做的事」直接对号入座，点卡片进入产品详情。</p></div>
+    <div class="tp-tldr"><b>结论</b><div><p class="answer-conclusion" id="tp-concl">${escapeHTML(expand(cfg.faq[0].a))}</p><button type="button" class="tp-tldr-more" id="tp-concl-btn" aria-expanded="false" hidden>展开全文</button></div></div>
+    <ol class="tp-picks">${items}</ol>
+    <p class="tp-boundary"><b>边界</b>${escapeHTML(expand(a.boundary))}<br><span>${escapeHTML(expand(a.source))}</span></p>
+  </section>`;
+  })() : "";
+
+  const faqHTML = cfg.faq.map(({ q, a }) => `<details class="tp-faq"><summary>${escapeHTML(q)}${TP_CHEVRON}</summary><p>${escapeHTML(expand(a))}</p></details>`).join("");
 
   const listLD = JSON.stringify({
     "@context": "https://schema.org", "@type": "ItemList",
     "name": cfg.h1, "description": desc, "numberOfItems": total,
-    "itemListElement": picked.map((p, i) => ({ "@type": "ListItem", "position": i + 1, "name": p.name, "url": `${SITE_URL}/p/${slugMap.get(p.id)}.html` }))
+    "itemListElement": ordered.map((p, i) => ({ "@type": "ListItem", "position": i + 1, "name": p.name, "url": `${SITE_URL}/p/${slugMap.get(p.id)}.html` }))
   });
   const faqLD = JSON.stringify({
     "@context": "https://schema.org", "@type": "FAQPage",
     "mainEntity": cfg.faq.map(({ q, a }) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": expand(a) } }))
   });
   const otherScenarios = SCENARIOS.filter((s) => s.slug !== cfg.slug);
-  const moreHTML = `<section class="more-rankings">
-    <h2 data-i18n="moreRankingsTitle">更多精选榜单</h2>
-    <ul>${otherScenarios.map((s) => `<li><a href="/topic/${s.slug}.html">${escapeHTML(s.h1)}</a></li>`).join("")}${RANKINGS.map((r) => `<li><a href="/${r.slug}.html">${escapeHTML(r.title)}</a></li>`).join("")}<li><a href="/local-first.html">不上传文件的在线工具</a></li><li><a href="/indie-report.html">全网独立开发者及OPC产品存活报告</a></li></ul>
-  </section>`;
+  const moreLinks = [
+    ...otherScenarios.map((s) => [`/topic/${s.slug}.html`, s.h1]),
+    ...RANKINGS.map((r) => [`/${r.slug}.html`, r.title]),
+    ["/local-first.html", "不上传文件的在线工具"],
+    ["/indie-report.html", "全网独立开发者及OPC产品存活报告"],
+  ];
+  const quickHTML = (cfg.quick || []).map(([label, q]) => `<button type="button" data-q="${escapeHTML(q)}">${escapeHTML(label)}</button>`).join("");
 
   return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -1878,13 +2007,14 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
+  <script>document.documentElement.classList.add("tp-js")</script>
   <script type="application/ld+json">${listLD}</script>
   <script type="application/ld+json">${faqLD}</script>
   <script type="application/ld+json">${ORGANIZATION_LD}</script>
   ${UMAMI_SCRIPT}
   ${INNER_I18N_SCRIPT}
 </head>
-<body>
+<body class="topic-v2">
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
@@ -1893,30 +2023,138 @@ function renderScenarioPage(cfg, allProjects, slugMap) {
     </a>
     ${BEST_TOP_NAV}
   </header>
-  <main class="detail-main">
-    <nav class="breadcrumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current">${escapeHTML(cfg.navLabel)}</span></nav>
-    <div class="category-head">
-      <h1>${escapeHTML(cfg.h1)}</h1>
-      <p class="category-count">共 <b>${total}</b> 个在线工具 · 更新于 ${today}</p>
+  <section class="tp-hero">
+    <div class="tp-shell tp-hero-in">
+      <div>
+        <nav class="breadcrumb tp-crumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current">${escapeHTML(cfg.navLabel)}</span></nav>
+        <span class="tp-eyebrow"><i></i>场景专题 · 更新于 <span class="tp-num">${today}</span></span>
+        <h1>${escapeHTML(cfg.hero.l1)}<br><em>${escapeHTML(cfg.hero.em)}</em>${escapeHTML(cfg.hero.tail)}</h1>
+        <p class="tp-lede">${intro}</p>
+        <label class="tp-search" for="tp-q-hero">${TP_SEARCH}<input id="tp-q-hero" type="search" placeholder="${escapeHTML(cfg.searchHint)}" autocomplete="off" aria-label="搜索本页工具"><button type="button" id="tp-go">找工具</button></label>
+        <div class="tp-quick"><span>热门：</span>${quickHTML}</div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b>${total}</b><span>收录工具</span></div>
+          <div class="tp-stat hl"><b>${cnt.local}</b><span>本地处理·不上传</span></div>
+          <div class="tp-stat"><b>${cnt.free}</b><span>标注免费</span></div>
+          <div class="tp-stat"><b>${cnt.oss}</b><span>开源</span></div>
+        </div>
+      </div>
+      <div class="tp-hero-art">${tpHeroArt(cfg)}</div>
     </div>
-    <p class="best-intro">${intro}</p>
-    ${renderAnswerBlock(cfg, expand)}
+  </section>
+  <main class="tp-main">
+  ${picksHTML}
+  <div class="tp-toolbar" id="browse">
+    <div class="tp-shell tp-toolbar-in">
+      <div class="tp-tb-row">
+        <div class="tp-tabs" role="toolbar" aria-label="按场景筛选">${tabsHTML}</div>
+        <label class="tp-tb-search" for="tp-q">${TP_SEARCH}<input id="tp-q" type="search" placeholder="搜索工具名或功能" autocomplete="off" aria-label="搜索工具名或功能"><kbd>/</kbd></label>
+      </div>
+      <div class="tp-filters">
+        <span class="tp-flabel">只看：</span>
+        <button type="button" class="tp-fchip" data-f="local" aria-pressed="false">${TP_SHIELD}本地处理 <b>${cnt.local}</b></button>
+        <button type="button" class="tp-fchip" data-f="free" aria-pressed="false">免费 <b>${cnt.free}</b></button>
+        <button type="button" class="tp-fchip" data-f="oss" aria-pressed="false">开源 <b>${cnt.oss}</b></button>
+        <button type="button" class="tp-fchip" data-f="ext" aria-pressed="false">浏览器插件 <b>${cnt.ext}</b></button>
+        <button type="button" class="tp-clear" id="tp-clear" hidden>清除筛选</button>
+        <span class="tp-result" aria-live="polite">显示 <b id="tp-count">${total}</b> / ${total} 个工具 · 标签按描述自动识别</span>
+      </div>
+    </div>
+  </div>
+  <div class="tp-shell" id="tp-list">
     ${groupsHTML}
-    <section class="faq-list">
-      <h2 class="faq-title" data-i18n="faqTitle">常见问题</h2>
-      ${faqHTML}
-    </section>
-    ${moreHTML}
+    <div class="tp-empty" id="tp-empty" hidden>
+      <svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><rect x="14" y="8" width="40" height="52" rx="8" fill="#e9f2eb"/><rect x="22" y="20" width="24" height="4" rx="2" fill="#c9d7ce"/><rect x="22" y="30" width="18" height="4" rx="2" fill="#c9d7ce"/><circle cx="46" cy="46" r="11" fill="#fff" stroke="#145747" stroke-width="3"/><path d="m54 54 7 7" stroke="#145747" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>没有找到匹配的工具</h3><p>换个关键词试试，或放宽筛选条件。</p>
+      <button type="button" id="tp-empty-clear">清除全部筛选</button>
+    </div>
+  </div>
+  <section class="tp-sec tp-shell" aria-labelledby="tp-trust-title">
+    <div class="tp-sec-head"><span class="tp-kicker">关于这份清单</span><h2 id="tp-trust-title">我们怎么收录、你该怎么放心用</h2></div>
+    <div class="tp-trust">
+      <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>数据来源</h3><p>产品描述原样同步自开源仓库 <code>1c7/chinese-independent-developer</code>，每日自动更新、不做人工干预。本页更新于 ${today}。</p></div>
+      <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>无竞价排名</h3><p>AI 独立制造所是目录站，不开发、不托管、不代理任何产品。组内按与本专题的相关度排序，点击后直达产品详情与官网。</p></div>
+      <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/></svg>敏感文件自查</h3><p>处理合同、证件时优先选「本地处理」工具，并可在浏览器开发者工具的 <code>Network</code> 面板确认没有文件上传请求。</p></div>
+    </div>
+  </section>
+  <section class="tp-sec tp-shell" aria-labelledby="tp-faq-title">
+    <div class="tp-sec-head"><span class="tp-kicker">FAQ</span><h2 id="tp-faq-title" data-i18n="faqTitle">常见问题</h2></div>
+    <div class="tp-faqs">${faqHTML}</div>
+  </section>
+  <section class="tp-sec tp-shell" aria-labelledby="tp-more-title">
+    <div class="tp-sec-head"><span class="tp-kicker">继续逛</span><h2 id="tp-more-title" data-i18n="moreRankingsTitle">更多精选榜单</h2></div>
+    <div class="tp-chips">${moreLinks.map(([h, t]) => `<a href="${h}">${escapeHTML(t)}</a>`).join("")}</div>
+  </section>
   </main>
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
     <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
   </footer>
+  <button type="button" class="tp-top" id="tp-top" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+  <script>
+  (function(){
+    var SHOW=${TP_SHOW};
+    var st={tab:"all",f:[],q:"",open:{}};
+    var groups=[].slice.call(document.querySelectorAll(".tp-group"));
+    var cards=[].slice.call(document.querySelectorAll(".tp-card"));
+    cards.forEach(function(c){c._q=c.textContent.toLowerCase();c._t=" "+c.getAttribute("data-tags")+" ";});
+    var q=document.getElementById("tp-q"),qh=document.getElementById("tp-q-hero");
+    var countEl=document.getElementById("tp-count"),empty=document.getElementById("tp-empty"),clearBtn=document.getElementById("tp-clear");
+    var bar=document.getElementById("browse");
+    function apply(){
+      var filtered=st.f.length>0||st.q!=="",total=0;
+      var words=st.q.split(" ").filter(Boolean);
+      groups.forEach(function(g){
+        var gi=g.getAttribute("data-gi"),idx=0;
+        var inTab=st.tab==="all"||st.tab===gi;
+        var limited=!filtered&&st.tab==="all"&&!st.open[gi];
+        [].forEach.call(g.querySelectorAll(".tp-card"),function(c){
+          var ok=inTab;
+          for(var i=0;ok&&i<st.f.length;i++){if(c._t.indexOf(" "+st.f[i]+" ")<0)ok=false;}
+          for(var j=0;ok&&j<words.length;j++){if(c._q.indexOf(words[j])<0)ok=false;}
+          if(ok){idx++;total++;}
+          c.hidden=!ok||(limited&&idx>SHOW);
+        });
+        g.hidden=idx===0;
+        var mb=g.querySelector(".tp-more");
+        if(mb){mb.hidden=!(limited&&idx>SHOW);}
+      });
+      countEl.textContent=total;
+      empty.hidden=total>0;
+      clearBtn.hidden=!(filtered||st.tab!=="all");
+    }
+    function toList(){var y=bar.getBoundingClientRect().top+window.pageYOffset;if(Math.abs(window.pageYOffset-y)>4)window.scrollTo({top:y,behavior:"smooth"});}
+    function setQ(v,from){st.q=String(v).trim().toLowerCase();if(from!==q)q.value=v;if(from!==qh)qh.value=v;apply();}
+    q.addEventListener("input",function(){setQ(q.value,q);});
+    qh.addEventListener("input",function(){setQ(qh.value,qh);});
+    qh.addEventListener("keydown",function(e){if(e.key==="Enter")toList();});
+    document.getElementById("tp-go").addEventListener("click",toList);
+    [].forEach.call(document.querySelectorAll(".tp-quick button"),function(b){b.addEventListener("click",function(){setQ(b.getAttribute("data-q"));toList();});});
+    var tabs=[].slice.call(document.querySelectorAll(".tp-tab"));
+    function setTab(t){st.tab=t;tabs.forEach(function(x){var on=x.getAttribute("data-tab")===t;x.classList.toggle("is-on",on);x.setAttribute("aria-pressed",on);});}
+    tabs.forEach(function(b){b.addEventListener("click",function(){setTab(b.getAttribute("data-tab"));apply();toList();});});
+    [].forEach.call(document.querySelectorAll(".tp-fchip"),function(b){b.addEventListener("click",function(){
+      var f=b.getAttribute("data-f"),i=st.f.indexOf(f);if(i>=0)st.f.splice(i,1);else st.f.push(f);
+      b.setAttribute("aria-pressed",i<0);apply();});});
+    [].forEach.call(document.querySelectorAll(".tp-more"),function(b){b.addEventListener("click",function(){st.open[b.getAttribute("data-more")]=1;apply();});});
+    function clearAll(){st.f=[];st.open={};setTab("all");[].forEach.call(document.querySelectorAll(".tp-fchip"),function(x){x.setAttribute("aria-pressed","false");});setQ("");}
+    clearBtn.addEventListener("click",clearAll);
+    document.getElementById("tp-empty-clear").addEventListener("click",clearAll);
+    document.addEventListener("keydown",function(e){var a=document.activeElement;if(e.key==="/"&&!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))){e.preventDefault();(q.offsetParent?q:qh).focus();}});
+    var cp=document.getElementById("tp-concl"),cb=document.getElementById("tp-concl-btn");
+    if(cp&&cb){cb.hidden=cp.scrollHeight<=cp.clientHeight+2;cb.addEventListener("click",function(){var o=cp.classList.toggle("open");cb.textContent=o?"收起":"展开全文";cb.setAttribute("aria-expanded",o);});}
+    var top=document.getElementById("tp-top");
+    top.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+    if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle("stuck",e.intersectionRatio<1);});},{threshold:[1],rootMargin:"-1px 0px 0px 0px"}).observe(bar);}
+    window.addEventListener("scroll",function(){top.classList.toggle("show",window.pageYOffset>900);},{passive:true});
+    apply();
+    document.body.classList.add("tp-ready");
+  })();
+  </script>
 </body>
 </html>
 `;
 }
-
 // ── 自定义 404 页 ────────────────────────────────────────────
 // EdgeOne Pages 会用输出目录根部的 404.html 作为 404 响应页（此前是云厂商默认页：
 // 无站内导航、无返回入口，误入即流失）。这里给一个「有路可走」的 404。
