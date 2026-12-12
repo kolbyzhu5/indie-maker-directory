@@ -4,25 +4,25 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-12T06:31:45.814Z",
+  "generatedAt": "2026-12-12T15:13:26.995Z",
   "upstreamHash": "94f4225fa7d90570af8e7e5e8aa4afbd76791f047af8608c50b504510c81140f",
   "counts": {
-    "total": 4255,
-    "main": 3499,
+    "total": 4265,
+    "main": 3509,
     "programmer": 529,
     "game": 227,
-    "custom": 98
+    "custom": 108
   },
   "categoryCounts": {
-    "AI 工具": 1497,
-    "图片工具": 827,
-    "音视频": 775,
+    "AI 工具": 1501,
+    "图片工具": 828,
+    "音视频": 778,
     "浏览器扩展": 531,
-    "免费工具": 1128,
-    "开发工具": 873,
+    "免费工具": 1129,
+    "开发工具": 876,
     "游戏娱乐": 245,
-    "文档办公": 451,
-    "教育学习": 241,
+    "教育学习": 243,
+    "文档办公": 452,
     "效率工具": 595,
     "生活服务": 148,
     "社交社区": 151
@@ -411,6 +411,181 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261212-98",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "VerseBloom",
+      "city": "",
+      "makerLinks": [],
+      "name": "VerseBloom",
+      "url": "https://verse-bloom.com/",
+      "status": "online",
+      "description": "随机抽取圣经经文,附章节出处和反思提示,无需登录。也可输入当下的处境,由 AI 辅助查找相关经文,适合个人阅读、灵修和写日记。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "教育学习"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-99",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "Generowanie Obrazów",
+      "city": "",
+      "makerLinks": [],
+      "name": "Generowanie Obrazów",
+      "url": "https://generowanieobrazow.com/",
+      "status": "online",
+      "description": "面向波兰语创作者的文生图工具,适合商品图、插画和社媒配图。提供可复用的波兰语提示词示例,访客可在当日额度内生成预览。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-100",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "Marcello Pichini",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI Science Tracker",
+      "url": "https://aisciencetracker.org/",
+      "status": "online",
+      "description": "免费数据库:收录2020年以来5,639项由AI助力的科学发现,每项都链接到原始论文。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "教育学习"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-101",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "Jason",
+      "city": "",
+      "makerLinks": [],
+      "name": "AirMusic",
+      "url": "https://airmusic.ai/",
+      "status": "online",
+      "description": "Free AI music generator that turns an idea or lyrics into a full song with vocals. AirMusic",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-102",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "Web2Labs",
+      "city": "",
+      "makerLinks": [],
+      "name": "Web2Labs Studio",
+      "url": "https://www.web2labs.com/studio",
+      "status": "online",
+      "description": "从一小时的访谈里找出值得单独分享的片段,逐段预览,选好后调整字幕和竖屏构图,再导出短视频。",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-103",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "PLANVA LTD",
+      "city": "",
+      "makerLinks": [],
+      "name": "ToneStave",
+      "url": "https://tonestave.com/",
+      "status": "online",
+      "description": "浏览器里的 AI 音乐分轨工具,可分离人声和乐器音轨,每天免费完整试听一首,下载 WAV 或 ZIP 使用积分。",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-104",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "lmdk321321",
+      "city": "",
+      "makerLinks": [],
+      "name": "GPT-Rankings",
+      "url": "https://github.com/lmdk321321/GPT-Rankings",
+      "status": "online",
+      "description": "GPT-Rankings 是面向国内开发者的免费 API 中转站选型资料。可按标示倍率、测试通过率、缓存命中率和号池类型筛选候选,再用自己的场景复测。维护者经营榜单内的 API Station(第 003 名)。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-105",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "Meiguodz",
+      "city": "",
+      "makerLinks": [],
+      "name": "Meiguodz",
+      "url": "https://meiguodz.com/",
+      "status": "online",
+      "description": "为开发与 QA 生成多国虚拟地址和测试身份字段,浏览器内免费使用,禁止用于欺诈。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-106",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "FinFileConverter team",
+      "city": "",
+      "makerLinks": [],
+      "name": "FinFileConverter",
+      "url": "https://finfileconverter.com/",
+      "status": "online",
+      "description": "把扫描版银行对账单转为可编辑的表格,按每笔交易核对余额,让记账人员能在导入财务软件前找到漏行或金额识别错误。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261212-107",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "Ismail Karankin",
+      "city": "",
+      "makerLinks": [],
+      "name": "QIT",
+      "url": "https://qit.energy/",
+      "status": "online",
+      "description": "GPU containers and modular data centers for AI. Houston and Detroit sites under construction, Q1 2027.",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261211-陈陈-订单表合并器",
