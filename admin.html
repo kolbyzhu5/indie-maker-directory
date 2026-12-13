@@ -423,7 +423,7 @@
       if (item.data) {
         box.appendChild(el("p", "meta", "开发者：" + item.data.maker + (item.site ? " · 站点：" + item.site : "")));
         if (item.risk && item.risk.length) {
-          box.appendChild(el("p", "risk", "⚠ 命中风控规则：" + item.risk.map(function (k) { return RISK_TEXT[k] || k; }).join("、") + "。默认驳回，确需通过要二次确认。"));
+          box.appendChild(el("p", "risk", "⚠ 命中风控规则：" + item.risk.map(function (k) { return RISK_TEXT[k] || k; }).join("、") + "。请重点核对，通过时需二次确认。"));
         }
         var chips = el("div", "chips");
         (item.data.categories || []).forEach(function (c) { chips.appendChild(el("span", "chip", c)); });

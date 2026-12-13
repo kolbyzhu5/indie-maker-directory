@@ -10,7 +10,8 @@ import { assessRisk, makeIssueBody, makerKey, parseIssueBody, parseIssueMeta, si
 //   ② 每 IP 每小时 ≤ 3 条；③ 同一开发者 24 小时 ≤ 1 条；④ 同一主域名 7 天内已有未驳回申请 → 拒收。
 //      ②③④ 的状态存在 GitHub Issue 正文的 IMD-META 隐藏块里（IP 只存 HMAC 指纹），
 //      跨 isolate / 冷启动都成立，不依赖额外 KV。
-//   ⑤ 命中风控规则（XX Team / 蹭热词域名 / 攻略 wiki 站）→ 照常建单留痕，但直接打 rejected 并关单。
+//   ⑤ 命中风控规则（XX Team / 蹭热词域名 / 攻略 wiki 站）→ 照常进队列，只打 auto-flagged 标签给审核员提示，
+//      由人工决定（2026-12-13 站长决策：现阶段收录数量优先 + 人工审核上架，不自动驳回）。
 
 const endpoint = "https://api.github.com/repos";
 const maxBody = 4096;
@@ -21,7 +22,7 @@ const headers = {
 const reply = (status, data, extra = {}) => new Response(JSON.stringify(data), { status, headers: { ...headers, ...extra } });
 const encoder = new TextEncoder();
 const HOUR = 3600_000;
-export const RULES = { ipPerHour: 3, makerPerDay: 1, siteWindowDays: 7, powBits: 18, minDwellMs: 8000, powTtlMs: 30 * 60_000 };
+export const RULES = { ipPerHour: 3, makerPerDay: 3, siteWindowDays: 7, powBits: 18, minDwellMs: 8000, powTtlMs: 30 * 60_000 };
 // GitHub Issues 列表是最终一致的：刚建的单 1 秒内可能还列不出来（上线实测：紧跟着的第 4 条漏过 IP 限流）。
 // 本 isolate 自己刚建的单先记在内存里并入判定，补上这段读写延迟窗口。
 const localRecent = [];
@@ -215,23 +216,14 @@ export async function onRequestPost({ request, env }, upstreamFetch = fetch) {
 
     const title = "[收录申请] " + value.name.replace(/\s+/gu, " ");
     const meta = { v: 1, ip: ipHash, ipsrc: src, site, pow: pow.fp, risk };
-    const labels = risk.length ? ["submission", "auto-flagged", "rejected"] : ["submission"];
+    const labels = risk.length ? ["submission", "auto-flagged"] : ["submission"];
     const response = await gh(env, upstreamFetch, "/issues", {
       method: "POST", signal: controller.signal, body: { title, body: makeIssueBody(value, meta), labels }
     });
     if (!response.ok) return reply(response.status === 429 ? 429 : 502, { error: "upstream" });
     const issue = await response.json();
     if (!Number.isInteger(issue?.number)) return reply(502, { error: "upstream-format" });
-    localRecent.push({ created: now, rejected: risk.length > 0, meta, site, maker });
-    if (risk.length) {
-      // 默认驳回：留痕 + 关单。失败不影响回执（reject 工作流也会兜底关单）。
-      try {
-        await gh(env, upstreamFetch, "/issues/" + issue.number + "/comments", { method: "POST", signal: controller.signal,
-          body: { body: "自动风控：命中收录规则（" + risk.join("、") + "），默认不收录。如确属独立开发者作品，请用真实开发者名、说明产品解决的问题后重新提交。\n\nAuto-flagged by listing rules (" + risk.join(", ") + "). Not listed by default." } });
-        await gh(env, upstreamFetch, "/issues/" + issue.number, { method: "PATCH", signal: controller.signal,
-          body: { state: "closed", state_reason: "not_planned" } });
-      } catch { /* 忽略 */ }
-    }
+    localRecent.push({ created: now, rejected: false, meta, site, maker });
     const repo = env.SUBMIT_REPO || "kolbyzhu5/indie-maker-directory";
     return reply(200, { ok: true, number: issue.number, url: "https://github.com/" + repo + "/issues/" + issue.number, dryRun: false });
   } catch (e) {

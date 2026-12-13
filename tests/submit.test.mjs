@@ -190,7 +190,8 @@ test("throttle: per-IP hourly cap, per-maker daily cap, same-site dedup, pow rep
   assert.equal(throttleDecision([1, 2, 3].map(() => mk({ meta: { ip: "ip1" } })), base), "rate-ip");
   assert.equal(throttleDecision([1, 2].map(() => mk({ meta: { ip: "ip1" } })), base), null);
   assert.equal(throttleDecision([1, 2, 3].map(() => mk({ meta: { ip: "ip1" }, created: now - 2 * 3600_000 })), base), null);
-  assert.equal(throttleDecision([mk({ maker: "bob" })], base), "rate-maker");
+  assert.equal(throttleDecision([mk({ maker: "bob" }), mk({ maker: "bob" })], base), null);
+  assert.equal(throttleDecision([1, 2, 3].map(() => mk({ maker: "bob" })), base), "rate-maker");
   assert.equal(throttleDecision([mk({ maker: "bob", created: now - 25 * 3600_000 })], base), null);
   assert.equal(throttleDecision([mk({ site: "a.com", created: now - 3 * 86400_000 })], base), "duplicate-site");
   assert.equal(throttleDecision([mk({ site: "a.com", rejected: true })], base), null);
@@ -208,7 +209,7 @@ test("edge route enforces throttles against recent GitHub state", async () => {
   assert.equal((await r.json()).error, "duplicate-site");
 });
 
-test("flagged submissions are recorded but auto-rejected and closed", async () => {
+test("flagged submissions stay in the queue for manual review (not auto-rejected)", async () => {
   const calls = [];
   const flagged = { ...good, name: "Nano Banana 2", url: "https://nanobanana2.love/", maker: "Nano Banana 2 Team" };
   const r = await onRequestPost({ request: request(await withPow(flagged)), env }, ghMock([], async (url, options) => {
@@ -216,9 +217,9 @@ test("flagged submissions are recorded but auto-rejected and closed", async () =
     return Response.json({ number: 300 });
   }));
   assert.equal(r.status, 200);
-  assert.deepEqual(calls[0][2].labels, ["submission", "auto-flagged", "rejected"]);
+  assert.deepEqual(calls[0][2].labels, ["submission", "auto-flagged"]);
   assert.deepEqual(parseIssueMeta(calls[0][2].body).risk, ["team-name", "hot-word-domain"]);
-  assert.ok(calls.some(([m, u, b]) => m === "PATCH" && u === "/issues/300" && b.state === "closed"));
+  assert.equal(calls.length, 1, "no auto comment / close");
 });
 
 test("siteKey groups by registrable domain with platform exceptions", () => {
