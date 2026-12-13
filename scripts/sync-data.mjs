@@ -366,7 +366,10 @@ export async function syncData(skipUpload = false) {
 
   // 合并人工收录源（独立文件，读不覆盖）
   const customItems = await loadCustomProjects();
-  const customProjects = customItems.map(normalizeCustomProject);
+  // delisted 条目不进站，但保留在数组里占位：id 依赖下标，删掉会让后面条目的 id / slug 漂移。
+  const customProjects = customItems
+    .map((item, index) => item?.delisted ? null : normalizeCustomProject(item, index))
+    .filter(Boolean);
   if (customProjects.length) {
     console.log(`[custom] 读取人工收录 ${customProjects.length} 条`);
   }

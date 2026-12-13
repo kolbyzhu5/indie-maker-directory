@@ -27,13 +27,19 @@ const TEXT = {
     timingReject: "没通过会写明原因",
     timingRejectNote: "按原因改完可以重新提交，不影响后续收录，也不占用名额。",
     ruleTitle: "收录标准",
-    ruleBody: "独立开发者或一人公司做的产品；能打开、能说清解决什么问题。不收付费收录，不做竞价排名。已在目录里的产品会自动提示重复。",
+    ruleBody: "独立开发者或一人公司做的产品；能打开、能说清解决什么问题。不收付费收录，不做竞价排名。同一网站 7 天内只受理一次，同一开发者每天限 1 条；开发者名用「XX Team」模板、域名蹭热门模型名、攻略 / wiki / 非官方站，默认不收录。",
     errName: "请填写产品名（2–60 字）。", errUrl: "请填写可访问的 http/https 网址。",
     errDescription: "介绍请写 10–160 字，说清它解决什么问题。", errMaker: "请填写开发者或团队名。",
     errEmail: "邮箱格式不正确，或留空即可。", errCategories: "请选 1–3 个分类。",
     errPrivate: "内容里不要写邮箱、电话等个人信息。", errInput: "请检查填写内容。",
     errBot: "提交未被接受，请稍后重试。",
     errBusy: "提交太频繁了，请稍后再试。",
+    errRateIp: "同一网络 1 小时内最多提交 3 条，请稍后再试。",
+    errRateMaker: "同一开发者每天限提交 1 条，请明天再来。",
+    errDuplicateSite: "这个网站最近已有申请在审核中或已收录，无需重复提交。",
+    errTooFast: "提交太快了，请核对一下内容再提交。",
+    errPow: "安全校验未通过，请刷新页面后重试。",
+    checking: "安全校验中…",
     errUnavailable: "收录通道暂未开启，可先通过「联系我们」发邮件。",
     errUpstream: "提交暂时失败，请稍后重试；也可以直接发邮件给我们。",
     ok: "已收到，审核编号 #", okNote: "通过后由每日同步自动上架，不需要再次提交。",
@@ -64,13 +70,19 @@ const TEXT = {
     timingReject: "Rejections come with a reason",
     timingRejectNote: "Fix what's noted and resubmit; it costs nothing and doesn't affect later listings.",
     ruleTitle: "What we list",
-    ruleBody: "Products built by indie makers or one-person companies; working, with a clear purpose. No paid listings, no ranking for sale. Duplicates are flagged automatically.",
+    ruleBody: "Products built by indie makers or one-person companies; working, with a clear purpose. No paid listings, no ranking for sale. One submission per site per 7 days and per maker per day; template maker names like \"XX Team\", domains riding on trending model names, and guide / wiki / unofficial fan sites are not listed.",
     errName: "Enter a product name (2–60 characters).", errUrl: "Enter a reachable http/https URL.",
     errDescription: "Description must be 10–160 characters.", errMaker: "Enter the maker or team name.",
     errEmail: "Invalid email — or just leave it empty.", errCategories: "Pick 1–3 categories.",
     errPrivate: "Don't include emails or other personal data.", errInput: "Please check your input.",
     errBot: "Submission not accepted, please try again later.",
     errBusy: "Too many submissions, please try again later.",
+    errRateIp: "At most 3 submissions per network per hour. Please try later.",
+    errRateMaker: "One submission per maker per day. Please come back tomorrow.",
+    errDuplicateSite: "This site already has a recent or listed submission — no need to resubmit.",
+    errTooFast: "That was too fast — please review your entry and submit again.",
+    errPow: "Security check failed. Please refresh the page and retry.",
+    checking: "Running a security check…",
     errUnavailable: "Submissions are not open yet; reach us via Contact.",
     errUpstream: "Submission failed, please try again or email us.",
     ok: "Received, ticket #", okNote: "Approved picks go live with the daily sync — no need to resubmit.",
@@ -161,6 +173,61 @@ function showFieldError(code) {
   else if (code === "categories") document.getElementById("sfChips").querySelector("input")?.focus();
 }
 
+// ── 工作量证明（PoW）：页面打开就领题并在后台算好，提交时直接带上 ──────────
+// 服务端要求 sha256(token:nonce) 有 bits 个前导零比特，且题目签发后至少 minDwellMs 才收。
+let powState = null;
+const SERVER_CODES = {
+  "rate-ip": "errRateIp", "rate-maker": "errRateMaker", "duplicate-site": "errDuplicateSite",
+  "too-fast": "errTooFast", "pow": "errPow", "pow-expired": "errPow", "pow-replay": "errPow", busy: "errBusy"
+};
+
+function zeroBits(bytes) {
+  let bits = 0;
+  for (const b of bytes) {
+    if (b === 0) { bits += 8; continue; }
+    bits += Math.clz32(b) - 24;
+    break;
+  }
+  return bits;
+}
+
+async function solvePow(token, bits) {
+  const enc = new TextEncoder();
+  for (let n = 0; ; n++) {
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(token + ":" + n)));
+    if (zeroBits(digest) >= bits) return String(n);
+    if (n % 4000 === 3999) await new Promise((r) => setTimeout(r, 0));
+  }
+}
+
+function preparePow(fetchImpl = fetch) {
+  const state = { at: Date.now(), ready: null };
+  state.ready = (async () => {
+    const res = await fetchImpl("/api/submit", {
+      method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store",
+      body: JSON.stringify({ action: "challenge" })
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.token) throw new Error("challenge");
+    state.at = Date.now();
+    const nonce = await solvePow(data.token, data.bits);
+    return { token: data.token, nonce, minDwellMs: Number(data.minDwellMs) || 0 };
+  })();
+  state.ready.catch(() => { if (powState === state) powState = null; });
+  powState = state;
+  return state;
+}
+
+async function readyPow(fetchImpl) {
+  if (!powState || Date.now() - powState.at > 25 * 60_000) preparePow(fetchImpl);
+  const state = powState;
+  const pow = await state.ready;
+  const wait = state.at + pow.minDwellMs + 300 - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  powState = null; // 单次有效：下一次提交重新领题
+  return { token: pow.token, nonce: pow.nonce };
+}
+
 const ERROR_TEXT = {
   403: "errUpstream", 415: "errUpstream", 422: "errInput",
   429: "errBusy", 503: "errUnavailable", 502: "errUpstream", 504: "errUpstream"
@@ -182,6 +249,14 @@ export async function submitForm(fetchImpl = fetch) {
 
   button.disabled = true;
   button.textContent = S.submitting;
+  setStatus("info", S.checking);
+  let pow;
+  try { pow = await readyPow(fetchImpl); }
+  catch {
+    setStatus("error", S.errPow);
+    button.disabled = false; button.textContent = S.submit;
+    return { ok: false, error: "pow" };
+  }
   setStatus("info", S.submitting);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
@@ -189,7 +264,7 @@ export async function submitForm(fetchImpl = fetch) {
     const response = await fetchImpl("/api/submit", {
       method: "POST", headers: { "Content-Type": "application/json" },
       signal: controller.signal, cache: "no-store",
-      body: JSON.stringify(local.value)
+      body: JSON.stringify({ ...local.value, pow })
     });
     let data = null;
     try { data = await response.json(); } catch { /* 非 JSON 响应按通用错误处理 */ }
@@ -198,6 +273,7 @@ export async function submitForm(fetchImpl = fetch) {
       const fieldKey = code && FIELD_IDS[code] ? code : null;
       if (fieldKey) { showFieldError(fieldKey); return { ok: false, error: code }; }
       if (code === "bot") { setStatus("error", S.errBot); return { ok: false, error: code }; }
+      if (code && SERVER_CODES[code]) { setStatus("error", S[SERVER_CODES[code]]); preparePow(fetchImpl); return { ok: false, error: code }; }
       setStatus("error", S[ERROR_TEXT[response.status]] || S.errUpstream);
       return { ok: false, error: code || String(response.status) };
     }
@@ -215,3 +291,5 @@ export async function submitForm(fetchImpl = fetch) {
 }
 
 form.addEventListener("submit", (event) => { event.preventDefault(); void submitForm(); });
+// 打开页面即领题并后台求解，用户填表期间就算完，提交时无感
+if (typeof crypto !== "undefined" && crypto.subtle) preparePow();

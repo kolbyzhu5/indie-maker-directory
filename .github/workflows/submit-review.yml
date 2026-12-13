@@ -26,28 +26,48 @@ jobs:
         id: review
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_LABELS: ${{ toJson(github.event.issue.labels.*.name) }}
         run: |
           node scripts/submit-review.mjs --write || echo "ok=false" >> "$GITHUB_OUTPUT"
       - name: Commit and push (triggers the main build + deploy workflow)
         if: steps.review.outputs.ok == 'true'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_LABELS: ${{ toJson(github.event.issue.labels.*.name) }}
+        # 2026-12-13 修复：原先 `git pull --rebase -X ours || true` 在批量通过时会静默丢条目
+        # （12-09~12-12 有 15 条打了 published 却没写进 custom-projects.json）。
+        # 现在每次重试都基于最新 origin/main 重新追加，push 成功才算完成；6 次都失败则本步失败，
+        # 后续「回帖 + 打 published」步骤不会执行，不会再出现「标了已上架实际没上」。
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/custom-projects.json
-          git diff --cached --quiet && exit 0
-          git commit -m "chore: approve submission #${{ github.event.issue.number }}"
-          git pull --rebase -X ours origin main || true
-          git push
+          for attempt in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            if ! GITHUB_OUTPUT= node scripts/submit-review.mjs --write; then
+              echo "已存在于收录源（可能已由并发任务写入），视为完成"; exit 0
+            fi
+            git add data/custom-projects.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "chore: approve submission #${{ github.event.issue.number }}"
+            git push origin HEAD:main && exit 0
+            sleep $(( (RANDOM % 15) + 5 ))
+          done
+          echo "push 连续失败" >&2; exit 1
       - name: Reply to submitter
         uses: actions/github-script@v8
         with:
           script: |
             const ok = '${{ steps.review.outputs.ok }}' === 'true';
             const reason = '${{ steps.review.outputs.reason }}';
+            const risk = '${{ steps.review.outputs.risk }}';
             const body = ok
               ? `已通过审核，会在下一次每日同步时自动上架。\n\nApproved — it will go live on the next daily sync.`
               : reason === 'duplicate'
                 ? `这个网址已经在目录里了，无需重复提交。\n\nThis URL is already listed, no need to resubmit.`
+              : reason === 'duplicate-site'
+                ? `同一网站（主域名）已有产品在目录里，同站不重复收录。\n\nThis site (domain) is already listed.`
+              : reason === 'risk'
+                ? `命中收录风控规则（${risk}），默认不收录。如确属独立开发者作品，请用真实开发者名、说明产品解决的问题后重新提交。\n\nFlagged by listing rules (${risk}); not listed by default.`
                 : `提交内容无法通过自动校验（${reason}），请检查字段后重新提交。\n\nSubmission could not be validated (${reason}).`;
             await github.rest.issues.createComment({
               owner: context.repo.owner, repo: context.repo.repo,

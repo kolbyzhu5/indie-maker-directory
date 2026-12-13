@@ -37,3 +37,9 @@ test("多条待合入时全部列出（供诊断日志）", () => {
   const custom = { projects: [{ name: "A", url: "https://a.com" }, { name: "B", url: "https://b.com" }] };
   assert.deepEqual(pendingCustomProjects(data, custom), ["A", "B"]);
 });
+test("delisted custom entries are pending only while still live as custom", () => {
+  const custom = { projects: [{ name: "Spam", url: "https://spam.test/", delisted: true }] };
+  assert.deepEqual(pendingCustomProjects({ projects: [{ url: "https://spam.test/", source: "custom" }] }, custom), ["Spam"]);
+  assert.deepEqual(pendingCustomProjects({ projects: [] }, custom), []);
+  assert.deepEqual(pendingCustomProjects({ projects: [{ url: "https://spam.test/", source: "upstream" }] }, custom), []);
+});

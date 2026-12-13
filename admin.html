@@ -50,6 +50,7 @@
     a { color: var(--ink); }
     .msg { padding: 10px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); margin-bottom: 16px; font-size: 14px; }
     .msg.err { border-color: #e6b3ac; background: #fbe9e7; }
+    .risk { margin: 8px 0; padding: 6px 10px; border-radius: 8px; background: #fff4e5; border: 1px solid #f0c27b; color: #8a4b00; font-size: 13px; }
     .login { max-width: 360px; margin: 12vh auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
     .login input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; }
     .login button { width: 100%; }
@@ -188,6 +189,7 @@
     // 与 /submit-fields.js 的 CATEGORIES 同源，后端会以白名单再校验一次；此处仅用于渲染选择器。
     var CATEGORIES = ["AI 工具", "开发工具", "图片工具", "免费工具", "音视频", "效率工具", "浏览器扩展", "文档办公", "游戏娱乐", "教育学习", "社交社区", "生活服务"];
     var MAX_CATS = 3, MAX_REASON = 500;
+    var RISK_TEXT = { "team-name": "开发者名为「XX Team」模板", "hot-word-domain": "域名蹭热门模型/产品名", "wiki-guide": "攻略 / wiki / 非官方站" };
     var $ = function (id) { return document.getElementById(id); };
     var filter = "open";
     var view = "queue";
@@ -419,7 +421,10 @@
       box.appendChild(title);
       box.appendChild(el("p", "meta", "#" + item.number + " · " + fmt(item.createdAt) + (item.state === "closed" ? " · 已关闭" : "")));
       if (item.data) {
-        box.appendChild(el("p", "meta", "开发者：" + item.data.maker));
+        box.appendChild(el("p", "meta", "开发者：" + item.data.maker + (item.site ? " · 站点：" + item.site : "")));
+        if (item.risk && item.risk.length) {
+          box.appendChild(el("p", "risk", "⚠ 命中风控规则：" + item.risk.map(function (k) { return RISK_TEXT[k] || k; }).join("、") + "。默认驳回，确需通过要二次确认。"));
+        }
         var chips = el("div", "chips");
         (item.data.categories || []).forEach(function (c) { chips.appendChild(el("span", "chip", c)); });
         box.appendChild(chips);
@@ -470,6 +475,7 @@
               validate = function () {
                 if (picked.length < 1) { message("请至少保留 1 个分类。", true); return false; }
                 payloadExtras.categories = picked.slice();
+                if (item.risk && item.risk.length) payloadExtras.force = true;
                 return true;
               };
             } else {
@@ -498,7 +504,7 @@
               };
             }
 
-            askConfirm("确认" + (isApprove ? "通过" : "驳回") + " #" + item.number + " " + label + "？\n打标签后会自动触发审核工作流。", function () {
+            askConfirm("确认" + (isApprove ? "通过" : "驳回") + " #" + item.number + " " + label + "？" + (isApprove && item.risk && item.risk.length ? "\n⚠ 该申请命中风控规则，通过即视为人工强制放行（会打 force-approve 标签）。" : "") + "\n打标签后会自动触发审核工作流。", function () {
               btn.disabled = true;
               var payload = Object.assign({ number: item.number, decision: decision }, payloadExtras);
               call("review", payload).then(function (r) {
@@ -509,7 +515,7 @@
                   load();
                 } else {
                   btn.disabled = false;
-                  var reasons = { "not-submission": "该申请不在收录队列", "not-open": "该申请已关闭", "already-reviewed": "该申请已审核过", "unparsable": "申请内容无法解析", "not-found": "找不到该申请", "not-in-queue": "队列里没有这个编号", "categories": "分类不合法（最多 3 个）", "reason": "驳回原因不合法", "reason-required": "驳回原因不能为空" };
+                  var reasons = { "not-submission": "该申请不在收录队列", "not-open": "该申请已关闭", "already-reviewed": "该申请已审核过", "unparsable": "申请内容无法解析", "not-found": "找不到该申请", "not-in-queue": "队列里没有这个编号", "categories": "分类不合法（最多 3 个）", "reason": "驳回原因不合法", "reason-required": "驳回原因不能为空", "risk-confirm": "命中风控规则，需要二次确认" };
                   message("操作失败：" + (reasons[r.data.error] || "HTTP " + r.status + " " + (r.data.error || "")), true);
                 }
               }).catch(function () { btn.disabled = false; message("网络异常，请重试", true); });

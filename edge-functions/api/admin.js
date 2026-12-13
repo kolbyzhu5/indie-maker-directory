@@ -1,4 +1,4 @@
-import { parseIssueBody, makeIssueBody, CATEGORIES } from "../../submit-fields.js";
+import { parseIssueBody, parseIssueMeta, makeIssueBody, assessRisk, siteKey, CATEGORIES } from "../../submit-fields.js";
 import { aggregateAnalytics, RANGES } from "../../analytics.js";
 
 // GET/POST /api/admin — 收录审核后台的唯一后端端点。
@@ -239,7 +239,7 @@ const DEV_ITEMS = [{
     description: "用于本地端到端验收的样例数据，不会写入真实审核队列或站内数据。",
     maker: "QA Bot", categories: ["开发工具"], status: "online"
   },
-  parseError: null
+  parseError: null, risk: [], site: "example.com"
 }];
 
 function issueLabels(issue) {
@@ -262,7 +262,10 @@ export function shapeIssue(issue) {
     approved: labels.includes("approved"),
     rejected: labels.includes("rejected"),
     data: parsed.ok ? parsed.value : null,
-    parseError: parsed.ok ? null : parsed.error
+    parseError: parsed.ok ? null : parsed.error,
+    // 收录风控 v1：规则命中项（XX Team / 蹭热词域名 / 攻略站）与站点键，供审核员一眼识别
+    risk: parsed.ok ? assessRisk(parsed.value) : [],
+    site: parsed.ok ? siteKey(parsed.value.url) : ""
   };
 }
 
@@ -482,7 +485,7 @@ async function eligibleIssue(env, upstreamFetch, number, signal) {
   if (labels.includes("approved") || labels.includes("rejected")) return { error: "already-reviewed" };
   const parsed = parseIssueBody(issue.body || "");
   if (!parsed.ok) return { error: "unparsable" };
-  return { error: null, value: parsed.value };
+  return { error: null, value: parsed.value, meta: parseIssueMeta(issue.body || "") };
 }
 
 async function review(input, env, upstreamFetch) {
@@ -512,6 +515,9 @@ async function review(input, env, upstreamFetch) {
     const gate = await eligibleIssue(env, upstreamFetch, number, controller.signal);
     if (gate.error === "upstream") return reply(502, { error: "upstream" });
     if (gate.error) return reply(gate.error === "not-found" ? 404 : 409, { error: gate.error });
+    if (decision === "approved" && assessRisk(gate.value).length && input.force !== true) {
+      return reply(409, { error: "risk-confirm", risk: assessRisk(gate.value) });
+    }
 
     // 分类纠错：只在通过且分类确有变化时 PATCH 正文。用同一份 makeIssueBody 重建，
     // 保证「人可读区 + IMD-SUBMISSION JSON 块」两处同步，下游 submit-review.mjs 解析到的一定是新分类。
@@ -520,7 +526,7 @@ async function review(input, env, upstreamFetch) {
       const current = gate.value.categories || [];
       const changed = current.length !== categories.length || categories.some((c) => !current.includes(c));
       if (changed) {
-        const body = makeIssueBody({ ...gate.value, categories });
+        const body = makeIssueBody({ ...gate.value, categories }, gate.meta);
         const patched = await github(env, upstreamFetch, `/issues/${number}`,
           { method: "PATCH", body: { body }, signal: controller.signal });
         if (!patched.ok) return reply(patched.status === 429 ? 429 : 502, { error: "upstream" });
@@ -549,8 +555,13 @@ async function review(input, env, upstreamFetch) {
     }
 
     // POST /issues/:n/labels 是「追加」，不会移除 submission，审核工作流仍能被触发。
+    // 风控命中的申请默认驳回：要通过必须显式 force=true（后台二次确认），并打 force-approve 留痕，
+    // submit-review.mjs 见到这个标签才放行。
+    const risk = assessRisk(gate.value);
+    if (decision === "approved" && risk.length && input.force !== true) return reply(409, { error: "risk-confirm", risk });
+    const labels = decision === "approved" && risk.length ? ["force-approve", "approved"] : [decision];
     const response = await github(env, upstreamFetch, `/issues/${number}/labels`,
-      { method: "POST", body: { labels: [decision] }, signal: controller.signal });
+      { method: "POST", body: { labels }, signal: controller.signal });
     if (!response.ok) return reply(response.status === 429 ? 429 : 502, { error: "upstream" });
     if (issueCache) issueCache.at = 0; // 审核结果变了：下一次看板请求走增量同步拿到新标签，不整份重拉
     return reply(200, { ok: true, number, decision, categoriesUpdated, reasonPosted,

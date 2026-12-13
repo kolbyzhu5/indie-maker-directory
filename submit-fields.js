@@ -64,7 +64,7 @@ export function validateSubmission(input) {
 }
 
 // Issue 正文：人可读的审核信息 + 机器可读的 JSON 块（脚本只解析后者）
-export function makeIssueBody(value) {
+export function makeIssueBody(value, meta = null) {
   const payload = {
     name: value.name, url: value.url, description: value.description,
     maker: value.maker, status: "online", categories: value.categories
@@ -85,7 +85,8 @@ export function makeIssueBody(value) {
     ``,
     `<!-- IMD-SUBMISSION`,
     JSON.stringify(payload, null, 2),
-    `-->`
+    `-->`,
+    ...(meta ? [``, `<!-- IMD-META ${JSON.stringify(meta)} -->`] : [])
   ].join("\n");
 }
 
@@ -106,4 +107,99 @@ export function normalizeUrl(url) {
     for (const k of [...u.searchParams.keys()]) if (/^utm_|ref$|from$/iu.test(k)) u.searchParams.delete(k);
     return (u.origin + u.pathname.replace(/\/+$/u, "") + (u.search ? u.search : "")).replace(/\?$/u, "");
   } catch { return ""; }
+}
+
+// ── 风控元数据与规则（2026-12-13 收录风控 v1）────────────────────────────
+// IMD-META 是给机器看的隐藏块：IP 指纹（HMAC，不落明文）、站点键、PoW 指纹、风险标记。
+// 只用于限流/去重/审核提示，parseIssueBody 不读它，公开字段不受影响。
+export function parseIssueMeta(body) {
+  if (typeof body !== "string") return null;
+  const match = body.match(/<!-- IMD-META (\{[^\n]*?\}) -->/u);
+  if (!match) return null;
+  try { const v = JSON.parse(match[1]); return v && typeof v === "object" ? v : null; } catch { return null; }
+}
+
+// 同一主域名视为同一产品方。三类例外：
+//   · 多段公共后缀（com.cn 等）取三段；
+//   · 托管平台（每个子域是不同作者）取完整主机名；
+//   · 路径型平台（GitHub、应用商店等）取主机名 + 前 N 段路径。
+const MULTI_SUFFIX = new Set(["com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn", "ac.cn", "co.uk", "org.uk",
+  "co.jp", "com.au", "com.hk", "com.tw", "com.sg", "co.kr", "co.in", "com.br"]);
+const SHARED_HOSTS = ["github.io", "gitee.io", "vercel.app", "netlify.app", "pages.dev", "workers.dev",
+  "edgeone.app", "edgeone.site", "edgeone.run", "deed.page", "chatgpt.site", "web.app", "firebaseapp.com",
+  "herokuapp.com", "onrender.com", "fly.dev", "replit.app", "repl.co", "glitch.me", "surge.sh", "notion.site",
+  "framer.website", "framer.app", "webflow.io", "wixsite.com", "carrd.co", "streamlit.app", "hf.space",
+  "itch.io", "blogspot.com", "substack.com", "lovable.app", "bolt.host", "my.canva.site"];
+const PATH_HOSTS = { "github.com": 2, "gitee.com": 2, "gitlab.com": 2, "huggingface.co": 3, "mbd.pub": 2,
+  "chromewebstore.google.com": 3, "chrome.google.com": 4, "microsoftedge.microsoft.com": 4,
+  "addons.mozilla.org": 4, "apps.apple.com": 4, "marketplace.visualstudio.com": 2, "xiaostarfire.com": 4,
+  "producthunt.com": 2, "www.producthunt.com": 2 };
+const FULL_URL_HOSTS = new Set(["play.google.com"]);
+
+export function siteKey(url) {
+  let u;
+  try { u = new URL(String(url)); } catch { return ""; }
+  const host = u.hostname.toLowerCase().replace(/^www\./u, "").replace(/\.$/u, "");
+  if (!host) return "";
+  if (FULL_URL_HOSTS.has(host)) return normalizeUrl(u.href);
+  const depth = PATH_HOSTS[host] ?? PATH_HOSTS[u.hostname.toLowerCase()];
+  if (depth) {
+    const segs = u.pathname.toLowerCase().split("/").filter(Boolean).slice(0, depth);
+    return [host, ...segs].join("/");
+  }
+  for (const shared of SHARED_HOSTS) {
+    if (host === shared) return host;
+    if (host.endsWith("." + shared)) {
+      const sub = host.slice(0, -shared.length - 1).split(".").pop();
+      return sub + "." + shared;
+    }
+  }
+  if (/^[\d.]+$/u.test(host) || host.includes(":")) return host;
+  const parts = host.split(".");
+  const tail2 = parts.slice(-2).join(".");
+  return parts.slice(MULTI_SUFFIX.has(tail2) ? -3 : -2).join(".");
+}
+
+// 站点键里真正由提交者取名的那一段（主域名去掉后缀；托管平台取子域）
+function brandLabel(url) {
+  const key = siteKey(url);
+  if (!key) return "";
+  const host = key.split("/")[0];
+  const shared = SHARED_HOSTS.find((h) => host.endsWith("." + h));
+  if (shared) return host.slice(0, -shared.length - 1);
+  if (key.includes("/")) return "";
+  const parts = host.split(".");
+  return parts.slice(0, MULTI_SUFFIX.has(parts.slice(-2).join(".")) ? -2 : -1).join(".");
+}
+
+// 蹭热门模型/产品名的域名：nanobanana2.love、flux3maxai.com、seedance2.love、claudetokenizer.online……
+const HOT_WORD_RE = /nano-?banana|seedance|seedream|kling|hailuo|minimax|midjourney|deepseek|qwen|claude|gemini|grok|chatgpt|openai|sora-?\d|sora(ai|video|gen)|veo-?\d|veo(ai|video|gen)|flux-?\d|flux(ai|max|pro|klein|dev|gen)|wan-?\d|wan(ai|video|gen)|gpt-?\d|gpt(image|gif|img|video|gen)|h\d+max|grow-?a-?garden|gta-?\d|gta(cheat|6)/u;
+// 攻略 / wiki / 非官方粉丝站：不是独立开发者产品
+const GUIDE_RE = /wiki|guide|walkthrough|cheats?\b|cheat|tier-?list|攻略|非官方|unofficial|fandom/iu;
+// 「XX Team」模板化开发者名：批量脚本最典型的指纹（12-10 一次 56 条）
+const TEAM_RE = /(^|\s)team$/iu;
+
+export const RISK_TEXT = {
+  "team-name": "开发者名为「XX Team」模板",
+  "hot-word-domain": "域名蹭热门模型/产品名",
+  "wiki-guide": "攻略 / wiki / 非官方站"
+};
+
+export function assessRisk(value) {
+  const flags = [];
+  if (!value || typeof value !== "object") return flags;
+  const maker = String(value.maker || "").trim();
+  if (TEAM_RE.test(maker)) flags.push("team-name");
+  const label = brandLabel(value.url);
+  if (label && HOT_WORD_RE.test(label.replace(/[^a-z0-9-]/gu, ""))) flags.push("hot-word-domain");
+  let path = "";
+  try { path = new URL(String(value.url)).pathname.toLowerCase(); } catch { /* ignore */ }
+  if (GUIDE_RE.test(siteKey(value.url)) || GUIDE_RE.test(path) || GUIDE_RE.test(String(value.name || ""))
+    || /攻略|非官方|unofficial/iu.test(String(value.description || ""))) flags.push("wiki-guide");
+  return flags;
+}
+
+// 开发者名归一：大小写、空白、常见标点不敏感
+export function makerKey(maker) {
+  return String(maker || "").normalize("NFKC").toLowerCase().replace(/[\s·.,，。_\-()（）]+/gu, "");
 }

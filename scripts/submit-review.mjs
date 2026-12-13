@@ -11,7 +11,7 @@
 import { readFile, writeFile, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { normalizeUrl, parseIssueBody } from "../submit-fields.js";
+import { assessRisk, normalizeUrl, parseIssueBody, siteKey } from "../submit-fields.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CUSTOM = path.join(ROOT, "data", "custom-projects.json");
@@ -31,13 +31,27 @@ export function collectKnownUrls(projects, custom) {
   return urls;
 }
 
+export function collectKnownSites(projects, custom) {
+  const sites = new Set();
+  for (const p of [...(projects || []), ...(custom || [])]) {
+    const key = siteKey(p?.url);
+    if (key) sites.add(key);
+  }
+  return sites;
+}
+
 // 纯函数：给定 Issue 正文与两份已收录清单，决定能不能写入、写入什么。
-export function reviewSubmission(body, { projects = [], custom = [], today = beijingDate() } = {}) {
+// 收录风控 v1：同主域名已收录 → duplicate-site；命中风控规则且没有 force-approve 标签 → risk。
+export function reviewSubmission(body, { projects = [], custom = [], today = beijingDate(), labels = [] } = {}) {
   const parsed = parseIssueBody(body);
   if (!parsed.ok) return { ok: false, reason: parsed.error };
   const key = normalizeUrl(parsed.value.url);
   if (!key) return { ok: false, reason: "url" };
   if (collectKnownUrls(projects, custom).has(key)) return { ok: false, reason: "duplicate" };
+  const forced = labels.includes("force-approve");
+  if (!forced && collectKnownSites(projects, custom).has(siteKey(parsed.value.url))) return { ok: false, reason: "duplicate-site" };
+  const risk = assessRisk(parsed.value);
+  if (!forced && risk.length) return { ok: false, reason: "risk", risk };
   const v = parsed.value;
   return {
     ok: true,
@@ -55,12 +69,14 @@ async function main() {
     JSON.parse(await readFile(PROJECTS, "utf8")),
     JSON.parse(await readFile(CUSTOM, "utf8"))
   ]);
-  const result = reviewSubmission(body, { projects: projectData.projects, custom: customData.projects });
+  let labels = [];
+  try { labels = JSON.parse(process.env.ISSUE_LABELS || "[]"); } catch { labels = []; }
+  const result = reviewSubmission(body, { projects: projectData.projects, custom: customData.projects, labels });
   console.log(JSON.stringify(result));
 
   // 把结论交给 workflow 的后续步骤（回帖内容、是否 commit）
   if (process.env.GITHUB_OUTPUT) {
-    const lines = [`ok=${result.ok}`, `reason=${result.ok ? "approved" : result.reason}`];
+    const lines = [`ok=${result.ok}`, `reason=${result.ok ? "approved" : result.reason}`, `risk=${(result.risk || []).join(",")}`];
     if (result.ok) lines.push(`name=${result.entry.name.replace(/[\r\n]/gu, " ")}`);
     await appendFile(process.env.GITHUB_OUTPUT, lines.join("\n") + "\n", "utf8");
   }

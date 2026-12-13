@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createHash } from "node:crypto";
 import {
-  CATEGORIES, LIMITS, validateSubmission, makeIssueBody, parseIssueBody, normalizeUrl
+  CATEGORIES, LIMITS, validateSubmission, makeIssueBody, parseIssueBody, normalizeUrl,
+  parseIssueMeta, siteKey, assessRisk, makerKey
 } from "../submit-fields.js";
-import { onRequest, onRequestPost } from "../edge-functions/api/submit.js";
+import { onRequest, onRequestPost, throttleDecision, leadingZeroBits, RULES } from "../edge-functions/api/submit.js";
 import { collectKnownUrls, reviewSubmission, beijingDate } from "../scripts/submit-review.mjs";
 
 const base = "https://preview.example.test";
@@ -16,14 +18,29 @@ const good = {
   email: "maker@example.test",
   website: ""
 };
-const env = { SUBMIT_ENABLED: "true", GITHUB_SUBMIT_TOKEN: "test-token" };
-const dryEnv = { SUBMIT_ENABLED: "true", SUBMIT_DRY_RUN: "true" };
+const env = { SUBMIT_ENABLED: "true", GITHUB_SUBMIT_TOKEN: "test-token", SUBMIT_POW_BITS: "4", SUBMIT_MIN_DWELL_MS: "0" };
+const dryEnv = { SUBMIT_ENABLED: "true", SUBMIT_DRY_RUN: "true", SUBMIT_POW_BITS: "4", SUBMIT_MIN_DWELL_MS: "0" };
 const request = (data, headers = {}, raw = false) => new Request(`${base}/api/submit`, {
   method: "POST",
   headers: { "Content-Type": "application/json", Origin: base, ...headers },
   body: raw ? data : JSON.stringify(data)
 });
 const noFetch = () => assert.fail("must not contact GitHub");
+// 领题 + 暴力求解（测试里只要 4 比特）
+async function solve(config) {
+  const res = await onRequestPost({ request: request({ action: "challenge" }), env: config }, noFetch);
+  const { token, bits } = await res.json();
+  for (let n = 0; ; n++) {
+    const h = createHash("sha256").update(token + ":" + n).digest("hex");
+    if (leadingZeroBits(h) >= bits) return { token, nonce: String(n) };
+  }
+}
+const withPow = async (data, config = env) => ({ ...data, pow: await solve(config) });
+// GitHub mock：列近期申请返回 recent，建单返回 number
+const ghMock = (recent = [], onCreate = () => Response.json({ number: 128 })) => async (url, options = {}) => {
+  if ((options.method || "GET") === "GET") return Response.json(recent);
+  return onCreate(url, options);
+};
 
 test("field validation accepts a well-formed submission and strips private data", () => {
   const r = validateSubmission(good);
@@ -84,7 +101,8 @@ test("edge route refuses bad origin, method, config and malformed input", async 
     [request(good, { "Content-Type": "text/plain" }), env, 415],
     [request("bad json", {}, true), env, 422],
     [request({ ...good, url: "http://localhost/" }), env, 422],
-    [request({ ...good, website: "spam" }), env, 422]
+    [request({ ...good, website: "spam" }), env, 422],
+    [request(good), env, 403] // 缺 PoW
   ];
   for (const [req, config, code] of cases) {
     const response = await onRequestPost({ request: req, env: config }, noFetch);
@@ -96,7 +114,7 @@ test("edge route refuses bad origin, method, config and malformed input", async 
 });
 
 test("dry-run validates fully but never contacts GitHub (local end-to-end path)", async () => {
-  const response = await onRequestPost({ request: request(good), env: dryEnv }, noFetch);
+  const response = await onRequestPost({ request: request(await withPow(good, dryEnv)), env: dryEnv }, noFetch);
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.dryRun, true);
@@ -105,15 +123,20 @@ test("dry-run validates fully but never contacts GitHub (local end-to-end path)"
 });
 
 test("edge route opens a labelled GitHub issue and returns its number", async () => {
-  const response = await onRequestPost({ request: request(good), env }, async (url, options) => {
+  const response = await onRequestPost({ request: request(await withPow(good), { "x-forwarded-for": "1.2.3.4" }), env }, ghMock([], async (url, options) => {
     assert.equal(url, "https://api.github.com/repos/kolbyzhu5/indie-maker-directory/issues");
     assert.equal(options.headers.Authorization, "Bearer test-token");
     const body = JSON.parse(options.body);
     assert.deepEqual(body.labels, ["submission"]);
     assert.match(body.title, /\[收录申请\]/);
     assert.doesNotMatch(body.body, /maker@example\.test/);
+    assert.doesNotMatch(body.body, /1\.2\.3\.4/, "raw IP must never be stored");
+    const meta = parseIssueMeta(body.body);
+    assert.equal(meta.site, "example.test");
+    assert.equal(meta.ip.length, 16);
+    assert.deepEqual(parseIssueBody(body.body).value, validateSubmission(good).value, "meta must not alter public fields");
     return Response.json({ number: 128 });
-  });
+  }));
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.number, 128);
@@ -121,7 +144,7 @@ test("edge route opens a labelled GitHub issue and returns its number", async ()
 });
 
 test("edge route maps upstream failures without leaking the token", async () => {
-  const response = await onRequestPost({ request: request(good), env }, async () => new Response("{}", { status: 429 }));
+  const response = await onRequestPost({ request: request(await withPow(good)), env }, async () => new Response("{}", { status: 429 }));
   assert.equal(response.status, 429);
   assert.doesNotMatch(await response.text(), /test-token/);
 });
@@ -147,4 +170,88 @@ test("known urls span both upstream and custom sources", () => {
   assert.equal(urls.has("https://b.test/x"), true);
   assert.equal(urls.size, 2);
   assert.match(beijingDate(Date.UTC(2026, 11, 6, 18, 0)), /^2026-12-07$/);
+});
+test("pow: forged, reused-free and too-fast tokens are refused", async () => {
+  const pow = await solve(env);
+  const forged = { token: pow.token.replace(/.$/u, (c) => c === "0" ? "1" : "0"), nonce: pow.nonce };
+  let r = await onRequestPost({ request: request({ ...good, pow: forged }), env }, noFetch);
+  assert.equal(r.status, 403);
+  const slow = { ...env, SUBMIT_MIN_DWELL_MS: "60000" };
+  r = await onRequestPost({ request: request(await withPow(good, slow)), env: slow }, noFetch);
+  assert.equal(r.status, 429);
+  assert.equal((await r.json()).error, "too-fast");
+});
+
+test("throttle: per-IP hourly cap, per-maker daily cap, same-site dedup, pow replay", () => {
+  const now = Date.now();
+  const mk = (o) => ({ created: now - 60_000, rejected: false, meta: {}, site: "", maker: "", ...o });
+  const base = { ipHash: "ip1", site: "a.com", maker: "bob", powFp: "fp1", now };
+  assert.equal(throttleDecision([], base), null);
+  assert.equal(throttleDecision([1, 2, 3].map(() => mk({ meta: { ip: "ip1" } })), base), "rate-ip");
+  assert.equal(throttleDecision([1, 2].map(() => mk({ meta: { ip: "ip1" } })), base), null);
+  assert.equal(throttleDecision([1, 2, 3].map(() => mk({ meta: { ip: "ip1" }, created: now - 2 * 3600_000 })), base), null);
+  assert.equal(throttleDecision([mk({ maker: "bob" })], base), "rate-maker");
+  assert.equal(throttleDecision([mk({ maker: "bob", created: now - 25 * 3600_000 })], base), null);
+  assert.equal(throttleDecision([mk({ site: "a.com", created: now - 3 * 86400_000 })], base), "duplicate-site");
+  assert.equal(throttleDecision([mk({ site: "a.com", rejected: true })], base), null);
+  assert.equal(throttleDecision([mk({ meta: { pow: "fp1" } })], base), "pow-replay");
+  assert.equal(throttleDecision([1, 2, 3].map(() => mk({ meta: { ip: "" } })), { ...base, ipHash: "" }), null, "unknown IP never shares a bucket");
+  assert.equal(RULES.ipPerHour, 3);
+});
+
+test("edge route enforces throttles against recent GitHub state", async () => {
+  const value = validateSubmission(good).value;
+  const recent = [{ created_at: new Date().toISOString(), labels: [{ name: "submission" }],
+    body: makeIssueBody({ ...value, url: "https://example.test/other", maker: "someone" }, { ip: "", site: "example.test" }) }];
+  const r = await onRequestPost({ request: request(await withPow(good)), env }, ghMock(recent, () => assert.fail("must not create")));
+  assert.equal(r.status, 409);
+  assert.equal((await r.json()).error, "duplicate-site");
+});
+
+test("flagged submissions are recorded but auto-rejected and closed", async () => {
+  const calls = [];
+  const flagged = { ...good, name: "Nano Banana 2", url: "https://nanobanana2.love/", maker: "Nano Banana 2 Team" };
+  const r = await onRequestPost({ request: request(await withPow(flagged)), env }, ghMock([], async (url, options) => {
+    calls.push([options.method, url.replace(/^.*\/issues/u, "/issues"), options.body && JSON.parse(options.body)]);
+    return Response.json({ number: 300 });
+  }));
+  assert.equal(r.status, 200);
+  assert.deepEqual(calls[0][2].labels, ["submission", "auto-flagged", "rejected"]);
+  assert.deepEqual(parseIssueMeta(calls[0][2].body).risk, ["team-name", "hot-word-domain"]);
+  assert.ok(calls.some(([m, u, b]) => m === "PATCH" && u === "/issues/300" && b.state === "closed"));
+});
+
+test("siteKey groups by registrable domain with platform exceptions", () => {
+  assert.equal(siteKey("https://www.a.example.com/x"), "example.com");
+  assert.equal(siteKey("https://x.y.example.com.cn/"), "example.com.cn");
+  assert.equal(siteKey("https://foo.deed.page/"), "foo.deed.page");
+  assert.equal(siteKey("https://p.foo.vercel.app/"), "foo.vercel.app");
+  assert.equal(siteKey("https://github.com/u/r/tree/main"), "github.com/u/r");
+  assert.notEqual(siteKey("https://github.com/u/r1"), siteKey("https://github.com/u/r2"));
+  assert.equal(siteKey("nope"), "");
+});
+
+test("risk rules flag template team names, hot-word domains and guide sites only", () => {
+  const v = (o) => ({ name: "Tool", url: "https://tool.com/", maker: "Alice", description: "一个工具", ...o });
+  assert.deepEqual(assessRisk(v({})), []);
+  assert.deepEqual(assessRisk(v({ maker: "Tool Team" })), ["team-name"]);
+  assert.deepEqual(assessRisk(v({ maker: "Teamwork 工作室" })), []);
+  assert.deepEqual(assessRisk(v({ url: "https://flux3maxai.com/" })), ["hot-word-domain"]);
+  assert.deepEqual(assessRisk(v({ url: "https://seedance2.love/" })), ["hot-word-domain"]);
+  assert.deepEqual(assessRisk(v({ url: "https://wantnote.com/" })), []);
+  assert.deepEqual(assessRisk(v({ url: "https://tomodachi.wiki/" })), ["wiki-guide"]);
+  assert.deepEqual(assessRisk(v({ description: "非官方漫威主题问答游戏" })), ["wiki-guide"]);
+  assert.deepEqual(assessRisk(v({ url: "https://foo.chatgpt.site/" })), [], "hosting platform name is not the brand");
+  assert.equal(makerKey(" Owen  Zhang "), makerKey("owen zhang"));
+});
+
+test("review refuses same-domain duplicates and flagged entries unless force-approved", () => {
+  const body = makeIssueBody(validateSubmission({ ...good, url: "https://example.test/new" }).value);
+  assert.equal(reviewSubmission(body, { custom: [{ url: "https://example.test/old" }] }).reason, "duplicate-site");
+  assert.equal(reviewSubmission(body, { custom: [{ url: "https://example.test/old" }], labels: ["force-approve"] }).ok, true);
+  const risky = makeIssueBody(validateSubmission({ ...good, maker: "Some Team" }).value);
+  const r = reviewSubmission(risky, {});
+  assert.equal(r.reason, "risk");
+  assert.deepEqual(r.risk, ["team-name"]);
+  assert.equal(reviewSubmission(risky, { labels: ["force-approve"] }).ok, true);
 });

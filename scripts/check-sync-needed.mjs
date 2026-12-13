@@ -28,10 +28,19 @@ export function pendingCustomProjects(projectsData, customData) {
       .map((p) => String(p?.url || "").trim().toLowerCase())
       .filter(Boolean)
   );
+  // 已下架（delisted: true，2026-12-13 收录风控回查引入）的条目：反过来，只要它还以 custom 身份留在
+  // projects.json 里，就算「待同步」，让下一轮 sync 把它移除；移除后不再触发。
+  const liveCustom = new Set(
+    (Array.isArray(projectsData?.projects) ? projectsData.projects : [])
+      .filter((p) => p?.source === "custom")
+      .map((p) => String(p?.url || "").trim().toLowerCase())
+      .filter(Boolean)
+  );
   return (Array.isArray(customData?.projects) ? customData.projects : [])
     .filter((p) => {
       const url = String(p?.url || "").trim().toLowerCase();
-      return url && !known.has(url);
+      if (!url) return false;
+      return p?.delisted ? liveCustom.has(url) : !known.has(url);
     })
     .map((p) => p.name || p.url);
 }
