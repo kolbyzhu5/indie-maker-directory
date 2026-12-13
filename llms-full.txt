@@ -1,10 +1,19 @@
-# AI 独立制造所 · 全部产品清单（4303）
+# AI 独立制造所 · 全部产品清单（4316）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-13（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3541）
+## 大众产品（3552）
+
+- **[账单体检官 2026 (BillWrapped)](https://dreamt-deer-waking-fish.github.io/billwrapped-2026/)** — 开发者 NovaDev Studio · 浏览器扩展 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/2026-billwrapped.html)
+  100% 浏览器本地零上传合并微信支付（UTF-8）与支付宝（原版 GBK 自动转码）年度账单，自动剔除余额宝/提现/退款互转，3 秒生成 9:16 朋友圈可晒消费人格长图
+
+- **[发票合合 (InvoiceMerge)](https://dreamt-deer-waking-fish.github.io/invoice-merge/)** — 开发者 NovaDev Studio · 图片工具 / 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/invoicemerge.html)
+  纯浏览器本地将 PDF/图片电子发票一键排成 A4 二合一/四合一裁剪虚线打印版，自动识别发票号、开票日期与价税合计并防重复报销，导出 Excel 报销台账
+
+- **[SciPlot Studio 顶刊科研绘图工坊](https://dreamt-deer-waking-fish.github.io/sciplot-studio/)** — 开发者 NovaDev Studio · 图片工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/sciplot-studio.html)
+  在线预览 Nature/Science/Cell/IEEE/NeurIPS 顶刊配色与规范，一键生成 600 DPI 矢量级 Matplotlib/Seaborn 源码，原生解决中英文宋体+Times New Roman 混排乱码
 
 - **[开场有礼 Stage Draw](https://xiaostarfire.com/creators/sc/products/stage-draw/)** — 开发者 SC · 文档办公 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/stage-draw.html)
   年会离线抽奖工具，从 Excel 或 WPS 粘贴名单，主持人和观众分屏显示，正式抽取前自动清空彩排结果，支持跨轮去重和 CSV 导出，电脑端中英双语，9.90 元一次购买
@@ -62,6 +71,30 @@
 
 - **[公司核名与商标风险自测工具](https://www.nanchaoyi.com/)** — 开发者 南朝译 · 未分类 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-701a33.html)
   按拟用字号、注册城市与行业查看用字检查项、商标类别参考、组织形式提示和官方查询入口
+
+- **[Dough Calculator](https://dough-calculator.com/)** — 开发者 Mirai · 免费工具 / 生活服务 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/dough-calculator.html)
+  免费网页面团计算器。输入面团份数、每份重量和含水率,换算面粉、水、盐与酵母用量;也支持用酸种配方计算。无需注册。
+
+- **[Folio Studio|小红书图文排版工具](https://mbd.pub/o/bread/YZaXlJdrag==)** — 开发者 面包7295 · 图片工具 / 效率工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/folio-studio.html)
+  粘贴教程文字和截图,自动分页成知识卡片;支持整套导出,¥9.90 一次购买,导出需联网。
+
+- **[出摊保本试算器](https://xiaotangongjupu.netlify.app/)** — 开发者 小摊工具铺 · 免费工具 / 效率工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-86d5ae.html)
+  市集摊位费涨了,还值得去吗?用客单价和每单成本倒算要卖多少单,收摊后再用剩货和收款查差额。网页免费免登录,电脑账本另售。
+
+- **[公司核名与商标风险自测工具|南朝译](https://www.nanchaoyi.com/name-check/)** — 开发者 南朝译 · 免费工具 / 效率工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-86d5ae83.html)
+  按拟用字号、注册城市与行业查看用字检查项、商标类别参考、组织形式提示和官方查询入口。
+
+- **[AI Photo Lab](https://promptayesha.net/image-comparison-tool)** — 开发者 Prompt Library · 图片工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/ai-photo-lab.html)
+  修完照片想检查背景或人脸是否被误改,可以在浏览器用滑杆对比原图和成片,切到差异视图定位变化,导出 PNG 给同事复核。
+
+- **[商品信息核对模板(Excel)](https://xiaostarfire.com/creators/chenchen-tools/products/excel/)** — 开发者 陈陈 · 效率工具 / 文档办公 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/excel-86d5ae.html)
+  把两份商品清单粘到桌面版 Excel,按编号比对标题、规格和价格,标出重复编号、缺项及原表行号。每表最多 100 条,无宏,¥2.90 买断。
+
+- **[ImgAI](https://imgai.ai/)** — 开发者 ImgAI Team · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/imgai.html)
+  让创作者用文字描述修改照片,再用同一张图制作短视频,省去在不同工具间反复上传素材的步骤。
+
+- **[Niche Rom-Coms](https://nicheromcoms.com/pick-a-movie-together)** — 开发者 Niche Rom-Coms · 免费工具 / 游戏娱乐 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/niche-rom-coms.html)
+  两个人各自勾选想看的小众爱情喜剧,再查看共同选择。支持同屏轮流选或分享链接,按片长筛选美国免费片源,免注册。
 
 - **[Bank Statement Formatter](https://bankstatementformatter.com/)** — 开发者 Titanicccc · AI 工具 / 图片工具 / 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-12 · [详情页](https://indiemaker.cn/p/bank-statement-formatter.html)
   纯浏览器本地将银行对账单 PDF 转为双表 Excel（.xlsx）与 QuickBooks/Xero CSV；文本型 PDF 零上传且免注册免费转前 3 页，内置逐行余额平账校验条与加密 PDF 本地解密，支持扫描件按页一次性 AI OCR（无月费订阅）
@@ -10629,7 +10662,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（532）
+## 程序员版（533）
+
+- **[Piⁿ](https://github.com/zhexusun10/Pi-n)** — 开发者 zhexusun10 · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/pi.html)
+  开源的 Pi 编程工作台，修 bug 时在对话旁看代码差异、跑测试，跨模块开发时可让多个 Pi 并行改接口和页面，再把改动交给下游任务验证
 
 - **[PerchPins](https://perchpins.mythic-emu-4290.chatgpt.site/)** — 开发者 沐雪清泽 · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/perchpins.html)
   给 Godot 4 用的 AnimatedSprite2D 挂点插件，在检查器里逐帧标出鸟喙、手心等挂点，调换帧序或翻转角色时灯笼、帽子等挂件跟着原图走；基础插件和「夜航」示例免费可商用，批量补点扩展另售
@@ -12227,7 +12263,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（230）
+## 独立游戏（231）
+
+- **[游岛](https://island.whenly.top/)** — 开发者 游岛项目组 · 游戏娱乐 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-79cb4b.html)
+  微信聚会小游戏，朋友在同一块屏幕上各按一指选出先手，也能把常去的餐馆做成午饭转盘；官网可看玩法和演示，游戏在微信内运行
 
 - **[Anime Pixel Legends guides](https://animepixelegends.wiki/)** — 开发者 sam ice · 未分类 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/anime-pixel-legends-guides.html)
   面向《Anime Pixel Legends》玩家的英文查询站，方便更快找到更多英雄和装备

@@ -4,30 +4,98 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-13T05:12:10.044Z",
-  "upstreamHash": "04cf6d1bb6cc46a089926ac1e352327d425a8f7c3c90137f3c3df345e57ee5ee",
+  "generatedAt": "2026-12-13T12:30:38.247Z",
+  "upstreamHash": "7a0686ab9ca0d8a9076d372559c690b019e5783b83127c646da446997e7bbbd1",
   "counts": {
-    "total": 4303,
-    "main": 3541,
-    "programmer": 532,
-    "game": 230,
-    "custom": 113
+    "total": 4316,
+    "main": 3552,
+    "programmer": 533,
+    "game": 231,
+    "custom": 121
   },
   "categoryCounts": {
-    "文档办公": 459,
-    "图片工具": 838,
-    "音视频": 785,
-    "效率工具": 598,
-    "浏览器扩展": 540,
-    "免费工具": 1147,
-    "AI 工具": 1511,
-    "生活服务": 151,
-    "游戏娱乐": 248,
+    "浏览器扩展": 542,
+    "图片工具": 843,
+    "文档办公": 461,
+    "音视频": 786,
+    "效率工具": 602,
+    "免费工具": 1152,
+    "AI 工具": 1512,
+    "生活服务": 152,
+    "游戏娱乐": 250,
     "社交社区": 153,
-    "开发工具": 884,
+    "开发工具": 885,
     "教育学习": 245
   },
   "projects": [
+    {
+      "id": "main-20261213-dreamt-deer-waking-fish-账单体检官-2026-billwrapped",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "NovaDev Studio",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Dreamt-Deer-Waking-Fish"
+        }
+      ],
+      "name": "账单体检官 2026 (BillWrapped)",
+      "url": "https://dreamt-deer-waking-fish.github.io/billwrapped-2026/",
+      "status": "online",
+      "description": "100% 浏览器本地零上传合并微信支付（UTF-8）与支付宝（原版 GBK 自动转码）年度账单，自动剔除余额宝/提现/退款互转，3 秒生成 9:16 朋友圈可晒消费人格长图",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-dreamt-deer-waking-fish-发票合合-invoicemerge",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "NovaDev Studio",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Dreamt-Deer-Waking-Fish"
+        }
+      ],
+      "name": "发票合合 (InvoiceMerge)",
+      "url": "https://dreamt-deer-waking-fish.github.io/invoice-merge/",
+      "status": "online",
+      "description": "纯浏览器本地将 PDF/图片电子发票一键排成 A4 二合一/四合一裁剪虚线打印版，自动识别发票号、开票日期与价税合计并防重复报销，导出 Excel 报销台账",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-dreamt-deer-waking-fish-sciplot-studio-顶刊科研绘图工坊",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "NovaDev Studio",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Dreamt-Deer-Waking-Fish"
+        }
+      ],
+      "name": "SciPlot Studio 顶刊科研绘图工坊",
+      "url": "https://dreamt-deer-waking-fish.github.io/sciplot-studio/",
+      "status": "online",
+      "description": "在线预览 Nature/Science/Cell/IEEE/NeurIPS 顶刊配色与规范，一键生成 600 DPI 矢量级 Matplotlib/Seaborn 源码，原生解决中英文宋体+Times New Roman 混排乱码",
+      "extraLinks": [],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261213-3922348401-开场有礼-stage-draw",
       "edition": "main",
@@ -452,6 +520,34 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261213-zhexusun10-pi",
+      "edition": "programmer",
+      "addedAt": "2026-12-13",
+      "maker": "zhexusun10",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zhexusun10"
+        }
+      ],
+      "name": "Piⁿ",
+      "url": "https://github.com/zhexusun10/Pi-n",
+      "status": "online",
+      "description": "开源的 Pi 编程工作台，修 bug 时在对话旁看代码差异、跑测试，跨模块开发时可让多个 Pi 并行改接口和页面，再把改动交给下游任务验证",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhexusun10/Pi-n/blob/main/README.zh-CN.md"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261213-muxueqingze-perchpins",
       "edition": "programmer",
       "addedAt": "2026-12-13",
@@ -527,6 +623,23 @@
       "source": "upstream"
     },
     {
+      "id": "game-20261213-游岛项目组-游岛",
+      "edition": "game",
+      "addedAt": "2026-12-13",
+      "maker": "游岛项目组",
+      "city": "",
+      "makerLinks": [],
+      "name": "游岛",
+      "url": "https://island.whenly.top/",
+      "status": "online",
+      "description": "微信聚会小游戏，朋友在同一块屏幕上各按一指选出先手，也能把常去的餐馆做成午饭转盘；官网可看玩法和演示，游戏在微信内运行",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "game-20261213-sam-ice-star-anime-pixel-legends-guides",
       "edition": "game",
       "addedAt": "2026-12-13",
@@ -564,6 +677,150 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261213-113",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "Mirai",
+      "city": "",
+      "makerLinks": [],
+      "name": "Dough Calculator",
+      "url": "https://dough-calculator.com/",
+      "status": "online",
+      "description": "免费网页面团计算器。输入面团份数、每份重量和含水率,换算面粉、水、盐与酵母用量;也支持用酸种配方计算。无需注册。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261213-114",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "面包7295",
+      "city": "",
+      "makerLinks": [],
+      "name": "Folio Studio|小红书图文排版工具",
+      "url": "https://mbd.pub/o/bread/YZaXlJdrag==",
+      "status": "online",
+      "description": "粘贴教程文字和截图,自动分页成知识卡片;支持整套导出,¥9.90 一次购买,导出需联网。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261213-115",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "小摊工具铺",
+      "city": "",
+      "makerLinks": [],
+      "name": "出摊保本试算器",
+      "url": "https://xiaotangongjupu.netlify.app/",
+      "status": "online",
+      "description": "市集摊位费涨了,还值得去吗?用客单价和每单成本倒算要卖多少单,收摊后再用剩货和收款查差额。网页免费免登录,电脑账本另售。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261213-116",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "南朝译",
+      "city": "",
+      "makerLinks": [],
+      "name": "公司核名与商标风险自测工具|南朝译",
+      "url": "https://www.nanchaoyi.com/name-check/",
+      "status": "online",
+      "description": "按拟用字号、注册城市与行业查看用字检查项、商标类别参考、组织形式提示和官方查询入口。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261213-117",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "Prompt Library",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI Photo Lab",
+      "url": "https://promptayesha.net/image-comparison-tool",
+      "status": "online",
+      "description": "修完照片想检查背景或人脸是否被误改,可以在浏览器用滑杆对比原图和成片,切到差异视图定位变化,导出 PNG 给同事复核。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261213-118",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "陈陈",
+      "city": "",
+      "makerLinks": [],
+      "name": "商品信息核对模板(Excel)",
+      "url": "https://xiaostarfire.com/creators/chenchen-tools/products/excel/",
+      "status": "online",
+      "description": "把两份商品清单粘到桌面版 Excel,按编号比对标题、规格和价格,标出重复编号、缺项及原表行号。每表最多 100 条,无宏,¥2.90 买断。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261213-119",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "ImgAI Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "ImgAI",
+      "url": "https://imgai.ai/",
+      "status": "online",
+      "description": "让创作者用文字描述修改照片,再用同一张图制作短视频,省去在不同工具间反复上传素材的步骤。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261213-120",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "Niche Rom-Coms",
+      "city": "",
+      "makerLinks": [],
+      "name": "Niche Rom-Coms",
+      "url": "https://nicheromcoms.com/pick-a-movie-together",
+      "status": "online",
+      "description": "两个人各自勾选想看的小众爱情喜剧,再查看共同选择。支持同屏轮流选或分享链接,按片长筛选美国免费片源,免注册。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "游戏娱乐"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261212-titanicccc-bank-statement-formatter",
