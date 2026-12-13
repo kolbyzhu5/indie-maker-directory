@@ -1,13 +1,22 @@
-# AI 独立制造所 · 全部产品清单（4291）
+# AI 独立制造所 · 全部产品清单（4298）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-13（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3527）
+## 大众产品（3533）
 
-- **[SeedTopic](https://seedtopic.com/home)** — 开发者 PocketAIGC（北京） · 未分类 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/seedtopic.html)
+- **[SeedTopic](https://seedtopic.com/)** — 开发者 PocketAIGC（北京） · 未分类 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/seedtopic.html)
   出海品牌自助 Reddit 营销与版规预检平台，发帖前自动检查 Subreddit 版规和报价，提供登出态公网可见性核验与 48 小时删帖自动退分，按次积分无订阅
+
+- **[VideoToLive](https://videotolive.app/zh/)** — 开发者 liweitan · 图片工具 / 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/videotolive.html)
+  把视频/静态照片/GIF 转成 iPhone 实况照片（Live Photo）和安卓动态照片，也支持实况转 MP4 与 GIF 透明去背的纯浏览器在线工具，单文件永久免费不限次、本地处理零上传；另开源实况元数据检测工具 live-photo-inspector（MIT 零依赖）
+
+- **[Image Editor AI](https://imageeditor-ai.com/)** — 开发者 Image Editor AI 团队 · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/image-editor-ai.html)
+  在线 AI 修图网站，上传 JPEG、PNG 或 WebP 图片后用一句话描述要改的地方，就能去掉多余物体、换背景、调色调光或换一种画面风格，可选模型、画幅比例、分辨率和出图数量，下载前可与原图对比
+
+- **[图片压缩/格式转换小工具](https://ka-ggg.github.io/image-compress/)** — 开发者 happy · 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-0d741c.html)
+  批量压缩图片、JPG/PNG/WebP 互转，可调质量、限最大边长或压到指定 KB 以内，逐张对比体积、可打包 ZIP 下载；纯浏览器本地处理、图片不上传，免注册打开即用
 
 - **[士恒钣金 SheetMetal OS](https://sheetos.cn/)** — 开发者 MuadibUsul（广州） · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/sheetmetal-os.html)
   管道保温与白铁钣金展开下料软件，输入工地实测周长与外弧即可在本机离线生成弯头、三通、大小头、天方地圆等 20 种构件展开图与每站素线表，无需注册即可免费计算并导出无水印 1:1 分层 DXF 切割图（Android / Windows）
@@ -15,8 +24,20 @@
 - **[SheetMetal OS (North America)](https://sushiheng.com/)** — 开发者 MuadibUsul（广州） · 未分类 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/sheetmetal-os-north-america.html)
   面向北美 HVAC 风管与工业管道保温车间的英制钣金展开与自动套料软件，支持 1/16" 分数英寸、ASTM NPS 管径表、1:1 R12 DXF 及 G20 激光/等离子数控切割程序输出
 
+- **[Print Crop Proof](https://milddrunker.github.io/print-crop-proof/)** — 开发者 milddrunker · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/print-crop-proof.html)
+  框住画里的签名或主体，一次导出五种相框比例；也能在一张 6 寸相纸上排好 24 个尺寸的心形吊坠照片；免费试用，图片只在本机处理；欢迎用示例图试裁，看看想留的部分能否完整保留
+
 - **[Tilefold](https://github.com/jedzqer/Tilefold)** — 开发者 jedzqer · 开发工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/tilefold.html)
-  像用手机文件夹一样整理 Windows 11 桌面，拖动图标分组，单击启动应用，文件留在原处。
+  像用手机文件夹一样整理 Windows 11 桌面，拖动图标分组，单击启动应用，文件留在原处
+
+- **[EmoteFit](https://emotefit.com/)** — 开发者 LessSimpleSlow · 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/emotefit.html)
+  Twitch 和 Discord 表情尺寸工具，在浏览器里裁掉透明留白，预览 28 像素下的表情，一次打包下载三种尺寸，支持动态 GIF，无需注册（免费）
+
+- **[FilamentQuote](https://filamentquote.com/)** — 开发者 LessSimpleSlow · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/filamentquote.html)
+  3D 打印成本与报价计算器，在浏览器本地读取 G-code，分开估算满盘和尾盘的耗材与工时，可生成客户报价单，免费免注册
+
+- **[uimg](https://uimg.app)** — 开发者 rain（深圳） · AI 工具 / 图片工具 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/uimg.html)
+  AI 图片工具站，包含图片到图片生成、AI 滤镜等图片生成功能，支持每日免费额度
 
 - **[账单体检官 2026 (BillWrapped)](https://dreamt-deer-waking-fish.github.io/billwrapped-2026/)** — 开发者 NovaDev Studio · 浏览器扩展 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/2026-billwrapped.html)
   100% 浏览器本地零上传合并微信支付（UTF-8）与支付宝（原版 GBK 自动转码）年度账单，自动剔除余额宝/提现/退款互转，3 秒生成 9:16 朋友圈可晒消费人格长图
@@ -83,9 +104,6 @@
 
 - **[公司核名与商标风险自测工具](https://www.nanchaoyi.com/)** — 开发者 南朝译 · 未分类 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-701a33.html)
   按拟用字号、注册城市与行业查看用字检查项、商标类别参考、组织形式提示和官方查询入口
-
-- **[图片压缩/格式转换小工具](https://ka-ggg.github.io/image-compress/)** — 开发者 happy · 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-0d741c.html)
-  批量压缩图片、JPG/PNG/WebP 互转，可调质量、限最大边长或压到指定 KB 以内，逐张对比体积、可打包 ZIP 下载；纯浏览器本地处理、图片不上传，免注册打开即用
 
 - **[Dough Calculator](https://dough-calculator.com/)** — 开发者 Mirai · 免费工具 / 生活服务 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/dough-calculator.html)
   免费网页面团计算器。输入面团份数、每份重量和含水率,换算面粉、水、盐与酵母用量;也支持用酸种配方计算。无需注册。
@@ -4671,6 +4689,18 @@
 - **[Needoh Fun](https://needoh.fun/)** — 开发者 Shawn（北京） · 游戏娱乐 · 已上线 · 收录 2026-05-25 · [详情页](https://indiemaker.cn/p/needoh-fun.html)
   Needoh 评测指南，以及 Needoh 和其他高端指尖玩具的最新产品资讯，缓解压力，享受乐趣
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Shawn（北京） · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-05-25 · [详情页](https://indiemaker.cn/p/ai-0b74cf.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Shawn（北京） · 开发工具 / 免费工具 · 已上线 · 收录 2026-05-25 · [详情页](https://indiemaker.cn/p/project-7c71ec.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Shawn（北京） · 开发工具 · 已上线 · 收录 2026-05-25 · [详情页](https://indiemaker.cn/p/project-4bedbe.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Shawn（北京） · 浏览器扩展 · 已上线 · 收录 2026-05-25 · [详情页](https://indiemaker.cn/p/project-4bf23e.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[novel-helper](https://github.com/XFSeven7/novel-helper)** — 开发者 XFSeven7 · AI 工具 / 文档办公 · 已上线 · 收录 2026-05-24 · [详情页](https://indiemaker.cn/p/novel-helper.html)
   网文小说助手，适合长篇连载作者，想自己掌控稿件与设定文件的写作者，希望用 AI 辅助校对与分析、但不想把书稿交给云平台的人。
 
@@ -4724,18 +4754,6 @@
 
 - **[Billcraft](https://github.com/godfengliang/billcraft)** — 开发者 godfengliang · 未分类 · 已上线 · 收录 2026-05-18 · [详情页](https://indiemaker.cn/p/billcraft.html)
   单 HTML 文件的发票生成工具，零依赖，支持离线使用
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 godfengliang · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-05-18 · [详情页](https://indiemaker.cn/p/ai-59d6dc.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 godfengliang · 开发工具 / 免费工具 · 已上线 · 收录 2026-05-18 · [详情页](https://indiemaker.cn/p/project-96ac31.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 godfengliang · 开发工具 · 已上线 · 收录 2026-05-18 · [详情页](https://indiemaker.cn/p/project-9269dd.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 godfengliang · 浏览器扩展 · 已上线 · 收录 2026-05-18 · [详情页](https://indiemaker.cn/p/project-926e5d.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[Nano Banana Pro](https://nanobananagen.org)** — 开发者 lucy（上海） · 图片工具 · 已上线 · 收录 2026-05-17 · [详情页](https://indiemaker.cn/p/nano-banana-pro-9c8252.html)
   编辑并精修图像，由先进模型驱动，兼顾稳定的人物一致性和更强的编辑控制力
@@ -12188,7 +12206,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（231）
+## 独立游戏（232）
+
+- **[Flash 保存计划](https://flash.homes/)** — 开发者 rwv · 浏览器扩展 / 游戏娱乐 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/flash.html)
+  中文 Flash 档案馆，保存了 24 万多份 SWF 文件，可以搜名字、看截图找回老游戏和动画，浏览器里就能玩，无需安装插件
 
 - **[游岛](https://island.whenly.top/)** — 开发者 游岛项目组 · 游戏娱乐 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-79cb4b.html)
   微信聚会小游戏，朋友在同一块屏幕上各按一指选出先手，也能把常去的餐馆做成午饭转盘；官网可看玩法和演示，游戏在微信内运行
