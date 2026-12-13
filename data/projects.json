@@ -4,30 +4,125 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-13T12:38:33.856Z",
-  "upstreamHash": "7a0686ab9ca0d8a9076d372559c690b019e5783b83127c646da446997e7bbbd1",
+  "generatedAt": "2026-12-13T13:01:21.474Z",
+  "upstreamHash": "d5791fb1e5e49c9c3373001528d49524812a409d01da1c8c452341b5b4ee442d",
   "counts": {
-    "total": 4286,
-    "main": 3522,
+    "total": 4291,
+    "main": 3527,
     "programmer": 533,
     "game": 231,
     "custom": 90
   },
   "categoryCounts": {
-    "浏览器扩展": 542,
-    "图片工具": 835,
+    "开发工具": 888,
+    "免费工具": 1152,
+    "浏览器扩展": 543,
+    "图片工具": 836,
     "文档办公": 462,
     "音视频": 788,
     "效率工具": 583,
-    "免费工具": 1150,
     "AI 工具": 1477,
     "生活服务": 152,
     "游戏娱乐": 249,
     "社交社区": 155,
-    "开发工具": 886,
     "教育学习": 245
   },
   "projects": [
+    {
+      "id": "main-20261213-pocketaigc-seedtopic",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "PocketAIGC",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Pocketaigc"
+        }
+      ],
+      "name": "SeedTopic",
+      "url": "https://seedtopic.com/home",
+      "status": "online",
+      "description": "出海品牌自助 Reddit 营销与版规预检平台，发帖前自动检查 Subreddit 版规和报价，提供登出态公网可见性核验与 48 小时删帖自动退分，按次积分无订阅",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://seedtopic.com/about"
+        }
+      ],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-muadibusul-士恒钣金-sheetmetal-os",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "MuadibUsul",
+      "city": "广州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MuadibUsul"
+        }
+      ],
+      "name": "士恒钣金 SheetMetal OS",
+      "url": "https://sheetos.cn/",
+      "status": "online",
+      "description": "管道保温与白铁钣金展开下料软件，输入工地实测周长与外弧即可在本机离线生成弯头、三通、大小头、天方地圆等 20 种构件展开图与每站素线表，无需注册即可免费计算并导出无水印 1:1 分层 DXF 切割图（Android / Windows）",
+      "extraLinks": [
+        {
+          "label": "20种构件工具库",
+          "url": "https://sheetos.cn/tools/"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-muadibusul-sheetmetal-os-north-america",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "MuadibUsul",
+      "city": "广州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MuadibUsul"
+        }
+      ],
+      "name": "SheetMetal OS (North America)",
+      "url": "https://sushiheng.com/",
+      "status": "online",
+      "description": "面向北美 HVAC 风管与工业管道保温车间的英制钣金展开与自动套料软件，支持 1/16\" 分数英寸、ASTM NPS 管径表、1:1 R12 DXF 及 G20 激光/等离子数控切割程序输出",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-jedzqer-tilefold",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "jedzqer",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jedzqer"
+        }
+      ],
+      "name": "Tilefold",
+      "url": "https://github.com/jedzqer/Tilefold",
+      "status": "online",
+      "description": "像用手机文件夹一样整理 Windows 11 桌面，拖动图标分组，单击启动应用，文件留在原处。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261213-dreamt-deer-waking-fish-账单体检官-2026-billwrapped",
       "edition": "main",
@@ -517,6 +612,35 @@
       "description": "按拟用字号、注册城市与行业查看用字检查项、商标类别参考、组织形式提示和官方查询入口",
       "extraLinks": [],
       "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-ka-ggg-图片压缩-格式转换小工具",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "happy",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ka-ggg"
+        }
+      ],
+      "name": "图片压缩/格式转换小工具",
+      "url": "https://ka-ggg.github.io/image-compress/",
+      "status": "online",
+      "description": "批量压缩图片、JPG/PNG/WebP 互转，可调质量、限最大边长或压到指定 KB 以内，逐张对比体积、可打包 ZIP 下载；纯浏览器本地处理、图片不上传，免注册打开即用",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/ka-ggg/image-compress"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
       "source": "upstream"
     },
     {
