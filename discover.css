@@ -19,12 +19,12 @@
   --pale: #e9f2eb;
   --wrap: 1200px;
   --display: "Avenir Next", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --body: var(--imd-font-sans);
 
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 15px/1.5 var(--body);
+  font: 16px/1.6 var(--body);
   font-family: var(--body);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -759,7 +759,17 @@ html[lang="en"] .discover-home h1 .h1-main {
   .discover-home .searchbox { max-width: none; }
 }
 
+/* [2026-12-13 移动端] 筛选下拉 13px / 37px，聚焦会触发 iOS 放大且偏难点；窄屏统一 16px / 44px。 */
+/* [2026-12-13 移动端] 结果栏的两个原生 select（分类 / 排序）原为 13px、37px 高：
+   iOS 聚焦会放大整页，点击热区也偏小。桌面保持紧凑，窄屏抬到 16px / 44px。 */
+.discover-home .result-tools-right select { font-size: 16px; min-height: 44px; padding: 8px 10px; border-radius: 10px; }
+@media (min-width: 761px) {
+  .discover-home .result-tools-right select { font-size: 13px; min-height: 37px; padding: 4px 8px; border-radius: 8px; }
+}
 @media (max-width: 760px) {
+  .discover-home .filter-panel select { min-height: 44px; }
+  .discover-home .include input[type="checkbox"] { width: 20px; height: 20px; }
+
   .discover-home .shell { width: calc(100% - 36px); }
   .discover-home .mast {
     display: flex; justify-content: space-between; height: 62px; gap: 8px;
@@ -905,4 +915,16 @@ html[lang="en"] .discover-home h1 .h1-main {
 @media (max-width: 480px) {
   .discover-home .section-heading h2::before,
   .discover-home .directory h2::before { width: 2px; margin-right: 8px; }
+}
+
+/* [2026-12-13 移动端] 320px 下 nav-strip 的「＋收录」贴到屏幕右缘，文字被裁。
+   给条带留出安全内边距，并让导航可横向收缩而不是被裁。 */
+@media (max-width: 380px) {
+  /* 导航条内容 303px vs 容器 288px：虽可横滑，但「＋收录」在首屏被切一半，容易被当成坏了。
+     这里把间距与内边距各收一档（省 17px+），让 5 项 + 收录在 320px 完整放下，
+     仍保留 overflow-x 作为更窄机型的兜底。 */
+  .discover-home .nav-strip { gap: 13px; padding: 0 10px; }
+  .discover-home .nav-strip a { font-size: 13px; }
+  .discover-home .nav-strip .nav-cta { padding: 0 8px; }
+  .discover-home .nav-strip .nav-cta svg { width: 10px; height: 10px; }
 }

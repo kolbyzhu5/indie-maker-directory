@@ -30,6 +30,8 @@
   --imd-text-base: 13.5px;
   --imd-text-sm: 12px;
   --imd-font-display: "Avenir Next", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* 全站唯一文字栈：首页、列表、详情、专题、表单全部继承它 */
+  --imd-font-sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   --imd-font-num: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
 
   /* 文字层级：text-3 为通过 WCAG AA(4.5:1) 的最浅可用文字色 */

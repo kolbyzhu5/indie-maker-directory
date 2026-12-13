@@ -120,3 +120,10 @@
   .sf-submit { flex: 1 1 100%; }
   .sf-actions-note { width: 100%; }
 }
+
+/* [2026-12-13 移动端] iOS 在 input 字号 <16px 时聚焦会强制放大整页。
+   sf-input 原为 14px，只在窄屏抬到 16px，桌面排版不变。 */
+@media (max-width: 767px) {
+  .sf-input, .sf-textarea { font-size: 16px; }
+  .sf-input { height: 46px; }
+}

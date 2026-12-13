@@ -18,9 +18,13 @@
   --display: "Avenir Next", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   --mint: #dbf0ab;
   --action: #145747;     /* 与 discover.css 同值；此前只在首页定义，二级页引用全部落空 */
-  --action: #145747;     /* 与 discover.css 同值；此前只在首页定义，二级页引用全部落空 */
   --pale: #e9f2eb;
   --soft-shadow: 0 1px 2px rgba(16, 56, 50, .04), 0 8px 24px -12px rgba(16, 56, 50, .16);
+  /* [2026-12-13 全站统一] 内页与首页共用同一套文字栈、容器宽度与圆角档位。
+     此前首页是 system-ui/15px，内页是 Avenir Next/16px，观感差半档；
+     容器存在 880/1160/1200/1360 五档，这里全部收敛到 --imd-* 三档。 */
+  --serif: var(--imd-font-sans);
+  --display: var(--imd-font-sans);
 }
 
 /* ── 基础：去掉暖纸纹理与噪点，换成冷绿纸底 ───────────────── */
@@ -38,6 +42,7 @@ h1 em { font-family: var(--display); font-weight: 700; color: var(--red); font-s
 .site-header {
   max-width: 1200px; margin: 0 auto; height: 72px; padding: 0 24px;
   display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: nowrap;
   border-bottom: 1px solid var(--line); background: transparent;
   position: relative; z-index: 2;
 }
@@ -1094,7 +1099,7 @@ body.weekly-digest {
   --wk-num: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 body.weekly-digest [hidden] { display: none !important; }
-body.weekly-digest .detail-main { max-width: 1160px; padding: 30px 24px 88px; }
+body.weekly-digest .detail-main { max-width: var(--imd-hub); padding: 30px 24px 88px; }
 body.weekly-digest .breadcrumb { padding: 12px 0 10px; font-size: 12.5px; letter-spacing: .015em; }
 body.weekly-digest .category-head { margin-top: 14px; padding: 20px 0 18px; }
 body.weekly-digest .wk-kicker {
@@ -1272,7 +1277,8 @@ body.topic-v2 {
   --tp-on-dark: #eef5ef; --tp-on-dark-2: #b5c9bf;
   --tp-r: 14px; --tp-pill: 999px; --tp-shell: var(--imd-shell);
   --tp-lift: 0 14px 32px -18px rgba(16, 56, 50, .38);
-  --tp-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  /* [2026-12-13] 专题页原先自建了一套字体栈，与全站差一档；统一指向共享 token */
+  --tp-sans: var(--imd-font-sans);
   font-family: var(--tp-sans);
 }
 body.topic-v2 [hidden] { display: none !important; }
@@ -1460,7 +1466,29 @@ html:has(body.topic-v2) { scroll-padding-top: 120px; }
   .tp-tb-search { width: 200px; }
 }
 @media (max-width: 767px) {
+  .site-header { gap: 6px; }
+  /* [2026-12-13 移动端] 320px 下品牌 + 6 个导航项 + 收录按钮放不下，「+收录」被切出屏幕。
+     处理：压缩品牌字距与导航间距，允许导航区横向收缩（不换行不裁切）。 */
+  .site-header .brand { min-width: 0; }
+  .site-header .brand strong { font-size: 15px; letter-spacing: .06em; }
+  .site-header .top-nav { gap: 10px; font-size: 12.5px; min-width: 0; flex-wrap: nowrap; }
+  .site-header .nav-cta, .site-header .nav-cta-strip { flex: none; padding: 0 10px; font-size: 12.5px; gap: 3px; min-height: 36px; }
+  /* 导航项不换行但允许收缩，末项（收录）必须留出右边距，否则贴边被裁。 */
+  .site-header .top-nav { overflow: hidden; }
+  .site-header .top-nav a { flex: none; white-space: nowrap; }
+  .site-header .nav-strip { padding-right: 2px; }
+  html[lang="en"] .site-header .brand small { display: none; }
+  /* 英文导航项比中文长，390px 下会挤掉末项；窄屏收起主导航，保留品牌、语言切换与收录入口。 */
+  html[lang="en"] .site-header .top-nav { display: none; }
+  html[lang="en"] .site-header .nav-cta-strip { margin-left: auto; }
+  .site-header .top-nav, .site-header .nav-cta-strip { flex: none; }
   .topic-v2 .tp-shell { padding-left: 16px; padding-right: 16px; }
+  /* [2026-12-13 移动端] 页脚链接近距离，但触控目标至少 44px 高。 */
+  .detail-footer .footer-links a, .site-footer .footer-links a { display: inline-block; min-height: 44px; line-height: 44px; }
+  /* 长英文单词 / URL 不撑破窄屏 */
+  .tp-card-name, .tp-card-desc, .tp-card-foot, .best-name, .best-desc, .rk-related-title, .tp-faq summary { overflow-wrap: anywhere; }
+  /* [2026-12-13] 专题页继承 .rank-v2 的 3 列网格；移动端必须落回单列，否则卡片溢出屏幕。 */
+  .rank-v2 .tp-grid, body.topic-v2 .tp-grid { grid-template-columns: minmax(0,1fr); }
   .topic-v2 .tp-hero-in { padding-top: 20px; padding-bottom: 32px; }
   .tp-lede { font-size: 14.5px; }
   .tp-search { height: 52px; }
@@ -1496,27 +1524,27 @@ html:has(body.topic-v2) { scroll-padding-top: 120px; }
 .rank-v2 .tp-main { max-width: none; margin: 0; padding: 0; }
 .rank-v2 .rk-hero { background: var(--imd-fir); }
 .rank-v2 .rk-hero::after { content: none; }
-.rank-v2 .rk-hero-in { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(300px,.8fr); gap: 64px; padding-top: 30px; padding-bottom: 40px; align-items: center; }
-.rank-v2 .rk-edition { margin: 20px 0 10px; font-size: 12px; color: var(--tp-on-dark-2); }
-.rank-v2 .tp-hero .rk-seo-title { font-size: 15px; font-weight: 500; line-height: 1.6; margin: 0 0 12px; color: var(--tp-on-dark-2); }
-.rank-v2 .rk-headline { max-width: 630px; margin: 0 0 18px; font-size: clamp(30px,3.7vw,46px); line-height: 1.24; font-weight: 750; color: var(--tp-on-dark); letter-spacing: -.025em; text-wrap: balance; }
-.rank-v2 .tp-search { margin-top: 24px; }
-.rank-v2 .rk-hero-meta { margin: 24px 0 0; font-size: 13px; color: var(--tp-on-dark-2); display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; }
-.rank-v2 .rk-hero-meta b { color: var(--tp-mint); font-size: 24px; line-height: 1; margin-right: 4px; font-variant-numeric: tabular-nums; }
-.rank-v2 .rk-scenes { background: var(--rk-surface, #fff); color: var(--tp-t1); border-radius: 14px; padding: 22px 24px; }
-.rank-v2 .rk-scenes-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; }
-.rank-v2 .rk-scenes-head > svg { width: 36px; height: 36px; padding: 6px; fill: none; stroke: var(--tp-action); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; background: var(--tp-pale); border-radius: 10px; }
-.rank-v2 .rk-scenes h2 { font-family: var(--tp-sans); font-size: 18px; margin: 0; color: var(--tp-t1); }
-.rank-v2 .rk-scenes p { margin: 3px 0 0; font-size: 12px; color: var(--tp-t3); }
-.rank-v2 .rk-scenes > a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; border-top: 1px solid var(--tp-line); color: var(--tp-t2); text-decoration: none; font-size: 13.5px; }
-.rank-v2 .rk-scenes > a span { flex: 1; }
-.rank-v2 .rk-scenes > a b { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tp-t3); }
-.rank-v2 .rk-scenes > a > svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; transform: rotate(-90deg); }
-.rank-v2 .rk-scenes > a:hover { color: var(--tp-action); }
+.rank-v2 .rk-hero-in, body.topic-v2 .rk-hero-in { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(300px,.8fr); gap: 64px; padding-top: 30px; padding-bottom: 40px; align-items: center; }
+.rank-v2 .rk-edition , body.topic-v2 .rk-edition { margin: 20px 0 10px; font-size: 12px; color: var(--tp-on-dark-2); }
+.rank-v2 .tp-hero .rk-seo-title , body.topic-v2 .tp-hero .rk-seo-title { font-size: 15px; font-weight: 500; line-height: 1.6; margin: 0 0 12px; color: var(--tp-on-dark-2); }
+.rank-v2 .rk-headline, body.topic-v2 .rk-headline { max-width: 630px; margin: 0 0 18px; font-size: clamp(30px,3.7vw,46px); line-height: 1.24; font-weight: 750; color: var(--tp-on-dark); letter-spacing: -.025em; text-wrap: balance; }
+.rank-v2 .tp-search, body.topic-v2 .rk-hero .tp-search { margin-top: 24px; }
+.rank-v2 .rk-hero-meta , body.topic-v2 .rk-hero-meta { margin: 24px 0 0; font-size: 13px; color: var(--tp-on-dark-2); display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; }
+.rank-v2 .rk-hero-meta b , body.topic-v2 .rk-hero-meta b { color: var(--tp-mint); font-size: 24px; line-height: 1; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.rank-v2 .rk-scenes, body.topic-v2 .rk-scenes { background: var(--rk-surface, #fff); color: var(--tp-t1); border-radius: 14px; padding: 22px 24px; }
+.rank-v2 .rk-scenes-head, body.topic-v2 .rk-scenes-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; }
+.rank-v2 .rk-scenes-head > svg , body.topic-v2 .rk-scenes-head > svg { width: 36px; height: 36px; padding: 6px; fill: none; stroke: var(--tp-action); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; background: var(--tp-pale); border-radius: 10px; }
+.rank-v2 .rk-scenes h2 , body.topic-v2 .rk-scenes h2 { font-family: var(--tp-sans); font-size: 18px; margin: 0; color: var(--tp-t1); }
+.rank-v2 .rk-scenes p , body.topic-v2 .rk-scenes p { margin: 3px 0 0; font-size: 12px; color: var(--tp-t3); }
+.rank-v2 .rk-scenes > a, body.topic-v2 .rk-scenes > a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; border-top: 1px solid var(--tp-line); color: var(--tp-t2); text-decoration: none; font-size: 13.5px; }
+.rank-v2 .rk-scenes > a span, body.topic-v2 .rk-scenes > a span { flex: 1; }
+.rank-v2 .rk-scenes > a b , body.topic-v2 .rk-scenes > a b { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tp-t3); }
+.rank-v2 .rk-scenes > a > svg , body.topic-v2 .rk-scenes > a > svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; transform: rotate(-90deg); }
+.rank-v2 .rk-scenes > a:hover , body.topic-v2 .rk-scenes > a:hover { color: var(--tp-action); }
 .rank-v2 .rk-intro { padding-top: 28px; }
-.rank-v2 .rk-intro h2 { margin: 0 0 8px; color: var(--tp-t1); font-family: var(--tp-sans); font-size: 17px; }
-.rank-v2 .rk-intro p { margin: 0; max-width: 900px; font-size: 13.5px; line-height: 1.9; color: var(--tp-t2); }
-.rank-v2 .rk-intro .rk-tag-note { margin-top: 6px; color: var(--tp-t3); font-size: 12px; }
+.rank-v2 .rk-intro h2 , body.topic-v2 .rk-intro h2 { margin: 0 0 8px; color: var(--tp-t1); font-family: var(--tp-sans); font-size: 17px; }
+.rank-v2 .rk-intro p , body.topic-v2 .rk-intro p { margin: 0; max-width: 900px; font-size: 13.5px; line-height: 1.9; color: var(--tp-t2); }
+.rank-v2 .rk-intro .rk-tag-note , body.topic-v2 .rk-intro .rk-tag-note { margin-top: 6px; color: var(--tp-t3); font-size: 12px; }
 .rank-v2 .tp-toolbar { margin-top: 24px; }
 .rank-v2 .tp-toolbar-in { scroll-margin-top: 0; }
 .rank-v2 #rk-browse { scroll-margin-top: 0; }
@@ -1532,7 +1560,7 @@ html:has(body.topic-v2) { scroll-padding-top: 120px; }
 .rank-v2 button { cursor: pointer; }
 .rank-v2 button:disabled { cursor: not-allowed; }
 .rank-v2 .rk-mobile-search { display: none; }
-.rank-v2 .rk-more-section { padding-bottom: 32px; }
+.rank-v2 .rk-more-section , body.topic-v2 .rk-more-section { padding-bottom: 32px; }
 .rk-related { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .rk-related-card, .more-rankings .rk-related-card { display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 10px; border: 1px solid var(--imd-line); border-radius: 14px; background: var(--rk-surface, #fff); color: var(--imd-text-1); text-decoration: none; transition: border-color .16s; }
 .rk-related-card:hover, .more-rankings .rk-related-card:hover { border-color: var(--imd-action); text-decoration: none; }
@@ -1543,25 +1571,34 @@ html:has(body.topic-v2) { scroll-padding-top: 120px; }
 .rk-topic-links { display: flex; gap: 12px 20px; flex-wrap: wrap; margin-top: 20px; }
 .rk-topic-links a { color: var(--imd-action); font-size: 13px; text-underline-offset: 4px; }
 @media (max-width: 1199px) {
-  .rank-v2 .rk-hero-in { grid-template-columns: minmax(0,1fr) 300px; gap: 32px; }
+  .rank-v2 .rk-hero-in, body.topic-v2 .rk-hero-in { grid-template-columns: minmax(0,1fr) 300px; gap: 32px; }
   .rank-v2 .tp-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .rank-v2 .rk-headline { font-size: 34px; }
-  .rank-v2 .rk-scenes { padding: 18px; }
+  .rank-v2 .rk-headline, body.topic-v2 .rk-headline { font-size: 34px; }
+  .rank-v2 .rk-scenes, body.topic-v2 .rk-scenes { padding: 18px; }
 }
 @media (max-width: 767px) {
-  .rank-v2 .rk-hero-in { grid-template-columns: minmax(0,1fr); gap: 24px; padding-top: 20px; padding-bottom: 28px; }
-  .rank-v2 .rk-headline { font-size: 30px; }
-  .rank-v2 .rk-scenes { padding: 16px; }
-  .rank-v2 .rk-scenes-head { padding-bottom: 10px; }
-  .rank-v2 .rk-scenes > a { min-height: 44px; }
-  .rank-v2 .rk-intro { padding-top: 22px; }
+  .rank-v2 .rk-hero-in, body.topic-v2 .rk-hero-in { grid-template-columns: minmax(0,1fr); gap: 24px; padding-top: 20px; padding-bottom: 28px; }
+  .rank-v2 .rk-headline, body.topic-v2 .rk-headline { font-size: 30px; }
+  .rank-v2 .rk-scenes, body.topic-v2 .rk-scenes { padding: 16px; }
+  .rank-v2 .rk-scenes-head, body.topic-v2 .rk-scenes-head { padding-bottom: 10px; }
+  .rank-v2 .rk-scenes > a, body.topic-v2 .rk-scenes > a { min-height: 44px; }
+  .rank-v2 .rk-intro, body.topic-v2 .rk-intro { padding-top: 22px; }
+  .rank-v2 .rk-mobile-search svg, body.topic-v2 .rk-mobile-search svg { width: 17px; height: 17px; flex: none; }
   .rank-v2 .rk-mobile-search { display: flex; height: 42px; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--tp-line); border-radius: var(--tp-pill); background: var(--rk-surface, #fff); }
   .rank-v2 .rk-mobile-search svg { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--tp-t3); stroke-width: 2; }
   .rank-v2 .rk-mobile-search input { width: 100%; min-width: 0; background: transparent; border: 0; outline: 0; font-size: 16px; color: var(--tp-t1); }
   .rank-v2 .rk-mobile-search:focus-within { border-color: var(--tp-action); }
-  .rank-v2 .tp-fchip { min-height: 36px; }
+  /* 图标 + 文案 + 计数在窄屏被挤成两行（「本地处/理」）；锁定单行，靠横滑容纳。 */
+  .rank-v2 .tp-fchip, body.topic-v2 .tp-fchip { min-height: 38px; white-space: nowrap; }
+  /* [2026-12-13 移动端] 图标 + 文案 + 计数在窄屏被挤成两行（「本地处/理」）；锁定单行，靠横滑容纳。 */
   .rank-v2 .tp-tab { min-height: 40px; }
-  .rank-v2 .tp-group { scroll-margin-top: 208px; }
+  /* [2026-12-13 移动端] 筛选行原先换行占三行，吸顶后占屏高近三成，且锚点定位会被栏体盖住。
+     移动端改为单行横滑、隐去计数文案，只保留可点的筛选与结果数。 */
+  .rank-v2 .tp-filters, body.topic-v2 .tp-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .rank-v2 .tp-filters::-webkit-scrollbar, body.topic-v2 .tp-filters::-webkit-scrollbar { display: none; }
+  .rank-v2 .tp-result, body.topic-v2 .tp-result { display: none; }
+  .rank-v2 .tp-group, body.topic-v2 .tp-group { scroll-margin-top: 132px; }
+  .rank-v2 .tp-group, body.topic-v2 .tp-group { scroll-margin-top: 132px; }
   .rank-v2 .tp-grid { grid-template-columns: minmax(0,1fr); }
   .rank-v2 .tp-card-desc { -webkit-line-clamp: 3; }
   .rk-related { grid-template-columns: minmax(0,1fr); }
@@ -1576,3 +1613,22 @@ html[lang="en"] .rank-v2 .tp-gcount { flex: none; }
 html[lang="en"] .rank-v2 .rk-scenes > a span { min-width: 0; overflow-wrap: anywhere; }
 .rank-v2 .rk-source-note, .rank-v2 .rk-translation-note { margin-top: 8px; font-size: 12px; line-height: 1.8; color: var(--tp-t3); }
 @media (max-width: 767px) { html[lang="en"] .rank-v2 .tp-group-head h2 { font-size: 18px; } }
+
+/* [2026-12-13 移动端] 移动搜索框内的图标若缺尺寸，SVG 会拉伸到容器满宽，
+   把吸顶筛选栏顶到近一屏高（实测 469px）。这里统一兜底尺寸。 */
+.rank-v2 .rk-mobile-search svg, body.topic-v2 .rk-mobile-search svg { width: 17px; height: 17px; flex: none; }
+
+/* 360px 以下再收一档：只保留核心导航（分类、榜单、收录），避免按钮被切出屏幕。 */
+@media (max-width: 360px) {
+  .site-header .top-nav a:nth-child(n+3):not(.detail-lang) { display: none; }
+  .site-header .brand small { display: none; }
+}
+
+/* [2026-12-13 移动端] 320px 下栏目条内容 303px、容器 288px，「＋收录」在首屏被切一半。
+   detail.css 在 discover.css 之后加载，栏目条宽度规则在此处收口才生效（实测 gap 仍为 18px 即被覆盖）。 */
+@media (max-width: 380px) {
+  .site-header .nav-strip { gap: 12px; padding: 0 8px 0 14px; }
+  .site-header .nav-strip a { font-size: 13px; }
+  .site-header .nav-strip .nav-cta { padding: 0 8px; }
+  .site-header .nav-strip .nav-cta svg { width: 10px; height: 10px; }
+}

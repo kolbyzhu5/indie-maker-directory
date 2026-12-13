@@ -39,6 +39,7 @@ import { NAV_ITEMS, renderHeaderNav } from "./nav-items.mjs";
 import { BRAND_MARK } from "./brand.mjs";
 import { rankingLinksFor } from "./rankings-index.mjs";
 import { renderRankingExperience, renderRankingLinks, rankingTags, RANKING_ICONS } from "./ranking-ui.mjs";
+import { renderEnglishScenarioPage } from "./scenario-ui-en.mjs";
 
 // 详情页首屏「精选榜单」chips 的反查索引（build.mjs 传入；未传入时该区块不渲染）
 let RANKING_INDEX = null;
@@ -719,6 +720,23 @@ export function buildEnglishPages(ctx) {
     const n = items.length;
     const desc = cfg.desc.replace("{n}", n);
     const zhUrl = `${siteUrl}/topic/${s.slug}.html`;
+    // [2026-12-13 全站统一] 与中文专题页共用 tp-* 卡片组件，替换旧版编号列表。
+    const scenarioGroups = s.groups.map((g) => ({
+      group: EN_GROUP[g.group ?? g.name] || g.group || g.name,
+      items: g.items.map((p) => ({ ...p, name: enNameOf(p), description: descEnMap?.[p.id]?.descEn || p.description, maker: enMakerOf(p), city: enCityOf(p.city), _tags: rankingTags(p) }))
+    }));
+    const scenarioThumb = (p, slug) => {
+      const shot = ctx.shots?.[slug]?.f;
+      if (shot) return '<div class="tp-thumb"><img src="' + shotUrl(shot) + '" alt="" loading="lazy" decoding="async"></div>';
+      const ch = esc(([...String(p.name).trim()][0] || "·").toUpperCase());
+      return '<div class="tp-thumb tp-mono tp-m' + (parseInt(hash8(p.id).slice(-4), 16) % 5) + '" aria-hidden="true"><span>' + ch + '</span></div>';
+    };
+    const scenarioContent = renderEnglishScenarioPage({
+      cfg, slug: s.slug, groups: scenarioGroups, total: n, today, slugMap, escapeHTML: esc,
+      thumb: scenarioThumb, tags: (p) => p._tags, ...RANKING_ICONS, faqHTML: faqHTML(cfg.faq),
+      sourceNote: ORIGINAL_LANG_NOTE,
+      otherScenarios: Object.entries(EN_SCENARIOS).filter(([k]) => k !== s.slug).map(([k, c]) => ({ slug: k, navLabel: c.navLabel, title: c.h1 }))
+    });
     pages.push([
       `en/topic/${s.slug}.html`,
       shell({
@@ -728,18 +746,8 @@ export function buildEnglishPages(ctx) {
         canonical: `${siteUrl}/en/topic/${s.slug}.html`,
         zhUrl,
         jsonLd: [listLD(cfg.h1, desc, items, slugMap, siteUrl), faqLD(cfg.faq)],
-        body: `    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Directory</a><span class="sep">›</span><span class="current">${esc(cfg.navLabel)}</span></nav>
-    <div class="category-head">
-      <h1>${esc(cfg.h1)}</h1>
-      <p class="category-count">Curated <b>${n}</b> tools · updated ${today}</p>
-    </div>
-    <p class="best-intro">${cfg.intro.replace("{n}", n)}</p>
-    <p class="u-note">${esc(ORIGINAL_LANG_NOTE)}</p>
-    ${groupsHTML(s.groups, slugMap, descEnMap).join("")}
-    <section class="faq-list">
-      <h2 class="faq-title">Frequently asked questions</h2>
-      ${faqHTML(cfg.faq)}
-    </section>`
+        bodyClass: "topic-v2",
+        pageContent: scenarioContent,
       })
     ]);
   }
