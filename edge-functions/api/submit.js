@@ -22,6 +22,9 @@ const reply = (status, data, extra = {}) => new Response(JSON.stringify(data), {
 const encoder = new TextEncoder();
 const HOUR = 3600_000;
 export const RULES = { ipPerHour: 3, makerPerDay: 1, siteWindowDays: 7, powBits: 18, minDwellMs: 8000, powTtlMs: 30 * 60_000 };
+// GitHub Issues 列表是最终一致的：刚建的单 1 秒内可能还列不出来（上线实测：紧跟着的第 4 条漏过 IP 限流）。
+// 本 isolate 自己刚建的单先记在内存里并入判定，补上这段读写延迟窗口。
+const localRecent = [];
 let inFlight = 0;
 let windowStart = 0;
 let requests = 0;
@@ -202,7 +205,8 @@ export async function onRequestPost({ request, env }, upstreamFetch = fetch) {
       return reply(200, { ok: true, number: 0, url: "", dryRun: true, risk });
     }
 
-    const items = await recentSubmissions(env, upstreamFetch, controller.signal, now);
+    while (localRecent.length && (localRecent[0].created < now - RULES.siteWindowDays * 24 * HOUR || localRecent.length > 500)) localRecent.shift();
+    const items = [...await recentSubmissions(env, upstreamFetch, controller.signal, now), ...localRecent];
     const blocked = throttleDecision(items, { ipHash, site, maker, powFp: pow.fp, now });
     if (blocked) {
       return reply(blocked === "duplicate-site" ? 409 : 429, { error: blocked },
@@ -218,6 +222,7 @@ export async function onRequestPost({ request, env }, upstreamFetch = fetch) {
     if (!response.ok) return reply(response.status === 429 ? 429 : 502, { error: "upstream" });
     const issue = await response.json();
     if (!Number.isInteger(issue?.number)) return reply(502, { error: "upstream-format" });
+    localRecent.push({ created: now, rejected: risk.length > 0, meta, site, maker });
     if (risk.length) {
       // 默认驳回：留痕 + 关单。失败不影响回执（reject 工作流也会兜底关单）。
       try {

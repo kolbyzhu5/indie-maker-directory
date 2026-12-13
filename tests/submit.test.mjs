@@ -203,7 +203,7 @@ test("edge route enforces throttles against recent GitHub state", async () => {
   const value = validateSubmission(good).value;
   const recent = [{ created_at: new Date().toISOString(), labels: [{ name: "submission" }],
     body: makeIssueBody({ ...value, url: "https://example.test/other", maker: "someone" }, { ip: "", site: "example.test" }) }];
-  const r = await onRequestPost({ request: request(await withPow(good)), env }, ghMock(recent, () => assert.fail("must not create")));
+  const r = await onRequestPost({ request: request(await withPow({ ...good, maker: "fresh-maker" })), env }, ghMock(recent, () => assert.fail("must not create")));
   assert.equal(r.status, 409);
   assert.equal((await r.json()).error, "duplicate-site");
 });
@@ -254,4 +254,15 @@ test("review refuses same-domain duplicates and flagged entries unless force-app
   assert.equal(r.reason, "risk");
   assert.deepEqual(r.risk, ["team-name"]);
   assert.equal(reviewSubmission(risky, { labels: ["force-approve"] }).ok, true);
+});
+test("back-to-back submissions are throttled even before GitHub lists the new issue", async () => {
+  const fresh = { ...env, GITHUB_SUBMIT_TOKEN: "test-token-2" };
+  const pow = await solve(fresh);
+  const mk = (url, maker) => request({ ...good, url, maker, pow }, { "x-forwarded-for": "9.9.9.9" });
+  let n = 500;
+  const first = await onRequestPost({ request: mk("https://one.test/", "m1"), env: fresh }, ghMock([], () => Response.json({ number: n++ })));
+  assert.equal(first.status, 200);
+  const replay = await onRequestPost({ request: mk("https://two.test/", "m2"), env: fresh }, ghMock([], () => assert.fail("must not create")));
+  assert.equal(replay.status, 429);
+  assert.equal((await replay.json()).error, "pow-replay");
 });
