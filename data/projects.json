@@ -4,30 +4,74 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-13T14:18:20.954Z",
-  "upstreamHash": "7983ab59f35b5acd0c5e3cba7f5504d8e2acf6614a781b0575dd002315108b0e",
+  "generatedAt": "2026-12-13T22:47:01.853Z",
+  "upstreamHash": "036dd09685656caf9d78fecb1fd5fa1c46d24f7cfa3c7eddfc16d243c751c08f",
   "counts": {
-    "total": 4369,
+    "total": 4371,
     "main": 3604,
-    "programmer": 533,
+    "programmer": 535,
     "game": 232,
     "custom": 162
   },
   "categoryCounts": {
+    "AI 工具": 1544,
+    "效率工具": 620,
     "图片工具": 859,
     "音视频": 800,
     "浏览器扩展": 547,
     "免费工具": 1164,
-    "AI 工具": 1543,
     "开发工具": 889,
     "文档办公": 463,
-    "效率工具": 619,
     "生活服务": 153,
     "游戏娱乐": 252,
     "社交社区": 155,
     "教育学习": 246
   },
   "projects": [
+    {
+      "id": "programmer-20261214-anagnoraxis-anagnoraxis-shop",
+      "edition": "programmer",
+      "addedAt": "2026-12-14",
+      "maker": "Anagnoraxis",
+      "city": "",
+      "makerLinks": [],
+      "name": "Anagnoraxis Shop",
+      "url": "https://shop.anagnoraxis.com/",
+      "status": "online",
+      "description": "基于现有商城框架定制和运营的中文订阅商城，提供适合本人账号的 ChatGPT 付费订阅，购买前可对照各套餐的适用条件、办理方式和售后说明",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261214-ztxtech-ztxexp",
+      "edition": "programmer",
+      "addedAt": "2026-12-14",
+      "maker": "ztxtech",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ztxtech"
+        }
+      ],
+      "name": "ztxexp",
+      "url": "https://github.com/ztxtech/ztxexp",
+      "status": "online",
+      "description": "Python 实验管理工具，把每组参数、运行状态和指标存到本地，扩充参数网格时可跳过已成功的组合，再用 pandas 比较新旧结果",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://ztxtech.github.io/ztxexp/"
+        }
+      ],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261213-pocketaigc-seedtopic",
       "edition": "main",
