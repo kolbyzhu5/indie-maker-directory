@@ -4,74 +4,183 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-12T23:02:11.578Z",
-  "upstreamHash": "357854d7f3fa15e7bde3737f968c0a044ab31b3e8c95b32ff31ea6ad99146ed3",
+  "generatedAt": "2026-12-13T05:12:10.044Z",
+  "upstreamHash": "04cf6d1bb6cc46a089926ac1e352327d425a8f7c3c90137f3c3df345e57ee5ee",
   "counts": {
-    "total": 4292,
-    "main": 3531,
-    "programmer": 531,
+    "total": 4303,
+    "main": 3541,
+    "programmer": 532,
     "game": 230,
     "custom": 113
   },
   "categoryCounts": {
-    "AI 工具": 1510,
-    "游戏娱乐": 247,
-    "免费工具": 1142,
-    "社交社区": 153,
-    "图片工具": 835,
+    "文档办公": 459,
+    "图片工具": 838,
+    "音视频": 785,
+    "效率工具": 598,
+    "浏览器扩展": 540,
+    "免费工具": 1147,
+    "AI 工具": 1511,
     "生活服务": 151,
-    "浏览器扩展": 536,
-    "音视频": 782,
+    "游戏娱乐": 248,
+    "社交社区": 153,
     "开发工具": 884,
-    "文档办公": 457,
-    "效率工具": 597,
-    "教育学习": 244
+    "教育学习": 245
   },
   "projects": [
     {
-      "id": "main-20261213-setro1403-kismets-ai-紫微",
+      "id": "main-20261213-3922348401-开场有礼-stage-draw",
       "edition": "main",
       "addedAt": "2026-12-13",
-      "maker": "setro1403",
+      "maker": "SC",
       "city": "",
       "makerLinks": [
         {
           "label": "GitHub",
-          "url": "https://github.com/setro1403"
+          "url": "https://github.com/3922348401"
         }
       ],
-      "name": "Kismets AI · 紫微",
-      "url": "https://ziwei.fatehash.com/zh?utm_source=github&utm_medium=referral&utm_campaign=ziwei_entry&utm_content=indiecn",
+      "name": "开场有礼 Stage Draw",
+      "url": "https://xiaostarfire.com/creators/sc/products/stage-draw/",
       "status": "online",
-      "description": "紫微斗数排盘工具，选出生城市后可看真太阳时校准前后是否跨时辰；登录后可免费排盘和查看性格速览，深入解读需积分，仅供成年人娱乐参考",
+      "description": "年会离线抽奖工具，从 Excel 或 WPS 粘贴名单，主持人和观众分屏显示，正式抽取前自动清空彩排结果，支持跨轮去重和 CSV 导出，电脑端中英双语，9.90 元一次购买",
       "extraLinks": [],
       "categories": [
-        "AI 工具",
-        "游戏娱乐",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-wujieli0207-truckleaddb",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "Wujie Li",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wujieli0207"
+        }
+      ],
+      "name": "TruckLeadDB",
+      "url": "https://truckleaddb.com",
+      "status": "online",
+      "description": "美国卡车保险线索库（truckleaddb.com），把 FMCSA 公开备案按 37 个州整理成「即将续保、非自愿停驶、新获授权」三类线索，剔除约 44.8% 非货运车辆，每条带做过格式与 MX 校验的联邦备案邮箱，首页可先下 10 行样本 CSV 验数据；面向卖商业卡车险的经纪人与 MGA，按州和信号付费，未脱敏邮箱与电话在付费档",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-danaflatley100-lang-videotoframes",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "danaflatley100-lang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/danaflatley100-lang"
+        }
+      ],
+      "name": "VideoToFrames",
+      "url": "https://videotoframes.net",
+      "status": "online",
+      "description": "浏览器本地运行的免费视频抽帧工具，不上传视频文件，可按时间间隔或帧步长截取画面，支持限定片段范围和逐帧查看，导出单张或打包 ZIP 的 JPG、PNG、WebP 图片",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "音视频",
+        "效率工具",
+        "浏览器扩展",
         "免费工具"
       ],
       "source": "upstream"
     },
     {
-      "id": "main-20261213-setro1403-坐一会儿",
+      "id": "main-20261213-danaflatley100-lang-ai-image-to-3d",
       "edition": "main",
       "addedAt": "2026-12-13",
-      "maker": "setro1403",
+      "maker": "danaflatley100-lang",
       "city": "",
       "makerLinks": [
         {
           "label": "GitHub",
-          "url": "https://github.com/setro1403"
+          "url": "https://github.com/danaflatley100-lang"
         }
       ],
-      "name": "坐一会儿",
-      "url": "https://kismets.ai/zuo/?room=rain&from=indiecn",
+      "name": "AI Image to 3D",
+      "url": "https://aiimageto3d.net",
       "status": "online",
-      "description": "免注册的在线打坐房间，听雨坐三分钟，也可以建一间小院发给朋友，各自决定何时开始、坐多久，不用开摄像头或聊天",
+      "description": "在线 AI 3D 建模工具，用单张参考图、多视角照片、草图或文字提示生成可旋转带贴图的 3D 网格，在浏览器里预览并导出 GLB、OBJ、STL；含免费图生 3D 体验和 GLB 转 STL 工具",
       "extraLinks": [],
       "categories": [
-        "社交社区"
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
       ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-jaygao0608-微信指数研究工作室",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "jaygao0608",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jaygao0608"
+        }
+      ],
+      "name": "微信指数研究工作室",
+      "url": "https://wxindex.pages.dev/",
+      "status": "online",
+      "description": "在浏览器整理选题词，逐词记录微信内核对结果并导出 CSV，不提供实时指数查询",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-jaygao0608-接单需求清单",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "jaygao0608",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jaygao0608"
+        }
+      ],
+      "name": "接单需求清单",
+      "url": "https://jiedan-studio.pages.dev/",
+      "status": "online",
+      "description": "把网站、小程序和设计需求整理成可复制的清单，逐项确认设备、交付范围和验收条件",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-jaygao0608-进京通",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "jaygao0608",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jaygao0608"
+        }
+      ],
+      "name": "进京通",
+      "url": "https://jinjingtong.com/",
+      "status": "online",
+      "description": "按途经道路核对进京证种类、有效期和续办日期，附官方办理入口，不代办",
+      "extraLinks": [],
+      "categories": [],
       "source": "upstream"
     },
     {
@@ -135,6 +244,104 @@
       "extraLinks": [],
       "categories": [
         "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-aa8601213213-免费无广告软件替代导航",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "Aa8601213213",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Aa8601213213"
+        }
+      ],
+      "name": "免费无广告软件替代导航",
+      "url": "https://aa8601213213.github.io/free-no-ads-tools-2026/zh/",
+      "status": "online",
+      "description": "开源免费软件替代方案导航站，整理 PDF 处理、C盘清理、局域网与 10G 大文件传输、无水印录屏、远程桌面、解压缩与办公等 12 类高频痛点的零广告开源替代工具，提供实测对比表与防踩坑配置步骤，纯静态网页打开即查",
+      "extraLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Aa8601213213/free-no-ads-tools-2026"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-sheldonix-tikace",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "sheldonix",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sheldonix"
+        }
+      ],
+      "name": "TikAce",
+      "url": "https://tikace.com/zh-cn",
+      "status": "online",
+      "description": "TikTok 作品备份工具，粘贴自己或获授权的公开作品链接，按需勾选图集照片并按原顺序打包成 ZIP，也可从视频导出 MP3，免注册",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-setro1403-kismets-ai-紫微",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "setro1403",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/setro1403"
+        }
+      ],
+      "name": "Kismets AI · 紫微",
+      "url": "https://ziwei.fatehash.com/zh?utm_source=github&utm_medium=referral&utm_campaign=ziwei_entry&utm_content=indiecn",
+      "status": "online",
+      "description": "紫微斗数排盘工具，选出生城市后可看真太阳时校准前后是否跨时辰；登录后可免费排盘和查看性格速览，深入解读需积分，仅供成年人娱乐参考",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261213-setro1403-坐一会儿",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "setro1403",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/setro1403"
+        }
+      ],
+      "name": "坐一会儿",
+      "url": "https://kismets.ai/zuo/?room=rain&from=indiecn",
+      "status": "online",
+      "description": "免注册的在线打坐房间，听雨坐三分钟，也可以建一间小院发给朋友，各自决定何时开始、坐多久，不用开摄像头或聊天",
+      "extraLinks": [],
+      "categories": [
+        "社交社区"
       ],
       "source": "upstream"
     },
@@ -242,6 +449,29 @@
       "description": "按拟用字号、注册城市与行业查看用字检查项、商标类别参考、组织形式提示和官方查询入口",
       "extraLinks": [],
       "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261213-muxueqingze-perchpins",
+      "edition": "programmer",
+      "addedAt": "2026-12-13",
+      "maker": "沐雪清泽",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/muxueqingze"
+        }
+      ],
+      "name": "PerchPins",
+      "url": "https://perchpins.mythic-emu-4290.chatgpt.site/",
+      "status": "online",
+      "description": "给 Godot 4 用的 AnimatedSprite2D 挂点插件，在检查器里逐帧标出鸟喙、手心等挂点，调换帧序或翻转角色时灯笼、帽子等挂件跟着原图走；基础插件和「夜航」示例免费可商用，批量补点扩展另售",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
       "source": "upstream"
     },
     {
@@ -410,7 +640,7 @@
       "name": "MuseRay 沐光",
       "url": "https://museray.ai/",
       "status": "online",
-      "description": "一站式多模态 AI 创作平台，覆盖 AI 绘图（文生图/参考图编辑）、AI 视频生成（文生视频/图生视频）与 AI 音乐配音音效；集成 GPT Image 2.6、Nano Banana 3、FLUX 3、Midjourney、Kling 4.0、Seedance 2.5、Veo 3.1、Suno v6、ElevenLabs 等 50+ 模型，支持生成前实时积分报价、失败自动退还及开放 MCP 服务供 Claude/Cursor 直接调用；注册送 20 积分并支持每日签到，另有永不过期的按需积分包",
+      "description": "多模态 AI 创作平台，覆盖 AI 绘图（文生图/参考图编辑）、AI 视频生成（文生视频/图生视频）与 AI 音乐配音音效；集成 GPT Image 2.6、Nano Banana 3、FLUX 3、Midjourney、Kling 4.0、Seedance 2.5、Veo 3.1、Suno v6、ElevenLabs 等 50+ 模型，支持生成前实时积分报价、失败自动退还及开放 MCP 服务供 Claude/Cursor 直接调用；注册送 20 积分并支持每日签到，另有永不过期的按需积分包",
       "extraLinks": [
         {
           "label": "中文版",
@@ -5269,6 +5499,30 @@
       ],
       "categories": [
         "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-levindong2026-parle-fran-ais",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "Levin",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/levindong2026"
+        }
+      ],
+      "name": "Parle Français",
+      "url": "https://getparle.app/app/",
+      "status": "online",
+      "description": "iPhone 和 iPad 法语口语练习应用，看带字幕的短对话，逐句回放并录下自己的回答；前 4 个入门任务和 35 个发音示范免费，完整课程需订阅",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "教育学习",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -50336,6 +50590,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260518-godfengliang-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-05-18",
+      "maker": "godfengliang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/godfengliang"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260518-godfengliang-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-05-18",
+      "maker": "godfengliang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/godfengliang"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260518-godfengliang-独立星球",
+      "edition": "main",
+      "addedAt": "2026-05-18",
+      "maker": "godfengliang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/godfengliang"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260518-godfengliang-独立观察",
+      "edition": "main",
+      "addedAt": "2026-05-18",
+      "maker": "godfengliang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/godfengliang"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260517-lucy-nano-banana-pro",
       "edition": "main",
       "addedAt": "2026-05-17",
@@ -50629,97 +50994,6 @@
         "图片工具",
         "音视频",
         "效率工具",
-        "浏览器扩展"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260514-风逝-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-05-14",
-      "maker": "风逝",
-      "city": "",
-      "makerLinks": [],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260514-风逝-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-05-14",
-      "maker": "风逝",
-      "city": "",
-      "makerLinks": [],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260514-风逝-独立星球",
-      "edition": "main",
-      "addedAt": "2026-05-14",
-      "maker": "风逝",
-      "city": "",
-      "makerLinks": [],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260514-风逝-独立观察",
-      "edition": "main",
-      "addedAt": "2026-05-14",
-      "maker": "风逝",
-      "city": "",
-      "makerLinks": [],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
         "浏览器扩展"
       ],
       "source": "upstream"
