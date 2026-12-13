@@ -38,6 +38,7 @@ import { renderAffiliates } from "./affiliates.mjs";
 import { NAV_ITEMS, renderHeaderNav } from "./nav-items.mjs";
 import { BRAND_MARK } from "./brand.mjs";
 import { rankingLinksFor } from "./rankings-index.mjs";
+import { renderRankingExperience, renderRankingLinks, rankingTags, RANKING_ICONS } from "./ranking-ui.mjs";
 
 // 详情页首屏「精选榜单」chips 的反查索引（build.mjs 传入；未传入时该区块不渲染）
 let RANKING_INDEX = null;
@@ -173,7 +174,7 @@ export const EN_RANKINGS = {
     navLabel: "Dev Tools",
     title: "AI coding and developer tools by indie developers and OPCs worldwide (2026)",
     desc: "A hand-picked list of {n} developer tools from indie developers and OPCs worldwide — AI coding agents, model API gateways, research and visibility, security and forensics, dev resources and plugins.",
-    intro: "These are tools built by developers, for developers: <b>{n of them}</b>, covering AI coding and agent platforms, model API gateways, market research and visibility, security and forensics, and everyday dev resources. Most are open source or have a free developer tier.",
+    intro: "These are tools built by developers, for developers: <b>{n} of them</b>, covering AI coding and agent platforms, model API gateways, market research and visibility, security and forensics, and everyday dev resources. Most are open source or have a free developer tier.",
     faq: [
       { q: "What developer tools are on this list?", a: "AI coding and agent platforms, model API gateways and routers, research and visibility tooling, security and forensics utilities, plus plugins and resources that speed up day-to-day development." },
       { q: "Are these tools open source?", a: "Many are. Where a project is open source the product page links to its repository. Others are free-to-use hosted services, sometimes with a paid tier for heavier usage." },
@@ -186,7 +187,7 @@ export const EN_RANKINGS = {
     navLabel: "Productivity",
     title: "AI productivity tools for notes, focus and knowledge (2026)",
     desc: "A hand-picked list of {n} AI productivity tools by indie developers and OPCs worldwide — session and usage management, focus and habits, notes and knowledge, social media and translation, learning and creation.",
-    intro: "Tools for people who juggle several threads at once: <b>{n of them}</b>, covering AI session and usage management, focus and habit building, notes and knowledge bases, social media and translation, and learning and content creation.",
+    intro: "Tools for people who juggle several threads at once: <b>{n} of them</b>, covering AI session and usage management, focus and habit building, notes and knowledge bases, social media and translation, and learning and content creation.",
     faq: [
       { q: "What counts as an AI productivity tool here?", a: "Anything that helps you manage attention, information or output: usage tracking for AI subscriptions, focus timers and habit trackers, note-taking and knowledge bases, translation and social publishing, and learning tools." },
       { q: "Can these tools manage my AI subscription usage?", a: "Yes — a few track spend and quota across AI providers, which is genuinely useful if you pay for more than one model. They surface where your budget is actually going." },
@@ -199,7 +200,7 @@ export const EN_RANKINGS = {
     navLabel: "Extensions",
     title: "Browser extensions and in-browser tools by indie developers and OPCs worldwide (2026)",
     desc: "A hand-picked list of {n} browser extensions and in-browser tools from indie developers and OPCs worldwide — bookmarks and tabs, web media and downloads, reading and translation, creative fun, format conversion.",
-    intro: "Extensions and browser-native tools: <b>{n of them}</b>, covering bookmark and tab management, downloading web media, reading and translation, creative experiments, and in-browser format conversion. All from indie developers and OPCs worldwide, mostly free.",
+    intro: "Extensions and browser-native tools: <b>{n} of them</b>, covering bookmark and tab management, downloading web media, reading and translation, creative experiments, and in-browser format conversion. All from indie developers and OPCs worldwide, mostly free.",
     faq: [
       { q: "Which browsers do these extensions support?", a: "Mostly Chrome and Edge, and many also work in Firefox or other Chromium browsers. The individual product page says which stores it's published in." },
       { q: "Are these extensions safe to install?", a: "We list the developer's own description without rewriting it, and every entry links to the product's official page and store listing. Extensions request browser permissions — check those in the store listing before installing, as you would with any extension." },
@@ -212,7 +213,7 @@ export const EN_RANKINGS = {
     navLabel: "Indie Games",
     title: "Free indie games you can play in your browser (2026)",
     desc: "A hand-picked list of {n} free games by indie developers and OPCs worldwide — casual and idle games, brain and focus training, party and multiplayer, music creation, sandbox and RPG, plus game tools.",
-    intro: "Small games from indie developers and OPCs worldwide, playable in a browser tab: <b>{n of them}</b>, from casual idle games and brain training to party games, music toys, sandbox experiments and RPGs. No download, and most need no account.",
+    intro: "Small games from indie developers and OPCs worldwide, playable in a browser tab: <b>{n} of them</b>, from casual idle games and brain training to party games, music toys, sandbox experiments and RPGs. No download, and most need no account.",
     faq: [
       { q: "Do I need to download or install these games?", a: "No. They run in a browser tab — open the page and play. A few also ship as desktop builds, but the browser version works first." },
       { q: "Are they really free?", a: "Yes, these are free to play. Some are open source. There's no purchase step on our side — this directory never charges anything." },
@@ -301,7 +302,7 @@ export const EN_HOME = {
 // 页面外壳
 // ═══════════════════════════════════════════════════════════
 
-function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, zhUrl, jsonLd = [], body, footer, discoverHome = null, mainClass = "detail-main", robots = "index, follow" }) {
+function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, zhUrl, jsonLd = [], body, footer, discoverHome = null, mainClass = "detail-main", robots = "index, follow", bodyClass = "", pageContent = null }) {
   const ldTags = [...jsonLd, organizationLd].map((s) => `<script type="application/ld+json">${s}</script>`).join("\n  ");
   return `<!DOCTYPE html>
 <html lang="en">
@@ -332,7 +333,7 @@ function shell({ siteUrl, umamiScript, organizationLd, title, desc, canonical, z
   ${ldTags}
   ${umamiScript}
 </head>
-${discoverHome ? discoverHome(footer) : `<body>
+${discoverHome ? discoverHome(footer) : `<body${bodyClass ? ' class="' + esc(bodyClass) + '"' : ""}>
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/en/" aria-label="${BRAND_EN_FULL} — English home">
@@ -343,9 +344,9 @@ ${discoverHome ? discoverHome(footer) : `<body>
     </a>
     ${renderHeaderNav("en", "/en/", zhUrl)}
   </header>
-  <main class="${mainClass}">
+  ${pageContent ?? `<main class="${mainClass}">
 ${body}
-  </main>
+  </main>`}
   ${footer ?? `<footer class="detail-footer">
     <p>${BRAND_EN_FULL} · making sure good work gets seen</p>
     <p class="footer-support"><a href="/en/about.html#support"><span class="support-heart" aria-hidden="true">♥</span> Support this site</a></p>
@@ -518,10 +519,16 @@ export function buildEnglishPages(ctx) {
     const desc = cfg.desc.replace("{n}", n);
     const groups = r.groups.map((g) => ({ name: g.group, items: g.items }));
     const zhUrl = `${siteUrl}/${r.slug}.html`;
-    const otherRankings = Object.entries(EN_RANKINGS)
-      .filter(([s]) => s !== r.slug)
-      .map(([s, c]) => `<li><a href="/en/${s}.html">${esc(c.title)}</a></li>`)
-      .join("");
+    const relatedRankings = Object.entries(EN_RANKINGS).map(([slug, c]) => ({slug, navLabel: c.navLabel, title: c.title}));
+    const otherRankings = renderRankingLinks(relatedRankings.filter(x => x.slug !== r.slug), esc, "en");
+    const translatedGroups = r.groups.map(g => ({group: EN_GROUP[g.group] || EN_CATEGORY[g.group] || g.group, items: g.items.map(p => ({...p, name: enNameOf(p), description: descEnMap?.[p.id]?.descEn || p.description, maker: enMakerOf(p), city: enCityOf(p.city), translationMissing: !descEnMap?.[p.id]?.descEn, _rankingTags: rankingTags(p)}))}));
+    const rankingThumb = (p, slug) => {
+      const shot = ctx.shots?.[slug]?.f;
+      if (shot) return `<div class="tp-thumb"><img src="${shotUrl(shot)}" alt="" loading="lazy" decoding="async"></div>`;
+      const ch = esc(([...String(p.name).trim()][0] || "·").toUpperCase());
+      return `<div class="tp-thumb tp-mono tp-m${parseInt(hash8(p.id).slice(-4), 16) % 5}" aria-hidden="true"><span>${ch}</span></div>`;
+    };
+    const upgraded = renderRankingExperience({cfg: {...cfg, slug: r.slug, intro: cfg.intro.replaceAll("{n}", n), sourceNote: ORIGINAL_LANG_NOTE}, groups: translatedGroups, total: n, today, rankings: relatedRankings, slugMap, escapeHTML: esc, thumb: rankingThumb, tags: p => p._rankingTags, ...RANKING_ICONS, faqHTML: faqHTML(cfg.faq), lang: "en"});
 
     pages.push([
       `en/${r.slug}.html`,
@@ -531,6 +538,8 @@ export function buildEnglishPages(ctx) {
         desc,
         canonical: `${siteUrl}/en/${r.slug}.html`,
         zhUrl,
+        bodyClass: upgraded ? "topic-v2 rank-v2" : "",
+        pageContent: upgraded || null,
         jsonLd: [listLD(cfg.title, desc, items, slugMap, siteUrl), faqLD(cfg.faq)],
         body: `    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Directory</a><span class="sep">›</span><span class="current">${esc(cfg.navLabel)}</span></nav>
     <div class="category-head">
@@ -546,7 +555,7 @@ export function buildEnglishPages(ctx) {
     </section>
     <section class="more-rankings">
       <h2>More lists</h2>
-      <ul>${otherRankings}</ul>
+      ${otherRankings}
     </section>`
       })
     ]);

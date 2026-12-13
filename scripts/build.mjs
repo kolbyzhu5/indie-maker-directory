@@ -30,6 +30,7 @@ import { BRAND_MARK } from "./brand.mjs";
 import { asciiSlug, hash8, buildSlugMap } from "./slug-map.mjs";
 // 封面图对外地址（默认走 jsDelivr 回源 GitHub，图片不进部署包）
 import { shotUrl } from "./shot-url.mjs";
+import { renderRankingExperience, renderRankingLinks } from "./ranking-ui.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = "https://indiemaker.cn";
@@ -1205,7 +1206,7 @@ const RANKINGS = [
       { group: "游戏工具与辅助", names: ["Pixel Art Base", "Gamepad Tester", "Block Skin Lab", "Codex Asset Forge", "ky3 Launcher", "Cursemark Builds"] },
     ],
     faq: [
-      { q: "有哪些免费又好玩的独立游戏？", a: "AI 独立制造所从全网独立开发者及OPC的作品中精选了 27 个免费独立游戏与游戏工具，涵盖休闲摸鱼小游戏（如 wqnlll 游戏中心、摸鱼解压玩具）、专注力训练（Concentration Games）、派对联机（DoodleGuesser 你画我猜）、音乐创作（Sprunki Incredibox）、沙盒建造（方块世界 3D）等，浏览器打开即玩，多数无需注册。" },
+      { q: "有哪些免费又好玩的独立游戏？", a: "AI 独立制造所从全网独立开发者及OPC的作品中精选了 {n} 个免费独立游戏与游戏工具，涵盖休闲摸鱼小游戏（如 wqnlll 游戏中心、摸鱼解压玩具）、专注力训练（Concentration Games）、派对联机（DoodleGuesser 你画我猜）、音乐创作（Sprunki Incredibox）、沙盒建造（方块世界 3D）等，浏览器打开即玩，多数无需注册。" },
       { q: "免费的网页小游戏去哪里玩？", a: "本站精选的独立游戏大多支持浏览器直接打开、免下载免注册，例如 wqnlll 游戏中心（6 款原创小游戏，含背单词打砖块）、SZ Games（1000+ 免费在线游戏）、幸运硬币、摸鱼解压玩具等。" },
       { q: "有什么适合和朋友一起玩的在线游戏？", a: "DoodleGuesser 是免费在线画图猜词派对游戏，创建房间分享链接即可与朋友即时畅玩；playcharades.fun 提供 500+ 词汇的线上你画我猜，支持 8 种语言；Mimic Party Online 则是用声音模仿比拼相似度的趣味游戏。" },
       { q: "全网独立开发者及OPC做了哪些游戏？", a: "本站收录的游戏娱乐类作品超过 160 个，包含休闲小游戏、音乐创作、沙盒建造、文字冒险、游戏工具等多种类型，全部来自全网独立开发者及OPC的个人或小团队作品。" },
@@ -1227,7 +1228,7 @@ const RANKINGS = [
       { group: "设备检测", names: ["Dead Pixel Test", "SubnetDesk"] },
     ],
     faq: [
-      { q: "有哪些免费又好用的在线工具？", a: "AI 独立制造所精选了 20 个免安装的免费在线工具，涵盖图片转字符画（Image to ASCII）、证件照制作（PicPermit）、PDF 对比与合并、批量生成 PDF、音频调性检测、视频转文字、订阅账单分析、屏幕坏点检测等，全部在浏览器内运行，无需下载软件或注册账号。" },
+      { q: "有哪些免费又好用的在线工具？", a: "AI 独立制造所精选了 {n} 个免安装的免费在线工具，涵盖图片转字符画（Image to ASCII）、证件照制作（PicPermit）、PDF 对比与合并、批量生成 PDF、音频调性检测、视频转文字、订阅账单分析、屏幕坏点检测等，全部在浏览器内运行，无需下载软件或注册账号。" },
       { q: "不装软件能处理图片和 PDF 吗？", a: "可以。PicPermit 支持 500+ 官方证件照规格与 ICAO 生物识别线辅助；PdfCompare 基于浏览器 WebAssembly 做 PDF 对比与文本转换；MailMergeOnline 内置证书、合同、工资单模板批量生成 PDF。文件均在本地处理，不上传服务器。" },
       { q: "免费在线工具安全吗？会上传我的文件吗？", a: "本榜单优先收录「浏览器本地处理」的工具，例如 Image to ASCII、Find Key & BPM 等均声明文件不上传、在浏览器内本地完成处理；部分工具还开源可查代码。涉及敏感文件时建议优先选择这类本地处理工具。" },
       { q: "怎么查自己有多少自动续费订阅？", a: "用 Trim 订阅扫雷器：导入支付宝或微信账单，自动识别自动续费项、算出年度订阅总支出与可省金额，帮你在涨价前发现不用的订阅。" },
@@ -1324,7 +1325,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
     .replaceAll("{n}", total)
     .replaceAll("{date}", beijingDateISO())
     .replaceAll("{groups}", groups.map((g) => g.group ?? g.name).join("、"));
-  const today = new Date().toISOString().slice(0, 10);
+  const today = beijingDateISO();
   const pageUrl = `${SITE_URL}/${cfg.slug}.html`;
   const enUrl = `${SITE_URL}/en/${cfg.slug}.html`;
   const desc = expand(cfg.descTemplate);
@@ -1344,7 +1345,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
   const otherRankings = RANKINGS.filter((r) => r.slug !== cfg.slug);
   const moreRankingsHTML = `<section class="more-rankings">
     <h2 data-i18n="moreRankingsTitle">更多精选榜单</h2>
-    <ul>${otherRankings.map((r) => `<li><a href="/${r.slug}.html">${escapeHTML(r.title)}</a></li>`).join("")}</ul>
+    ${renderRankingLinks(otherRankings, escapeHTML)}
   </section>`;
 
   const listLD = JSON.stringify({
@@ -1358,6 +1359,8 @@ function renderRankingPage(cfg, allProjects, slugMap) {
     "@context": "https://schema.org", "@type": "FAQPage",
     "mainEntity": cfg.faq.map(({ q, a }) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": expand(a) } }))
   });
+
+  const upgraded = renderRankingExperience({cfg, groups, total, today, rankings: RANKINGS, slugMap, escapeHTML, thumb: tpThumb, tags: scenarioTags, tagChips: tpTagChips, shield: TP_SHIELD, search: TP_SEARCH, chevron: TP_CHEVRON, faqHTML});
 
   return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -1389,7 +1392,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
   ${UMAMI_SCRIPT}
   ${INNER_I18N_SCRIPT}
 </head>
-<body>
+<body${upgraded ? ' class="topic-v2 rank-v2"' : ""}>
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
@@ -1398,7 +1401,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
     </a>
     ${BEST_TOP_NAV}
   </header>
-  <main class="detail-main">
+  ${upgraded || `<main class="detail-main">
     <nav class="breadcrumb" aria-label="面包屑"><a href="/" data-i18n="backHome">首页</a><span class="sep">›</span><span class="current" data-i18n-cat="${escapeHTML(cfg.navLabel)}">${escapeHTML(cfg.navLabel)}</span></nav>
     <div class="category-head">
       <h1>${escapeHTML(cfg.title)}</h1>
@@ -1412,7 +1415,7 @@ function renderRankingPage(cfg, allProjects, slugMap) {
       ${faqHTML}
     </section>
     ${moreRankingsHTML}
-  </main>
+  </main>`}
   <footer class="detail-footer">
     <p data-i18n="footerSlogan">AI 独立制造所 · 让认真做出来的东西被看见</p>
     <p class="footer-links"><a href="/local-first.html">不上传工具</a> · <a href="/indie-report.html">数据报告</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/about.html" data-i18n="aboutLink">关于本站</a> · <a href="/privacy.html" data-i18n="privacyLink">隐私政策</a> · <a href="/contact.html" data-i18n="contactLink">联系我们</a> · <a href="mailto:kolbyzhu5@gmail.com" data-i18n="footerFeedback">反馈建议</a> · <a href="/about.html#support" data-i18n="footerSupport">支持本站</a></p>
