@@ -102,13 +102,17 @@ export function clientIp(request) {
 
 function gh(env, upstreamFetch, path, { method = "GET", body, signal } = {}) {
   const repo = env.SUBMIT_REPO || "kolbyzhu5/indie-maker-directory";
-  return upstreamFetch(endpoint + "/" + repo + path, {
+  // 限流状态读自 GitHub，必须拿实时数据：禁用边缘/运行时缓存（GitHub 列表默认带 max-age=60），
+  // 否则 60 秒内连续提交会读到旧列表，IP/开发者/防重放全部失效（上线实测发现）。
+  const bust = method === "GET" ? (path.includes("?") ? "&" : "?") + "_t=" + Date.now() : "";
+  return upstreamFetch(endpoint + "/" + repo + path + bust, {
     method, redirect: "error", signal,
     headers: {
       Authorization: "Bearer " + env.GITHUB_SUBMIT_TOKEN,
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "indiemaker-cn-submit",
+      "Cache-Control": "no-cache",
       ...(body === undefined ? {} : { "Content-Type": "application/json" })
     },
     body: body === undefined ? undefined : JSON.stringify(body)
