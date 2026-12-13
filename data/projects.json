@@ -4,24 +4,24 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-13T13:40:56.323Z",
+  "generatedAt": "2026-12-13T14:18:20.954Z",
   "upstreamHash": "7983ab59f35b5acd0c5e3cba7f5504d8e2acf6614a781b0575dd002315108b0e",
   "counts": {
-    "total": 4345,
-    "main": 3580,
+    "total": 4369,
+    "main": 3604,
     "programmer": 533,
     "game": 232,
-    "custom": 138
+    "custom": 162
   },
   "categoryCounts": {
-    "图片工具": 853,
-    "音视频": 795,
+    "图片工具": 859,
+    "音视频": 800,
     "浏览器扩展": 547,
-    "免费工具": 1163,
-    "AI 工具": 1521,
+    "免费工具": 1164,
+    "AI 工具": 1543,
     "开发工具": 889,
     "文档办公": 463,
-    "效率工具": 605,
+    "效率工具": 619,
     "生活服务": 153,
     "游戏娱乐": 252,
     "社交社区": 155,
@@ -1166,6 +1166,23 @@
       "extraLinks": [],
       "categories": [
         "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261213-138",
+      "edition": "main",
+      "addedAt": "2026-12-13",
+      "maker": "CubistAI",
+      "city": "",
+      "makerLinks": [],
+      "name": "CubistAI",
+      "url": "https://cubistai.app/",
+      "status": "online",
+      "description": "免费 AI 图像生成与照片编辑工具,输入文字几秒出高清图,另有去背景、4 倍放大、画质增强、魔法橡皮擦与 AI 视频生成,所有套餐均可商用。",
+      "extraLinks": [],
+      "categories": [
         "图片工具"
       ],
       "source": "custom"
@@ -4108,6 +4125,403 @@
       "source": "custom"
     },
     {
+      "id": "custom-20261210-140",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "PrintResize Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "PrintResize",
+      "url": "https://printresize.com/?utm_source=indiemaker.cn&utm_medium=directory",
+      "status": "online",
+      "description": "面向印花行业的图片工具箱:把图片精确缩放到 cm/英寸印刷尺寸(任意 DPI),把平面花型无缝拼接成可平铺的四方连续,生产前检查平铺质量,像素、英寸与印刷尺寸互相转换。确定性工具免费、无水印、免注册,全部在浏览器内运行;AI 功能按一次性积分计费,积分永不过期,无订阅。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-141",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "AI Hotel Lobby Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI Hotel Lobby",
+      "url": "https://aihotellobbyvideo.app/",
+      "status": "online",
+      "description": "Create a vertical orange-booth performance video from two photos. Choose clip settings and sound, preview the result, and download a video of your duo",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-142",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Caricature Generator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Caricature Generator",
+      "url": "https://caricature-generator.org/",
+      "status": "online",
+      "description": "Turn a photo into a caricature portrait. Explore art styles, adjust exaggeration, and download the result. Create a caricature from your photo with ou",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-143",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Claude Tokenizer Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Claude Tokenizer",
+      "url": "https://claudetokenizer.online/",
+      "status": "online",
+      "description": "Count Claude API tokens accurately with Anthropic&#x27;s count_tokens API. Compare models, estimate context usage, and plan costs — free, no login. Co",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-144",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "FLUX 3 Klein Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "FLUX 3 Klein",
+      "url": "https://flux3klein.app/",
+      "status": "online",
+      "description": "Create images from a text description or edit images using references. Choose image dimensions, review the credit cost, and keep results in a private",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-145",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Gem Transcribe Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Gem Transcribe",
+      "url": "https://gemtranscribe.com/",
+      "status": "online",
+      "description": "Turn uploaded audio or a recording into searchable text. Choose cleaned-up or verbatim transcription, use speaker labels and timestamps where availabl",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-146",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Grow a Garden 2 Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Grow a Garden 2",
+      "url": "https://growagarden2.online/",
+      "status": "online",
+      "description": "The ultimate fan site for Grow a Garden 2 on Roblox. Get the latest codes, complete beginner&#x27;s guide, seeds tier list, pets & gears guide, and ni",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-147",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Happy Shrimp Music Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Happy Shrimp Music",
+      "url": "https://happyshrimpmusic.com/",
+      "status": "online",
+      "description": "Create a song from an idea, a mood, a musical style or lyrics. Review the credit estimate and return to your account to download the finished track. C",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-148",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "AI Image Animator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI Image Animator",
+      "url": "https://imageanimator.app/",
+      "status": "online",
+      "description": "Animate a still photo into a short video. Describe the movement you want, review the credit cost, then create and download the result. Upload a photo,",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-149",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "MeshJolt Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "MeshJolt",
+      "url": "https://meshjolt.com/",
+      "status": "online",
+      "description": "Create and prepare Roblox-style accessories, clothing textures, character motions and 3D models. Preview your work, check supported files and prepare",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-150",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Muse Voice Transcribe Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Muse Voice Transcribe",
+      "url": "https://musevoicetranscribeai.com/",
+      "status": "online",
+      "description": "Muse Voice Transcribe is an online voice transcription studio. Speech to text, speaker labels, and TXT/SRT/VTT export — start on this page. Muse Voice",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-151",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Nano Banana 2 Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Nano Banana 2",
+      "url": "https://nanobanana2.love/",
+      "status": "online",
+      "description": "Create and edit images from text prompts and reference images. Explore output sizes, aspect ratios and multi-reference creative workflows. Nano Banana",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-152",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "NBA The Run Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "NBA The Run",
+      "url": "https://nbatherun.online/",
+      "status": "online",
+      "description": "Creator reviews, post-launch gameplay notes, roster tips, and buying guides for NBA THE RUN — out June 9, 2026 on PS5, Xbox, and Steam. Creator review",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-153",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "OnlinePS Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "OnlinePS",
+      "url": "https://onlineps.app/",
+      "status": "online",
+      "description": "Explore browser image editing with layers and PSD import. OnlinePS is an early-alpha image workbench; Photoshop compatibility is incomplete. Explore b",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-154",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "PDFMarkdown - PDF to Markdown Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "PDFMarkdown - PDF to Markdown",
+      "url": "https://pdfmarkdown.online/",
+      "status": "online",
+      "description": "Convert PDF to Markdown online for free. No registration, no limits, no watermark. Batch conversion, scanned PDF OCR, table and multi-column recogniti",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-155",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "POD Design Generator Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "POD Design Generator",
+      "url": "https://podgenerator.app/",
+      "status": "online",
+      "description": "Create print-on-demand designs for T-shirts, totes and posters. Combine art styles, generate variations, prepare backgrounds and download PNG artwork",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-156",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "RMBG Noise Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "RMBG Noise",
+      "url": "https://rmbgnoise.com/",
+      "status": "online",
+      "description": "Reduce background noise in voice recordings, clean video soundtracks, separate vocals and accompaniment, and enhance speech. Compare before and after,",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-157",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "SaveYT Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "SaveYT",
+      "url": "https://saveyt.app/",
+      "status": "online",
+      "description": "Download YouTube videos in MP4, MP3, and 4K quality. No software install. Paste a link, pick a format, done. Free online YouTube downloader. Download",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-158",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "Sete a Zero Guide Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Sete a Zero Guide",
+      "url": "https://seteazero.online/",
+      "status": "online",
+      "description": "The ultimate guide to 7a0 — Sete a Zero, the viral World Cup browser game. Master draft strategy, explore the player tier list, choose the best format",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-159",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "The Choicer Voicer Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "The Choicer Voicer",
+      "url": "https://tcvthechoicervoicer.com/",
+      "status": "online",
+      "description": "Play a browser voice challenge: listen to a character clip, imitate the voice and see how your performance scores. Explore related music, rhythm and p",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-160",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "VV Ultimatum Wiki Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "VV Ultimatum Wiki",
+      "url": "https://vvultimatum.online/",
+      "status": "online",
+      "description": "Find your next step: choose a race, plan your build, beat a boss, or learn an unlock route. Independent fan wiki · Free to browse · No account needed",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261210-161",
+      "edition": "main",
+      "addedAt": "2026-12-10",
+      "maker": "FaceSwapJoy team",
+      "city": "",
+      "makerLinks": [],
+      "name": "FaceSwapJoy",
+      "url": "https://faceswapjoy.com/",
+      "status": "online",
+      "description": "Swap a face in a photo or short clip and preview a selected moment before exporting the full video.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
       "id": "main-20261209-ryantryor-nano-banana-3",
       "edition": "main",
       "addedAt": "2026-12-09",
@@ -4673,6 +5087,24 @@
       "extraLinks": [],
       "categories": [
         "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261209-139",
+      "edition": "main",
+      "addedAt": "2026-12-09",
+      "maker": "PhotoToSticker Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "PhotoToSticker",
+      "url": "https://www.phototosticker.org/",
+      "status": "online",
+      "description": "照片可在浏览器免费制成透明 PNG 贴纸,也可用 AI 生成 16 张卡通表情。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
       ],
       "source": "custom"
     },
