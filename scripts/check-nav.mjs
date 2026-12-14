@@ -28,6 +28,10 @@ export const REQUIRED_NAV_ROUTES = Object.freeze([...new Set([
   "/weekly/", "/github/weekly/", "/github/skills/"
 ])]);
 const REQUIRED = new Map(REQUIRED_NAV_ROUTES.map((route) => [fileFor(route), route]));
+// [SEO P1] 站内导航入口仍用 /en/（一跳 301，edgeone.json 维护），但英文首页的
+// canonical 必须指向 200 终态 /en/index.html，否则 canonical 与 301 互指。
+// 这里只覆盖 canonical 校验期望，不改 REQUIRED_NAV_ROUTES（导航链接口径不动）。
+REQUIRED.set("en/index.html", "/en/index.html");
 
 async function collect(dir, source, prefix = "", out = []) {
   const entries = await readdir(dir, { withFileTypes: true });

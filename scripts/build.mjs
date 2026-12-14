@@ -212,6 +212,63 @@ const escapeXML = (value = "") =>
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&apos;", '"': "&quot;"
   })[char]);
 
+// ── [SEO P0] 详情页标题 / 描述生成 ──────────────────────────────
+// 背景：原模板为 `${name} - AI 独立制造所`，实测 60 页样本标题中位数仅 21 字、
+// 82% < 25 字，品牌后缀占掉 58% 的字符；描述直接落上游 tagline，中位数 63.5 字、
+// 55% < 70 字。Bing 站长工具「标题过短 / 元描述过短」两条告警因此坐实。
+// 原则：只用上游真实字段（name / description / categories / maker）+ 站点事实拼装，
+//       **不虚构**「免费 / 在线 / 无需注册 / 本地处理」等上游字段不保证的属性。
+const SEO_BRAND_SUFFIX = "｜独立制造所";
+const SEO_DESC_TAIL = "可按分类与用途浏览同类作品，每日从 GitHub 开源清单自动同步。";
+// 按 Unicode 码点计数（中文 1 字 = 1 码点），比 .length 更贴近搜索结果里的显示宽度
+const seoLen = (s) => [...String(s)].length;
+const firstClause = (text) => String(text).split(/[。！？!?；;，,、\n]/)[0].trim();
+
+function seoTitle(project) {
+  // 上游 name 偶有整句式长名（30+ 字），先给它封顶，避免 SERP 标题被截在半句
+  const name = [...cleanText(project.name)].slice(0, 32).join("");
+  const cat = cleanText((project.categories || [])[0] || "");
+  const desc = cleanText(project.description);
+  const clause = firstClause(desc);
+  // 总预算 38 字：先扣 name / 品牌后缀 / " - "，剩下才给功能词
+  const budget = 38 - seoLen(name) - seoLen(SEO_BRAND_SUFFIX) - 3;
+  const cap = Math.min(24, Math.max(0, budget));
+  let hint = "";
+  if (clause.length >= 5 && cap > 0) {
+    hint = [...clause].slice(0, cap).join("").replace(/[\s·•\-—、，,：:]+$/, "");
+  }
+  // 太短：补主分类做限定词（12 字的「查询医保用药的微信小程序」这类上游短描述靠它达标）
+  if (seoLen(`${name}${hint}${SEO_BRAND_SUFFIX}`) < 25 && cat && cat !== "未分类" && !hint.includes(cat)) {
+    const room = cap - seoLen(hint) - (hint ? 1 : 0);
+    if (room > 0) hint = `${cat}${hint ? `：${[...hint].slice(0, Math.max(0, room - 1)).join("")}` : ""}`;
+  }
+  return escapeHTML(`${name}${hint ? ` - ${hint}` : ""}${SEO_BRAND_SUFFIX}`);
+}
+
+function seoDescription(project, total = 0) {
+  const name = cleanText(project.name);
+  const desc = cleanText(project.description);
+  const cat = cleanText((project.categories || [])[0] || "");
+  const maker = cleanText(project.maker || "");
+  // 关键：站点口径尾巴是完整语义单元，绝不能被末尾硬截砍掉
+  // （初版「拼完再 slice(0,155)」出现过「…收录于。」这种破损摘要）。
+  const tail = [
+    cat && cat !== "未分类" ? `归入「${cat}」分类` : "",
+    maker ? `由 ${maker} 开发` : "",
+    total ? `收录于 AI 独立制造所（共 ${total} 个作品）` : "收录于 AI 独立制造所",
+    SEO_DESC_TAIL
+  ].filter(Boolean).join("，");
+  const budget = 160 - seoLen(tail) - 1; // 1 = lead 与 tail 之间的「，」
+  let lead = `${name}${desc ? `：${desc}` : ""}`;
+  if (seoLen(lead) > budget) {
+    // 截断只发生在上游描述部分，且尽量收在句读边界
+    const cut = [...lead].slice(0, Math.max(0, budget - 1)).join("");
+    const stop = Math.max(cut.lastIndexOf("。"), cut.lastIndexOf("，"), cut.lastIndexOf("、"), cut.lastIndexOf(" "));
+    lead = `${(stop > seoLen(name) + 8 ? cut.slice(0, stop + 1) : cut).replace(/[，、：\s。]+$/, "")}。`;
+  }
+  return escapeHTML(`${lead}，${tail}`);
+}
+
 // 北京时间的 YYYY-MM-DD（构建/更新时间戳统一用国内时区）
 function beijingDateISO(offsetDays = 0) {
   const now = new Date(Date.now() + offsetDays * 86400000);
@@ -419,6 +476,10 @@ function buildItemListJSONLD(projects, slugMap) {
 function renderProductPage(project, slug, slugMap, related, ctx = {}) {
   const name = escapeHTML(project.name);
   const desc = escapeHTML(project.description);
+  // [SEO P0] 仅 <head> 的 title / meta / og / twitter 用新文案；正文与
+  // SoftwareApplication.description 继续用上游原值，不改写上游信息。
+  const pageTitle = seoTitle(project);
+  const metaDesc = seoDescription(project, ctx.total || 0);
   const maker = escapeHTML(project.maker);
   const city = project.city ? ` · ${escapeHTML(project.city)}` : "";
   const edition = EDITION_LABEL[project.edition] || "大众产品";
@@ -533,8 +594,8 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${name} - AI 独立制造所</title>
-  <meta name="description" content="${desc}">
+  <title>${pageTitle}</title>
+  <meta name="description" content="${metaDesc}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${SITE_URL}/p/${slug}.html">
   <link rel="alternate" hreflang="zh-CN" href="${SITE_URL}/p/${slug}.html">
@@ -542,16 +603,16 @@ function renderProductPage(project, slug, slugMap, related, ctx = {}) {
   <link rel="alternate" hreflang="x-default" href="${SITE_URL}/p/${slug}.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="AI 独立制造所">
-  <meta property="og:title" content="${name} - AI 独立制造所">
-  <meta property="og:description" content="${desc}">
+  <meta property="og:title" content="${pageTitle}">
+  <meta property="og:description" content="${metaDesc}">
   <meta property="og:url" content="${SITE_URL}/p/${slug}.html">
   <meta property="og:image" content="${SITE_URL}/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${name} - AI 独立制造所">
-  <meta name="twitter:description" content="${desc}">
+  <meta name="twitter:title" content="${pageTitle}">
+  <meta name="twitter:description" content="${metaDesc}">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/detail.css">
   <script type="application/ld+json">${softwareApp}</script>
@@ -2792,6 +2853,36 @@ async function main() {
 
   // 5) sitemap.xml（全量 URL：首页 + 分类 + 产品详情页）
   const lastmod = beijingDateISO();
+  // [SEO P1] lastmod 口径：原来直接用 p.addedAt（上游收录日，含 2018 年老日期），
+  // 那不是页面最后修改日，会误导抓取调度。改成「页面真实内容变化日」：
+  // 比对即将写入的 <title> + meta description 与上一版同名页面，变了才记今天，
+  // 否则沿用旧 sitemap 的 lastmod（无旧记录才退回 addedAt）。
+  const prevLastmod = new Map();
+  try {
+    const prevXml = await readFile(path.join(ROOT, "sitemap.xml"), "utf8");
+    for (const m of prevXml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
+      prevLastmod.set(m[1], m[2]);
+    }
+  } catch { /* 首次构建，无旧 sitemap */ }
+  const changedSlugs = new Set();
+  const seoQueue = sorted.map((p) => [p, slugMap.get(p.id)]);
+  for (let i = 0; i < seoQueue.length; i += 100) {
+    await Promise.all(seoQueue.slice(i, i + 100).map(async ([p, slug]) => {
+      const expected = `${seoTitle(p)}\u0000${seoDescription(p, total)}`;
+      try {
+        const old = await readFile(path.join(ROOT, "p", `${slug}.html`), "utf8");
+        const t = (old.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+        const d = (old.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+        if (`${t}\u0000${d}` !== expected) changedSlugs.add(slug);
+      } catch { changedSlugs.add(slug); } // 新增页
+    }));
+  }
+  // 中英配对页同批生成，共用同一份变更判定（英文页 desc 由 en-pages.mjs 生成，
+  // 不在 build.mjs 里复算一遍，避免两处口径漂移）。
+  const productLastmod = (p, slug, loc) => changedSlugs.has(slug)
+    ? lastmod
+    : (prevLastmod.get(loc) || p.addedAt);
+  console.log(`[build] sitemap: ${changedSlugs.size}/${sorted.length} 个产品页 SEO 文案发生变化，其余沿用旧 lastmod`);
   // [SEO] 周报归档：每周一个永久 URL（详见 buildWeeklyArchive 注释）。
   // 必须在 sitemap 之前生成 —— sitemap 要把这些 URL 一并收录。
   const weeklyArchive = buildWeeklyArchive(sorted, slugMap);
@@ -2837,7 +2928,8 @@ async function main() {
   // 英文版页面（/en/*，共 11 页）。slug 与 EN_RANKINGS / EN_SCENARIOS 一一对应
   // （同名 key 由 RANKINGS / SCENARIOS 驱动），故此处可直接复用。
   // 只有一个英文首页时收录它，其余 10 页按 slug 逐条列出。
-  sitemapUrls.push(`  <url><loc>${SITE_URL}/en/</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`);
+  // [SEO P1] 与 en/index.html 的 canonical 保持同一 200 终态（/en/ 是 301）
+  sitemapUrls.push(`  <url><loc>${SITE_URL}/en/index.html</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`);
   sitemapUrls.push(`  <url><loc>${SITE_URL}/en/c/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
   sitemapUrls.push(`  <url><loc>${SITE_URL}/en/best/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
   sitemapUrls.push(`  <url><loc>${SITE_URL}/en/weekly.html</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
@@ -2859,7 +2951,8 @@ async function main() {
   }
   for (const p of sorted) {
     const slug = slugMap.get(p.id);
-    sitemapUrls.push(`  <url><loc>${SITE_URL}/en/p/${slug}.html</loc><lastmod>${p.addedAt}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`);
+    const loc = `${SITE_URL}/en/p/${slug}.html`;
+    sitemapUrls.push(`  <url><loc>${loc}</loc><lastmod>${productLastmod(p, slug, loc)}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`);
   }
   for (const [cat, catSlug] of Object.entries(CATEGORY_SLUGS)) {
     sitemapUrls.push(`  <url><loc>${SITE_URL}/c/${catSlug}.html</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`);
@@ -2867,7 +2960,8 @@ async function main() {
   }
   for (const p of sorted) {
     const slug = slugMap.get(p.id);
-    sitemapUrls.push(`  <url><loc>${SITE_URL}/p/${slug}.html</loc><lastmod>${p.addedAt}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
+    const loc = `${SITE_URL}/p/${slug}.html`;
+    sitemapUrls.push(`  <url><loc>${loc}</loc><lastmod>${productLastmod(p, slug, loc)}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -3233,9 +3327,19 @@ ${sections}
     const withFavicon = injectFavicon(withDeck);
     const withBeian = injectBeian(withFavicon);
     const html = file.startsWith("en/") ? withBeian : withFooterCats(withBeian);
+    // [SEO P1] CLS 修复：给缺尺寸的 <img> 补 16:9 固有宽高，让浏览器在 CSS/图片
+    // 到位前就能推断占位比例。实测首页 26/26 张图缺 width/height（22 张来自外域
+    // oss.cakegrowth.cn）。站点图位 CSS 已统一 aspect-ratio:16/9 + object-fit:cover
+    // 且 width:100%，CSS 会覆盖 HTML 的呈现属性，因此**不改变实际排版**，只补比例信号。
+    // 已有宽高的小图（备案图标 16x16、赞赏码 160x160）保留真实尺寸不动。
+    const withImgDims = html.replace(/<img\b([^>]*)>/g, (tag, attrs) => {
+      if (/\bwidth=/.test(attrs) && /\bheight=/.test(attrs)) return tag;
+      const cleaned = attrs.replace(/\s+(?:width|height)=["'][^"']*["']/g, "");
+      return `<img${cleaned} width="1200" height="675">`;
+    });
     // Relative cover URLs support both the custom domain and the GitHub Pages project subpath.
     const prefix = "../".repeat(file.split("/").length - 1);
-    return html.replace(/(\bsrc=")\/(shots\/)/g, `$1${prefix}$2`);
+    return withImgDims.replace(/(\bsrc=")\/(shots\/)/g, `$1${prefix}$2`);
   };
 
   // [SEO P1-1] i18n.js 运行时字典里也有写死的旧数字，切语言时 deck 会被覆盖回旧数。
@@ -3359,7 +3463,7 @@ ${sections}
       indexInCategory.get(p.id)[cat] = i + 1;
     });
   }
-  const uniqueCtx = { byMakerIdx, byDateIdx, byCategoryStat, indexInCategory };
+  const uniqueCtx = { byMakerIdx, byDateIdx, byCategoryStat, indexInCategory, total };
 
   // 产品详情页
   let generatedProducts = 0;

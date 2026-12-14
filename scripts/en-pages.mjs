@@ -503,7 +503,10 @@ export function buildEnglishPages(ctx) {
       ...base,
       title: `${BRAND_EN_FULL} — ${EN_HOME.title}`,
       desc: homeDesc,
-      canonical: `${siteUrl}/en/`,
+      // [SEO P1] /en/ 在 edgeone.json 里 301 → /en/index.html，canonical 与
+      // hreflang="en" 必须指向 200 终态，否则中英首页的 hreflang 集群不一致
+      // （中文首页指 /en/index.html、英文首页指 /en/），且 canonical 落在跳转 URL 上。
+      canonical: `${siteUrl}/en/index.html`,
       zhUrl: `${siteUrl}/`,
       footer: homeFooter,
       jsonLd: [faqLD(EN_HOME.faq)],
@@ -1084,10 +1087,25 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
     ? `<p class="u-note">${MT_NOTE} <a href="${siteUrl}/p/${slug}.html" hreflang="zh-CN" lang="zh-CN">中文原页 ↗</a></p>`
     : `<p class="u-note">This entry's English translation is not ready yet — the original Chinese description is shown. <a href="${siteUrl}/p/${slug}.html" hreflang="zh-CN" lang="zh-CN">中文原页 ↗</a></p>`;
 
+  // [SEO P0] title 已是 `${name} — ${catEn} by indie developers | Indie Maker`
+  // （英文 50-70 字符，已达 SERP 口径），保持不动以免影响既有英文排名。
+  // 但原 metaDesc 直接落上游译文，短描述页只有 40-80 字符、且 300 字符上限
+  // 远超摘要截断线；这里补齐站点真实口径并把上限收到 160 字符。
   const title = `${enNameOf(p)} — ${catEn} by indie developers | Indie Maker`;
-  const metaDesc = hasEn
-    ? (descEn.length > 300 ? descEn.slice(0, 297) + "..." : descEn)
-    : `${enNameOf(p)} — a ${catEn.toLowerCase()} tool by ${enMakerOf(p)}. English translation pending.`;
+  // 预算分配：Category 与站点口径尾巴是完整语义单元，先扣掉，剩余给上游译文；
+  // 截断收在单词边界，避免「…open-source...」这类破损摘要。
+  const enCatPart = ` Category: ${catEn}.`;
+  const enDescTail = " Listed in AI Indie Maker, synced daily from an open-source repository.";
+  const enBudget = 160 - enCatPart.length - enDescTail.length;
+  let enDescBody = hasEn
+    ? descEn
+    : `${enNameOf(p)} is a ${catEn.toLowerCase()} project by ${enMakerOf(p)}. English translation pending.`;
+  if (enDescBody.length > enBudget) {
+    const cut = enDescBody.slice(0, Math.max(0, enBudget - 3));
+    const stop = cut.lastIndexOf(" ");
+    enDescBody = `${(stop > 30 ? cut.slice(0, stop) : cut).replace(/[\s,.;:]+$/, "")}...`;
+  }
+  const metaDesc = `${enDescBody}${enCatPart}${enDescTail}`;
 
   return shell({
     siteUrl,
@@ -1212,7 +1230,7 @@ export function buildEnglishDeepPages(ctx) {
   // 2026-12-11：榜单反查索引由 build.mjs 传入（与中文页共用同一份 RANKINGS 反查结果）
   RANKING_INDEX = ctx.rankingIndex || null;
   const { siteUrl, umamiScript, organizationLd, projects, slugMap, categorySlugs, descEnMap, relatedMap, primaryCatMap, allCats } = ctx;
-  const base = { siteUrl, umamiScript, organizationLd, categorySlugs };
+  const base = { siteUrl, umamiScript, organizationLd, categorySlugs, total: projects.length };
   const pages = [];
 
   for (const p of projects) {
