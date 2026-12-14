@@ -1632,3 +1632,16 @@ html[lang="en"] .rank-v2 .rk-scenes > a span { min-width: 0; overflow-wrap: anyw
   .site-header .nav-strip .nav-cta { padding: 0 8px; }
   .site-header .nav-strip .nav-cta svg { width: 10px; height: 10px; }
 }
+
+/* [2026-12-13 移动端] 栏目条是可横滑的，但英文 5 项 + 收录共 475px，在 358px 容器里
+   从中间截断（"Open sou…"），看起来像排版坏了。两步处理：
+   1) 收录按钮在窄屏改用短文案，省出 ~45px；
+   2) 右侧加渐隐遮罩，明确表达「还能继续滑」，截断不再像故障。 */
+@media (max-width: 767px) {
+  .site-header .nav-strip .nav-cta-full { display: none; }
+  .site-header .nav-strip .nav-cta-short { display: inline; }
+  .site-header .nav-strip {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+  }
+}
