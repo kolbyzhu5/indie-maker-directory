@@ -18830,5 +18830,57 @@
  "programmer-20261214-ztxtech-ztxexp": {
   "descEn": "Python experiment management tool, which stores each set of parameters, running status and indicators locally. When expanding the parameter grid, you can skip successful combinations, and then use pandas to compare the old and new results.",
   "at": "2026-12-13"
+ },
+ "main-20261214-xiaofengzii-screen-issues": {
+  "descEn": "An online screen detection tool that uses full-screen solid color to help ordinary users check for dead pixels, bright spots and light leaks on mobile phones, notebooks and monitors. No installation or registration is required (free)",
+  "at": "2026-12-14"
+ },
+ "main-20261214-my19940202-voicecard": {
+  "descEn": "An audio-to-card note-taking tool that organizes recordings into shareable cards with summaries, steps and timelines, making it reader-friendly.",
+  "at": "2026-12-14"
+ },
+ "main-20261214-kiya0908-secret-santa-generator": {
+  "descEn": "Christmas gift exchange lottery tool, paste the list and shuffle it locally in the browser. You can set exclusion rules, gift budget and exchange date. It only generates a private link and sends it to the group. Each person enters his or her name and only sees his or her partner. No email is accepted, no registration is required, starting from 3 people, unlimited number of people (free)",
+  "at": "2026-12-14"
+ },
+ "main-20261214-kiya0908-santagiftai": {
+  "descEn": "Use 1 or 2 photos to generate a video of Santa Claus delivering gifts. You can choose the scene of a rooftop crane or a dancing chimney. Export as a 10-second 9:16 vertical screen MP4 with native sound and no watermark. Buy points per view (30 points starting at $2.99). Points will be automatically refunded if the generation fails.",
+  "at": "2026-12-14"
+ },
+ "main-20261214-kiya0908-magi-2-play": {
+  "descEn": "Sand AI's MAGI-2 model is a third-party web studio that inputs prompt words or uses first and last frames and up to 20 pictures/videos/audio references to generate 4 to 30 seconds of 1080p 25fps clips. Dialogue, foley, and soundtrack are generated in the same pass. Billing is based on 6 points per second. Failure to do so will result in a full refund automatically. There is no affiliation or endorsement relationship with Sand AI.",
+  "at": "2026-12-14"
+ },
+ "main-20261214-domainsun-luckhub-余位雷达": {
+  "descEn": "The scarcity replenishment and reservation remaining space reminder tool covers Apple China official purchase and self-pickup at direct-operated stores, Shenzhen public rental housing subscriptions, public recruitment and top-level hospital recruitment, Global Entry 144 airport interviews, and Kyoto Nintendo Museum refunds; open it to check the current remaining space for free in real time, and push real-time reminders through email, Telegram, DingTalk, Enterprise WeChat or WeChat when the number is released or replenishment changes (supports Chinese and English bilingual)",
+  "at": "2026-12-14"
+ },
+ "main-20261214-isthis-labs-isthissong-ai": {
+  "descEn": "AI music detection tool, checks songs locally in the browser, can check file tags, listen back to suspicious clips marked in the report, and also supports batch checking and exporting results, without uploading the audio",
+  "at": "2026-12-14"
+ },
+ "main-20261214-niyongsheng-copycraft-字帖工坊": {
+  "descEn": "Practice copybook generation tool, supports 24 types of copybooks such as names, Chinese characters, pinyin, ancient poems, English words, mathematical operations, etc. Customize fonts and grids and export to A4 PDF/Word. Free on the Web. Can be used offline on macOS/Windows/Linux desktop. All content is generated locally and does not need to be uploaded.",
+  "at": "2026-12-14"
+ },
+ "programmer-20261214-opusnewbee-pixel-useflowapi-mcp-n8n-节点": {
+  "descEn": "Unify 26 AI picture and video models such as Nano Banana 3, FLUX 3.1, Seedance 2.5, Kling 4.0, Veo 3.1, HappyWan, etc. into a single set of interfaces with pay-per-view/per-second fixed dollar pricing. Automatic full refunds for generation failure or timeout; provide installation-free remote Streamable HTTP MCP, open source local package `npx -y @useflowapi/mcp` and n8n community node `n8n-nodes-useflowapi`, with $0 test Key, you can run through all tools first - [MCP source code](https://github.com/opusnewbee-pixel/useflowapi-mcp) / [n8n node source code](https://github.com/opusnewbee-pixel/n8n-nodes-useflowapi)",
+  "at": "2026-12-14"
+ },
+ "main-20260529-tonik-ai-独立制造所": {
+  "descEn": "indiemaker.cn is a free, no-bid ranking directory of independent developers' works. This list is searchable, filterable, and automatically synchronized daily in a visual version that supports retrieval by category and task.",
+  "at": "2026-12-14"
+ },
+ "main-20260529-tonik-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2026-12-14"
+ },
+ "main-20260529-tonik-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2026-12-14"
+ },
+ "main-20260529-tonik-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2026-12-14"
  }
 }
