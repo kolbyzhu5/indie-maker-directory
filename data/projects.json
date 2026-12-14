@@ -4,30 +4,408 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-14T04:23:00.716Z",
-  "upstreamHash": "9638ff37fe0556ba7f9bd924d4f16822af2cf0bedc414768b7dbb359531704b3",
+  "generatedAt": "2026-12-14T14:04:49.044Z",
+  "upstreamHash": "25f740b37961843a185f7d05c6f5fe4983e8691ed067decfdc287d2d709714aa",
   "counts": {
-    "total": 4380,
-    "main": 3612,
-    "programmer": 536,
-    "game": 232,
-    "custom": 162
+    "total": 4425,
+    "main": 3653,
+    "programmer": 538,
+    "game": 234,
+    "custom": 188
   },
   "categoryCounts": {
-    "文档办公": 466,
-    "免费工具": 1168,
-    "音视频": 805,
-    "效率工具": 622,
-    "教育学习": 248,
-    "浏览器扩展": 549,
-    "图片工具": 862,
-    "AI 工具": 1547,
-    "开发工具": 891,
-    "社交社区": 156,
-    "生活服务": 153,
-    "游戏娱乐": 252
+    "AI 工具": 1567,
+    "开发工具": 900,
+    "浏览器扩展": 555,
+    "游戏娱乐": 258,
+    "免费工具": 1191,
+    "文档办公": 472,
+    "音视频": 819,
+    "教育学习": 251,
+    "图片工具": 871,
+    "效率工具": 623,
+    "社交社区": 157,
+    "生活服务": 154
   },
   "projects": [
+    {
+      "id": "main-20261214-rabbit-1014-quotafoil",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "rabbit-1014",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/rabbit-1014"
+        }
+      ],
+      "name": "Quotafoil",
+      "url": "https://zhuankuai.com/o/bread/uEBXm3iPV",
+      "status": "online",
+      "description": "面向自由职业者和工作室的离线 AI 账单分摊工具，手填或导入 CSV 就能按项目用量把一张总账单拆分到各个客户名下，为每位客户单独导出只含自己项目的费用明细；解压后用浏览器打开即用、无需 API 密钥，免费体验版可试算 5 行，完整版 19.90 元买断",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-khk11030808-cmd-vivytv",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "vivy",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/khk11030808-cmd"
+        }
+      ],
+      "name": "vivyTV",
+      "url": "https://vivyv.com",
+      "status": "online",
+      "description": "自己维护的番剧在线观看站，打开就能直接看，站内不放广告、没有弹窗，也不用注册账号",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-tomato-hug-星奈-sena-prompt-pet",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "胡方捷",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tomato-hug"
+        }
+      ],
+      "name": "星奈 Sena Prompt Pet",
+      "url": "https://sena.douqu.online/",
+      "status": "online",
+      "description": "开源桌面应用，按 ⌥E 在任意文本框把粗糙草稿原地改写成结构化提示词，解决 AI 理解人类话语的最后一公里，桌宠会随打字弹钢琴，支持 macOS/Windows",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/tomato-hug/sena-prompt-pet"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-h1431532403240-宅k",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "宅K 开发者",
+      "city": "台湾",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/h1431532403240"
+        }
+      ],
+      "name": "宅K",
+      "url": "https://hitokara.app/zh-hant/",
+      "status": "online",
+      "description": "Apple Music 的 KTV 歌词 App，放歌时歌词像 KTV 一样逐字变色，日文歌汉字自动标振假名、可切罗马拼音，对唱歌曲按声部变色，Apple TV 版可用手机点歌、多人一起点，iPhone、iPad、Mac 都能装；歌词显示免费，MV 背景属进阶版（年订阅 NT$390、月订阅 NT$60 或 NT$790 买断，含 7 天试用），唱整首需订阅 Apple Music；仅台湾、日本、美国等区上架，中国大陆区暂未提供",
+      "extraLinks": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/tw/app/id6825262422"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-i-smile-textend",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "数字黑森林",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/i-smile"
+        }
+      ],
+      "name": "Textend",
+      "url": "https://textend.app/zh",
+      "status": "online",
+      "description": "面向 AI 时代的 Markdown 编辑器，在原文旁核对前后矛盾的日期、数字，预览改动后逐条采纳或留作批注，支持 Mac 和 Windows，基础编辑免费，AI 功能需自配服务",
+      "extraLinks": [
+        {
+          "label": "实机演示",
+          "url": "https://textend.app/zh/videos#whole-draft-review"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-i-smile-sonano",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "数字黑森林",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/i-smile"
+        }
+      ],
+      "name": "Sonano",
+      "url": "https://sonano.app/zh/",
+      "status": "online",
+      "description": "Mac 本地 AI 配音和转写工具，脚本改一句就只重做那一句，保留其他段落的原声，免费版每天可配音 5,000 字符、转写 30 分钟，需 Apple 芯片和 macOS 26 或更高版本",
+      "extraLinks": [
+        {
+          "label": "多角色试听",
+          "url": "https://sonano.app/zh/agent#agent-case"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-jacky-splitimagetolayers",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Jacky",
+      "city": "上海",
+      "makerLinks": [],
+      "name": "SplitImageToLayers",
+      "url": "https://splitimagetolayers.com",
+      "status": "online",
+      "description": "浏览器端的 AI 分层工具，把一张平面 JPG/PNG/WebP 拆成 4 或 6 张对齐的透明 RGBA 图层，背景按被遮挡的层次重建而不是掏一个洞，可导出多图层 PSD 和透明 PNG 包；有 1 积分水印预览，正式出图按一次性积分包购买、无订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-pengtao199-apppad",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Pengtao",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pengtao199"
+        }
+      ],
+      "name": "AppPad",
+      "url": "https://apppad.app/",
+      "status": "online",
+      "description": "macOS 26 的启动台替代启动器，光标旁面板不遮当前窗口，也能切全屏应用网格；支持文件夹、拖拽排序、键盘导航与触控板手势，原生 SwiftUI、Apple 公证、免账号，免费版可日常使用，Pro 一次买断 $4.99 起（支持 Apple 芯片与 Intel）",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-flapflops3-self-coverflow",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Flapflops3",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Flapflops3"
+        }
+      ],
+      "name": "Self Coverflow",
+      "url": "https://github.com/Flapflops3/Self-Coverflow",
+      "status": "online",
+      "description": "在桌面把专辑封面排成唱片架，滚动找到想听的一张双击播放，收进 Windows 11 任务栏后又能上拉看同步歌词；可跟随本机已登录的音乐 App，也能直接播放本地 MP3 与 FLAC，Windows、macOS、Debian/Ubuntu 都有安装包",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/Flapflops3/Self-Coverflow/releases/tag/v1.0.0-beta.8"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-gourdinthramer406-cyber-virtue-test",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "gourdinthramer406-cyber",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gourdinthramer406-cyber"
+        }
+      ],
+      "name": "Virtue Test",
+      "url": "https://virtuestest.app/",
+      "status": "online",
+      "description": "七美德人格测验，28 条陈述分别算出七项美德分数并画成雷达图卡片，可下载 PNG 结果图、分享结果链接或和朋友比结果，不需要注册账号（免费）",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-mingmeienglishstudio-明媚英语",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "明媚开发工作室",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MingmeiEnglishStudio"
+        }
+      ],
+      "name": "明媚英语",
+      "url": "https://english.mingmeilab.com/",
+      "status": "online",
+      "description": "跨平台离线英语学习软件，导入 MDX 词典和英文原版书后边读边查词，用字幕逐句精听跟读，按计划复习收藏的生词与例句，学习记录可跨设备同步；Windows 当前为 Alpha 体验版",
+      "extraLinks": [
+        {
+          "label": "下载页",
+          "url": "https://english.mingmeilab.com/download/"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "开发工具",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-kaiorahubdesk-seo-genjutsu-ai",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "kaiorahubdesk-seo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kaiorahubdesk-seo"
+        }
+      ],
+      "name": "Genjutsu AI",
+      "url": "https://genjutsuai.dev/",
+      "status": "online",
+      "description": "独立的网页版 AI 视频编辑与特效工具，做角色替换与跨帧场景重绘，保留原片段的构图、人物动作和镜头运动，只重写画面与风格；免登录可先免费生成 720p 首帧预览，Google 登录再送 1 次 4 秒 Lite 预览，正式视频按积分包购买、无订阅（与 Higgsfield Genjutsu 无关）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-kaiorahubdesk-seo-image-to-image-ai",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "kaiorahubdesk-seo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kaiorahubdesk-seo"
+        }
+      ],
+      "name": "Image to Image AI",
+      "url": "https://imagetoimageai.run/",
+      "status": "online",
+      "description": "浏览器端 AI 图生图工具，上传照片、草图或商品图，用提示词或 25 种以上风格模板在保留构图的前提下重绘风格与背景，免注册、出图无水印，免费额度用完后按积分包购买",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-kaiorahubdesk-seo-petpicto",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "kaiorahubdesk-seo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kaiorahubdesk-seo"
+        }
+      ],
+      "name": "PetPicto",
+      "url": "https://petpicto.com/",
+      "status": "online",
+      "description": "宠物与人像合拍影棚，把分开拍摄的宠物照和家人的照片合成一张光影自然的影棚肖像，先免费生成 3 张带水印预览，满意后单张 $19、3 张 $33 买断，无订阅",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261214-kaiorahubdesk-seo-jpeg-to-pdf",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "kaiorahubdesk-seo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kaiorahubdesk-seo"
+        }
+      ],
+      "name": "JPEG to PDF",
+      "url": "https://jpegtopdf.org/",
+      "status": "online",
+      "description": "纯浏览器本地运行的 JPG/JPEG 转 PDF 与合并工具，拖拽排好顺序、选好纸张尺寸就导出单个 PDF，图片全程在本机转换不上传，不需要注册、无水印（免费）",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261214-xiaofengzii-screen-issues",
       "edition": "main",
@@ -147,6 +525,30 @@
       "source": "upstream"
     },
     {
+      "id": "main-20261214-kiya0908-makeheadbop",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "kiya0908",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kiya0908"
+        }
+      ],
+      "name": "MakeHeadBop",
+      "url": "https://makeheadbop.net",
+      "status": "online",
+      "description": "浏览器里的点头动画生成器，上传 1 到 4 张照片（自拍、动漫 OC、宠物），选好风格和 phonk 节拍后自动把头部抠成透明图层跟着鼓点点头，支持单人或多头排队，导出 MP4 与 GIF，可实时调 BPM 和点头角度；免登录每天 1 次 AI 分层、本地快切不限次，积分包 $4.99 起一次买断、无订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20261214-domainsun-luckhub-余位雷达",
       "edition": "main",
       "addedAt": "2026-12-14",
@@ -229,6 +631,58 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261214-flapflops3-paperfold",
+      "edition": "programmer",
+      "addedAt": "2026-12-14",
+      "maker": "Flapflops3",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Flapflops3"
+        }
+      ],
+      "name": "Paperfold",
+      "url": "https://github.com/Flapflops3/Paperfold",
+      "status": "online",
+      "description": "在 Codex 里用产品截图和更新日志制作折页说明书，每个主题占两页，一页看图，一页看操作步骤，可导出 PDF 或单个 HTML 文件，读者用浏览器就能离线翻页、双击铺开、点击折痕收起",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/Flapflops3/Paperfold/releases/tag/v1.0.0"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261214-yujxzjcn-hidesign",
+      "edition": "programmer",
+      "addedAt": "2026-12-14",
+      "maker": "YujxZJCN",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/YujxZJCN"
+        }
+      ],
+      "name": "HiDesign",
+      "url": "https://github.com/YujxZJCN/HiDesign",
+      "status": "online",
+      "description": "给产品、设计和前端团队用的产品原型工作台，把「梳理需求方向 → 内置 Excalidraw 画多页线框图 → 生成可交互 HTML 原型并直接拖拽改 DOM 或圈选批注改稿」放在同一套本地环境里；支持接入自有大模型 API、多人协作评论与版本树视觉对比，Node.js 或 Docker 一行命令即可本地自托管（Apache-2.0 开源）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261214-opusnewbee-pixel-useflowapi-mcp-n8n-节点",
       "edition": "programmer",
       "addedAt": "2026-12-14",
@@ -306,6 +760,505 @@
         "效率工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "game-20261214-titanicccc-grapes-with-me",
+      "edition": "game",
+      "addedAt": "2026-12-14",
+      "maker": "Titanicccc",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Titanicccc"
+        }
+      ],
+      "name": "Grapes With Me",
+      "url": "https://grapeswith.me/",
+      "status": "online",
+      "description": "2027 跨年「桌下吃 12 颗葡萄」互动许愿盘与 12 声钟声节奏小游戏（英文/西语双轨），支持好友匿名贴愿望、0.95 秒节拍互动、2027 命运特调与 9:16 跨年海报免费导出，纯网页免注册即开即玩",
+      "extraLinks": [
+        {
+          "label": "西语版",
+          "url": "https://grapeswith.me/es"
+        }
+      ],
+      "categories": [
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261214-hongcsd-petthiscat",
+      "edition": "game",
+      "addedAt": "2026-12-14",
+      "maker": "hongcsd",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hongcsd"
+        }
+      ],
+      "name": "PetThisCat",
+      "url": "https://petthiscat.com/",
+      "status": "online",
+      "description": "在手机或电脑上给猫挠下巴、梳毛，听着呼噜声调雨声和炉火声，还能分享猫窝让朋友挂礼物、留定时揭晓的纸条（英文网页游戏，基础玩法免费免登录，定制画像等另付费）",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "custom-20261214-162",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "MandoTalk",
+      "city": "",
+      "makerLinks": [],
+      "name": "MandoTalk",
+      "url": "https://mandotalk.com/",
+      "status": "online",
+      "description": "免注册的双语练习网站,中文学习者可以逐句跟读视频并回听录音,英语学习者可以用场景词卡和拼写游戏复习错词。",
+      "extraLinks": [],
+      "categories": [
+        "教育学习"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-163",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Macswarm Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Macswarm",
+      "url": "https://macswarm.com/",
+      "status": "online",
+      "description": "A hosted Mac for Claude Code and Codex agents, per Pod-hour.",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-164",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "wangzifan",
+      "city": "",
+      "makerLinks": [],
+      "name": "ClearFrame 视频去背景",
+      "url": "https://bgrm.video/zh?utm_source=indiemaker.cn&utm_medium=referral&utm_campaign=bl32_1212b",
+      "status": "online",
+      "description": "将录好的主播开场短片抠成带原声的透明 WebM,叠在 OBS 游戏画面上。样片和本地透明度检测免费,处理自己的视频按秒收积分。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-165",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "ohmytt",
+      "city": "",
+      "makerLinks": [],
+      "name": "ohmytt",
+      "url": "https://ohmytt.com/",
+      "status": "online",
+      "description": "ohmytt is a browser tool for finding public TikTok profiles. Enter a username, numeric user ID or profile link and review visible account details, follower coun",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "社交社区"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-166",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Riffovia",
+      "city": "",
+      "makerLinks": [],
+      "name": "Riffovia 混音工作台",
+      "url": "https://aisongremix.com/studio",
+      "status": "online",
+      "description": "想知道自己录的一段旋律适不适合做成 Lo-fi?在浏览器里从同一拍切换原声和混音试听,选好效果后导出 WAV。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-167",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "CompressVid Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "CompressVid",
+      "url": "https://compressvid.io/zh-cn",
+      "status": "online",
+      "description": "免费的在线视频压缩工具:先定目标体积(如 Discord 18MB、邮件附件 22MB),上传 MP4/MOV/MKV/WebM,云端压缩后下载无水印的更小 MP4。免安装,游客不注册也能用。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-168",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Zifan Wang",
+      "city": "",
+      "makerLinks": [],
+      "name": "RSP Editor AI",
+      "url": "https://rspeditor.app/zh/templates/seamless-minimal-studio",
+      "status": "online",
+      "description": "对照原图和柔光棚拍示例,用自己的自拍制作纯色背景头像,也可以免费复制人像编辑提示词。新账号可免费生成一张。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-169",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "ZifanWang1996",
+      "city": "",
+      "makerLinks": [],
+      "name": "CopyPlaintext",
+      "url": "https://copyplaintext.com/",
+      "status": "online",
+      "description": "从网页或 PDF 摘录资料时,去掉原来的字体和颜色,合并段内硬换行,保留真正的段落。清理规则可以分享,原文留在自己的浏览器里。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-170",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "plainfix operator",
+      "city": "",
+      "makerLinks": [],
+      "name": "plainfix",
+      "url": "https://plainfix-vending-machine.deed.page/",
+      "status": "online",
+      "description": "Submitted by the plainfix operator. Free offline rule-based writing check in one HTML file (not an AI writing service): paste a short text or page and see what",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-171",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Video Extend",
+      "city": "",
+      "makerLinks": [],
+      "name": "Video Extend",
+      "url": "https://video-extend.com/",
+      "status": "online",
+      "description": "AI video extender that continues a short clip with consistent motion, style and scene detail. Upload a video, describe what happens next and generate new frames",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-173",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Face Scorecard(独立项目)",
+      "city": "",
+      "makerLinks": [],
+      "name": "Face Scorecard",
+      "url": "https://facescorecard.com/",
+      "status": "online",
+      "description": "浏览器本地分析人像照片,显示68个面部标记点、分数区间和复拍建议,可用免费样片体验。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-174",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Unkrillion",
+      "city": "",
+      "makerLinks": [],
+      "name": "Unkrillion",
+      "url": "https://unkrillion.app/",
+      "status": "online",
+      "description": "A free daily reverse-trivia browser game: write the rarest prompt for each of seven answers.",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-175",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "iFMHY",
+      "city": "",
+      "makerLinks": [],
+      "name": "iFMHY",
+      "url": "https://ifmhy.org/",
+      "status": "online",
+      "description": "Free resource directory that groups useful websites and browser tools by topic, with a beginner guide, topic index and on-site search.",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-176",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Wang Xiaochun",
+      "city": "",
+      "makerLinks": [],
+      "name": "RapDuo.io",
+      "url": "https://rapduo.io/",
+      "status": "online",
+      "description": "浏览器端 AI Rap 生成器:从主题或自写歌词生成歌词、完整歌曲与短音乐视频;注册后首 3 次歌词请求免费,歌曲和视频使用付费积分。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-177",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "PNG Snap 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "PNG Snap",
+      "url": "https://pngsnap.com/",
+      "status": "online",
+      "description": "在浏览器里一键去掉图片背景,检查边缘后直接下载透明 PNG,免费、不用注册、没有水印,大多数电脑上图片不出本机。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-178",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "PPT2Video",
+      "city": "",
+      "makerLinks": [],
+      "name": "PPT2Video",
+      "url": "https://ppt2video.video/",
+      "status": "online",
+      "description": "Upload a PowerPoint and export a narrated MP4 with AI voiceover and SRT captions.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-179",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Waymon Sam",
+      "city": "",
+      "makerLinks": [],
+      "name": "OpenMeWhen",
+      "url": "https://openmewhen.app/",
+      "status": "online",
+      "description": "为亲友写「当......时打开」的文字信。免费版可将 1–6 封信放进同一个链接,内容在浏览器处理,保存在链接片段中。可选付费版支持 7–12 封,由服务器加密保存信件并按设定日期开放。",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-180",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "waisam",
+      "city": "",
+      "makerLinks": [],
+      "name": "ParkingSim",
+      "url": "https://parkingsim.com/",
+      "status": "online",
+      "description": "ParkingSim is a free browser 3D parking simulator for learner drivers.",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "游戏娱乐",
+        "教育学习"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-181",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "SameButMe",
+      "city": "",
+      "makerLinks": [],
+      "name": "SameButMe",
+      "url": "https://samebutme.com/",
+      "status": "online",
+      "description": "上传1张照片即可将自己放进100+热门TikTok与Reels梗视频模板,保留原声与卡点,无水印导出MP4",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-182",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "DeedArc",
+      "city": "",
+      "makerLinks": [],
+      "name": "DeedArc Bridging Loan Calculator",
+      "url": "https://deedarc.com/tools/bridging-loan-calculator/",
+      "status": "online",
+      "description": "免费估算英国商业及投资物业过桥贷款的利息、费用和总成本。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-183",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Lee Grayson",
+      "city": "",
+      "makerLinks": [],
+      "name": "Cut AI Long Video to Shorts",
+      "url": "https://cutai.ai/long-video-to-shorts",
+      "status": "online",
+      "description": "Cut AI is an AI video editing and viral video suite; its Long Video to Shorts tool cuts a long video into short clips, and it connects to Claude, ChatGPT, and C",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-184",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Lee Grayson",
+      "city": "",
+      "makerLinks": [],
+      "name": "ViewMax australian accent generator",
+      "url": "https://viewmax.studio/australian-accent-generator",
+      "status": "online",
+      "description": "Free online Australian accent generator, plus a chat AI video studio that turns a story idea into a long video with consistent characters.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-185",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "Wang Xiaochun",
+      "city": "",
+      "makerLinks": [],
+      "name": "OpenShorts.io",
+      "url": "https://openshorts.io/",
+      "status": "online",
+      "description": "把长视频转换为带逐字字幕的竖屏短视频,自动挑选片段并生成社媒文案。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-186",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "SpringWang",
+      "city": "",
+      "makerLinks": [],
+      "name": "FilmLune",
+      "url": "https://filmlune.com/",
+      "status": "online",
+      "description": "用文字、图片和模板生成 AI 图片与短视频,并提供多种图像编辑工具。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261214-187",
+      "edition": "main",
+      "addedAt": "2026-12-14",
+      "maker": "WANG XIAOCHUN",
+      "city": "",
+      "makerLinks": [],
+      "name": "MapMC",
+      "url": "https://mapmc.app/",
+      "status": "online",
+      "description": "把真实地点的地图转成可下载的 Minecraft Java 或 Bedrock 世界。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261213-pocketaigc-seedtopic",
@@ -50967,6 +51920,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260605-mantoufan-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-06-05",
+      "maker": "馒头饭",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/mantoufan"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260605-mantoufan-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-06-05",
+      "maker": "馒头饭",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/mantoufan"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260605-mantoufan-独立星球",
+      "edition": "main",
+      "addedAt": "2026-06-05",
+      "maker": "馒头饭",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/mantoufan"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260605-mantoufan-独立观察",
+      "edition": "main",
+      "addedAt": "2026-06-05",
+      "maker": "馒头饭",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/mantoufan"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260604-imsg-aigptimage",
       "edition": "main",
       "addedAt": "2026-06-04",
@@ -51437,97 +52501,6 @@
         "AI 工具",
         "图片工具",
         "音视频"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260529-tonik-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-05-29",
-      "maker": "tonik",
-      "city": "杭州",
-      "makerLinks": [],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260529-tonik-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-05-29",
-      "maker": "tonik",
-      "city": "杭州",
-      "makerLinks": [],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260529-tonik-独立星球",
-      "edition": "main",
-      "addedAt": "2026-05-29",
-      "maker": "tonik",
-      "city": "杭州",
-      "makerLinks": [],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260529-tonik-独立观察",
-      "edition": "main",
-      "addedAt": "2026-05-29",
-      "maker": "tonik",
-      "city": "杭州",
-      "makerLinks": [],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },

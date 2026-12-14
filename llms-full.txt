@@ -1,10 +1,55 @@
-# AI 独立制造所 · 全部产品清单（4380）
+# AI 独立制造所 · 全部产品清单（4425）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-14（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3612）
+## 大众产品（3653）
+
+- **[Quotafoil](https://zhuankuai.com/o/bread/uEBXm3iPV)** — 开发者 rabbit-1014 · AI 工具 / 开发工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/quotafoil.html)
+  面向自由职业者和工作室的离线 AI 账单分摊工具，手填或导入 CSV 就能按项目用量把一张总账单拆分到各个客户名下，为每位客户单独导出只含自己项目的费用明细；解压后用浏览器打开即用、无需 API 密钥，免费体验版可试算 5 行，完整版 19.90 元买断
+
+- **[vivyTV](https://vivyv.com)** — 开发者 vivy · 未分类 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/vivytv.html)
+  自己维护的番剧在线观看站，打开就能直接看，站内不放广告、没有弹窗，也不用注册账号
+
+- **[星奈 Sena Prompt Pet](https://sena.douqu.online/)** — 开发者 胡方捷 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/sena-prompt-pet.html)
+  开源桌面应用，按 ⌥E 在任意文本框把粗糙草稿原地改写成结构化提示词，解决 AI 理解人类话语的最后一公里，桌宠会随打字弹钢琴，支持 macOS/Windows
+
+- **[宅K](https://hitokara.app/zh-hant/)** — 开发者 宅K 开发者（台湾） · 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/k.html)
+  Apple Music 的 KTV 歌词 App，放歌时歌词像 KTV 一样逐字变色，日文歌汉字自动标振假名、可切罗马拼音，对唱歌曲按声部变色，Apple TV 版可用手机点歌、多人一起点，iPhone、iPad、Mac 都能装；歌词显示免费，MV 背景属进阶版（年订阅 NT$390、月订阅 NT$60 或 NT$790 买断，含 7 天试用），唱整首需订阅 Apple Music；仅台湾、日本、美国等区上架，中国大陆区暂未提供
+
+- **[Textend](https://textend.app/zh)** — 开发者 数字黑森林 · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/textend.html)
+  面向 AI 时代的 Markdown 编辑器，在原文旁核对前后矛盾的日期、数字，预览改动后逐条采纳或留作批注，支持 Mac 和 Windows，基础编辑免费，AI 功能需自配服务
+
+- **[Sonano](https://sonano.app/zh/)** — 开发者 数字黑森林 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/sonano.html)
+  Mac 本地 AI 配音和转写工具，脚本改一句就只重做那一句，保留其他段落的原声，免费版每天可配音 5,000 字符、转写 30 分钟，需 Apple 芯片和 macOS 26 或更高版本
+
+- **[SplitImageToLayers](https://splitimagetolayers.com)** — 开发者 Jacky（上海） · AI 工具 / 浏览器扩展 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/splitimagetolayers.html)
+  浏览器端的 AI 分层工具，把一张平面 JPG/PNG/WebP 拆成 4 或 6 张对齐的透明 RGBA 图层，背景按被遮挡的层次重建而不是掏一个洞，可导出多图层 PSD 和透明 PNG 包；有 1 积分水印预览，正式出图按一次性积分包购买、无订阅
+
+- **[AppPad](https://apppad.app/)** — 开发者 Pengtao · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/apppad.html)
+  macOS 26 的启动台替代启动器，光标旁面板不遮当前窗口，也能切全屏应用网格；支持文件夹、拖拽排序、键盘导航与触控板手势，原生 SwiftUI、Apple 公证、免账号，免费版可日常使用，Pro 一次买断 $4.99 起（支持 Apple 芯片与 Intel）
+
+- **[Self Coverflow](https://github.com/Flapflops3/Self-Coverflow)** — 开发者 Flapflops3 · 音视频 / 开发工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/self-coverflow.html)
+  在桌面把专辑封面排成唱片架，滚动找到想听的一张双击播放，收进 Windows 11 任务栏后又能上拉看同步歌词；可跟随本机已登录的音乐 App，也能直接播放本地 MP3 与 FLAC，Windows、macOS、Debian/Ubuntu 都有安装包
+
+- **[Virtue Test](https://virtuestest.app/)** — 开发者 gourdinthramer406-cyber · 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/virtue-test.html)
+  七美德人格测验，28 条陈述分别算出七项美德分数并画成雷达图卡片，可下载 PNG 结果图、分享结果链接或和朋友比结果，不需要注册账号（免费）
+
+- **[明媚英语](https://english.mingmeilab.com/)** — 开发者 明媚开发工作室 · 音视频 / 开发工具 / 教育学习 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/project-5ff757.html)
+  跨平台离线英语学习软件，导入 MDX 词典和英文原版书后边读边查词，用字幕逐句精听跟读，按计划复习收藏的生词与例句，学习记录可跨设备同步；Windows 当前为 Alpha 体验版
+
+- **[Genjutsu AI](https://genjutsuai.dev/)** — 开发者 kaiorahubdesk-seo · AI 工具 / 音视频 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/genjutsu-ai-4061dd.html)
+  独立的网页版 AI 视频编辑与特效工具，做角色替换与跨帧场景重绘，保留原片段的构图、人物动作和镜头运动，只重写画面与风格；免登录可先免费生成 720p 首帧预览，Google 登录再送 1 次 4 秒 Lite 预览，正式视频按积分包购买、无订阅（与 Higgsfield Genjutsu 无关）
+
+- **[Image to Image AI](https://imagetoimageai.run/)** — 开发者 kaiorahubdesk-seo · AI 工具 / 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/image-to-image-ai-78885a.html)
+  浏览器端 AI 图生图工具，上传照片、草图或商品图，用提示词或 25 种以上风格模板在保留构图的前提下重绘风格与背景，免注册、出图无水印，免费额度用完后按积分包购买
+
+- **[PetPicto](https://petpicto.com/)** — 开发者 kaiorahubdesk-seo · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/petpicto.html)
+  宠物与人像合拍影棚，把分开拍摄的宠物照和家人的照片合成一张光影自然的影棚肖像，先免费生成 3 张带水印预览，满意后单张 $19、3 张 $33 买断，无订阅
+
+- **[JPEG to PDF](https://jpegtopdf.org/)** — 开发者 kaiorahubdesk-seo · 图片工具 / 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/jpeg-to-pdf.html)
+  纯浏览器本地运行的 JPG/JPEG 转 PDF 与合并工具，拖拽排好顺序、选好纸张尺寸就导出单个 PDF，图片全程在本机转换不上传，不需要注册、无水印（免费）
 
 - **[Screen Issues](https://www.screenissues.com/)** — 开发者 Feng Zeng · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/screen-issues.html)
   在线屏幕检测工具，用全屏纯色帮助普通用户检查手机、笔记本和显示器的坏点、亮点及漏光，无需安装或注册（免费）
@@ -21,6 +66,9 @@
 - **[Magi 2 Play](https://magi2play.com)** — 开发者 kiya0908 · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/magi-2-play.html)
   Sand AI 的 MAGI-2 模型第三方网页工作室，输入提示词或用首尾帧、最多 20 个图片/视频/音频参考，生成 4 到 30 秒 1080p 25fps 片段，对白、拟音与配乐在同一遍生成，按每秒 6 积分计费，失败自动全额退费；与 Sand AI 无隶属或背书关系
 
+- **[MakeHeadBop](https://makeheadbop.net)** — 开发者 kiya0908 · AI 工具 / 图片工具 / 浏览器扩展 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/makeheadbop.html)
+  浏览器里的点头动画生成器，上传 1 到 4 张照片（自拍、动漫 OC、宠物），选好风格和 phonk 节拍后自动把头部抠成透明图层跟着鼓点点头，支持单人或多头排队，导出 MP4 与 GIF，可实时调 BPM 和点头角度；免登录每天 1 次 AI 分层、本地快切不限次，积分包 $4.99 起一次买断、无订阅
+
 - **[LuckHub 余位雷达](https://slot.luckhub.cc/)** — 开发者 Domainsun（深圳） · 效率工具 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/luckhub.html)
   稀缺补货与预约余位提醒工具，覆盖 Apple 中国官翻与直营店自提、深圳公租房认租、事业编与三甲医院招考补录、Global Entry 144 机场面签及京都任天堂博物馆退票；打开即免费实时查看当前余位，放号或补货变动时通过邮件、Telegram、钉钉、企业微信或微信推送即时提醒（支持中英双语）
 
@@ -29,6 +77,81 @@
 
 - **[CopyCraft 字帖工坊](https://copycraft.looplooptech.com/)** — 开发者 niyongsheng · 文档办公 / 开发工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/copycraft.html)
   练字帖生成工具，支持姓名、汉字、拼音、古诗词、英文单词、数学运算等 24 种字帖，自定义字体与格子后导出 A4 PDF/Word，Web 免费，macOS/Windows/Linux 桌面端可离线使用，内容全部本地生成不上传
+
+- **[MandoTalk](https://mandotalk.com/)** — 开发者 MandoTalk · 教育学习 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/mandotalk.html)
+  免注册的双语练习网站,中文学习者可以逐句跟读视频并回听录音,英语学习者可以用场景词卡和拼写游戏复习错词。
+
+- **[Macswarm](https://macswarm.com/)** — 开发者 Macswarm Team · 开发工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/macswarm.html)
+  A hosted Mac for Claude Code and Codex agents, per Pod-hour.
+
+- **[ClearFrame 视频去背景](https://bgrm.video/zh?utm_source=indiemaker.cn&utm_medium=referral&utm_campaign=bl32_1212b)** — 开发者 wangzifan · AI 工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/clearframe.html)
+  将录好的主播开场短片抠成带原声的透明 WebM,叠在 OBS 游戏画面上。样片和本地透明度检测免费,处理自己的视频按秒收积分。
+
+- **[ohmytt](https://ohmytt.com/)** — 开发者 ohmytt · 免费工具 / 社交社区 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/ohmytt.html)
+  ohmytt is a browser tool for finding public TikTok profiles. Enter a username, numeric user ID or profile link and review visible account details, follower coun
+
+- **[Riffovia 混音工作台](https://aisongremix.com/studio)** — 开发者 Riffovia · 免费工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/riffovia.html)
+  想知道自己录的一段旋律适不适合做成 Lo-fi?在浏览器里从同一拍切换原声和混音试听,选好效果后导出 WAV。
+
+- **[CompressVid](https://compressvid.io/zh-cn)** — 开发者 CompressVid Team · 免费工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/compressvid.html)
+  免费的在线视频压缩工具:先定目标体积(如 Discord 18MB、邮件附件 22MB),上传 MP4/MOV/MKV/WebM,云端压缩后下载无水印的更小 MP4。免安装,游客不注册也能用。
+
+- **[RSP Editor AI](https://rspeditor.app/zh/templates/seamless-minimal-studio)** — 开发者 Zifan Wang · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/rsp-editor-ai.html)
+  对照原图和柔光棚拍示例,用自己的自拍制作纯色背景头像,也可以免费复制人像编辑提示词。新账号可免费生成一张。
+
+- **[CopyPlaintext](https://copyplaintext.com/)** — 开发者 ZifanWang1996 · 免费工具 / 文档办公 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/copyplaintext.html)
+  从网页或 PDF 摘录资料时,去掉原来的字体和颜色,合并段内硬换行,保留真正的段落。清理规则可以分享,原文留在自己的浏览器里。
+
+- **[plainfix](https://plainfix-vending-machine.deed.page/)** — 开发者 plainfix operator · 效率工具 / 文档办公 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/plainfix.html)
+  Submitted by the plainfix operator. Free offline rule-based writing check in one HTML file (not an AI writing service): paste a short text or page and see what
+
+- **[Video Extend](https://video-extend.com/)** — 开发者 Video Extend · AI 工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/video-extend.html)
+  AI video extender that continues a short clip with consistent motion, style and scene detail. Upload a video, describe what happens next and generate new frames
+
+- **[Face Scorecard](https://facescorecard.com/)** — 开发者 Face Scorecard(独立项目) · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/face-scorecard.html)
+  浏览器本地分析人像照片,显示68个面部标记点、分数区间和复拍建议,可用免费样片体验。
+
+- **[Unkrillion](https://unkrillion.app/)** — 开发者 Unkrillion · 游戏娱乐 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/unkrillion-86e7c7.html)
+  A free daily reverse-trivia browser game: write the rarest prompt for each of seven answers.
+
+- **[iFMHY](https://ifmhy.org/)** — 开发者 iFMHY · 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/ifmhy.html)
+  Free resource directory that groups useful websites and browser tools by topic, with a beginner guide, topic index and on-site search.
+
+- **[RapDuo.io](https://rapduo.io/)** — 开发者 Wang Xiaochun · AI 工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/rapduo-io.html)
+  浏览器端 AI Rap 生成器:从主题或自写歌词生成歌词、完整歌曲与短音乐视频;注册后首 3 次歌词请求免费,歌曲和视频使用付费积分。
+
+- **[PNG Snap](https://pngsnap.com/)** — 开发者 PNG Snap 团队 · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/png-snap.html)
+  在浏览器里一键去掉图片背景,检查边缘后直接下载透明 PNG,免费、不用注册、没有水印,大多数电脑上图片不出本机。
+
+- **[PPT2Video](https://ppt2video.video/)** — 开发者 PPT2Video · AI 工具 / 音视频 / 文档办公 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/ppt2video.html)
+  Upload a PowerPoint and export a narrated MP4 with AI voiceover and SRT captions.
+
+- **[OpenMeWhen](https://openmewhen.app/)** — 开发者 Waymon Sam · 生活服务 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/openmewhen.html)
+  为亲友写「当......时打开」的文字信。免费版可将 1–6 封信放进同一个链接,内容在浏览器处理,保存在链接片段中。可选付费版支持 7–12 封,由服务器加密保存信件并按设定日期开放。
+
+- **[ParkingSim](https://parkingsim.com/)** — 开发者 waisam · 免费工具 / 游戏娱乐 / 教育学习 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/parkingsim.html)
+  ParkingSim is a free browser 3D parking simulator for learner drivers.
+
+- **[SameButMe](https://samebutme.com/)** — 开发者 SameButMe · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/samebutme.html)
+  上传1张照片即可将自己放进100+热门TikTok与Reels梗视频模板,保留原声与卡点,无水印导出MP4
+
+- **[DeedArc Bridging Loan Calculator](https://deedarc.com/tools/bridging-loan-calculator/)** — 开发者 DeedArc · 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/deedarc-bridging-loan-calculator.html)
+  免费估算英国商业及投资物业过桥贷款的利息、费用和总成本。
+
+- **[Cut AI Long Video to Shorts](https://cutai.ai/long-video-to-shorts)** — 开发者 Lee Grayson · AI 工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/cut-ai-long-video-to-shorts.html)
+  Cut AI is an AI video editing and viral video suite; its Long Video to Shorts tool cuts a long video into short clips, and it connects to Claude, ChatGPT, and C
+
+- **[ViewMax australian accent generator](https://viewmax.studio/australian-accent-generator)** — 开发者 Lee Grayson · AI 工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/viewmax-australian-accent-generator.html)
+  Free online Australian accent generator, plus a chat AI video studio that turns a story idea into a long video with consistent characters.
+
+- **[OpenShorts.io](https://openshorts.io/)** — 开发者 Wang Xiaochun · AI 工具 / 免费工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/openshorts-io.html)
+  把长视频转换为带逐字字幕的竖屏短视频,自动挑选片段并生成社媒文案。
+
+- **[FilmLune](https://filmlune.com/)** — 开发者 SpringWang · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/filmlune.html)
+  用文字、图片和模板生成 AI 图片与短视频,并提供多种图像编辑工具。
+
+- **[MapMC](https://mapmc.app/)** — 开发者 WANG XIAOCHUN · 游戏娱乐 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/mapmc.html)
+  把真实地点的地图转成可下载的 Minecraft Java 或 Bedrock 世界。
 
 - **[SeedTopic](https://seedtopic.com/)** — 开发者 PocketAIGC（北京） · 未分类 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/seedtopic.html)
   出海品牌自助 Reddit 营销与版规预检平台，发帖前自动检查 Subreddit 版规和报价，提供登出态公网可见性核验与 48 小时删帖自动退分，按次积分无订阅
@@ -3039,7 +3162,7 @@
 - **[九曜印占](https://jiuyaoyinzhan.com)** — 开发者 Vadaski · AI 工具 / 效率工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-10-10 · [详情页](https://indiemaker.cn/p/project-7c38a5.html)
   印度占星（吠陀占星）排盘与 AI 解读网站，按天文历计算本命盘、大运与年盘，围绕一个问题可连续追问；出生时间记不准时可用几件人生大事做生辰校准，线索充分时收窄到分钟级；对话只存浏览器本地，简繁中文，排盘免费、AI 解读按点数计费
 
-- **[Genjutsu AI](https://genjutsuai.net/)** — 开发者 CoderLim（北京） · AI 工具 / 音视频 · 已上线 · 收录 2026-10-09 · [详情页](https://indiemaker.cn/p/genjutsu-ai.html)
+- **[Genjutsu AI](https://genjutsuai.net/)** — 开发者 CoderLim（北京） · AI 工具 / 音视频 · 已上线 · 收录 2026-10-09 · [详情页](https://indiemaker.cn/p/genjutsu-ai-fccbbd.html)
   AI 视频重风格化工具，保留原片段的主体、运动和镜头轨迹，只重写它周围的世界——换场景、换风格、换产品或换道具，上传视频加一句提示词即可
 
 - **[WorthCay](https://worthcay.com)** — 开发者 Cayden（上海） · 免费工具 · 已上线 · 收录 2026-10-09 · [详情页](https://indiemaker.cn/p/worthcay.html)
@@ -4827,6 +4950,18 @@
 - **[cv.cm 免费测试](https://cv.cm/zh-cn/tests/)** — 开发者 馒头饭 · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/cv-cm-fa25b3.html)
   125 个免费测试，有 MBTI、大五人格、骨架诊断、肤质测试、DND 阵营、哈利波特魔杖和动漫角色测试，9 种语言，答案只在浏览器里计分，不上传、不用注册
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 馒头饭 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/ai-26cb76.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 馒头饭 · 开发工具 / 免费工具 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/project-5fe698.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 馒头饭 · 开发工具 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/project-14d17f.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 馒头饭 · 浏览器扩展 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/project-14d5ff.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[AIGPTImage](https://aigptimage.org)** — 开发者 imsg · AI 工具 / 图片工具 · 已上线 · 收录 2026-06-04 · [详情页](https://indiemaker.cn/p/aigptimage.html)
   基于 GPT Image 2 的私有、生产级 AI 图像工作室
 
@@ -4889,18 +5024,6 @@
 
 - **[Zilivo AI](https://zilivo.io)** — 开发者 tonik（杭州） · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-05-29 · [详情页](https://indiemaker.cn/p/zilivo-ai.html)
   AI 图片和视频创作平台
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 tonik（杭州） · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-05-29 · [详情页](https://indiemaker.cn/p/ai-380ec7.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 tonik（杭州） · 开发工具 / 免费工具 · 已上线 · 收录 2026-05-29 · [详情页](https://indiemaker.cn/p/project-50a13a.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 tonik（杭州） · 开发工具 · 已上线 · 收录 2026-05-29 · [详情页](https://indiemaker.cn/p/project-e5ff67.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 tonik（杭州） · 浏览器扩展 · 已上线 · 收录 2026-05-29 · [详情页](https://indiemaker.cn/p/project-e603e7.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[banana video](https://bananavideo.ai/zh)** — 开发者 nanobanana-co · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-05-28 · [详情页](https://indiemaker.cn/p/banana-video.html)
   AI 视频与图像生成平台，集成 Veo 3.1、Nano Banana 2、GPT Image 2 和 Seedance 2.0 模型，支持文生图、图像编辑到电影级视频生成的全流程创作
@@ -10842,7 +10965,13 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（536）
+## 程序员版（538）
+
+- **[Paperfold](https://github.com/Flapflops3/Paperfold)** — 开发者 Flapflops3 · 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/paperfold.html)
+  在 Codex 里用产品截图和更新日志制作折页说明书，每个主题占两页，一页看图，一页看操作步骤，可导出 PDF 或单个 HTML 文件，读者用浏览器就能离线翻页、双击铺开、点击折痕收起
+
+- **[HiDesign](https://github.com/YujxZJCN/HiDesign)** — 开发者 YujxZJCN · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/hidesign.html)
+  给产品、设计和前端团队用的产品原型工作台，把「梳理需求方向 → 内置 Excalidraw 画多页线框图 → 生成可交互 HTML 原型并直接拖拽改 DOM 或圈选批注改稿」放在同一套本地环境里；支持接入自有大模型 API、多人协作评论与版本树视觉对比，Node.js 或 Docker 一行命令即可本地自托管（Apache-2.0 开源）
 
 - **[UseFlowAPI MCP & n8n 节点](https://useflowapi.com/mcp)** — 开发者 opusnewbee-pixel · AI 工具 / 图片工具 / 音视频 / 开发工具 / 社交社区 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/useflowapi-mcp-n8n.html)
   把 Nano Banana 3、FLUX 3.1、Seedance 2.5、Kling 4.0、Veo 3.1、HappyWan 等 26 款 AI 图片与视频模型统一成单套接口与按次/按秒固定美元计价，生成失败或超时自动全额退费；提供免安装远程 Streamable HTTP MCP、开源本地包 npx -y @useflowapi/mcp 与 n8n 社区节点 n8n-nodes-useflowapi，附 $0 测试 Key 可先跑通全部工具 - MCP 源码 / n8n 节点源码
@@ -12452,7 +12581,13 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（232）
+## 独立游戏（234）
+
+- **[Grapes With Me](https://grapeswith.me/)** — 开发者 Titanicccc · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/grapes-with-me.html)
+  2027 跨年「桌下吃 12 颗葡萄」互动许愿盘与 12 声钟声节奏小游戏（英文/西语双轨），支持好友匿名贴愿望、0.95 秒节拍互动、2027 命运特调与 9:16 跨年海报免费导出，纯网页免注册即开即玩
+
+- **[PetThisCat](https://petthiscat.com/)** — 开发者 hongcsd · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/petthiscat.html)
+  在手机或电脑上给猫挠下巴、梳毛，听着呼噜声调雨声和炉火声，还能分享猫窝让朋友挂礼物、留定时揭晓的纸条（英文网页游戏，基础玩法免费免登录，定制画像等另付费）
 
 - **[Flash 保存计划](https://flash.homes/)** — 开发者 rwv · 浏览器扩展 / 游戏娱乐 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/flash.html)
   中文 Flash 档案馆，保存了 24 万多份 SWF 文件，可以搜名字、看截图找回老游戏和动画，浏览器里就能玩，无需安装插件
@@ -12511,7 +12646,7 @@
 - **[Minellion](https://minellion.co/)** — 开发者 Jiguang · 浏览器扩展 / 游戏娱乐 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/minellion.html)
   每日七道 Minecraft 知识问答题，每题 30 秒，答出越冷门的答案挖得越深，浏览器打开就玩，无需下载和注册
 
-- **[Unkrillion](https://unkrillion.online/)** — 开发者 Jiguang · 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/unkrillion.html)
+- **[Unkrillion](https://unkrillion.online/)** — 开发者 Jiguang · 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/unkrillion-3932cb.html)
   答案已写在盘面上，你要为每个答案反写一条只贴合它的提示词，60 秒内作答、按贴合度与稀有度评分，每日一组免费玩，无需注册
 
 - **[楚河漢界 · 3D 中国象棋](https://tsonglew.github.io/chess-cn/)** — 开发者 Tsonglew（杭州） · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-04 · [详情页](https://indiemaker.cn/p/3d-f7f116.html)
