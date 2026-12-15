@@ -1,10 +1,46 @@
-# AI 独立制造所 · 全部产品清单（4425）
+# AI 独立制造所 · 全部产品清单（4438）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2026-12-14（北京时间）
+> 更新时间：2026-12-15（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3653）
+## 大众产品（3665）
+
+- **[杂盒 ZaBox](https://zahe.hiitun.top/)** — 开发者 0waitgoo · 开发工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/zabox.html)
+  浏览器新标签页里收网页、整理资料、管日程计划，设计师/程序员/娱乐电影预设开箱可用，免费开源，数据默认存本地
+
+- **[HIITUN Matrix 盒豚矩阵](https://media.hiitun.top/)** — 开发者 0waitgoo · 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/hiitun-matrix.html)
+  不用在 16 个平台之间来回切换，在一个本地优先的桌面工作台里管多账号、写草稿、确认发布，免费版可管 3 个账号
+
+- **[Text Animation](https://textanimation.org)** — 开发者 danaflatley100-lang · 浏览器扩展 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/text-animation.html)
+  网页文字动画工具，可把短标题做成打字、滚动或手写效果，在浏览器预览后导出 GIF、MP4 或 PNG
+
+- **[AutoTyper](https://autotyper.net)** — 开发者 danaflatley100-lang · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/autotyper.html)
+  在 Google 文档里整理稿件时，按设定时长把已经写好的文字分几次录入，录入期间可以关掉标签页去忙别的，任务在后台继续，稿件保留原文，提供免费档可先试一次
+
+- **[PitchShiftLab](https://pitchshiftlab.com/)** — 开发者 Avrinkong · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/pitchshiftlab.html)
+  在线变调变速工具，歌曲升降调 ±12 半音、0.5–2 倍变速不变调，可设 A/B 循环练习段并导出 WAV/MP3，浏览器本地处理不上传、无需注册（免费）
+
+- **[Tactile（妙触）](https://app.needai.top/app/tactile)** — 开发者 jorchford · 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/tactile.html)
+  Mac 触控板与妙控鼠标手势增强工具，一指搭放轻点秒切标签页、在触控板画字母（C 复制 / V 粘贴 / W 关标签）直接触发动作，并补齐妙控鼠标物理中键轻点、窗口分屏吸附与菜单栏剪贴板历史；纯 Swift 6 原生开发，内存常驻不到 50MB、闲置 0% CPU，所有基础触控板与 20 种字符/笔画手势永久免费免登录，Pro 买断制
+
+- **[蓝憩 BlueNap](https://app.needai.top/app/bluenap)** — 开发者 jorchford · 音视频 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/bluenap.html)
+  免费开源的 Mac 蓝牙与 Wi-Fi 休眠守护工具，MacBook 合盖睡眠时自动切断蓝牙音频外设与无线网络，防止休眠电脑后台唤醒抢连手机正在听歌的 AirPods 或偷跑电量，开盖唤醒即刻自动重连
+
+- **[私译 PrivaTranslate](https://app.needai.top/app/privatranslate)** — 开发者 jorchford · AI 工具 / 图片工具 / 音视频 / 文档办公 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/privatranslate.html)
+  iOS 本地离线大模型多模态翻译工具，翻译模型在手机端侧离线运行、原文与语音零云端上传，支持拍照 OCR、面对面实时语音对话与文档翻译，免费下载体验，Pro 提供订阅或买断（仅美区等海外区上架）
+
+- **[枕边听 SleepWise](https://app.needai.top/app/somni)** — 开发者 jorchford · 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/sleepwise.html)
+  iOS 白噪音与睡前放松助眠应用，提供多轨环境音自由混音、极简暗黑界面与科学呼吸引导，免费下载使用，进阶曲库支持订阅或终身买断（仅美区等海外区上架）
+
+- **[iScan](https://app.needai.top/app/iscan)** — 开发者 jorchford · 图片工具 / 文档办公 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/iscan.html)
+  iOS 文档扫描与证件拼版工具，支持身份证 1:1 单页拼版复印、合同手写电子签名、离线 OCR 文字提取与 PDF 导出，基础扫描免费，VIP 可订阅或买断（仅美区等海外区上架）
+
+- **[iFileManager](https://app.needai.top/app/ifilemanager)** — 开发者 jorchford · 效率工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/ifilemanager.html)
+  iOS 文件管理与多格式解压缩工具，支持 ZIP/RAR/7Z 本地解压、同一 Wi-Fi 下与电脑浏览器无线互传文件及 AES-256 加密保险箱，免费下载含买断选项（仅美区等海外区上架）
+
+- **[方舟智管](https://fangzhouzhiguan47.top/)** — 开发者 sam · AI 工具 / 文档办公 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/project-8dd49b.html)
+  教培校长的 AI 经营系统，把校区表格导进来后用大白话问一句，就能查出营收、续费、退费的变化并直接画成图表、出月度汇报，改动数据前先征求确认，可申请 14 天内测
 
 - **[Quotafoil](https://zhuankuai.com/o/bread/uEBXm3iPV)** — 开发者 rabbit-1014 · AI 工具 / 开发工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/quotafoil.html)
   面向自由职业者和工作室的离线 AI 账单分摊工具，手填或导入 CSV 就能按项目用量把一张总账单拆分到各个客户名下，为每位客户单独导出只含自己项目的费用明细；解压后用浏览器打开即用、无需 API 密钥，免费体验版可试算 5 行，完整版 19.90 元买断
@@ -4878,6 +4914,18 @@
 - **[just talk english](https://talk.babel.town)** — 开发者 yvonuk · AI 工具 / 音视频 / 社交社区 / 免费工具 · 已上线 · 收录 2026-06-10 · [详情页](https://indiemaker.cn/p/just-talk-english.html)
   完全免费的实时 AI 语音聊天服务，无需登录，无广告，可随时打断
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 yvonuk · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-06-10 · [详情页](https://indiemaker.cn/p/ai-f2f863.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 yvonuk · 开发工具 / 免费工具 · 已上线 · 收录 2026-06-10 · [详情页](https://indiemaker.cn/p/project-694f81.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 yvonuk · 开发工具 · 已上线 · 收录 2026-06-10 · [详情页](https://indiemaker.cn/p/project-7e7d85.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 yvonuk · 浏览器扩展 · 已上线 · 收录 2026-06-10 · [详情页](https://indiemaker.cn/p/project-7e8205.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[InkOS](https://github.com/Narcooo/inkos)** — 开发者 Narcooo · AI 工具 / 效率工具 · 已上线 · 收录 2026-06-09 · [详情页](https://indiemaker.cn/p/inkos.html)
   AI 内容创作 Agent，自主创作长短篇小说、剧作与文字开放世界。持久状态、记忆、上下文管理，持续保证人物、世界、线索稳定
 
@@ -4949,18 +4997,6 @@
 
 - **[cv.cm 免费测试](https://cv.cm/zh-cn/tests/)** — 开发者 馒头饭 · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/cv-cm-fa25b3.html)
   125 个免费测试，有 MBTI、大五人格、骨架诊断、肤质测试、DND 阵营、哈利波特魔杖和动漫角色测试，9 种语言，答案只在浏览器里计分，不上传、不用注册
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 馒头饭 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/ai-26cb76.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 馒头饭 · 开发工具 / 免费工具 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/project-5fe698.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 馒头饭 · 开发工具 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/project-14d17f.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 馒头饭 · 浏览器扩展 · 已上线 · 收录 2026-06-05 · [详情页](https://indiemaker.cn/p/project-14d5ff.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[AIGPTImage](https://aigptimage.org)** — 开发者 imsg · AI 工具 / 图片工具 · 已上线 · 收录 2026-06-04 · [详情页](https://indiemaker.cn/p/aigptimage.html)
   基于 GPT Image 2 的私有、生产级 AI 图像工作室
@@ -10965,7 +11001,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（538）
+## 程序员版（539）
+
+- **[NovaCast](https://app.needai.top/app/novacast)** — 开发者 jorchford · 开发工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/novacast.html)
+  macOS 菜单栏 Xcode 远程无线真机调试网桥，突破苹果要求同局域网的物理限制，支持通过 Tailscale、Netbird 或 ZeroTier 跨异地 Wi-Fi 发现并连接 iPhone 真机进行 LLDB 断点调试与构建安装，一次性买断制
 
 - **[Paperfold](https://github.com/Flapflops3/Paperfold)** — 开发者 Flapflops3 · 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/paperfold.html)
   在 Codex 里用产品截图和更新日志制作折页说明书，每个主题占两页，一页看图，一页看操作步骤，可导出 PDF 或单个 HTML 文件，读者用浏览器就能离线翻页、双击铺开、点击折痕收起
@@ -12583,6 +12622,9 @@
 
 ## 独立游戏（234）
 
+- **[MiniGameGPT](https://minigamegpt.com/zh-cn/)** — 开发者 haley-park · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-15 · [详情页](https://indiemaker.cn/p/minigamegpt.html)
+  网页小游戏合集，40 多款打开即玩，免下载免注册，五子棋、斗地主、快艇骰子等可和朋友联机，还有线上山寺、自习室和桌游咖啡馆等 3D 实时空间，支持中文等 16 种语言（游戏免费，寺庙里的求签、祈愿灯笼等少量项目付费可选）
+
 - **[Grapes With Me](https://grapeswith.me/)** — 开发者 Titanicccc · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-14 · [详情页](https://indiemaker.cn/p/grapes-with-me.html)
   2027 跨年「桌下吃 12 颗葡萄」互动许愿盘与 12 声钟声节奏小游戏（英文/西语双轨），支持好友匿名贴愿望、0.95 秒节拍互动、2027 命运特调与 9:16 跨年海报免费导出，纯网页免注册即开即玩
 
@@ -12600,9 +12642,6 @@
 
 - **[轮渡存根](https://last-shift-ferry.cuddlydecor1025.chatgpt.site/)** — 开发者 陈陈 · 文档办公 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-c77562.html)
   两人各看半张船票，靠聊天拼出船名和座号，也能独自翻票解谜；网页免费玩，《末班声带》双人 PDF 正篇另售 ¥2.90
-
-- **[三国·天下弈](https://icodewoodsgames.github.io/sanguo-grand-stratagem/1c7.html)** — 开发者 iCodeWoods · AI 工具 / 开发工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-12 · [详情页](https://indiemaker.cn/p/project-9cc15b.html)
-  浏览器里玩的三国大战略游戏，36 城九州沙盘、74 位名将、5 个史实剧本，城池内政加亲手指挥的实时会战和武将单挑；免费、无广告、无需注册，中英双语，请用电脑浏览器打开；武将立绘由 AI 生成，代码和文字由 AI 辅助编写
 
 - **[Anime Pixel Legends Wiki](https://animepixellegends-game.wiki/)** — 开发者 liuzhen264 · 未分类 · 已上线 · 收录 2026-12-12 · [详情页](https://indiemaker.cn/p/anime-pixel-legends-wiki.html)
   面向《Anime Pixel Legends》玩家的英文攻略站，整理角色强度榜、配队、装备、兑换码和按等级走的成长路线，站内宝石计算器可按预算估算抽取次数并比较结果

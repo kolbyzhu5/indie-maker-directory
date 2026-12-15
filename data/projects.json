@@ -4,30 +4,392 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-14T14:04:49.044Z",
-  "upstreamHash": "25f740b37961843a185f7d05c6f5fe4983e8691ed067decfdc287d2d709714aa",
+  "generatedAt": "2026-12-15T03:30:54.289Z",
+  "upstreamHash": "1e4e170d20d69cd06473c6882c840d1018ecc345f7a787f6afe3fe7e9a0308fe",
   "counts": {
-    "total": 4425,
-    "main": 3653,
-    "programmer": 538,
+    "total": 4438,
+    "main": 3665,
+    "programmer": 539,
     "game": 234,
     "custom": 188
   },
   "categoryCounts": {
-    "AI 工具": 1567,
-    "开发工具": 900,
-    "浏览器扩展": 555,
-    "游戏娱乐": 258,
-    "免费工具": 1191,
-    "文档办公": 472,
-    "音视频": 819,
+    "开发工具": 902,
+    "浏览器扩展": 558,
+    "游戏娱乐": 260,
+    "免费工具": 1201,
+    "文档办公": 476,
+    "效率工具": 625,
+    "音视频": 821,
+    "AI 工具": 1568,
+    "图片工具": 873,
     "教育学习": 251,
-    "图片工具": 871,
-    "效率工具": 623,
     "社交社区": 157,
     "生活服务": 154
   },
   "projects": [
+    {
+      "id": "main-20261215-0waitgoo-杂盒-zabox",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "0waitgoo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/0waitgoo"
+        }
+      ],
+      "name": "杂盒 ZaBox",
+      "url": "https://zahe.hiitun.top/",
+      "status": "online",
+      "description": "浏览器新标签页里收网页、整理资料、管日程计划，设计师/程序员/娱乐电影预设开箱可用，免费开源，数据默认存本地",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-0waitgoo-hiitun-matrix-盒豚矩阵",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "0waitgoo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/0waitgoo"
+        }
+      ],
+      "name": "HIITUN Matrix 盒豚矩阵",
+      "url": "https://media.hiitun.top/",
+      "status": "online",
+      "description": "不用在 16 个平台之间来回切换，在一个本地优先的桌面工作台里管多账号、写草稿、确认发布，免费版可管 3 个账号",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-danaflatley100-lang-text-animation",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "danaflatley100-lang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/danaflatley100-lang"
+        }
+      ],
+      "name": "Text Animation",
+      "url": "https://textanimation.org",
+      "status": "online",
+      "description": "网页文字动画工具，可把短标题做成打字、滚动或手写效果，在浏览器预览后导出 GIF、MP4 或 PNG",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-danaflatley100-lang-autotyper",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "danaflatley100-lang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/danaflatley100-lang"
+        }
+      ],
+      "name": "AutoTyper",
+      "url": "https://autotyper.net",
+      "status": "online",
+      "description": "在 Google 文档里整理稿件时，按设定时长把已经写好的文字分几次录入，录入期间可以关掉标签页去忙别的，任务在后台继续，稿件保留原文，提供免费档可先试一次",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-avrinkong-pitchshiftlab",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "Avrinkong",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Avrinkong"
+        }
+      ],
+      "name": "PitchShiftLab",
+      "url": "https://pitchshiftlab.com/",
+      "status": "online",
+      "description": "在线变调变速工具，歌曲升降调 ±12 半音、0.5–2 倍变速不变调，可设 A/B 循环练习段并导出 WAV/MP3，浏览器本地处理不上传、无需注册（免费）",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-jorchford-tactile-妙触",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "jorchford",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jorchford"
+        }
+      ],
+      "name": "Tactile（妙触）",
+      "url": "https://app.needai.top/app/tactile",
+      "status": "online",
+      "description": "Mac 触控板与妙控鼠标手势增强工具，一指搭放轻点秒切标签页、在触控板画字母（C 复制 / V 粘贴 / W 关标签）直接触发动作，并补齐妙控鼠标物理中键轻点、窗口分屏吸附与菜单栏剪贴板历史；纯 Swift 6 原生开发，内存常驻不到 50MB、闲置 0% CPU，所有基础触控板与 20 种字符/笔画手势永久免费免登录，Pro 买断制",
+      "extraLinks": [
+        {
+          "label": "GitHub 发布页",
+          "url": "https://github.com/jorchford/tactile"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-jorchford-蓝憩-bluenap",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "jorchford",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jorchford"
+        }
+      ],
+      "name": "蓝憩 BlueNap",
+      "url": "https://app.needai.top/app/bluenap",
+      "status": "online",
+      "description": "免费开源的 Mac 蓝牙与 Wi-Fi 休眠守护工具，MacBook 合盖睡眠时自动切断蓝牙音频外设与无线网络，防止休眠电脑后台唤醒抢连手机正在听歌的 AirPods 或偷跑电量，开盖唤醒即刻自动重连",
+      "extraLinks": [
+        {
+          "label": "开源源码",
+          "url": "https://github.com/jorchford/BlueNap"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-jorchford-私译-privatranslate",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "jorchford",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jorchford"
+        }
+      ],
+      "name": "私译 PrivaTranslate",
+      "url": "https://app.needai.top/app/privatranslate",
+      "status": "online",
+      "description": "iOS 本地离线大模型多模态翻译工具，翻译模型在手机端侧离线运行、原文与语音零云端上传，支持拍照 OCR、面对面实时语音对话与文档翻译，免费下载体验，Pro 提供订阅或买断（仅美区等海外区上架）",
+      "extraLinks": [
+        {
+          "label": "App Store（美区）",
+          "url": "https://apps.apple.com/us/app/id6812903388"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-jorchford-枕边听-sleepwise",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "jorchford",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jorchford"
+        }
+      ],
+      "name": "枕边听 SleepWise",
+      "url": "https://app.needai.top/app/somni",
+      "status": "online",
+      "description": "iOS 白噪音与睡前放松助眠应用，提供多轨环境音自由混音、极简暗黑界面与科学呼吸引导，免费下载使用，进阶曲库支持订阅或终身买断（仅美区等海外区上架）",
+      "extraLinks": [
+        {
+          "label": "App Store（美区）",
+          "url": "https://apps.apple.com/us/app/id6809207556"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-jorchford-iscan",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "jorchford",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jorchford"
+        }
+      ],
+      "name": "iScan",
+      "url": "https://app.needai.top/app/iscan",
+      "status": "online",
+      "description": "iOS 文档扫描与证件拼版工具，支持身份证 1:1 单页拼版复印、合同手写电子签名、离线 OCR 文字提取与 PDF 导出，基础扫描免费，VIP 可订阅或买断（仅美区等海外区上架）",
+      "extraLinks": [
+        {
+          "label": "App Store（美区）",
+          "url": "https://apps.apple.com/us/app/id6811291798"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-jorchford-ifilemanager",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "jorchford",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jorchford"
+        }
+      ],
+      "name": "iFileManager",
+      "url": "https://app.needai.top/app/ifilemanager",
+      "status": "online",
+      "description": "iOS 文件管理与多格式解压缩工具，支持 ZIP/RAR/7Z 本地解压、同一 Wi-Fi 下与电脑浏览器无线互传文件及 AES-256 加密保险箱，免费下载含买断选项（仅美区等海外区上架）",
+      "extraLinks": [
+        {
+          "label": "App Store（美区）",
+          "url": "https://apps.apple.com/us/app/id6811295888"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-xiezhengyang1990-beep-方舟智管",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "sam",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/xiezhengyang1990-beep"
+        }
+      ],
+      "name": "方舟智管",
+      "url": "https://fangzhouzhiguan47.top/",
+      "status": "online",
+      "description": "教培校长的 AI 经营系统，把校区表格导进来后用大白话问一句，就能查出营收、续费、退费的变化并直接画成图表、出月度汇报，改动数据前先征求确认，可申请 14 天内测",
+      "extraLinks": [
+        {
+          "label": "免登记体验（虚构数据）",
+          "url": "https://fangzhouzhiguan47.top/demo.html"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261215-jorchford-novacast",
+      "edition": "programmer",
+      "addedAt": "2026-12-15",
+      "maker": "jorchford",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jorchford"
+        }
+      ],
+      "name": "NovaCast",
+      "url": "https://app.needai.top/app/novacast",
+      "status": "online",
+      "description": "macOS 菜单栏 Xcode 远程无线真机调试网桥，突破苹果要求同局域网的物理限制，支持通过 Tailscale、Netbird 或 ZeroTier 跨异地 Wi-Fi 发现并连接 iPhone 真机进行 LLDB 断点调试与构建安装，一次性买断制",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261215-haley-park-minigamegpt",
+      "edition": "game",
+      "addedAt": "2026-12-15",
+      "maker": "haley-park",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/haley-park"
+        }
+      ],
+      "name": "MiniGameGPT",
+      "url": "https://minigamegpt.com/zh-cn/",
+      "status": "online",
+      "description": "网页小游戏合集，40 多款打开即玩，免下载免注册，五子棋、斗地主、快艇骰子等可和朋友联机，还有线上山寺、自习室和桌游咖啡馆等 3D 实时空间，支持中文等 16 种语言（游戏免费，寺庙里的求签、祈愿灯笼等少量项目付费可选）",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261214-rabbit-1014-quotafoil",
       "edition": "main",
@@ -2947,32 +3309,6 @@
       "categories": [
         "AI 工具",
         "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "game-20261212-icodewoodsgames-三国-天下弈",
-      "edition": "game",
-      "addedAt": "2026-12-12",
-      "maker": "iCodeWoods",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/iCodeWoodsGames"
-        }
-      ],
-      "name": "三国·天下弈",
-      "url": "https://icodewoodsgames.github.io/sanguo-grand-stratagem/1c7.html",
-      "status": "online",
-      "description": "浏览器里玩的三国大战略游戏，36 城九州沙盘、74 位名将、5 个史实剧本，城池内政加亲手指挥的实时会战和武将单挑；免费、无广告、无需注册，中英双语，请用电脑浏览器打开；武将立绘由 AI 生成，代码和文字由 AI 辅助编写",
-      "extraLinks": [],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "浏览器扩展",
-        "游戏娱乐",
-        "免费工具"
       ],
       "source": "upstream"
     },
@@ -51297,6 +51633,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260610-yvonuk-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-06-10",
+      "maker": "yvonuk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "推特",
+          "url": "https://x.com/mcwangcn"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260610-yvonuk-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-06-10",
+      "maker": "yvonuk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "推特",
+          "url": "https://x.com/mcwangcn"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260610-yvonuk-独立星球",
+      "edition": "main",
+      "addedAt": "2026-06-10",
+      "maker": "yvonuk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "推特",
+          "url": "https://x.com/mcwangcn"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260610-yvonuk-独立观察",
+      "edition": "main",
+      "addedAt": "2026-06-10",
+      "maker": "yvonuk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "推特",
+          "url": "https://x.com/mcwangcn"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260609-narcooo-inkos",
       "edition": "main",
       "addedAt": "2026-06-09",
@@ -51916,117 +52363,6 @@
       "categories": [
         "浏览器扩展",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260605-mantoufan-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-06-05",
-      "maker": "馒头饭",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/mantoufan"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260605-mantoufan-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-06-05",
-      "maker": "馒头饭",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/mantoufan"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260605-mantoufan-独立星球",
-      "edition": "main",
-      "addedAt": "2026-06-05",
-      "maker": "馒头饭",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/mantoufan"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260605-mantoufan-独立观察",
-      "edition": "main",
-      "addedAt": "2026-06-05",
-      "maker": "馒头饭",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/mantoufan"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
