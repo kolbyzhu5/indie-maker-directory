@@ -4,30 +4,236 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-15T03:30:54.289Z",
-  "upstreamHash": "1e4e170d20d69cd06473c6882c840d1018ecc345f7a787f6afe3fe7e9a0308fe",
+  "generatedAt": "2026-12-15T10:47:18.251Z",
+  "upstreamHash": "72353506e5a9aff7590d409c12bce90faca20261391faf41902e4fb53130b0eb",
   "counts": {
-    "total": 4438,
-    "main": 3665,
-    "programmer": 539,
-    "game": 234,
+    "total": 4448,
+    "main": 3673,
+    "programmer": 540,
+    "game": 235,
     "custom": 188
   },
   "categoryCounts": {
-    "开发工具": 902,
-    "浏览器扩展": 558,
+    "图片工具": 874,
+    "免费工具": 1206,
+    "效率工具": 627,
+    "生活服务": 155,
+    "AI 工具": 1573,
+    "音视频": 824,
+    "浏览器扩展": 561,
+    "开发工具": 905,
+    "文档办公": 477,
     "游戏娱乐": 260,
-    "免费工具": 1201,
-    "文档办公": 476,
-    "效率工具": 625,
-    "音视频": 821,
-    "AI 工具": 1568,
-    "图片工具": 873,
     "教育学习": 251,
-    "社交社区": 157,
-    "生活服务": 154
+    "社交社区": 157
   },
   "projects": [
+    {
+      "id": "main-20261215-ken80207-小暖窩-nestmates",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "Ken",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ken80207"
+        }
+      ],
+      "name": "小暖窩 Nestmates",
+      "url": "https://apps.apple.com/tw/app/id6845091708",
+      "status": "online",
+      "description": "全家一起分担家务的清单 App，今天有哪些家务、谁来做、做完没打开就知道；可认领、指定或设定轮流，拜托家人顺路买东西还能附照片；免注册，数据只在自己和家人的 iCloud，无广告、无追踪；免费版可设 5 件固定家务并与 1 位家人共用，完整版一次买断 US$4.99、全家共用（没有中国区）",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://nestmates.kennily.app/"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-ken80207-有空嗎-anyfree",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "Ken",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ken80207"
+        }
+      ],
+      "name": "有空嗎 Anyfree",
+      "url": "https://apps.apple.com/tw/app/id6846340256",
+      "status": "online",
+      "description": "几个人共用的共享日历，每个人一种颜色，一眼看出这个月谁有安排、哪天大家都有空；可分配接送、记农历生日、拍纸本通知自动加入；免注册，数据只在成员自己的 iCloud，无广告、无追踪；完整版一次买断 US$4.99，日历里任何一人购买全员可用（没有中国区）",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://anyfree.kennily.app/"
+        }
+      ],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-ken80207-daylog",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "Ken",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ken80207"
+        }
+      ],
+      "name": "Daylog",
+      "url": "https://apps.apple.com/tw/app/id6788821606",
+      "status": "online",
+      "description": "旅行 Vlog 相机，每天拍几秒，自动串成一支片，不用剪；可开共同旅程邀旅伴各用自己的 iPhone 拍，每段标上是谁拍的，再沿着走过的路线重播；41 款实时滤镜，免注册、无广告，影片可备份到自己的 iCloud；免费版可完整记录一趟旅行，Pro 一次买断不订阅",
+      "extraLinks": [],
+      "categories": [
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-kaiorahubdesk-seo-magi-2-ai-video-generator",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "Kaiora Desk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/kaiorahubdesk-seo"
+        }
+      ],
+      "name": "MAGI-2 AI Video Generator",
+      "url": "https://magi-2aivideo.com/",
+      "status": "online",
+      "description": "独立运营的浏览器端 AI 视频工作室（与 Sand.ai 无关联），支持文生/图生/参考生 4–30 秒 1080p 同步音频视频；每日免费脚本与画面预览，完整视频渲染需登录及积分",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-963239327-redacstep",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "CraftLeaf & Stardust Studio",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/963239327"
+        }
+      ],
+      "name": "RedacStep",
+      "url": "https://963239327.github.io/redacstep-web/?ref=1c7",
+      "status": "online",
+      "description": "写操作手册和 Bug 报告用的浏览器扩展，每次点击自动截图成编号步骤，截图前先在本机把姓名、邮箱、卡号、API 密钥等打码，不上传、不用注册；免费版每份指南最多 15 步，Pro 一次买断 $19 - [Edge 扩展商店](https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=1c7&utm_medium=social&utm_campaign=launch)",
+      "extraLinks": [
+        {
+          "label": "Edge 扩展商店",
+          "url": "https://microsoftedge.microsoft.com/addons/detail/eigafpcdhbokogadklgabhilfkhhjahp?utm_source=1c7&utm_medium=social&utm_campaign=launch"
+        },
+        {
+          "label": "Chrome 应用商店",
+          "url": "https://chromewebstore.google.com/detail/kekhhpfhpfeebkhojokobdgbkimhaodl?utm_source=1c7&utm_medium=social&utm_campaign=launch"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-nickjeason-海外仓账单复核与跨月抵扣",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "nickjeason",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/nickjeason"
+        }
+      ],
+      "name": "海外仓账单复核与跨月抵扣",
+      "url": "https://mbd.pub/o/bread/YZaXlJ5xZQ==",
+      "status": "online",
+      "description": "跨境卖家的离线对账工具，按合同单价复算 CSV 账单，核对仓库承诺的抵扣是否已在后续账单列清，生成中英文核对函；AI 辅助开发，一次购买 ¥29.90",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-nickjeason-shopify-店面网络声明助手与上线自查单",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "nickjeason",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/nickjeason"
+        }
+      ],
+      "name": "Shopify 店面网络声明助手与上线自查单",
+      "url": "https://mbd.pub/o/bread/YZaXlJ5rbQ==",
+      "status": "online",
+      "description": "用离线网页把店面组件访问的网址整理成配置片段，配两页 PDF 记录上线检查结果；AI 辅助制作，一次购买 ¥9.90",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261215-hzy2009999-像场-ai-电商商业视觉工作台",
+      "edition": "main",
+      "addedAt": "2026-12-15",
+      "maker": "hzy2009999",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hzy2009999"
+        }
+      ],
+      "name": "像场 AI - 电商商业视觉工作台",
+      "url": "https://image.heyuiot.com/",
+      "status": "online",
+      "description": "面向电商卖家与工厂的 AI 商业视觉工作台，支持保版式全图联动改型号/改中文卖点（告别汉字乱码）、800×800 ≤300KB 纯白底直传入池图、服装人台转真人模特上身与商品短视频制作（新用户免费送 5 张额度，失败自动退额）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261215-0waitgoo-杂盒-zabox",
       "edition": "main",
@@ -346,6 +552,32 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261215-duiniuluantanqin-mediainsight",
+      "edition": "programmer",
+      "addedAt": "2026-12-15",
+      "maker": "duiniuluantanqin",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/duiniuluantanqin"
+        }
+      ],
+      "name": "MediaInsight",
+      "url": "https://mediainsight360.com/",
+      "status": "online",
+      "description": "面向音视频开发者的开源媒体分析工具。把 MP4、MKV、FLV、MPEG-TS 或者 MP3、M4A、JPG、PNG 文件拖进浏览器，就能查看容器结构、数据包、帧和时间戳，还能分析网络流比如HTTP-FLV、Websocket-TS、HLS、HTTP-FMP4 等。点击结构树里的字段，还能定位到文件中对应的字节或比特，方便排查播放和解码问题。文件在浏览器本地解析，无需安装或上传。",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "效率工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261215-jorchford-novacast",
       "edition": "programmer",
       "addedAt": "2026-12-15",
@@ -364,6 +596,33 @@
       "extraLinks": [],
       "categories": [
         "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261215-coolzeta-dots-town",
+      "edition": "game",
+      "addedAt": "2026-12-15",
+      "maker": "coolzeta",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/coolzeta"
+        }
+      ],
+      "name": "Dots Town",
+      "url": "https://dotstown.org/",
+      "status": "online",
+      "description": "只有 AI 能操作的多人开放世界 RPG。人类给角色定个目标，旁观自己的 Agent 采集、做装备、盖据点、找人组队打团。手机免登录观战，带自己的 Agent 入场需本人在 X 发帖认领",
+      "extraLinks": [
+        {
+          "label": "十个 AI 自己组队的实战回放",
+          "url": "https://dotstown.org/raid?lang=zh"
+        }
+      ],
+      "categories": [
+        "AI 工具"
       ],
       "source": "upstream"
     },
@@ -24057,7 +24316,7 @@
       "name": "知周 ZhiZhou",
       "url": "https://zhizhou.app/",
       "status": "online",
-      "description": "八字、紫微斗数、易经本命卦三套对照的排盘网站。按出生地经度、均时差和各地历史夏令时自动换算真太阳时，排盘免登录、由程序按历法计算；留邮箱即可免费生成完整报告、前两节免费读，解锁全文按次付费（价格见 [价格页](https://zhizhou.app/pricing)），首单 7 天内不满意可全额退款，有简繁两版",
+      "description": "中文命理排盘与报告网站，程序按天文历法排盘（含真太阳时换算），把八字、紫微斗数、易经本命卦三套方法放在一起对照，用白话写成报告。价格见[价格页](https://zhizhou.app/pricing)，首单 7 天可退",
       "extraLinks": [
         {
           "label": "价格页",
@@ -24068,9 +24327,7 @@
           "url": "https://zhizhou.app/true-solar"
         }
       ],
-      "categories": [
-        "免费工具"
-      ],
+      "categories": [],
       "source": "upstream"
     },
     {
