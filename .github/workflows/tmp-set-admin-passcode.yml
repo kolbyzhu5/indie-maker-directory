@@ -1,0 +1,24 @@
+name: tmp-set-admin-passcode
+# 一次性运维脚本：把 ADMIN_PASSCODE 写到 EdgeOne Makers 生产环境变量。
+# 口令来自仓库 secret ADMIN_PASSCODE_NEW，脚本不打印任何值。用完即删。
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  set-env:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update ADMIN_PASSCODE on EdgeOne
+        env:
+          EO_TOKEN: ${{ secrets.EDGEONE_PAGES_API_TOKEN }}
+          NEW_PASSCODE: ${{ secrets.ADMIN_PASSCODE_NEW }}
+        run: |
+          set -euo pipefail
+          BODY=$(node -e 'const p=process.env.NEW_PASSCODE; if(!p){console.error("empty passcode");process.exit(2);} process.stdout.write(JSON.stringify({Action:"ModifyPagesProjectEnvs",ProjectId:"makers-27ldrd9tv3xh",EnvVars:[{Key:"ADMIN_PASSCODE",Value:p}]}))')
+          RESP=$(curl -sS -m 25 -X POST https://pages-api.cloud.tencent.com/v1 \
+            -H "Authorization: Bearer $EO_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "$BODY")
+          printf '%s' "$RESP" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{let j={};try{j=JSON.parse(d)}catch{console.log("non-json response length",d.length);process.exit(1)}const r=j.Response||j;console.log(JSON.stringify({top:Object.keys(j),RequestId:r.RequestId,Message:r.Message,Error:r.Error}));})'
