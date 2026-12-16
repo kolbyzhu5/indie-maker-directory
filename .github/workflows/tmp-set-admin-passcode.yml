@@ -1,6 +1,5 @@
 name: tmp-set-admin-passcode
-# 一次性运维脚本：把 ADMIN_PASSCODE 写到 EdgeOne Makers 生产环境变量。
-# 口令来自仓库 secret ADMIN_PASSCODE_NEW，脚本不打印任何值。用完即删。
+# 一次性运维脚本：查看/更新 EdgeOne Makers 生产环境变量 ADMIN_PASSCODE。用完即删。
 on:
   workflow_dispatch:
 
@@ -10,13 +9,14 @@ jobs:
   set-env:
     runs-on: ubuntu-latest
     steps:
-      - name: Update ADMIN_PASSCODE on EdgeOne
+      - name: Inspect and update ADMIN_PASSCODE on EdgeOne
         env:
           EO_TOKEN: ${{ secrets.EDGEONE_PAGES_API_TOKEN }}
           NEW_PASSCODE: ${{ secrets.ADMIN_PASSCODE_NEW }}
         run: |
           set -euo pipefail
           node --input-type=module <<'JS'
+          import crypto from "node:crypto";
           const token = process.env.EO_TOKEN;
           const pass = process.env.NEW_PASSCODE;
           if (!token || !pass) { console.error("missing token/passcode"); process.exit(2); }
@@ -28,16 +28,18 @@ jobs:
               headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
               body: JSON.stringify(body)
             });
-            return await r.json();
+            const text = await r.text();
+            let j; try { j = JSON.parse(text); } catch { console.log("non-json", body.Action, r.status, text.slice(0, 200)); process.exit(1); }
+            return j;
           };
-          const brief = (j) => {
-            const d = j && j.Data || {};
-            const resp = d.Response || d;
-            return JSON.stringify({ Code: j && j.Code, RequestId: resp.RequestId, Message: resp.Message || (j && (j.Message || (j.Error && j.Error.Message))), DataKeys: Object.keys(d) });
-          };
-          const del = await call({ Action: "DeletePagesProjectEnvs", ProjectId: projectId, EnvVars: ["ADMIN_PASSCODE"] });
-          console.log("delete:", brief(del));
-          const add = await call({ Action: "ModifyPagesProjectEnvs", ProjectId: projectId, EnvVars: [{ Key: "ADMIN_PASSCODE", Value: pass }] });
-          console.log("add:", brief(add));
-          console.log("success sign:", JSON.stringify({ addCode: add && add.Code, hasMessage: Boolean(add && add.Message) }));
+          const h = (s) => crypto.createHash("sha256").update(String(s)).digest("hex").slice(0, 8);
+          const want = h(pass);
+          const info = await call({ Action: "DescribePagesProjectEnvs", ProjectId: projectId });
+          const d = info.Data || {};
+          const resp = d.Response || d;
+          const list = resp.EnvVars || [];
+          console.log("describe Code=", info.Code, "count=", list.length, "topKeys=", Object.keys(resp));
+          for (const v of list) {
+            console.log(" env:", JSON.stringify({ Key: v.Key, len: String(v.Value || "").length, hp: h(v.Value), want, match: h(v.Value) === want, keys: Object.keys(v), meta: { Env: v.Env, Environment: v.Environment, EnvType: v.EnvType } }));
+          }
           JS
