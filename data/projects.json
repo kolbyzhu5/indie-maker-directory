@@ -4,30 +4,209 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-15T20:18:22.340Z",
-  "upstreamHash": "8c78b2bf73034ea2078b9fad0447d38b5d0b4441695c1cf9d84c5163eb4c690a",
+  "generatedAt": "2026-12-16T06:31:29.503Z",
+  "upstreamHash": "742a8d3ce158bcd5dcdbe8d35a53c9bcf74d0a4b839ff0c74c93412fa8e9d545",
   "counts": {
-    "total": 4465,
-    "main": 3686,
+    "total": 4472,
+    "main": 3693,
     "programmer": 543,
     "game": 236,
     "custom": 188
   },
   "categoryCounts": {
-    "文档办公": 481,
-    "效率工具": 629,
-    "浏览器扩展": 568,
-    "免费工具": 1218,
+    "文档办公": 484,
+    "教育学习": 254,
+    "社交社区": 158,
+    "浏览器扩展": 569,
+    "免费工具": 1219,
+    "图片工具": 878,
+    "效率工具": 631,
+    "生活服务": 157,
     "AI 工具": 1582,
     "音视频": 828,
-    "教育学习": 252,
-    "生活服务": 156,
     "开发工具": 909,
-    "图片工具": 877,
-    "游戏娱乐": 260,
-    "社交社区": 157
+    "游戏娱乐": 260
   },
   "projects": [
+    {
+      "id": "main-20261216-hannes-wan-story-loom",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "Hannes Wan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hannes-wan"
+        }
+      ],
+      "name": "Story Loom",
+      "url": "https://hannes-software.com/story-loom/",
+      "status": "online",
+      "description": "离线剧本写作和围读工具，可给角色分配 12 种英美英语声音，听对白时逐行跟读，修改后再试听",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261216-yatingzhaoo-mardo",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "Yating Zhao",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yatingzhaoo"
+        }
+      ],
+      "name": "Mardo",
+      "url": "https://mardoapp.com/",
+      "status": "online",
+      "description": "在 iPhone 或 iPad 上打开聊天里收到的 .md 文件，按标题跳转、查看排版后的表格，保存在本地的文档无需登录就能离线阅读（仅美区 App Store 上架）",
+      "extraLinks": [
+        {
+          "label": "App Store（美区）",
+          "url": "https://apps.apple.com/us/app/mardo-markdown-reader/id6805788150"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "教育学习",
+        "社交社区"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261216-stevengongqwe-code-novip-大学生免费工具箱",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "龚锐恺 Steven Gong",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stevengongqwe-code"
+        }
+      ],
+      "name": "NOVIP 大学生免费工具箱",
+      "url": "https://novip.site",
+      "status": "online",
+      "description": "期末成绩反推、证件照压缩、PDF 合并等约 100 个校园工具，免登录无水印，文件在浏览器本地处理不用上传",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/stevengongqwe-code/novip-open"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261216-zhanghucheng-terra-境壁",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "zhanghucheng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zhanghucheng"
+        }
+      ],
+      "name": "TERRA · 境壁",
+      "url": "https://meloza.app",
+      "status": "online",
+      "description": "全球自然奇观 3D GIS 手机壁纸站，在基于 MapLibre GL v5 真实地形高程的三维卫星地球上探索 23 个国家 112 处自然奇观与 624 张 9:19.5 竖屏 4K 壁纸，支持实时手机锁屏/主屏预览与多分辨率导出，中英双语免注册浏览，单景点全套 4K 解锁 $2.99",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/zhanghucheng/terrawall"
+        }
+      ],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261216-lessmedium-keyboardtest-dev",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "Lessmedium",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Lessmedium"
+        }
+      ],
+      "name": "KeyboardTest.dev",
+      "url": "https://keyboardtest.dev/zh-cn/",
+      "status": "online",
+      "description": "逐键验收新键盘，用时间轴排查连击，导出报告对比换轴前后的结果，无需安装或注册",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261216-羊毛堆团队-羊毛堆",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "羊毛堆团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "羊毛堆",
+      "url": "https://yangmaodui.com/",
+      "status": "online",
+      "description": "购物查券 App，粘贴商品链接可看券后价和预估返利，网页版还能免登录比较外卖凑单前后的实付差额",
+      "extraLinks": [
+        {
+          "label": "外卖凑单计算器",
+          "url": "https://yangmaodui.com/guide/waimai-hongbao#coupon-tool"
+        }
+      ],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261216-corrie0871-commits-她形-forma",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "Corrie Nova",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/corrie0871-commits"
+        }
+      ],
+      "name": "她形 FORMA",
+      "url": "https://formacoach.top/?utm_source=indie_cn",
+      "status": "online",
+      "description": "面向成年女性的运动计划网站，按自己的空闲时间安排下一次训练，练完记下感受，下次调整计划时再翻回来看",
+      "extraLinks": [
+        {
+          "label": "项目源码与自托管说明",
+          "url": "https://github.com/corrie0871-commits/forma"
+        }
+      ],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261216-chengtang1205-信号早报",
       "edition": "main",
@@ -51124,6 +51303,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260625-junwei000-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-06-25",
+      "maker": "junwei000",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/junwei000"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260625-junwei000-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-06-25",
+      "maker": "junwei000",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/junwei000"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260625-junwei000-独立星球",
+      "edition": "main",
+      "addedAt": "2026-06-25",
+      "maker": "junwei000",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/junwei000"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260625-junwei000-独立观察",
+      "edition": "main",
+      "addedAt": "2026-06-25",
+      "maker": "junwei000",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/junwei000"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "game-20260625-wang-hongbo-witchspire",
       "edition": "game",
       "addedAt": "2026-06-25",
@@ -51595,97 +51885,6 @@
       "extraLinks": [],
       "categories": [
         "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260620-leo-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-06-20",
-      "maker": "Leo",
-      "city": "上海",
-      "makerLinks": [],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260620-leo-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-06-20",
-      "maker": "Leo",
-      "city": "上海",
-      "makerLinks": [],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260620-leo-独立星球",
-      "edition": "main",
-      "addedAt": "2026-06-20",
-      "maker": "Leo",
-      "city": "上海",
-      "makerLinks": [],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260620-leo-独立观察",
-      "edition": "main",
-      "addedAt": "2026-06-20",
-      "maker": "Leo",
-      "city": "上海",
-      "makerLinks": [],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
