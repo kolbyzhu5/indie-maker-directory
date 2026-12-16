@@ -1,5 +1,5 @@
 name: tmp-set-admin-passcode
-# 一次性运维脚本：查看/更新 EdgeOne Makers 生产环境变量 ADMIN_PASSCODE。用完即删。
+# 一次性运维脚本：更新 EdgeOne Makers 生产环境变量 ADMIN_PASSCODE。用完即删。
 on:
   workflow_dispatch:
 
@@ -9,7 +9,7 @@ jobs:
   set-env:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect and update ADMIN_PASSCODE on EdgeOne
+      - name: Update ADMIN_PASSCODE on EdgeOne (env-scoped)
         env:
           EO_TOKEN: ${{ secrets.EDGEONE_PAGES_API_TOKEN }}
           NEW_PASSCODE: ${{ secrets.ADMIN_PASSCODE_NEW }}
@@ -30,16 +30,28 @@ jobs:
             });
             const text = await r.text();
             let j; try { j = JSON.parse(text); } catch { console.log("non-json", body.Action, r.status, text.slice(0, 200)); process.exit(1); }
-            return j;
+            const d = j.Data || {}; const resp = d.Response || d;
+            return { Code: j.Code, Message: resp.Message || j.Message || (j.Error && j.Error.Message), ResponseKeys: Object.keys(resp) };
           };
           const h = (s) => crypto.createHash("sha256").update(String(s)).digest("hex").slice(0, 8);
           const want = h(pass);
-          const info = await call({ Action: "DescribePagesProjectEnvs", ProjectId: projectId });
-          const d = info.Data || {};
-          const resp = d.Response || d;
-          const list = resp.EnvVars || [];
-          console.log("describe Code=", info.Code, "count=", list.length, "topKeys=", Object.keys(resp));
-          for (const v of list) {
-            console.log(" env:", JSON.stringify({ Key: v.Key, len: String(v.Value || "").length, hp: h(v.Value), want, match: h(v.Value) === want, keys: Object.keys(v), meta: { Env: v.Env, Environment: v.Environment, EnvType: v.EnvType } }));
+          const probe = async (tag) => {
+            const j = await (async () => { const r = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ Action: "DescribePagesProjectEnvs", ProjectId: projectId }) }); return await r.json(); })();
+            const list = ((j.Data || {}).Response || {}).EnvVars || [];
+            const pv = list.filter((v) => v.Key === "ADMIN_PASSCODE").map((v) => ({ len: String(v.Value || "").length, hp: h(v.Value), match: h(v.Value) === want, Env: v.Env }));
+            console.log(tag, "count=", list.length, "ADMIN_PASSCODE=", JSON.stringify(pv));
+          };
+          await probe("before:");
+          const mod = await call({ Action: "ModifyPagesProjectEnvs", ProjectId: projectId, EnvVars: [{ Key: "ADMIN_PASSCODE", Value: pass, Env: ["Production"] }] });
+          console.log("modify-with-env:", JSON.stringify(mod));
+          await probe("after-modify:");
+          if (!(await (async () => { const j = await (async () => { const r = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ Action: "DescribePagesProjectEnvs", ProjectId: projectId }) }); return await r.json(); })(); const list = ((j.Data || {}).Response || {}).EnvVars || []; const pv = list.find((v) => v.Key === "ADMIN_PASSCODE"); return pv && h(pv.Value) === want; })())) {
+            console.log("modify did not match; trying delete+add with Env");
+            const del = await call({ Action: "DeletePagesProjectEnvs", ProjectId: projectId, EnvVars: [{ Key: "ADMIN_PASSCODE", Env: ["Production"] }] });
+            console.log("delete:", JSON.stringify(del));
+            await probe("after-delete:");
+            const add = await call({ Action: "ModifyPagesProjectEnvs", ProjectId: projectId, EnvVars: [{ Key: "ADMIN_PASSCODE", Value: pass, Env: ["Production"] }] });
+            console.log("add:", JSON.stringify(add));
+            await probe("after-add:");
           }
           JS
