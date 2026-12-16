@@ -16,9 +16,28 @@ jobs:
           NEW_PASSCODE: ${{ secrets.ADMIN_PASSCODE_NEW }}
         run: |
           set -euo pipefail
-          BODY=$(node -e 'const p=process.env.NEW_PASSCODE; if(!p){console.error("empty passcode");process.exit(2);} process.stdout.write(JSON.stringify({Action:"ModifyPagesProjectEnvs",ProjectId:"makers-27ldrd9tv3xh",EnvVars:[{Key:"ADMIN_PASSCODE",Value:p}]}))')
-          RESP=$(curl -sS -m 25 -X POST https://pages-api.cloud.tencent.com/v1 \
-            -H "Authorization: Bearer $EO_TOKEN" \
-            -H "Content-Type: application/json" \
-            -d "$BODY")
-                    printf '%s' "$RESP" | node -e 'let raw="";process.stdin.on("data",c=>raw+=c).on("end",()=>{const j=JSON.parse(raw);const dd=j.Data||{};const r=dd.Response||dd;console.log(JSON.stringify({Code:j.Code,RequestId:r.RequestId,Message:r.Message,Error:r.Error,DataKeys:Object.keys(dd)}));})'
+          node --input-type=module <<'JS'
+          const token = process.env.EO_TOKEN;
+          const pass = process.env.NEW_PASSCODE;
+          if (!token || !pass) { console.error("missing token/passcode"); process.exit(2); }
+          const url = "https://pages-api.cloud.tencent.com/v1";
+          const projectId = "makers-27ldrd9tv3xh";
+          const call = async (body) => {
+            const r = await fetch(url, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+              body: JSON.stringify(body)
+            });
+            return await r.json();
+          };
+          const brief = (j) => {
+            const d = j && j.Data || {};
+            const resp = d.Response || d;
+            return JSON.stringify({ Code: j && j.Code, RequestId: resp.RequestId, Message: resp.Message || (j && (j.Message || (j.Error && j.Error.Message))), DataKeys: Object.keys(d) });
+          };
+          const del = await call({ Action: "DeletePagesProjectEnvs", ProjectId: projectId, EnvVars: ["ADMIN_PASSCODE"] });
+          console.log("delete:", brief(del));
+          const add = await call({ Action: "ModifyPagesProjectEnvs", ProjectId: projectId, EnvVars: [{ Key: "ADMIN_PASSCODE", Value: pass }] });
+          console.log("add:", brief(add));
+          console.log("success sign:", JSON.stringify({ addCode: add && add.Code, hasMessage: Boolean(add && add.Message) }));
+          JS
