@@ -4,30 +4,95 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-16T06:31:29.503Z",
-  "upstreamHash": "742a8d3ce158bcd5dcdbe8d35a53c9bcf74d0a4b839ff0c74c93412fa8e9d545",
+  "generatedAt": "2026-12-16T12:20:47.642Z",
+  "upstreamHash": "fe856fd17a840fd80cbd42c93ab8a6348a5791b780b81c5f011b7bd409b2662b",
   "counts": {
-    "total": 4472,
-    "main": 3693,
-    "programmer": 543,
-    "game": 236,
+    "total": 4479,
+    "main": 3697,
+    "programmer": 545,
+    "game": 237,
     "custom": 188
   },
   "categoryCounts": {
-    "文档办公": 484,
+    "生活服务": 158,
+    "AI 工具": 1584,
+    "免费工具": 1222,
+    "文档办公": 485,
     "教育学习": 254,
-    "社交社区": 158,
+    "社交社区": 159,
     "浏览器扩展": 569,
-    "免费工具": 1219,
     "图片工具": 878,
     "效率工具": 631,
-    "生活服务": 157,
-    "AI 工具": 1582,
     "音视频": 828,
-    "开发工具": 909,
-    "游戏娱乐": 260
+    "开发工具": 912,
+    "游戏娱乐": 261
   },
   "projects": [
+    {
+      "id": "main-20261216-制伴科技-慢识",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "制伴科技",
+      "city": "",
+      "makerLinks": [],
+      "name": "慢识",
+      "url": "https://meta.appinn.net/t/topic/98529",
+      "status": "online",
+      "description": "微信小程序，答 30 道生活题看自己的六维雷达图，双方同意后还能把两个人的相处习惯画在同一张图上对照，文末有小程序码",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261216-pkuhanchao-lgtm-碳基生存指南",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "pkuhanchao-lgtm",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/pkuhanchao-lgtm"
+        }
+      ],
+      "name": "碳基生存指南",
+      "url": "https://pkuhanchao-lgtm.github.io/Carbon-Survival-Guide/",
+      "status": "online",
+      "description": "免费双语交互指南，47 条分级策略教你牵稳绳子驾驭 AI、留住肉身爽感，含免登录页内自查与不插电抽卡",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/pkuhanchao-lgtm/Carbon-Survival-Guide"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261216-zhangwen9229-weekend-周末",
+      "edition": "main",
+      "addedAt": "2026-12-16",
+      "maker": "Weekend 项目",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zhangwen9229"
+        }
+      ],
+      "name": "Weekend 周末",
+      "url": "https://weekend.my-ai.club/",
+      "status": "online",
+      "description": "不用登录就能按区、日期、年龄和费用找北京亲子活动，查看场馆公告和官方预约入口；站内也可以切换到展览",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
     {
       "id": "main-20261216-hannes-wan-story-loom",
       "edition": "main",
@@ -358,6 +423,64 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261216-ztxtech-light-rsi",
+      "edition": "programmer",
+      "addedAt": "2026-12-16",
+      "maker": "ztxtech",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ztxtech"
+        }
+      ],
+      "name": "Light RSI",
+      "url": "https://github.com/ztxtech/light-rsi",
+      "status": "online",
+      "description": "面向编程智能体的 Agent Skill，把目标和可复现的验收条件写进项目，由另一个空白会话的智能体独立运行检查，没通过就把失败带进下一轮",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://ztxtech.github.io/light-rsi/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261216-onefeedapi-onefeedapi",
+      "edition": "programmer",
+      "addedAt": "2026-12-16",
+      "maker": "OneFeedAPI",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/onefeedapi"
+        }
+      ],
+      "name": "OneFeedAPI",
+      "url": "https://onefeedapi.com/zh/",
+      "status": "online",
+      "description": "社交媒体数据 API，可用同一套参数格式查询小红书笔记、抖音热榜和公众号文章。支持 MCP，查接口和价格免费，实时查询按次计费",
+      "extraLinks": [
+        {
+          "label": "接入示例",
+          "url": "https://github.com/onefeedapi/onefeedapi-mcp"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "开发工具",
+        "社交社区",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261216-niyongsheng-pinshell",
       "edition": "programmer",
       "addedAt": "2026-12-16",
@@ -435,6 +558,23 @@
         "AI 工具",
         "开发工具",
         "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261216-jackson0413-猫猫赶海",
+      "edition": "game",
+      "addedAt": "2026-12-16",
+      "maker": "Jackson0413",
+      "city": "",
+      "makerLinks": [],
+      "name": "猫猫赶海",
+      "url": "https://maomao-ganhai.ikkag.chatgpt.site/",
+      "status": "online",
+      "description": "微信休闲经营小游戏，白天带橘猫翻石抓蟹、挖花甲，晚上同时照看两个烤位，给排队的猫客人烤海鲜。官网可看实录，用微信扫码或搜「猫猫赶海」游玩",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
       ],
       "source": "upstream"
     },
@@ -3873,6 +4013,34 @@
       "categories": [
         "AI 工具",
         "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261212-i-mufeng-swoop",
+      "edition": "main",
+      "addedAt": "2026-12-12",
+      "maker": "i-mufeng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/i-mufeng"
+        }
+      ],
+      "name": "Swoop",
+      "url": "https://swoop.muffin.xin/",
+      "status": "online",
+      "description": "开源桌面下载器，可以把大文件排到夜间下载，暂停后继续，更新同名文件时先保留旧版，支持 Windows x64 和 Apple 芯片 Mac（免费）",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/i-mufeng/muffin-swoop/blob/main/README.zh-CN.md"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
       ],
       "source": "upstream"
     },

@@ -1,10 +1,19 @@
-# AI 独立制造所 · 全部产品清单（4472）
+# AI 独立制造所 · 全部产品清单（4479）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-16（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3693）
+## 大众产品（3697）
+
+- **[慢识](https://meta.appinn.net/t/topic/98529)** — 开发者 制伴科技 · 生活服务 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/project-76a57f.html)
+  微信小程序，答 30 道生活题看自己的六维雷达图，双方同意后还能把两个人的相处习惯画在同一张图上对照，文末有小程序码
+
+- **[碳基生存指南](https://pkuhanchao-lgtm.github.io/Carbon-Survival-Guide/)** — 开发者 pkuhanchao-lgtm · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/project-bbe87a.html)
+  免费双语交互指南，47 条分级策略教你牵稳绳子驾驭 AI、留住肉身爽感，含免登录页内自查与不插电抽卡
+
+- **[Weekend 周末](https://weekend.my-ai.club/)** — 开发者 Weekend 项目 · 未分类 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/weekend.html)
+  不用登录就能按区、日期、年龄和费用找北京亲子活动，查看场馆公告和官方预约入口；站内也可以切换到展览
 
 - **[Story Loom](https://hannes-software.com/story-loom/)** — 开发者 Hannes Wan · 文档办公 / 教育学习 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/story-loom.html)
   离线剧本写作和围读工具，可给角色分配 12 种英美英语声音，听对白时逐行跟读，修改后再试听
@@ -431,6 +440,9 @@
 
 - **[Muffin Aurora](https://aimg.imufeng.cn/)** — 开发者 i-mufeng · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-12 · [详情页](https://indiemaker.cn/p/muffin-aurora.html)
   中文 AI 绘图工作台，从灵感画廊选图带入提示词，出图后可用一句话修改画面，也可沿用上次的提示词和设置再画一版
+
+- **[Swoop](https://swoop.muffin.xin/)** — 开发者 i-mufeng · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-12 · [详情页](https://indiemaker.cn/p/swoop.html)
+  开源桌面下载器，可以把大文件排到夜间下载，暂停后继续，更新同名文件时先保留旧版，支持 Windows x64 和 Apple 芯片 Mac（免费）
 
 - **[Flux 3](https://flux3-ai.com/)** — 开发者 andywang201212-design · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-12-12 · [详情页](https://indiemaker.cn/p/flux-3.html)
   在线 AI 图片与视频生成网站，图片模式支持文生图和参考图改图，可选 1K/2K/4K 画质、画幅比例、一次最多 4 张；视频模式支持文生视频、图生视频、视频续写和关键帧控制
@@ -11085,7 +11097,13 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（543）
+## 程序员版（545）
+
+- **[Light RSI](https://github.com/ztxtech/light-rsi)** — 开发者 ztxtech · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/light-rsi.html)
+  面向编程智能体的 Agent Skill，把目标和可复现的验收条件写进项目，由另一个空白会话的智能体独立运行检查，没通过就把失败带进下一轮
+
+- **[OneFeedAPI](https://onefeedapi.com/zh/)** — 开发者 OneFeedAPI · 文档办公 / 开发工具 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/onefeedapi.html)
+  社交媒体数据 API，可用同一套参数格式查询小红书笔记、抖音热榜和公众号文章。支持 MCP，查接口和价格免费，实时查询按次计费
 
 - **[PinShell](https://pinshell.looplooptech.com/)** — 开发者 niyongsheng · AI 工具 / 效率工具 / 免费工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/pinshell.html)
   Mac 菜单栏上的 AI 桌面悬浮窗，通过 MCP 或 CLI 把本地 HTML 变成始终置顶、可交互的界面，内置十余款现成模板（待办、五子棋、股票看板、系统状态等），Apache 2.0 开源
@@ -12716,7 +12734,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（236）
+## 独立游戏（237）
+
+- **[猫猫赶海](https://maomao-ganhai.ikkag.chatgpt.site/)** — 开发者 Jackson0413 · 游戏娱乐 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/project-7b4ac2.html)
+  微信休闲经营小游戏，白天带橘猫翻石抓蟹、挖花甲，晚上同时照看两个烤位，给排队的猫客人烤海鲜。官网可看实录，用微信扫码或搜「猫猫赶海」游玩
 
 - **[Silver Palace Guide](https://silverpalace.guide)** — 开发者 kiya0908 · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/silver-palace-guide.html)
   Silver Palace（SilverPalace）非官方粉丝攻略站，整理 v1.0 首发兑换码、全部 21 个角色、T0–T2 强度榜，以及 Motives / Implements / Epiphanies / Catalysts 装备数据库，附免费抽卡保底计算器和突破规划器

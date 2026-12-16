@@ -190,5 +190,29 @@
   "flectar/mail": {
     "zh": "为了速度而从头开始构建",
     "by": "mt"
+  },
+  "shanraisshan/claude-code-best-practice": {
+    "zh": "从氛围编码到代理工程 - 实践使克劳德变得完美",
+    "by": "mt"
+  },
+  "zaneris/passenger": {
+    "zh": "一个用于 C# 和 .NET 的开源 IDE，使用 Avalonia 构建，适用于 Windows、macOS 和 Linux：Roslyn 支持的编辑器、带有热重载功能的自己的调试器、CPU 和备忘录",
+    "by": "mt"
+  },
+  "vllm-project/vllm-ascend": {
+    "zh": "社区维护的华为 Ascend 上的 vLLM 硬件插件",
+    "by": "mt"
+  },
+  "aquasecurity/trivy": {
+    "zh": "查找容器、Kubernetes、代码存储库、云等中的漏洞、错误配置、秘密、SBOM",
+    "by": "mt"
+  },
+  "gofiber/fiber": {
+    "zh": "⚡️ 用 Go 编写的受 Express 启发的 Web 框架",
+    "by": "mt"
+  },
+  "mengto/skills": {
+    "zh": "使用 Codex、Claude、Cursor 和其他 AI 编码代理的设计师和构建者的代理技能",
+    "by": "mt"
   }
 }
