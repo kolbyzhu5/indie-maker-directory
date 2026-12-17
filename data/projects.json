@@ -4,30 +4,368 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-16T17:54:44.115Z",
-  "upstreamHash": "eb0e78568359a42705f8cb2b8e57ab84b447f750843f8050ba766dac12fc406e",
+  "generatedAt": "2026-12-17T07:14:08.009Z",
+  "upstreamHash": "6c95522ffa16a467069f166c312742b60891da9887cbbc9b63bc092add0c522e",
   "counts": {
-    "total": 4507,
-    "main": 3722,
-    "programmer": 547,
-    "game": 238,
+    "total": 4523,
+    "main": 3735,
+    "programmer": 549,
+    "game": 239,
     "custom": 198
   },
   "categoryCounts": {
-    "AI 工具": 1599,
-    "音视频": 837,
-    "文档办公": 491,
+    "AI 工具": 1607,
+    "开发工具": 922,
+    "浏览器扩展": 579,
+    "免费工具": 1245,
+    "图片工具": 884,
+    "音视频": 841,
+    "生活服务": 159,
+    "文档办公": 493,
     "教育学习": 256,
-    "免费工具": 1235,
-    "开发工具": 917,
-    "浏览器扩展": 573,
-    "游戏娱乐": 264,
-    "图片工具": 881,
+    "游戏娱乐": 265,
     "效率工具": 636,
-    "生活服务": 158,
     "社交社区": 159
   },
   "projects": [
+    {
+      "id": "main-20261217-vuuihc-cleanip-cc",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "vuuihc",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vuuihc"
+        }
+      ],
+      "name": "CleanIP.cc",
+      "url": "https://cleanip.cc",
+      "status": "online",
+      "description": "浏览器出口 IP 风险与 ASN 自查工具（Chrome 扩展 + 网页），扩展弹窗只测浏览器这一侧（出口 IP 默认打码、网络类型、ASN 与所属组织、声誉或时区一致性，以及面向 AI 编程/支付等服务的规则型提示分），权限仅 storage 和 cleanip.cc；官网另提供可选免费深审，含完整 WebRTC ICE 检查与「浏览器 vs 终端」双列对照（该对照在官网深审内，不在扩展弹窗里）（免费）",
+      "extraLinks": [
+        {
+          "label": "Chrome 扩展",
+          "url": "https://chromewebstore.google.com/detail/fbekddlhpdfaplibaipjaekajkdlkhgi"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-svenshii-猛男相册",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "Sven Shi",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/SvenShii"
+        }
+      ],
+      "name": "猛男相册",
+      "url": "https://apps.apple.com/cn/app/id6821314693?pt=127615569&ct=mr1219-1c7&mt=8",
+      "status": "online",
+      "description": "手机选片工具，从一组相似照片中自动挑一张、裁好构图发朋友圈，不加滤镜；原片默认保留，可按需清理；内置示例免费，处理自己的照片需订阅或买断",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://machoroll-otters.sageoriole16.chatgpt.site/?lang=zh"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-himisgood-三分熟字幕",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "Himi",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/HIMISGOOD"
+        }
+      ],
+      "name": "三分熟字幕",
+      "url": "https://chromewebstore.google.com/detail/ialajinbcabkjompgcbedlbbaknbfjki?hl=zh-CN",
+      "status": "online",
+      "description": "外语听力练习插件，看 YouTube 时只模糊译文，先听原声，没听懂再悬停核对；也能用 B 站已有字幕练听力",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-aaomino233-cmd-audio-reverser",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "Hou Weijun",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aaomino233-cmd"
+        }
+      ],
+      "name": "Audio Reverser",
+      "url": "https://www.audio-reverser.com/",
+      "status": "online",
+      "description": "浏览器本地音频倒放工具，文件不上传，打开网页就能倒放播放",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-aaomino233-cmd-dream-interpreter",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "Hou Weijun",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aaomino233-cmd"
+        }
+      ],
+      "name": "Dream Interpreter",
+      "url": "https://www.dream-interpreter.app/",
+      "status": "online",
+      "description": "AI 梦境解读工具，根据你写下的梦境做象征性反思，不预测未来、也不做诊断",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-aaomino233-cmd-free-psychic-reading",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "Hou Weijun",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aaomino233-cmd"
+        }
+      ],
+      "name": "Free Psychic Reading",
+      "url": "https://www.free-psychic-reading.app/",
+      "status": "online",
+      "description": "自助三张塔罗解读工具，分别看现状、盲点和下一步，不是真人占卜或健康服务",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-lockeforo-sendmailas",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "lockeforo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lockeforo"
+        }
+      ],
+      "name": "SendMailAs",
+      "url": "https://sendmailas.byteloop.me/",
+      "status": "online",
+      "description": "Gmail 网页版浏览器扩展，多个域名的来信转到同一个 Gmail 收件箱后，可在原会话里选择对应的域名地址回复，首个自定义发件地址免费",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://sendmailas.byteloop.me/zh/blog/cloudflare-routing-reply-from-gmail/"
+        }
+      ],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-foreverse-app-foreverse-新梦",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "Foreverse",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/foreverse-app"
+        }
+      ],
+      "name": "Foreverse 新梦",
+      "url": "https://foreverse.app",
+      "status": "online",
+      "description": "原生安卓/iOS AI 小说分支续写与手机酒馆 App，导入 EPUB/TXT 可在不改原文的前提下开平行剧情分支，兼容 SillyTavern 角色卡/世界书/预设/正则，支持直连 60+ 模型供应商自带 API Key，无月费订阅",
+      "extraLinks": [
+        {
+          "label": "免费在线角色卡工具",
+          "url": "https://foreverse.app/labs"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-lanternw-spokesx",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "LanternW",
+      "city": "上海",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/LanternW"
+        }
+      ],
+      "name": "SpokesX",
+      "url": "https://www.spokesx.com",
+      "status": "online",
+      "description": "AI 口播与短视频营销工作台，支持用固定形象和声线的可复用虚拟演员或纯提示词制作产品视频，生成前展示精确积分报价并内置发布前人工审阅与本地 MP4 导出，月付套餐 $49 起，另提供 5 款免登录浏览器规划工具",
+      "extraLinks": [
+        {
+          "label": "免费工具",
+          "url": "https://www.spokesx.com/tools"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-upchr-猫窝-meow",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "upchr",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/upchr"
+        }
+      ],
+      "name": "猫窝 Meow",
+      "url": "https://github.com/upchr/meow",
+      "status": "online",
+      "description": "GPL-3.0 开源跨端影视客户端，手机/电脑/电视/NAS 同源同进度，支持弹幕、直播、个人片库与投屏；导入 TVBox / FongMi / CatVod 源包即可跨端播放",
+      "extraLinks": [
+        {
+          "label": "下载",
+          "url": "https://github.com/upchr/meow/releases/latest"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-tingjian666-afk-货号出图台-单图免费版",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "tingjian666-afk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tingjian666-afk"
+        }
+      ],
+      "name": "货号出图台 · 单图免费版",
+      "url": "https://sku-photo-pair.tingjian666.chatgpt.site/",
+      "status": "online",
+      "description": "给网店卖家做商品图，点一下商品选好裁切位置，或选择白底留边，一次下载 800 × 800 方图和 900 × 1200 竖图；图片在浏览器本地处理，无需登录",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-mymark21-translator-max",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "TranslatorMax",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mymark21"
+        }
+      ],
+      "name": "Translator Max",
+      "url": "https://translatormax.com",
+      "status": "online",
+      "description": "AI 文档翻译工具，支持 PDF、Markdown 与 TXT 文件翻译，覆盖 65+ 语言与 500+ 专业译者，保留原始排版，免费版可直接使用",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-mirad-tech-vellora",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "mirad",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mirad-tech"
+        }
+      ],
+      "name": "Vellora",
+      "url": "https://mirad-tech.github.io/vellora/",
+      "status": "online",
+      "description": "开源原生 Markdown 编辑器，打开就是排版好的文档、直接在上面改，F6 一键切源码；默认不联网、无账号无统计，Windows/Linux/macOS 都能用，Windows 安装包约 17MB",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/mirad-tech/vellora"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261217-liuzhen264-skydive-guide",
       "edition": "main",
@@ -205,6 +543,64 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261217-wbw20000-gold-vm-manager",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "Gold VM Manager",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wbw20000"
+        }
+      ],
+      "name": "Gold VM Manager",
+      "url": "https://goldvmmanager.com",
+      "status": "online",
+      "description": "把 Claude Code / Codex 等 AI 编码 agent 跑进隔离 Debian/macOS 虚拟机——一台 Apple Silicon Mac 或 Windows 机器多开互不串扰，带专用代理出口围栏；免费底座，$29 买断小 C Sub-Agent 编排",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/wbw20000/gold-vm-manager"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-alexechoi-concord",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "Alex",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/alexechoi"
+        }
+      ],
+      "name": "Concord",
+      "url": "https://getconcord.ai",
+      "status": "online",
+      "description": "开源 MCP 服务器，让 Claude Code、Codex、Cursor、Gemini CLI 等 AI 编程 Agent 跨工具互发消息、在编辑前认领工作，并附带证据交接任务",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/Get-Concord-AI/concord-mcp"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261217-everyinfra-everyinfra",
       "edition": "programmer",
       "addedAt": "2026-12-17",
@@ -229,6 +625,36 @@
       "categories": [
         "AI 工具",
         "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261217-celery-web-celery-leaf-lab",
+      "edition": "game",
+      "addedAt": "2026-12-17",
+      "maker": "Celery",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/celery-web"
+        }
+      ],
+      "name": "Celery Leaf Lab",
+      "url": "https://celery-web.github.io/leaf-lab/",
+      "status": "online",
+      "description": "免费像素集卡小游戏。你和朋友或 AI 拿到相同的 14 包卡，每包三选一，比谁先集齐八个青铜部位。练习无需登录或连接钱包，不发链上卡牌",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/celery-web/leaf-lab"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "游戏娱乐",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -50964,6 +51390,97 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260709-jeremygdm-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-07-09",
+      "maker": "JeremyGDM",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260709-jeremygdm-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-07-09",
+      "maker": "JeremyGDM",
+      "city": "",
+      "makerLinks": [],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260709-jeremygdm-独立星球",
+      "edition": "main",
+      "addedAt": "2026-07-09",
+      "maker": "JeremyGDM",
+      "city": "",
+      "makerLinks": [],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260709-jeremygdm-独立观察",
+      "edition": "main",
+      "addedAt": "2026-07-09",
+      "maker": "JeremyGDM",
+      "city": "",
+      "makerLinks": [],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260709-wq19901103wq-wechat-mac-rpa",
       "edition": "programmer",
       "addedAt": "2026-07-09",
@@ -51457,117 +51974,6 @@
       "categories": [
         "图片工具",
         "文档办公"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260704-greek-zzf-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-07-04",
-      "maker": "Felix",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/greek-zzf"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260704-greek-zzf-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-07-04",
-      "maker": "Felix",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/greek-zzf"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260704-greek-zzf-独立星球",
-      "edition": "main",
-      "addedAt": "2026-07-04",
-      "maker": "Felix",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/greek-zzf"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260704-greek-zzf-独立观察",
-      "edition": "main",
-      "addedAt": "2026-07-04",
-      "maker": "Felix",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/greek-zzf"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },

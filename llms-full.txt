@@ -1,10 +1,49 @@
-# AI 独立制造所 · 全部产品清单（4507）
+# AI 独立制造所 · 全部产品清单（4523）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-17（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3722）
+## 大众产品（3735）
+
+- **[CleanIP.cc](https://cleanip.cc)** — 开发者 vuuihc · AI 工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/cleanip-cc.html)
+  浏览器出口 IP 风险与 ASN 自查工具（Chrome 扩展 + 网页），扩展弹窗只测浏览器这一侧（出口 IP 默认打码、网络类型、ASN 与所属组织、声誉或时区一致性，以及面向 AI 编程/支付等服务的规则型提示分），权限仅 storage 和 cleanip.cc；官网另提供可选免费深审，含完整 WebRTC ICE 检查与「浏览器 vs 终端」双列对照（该对照在官网深审内，不在扩展弹窗里）（免费）
+
+- **[猛男相册](https://apps.apple.com/cn/app/id6821314693?pt=127615569&ct=mr1219-1c7&mt=8)** — 开发者 Sven Shi · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/project-b75487.html)
+  手机选片工具，从一组相似照片中自动挑一张、裁好构图发朋友圈，不加滤镜；原片默认保留，可按需清理；内置示例免费，处理自己的照片需订阅或买断
+
+- **[三分熟字幕](https://chromewebstore.google.com/detail/ialajinbcabkjompgcbedlbbaknbfjki?hl=zh-CN)** — 开发者 Himi · 音视频 / 浏览器扩展 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/project-38b8b1.html)
+  外语听力练习插件，看 YouTube 时只模糊译文，先听原声，没听懂再悬停核对；也能用 B 站已有字幕练听力
+
+- **[Audio Reverser](https://www.audio-reverser.com/)** — 开发者 Hou Weijun · 音视频 / 浏览器扩展 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/audio-reverser.html)
+  浏览器本地音频倒放工具，文件不上传，打开网页就能倒放播放
+
+- **[Dream Interpreter](https://www.dream-interpreter.app/)** — 开发者 Hou Weijun · AI 工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/dream-interpreter.html)
+  AI 梦境解读工具，根据你写下的梦境做象征性反思，不预测未来、也不做诊断
+
+- **[Free Psychic Reading](https://www.free-psychic-reading.app/)** — 开发者 Hou Weijun · 生活服务 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/free-psychic-reading.html)
+  自助三张塔罗解读工具，分别看现状、盲点和下一步，不是真人占卜或健康服务
+
+- **[SendMailAs](https://sendmailas.byteloop.me/)** — 开发者 lockeforo · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/sendmailas.html)
+  Gmail 网页版浏览器扩展，多个域名的来信转到同一个 Gmail 收件箱后，可在原会话里选择对应的域名地址回复，首个自定义发件地址免费
+
+- **[Foreverse 新梦](https://foreverse.app)** — 开发者 Foreverse · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/foreverse.html)
+  原生安卓/iOS AI 小说分支续写与手机酒馆 App，导入 EPUB/TXT 可在不改原文的前提下开平行剧情分支，兼容 SillyTavern 角色卡/世界书/预设/正则，支持直连 60+ 模型供应商自带 API Key，无月费订阅
+
+- **[SpokesX](https://www.spokesx.com)** — 开发者 LanternW（上海） · AI 工具 / 音视频 / 浏览器扩展 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/spokesx.html)
+  AI 口播与短视频营销工作台，支持用固定形象和声线的可复用虚拟演员或纯提示词制作产品视频，生成前展示精确积分报价并内置发布前人工审阅与本地 MP4 导出，月付套餐 $49 起，另提供 5 款免登录浏览器规划工具
+
+- **[猫窝 Meow](https://github.com/upchr/meow)** — 开发者 upchr · 音视频 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/meow.html)
+  GPL-3.0 开源跨端影视客户端，手机/电脑/电视/NAS 同源同进度，支持弹幕、直播、个人片库与投屏；导入 TVBox / FongMi / CatVod 源包即可跨端播放
+
+- **[货号出图台 · 单图免费版](https://sku-photo-pair.tingjian666.chatgpt.site/)** — 开发者 tingjian666-afk · 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/project-6388b5.html)
+  给网店卖家做商品图，点一下商品选好裁切位置，或选择白底留边，一次下载 800 × 800 方图和 900 × 1200 竖图；图片在浏览器本地处理，无需登录
+
+- **[Translator Max](https://translatormax.com)** — 开发者 TranslatorMax · AI 工具 / 文档办公 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/translator-max.html)
+  AI 文档翻译工具，支持 PDF、Markdown 与 TXT 文件翻译，覆盖 65+ 语言与 500+ 专业译者，保留原始排版，免费版可直接使用
+
+- **[Vellora](https://mirad-tech.github.io/vellora/)** — 开发者 mirad · 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/vellora.html)
+  开源原生 Markdown 编辑器，打开就是排版好的文档、直接在上面改，F6 一键切源码；默认不联网、无账号无统计，Windows/Linux/macOS 都能用，Windows 安装包约 17MB
 
 - **[Skydive Guide](https://skydiveopenai.com/zh)** — 开发者 liuzhen264 · AI 工具 / 音视频 / 文档办公 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/skydive-guide.html)
   Mac 用户可以查 ChatGPT Skydive 的开通条件、跟着步骤设置语音操控，再按 Excel、Finder 等应用复制示例指令。中英文独立指南，免费阅读，与 OpenAI 无隶属关系
@@ -1020,7 +1059,7 @@
 - **[Randomegle](https://randomegle.com/)** — 开发者 Randomegle · 社交社区 / 音视频 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/randomegle.html)
   Browser random video, voice and text chat. No download, no account to start. New users get 2 free tries daily.
 
-- **[Concord](https://getconcord.ai/)** — 开发者 Concord AI · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/concord.html)
+- **[Concord](https://getconcord.ai/)** — 开发者 Concord AI · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/concord-84ed19.html)
   让你的 AI 编程 Agent 彼此对话:消息互通、认领任务、共享任务记忆、交接工作。
 
 - **[EzVisualizer](https://ezvisualizer.com/)** — 开发者 Audio Visualizer · 音视频 · 已上线 · 收录 2026-12-09 · [详情页](https://indiemaker.cn/p/ezvisualizer.html)
@@ -4836,6 +4875,18 @@
 - **[Image Clipboard](https://www.imageclipboard.xyz/)** — 开发者 JeremyGDM · 图片工具 / 免费工具 · 已上线 · 收录 2026-07-09 · [详情页](https://indiemaker.cn/p/image-clipboard.html)
   免费网页工具，搜索、保存和复制 Discord emoji / sticker 图片链接，支持 JSON 导入导出和多语言
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 JeremyGDM · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-07-09 · [详情页](https://indiemaker.cn/p/ai-6ed964.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 JeremyGDM · 开发工具 / 免费工具 · 已上线 · 收录 2026-07-09 · [详情页](https://indiemaker.cn/p/project-9ac78e.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 JeremyGDM · 开发工具 · 已上线 · 收录 2026-07-09 · [详情页](https://indiemaker.cn/p/project-4d8e8d.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 JeremyGDM · 浏览器扩展 · 已上线 · 收录 2026-07-09 · [详情页](https://indiemaker.cn/p/project-4d930c.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[OkkMax](https://www.okkmax.com/)** — 开发者 fanbidog · AI 工具 / 开发工具 · 已上线 · 收录 2026-07-08 · [详情页](https://indiemaker.cn/p/okkmax.html)
   AI API 中转站评测与监测工具，聚合模型纯度、在线率、延迟、价格、用户点评和福利活动
 
@@ -4886,18 +4937,6 @@
 
 - **[Loomet](https://loomet.app/)** — 开发者 Felix · 图片工具 / 文档办公 · 已上线 · 收录 2026-07-04 · [详情页](https://indiemaker.cn/p/loomet.html)
   网页端串珠图案制作工具，支持图片导入、精准珠子用量统计、真实珠子预览、手机端 Build Mode 和 PDF 导出
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Felix · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-07-04 · [详情页](https://indiemaker.cn/p/ai-7336e7.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Felix · 开发工具 / 免费工具 · 已上线 · 收录 2026-07-04 · [详情页](https://indiemaker.cn/p/project-e0aeb8.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Felix · 开发工具 · 已上线 · 收录 2026-07-04 · [详情页](https://indiemaker.cn/p/project-63451a.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Felix · 浏览器扩展 · 已上线 · 收录 2026-07-04 · [详情页](https://indiemaker.cn/p/project-63499a.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[AppRank](https://apprank.aibit.im)** — 开发者 zxcHolmes · 未分类 · 已上线 · 收录 2026-07-03 · [详情页](https://indiemaker.cn/p/apprank.html)
   查看 App Store 各国 App 排行榜，汲取爆款 App 思路，支持搜索任意国家 App
@@ -11172,7 +11211,13 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（547）
+## 程序员版（549）
+
+- **[Gold VM Manager](https://goldvmmanager.com)** — 开发者 Gold VM Manager · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/gold-vm-manager.html)
+  把 Claude Code / Codex 等 AI 编码 agent 跑进隔离 Debian/macOS 虚拟机——一台 Apple Silicon Mac 或 Windows 机器多开互不串扰，带专用代理出口围栏；免费底座，$29 买断小 C Sub-Agent 编排
+
+- **[Concord](https://getconcord.ai)** — 开发者 Alex · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/concord-54d24f.html)
+  开源 MCP 服务器，让 Claude Code、Codex、Cursor、Gemini CLI 等 AI 编程 Agent 跨工具互发消息、在编辑前认领工作，并附带证据交接任务
 
 - **[EveryInfra](https://everyinfra.com/zh)** — 开发者 EveryInfra（万有引擎） · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/everyinfra.html)
   面向开发者与 AI Agent 的公开数据 API 与托管 MCP 服务，单个 Key 接入 121 个平台（小红书、抖音、TikTok、Instagram、Amazon 等）888 项数据能力、17 个全网搜索工具和 52 种验证码识别，按次计费
@@ -12815,7 +12860,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（238）
+## 独立游戏（239）
+
+- **[Celery Leaf Lab](https://celery-web.github.io/leaf-lab/)** — 开发者 Celery · AI 工具 / 图片工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/celery-leaf-lab.html)
+  免费像素集卡小游戏。你和朋友或 AI 拿到相同的 14 包卡，每包三选一，比谁先集齐八个青铜部位。练习无需登录或连接钱包，不发链上卡牌
 
 - **[《现代战线 HD》](https://github.com/834392934-create/ModernFrontHD)** — 开发者 AYUAN · AI 工具 / 游戏娱乐 / 免费工具 · 开发中 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/hd.html)
   PC 离线即时战略游戏。选中己方单位按 E 切进第一人称，AI 接手基地建设和生产，再按 E 回到同一局指挥。个人非商用免费，源码试玩需 Node.js 和 WebGL
