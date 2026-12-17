@@ -214,5 +214,13 @@
   "mengto/skills": {
     "zh": "使用 Codex、Claude、Cursor 和其他 AI 编码代理的设计师和构建者的代理技能",
     "by": "mt"
+  },
+  "google-gemini/gemini-skills": {
+    "zh": "Gemini API、SDK 和模型/代理交互的技能",
+    "by": "mt"
+  },
+  "commaai/openpilot": {
+    "zh": "openpilot 是一个机器人操作系统",
+    "by": "mt"
   }
 }

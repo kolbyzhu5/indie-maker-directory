@@ -4,30 +4,301 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-17T07:14:08.009Z",
-  "upstreamHash": "6c95522ffa16a467069f166c312742b60891da9887cbbc9b63bc092add0c522e",
+  "generatedAt": "2026-12-17T14:14:42.212Z",
+  "upstreamHash": "2fc17a7fa617f92912ed9df566f7038d6d9b77703782785c03b46a0be9a7bd7a",
   "counts": {
-    "total": 4523,
-    "main": 3735,
-    "programmer": 549,
+    "total": 4545,
+    "main": 3746,
+    "programmer": 560,
     "game": 239,
     "custom": 198
   },
   "categoryCounts": {
-    "AI 工具": 1607,
-    "开发工具": 922,
-    "浏览器扩展": 579,
-    "免费工具": 1245,
-    "图片工具": 884,
-    "音视频": 841,
+    "文档办公": 497,
+    "免费工具": 1252,
+    "图片工具": 886,
+    "开发工具": 932,
+    "音视频": 842,
+    "浏览器扩展": 581,
+    "AI 工具": 1611,
+    "效率工具": 640,
     "生活服务": 159,
-    "文档办公": 493,
     "教育学习": 256,
     "游戏娱乐": 265,
-    "效率工具": 636,
     "社交社区": 159
   },
   "projects": [
+    {
+      "id": "main-20261217-qiuaoyang2655-png-offline-micro-tools",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "qiuaoyang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qiuaoyang2655-png"
+        }
+      ],
+      "name": "Offline Micro-Tools",
+      "url": "https://stunning-pixie-69caa5.netlify.app",
+      "status": "online",
+      "description": "纯本地零依赖离线单文件 HTML 工具合集，包含 SheetForge（RFC-4180 CSV/TSV 清洗去重与透视）、Resume2Site（简历实时预览与 PDF）和 InvoiceForge（多币种发票与 PDF），内置中英双语切换，无后端零上传；Lite 版 MIT 开源免费，可选一次性买断 Pro 版（$9–$16）",
+      "extraLinks": [
+        {
+          "label": "GitHub 开源",
+          "url": "https://github.com/qiuaoyang2655-png/offline-micro-tools"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-xiaoy20-岚屿-isle",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "XIAOY20",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/XIAOY20"
+        }
+      ],
+      "name": "岚屿 Isle",
+      "url": "https://github.com/XIAOY20/Isle/releases/tag/v0.2.4-portable",
+      "status": "online",
+      "description": "免费开源的 Windows 桌面美化工具，能给壁纸配一款可换皮肤的时钟，把常用应用放进液态玻璃快捷栏；点一下小猫就能隐藏桌面图标，不移动文件",
+      "extraLinks": [
+        {
+          "label": "功能介绍和三张效果图",
+          "url": "https://github.com/XIAOY20/Isle#readme"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-hunqiulu-freecompressjpg",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "FreeCompressJPG",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hunqiulu"
+        }
+      ],
+      "name": "FreeCompressJPG",
+      "url": "https://freecompressjpg.com/zh-cn",
+      "status": "online",
+      "description": "图片压缩工具，输入目标大小（如 50KB）自动找出不超过该大小的最高画质，适合报名照、签证照等有大小限制的上传；支持 HEIC 转 JPG、PNG/GIF 压缩、视频转 GIF，浏览器本地处理不上传，免费无需注册",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-ctkqiang-pwncamera",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "PwnCamera",
+      "url": "https://github.com/ctkqiang/PwnCamera",
+      "status": "online",
+      "description": "面向 IP 摄像头（ONVIF / RTSP）的授权安全评估 App 与命令行工具，发现设备、验证凭据、枚举配置、提取 RTSP 流地址并录像抓拍，内置 466 条厂商知识库；Android APK 可直接安装，也提供 Windows / macOS / Linux 二进制与 MCP 服务端",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-ctkqiang-deauthctrl",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "DeauthCtrl",
+      "url": "https://github.com/ctkqiang/DeauthCtrl",
+      "status": "online",
+      "description": "面向授权安全研究与无线协议实验的 Android 战术终端，6 大战场共 61 个战术模块，集成 LiteRT-LM 本地离线大模型、VpnService Wireshark 式逐包解析与 39 支队伍换装主题系统 — 纯 Kotlin，提供独立 APK 下载",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-qgongsun315-arch-sku-review",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "米9",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qgongsun315-arch"
+        }
+      ],
+      "name": "SKU Review",
+      "url": "https://mi9-tools.deed.page/#sku",
+      "status": "online",
+      "description": "供应商报价核对工具，按货号比对 Excel 和 CSV，标出重复报价、漏报和涨跌异常，保留原表行号供复核（在线示例，电脑离线版 29.90 元买断）",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-qgongsun315-arch-出图台",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "米9",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qgongsun315-arch"
+        }
+      ],
+      "name": "出图台",
+      "url": "https://mi9-tools.deed.page/#photo",
+      "status": "online",
+      "description": "商品图批处理工具，一次最多处理 60 张静态图，可批量留边、加文字水印、按序号命名并打包下载（在线示例，电脑离线版 9.90 元买断）",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-qgongsun315-arch-折一封生日信",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "米9",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qgongsun315-arch"
+        }
+      ],
+      "name": "折一封生日信",
+      "url": "https://mi9-tools.deed.page/#gift",
+      "status": "online",
+      "description": "生日贺卡制作工具，把合照和祝福做成能拆信、点按吹蜡烛的 HTML 贺卡，也可导出 PNG 分享（在线示例，电脑离线版 9.90 元买断）",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-fantuan-lab-larksim",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "饭团",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fantuan-lab"
+        }
+      ],
+      "name": "LarkSIM",
+      "url": "https://larksim.com/",
+      "status": "online",
+      "description": "面向中国大陆用户的海外电话卡和 eSIM 网站，提供英国 giffgaff、Lebara、美国号码卡和新西兰 One NZ，附中文激活、充值与保号教程",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-lemoncn-脉高-mindgo",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "lemoncn",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lemoncn"
+        }
+      ],
+      "name": "脉高 mindGo",
+      "url": "https://www.mindgoai.com/discover/",
+      "status": "online",
+      "description": "区别于 WorkBuddy 等通用智能体，独创内置「星鉴台」多维质量雷达（自动诊断短板、交前自检）、科研工作流与成果网盘的桌面 AI 智能体——在本地工作区跑完 PRISMA 系统综述、样本量计算、Meta 分析，直接产出可交付的 DOCX/XLSX/PDF 与可复现脚本，数据不离开本机；桌面版免费（macOS Apple Silicon / Windows x64，预览版）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261217-dot1226-iap-break-even",
+      "edition": "main",
+      "addedAt": "2026-12-17",
+      "maker": "Dot1226",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Dot1226"
+        }
+      ],
+      "name": "IAP Break-Even",
+      "url": "https://dot1226.github.io/iap-break-even/",
+      "status": "online",
+      "description": "面向产品和运营团队的订阅应用商业测算网站，输入投放预算、订阅价格和 AI 用量，估算还要准备多少资金、几个月能回本，免费免注册，可离线使用",
+      "extraLinks": [
+        {
+          "label": "互动案例",
+          "url": "https://dot1226.github.io/iap-break-even/tokens/?lang=zh"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261217-vuuihc-cleanip-cc",
       "edition": "main",
@@ -540,6 +811,294 @@
         }
       ],
       "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-nezhavault-哪吒密库",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "NezhaVault 哪吒密库",
+      "url": "https://github.com/ctkqiang/NezhaVault",
+      "status": "online",
+      "description": "自托管、零 GUI 的密钥管理引擎，AArch64 汇编核心直接调用 Darwin 系统调用，内置 SM3 / HMAC-SM3 / PBKDF2 / AES-256-GCM，经 Unix 套接字原始二进制帧协议通信且无需 SDK，支持密钥版本化、能力密钥与回复前持久化哈希链审计",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-乾坤圈-qiankunquan",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "乾坤圈 QianKunQuan",
+      "url": "https://github.com/ctkqiang/QianKunQuan",
+      "status": "online",
+      "description": "面向红队的侦察作战平台，集成高并发端口扫描、服务与版本识别、CNVD 与 1,000+ CVE 指纹关联、Web 侦察、子域名枚举与攻击路径推荐，支持一键全量侦察与红队报告输出 — Go 单文件",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-capybara",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "capybara",
+      "url": "https://github.com/NezhaCyber/capybara",
+      "status": "online",
+      "description": "轻量本地容器运行时宿主，在 Apple Silicon macOS 上用 AArch64 汇编实现宿主控制器、kqueue 代理、CLI 与客户机 init，经 Unix 套接字代理 dockerd，同时提供 Linux / Termux / Windows 的零依赖 C11 实现",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-warden",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "warden",
+      "url": "https://github.com/ctkqiang/warden",
+      "status": "online",
+      "description": "本地优先的蓝队 IOC 工作台，单个静态 Go 二进制内置嵌入式 SQLite 威胁情报语料库、Web 仪表盘与被动 OSINT 采集器，支持多源 IOC 去重关联、STIX 2.1 导出与中英双语界面",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-nezha-cyber-bounty-mcp",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "nezha_cyber_bounty_mcp",
+      "url": "https://github.com/ctkqiang/nezha_cyber_bounty_mcp",
+      "status": "online",
+      "description": "面向补天、CNVD、腾讯 TSRC、小米 MiSRC 等 33 家国内漏洞赏金平台的纯 Ruby MCP 服务端，44 个工具涵盖授权登记、范围守卫、BAN=DDoS 拦截、AES-256-GCM 加密保险库、技能驱动测试计划、中文漏洞报告七道门校验与浏览器扩展自动填表提交",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-vexora",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "Vexora",
+      "url": "https://github.com/ctkqiang/Vexora",
+      "status": "online",
+      "description": "面向授权安全测试的模块化侦察控制台与 MCP 服务端，内置 84 个被动侦察、主动探测、TLS/DNS、威胁情报富化与平台专项模块，提供 Metasploit 风格交互终端、MITRE ATT&CK 映射与 JSON 日志输出 — 纯 Ruby 零运行时依赖",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-nzhackeronemcp",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "nzhackeronemcp",
+      "url": "https://github.com/ctkqiang/nzhackeronemcp",
+      "status": "online",
+      "description": "本地 HackerOne REST API v1 MCP 服务端与漏洞赏金 CLI，纯 Ruby 零运行时依赖，覆盖 21 个 Hacker API 与 152 个 Customer API 接口，内置项目范围分析、报告起草与中文说明文档工作流，密钥与数据不经第三方中转",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "效率工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-spectre",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "spectre",
+      "url": "https://github.com/ctkqiang/spectre",
+      "status": "online",
+      "description": "离线优先的应急响应 OSINT 分诊 CLI，基于本地 SQLite 缓存对 IP、域名、URL、文件哈希、JA3 指纹与 CVE 做亚毫秒级研判，默认不联网、无需 API Key，可选 `--live` 查询 RDAP / 反向 DNS / ASN 并缓存结果",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-nezha-cyber-firmware",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "nezha_cyber_firmware",
+      "url": "https://github.com/NezhaCyber/nezha_cyber_firmware",
+      "status": "online",
+      "description": "基于 Bruce Firmware 独立演进的 ESP32 / ESP32-S3 开源硬件安全固件分支，集成 Wi-Fi / BLE / RF / RFID / IR / Sub-GHz 工具、Wi-Fi 与 BLE 雷达、诊断日志、哪吒主题界面与默认简体中文 / 英文双语，适配 LilyGO T-Deck、M5StickC Plus 等开发板",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-ctkqiang-wifisec",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "钟智强",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ctkqiang"
+        },
+        {
+          "label": "博客",
+          "url": "https://ctkqiang.xin"
+        }
+      ],
+      "name": "wifisec",
+      "url": "https://github.com/ctkqiang/wifisec",
+      "status": "online",
+      "description": "六边形架构的 Go 无线安全测试工具，帧注入交给 ESP8266 / ESP32 协处理器，宿主机在 macOS / Linux / Windows / Termux 免 root 运行，支持授权环境下的 PMKID 主动获取、EAPOL 握手包捕获与 Hashcat 22000/16800 离线导出",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261217-yuzhang-zhong-anyapp-to-personal-agents",
+      "edition": "programmer",
+      "addedAt": "2026-12-17",
+      "maker": "yuzhang-zhong",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yuzhang-zhong"
+        }
+      ],
+      "name": "AnyApp to Personal Agents",
+      "url": "https://yuzhang-zhong.github.io/AnyAPP-to-PersonalAgents/zh/",
+      "status": "online",
+      "description": "开源 MIT Agent Skill，给 Claude Code、Codex、Hermes Agent、OpenClaw 等宿主安装，把 30 个中美常用 App 的工作流改造成个人 Agent 可复用的 Skill，只用公开来源和用户自己的文件，不替用户登录、发布、发送、付款或预订，附 Python 3.9+ 标准库 CLI",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/yuzhang-zhong/AnyAPP-to-PersonalAgents"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "效率工具",
+        "免费工具"
+      ],
       "source": "upstream"
     },
     {
@@ -49588,6 +50147,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260715-sallyn0225-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-07-15",
+      "maker": "Sallyn",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Sallyn0225"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260715-sallyn0225-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-07-15",
+      "maker": "Sallyn",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Sallyn0225"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260715-sallyn0225-独立星球",
+      "edition": "main",
+      "addedAt": "2026-07-15",
+      "maker": "Sallyn",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Sallyn0225"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260715-sallyn0225-独立观察",
+      "edition": "main",
+      "addedAt": "2026-07-15",
+      "maker": "Sallyn",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Sallyn0225"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260715-open-fox-tanstarter",
       "edition": "programmer",
       "addedAt": "2026-07-15",
@@ -51386,97 +52056,6 @@
       "categories": [
         "图片工具",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260709-jeremygdm-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-07-09",
-      "maker": "JeremyGDM",
-      "city": "",
-      "makerLinks": [],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260709-jeremygdm-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-07-09",
-      "maker": "JeremyGDM",
-      "city": "",
-      "makerLinks": [],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260709-jeremygdm-独立星球",
-      "edition": "main",
-      "addedAt": "2026-07-09",
-      "maker": "JeremyGDM",
-      "city": "",
-      "makerLinks": [],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260709-jeremygdm-独立观察",
-      "edition": "main",
-      "addedAt": "2026-07-09",
-      "maker": "JeremyGDM",
-      "city": "",
-      "makerLinks": [],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
