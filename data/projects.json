@@ -4,30 +4,371 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-17T14:14:42.212Z",
-  "upstreamHash": "2fc17a7fa617f92912ed9df566f7038d6d9b77703782785c03b46a0be9a7bd7a",
+  "generatedAt": "2026-12-17T18:23:20.176Z",
+  "upstreamHash": "d3ff4746ce3b7821e13067caec99195d35498cdc3b61dbd25e6621059bfe3f5d",
   "counts": {
-    "total": 4545,
-    "main": 3746,
-    "programmer": 560,
-    "game": 239,
+    "total": 4558,
+    "main": 3755,
+    "programmer": 563,
+    "game": 240,
     "custom": 198
   },
   "categoryCounts": {
-    "文档办公": 497,
-    "免费工具": 1252,
-    "图片工具": 886,
-    "开发工具": 932,
-    "音视频": 842,
-    "浏览器扩展": 581,
-    "AI 工具": 1611,
-    "效率工具": 640,
-    "生活服务": 159,
+    "生活服务": 160,
+    "免费工具": 1262,
+    "文档办公": 499,
+    "图片工具": 888,
+    "浏览器扩展": 585,
+    "音视频": 846,
+    "AI 工具": 1615,
+    "效率工具": 643,
+    "开发工具": 936,
     "教育学习": 256,
     "游戏娱乐": 265,
     "社交社区": 159
   },
   "projects": [
+    {
+      "id": "main-20261218-leslieeeth-incake",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "Leslie",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/leslieeeth"
+        }
+      ],
+      "name": "incake",
+      "url": "https://incake.app/",
+      "status": "online",
+      "description": "Apple 芯片 Mac 上的开源个人记账软件，能把支付宝、微信支付和银行卡里的同一笔消费对上，按月查看现金和净资产变化（公开测试版）",
+      "extraLinks": [
+        {
+          "label": "使用指南",
+          "url": "https://guide.incake.app/"
+        }
+      ],
+      "categories": [
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-xiaofanfanethan0417-droid-ffolioapply",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "xiaofanfanethan0417-droid",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/xiaofanfanethan0417-droid"
+        }
+      ],
+      "name": "FFolioApply",
+      "url": "https://ffolioapply.cn/",
+      "status": "online",
+      "description": "设计求职工具，按岗位从整本 PDF 中推荐作品页并标注原页码，方便核对后连同简历一起导出（官网可体验样例，桌面版付费）",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-isixe-picnook-图角落",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "isixe",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/isixe"
+        }
+      ],
+      "name": "PicNook 图角落",
+      "url": "https://picnook.itea.dev/",
+      "status": "online",
+      "description": "浏览器图片工具箱，13 大分类共 53 个工具，覆盖裁切、调色、动画制作与批量压缩，全部在浏览器本地处理",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-isixe-voicenook-声角落",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "isixe",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/isixe"
+        }
+      ],
+      "name": "VoiceNook 声角落",
+      "url": "https://voicenook.itea.dev/",
+      "status": "online",
+      "description": "浏览器音频工具箱，6 大分类共 22 个工具，覆盖剪辑、混缩、格式转换与变体生成，全部在浏览器本地处理",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-isixe-videonook-视角落",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "isixe",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/isixe"
+        }
+      ],
+      "name": "VideoNook 视角落",
+      "url": "https://videonook.itea.dev/",
+      "status": "online",
+      "description": "浏览器视频工具箱，9 大分类共 21 个工具，覆盖剪辑、拼接、转码压缩与 AI 视频放大，全部在浏览器本地处理",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-cao123-2024-fluentcopy",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "cao123-2024",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cao123-2024"
+        }
+      ],
+      "name": "FluentCopy",
+      "url": "https://luminayun.cn/fluentcopy/",
+      "status": "online",
+      "description": "更快的 Windows 文件传输工具，支持资源管理器拖放、进度可见、停止并回滚。Windows 10/11 x64 · MIT",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-hawkhai-wordtap",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "hawkhai",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hawkhai"
+        }
+      ],
+      "name": "WordTap",
+      "url": "https://wordtap.cn/",
+      "status": "online",
+      "description": "把正在读的英文粘贴进来，点词查中文释义、听整句，再跟打一遍找出拼错的字母，免费使用，无需注册",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/hawkhai/wordtap.cn"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-boringrank-boringrank",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "BoringRank",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/boringrank"
+        }
+      ],
+      "name": "BoringRank",
+      "url": "https://boringrank.com/zh",
+      "status": "online",
+      "description": "出海独立站白帽外链管理工具，提供免登录免费外链验活（退登视角检查 HTTP 200、隐藏 noindex、真实 `<a>` 链接与 rel 属性）、910 个实测可用免费目录表（另含 98 个日韩西港台目录）及 Day 1/7/14/30 自动复查，绝不绕过验证码",
+      "extraLinks": [
+        {
+          "label": "免登录验链工具",
+          "url": "https://boringrank.com/zh/backlink-check"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-hietsang-wan-animate",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "Canoe",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hiETsang"
+        }
+      ],
+      "name": "Wan-Animate",
+      "url": "https://wan-animate.com/",
+      "status": "online",
+      "description": "用参考视频里的动作驱动角色图片，或在保留原动作的同时替换视频主体，适合做角色动画和短片原型，生成前可查看积分报价",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261218-yincongcyincong-va",
+      "edition": "programmer",
+      "addedAt": "2026-12-18",
+      "maker": "yincongcyincong",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yincongcyincong"
+        }
+      ],
+      "name": "VA",
+      "url": "https://github.com/yincongcyincong/VA",
+      "status": "online",
+      "description": "开源 3D 桌面伙伴，绑定 Codex、Claude Code 或 DeepSeek Harness 后，直接开口提问，AI 娘会读出回复、显示字幕，还能挥手、跳舞。支持 macOS 和 Windows",
+      "extraLinks": [
+        {
+          "label": "下载",
+          "url": "https://github.com/yincongcyincong/VA/releases/latest"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261218-charliewwdev-ai-panel",
+      "edition": "programmer",
+      "addedAt": "2026-12-18",
+      "maker": "Charlie W",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/charliewwdev"
+        }
+      ],
+      "name": "AI Panel",
+      "url": "https://ai.dtok.io",
+      "status": "online",
+      "description": "开源自部署的 Token 中转站系统（Go + React，MIT），一个兼容 OpenAI / Anthropic 的入口接自己的上游密钥，自定卖价，给每个客户发独立密钥、余额和账单，内置充值套餐与订单管理；一条命令 Docker 部署，也支持内网离线安装 - [在线演示](https://demo.ai.dtok.io) · [开源仓库](https://github.com/ai-dashboad/ai-panel)",
+      "extraLinks": [
+        {
+          "label": "在线演示",
+          "url": "https://demo.ai.dtok.io"
+        },
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/ai-dashboad/ai-panel"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261218-liuxiaopai-ai-a7s-builder",
+      "edition": "programmer",
+      "addedAt": "2026-12-18",
+      "maker": "刘小排",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/liuxiaopai-ai"
+        }
+      ],
+      "name": "A7s Builder",
+      "url": "https://builder.a7s.ai/zh/",
+      "status": "online",
+      "description": "MIT 开源的 Cloudflare 原生 AI 产品全栈脚手架，基于 TanStack Start + Workers/D1/R2/Containers 与官方 `cf` CLI（无需 wrangler），把 `START.md` 发给 Codex、Orca、Claude Code 等编程智能体即可免 Docker 本地预览，内置 8 语、Waffo / Dodo / Stripe 支付、订阅/积分/买断与 A7s Analytics 增长闭环（代码免费开源，上线后的云资源、AI 模型与支付费用按第三方定价另计）",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/A7s-AI/a7s-builder"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261218-bobkingdom-nfl-krillion",
+      "edition": "game",
+      "addedAt": "2026-12-18",
+      "maker": "Anoxia Liu",
+      "city": "Shanghai",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bobkingdom"
+        }
+      ],
+      "name": "NFL Krillion",
+      "url": "https://nflkrillion.net/",
+      "status": "online",
+      "description": "每日七道 NFL 球员竞猜题，为每条线索猜一名球员，答案越冷门获得的码数越多，向 60 码目标推进；浏览器内免费游玩，支持英文与简体中文",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261217-qiuaoyang2655-png-offline-micro-tools",
       "edition": "main",

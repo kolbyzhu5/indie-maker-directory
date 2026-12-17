@@ -1,10 +1,37 @@
-# AI 独立制造所 · 全部产品清单（4545）
+# AI 独立制造所 · 全部产品清单（4558）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2026-12-17（北京时间）
+> 更新时间：2026-12-18（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3746）
+## 大众产品（3755）
+
+- **[incake](https://incake.app/)** — 开发者 Leslie · 生活服务 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/incake.html)
+  Apple 芯片 Mac 上的开源个人记账软件，能把支付宝、微信支付和银行卡里的同一笔消费对上，按月查看现金和净资产变化（公开测试版）
+
+- **[FFolioApply](https://ffolioapply.cn/)** — 开发者 xiaofanfanethan0417-droid · 文档办公 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/ffolioapply.html)
+  设计求职工具，按岗位从整本 PDF 中推荐作品页并标注原页码，方便核对后连同简历一起导出（官网可体验样例，桌面版付费）
+
+- **[PicNook 图角落](https://picnook.itea.dev/)** — 开发者 isixe · 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/picnook.html)
+  浏览器图片工具箱，13 大分类共 53 个工具，覆盖裁切、调色、动画制作与批量压缩，全部在浏览器本地处理
+
+- **[VoiceNook 声角落](https://voicenook.itea.dev/)** — 开发者 isixe · 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/voicenook.html)
+  浏览器音频工具箱，6 大分类共 22 个工具，覆盖剪辑、混缩、格式转换与变体生成，全部在浏览器本地处理
+
+- **[VideoNook 视角落](https://videonook.itea.dev/)** — 开发者 isixe · AI 工具 / 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/videonook.html)
+  浏览器视频工具箱，9 大分类共 21 个工具，覆盖剪辑、拼接、转码压缩与 AI 视频放大，全部在浏览器本地处理
+
+- **[FluentCopy](https://luminayun.cn/fluentcopy/)** — 开发者 cao123-2024 · 效率工具 / 开发工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/fluentcopy.html)
+  更快的 Windows 文件传输工具，支持资源管理器拖放、进度可见、停止并回滚。Windows 10/11 x64 · MIT
+
+- **[WordTap](https://wordtap.cn/)** — 开发者 hawkhai · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/wordtap.html)
+  把正在读的英文粘贴进来，点词查中文释义、听整句，再跟打一遍找出拼错的字母，免费使用，无需注册
+
+- **[BoringRank](https://boringrank.com/zh)** — 开发者 BoringRank · 效率工具 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/boringrank.html)
+  出海独立站白帽外链管理工具，提供免登录免费外链验活（退登视角检查 HTTP 200、隐藏 noindex、真实 <a> 链接与 rel 属性）、910 个实测可用免费目录表（另含 98 个日韩西港台目录）及 Day 1/7/14/30 自动复查，绝不绕过验证码
+
+- **[Wan-Animate](https://wan-animate.com/)** — 开发者 Canoe · 图片工具 / 音视频 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/wan-animate.html)
+  用参考视频里的动作驱动角色图片，或在保留原动作的同时替换视频主体，适合做角色动画和短片原型，生成前可查看积分报价
 
 - **[Offline Micro-Tools](https://stunning-pixie-69caa5.netlify.app)** — 开发者 qiuaoyang · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/offline-micro-tools.html)
   纯本地零依赖离线单文件 HTML 工具合集，包含 SheetForge（RFC-4180 CSV/TSV 清洗去重与透视）、Resume2Site（简历实时预览与 PDF）和 InvoiceForge（多币种发票与 PDF），内置中英双语切换，无后端零上传；Lite 版 MIT 开源免费，可选一次性买断 Pro 版（$9–$16）
@@ -11244,7 +11271,16 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（560）
+## 程序员版（563）
+
+- **[VA](https://github.com/yincongcyincong/VA)** — 开发者 yincongcyincong · AI 工具 / 音视频 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/va.html)
+  开源 3D 桌面伙伴，绑定 Codex、Claude Code 或 DeepSeek Harness 后，直接开口提问，AI 娘会读出回复、显示字幕，还能挥手、跳舞。支持 macOS 和 Windows
+
+- **[AI Panel](https://ai.dtok.io)** — 开发者 Charlie W · AI 工具 / 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/ai-panel.html)
+  开源自部署的 Token 中转站系统（Go + React，MIT），一个兼容 OpenAI / Anthropic 的入口接自己的上游密钥，自定卖价，给每个客户发独立密钥、余额和账单，内置充值套餐与订单管理；一条命令 Docker 部署，也支持内网离线安装 - 在线演示 · 开源仓库
+
+- **[A7s Builder](https://builder.a7s.ai/zh/)** — 开发者 刘小排 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/a7s-builder.html)
+  MIT 开源的 Cloudflare 原生 AI 产品全栈脚手架，基于 TanStack Start + Workers/D1/R2/Containers 与官方 cf CLI（无需 wrangler），把 START.md 发给 Codex、Orca、Claude Code 等编程智能体即可免 Docker 本地预览，内置 8 语、Waffo / Dodo / Stripe 支付、订阅/积分/买断与 A7s Analytics 增长闭环（代码免费开源，上线后的云资源、AI 模型与支付费用按第三方定价另计）
 
 - **[NezhaVault 哪吒密库](https://github.com/ctkqiang/NezhaVault)** — 开发者 钟智强 · 效率工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/nezhavault.html)
   自托管、零 GUI 的密钥管理引擎，AArch64 汇编核心直接调用 Darwin 系统调用，内置 SM3 / HMAC-SM3 / PBKDF2 / AES-256-GCM，经 Unix 套接字原始二进制帧协议通信且无需 SDK，支持密钥版本化、能力密钥与回复前持久化哈希链审计
@@ -12926,7 +12962,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（239）
+## 独立游戏（240）
+
+- **[NFL Krillion](https://nflkrillion.net/)** — 开发者 Anoxia Liu（Shanghai） · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/nfl-krillion.html)
+  每日七道 NFL 球员竞猜题，为每条线索猜一名球员，答案越冷门获得的码数越多，向 60 码目标推进；浏览器内免费游玩，支持英文与简体中文
 
 - **[Celery Leaf Lab](https://celery-web.github.io/leaf-lab/)** — 开发者 Celery · AI 工具 / 图片工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-17 · [详情页](https://indiemaker.cn/p/celery-leaf-lab.html)
   免费像素集卡小游戏。你和朋友或 AI 拿到相同的 14 包卡，每包三选一，比谁先集齐八个青铜部位。练习无需登录或连接钱包，不发链上卡牌
