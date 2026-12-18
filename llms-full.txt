@@ -1,10 +1,25 @@
-# AI 独立制造所 · 全部产品清单（4570）
+# AI 独立制造所 · 全部产品清单（4576）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-18（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3764）
+## 大众产品（3769）
+
+- **[Dashboard Graph 周表试算器](https://jeffliu05042.github.io/research-chart-lab/?src=github&via=1c7)** — 开发者 jeffliu05042 · 文档办公 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/dashboard-graph.html)
+  期货研究画图工具，从 Excel 粘贴两周的库存、现货价和期货价，联动查看库存与基差两张图，免注册，可下载单文件离线用
+
+- **[订阅瞄](https://submiao.com/)** — 开发者 0xErnest · AI 工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/project-4eb2a5.html)
+  ChatGPT 和 Claude 代充商家比价站，按八项公开资料核对各家官网的标价、退款、质保、交付方式、到账时效和客服，另查域名注册日和每 6 小时一次的可达性探测，买家点评需附已完成订单截图
+
+- **[Keybr 单词打字练习](https://www.keybr.com.cn/)** — 开发者 baicaofa · 教育学习 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/keybr.html)
+  在电脑上边打字边背四六级、考研单词，跟打后默写筛错词，免费免注册打开就能练
+
+- **[Name in Tune](https://nameintune.com/)** — 开发者 Peng Li · 音视频 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/name-in-tune.html)
+  个性化英文歌曲赠礼网站，输入名字、纪念场合和共同回忆，先审核编辑歌词再生成录音，支持 MP3/WAV 下载和私人礼物页；完整歌曲为一次性付费套餐，9 美元起
+
+- **[裝盒日](https://a88132100.github.io/RowReceipt/boxday/)** — 开发者 RowReceipt · 未分类 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/project-f3fdf7.html)
+  甜点工作室备货工具，按取货日合并各款礼盒的饼干用量，扣掉已备量后列出每种口味还差几块，免登录本地试算
 
 - **[人生窗口期](https://pkuhanchao-lgtm.github.io/LifeWindows/)** — 开发者 pkuhanchao-lgtm · 教育学习 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/project-fc3b6f.html)
   人生选择查询工具，按年龄和近况从 108 个窗口中找出三件可以先试的事，支持离线阅读和本地日记
@@ -189,8 +204,8 @@
 - **[NOVIP 大学生免费工具箱](https://novip.site)** — 开发者 龚锐恺 Steven Gong · 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/novip.html)
   期末成绩反推、证件照压缩、PDF 合并等约 100 个校园工具，免登录无水印，文件在浏览器本地处理不用上传
 
-- **[TERRA · 境壁](https://meloza.app)** — 开发者 zhanghucheng · 图片工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/terra.html)
-  全球自然奇观 3D GIS 手机壁纸站，在基于 MapLibre GL v5 真实地形高程的三维卫星地球上探索 23 个国家 112 处自然奇观与 624 张 9:19.5 竖屏 4K 壁纸，支持实时手机锁屏/主屏预览与多分辨率导出，中英双语免注册浏览，单景点全套 4K 解锁 $2.99
+- **[TERRA · 境壁](https://meloza.app)** — 开发者 zhanghucheng · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/terra.html)
+  在三维地球上选择景点，免费预览手机锁屏和主屏效果。每个景点的整套壁纸可一次性支付 2.99 美元解锁。
 
 - **[KeyboardTest.dev](https://keyboardtest.dev/zh-cn/)** — 开发者 Lessmedium · 效率工具 · 已上线 · 收录 2026-12-16 · [详情页](https://indiemaker.cn/p/keyboardtest-dev.html)
   逐键验收新键盘，用时间轴排查连击，导出报告对比换轴前后的结果，无需安装或注册
@@ -11298,7 +11313,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（565）
+## 程序员版（566）
+
+- **[译回 · Xcode 占位符检查](https://stringreturn-check.chalkyjuniper128.chatgpt.site/)** — 开发者 fly20160817 · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/xcode.html)
+  iOS 本地化检查工具，粘贴原文和译文，按参数编号核对类型、命名标记和换行，单条检查免费，在浏览器本地处理
 
 - **[cite-or-die](https://github.com/VelVet8418/cite-or-die)** — 开发者 VelVet8418 · AI 工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/cite-or-die.html)
   开源 Claude Code 调研插件，生成报告和逐条核查引用的账本，按编号查看原文摘录和删改理由，支持 Python 离线查看示例
