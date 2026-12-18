@@ -4,30 +4,243 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-17T18:23:20.176Z",
-  "upstreamHash": "d3ff4746ce3b7821e13067caec99195d35498cdc3b61dbd25e6621059bfe3f5d",
+  "generatedAt": "2026-12-18T06:32:15.838Z",
+  "upstreamHash": "7fa4d948328c107961cfe72b8df630089ab928c87d7487c4415acffa58723f8f",
   "counts": {
-    "total": 4558,
-    "main": 3755,
-    "programmer": 563,
-    "game": 240,
+    "total": 4570,
+    "main": 3764,
+    "programmer": 565,
+    "game": 241,
     "custom": 198
   },
   "categoryCounts": {
+    "教育学习": 258,
+    "免费工具": 1269,
+    "开发工具": 938,
+    "音视频": 847,
+    "浏览器扩展": 587,
+    "AI 工具": 1618,
+    "图片工具": 889,
     "生活服务": 160,
-    "免费工具": 1262,
     "文档办公": 499,
-    "图片工具": 888,
-    "浏览器扩展": 585,
-    "音视频": 846,
-    "AI 工具": 1615,
     "效率工具": 643,
-    "开发工具": 936,
-    "教育学习": 256,
-    "游戏娱乐": 265,
+    "游戏娱乐": 266,
     "社交社区": 159
   },
   "projects": [
+    {
+      "id": "main-20261218-pkuhanchao-lgtm-人生窗口期",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "pkuhanchao-lgtm",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/pkuhanchao-lgtm"
+        }
+      ],
+      "name": "人生窗口期",
+      "url": "https://pkuhanchao-lgtm.github.io/LifeWindows/",
+      "status": "online",
+      "description": "人生选择查询工具，按年龄和近况从 108 个窗口中找出三件可以先试的事，支持离线阅读和本地日记",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/pkuhanchao-lgtm/LifeWindows"
+        }
+      ],
+      "categories": [
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-lmxjw3-textbench",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "Mason Lowe",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/lmxjw3"
+        }
+      ],
+      "name": "TextBench",
+      "url": "https://textbench.net/",
+      "status": "online",
+      "description": "无需登录的免费在线文本工具箱，可去除多余换行、检测并清除隐形字符，生成上标和下标等功能",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-lmxjw3-gradecalculator-study",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "Mason Lowe",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/lmxjw3"
+        }
+      ],
+      "name": "GradeCalculator.study",
+      "url": "https://gradecalculator.study/",
+      "status": "online",
+      "description": "面向美国学生的在线成绩计算器，输入作业、测验和考试的分数及权重，即可算出当前课程成绩",
+      "extraLinks": [],
+      "categories": [
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-lmxjw3-breezywheel",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "Mason Lowe",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/lmxjw3"
+        }
+      ],
+      "name": "BreezyWheel",
+      "url": "https://yesornowheel.fun/",
+      "status": "online",
+      "description": "打开网页就能转的随机转盘，可以在 Yes 和 No 之间随机选一个，也可以填入自己的选项并保存转盘，适合抽签、选活动或做日常决定",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-amlun-sweep",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "amlun",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/amlun"
+        },
+        {
+          "label": "博客",
+          "url": "https://www.amlun.com"
+        }
+      ],
+      "name": "Sweep",
+      "url": "https://sweep.amlun.com",
+      "status": "online",
+      "description": "开源的 macOS 清理与空间整理工具，扫描只读，结果默认不勾选，确认后才移入废纸篓",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/amlun/sweep"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-hywh0y0ung-debug-风口雷达",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "hywh0y0ung-debug",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hywh0y0ung-debug"
+        }
+      ],
+      "name": "风口雷达",
+      "url": "https://radar.huy4ng.com",
+      "status": "online",
+      "description": "每天早上扫描最近 24 小时新出现的副业风口与独立站选品热点，每条机会标注真实触发日期、做四层深挖并给出 7 天执行 SOP；30 天后公开复盘对账，命中和窗口关闭都公开，不藏结果。已连发 43 期、750 条机会，免费订阅周报",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-jhonhsk7-droid-lovevoice",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "John",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jhonhsk7-droid"
+        }
+      ],
+      "name": "Lovevoice",
+      "url": "https://lovevoice.ai/",
+      "status": "online",
+      "description": "浏览器文字转语音工作台，粘贴脚本或上传文本文件即可生成配音，提供约 300 种语音、70+ 种语言，可调语速和音调，支持导出 MP3，访客可试听短样本，无需订阅",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-andywang201212-design-nano-banana-3",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "andywang201212-design",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/andywang201212-design"
+        }
+      ],
+      "name": "Nano Banana 3",
+      "url": "https://nanobanana3-ai.org/",
+      "status": "online",
+      "description": "在线 AI 图片生成与编辑工具，支持文生图和上传照片按文字指令修改，可选多种画幅比例并一次生成多张效果",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-michael0127-igtrackr",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "michael0127",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/michael0127"
+        }
+      ],
+      "name": "igtrackr",
+      "url": "https://igtrackr.com",
+      "status": "online",
+      "description": "Instagram 公开账号数据查看工具，输入用户名查看粉丝变化、近期关注、互动率和发帖时段，不需要 Instagram 密码；注册免费账号后每天 1 次账号分析，Pro 付费版 $12/月（英文界面）",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261218-leslieeeth-incake",
       "edition": "main",
@@ -254,6 +467,68 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261218-velvet8418-cite-or-die",
+      "edition": "programmer",
+      "addedAt": "2026-12-18",
+      "maker": "VelVet8418",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/VelVet8418"
+        }
+      ],
+      "name": "cite-or-die",
+      "url": "https://github.com/VelVet8418/cite-or-die",
+      "status": "online",
+      "description": "开源 Claude Code 调研插件，生成报告和逐条核查引用的账本，按编号查看原文摘录和删改理由，支持 Python 离线查看示例",
+      "extraLinks": [
+        {
+          "label": "在线试判",
+          "url": "https://velvet8418.github.io/cite-or-die/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261218-amlun-agentlens",
+      "edition": "programmer",
+      "addedAt": "2026-12-18",
+      "maker": "amlun",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/amlun"
+        },
+        {
+          "label": "博客",
+          "url": "https://www.amlun.com"
+        }
+      ],
+      "name": "AgentLens",
+      "url": "https://agentlens.amlun.com",
+      "status": "online",
+      "description": "开源的 macOS 本地会话查看器，按项目浏览 Codex、Claude Code 和 Cursor 的会话，可搜索消息、命令和文件路径，并查看 Token 用量和估算费用",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/amlun/agentlens"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261218-yincongcyincong-va",
       "edition": "programmer",
       "addedAt": "2026-12-18",
@@ -342,6 +617,29 @@
       "categories": [
         "AI 工具",
         "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261218-itqzw-萌鱼奇遇记",
+      "edition": "game",
+      "addedAt": "2026-12-18",
+      "maker": "itqzw",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/itqzw"
+        }
+      ],
+      "name": "萌鱼奇遇记",
+      "url": "https://mengyu-qiyuji.tuftedode8.chatgpt.site/",
+      "status": "online",
+      "description": "微信单机休闲小游戏，划线护送小鱼，把游过的轨迹连成明信片，还能解每日水道谜题，布置自己的水族馆（免费，含广告）",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
         "免费工具"
       ],
       "source": "upstream"
@@ -49021,6 +49319,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260716-jaychouchannel-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-07-16",
+      "maker": "jaychouchannel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jaychouchannel"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260716-jaychouchannel-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-07-16",
+      "maker": "jaychouchannel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jaychouchannel"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260716-jaychouchannel-独立星球",
+      "edition": "main",
+      "addedAt": "2026-07-16",
+      "maker": "jaychouchannel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jaychouchannel"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260716-jaychouchannel-独立观察",
+      "edition": "main",
+      "addedAt": "2026-07-16",
+      "maker": "jaychouchannel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jaychouchannel"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260716-huazie-diversity-comments",
       "edition": "programmer",
       "addedAt": "2026-07-16",
@@ -50484,117 +50893,6 @@
       ],
       "categories": [
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260715-sallyn0225-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-07-15",
-      "maker": "Sallyn",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Sallyn0225"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260715-sallyn0225-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-07-15",
-      "maker": "Sallyn",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Sallyn0225"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260715-sallyn0225-独立星球",
-      "edition": "main",
-      "addedAt": "2026-07-15",
-      "maker": "Sallyn",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Sallyn0225"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260715-sallyn0225-独立观察",
-      "edition": "main",
-      "addedAt": "2026-07-15",
-      "maker": "Sallyn",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Sallyn0225"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
