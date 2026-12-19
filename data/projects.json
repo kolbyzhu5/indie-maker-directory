@@ -4,30 +4,570 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-18T13:47:06.366Z",
-  "upstreamHash": "d225669d1a8e010004e9716a86f94fde4314abe97e4b8d14d6fa9d295aca1e87",
+  "generatedAt": "2026-12-19T06:09:35.892Z",
+  "upstreamHash": "f06c2e6c88aa566f5dd9c7b71cb3d9c32f1d73ac60b3d99c07a784295dc1c719",
   "counts": {
-    "total": 4576,
-    "main": 3769,
-    "programmer": 566,
-    "game": 241,
+    "total": 4600,
+    "main": 3789,
+    "programmer": 567,
+    "game": 244,
     "custom": 198
   },
   "categoryCounts": {
-    "文档办公": 500,
-    "AI 工具": 1619,
-    "教育学习": 259,
-    "免费工具": 1272,
-    "音视频": 848,
-    "开发工具": 938,
-    "浏览器扩展": 588,
-    "图片工具": 889,
+    "文档办公": 503,
+    "浏览器扩展": 595,
+    "教育学习": 260,
+    "开发工具": 945,
+    "效率工具": 646,
+    "图片工具": 894,
+    "免费工具": 1285,
+    "AI 工具": 1626,
+    "音视频": 852,
+    "游戏娱乐": 267,
     "生活服务": 160,
-    "效率工具": 643,
-    "游戏娱乐": 266,
     "社交社区": 159
   },
   "projects": [
+    {
+      "id": "main-20261219-makelifeasier-超星学习通课件下载",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "makelifeasier",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/makelifeasier"
+        }
+      ],
+      "name": "超星学习通课件下载",
+      "url": "https://makelifeasier.github.io/chaoxing-pdfdownloader-courseware/",
+      "status": "online",
+      "description": "Chrome 和 Edge 扩展，最多 6 个课节并行扫描，跨章节预览 PDF、PPT，勾选后按类型打包，中途关页也能接着下",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "浏览器扩展",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-makelifeasier-clash-kill-switch",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "makelifeasier",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/makelifeasier"
+        }
+      ],
+      "name": "Clash Kill Switch",
+      "url": "https://makelifeasier.github.io/Clash-Kill-Switch-SuperPower/zh/",
+      "status": "online",
+      "description": "Windows 11 上的 Clash Verge Rev 防直连工具，配套内核切换规则和全局保护时先断流再改路由，还能为指定应用核验出口 IP",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-makelifeasier-兰大课表",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "makelifeasier",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/makelifeasier"
+        }
+      ],
+      "name": "兰大课表",
+      "url": "https://makelifeasier.github.io/LZU-timetable-manager/",
+      "status": "online",
+      "description": "兰州大学非官方 Android 12+ 桌面小组件，用学校统一身份认证导入课表，在桌面查看下节课的时间和教室，临时调课可只改当天",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-yuzhang-zhong-像素斑斑-pixel-banban",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Yuzhang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/yuzhang-zhong"
+        }
+      ],
+      "name": "像素斑斑 Pixel Banban",
+      "url": "https://github.com/yuzhang-zhong/banban-desktop-releases",
+      "status": "online",
+      "description": "Windows 10/11 像素风三花猫桌宠，会沿屏幕底边散步、爬窗口、玩逗猫棒和毛线球，偶尔触发可选分支的小故事，免费下载安装",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-weichen2049-nano-banana-3",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Andy",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/weichen2049"
+        }
+      ],
+      "name": "Nano Banana 3",
+      "url": "https://nanobanana-3.me/",
+      "status": "online",
+      "description": "在线 AI 图像生成与照片编辑工具，输入文字描述即可生成图片，也可以上传照片并用文字说明想要的修改，生成前可选画幅比例、输出分辨率和图片数量",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-yaogengzhu-漫页ai",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "yaogengzhu",
+      "city": "武汉",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/yaogengzhu"
+        }
+      ],
+      "name": "漫页AI",
+      "url": "https://manye.cc",
+      "status": "online",
+      "description": "在线小说转漫画工作台，粘贴正文或导入 TXT 自动拆镜，内置 366 款原创漫画画风，支持角色定妆、单页重绘与顺序 ZIP 导出",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://manye.cc/learn"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-mereithhh-chiprank",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Mereithhh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Mereithhh"
+        }
+      ],
+      "name": "ChipRank",
+      "url": "https://chiprank.mereith.com/",
+      "status": "online",
+      "description": "显卡、CPU 和手机性能天梯图，可按型号或显存规格搜索，支持 MCP 查询，免费登录后能同时对比 4 款",
+      "extraLinks": [
+        {
+          "label": "对比示例",
+          "url": "https://chiprank.mereith.com/?compare=nvidia-geforce-rtx-4090,nvidia-geforce-rtx-5090"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-834392934-create-生日夜班车",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "AYUAN",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/834392934-create"
+        }
+      ],
+      "name": "生日夜班车",
+      "url": "https://birthday-nightbus.deed.page/",
+      "status": "online",
+      "description": "把三段回忆写成三张谜题车票，免费生成题卡和生日信两张图，先发题，猜对再发信，另可预约付费代写",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-wmpeng-coding-plan",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "wmpeng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wmpeng"
+        }
+      ],
+      "name": "Coding Plan",
+      "url": "https://codingplan.fyi/",
+      "status": "online",
+      "description": "一站对比国内外 AI 编程订阅套餐的价格、模型支持和使用额度，支持按模型和预算筛选，提供额度实测与套餐选购参考",
+      "extraLinks": [
+        {
+          "label": "开源项目",
+          "url": "https://github.com/wmpeng/codingplan"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-1056572031-boop-skyrocket",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "1056572031-boop",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/1056572031-boop"
+        }
+      ],
+      "name": "Skyrocket",
+      "url": "https://skyrocket-downloads.pages.dev/",
+      "status": "online",
+      "description": "Mac 桌面股价小窗，常驻屏幕一角看价格和分时，到了自己设的价就发系统通知，不连券商、不能下单，开源免费",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/1056572031-boop/StockFloat-TargetPrice-Releases"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-litao82122911-glitch-psl-score-test",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Nick",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/litao82122911-glitch"
+        }
+      ],
+      "name": "PSL Score Test",
+      "url": "https://faceanalysis.io/tools/psl-score",
+      "status": "online",
+      "description": "可选完整报告解释七个面部区域的 40 多项测量，在免费评分区间所用的几何指标之外还能看更多面部指标",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-poppin-cue-团队-poppin-cue",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Poppin Cue 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "Poppin Cue",
+      "url": "https://www.igrowth.cc/cue",
+      "status": "online",
+      "description": "iPhone 语音笔记，每晚 9 点把当天的记录串成一封信，也能跨日期提问、回听原声；支持中文，转写和 AI 需同意云端处理；含 30 分钟免费录音，可选订阅（仅美、英、加、澳、新西兰和新加坡区）",
+      "extraLinks": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/us/app/poppin-cue-ai-voice-notes/id6845627477?ppid=c1964a31-b156-4a99-a27e-bb7b340c1188&pt=129966164&ct=CueOrganic1217&mt=8"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-26imt-一码成名",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "一码成名",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/26IMT"
+        }
+      ],
+      "name": "一码成名",
+      "url": "https://ymacm.cn",
+      "status": "online",
+      "description": "独立开发者产品上架与发现平台，免费上架、不收佣金，新上架送 7 天助推，按推荐榜、新品榜、高分榜和热度榜展示产品",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-tony-sha-opendive",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "tony-sha",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tony-sha"
+        }
+      ],
+      "name": "OpenDive",
+      "url": "https://tony-sha.github.io/opendive/?lang=zh",
+      "status": "online",
+      "description": "Mac 桌面 AI 助手，能按指令打开应用和网页，也能录下常用操作反复执行，遇到高风险动作会在目标位置等你确认。适用于 macOS 14 及以上的 Apple Silicon Mac",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/tony-sha/opendive"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-jixunxue-天空云短链",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "吉训学",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jixunxue"
+        }
+      ],
+      "name": "天空云短链",
+      "url": "https://06t.cn/",
+      "status": "online",
+      "description": "免费无广告的短链与二维码工具，长链接一键缩成 6 位短链，可自定义后缀、设访问密码，带点击统计和批量二维码，另有 50 个免登录在线小工具",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-jixunxue-06t-在线小工具",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "吉训学",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jixunxue"
+        }
+      ],
+      "name": "06t 在线小工具",
+      "url": "https://06t.cn/tools",
+      "status": "online",
+      "description": "50 个打开就能用的网页工具，二维码生成与识别、Base64 与 URL 编解码、时间戳转换、JSON 格式化、MD5/SHA 哈希、图片压缩等，全部本地计算不上传数据",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-wujieli0207-interval-timer",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Jacky",
+      "city": "上海",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wujieli0207"
+        }
+      ],
+      "name": "interval timer",
+      "url": "https://intervalcue.com",
+      "status": "online",
+      "description": "免费在线间歇计时器，支持语音动作提示、倒计时提示音、屏幕保持常亮和无需器材的 HIIT 训练生成器，无需注册，打开即用",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261219-yuzhang-zhong-薯条建筑师-friescraft",
+      "edition": "game",
+      "addedAt": "2026-12-19",
+      "maker": "Yuzhang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/yuzhang-zhong"
+        }
+      ],
+      "name": "薯条建筑师 FriesCraft",
+      "url": "https://yuzhang-zhong.github.io/mcd-fries-architect/",
+      "status": "online",
+      "description": "浏览器 3D 物理堆叠小游戏，用薯条搭塔并在风里稳住 5 秒，Three.js + cannon-es，免安装免构建，开源 MIT",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/yuzhang-zhong/mcd-fries-architect"
+        }
+      ],
+      "categories": [
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261219-ryeblablabla-口袋精灵-click",
+      "edition": "game",
+      "addedAt": "2026-12-19",
+      "maker": "卷死得了工作室",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Ryeblablabla"
+        }
+      ],
+      "name": "口袋精灵·Click",
+      "url": "https://koudaiclick.com/",
+      "status": "developing",
+      "description": "像素抓宠放置页游，手机和电脑均可游客试玩；支持画中画的电脑浏览器里能直接拖球抓宠，关页后有时长上限的离线巡游；免费删档内测，结束清档，正式开放重新开始，AI 辅助开发",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261219-bobkingdom-nba-krillion",
+      "edition": "game",
+      "addedAt": "2026-12-19",
+      "maker": "Anoxia Liu",
+      "city": "Shanghai",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bobkingdom"
+        }
+      ],
+      "name": "NBA Krillion",
+      "url": "https://nbakrillion.org/",
+      "status": "online",
+      "description": "每日七道 NBA 球员竞猜题，为每条线索猜一名球员，答案越冷门得分越高，七次机会内争取拿到 12 分；浏览器内免费游玩，支持英文与简体中文，无需注册",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-horace68-freevideogenerator",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "Horace",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/horace68"
+        }
+      ],
+      "name": "FreeVideoGenerator",
+      "url": "https://freevideogenerator.app/zh",
+      "status": "online",
+      "description": "浏览器端多模型 AI 短视频生成工作台，汇总 Seedance 2.5/2.0、Veo 3.1、Sora 2、Wan 3.0、Kling 3.0 等 36 条视频模型路线，提供永久不过期的一次性积分包（$4.90 试水包起，免订阅绑定），失败任务自动退还积分、导出 MP4 不加平台可见水印，并支持 Remote MCP 接入",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261218-liu-cn-恰研工具",
+      "edition": "main",
+      "addedAt": "2026-12-18",
+      "maker": "liu-cn",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/liu-cn"
+        }
+      ],
+      "name": "恰研工具",
+      "url": "https://tools.qiayanai.com/zh/",
+      "status": "online",
+      "description": "无需注册，在浏览器里给 PDF 加密码、把图片压到指定大小，或检查字幕时间是否重叠",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "音视频",
+        "文档办公",
+        "效率工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261218-jeffliu05042-dashboard-graph-周表试算器",
       "edition": "main",
@@ -582,6 +1122,35 @@
       "categories": [
         "图片工具",
         "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261218-leongaooo-码探-codedigger",
+      "edition": "programmer",
+      "addedAt": "2026-12-18",
+      "maker": "leongaooo",
+      "city": "北京",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/leongaooo"
+        }
+      ],
+      "name": "码探 CodeDigger",
+      "url": "https://codedigger.leongao.me/appraise/?src=github&via=1c7",
+      "status": "online",
+      "description": "接手陌生仓库前先算一笔账——输入任意 GitHub 仓库，10 秒得到新人要读几小时、先看哪几个文件；附 78 个前端库实测读数可横向对比，免费免注册，浏览器直连 GitHub",
+      "extraLinks": [
+        {
+          "label": "数据与方法",
+          "url": "https://codedigger.leongao.me/dataset/"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -2090,7 +2659,7 @@
       "name": "PredictScope",
       "url": "https://predictscope.app/",
       "status": "online",
-      "description": "在地球上点选城市，免登录查看 AI 榜单、央行决议等事件的预测概率和相关新闻，注册后可设置概率变动提醒",
+      "description": "用 AI 研报读懂 Polymarket 和 Kalshi 事件的结算规则和正反证据，在「聪明钱」里查看 Polymarket 的大额交易和钱包持仓，登录后可关注事件并接收变动提醒",
       "extraLinks": [],
       "categories": [
         "AI 工具",
@@ -12603,6 +13172,26 @@
       "categories": [
         "免费工具"
       ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-kjai123-众筹首批交仓对账工具",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "海拔供应链团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/KJAI123"
+        }
+      ],
+      "name": "众筹首批交仓对账工具",
+      "url": "https://hbgsc.com/guides/kickstarter-first-batch-check/#reconcile-first-batch",
+      "status": "online",
+      "description": "给 Kickstarter 实物项目做发货对账，填入同一时点的六个订单数，算出待放行、待拣配、待承运商接收和暂缓各有几单，无需上传订单明细",
+      "extraLinks": [],
+      "categories": [],
       "source": "upstream"
     },
     {
