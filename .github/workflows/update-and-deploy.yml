@@ -210,14 +210,16 @@ jobs:
       # 内容指纹与「上一次成功部署」的指纹，只有真正不同才放行部署及后续推搜。
       # 指纹文件由部署成功后的 Record 步骤写入，部署失败时绝不更新 → 下轮自动重试。
       # 另加月度部署预算护栏：免费版 300 分钟/月构建时长，失败/取消的构建同样计费，
-      # 2026-12-09 已被 8 条/天的 cron 烧穿。按每次平台侧构建约 2 分钟估算，
-      # 预算 60 次/月 ≈ 120 分钟，只占免费额度 40%，给失败构建和 push 留足余量。
+      # 2026-12-09 已被 8 条/天的 cron 烧穿。按每次平台侧构建约 2 分钟估算，只计成功部署。
+      # 2026-12-16 打到 60/60 后，12/17–12/19 三天每轮都被本护栏静默跳过（线上数据/新收录
+      # 冻结 3 天、RowKite 等 138 个产品无法上线）→ 2026-12-19 手动 forceDeploy 追平，
+      # 并把预算上调到 100 次/月 ≈ 200 分钟（占免费额度 66%，留 100 分钟给失败构建/取消）。
       # 计数来自 data/edgeone-deploy-log.txt（只记成功部署），forceDeploy 可绕过。
       - name: Compute deployment fingerprint
         id: deploygate
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         env:
-          DEPLOY_BUDGET_PER_MONTH: 60
+          DEPLOY_BUDGET_PER_MONTH: 100
         run: |
           set -euo pipefail
           if [ ! -d dist ]; then
