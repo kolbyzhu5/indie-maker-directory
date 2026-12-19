@@ -4,30 +4,445 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-19T06:09:35.892Z",
-  "upstreamHash": "f06c2e6c88aa566f5dd9c7b71cb3d9c32f1d73ac60b3d99c07a784295dc1c719",
+  "generatedAt": "2026-12-19T13:08:08.608Z",
+  "upstreamHash": "1974dd4abeb8403e2126e8b3bac55a03180bbdd7795e4ecafcd33b709f4df67f",
   "counts": {
-    "total": 4600,
-    "main": 3789,
-    "programmer": 567,
+    "total": 4617,
+    "main": 3805,
+    "programmer": 568,
     "game": 244,
     "custom": 198
   },
   "categoryCounts": {
-    "文档办公": 503,
-    "浏览器扩展": 595,
-    "教育学习": 260,
-    "开发工具": 945,
-    "效率工具": 646,
-    "图片工具": 894,
-    "免费工具": 1285,
-    "AI 工具": 1626,
-    "音视频": 852,
+    "开发工具": 952,
+    "音视频": 857,
+    "效率工具": 648,
+    "免费工具": 1293,
+    "浏览器扩展": 600,
+    "教育学习": 261,
+    "AI 工具": 1628,
+    "文档办公": 508,
+    "图片工具": 895,
+    "生活服务": 162,
     "游戏娱乐": 267,
-    "生活服务": 160,
     "社交社区": 159
   },
   "projects": [
+    {
+      "id": "main-20261219-panzidila-拾卷",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "panzidila",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/panzidila"
+        }
+      ],
+      "name": "拾卷",
+      "url": "https://37lh1eyl9pp3lgf5qvv.traesite.cn/",
+      "status": "online",
+      "description": "Windows 教师组卷工具，把旧试卷中的题目和配图存到本机，按知识点选题，分别导出学生卷和含解析的教师版",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-nico267-lyricvideomaker",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "nico",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/nico267"
+        }
+      ],
+      "name": "LyricVideoMaker",
+      "url": "https://lyricvideomaker.app/",
+      "status": "online",
+      "description": "在线歌词视频制作工具，上传歌曲或公开 Suno 链接，自动转录歌词后可调整逐行时间轴与字幕样式，导出歌词视频",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-clzttt-打字赢",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "clzttt",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/clzttt"
+        }
+      ],
+      "name": "打字赢",
+      "url": "https://dazi.win",
+      "status": "online",
+      "description": "在线打字速度测试，中文按「字/分」计速，拼音练习不打声调也算对；另有英文、繁体中文和 60 多种编程语言词库，计时、名句、禅模式等多种模式，免费无需注册，基于 Monkeytype 中文化改造并开源",
+      "extraLinks": [
+        {
+          "label": "GitHub 开源",
+          "url": "https://github.com/clzttt/dazi.win"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-adonis0123-typepilot",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Adonis0123",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Adonis0123"
+        }
+      ],
+      "name": "TypePilot",
+      "url": "https://github.com/Adonis0123/typepilot",
+      "status": "online",
+      "description": "按应用自动切换输入法的桌面工具，支持 Windows 11 与 macOS，无需浏览器扩展即可让 Chrome 地址栏用英文、网页用中文；Rust 原生双进程，后台常驻极轻且完全离线开源（GPL-3.0）",
+      "extraLinks": [
+        {
+          "label": "下载最新版",
+          "url": "https://github.com/Adonis0123/typepilot/releases"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-avrinkong-aiclip",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Avrinkong",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Avrinkong"
+        }
+      ],
+      "name": "aiclip",
+      "url": "https://clippingaifree.com/",
+      "status": "online",
+      "description": "无需上传、免登录、无水印的浏览器本地长视频切片工具，自动识别音量峰值与画面切换点，拖拽重构 9:16 竖屏 Shorts/Reels/TikTok 短片并生成 FFmpeg 批量命令",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-furshawfu-中学英语精读",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "FurshawFu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/FurshawFu"
+        }
+      ],
+      "name": "中学英语精读",
+      "url": "https://englearndeep.cn/?src=directory",
+      "status": "online",
+      "description": "用初中英语动画练精读、翻译、听写和朗读背诵，免登录可自测、看错因和完整练习《八百米》，完整片库按学年付费",
+      "extraLinks": [],
+      "categories": [
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-nuco1231231321-yt-to-text",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Nuco",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Nuco1231231321"
+        }
+      ],
+      "name": "YT to Text",
+      "url": "https://yttotext.com/zh",
+      "status": "online",
+      "description": "YouTube 字幕与逐字稿提取工具，支持单视频、Shorts、整条播放列表与 `@handle` 频道批量提取，网页端提供最长 180 分钟无字幕 AI 语音转写，可导出 TXT/SRT/VTT/Markdown/CSV/JSON 及适配 NotebookLM 的合并文档，并提供 REST API、Chrome 扩展与远程托管 MCP 服务器；支持中英西日法意 6 种语言，免登录即可提取单条视频字幕",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "文档办公",
+        "开发工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-xiwei753-素笺写作",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "曦微",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Xiwei753"
+        }
+      ],
+      "name": "素笺写作",
+      "url": "https://github.com/Xiwei753/xiezuoruanjian",
+      "status": "online",
+      "description": "面向长篇创作的开源写作软件，正文以纯文本保存在本地，提供 HarmonyOS 与 Linux/Windows 桌面客户端，可组织项目、卷和章节",
+      "extraLinks": [
+        {
+          "label": "下载",
+          "url": "https://github.com/Xiwei753/xiezuoruanjian/releases/latest"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-fsy1sfas-framemint",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "fsy1sfas",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fsy1sfas"
+        }
+      ],
+      "name": "FrameMint",
+      "url": "https://fsy1sfas.github.io/FrameMint/",
+      "status": "online",
+      "description": "切片精灵帧对齐工具，自动按脚底/中心锚点把每张帧摆正，修掉走路动画的上下抖动，浏览器纯本地处理、免注册、零上传",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-ylty1516-星耀年会-3d",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "轻舟效率工坊",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ylty1516"
+        }
+      ],
+      "name": "星耀年会 3D",
+      "url": "https://jungal.live/lottery/",
+      "status": "online",
+      "description": "离线 3D 球体年会大屏抽奖工具，支持 Excel/CSV 导入名单、防重复抽奖、3 套主题与 Web Audio 合成音效，30 人内免登录在线即用，支持中英切换",
+      "extraLinks": [
+        {
+          "label": "开源源码",
+          "url": "https://github.com/ylty1516/xingyao-lottery-3d"
+        }
+      ],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-ylty1516-票汇通",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "轻舟效率工坊",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ylty1516"
+        }
+      ],
+      "name": "票汇通",
+      "url": "https://jungal.live/invoice/",
+      "status": "online",
+      "description": "浏览器纯本地数电发票批量解析工具，零上传解析 PDF/OFD/XML 发票并导出带公式 Excel 报销汇总表，支持重复发票标红、规范重命名与 A4 二合一/四合一打印拼版",
+      "extraLinks": [
+        {
+          "label": "开源源码",
+          "url": "https://github.com/ylty1516/piaohuitong-invoice-excel"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-ylty1516-极速离线办公箱",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "轻舟效率工坊",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ylty1516"
+        }
+      ],
+      "name": "极速离线办公箱",
+      "url": "https://jungal.live/office/",
+      "status": "online",
+      "description": "零上传的本地 PDF 与 Excel 批量处理工具箱，涵盖 PDF 合并拆分压缩中文水印，以及多表 Excel 合并、按列拆分和两表差异对账，打开即用不上传服务器",
+      "extraLinks": [
+        {
+          "label": "开源源码",
+          "url": "https://github.com/ylty1516/local-office-toolbox"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-summerlx-me-1cat-猫咪收藏馆",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "summerlx-me",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/summerlx-me"
+        }
+      ],
+      "name": "1cat 猫咪收藏馆",
+      "url": "https://1cat.cat/",
+      "status": "online",
+      "description": "翻看有立体景深的像素猫卡，沿世界地图探访 16 个有猫的地方，还能用自己的猫照片在本机制作手机壁纸，无需注册",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-a88132100-字卡便當",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "RowReceipt",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/a88132100"
+        }
+      ],
+      "name": "字卡便當",
+      "url": "https://a88132100.github.io/RowReceipt/cuebento/",
+      "status": "online",
+      "description": "动态字幕工具，把 SRT 或 WebVTT 做成透明 MOV 和单独的 WAV 音效，免费版可导出 3 句、最长 15 秒",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/a88132100/RowReceipt/tree/main/media/cuebento"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-a88132100-開蓋快報",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "RowReceipt",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/a88132100"
+        }
+      ],
+      "name": "開蓋快報",
+      "url": "https://a88132100.github.io/RowReceipt/steam-pop/",
+      "status": "online",
+      "description": "店铺公告制作工具，改几行字就能做售罄、店休或预购通知，用内置小笼包动画免费导出 5 秒 MP4 或一张 PNG",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/a88132100/RowReceipt/tree/main/media/night-market"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-null-object-0000-定格厨房",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "null-object-0000",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/null-object-0000"
+        }
+      ],
+      "name": "定格厨房",
+      "url": "https://kitchen.snewbie.site/",
+      "status": "online",
+      "description": "把收藏的做菜视频和图文整理成菜谱的微信小程序，支持按食材重量换算用量、分步跟做、家庭共享和生成采购清单；官网可直接试用换算和计时工具",
+      "extraLinks": [
+        {
+          "label": "官网源码",
+          "url": "https://github.com/null-object-0000/frame-kitchen-web"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261219-makelifeasier-超星学习通课件下载",
       "edition": "main",
@@ -436,6 +851,36 @@
       "extraLinks": [],
       "categories": [
         "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261219-adonis0123-sideby",
+      "edition": "programmer",
+      "addedAt": "2026-12-19",
+      "maker": "Adonis0123",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Adonis0123"
+        }
+      ],
+      "name": "sideby",
+      "url": "https://github.com/Adonis0123/sideby",
+      "status": "online",
+      "description": "AI 编程 CLI 多账号并行管理器，同时运行工作号、个人号和 API 账号（支持 Claude Code、Codex、Grok Build、pi、Antigravity），软链接共享 skills 与 hooks，内置本地 5h/7d 额度面板和 macOS 状态栏，纯本地不读凭据（MIT 开源）",
+      "extraLinks": [
+        {
+          "label": "npm",
+          "url": "https://www.npmjs.com/package/sideby"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "效率工具",
+        "开发工具",
         "免费工具"
       ],
       "source": "upstream"
@@ -49379,6 +49824,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260717-angkernel-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-07-17",
+      "maker": "AngKernel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/AngKernel"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260717-angkernel-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-07-17",
+      "maker": "AngKernel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/AngKernel"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260717-angkernel-独立星球",
+      "edition": "main",
+      "addedAt": "2026-07-17",
+      "maker": "AngKernel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/AngKernel"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260717-angkernel-独立观察",
+      "edition": "main",
+      "addedAt": "2026-07-17",
+      "maker": "AngKernel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/AngKernel"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260717-vastsa-bokebox",
       "edition": "programmer",
       "addedAt": "2026-07-17",
@@ -50042,117 +50598,6 @@
         "图片工具",
         "音视频",
         "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260716-jaychouchannel-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-07-16",
-      "maker": "jaychouchannel",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/jaychouchannel"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260716-jaychouchannel-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-07-16",
-      "maker": "jaychouchannel",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/jaychouchannel"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260716-jaychouchannel-独立星球",
-      "edition": "main",
-      "addedAt": "2026-07-16",
-      "maker": "jaychouchannel",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/jaychouchannel"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260716-jaychouchannel-独立观察",
-      "edition": "main",
-      "addedAt": "2026-07-16",
-      "maker": "jaychouchannel",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/jaychouchannel"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
