@@ -220,6 +220,7 @@ jobs:
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         env:
           DEPLOY_BUDGET_PER_MONTH: 100
+          DEPLOY_BUDGET_PER_DAY: 3
         run: |
           set -euo pipefail
           if [ ! -d dist ]; then
@@ -245,8 +246,17 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # 2026-12-19：加日配额（每日最多 3 次，与 3 条 cron 对齐）—— 12/10 单日 17 次曾把月预算提前烧穿
+          TODAY=$(date -u +%Y-%m-%d)
+          USED_TODAY=$(grep -c "^$TODAY" data/edgeone-deploy-log.txt 2>/dev/null || true)
+          USED_TODAY=${USED_TODAY:-0}
+          if [ "$USED_TODAY" -ge "${{ env.DEPLOY_BUDGET_PER_DAY }}" ] && [ "${{ github.event.inputs.forceDeploy }}" != "true" ]; then
+            echo "::warning::今日已部署 $USED_TODAY 次（日配额 ${{ env.DEPLOY_BUDGET_PER_DAY }}），跳过本轮；确需补发请用 forceDeploy"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
-          echo "dist/ 已变化：${PREV:-<无记录>} → $FINGERPRINT，需要部署（当月已用 $USED/$DEPLOY_BUDGET_PER_MONTH 次）"
+          echo "dist/ 已变化：${PREV:-<无记录>} → $FINGERPRINT，需要部署（当月已用 $USED/$DEPLOY_BUDGET_PER_MONTH 次，今日已用 $USED_TODAY 次）"
       - name: Commit updated data and site
         if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         run: |
