@@ -4,49 +4,50 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-19T13:08:08.608Z",
-  "upstreamHash": "1974dd4abeb8403e2126e8b3bac55a03180bbdd7795e4ecafcd33b709f4df67f",
+  "generatedAt": "2026-12-19T15:05:40.738Z",
+  "upstreamHash": "50f47fc29a76cd648b37d0e37cf87b6b765f9d377026a4e1619bb691bded39a8",
   "counts": {
-    "total": 4617,
-    "main": 3805,
+    "total": 4618,
+    "main": 3806,
     "programmer": 568,
     "game": 244,
     "custom": 198
   },
   "categoryCounts": {
-    "开发工具": 952,
+    "AI 工具": 1629,
+    "游戏娱乐": 268,
     "音视频": 857,
     "效率工具": 648,
+    "开发工具": 952,
     "免费工具": 1293,
     "浏览器扩展": 600,
     "教育学习": 261,
-    "AI 工具": 1628,
     "文档办公": 508,
     "图片工具": 895,
     "生活服务": 162,
-    "游戏娱乐": 267,
     "社交社区": 159
   },
   "projects": [
     {
-      "id": "main-20261219-panzidila-拾卷",
+      "id": "main-20261219-nico267-forgegui",
       "edition": "main",
       "addedAt": "2026-12-19",
-      "maker": "panzidila",
+      "maker": "nico",
       "city": "",
       "makerLinks": [
         {
-          "label": "GitHub",
-          "url": "https://github.com/panzidila"
+          "label": "Github",
+          "url": "https://github.com/nico267"
         }
       ],
-      "name": "拾卷",
-      "url": "https://37lh1eyl9pp3lgf5qvv.traesite.cn/",
+      "name": "ForgeGUI",
+      "url": "https://forgegui.co/",
       "status": "online",
-      "description": "Windows 教师组卷工具，把旧试卷中的题目和配图存到本机，按知识点选题，分别导出学生卷和含解析的教师版",
+      "description": "给 Roblox 等游戏创作者的在线 AI 视觉设计工具，通过文字提示或参考图生成游戏缩略图、GUI/HUD 界面、图标和头像，可下载游戏素材",
       "extraLinks": [],
       "categories": [
-        "开发工具"
+        "AI 工具",
+        "游戏娱乐"
       ],
       "source": "upstream"
     },
@@ -70,6 +71,28 @@
       "categories": [
         "音视频",
         "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-panzidila-拾卷",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "panzidila",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/panzidila"
+        }
+      ],
+      "name": "拾卷",
+      "url": "https://37lh1eyl9pp3lgf5qvv.traesite.cn/",
+      "status": "online",
+      "description": "Windows 教师组卷工具，把旧试卷中的题目和配图存到本机，按知识点选题，分别导出学生卷和含解析的教师版",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
       ],
       "source": "upstream"
     },
