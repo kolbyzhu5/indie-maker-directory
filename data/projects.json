@@ -4,30 +4,133 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-19T15:05:40.738Z",
-  "upstreamHash": "50f47fc29a76cd648b37d0e37cf87b6b765f9d377026a4e1619bb691bded39a8",
+  "generatedAt": "2026-12-19T17:35:58.545Z",
+  "upstreamHash": "e92d93aac7d8b922e8cb4a72e2a0720e4e8dfd90dfd4e29bb971d843232130d9",
   "counts": {
-    "total": 4618,
-    "main": 3806,
+    "total": 4632,
+    "main": 3820,
     "programmer": 568,
     "game": 244,
-    "custom": 198
+    "custom": 208
   },
   "categoryCounts": {
-    "AI 工具": 1629,
+    "文档办公": 511,
+    "效率工具": 651,
+    "浏览器扩展": 602,
+    "免费工具": 1298,
+    "开发工具": 954,
+    "音视频": 860,
+    "AI 工具": 1635,
     "游戏娱乐": 268,
-    "音视频": 857,
-    "效率工具": 648,
-    "开发工具": 952,
-    "免费工具": 1293,
-    "浏览器扩展": 600,
     "教育学习": 261,
-    "文档办公": 508,
-    "图片工具": 895,
-    "生活服务": 162,
-    "社交社区": 159
+    "图片工具": 898,
+    "生活服务": 164,
+    "社交社区": 161
   },
   "projects": [
+    {
+      "id": "main-20261220-siuserxiaowei-getgiffgaff-海外手机卡工具与指南",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "siuser小伟",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/siuserxiaowei"
+        }
+      ],
+      "name": "getgiffgaff 海外手机卡工具与指南",
+      "url": "https://getgiffgaff.com/",
+      "status": "online",
+      "description": "英国 giffgaff 与海外手机卡独立第三方实用工具站，内置 11 款免费免登录纯本地浏览器工具（国行手机 eSIM/实体卡兼容速查、每 6 个自然月保号日历 .ics 导出、断号风险自查、英国邮编与号码格式化、漫游资费估算等），配套中英双语激活与排障文档，全部数据本地计算不上传",
+      "extraLinks": [
+        {
+          "label": "11 款免费工具",
+          "url": "https://getgiffgaff.com/tools/"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "效率工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261220-heezigeo-轻机-phonetidy",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "江南",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/heeziGEO"
+        }
+      ],
+      "name": "轻机 PhoneTidy",
+      "url": "https://qingji.123wen.cn/",
+      "status": "online",
+      "description": "免 root、免刷机，照着提示点几下，就能卸载安卓手机自带软件。每个应用都写了它是干什么的、卸了会怎样，卸了随时能恢复。Windows 版用数据线连接，另有安卓版（Android 11 及以上）。软件限时免费",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261220-liu-cn-saylater",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "liu-cn",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/liu-cn"
+        }
+      ],
+      "name": "SayLater",
+      "url": "https://saylater.qiayanai.com/",
+      "status": "online",
+      "description": "iPhone 语音提醒工具，说一句话就能设置提醒，可选先振动，没响应时一分钟后响铃。需 iOS 26 或更高版本，暂未在中国大陆上架",
+      "extraLinks": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/app/id6845489688"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261220-he-le-an-逐单核对",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "he-le-an",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/he-le-an"
+        }
+      ],
+      "name": "逐单核对",
+      "url": "https://zhudan-check.normalcob64.chatgpt.site/",
+      "status": "online",
+      "description": "订单回款核对工具。从 Excel 或 WPS 粘贴两张表，把同一订单的分笔回款与退款合并，找出总额相同却一单少结、另一单多结的情况",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261219-nico267-forgegui",
       "edition": "main",
@@ -985,6 +1088,188 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261219-198",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "3DP",
+      "city": "",
+      "makerLinks": [],
+      "name": "3DP TokenHub",
+      "url": "https://token.3dpclub.com/",
+      "status": "online",
+      "description": "按量计费的多模型 LLM API 聚合网关,兼容 OpenAI 与 Anthropic 协议,覆盖 60+ 主流模型,一套 Key 接入 Claude Code、Cursor 等工具。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-199",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Find My Arcana",
+      "city": "",
+      "makerLinks": [],
+      "name": "Find My Arcana",
+      "url": "https://findmyarcana.com/",
+      "status": "online",
+      "description": "Find your tarot birth card and arcana number from your date of birth, with every step of the sum shown. No sign-up.",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-200",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "AIPro Technology — Karl Luo, Thailand (team of 5, founded Oc",
+      "city": "",
+      "makerLinks": [],
+      "name": "AIPro",
+      "url": "https://aipro.co.th/",
+      "status": "online",
+      "description": "Thailand service building AI-ready websites with SEO and AI Search (GEO) for SMEs, from 19,900 THB/month.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-201",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "westravi008",
+      "city": "",
+      "makerLinks": [],
+      "name": "Cat Transition AI",
+      "url": "https://cattransitionai.video/",
+      "status": "online",
+      "description": "把一张宠物照片一键生成 12 秒竖屏猫咪变身梗视频,适合 TikTok 和 Reels;可选原貌或换装造型,单条 6.99 美元无订阅。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-202",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "合流",
+      "city": "",
+      "makerLinks": [],
+      "name": "合流",
+      "url": "https://heliuai.com/",
+      "status": "online",
+      "description": "给个人开发者和 AI 创作者的协作社区。用 AI 黄页找官网,从 GitHub 榜发现开源项目,到星爵工具台下载软件,还能发布需求、找技能互补的伙伴,在同一间线上工作室把作品做完。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "社交社区"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-203",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "漫匠",
+      "city": "",
+      "makerLinks": [],
+      "name": "漫匠工作台",
+      "url": "https://manjiangai.cn/",
+      "status": "online",
+      "description": "为公众号作者提供AI真人写作和降AI味,方便从标题起草文章、对照润色稿并完成配图排版。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-204",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "简历师父",
+      "city": "",
+      "makerLinks": [],
+      "name": "简历师父",
+      "url": "https://www.jianlishifu.cn/",
+      "status": "online",
+      "description": "免注册做简历,换模板不用重填,使用免费模板可导出无水印 PDF。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-205",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Youmiro",
+      "city": "",
+      "makerLinks": [],
+      "name": "Youmiro",
+      "url": "https://youmiro.com/",
+      "status": "online",
+      "description": "AI video and image generator: turns text or images into short videos with voice, sound effects and music.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-206",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "TryOnAnytime",
+      "city": "",
+      "makerLinks": [],
+      "name": "TryOnAnytime",
+      "url": "https://tryonanytime.com/",
+      "status": "online",
+      "description": "用 AI 把任意店铺服装试穿到自己的照片或实时画面上,并提供 Chrome 扩展,帮助购买前预览上身效果。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261219-207",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Note in Bloom",
+      "city": "",
+      "makerLinks": [],
+      "name": "Note in Bloom",
+      "url": "https://noteinbloom.com/",
+      "status": "online",
+      "description": "A free digital bouquet maker. Arrange flowers, add a photo or voice note, and share an animated card by link without an account.",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "社交社区",
+        "生活服务"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261218-horace68-freevideogenerator",
