@@ -4,30 +4,372 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-20T13:12:50.845Z",
-  "upstreamHash": "4f4ea3f33fb4c0ce25caf29f578e3ef74f48ecdf88f51a09e120f0c58272b52b",
+  "generatedAt": "2026-12-20T17:43:57.374Z",
+  "upstreamHash": "2d4ad32b37dc24e7c2a91e2cd10ec147f37186b1789b74e81bba72f3d476d972",
   "counts": {
-    "total": 4671,
-    "main": 3846,
-    "programmer": 576,
-    "game": 249,
+    "total": 4687,
+    "main": 3859,
+    "programmer": 578,
+    "game": 250,
     "custom": 209
   },
   "categoryCounts": {
-    "文档办公": 520,
-    "开发工具": 968,
-    "图片工具": 902,
-    "AI 工具": 1646,
-    "免费工具": 1320,
-    "音视频": 864,
-    "游戏娱乐": 273,
-    "浏览器扩展": 616,
-    "教育学习": 263,
-    "效率工具": 654,
-    "社交社区": 162,
-    "生活服务": 164
+    "音视频": 868,
+    "教育学习": 265,
+    "免费工具": 1328,
+    "浏览器扩展": 618,
+    "AI 工具": 1651,
+    "图片工具": 905,
+    "文档办公": 523,
+    "游戏娱乐": 274,
+    "开发工具": 970,
+    "效率工具": 655,
+    "生活服务": 165,
+    "社交社区": 162
   },
   "projects": [
+    {
+      "id": "main-20261221-bykite-civicstutor",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "ByKite",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ByKite"
+        }
+      ],
+      "name": "CivicsTutor",
+      "url": "https://civicstutor.com/zh-Hans",
+      "status": "online",
+      "description": "美国公民入籍考试双语备考网站，覆盖 2025 版 128 题与 2008 版 100 题、5 位美国邮编查当地官员和 50 句读写听写，支持中文等 17 种语言，题库免费无广告（可选 Pro 语音练习），开源 CC0 题库",
+      "extraLinks": [
+        {
+          "label": "开源数据集",
+          "url": "https://github.com/ByKite/uscis-civics-test-dataset"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-bykite-extcrate",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "ByKite",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ByKite"
+        }
+      ],
+      "name": "ExtCrate",
+      "url": "https://extcrate.com/zh-cn/",
+      "status": "online",
+      "description": "Chrome 与 Edge Manifest V3 扩展权限查询目录，已审查 512 款扩展的宿主访问范围与数据去向，附不适合场景说明和浏览器本地 `.crx`/`.zip` 权限检测器，免费无 Cookie 追踪",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-twinpet-镜宠-twinpet",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "TwinPet",
+      "city": "",
+      "makerLinks": [],
+      "name": "镜宠 TwinPet",
+      "url": "https://twinpet.ai/zh-hans/",
+      "status": "online",
+      "description": "用自家猫狗的照片做电脑桌宠。动作和过渡都是 AI 生成的视频。比如猫蜷着的时候让它挥爪，它会先坐起来，挥完再蜷回去。官网上点一下夹子就能玩，不用注册",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-vvhh2002-全景丈量",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Victor Ho",
+      "city": "重庆",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vvhh2002"
+        }
+      ],
+      "name": "全景丈量",
+      "url": "https://panoramameasure.ioncreate.com/zh-hans/",
+      "status": "online",
+      "description": "在 iPhone 或 iPad 的 360° 全景图上标尺寸、挂特写，离开现场后也能看清每个细节的位置",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-vvhh2002-扫描归档",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Victor Ho",
+      "city": "重庆",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vvhh2002"
+        }
+      ],
+      "name": "扫描归档",
+      "url": "https://scanarchive.ioncreate.com/",
+      "status": "online",
+      "description": "扫描票据和合同，在本机按正文搜索，找到后可导出带文字层的 PDF",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-vvhh2002-图注",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Victor Ho",
+      "city": "重庆",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vvhh2002"
+        }
+      ],
+      "name": "图注",
+      "url": "https://drawingmarkup.ioncreate.com/zh/",
+      "status": "online",
+      "description": "在 PDF 图纸上校准比例、量尺寸，把现场照片附在对应的点位上并导出报告",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-lxshwyan-微言解压屋",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "微言",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lxshwyan"
+        }
+      ],
+      "name": "微言解压屋",
+      "url": "https://wyanhub.com/relax/",
+      "status": "online",
+      "description": "收集了 50 款互动解压小游戏的网站，可以给水豚洗澡、高压洗车、清洗地毯、捏史莱姆、切肥皂，也可以听雨、看海、玩物理玩具，支持中英文、立体声音效和离线游玩，手机电脑打开即玩，完全免费，无需注册，无广告",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-a1ecj-shelfup",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "A1ecJ",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/A1ecJ"
+        }
+      ],
+      "name": "Shelfup",
+      "url": "https://shelfup.fyi/",
+      "status": "online",
+      "description": "搜索与 AI 可见度检查工具，分析网站和 iOS App 在 Google 与 ChatGPT、Perplexity、Gemini、Claude、DeepSeek、Qwen 等 AI 回答中的表现，支持与最多两个竞品对比并给出改进建议，可按全球、中国大陆、日本和韩国市场检查，提供免费单页检查",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261221-bykite-datatoll",
+      "edition": "programmer",
+      "addedAt": "2026-12-21",
+      "maker": "ByKite",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ByKite"
+        }
+      ],
+      "name": "DataToll",
+      "url": "https://datatoll.app/zh",
+      "status": "online",
+      "description": "商业数据实时 API 与远程 MCP 网关，免注册免 API Key，一条 URL 或 `npx -y datatoll-mcp` 接入查询 Google Ads 广告、四大 ATS 职位、Shopify 商品、YouTube 字幕、应用评论、Google 专利、Telegram 频道和英国公司注册记录",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/ByKite/datatoll-mcp"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261220-heyian123-逐单核对",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "Heyian123",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Heyian123"
+        }
+      ],
+      "name": "逐单核对",
+      "url": "https://zhudan-ledger-26.choicecrumb65.chatgpt.site",
+      "status": "online",
+      "description": "网店对账工具，在浏览器本地按订单号比对两张表，找出多结、少结、单边记录和重复单，标出原表行号并导出差异。免费版每表 300 行，另有付费版，Codex 辅助开发",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261220-a88132100-改到哪",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "RowReceipt",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/a88132100"
+        }
+      ],
+      "name": "改到哪",
+      "url": "https://a88132100.github.io/RowReceipt/repoint/",
+      "status": "online",
+      "description": "视频改稿工具，用旧版留言的时间找出新版中的同一幕，逐项核对后导出文字清单，免费版每次 4 条、每段 60 秒以内",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/a88132100/RowReceipt/tree/main/docs/repoint"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261220-a88132100-補拍簿",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "RowReceipt",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/a88132100"
+        }
+      ],
+      "name": "補拍簿",
+      "url": "https://a88132100.github.io/RowReceipt/bupai/",
+      "status": "online",
+      "description": "施工照片整理工具，按点位核对施工前、中、后的照片，免费版可整理 3 个点位、打印补拍单并下载 Word 报告",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://a88132100.github.io/RowReceipt/bupai/48/"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261220-lucas67stark-learnflow-ai",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "Lucas67stark",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Lucas67stark"
+        }
+      ],
+      "name": "LearnFlow AI",
+      "url": "https://learn.sqzai.top",
+      "status": "online",
+      "description": "面向大学生与考研党的交互式 AI 理科学习工作台，内置 2D 动态活板书、A4 考前速查册与 FSRS 复习",
+      "extraLinks": [
+        {
+          "label": "免登录理科微实验台",
+          "url": "https://learn.sqzai.top/lab"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261220-youxingge-分类淘",
+      "edition": "main",
+      "addedAt": "2026-12-20",
+      "maker": "youxingge",
+      "city": "分类淘开发者",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/youxingge"
+        }
+      ],
+      "name": "分类淘",
+      "url": "https://apps.apple.com/cn/app/id1441423349",
+      "status": "online",
+      "description": "购物优惠券与返利信息 App，供用户浏览商品及优惠信息",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261220-q352814890-stack-图文店报价单",
       "edition": "main",
@@ -732,6 +1074,23 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261220-一人工作室-workloop",
+      "edition": "programmer",
+      "addedAt": "2026-12-20",
+      "maker": "一人工作室",
+      "city": "",
+      "makerLinks": [],
+      "name": "WorkLoop",
+      "url": "https://skillpay.alipay.com/shelf/product?productId=P0806000217889268&merchantId=2088622216716821",
+      "status": "online",
+      "description": "AI 任务交接 Skill，可在 Codex CLI 用 `/goal` 拆分制作和验收步骤，改稿时可撤销单项任务并拒收迟到的旧结果。需 Python 3.10+ 和兼容宿主，模型、调度和飞书另配，当前版本 9.90 元买断。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261220-sepzok-随造社区版",
       "edition": "programmer",
       "addedAt": "2026-12-20",
@@ -746,7 +1105,7 @@
       "name": "随造社区版",
       "url": "https://github.com/Sepzok/sepzok",
       "status": "online",
-      "description": "用自然语言制作和修改轻应用。正在开发的语音账本能把一句话拆成多笔开销，核对后再保存。Android 增强版（X）提供实验功能，装好引擎和模型后，轻应用可在运行时调用手机上的语音识别和语言模型",
+      "description": "开源的 App 开发工具。装上 Android 增强版，一部手机就能用自然语言开发 App，边试边改，打包成独立 APK 并安装使用。自己做的 App 还能内置端侧 AI，调用本机的语音识别模型和语言模型（实验功能，需另装引擎和模型）",
       "extraLinks": [
         {
           "label": "版本说明",
@@ -754,9 +1113,11 @@
         }
       ],
       "categories": [
+        "AI 工具",
         "音视频",
         "开发工具",
-        "社交社区"
+        "社交社区",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -949,6 +1310,26 @@
         "音视频",
         "免费工具"
       ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261220-chenminjie24-smartest-contry",
+      "edition": "game",
+      "addedAt": "2026-12-20",
+      "maker": "JiYe",
+      "city": "上海",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/chenminjie24"
+        }
+      ],
+      "name": "Smartest Contry",
+      "url": "http://smartest-country.com/",
+      "status": "online",
+      "description": "全球在线答题竞技小测试",
+      "extraLinks": [],
+      "categories": [],
       "source": "upstream"
     },
     {
