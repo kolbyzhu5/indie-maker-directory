@@ -4,30 +4,324 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-21T07:14:11.882Z",
-  "upstreamHash": "37186c23e35ed73b7ab027c085c127eaf36ad594c4eebf614fc128a5cd37555f",
+  "generatedAt": "2026-12-21T16:48:51.977Z",
+  "upstreamHash": "ecdda814587bf43951e4bba6aa798438bf8f35cdb71fbb6f24a4f8fd74be03b6",
   "counts": {
-    "total": 4721,
-    "main": 3883,
+    "total": 4733,
+    "main": 3895,
     "programmer": 584,
     "game": 254,
     "custom": 209
   },
   "categoryCounts": {
+    "AI 工具": 1669,
+    "浏览器扩展": 634,
+    "免费工具": 1345,
+    "音视频": 873,
+    "文档办公": 529,
+    "开发工具": 981,
+    "教育学习": 266,
+    "生活服务": 167,
+    "游戏娱乐": 278,
+    "效率工具": 663,
     "图片工具": 910,
-    "浏览器扩展": 630,
-    "免费工具": 1338,
-    "AI 工具": 1663,
-    "文档办公": 526,
-    "效率工具": 662,
-    "开发工具": 979,
-    "音视频": 871,
-    "社交社区": 163,
-    "教育学习": 265,
-    "游戏娱乐": 277,
-    "生活服务": 166
+    "社交社区": 163
   },
   "projects": [
+    {
+      "id": "main-20261222-tony-sha-pressplot",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "tony-sha",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tony-sha"
+        }
+      ],
+      "name": "PressPlot",
+      "url": "https://tony-sha.github.io/pressplot/",
+      "status": "online",
+      "description": "在浏览器本地粘贴或编辑 CSV，生成 17 类出版级 SVG 图表与 9 套视觉主题，零运行时依赖，MIT 开源，另提供 CLI / MCP / Agent Skill",
+      "extraLinks": [
+        {
+          "label": "GitHub 仓库",
+          "url": "https://github.com/tony-sha/pressplot"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-floatr-floatr",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "Floatr",
+      "city": "",
+      "makerLinks": [],
+      "name": "Floatr",
+      "url": "https://floatr.buzzegg.cn/",
+      "status": "online",
+      "description": "iPhone 悬浮翻译 App，看外语直播和视频时，在其他 App 上方显示实时翻译字幕；Basic 模型在手机上识别和翻译，Pro 模型支持 31 种语言互译，能区分说话人，也能识别多语言混说",
+      "extraLinks": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/cn/app/id6836658695"
+        }
+      ],
+      "categories": [
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-rujianfang-cpu-小鹿游学",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "小鹿游学开发者",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/rujianfang-cpu"
+        }
+      ],
+      "name": "小鹿游学",
+      "url": "https://apps.apple.com/cn/app/id6758926919",
+      "status": "online",
+      "description": "给亲子出游做的 iPhone 语音导览，逛西湖、浙博时可以边走边听故事，孩子对眼前的景物有疑问还能接着问 AI（可免费试听，含内购）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-aurevior-逐票核对",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "Aurevior",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Aurevior"
+        }
+      ],
+      "name": "逐票核对",
+      "url": "https://check-waybills.pretty-elm-5270.chatgpt.site/",
+      "status": "online",
+      "description": "电商快递费对账工具，在浏览器本地复算首续重和体积重，免费导出 Excel 复核清单，账单无需上传",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-binghe1980-capymd",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "冰河",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/binghe1980"
+        }
+      ],
+      "name": "CapyMD",
+      "url": "https://capymd.flowlab.im/",
+      "status": "online",
+      "description": "Mac 上的 Markdown 写作工具，用浏览器扩展把网页选段存进本地文库，边写边预览，再排成微信公众号图文（基础编辑免费）",
+      "extraLinks": [
+        {
+          "label": "剪藏实战",
+          "url": "https://capymd.flowlab.im/web-clipper/"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-kaixiaohuo2026-afk-抖点红工具箱",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "kaixiaohuo2026-afk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kaixiaohuo2026-afk"
+        }
+      ],
+      "name": "抖点红工具箱",
+      "url": "https://doudianhong.pages.dev",
+      "status": "online",
+      "description": "本地商家获客工具箱（微信小程序）",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-allimg9988-creator-xu219-cn",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "徐结华",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/allimg9988-creator"
+        }
+      ],
+      "name": "xu219.cn",
+      "url": "https://xu219.cn",
+      "status": "online",
+      "description": "苹果风 WordPress 个人站，起始页、四张桌面卡片、朋友圈、访客记录一套齐全，单人模式，精心打磨",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-pybest-ops-camfaceswap",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "Yong Peng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pybest-ops"
+        }
+      ],
+      "name": "CamFaceSwap",
+      "url": "https://camfaceswap.com/",
+      "status": "online",
+      "description": "浏览器实时 AI 摄像头换脸工具，无需安装客户端或本地 GPU，可预览摄像头、替换角色、虚拟试穿及风格重绘，支持本地音画同步录制；符合条件的新用户登录后可试用 15 秒，之后按使用时长购买积分",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-mabeidanci-码背单词",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "码背单词",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mabeidanci"
+        }
+      ],
+      "name": "码背单词",
+      "url": "https://www.mabeidanci.com",
+      "status": "online",
+      "description": "面向编程初学者、计算机学生与开发者的编程英语背单词 App（iOS / Android），打通选书、学词、练习与复习完整闭环。收录 420 本词书（覆盖 Python、Java、JS、Git、SQL、AI 等方向，去重 42,283 词），将日常义与程序员释义分层对照，配 14 万+ 多语言代码片段、编程例句朗读及拼写/听力/填空/代码选择练习，支持桌面小组件与睡前听词；提供 16 本免费词书与基础词条内容，完整深度内容可选会员或永久买断",
+      "extraLinks": [
+        {
+          "label": "420 本词书目录与详细说明",
+          "url": "https://github.com/mabeidanci/mabeidanci"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-zhangchao3456-墨阵合兵录-一弓守三关",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "niuma",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zhangchao3456"
+        }
+      ],
+      "name": "墨阵合兵录 · 一弓守三关",
+      "url": "https://mozhen-archer.sublimelarch.chatgpt.site/",
+      "status": "online",
+      "description": "汉字塔防小游戏，网页上选一格放弓兵、挑战三张地图，微信完整版还能合兵、拼字请武将",
+      "extraLinks": [],
+      "categories": [
+        "生活服务",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-tuwenbo0120-htmldrag",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Bowen Tu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tuwenbo0120"
+        }
+      ],
+      "name": "HtmlDrag",
+      "url": "https://htmldrag.com/zh/",
+      "status": "online",
+      "description": "打开即用的在线可视化网页与 HTML 编辑器，直接拖拽、选中并修改现有或 AI 生成的网页内容，支持针对选中区块做局部 AI 精修并导出干净 HTML；同时内置 100 多个免登录免费网页与邮件实用小工具（邮件暗黑模式预览、Gmail 102KB 截断检查、HTML 无障碍检测、CSS 内联化等）。免费可体验，提供按需点数",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-qq664663000-免费ai额度雷达",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "小川",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qq664663000"
+        }
+      ],
+      "name": "免费AI额度雷达",
+      "url": "https://free-quota-radar.pages.dev/",
+      "status": "online",
+      "description": "汇总免绑卡免费 AI API 额度清单，逐家标注实测可用或官方证实，写明是否绑卡、重置时间、Base URL 与避坑提示（如默认勾选自动转付费、需先开「免费额度用完即停」），打开即用、无需注册",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261221-yiw58-ai987-照尺",
       "edition": "main",
@@ -49162,6 +49456,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260731-stomeonst-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-07-31",
+      "maker": "Gang Qu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stomeonst"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260731-stomeonst-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-07-31",
+      "maker": "Gang Qu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stomeonst"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260731-stomeonst-独立星球",
+      "edition": "main",
+      "addedAt": "2026-07-31",
+      "maker": "Gang Qu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stomeonst"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260731-stomeonst-独立观察",
+      "edition": "main",
+      "addedAt": "2026-07-31",
+      "maker": "Gang Qu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stomeonst"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20260730-bliveren-crossgen",
       "edition": "main",
       "addedAt": "2026-07-30",
@@ -49737,117 +50142,6 @@
       "categories": [
         "效率工具",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260728-surfacex-dev-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-07-28",
-      "maker": "surfacex-dev",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/surfacex-dev"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260728-surfacex-dev-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-07-28",
-      "maker": "surfacex-dev",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/surfacex-dev"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260728-surfacex-dev-独立星球",
-      "edition": "main",
-      "addedAt": "2026-07-28",
-      "maker": "surfacex-dev",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/surfacex-dev"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260728-surfacex-dev-独立观察",
-      "edition": "main",
-      "addedAt": "2026-07-28",
-      "maker": "surfacex-dev",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/surfacex-dev"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
