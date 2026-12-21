@@ -4,30 +4,257 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-21T05:40:50.380Z",
-  "upstreamHash": "86d092c030471bfebe259c264e750fba46e6bb2fb853f90937daa5c94d5254ea",
+  "generatedAt": "2026-12-21T07:14:11.882Z",
+  "upstreamHash": "37186c23e35ed73b7ab027c085c127eaf36ad594c4eebf614fc128a5cd37555f",
   "counts": {
-    "total": 4706,
-    "main": 3874,
-    "programmer": 580,
-    "game": 252,
+    "total": 4721,
+    "main": 3883,
+    "programmer": 584,
+    "game": 254,
     "custom": 209
   },
   "categoryCounts": {
-    "免费工具": 1335,
-    "浏览器扩展": 626,
-    "效率工具": 659,
-    "AI 工具": 1658,
-    "开发工具": 976,
+    "图片工具": 910,
+    "浏览器扩展": 630,
+    "免费工具": 1338,
+    "AI 工具": 1663,
+    "文档办公": 526,
+    "效率工具": 662,
+    "开发工具": 979,
     "音视频": 871,
-    "图片工具": 909,
-    "文档办公": 524,
     "社交社区": 163,
     "教育学习": 265,
-    "游戏娱乐": 275,
+    "游戏娱乐": 277,
     "生活服务": 166
   },
   "projects": [
+    {
+      "id": "main-20261221-yiw58-ai987-照尺",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "AI987",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yiw58"
+        }
+      ],
+      "name": "AI987 照尺",
+      "url": "https://ai987.my/photo-check/",
+      "status": "online",
+      "description": "让你在浏览器本机核对报名照的像素、格式和实际字节数，分清“小于 50 KB”和“不超过 50 KB”，照片无需上传",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-yy-max-hub-duet-抖音小红书私信聚合",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Hazen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yy-MAX-HUB"
+        }
+      ],
+      "name": "Duet 抖音小红书私信聚合",
+      "url": "https://mrjuhe.cn",
+      "status": "online",
+      "description": "面向自媒体运营和客服的网页端私信工作台，注册并绑定自己的抖音、小红书账号后，可在同一收件箱查看与回复两平台多账号私信，按平台、账号和未读状态筛选，现阶段免费开放体验",
+      "extraLinks": [
+        {
+          "label": "更多介绍及演示截图",
+          "url": "https://github.com/yy-MAX-HUB/duet-showcase"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-yes-this-app-同款-yesthis",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "同款团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yes-this-app"
+        }
+      ],
+      "name": "同款 YesThis",
+      "url": "https://tongkuan.app/",
+      "status": "online",
+      "description": "从 1,200 多件作品里挑选海报、演示文稿或互动网页，换成自己的主题，复制创作说明给常用的 AI 助手，也可以按任务查找工具和插件",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-goo-yyh-fixmypaste",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        },
+        {
+          "label": "博客",
+          "url": "https://www.aioff.dev/zh/products"
+        }
+      ],
+      "name": "FixMyPaste",
+      "url": "https://fixmypaste.com/zh-cn",
+      "status": "online",
+      "description": "文本清理工具，在浏览器本地修复从 PDF 复制时多出的换行、整理 Excel 单元格或去除富文本格式",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-goo-yyh-婚期计算-wedding-savior",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        },
+        {
+          "label": "博客",
+          "url": "https://www.aioff.dev/zh/products"
+        }
+      ],
+      "name": "婚期计算 · Wedding Savior",
+      "url": "https://www.weddingsavior.com/",
+      "status": "online",
+      "description": "婚期对比工具，按酒店档期、家人时间和婚俗偏好筛选日期，可并排查看两天各自符合哪些条件",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-goo-yyh-孝心事",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        },
+        {
+          "label": "博客",
+          "url": "https://www.aioff.dev/zh/products"
+        }
+      ],
+      "name": "孝心事",
+      "url": "https://xiaoxinshi.com/",
+      "status": "online",
+      "description": "家庭日历微信小程序，扫码后可记录陪伴、安排家庭待办和设置家人的农历生日",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-goo-yyh-deputy-goat",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        },
+        {
+          "label": "博客",
+          "url": "https://www.aioff.dev/zh/products"
+        }
+      ],
+      "name": "Deputy GOAT",
+      "url": "https://deputy-goat.com/zh",
+      "status": "online",
+      "description": "足球和篮球历史球员票选，排出心中的前三名，查看谁拿到的第二名选票最多",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-goo-yyh-goatdor",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        },
+        {
+          "label": "博客",
+          "url": "https://www.aioff.dev/zh/products"
+        }
+      ],
+      "name": "Goatdor",
+      "url": "https://goatdor.com/zh",
+      "status": "online",
+      "description": "年度足球和篮球球员评选，球迷分别选出两个项目的前三名，榜单合计球迷和评审积分",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-goo-yyh-zihai",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        },
+        {
+          "label": "博客",
+          "url": "https://www.aioff.dev/zh/products"
+        }
+      ],
+      "name": "zihAI",
+      "url": "https://www.zihai.dev/",
+      "status": "online",
+      "description": "独立 AI 产品展示平台，可按截图和简介挑选产品，直接打开网站、代码仓库或小程序码",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261221-ikunjun-bakeprice",
       "edition": "main",
@@ -592,6 +819,79 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261221-gemron-termexo",
+      "edition": "programmer",
+      "addedAt": "2026-12-21",
+      "maker": "gemron",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gemron"
+        }
+      ],
+      "name": "Termexo",
+      "url": "https://github.com/gemron/Termexo",
+      "status": "online",
+      "description": "开源 AI 编程终端工作台，让 Claude Code 查错、Codex 接手复核。配置邮件提醒和 HTTPS 工作台后，出门也能从手机回到原终端，确认“跨月订单算哪天”这样的业务规则。支持 Windows、macOS 和 Linux",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://www.termexo.com/#orders"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261221-goo-yyh-fede-day",
+      "edition": "programmer",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        }
+      ],
+      "name": "fede.day",
+      "url": "https://fede.day/zh/",
+      "status": "online",
+      "description": "每天一道前端题和一道 Rust 后端题，可分文件对照源码、运行前端预览或查看 Rust 示例的实测输出",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261221-goo-yyh-deepseek-harness-docs",
+      "edition": "programmer",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        }
+      ],
+      "name": "DeepSeek Harness Docs",
+      "url": "https://www.deepseek-harness-docs.com/start",
+      "status": "online",
+      "description": "非官方文档检索站，按任务整理 DeepSeek Harness 官方文档，支持全文搜索和同一主题的多语言对照",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261221-rockdesk-io-rockdesk-磐石远控",
       "edition": "programmer",
       "addedAt": "2026-12-21",
@@ -668,6 +968,80 @@
       "categories": [
         "音视频",
         "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261221-answer159-mixai",
+      "edition": "programmer",
+      "addedAt": "2026-12-21",
+      "maker": "Answer159",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Answer159"
+        }
+      ],
+      "name": "MixAI",
+      "url": "https://imixai.xyz",
+      "status": "online",
+      "description": "多模型 API 网关，开发者可以按分组比较同一模型的报价，再用 OpenAI 兼容客户端调用 DeepSeek、Qwen 或 Claude，按量付费",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261221-cpan42-末日之战-水滴",
+      "edition": "game",
+      "addedAt": "2026-12-21",
+      "maker": "cpan42",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cpan42"
+        }
+      ],
+      "name": "末日之战：水滴",
+      "url": "https://droplet2000.com/",
+      "status": "online",
+      "description": "免费，打开浏览器就能玩，无需注册或安装。《三体Ⅱ：黑暗森林》同人即时策略游戏，可操控水滴追击，或指挥 2,000 艘战舰突围。原著里只有两艘逃了出去，你能救下第三艘吗？",
+      "extraLinks": [
+        {
+          "label": "源码与玩法",
+          "url": "https://github.com/cpan42/droplet2000/blob/main/README.zh-CN.md"
+        }
+      ],
+      "categories": [
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261221-goo-yyh-水果盒子-fruit-box",
+      "edition": "game",
+      "addedAt": "2026-12-21",
+      "maker": "goo-yyh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/goo-yyh"
+        }
+      ],
+      "name": "水果盒子 · Fruit Box",
+      "url": "https://www.lvyouyou.dev/games/fruit-box",
+      "status": "online",
+      "description": "限时凑十小游戏，用鼠标或手指框选数字之和为 10 的苹果就能消除，手机和电脑免登录游玩",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
       ],
       "source": "upstream"
     },
@@ -49367,6 +49741,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260728-surfacex-dev-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-07-28",
+      "maker": "surfacex-dev",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/surfacex-dev"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260728-surfacex-dev-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-07-28",
+      "maker": "surfacex-dev",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/surfacex-dev"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260728-surfacex-dev-独立星球",
+      "edition": "main",
+      "addedAt": "2026-07-28",
+      "maker": "surfacex-dev",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/surfacex-dev"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260728-surfacex-dev-独立观察",
+      "edition": "main",
+      "addedAt": "2026-07-28",
+      "maker": "surfacex-dev",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/surfacex-dev"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260728-zhangxuyuan20251443-coder-chrome-renamer",
       "edition": "programmer",
       "addedAt": "2026-07-28",
@@ -49818,117 +50303,6 @@
         "效率工具",
         "游戏娱乐",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260724-ky3-studio-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-07-24",
-      "maker": "ky3",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ky3-studio"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260724-ky3-studio-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-07-24",
-      "maker": "ky3",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ky3-studio"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260724-ky3-studio-独立星球",
-      "edition": "main",
-      "addedAt": "2026-07-24",
-      "maker": "ky3",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ky3-studio"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260724-ky3-studio-独立观察",
-      "edition": "main",
-      "addedAt": "2026-07-24",
-      "maker": "ky3",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ky3-studio"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
