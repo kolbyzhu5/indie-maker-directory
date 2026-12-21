@@ -4,30 +4,411 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-20T17:43:57.374Z",
-  "upstreamHash": "2d4ad32b37dc24e7c2a91e2cd10ec147f37186b1789b74e81bba72f3d476d972",
+  "generatedAt": "2026-12-21T05:40:50.380Z",
+  "upstreamHash": "86d092c030471bfebe259c264e750fba46e6bb2fb853f90937daa5c94d5254ea",
   "counts": {
-    "total": 4687,
-    "main": 3859,
-    "programmer": 578,
-    "game": 250,
+    "total": 4706,
+    "main": 3874,
+    "programmer": 580,
+    "game": 252,
     "custom": 209
   },
   "categoryCounts": {
-    "音视频": 868,
+    "免费工具": 1335,
+    "浏览器扩展": 626,
+    "效率工具": 659,
+    "AI 工具": 1658,
+    "开发工具": 976,
+    "音视频": 871,
+    "图片工具": 909,
+    "文档办公": 524,
+    "社交社区": 163,
     "教育学习": 265,
-    "免费工具": 1328,
-    "浏览器扩展": 618,
-    "AI 工具": 1651,
-    "图片工具": 905,
-    "文档办公": 523,
-    "游戏娱乐": 274,
-    "开发工具": 970,
-    "效率工具": 655,
-    "生活服务": 165,
-    "社交社区": 162
+    "游戏娱乐": 275,
+    "生活服务": 166
   },
   "projects": [
+    {
+      "id": "main-20261221-ikunjun-bakeprice",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "ikunjun",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ikunjun"
+        }
+      ],
+      "name": "BakePrice",
+      "url": "https://bakeprice.top/",
+      "status": "online",
+      "description": "面向家庭烘焙者和小型烘焙店的蛋糕定价计算器，输入原料、工时、包装和目标利润率，可查看建议售价、每份价和预计利润，计算器可免费使用",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-ikunjun-radicstep",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "ikunjun",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ikunjun"
+        }
+      ],
+      "name": "RadicStep",
+      "url": "https://radicstep.com/",
+      "status": "online",
+      "description": "在线化简数值平方根表达式，展示提取完全平方因子、合并同类根式等步骤，适合代数练习，可直接在浏览器中使用",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-2514026577-byte-先算交期",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "阿凡",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/2514026577-byte"
+        }
+      ],
+      "name": "先算交期",
+      "url": "https://print-shift-check.poetic-snipe-7857.chatgpt.site/?from=list",
+      "status": "online",
+      "description": "3D 打印单机插单计算器，填入两盘的打印时长、换盘用时和上下班时间，对比两种顺序下急单几点能取、旧单是否会迟交，免费免注册，工时在浏览器本地计算",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-edica02-0717法律帮",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Edica Gao",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/edica02"
+        }
+      ],
+      "name": "0717法律帮",
+      "url": "https://0717law.cn/",
+      "status": "online",
+      "description": "免费法律计算器与法规查询，提供诉讼费、工伤赔偿、经济补偿金在线测算，并附智能助手与合同审查",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-caleb-lyu-运单尺",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Caleb-LYU",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Caleb-LYU"
+        }
+      ],
+      "name": "运单尺",
+      "url": "https://yundanchi.caleb-y-lyu.chatgpt.site/check#demo",
+      "status": "online",
+      "description": "帮代发仓在本机按运单号核对出库、快递成本和货主账单，附 13 票模拟数据供复算（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-jackiejlzw-jamlo",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Jackie",
+      "city": "见兰知微",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JackieJLZW"
+        }
+      ],
+      "name": "Jamlo（ジャムロ）",
+      "url": "https://jamlo.app/zh/",
+      "status": "online",
+      "description": "本地离线音乐练琴与扒谱工具，打开浏览器免登录即可 0.25x-2.0x 变速不变调、±12 半音与 ±50 音分微调、端侧离线 AI 四轨分离和 A-B 循环加速，音频全程不上传，支持 Web / macOS / Windows / Android",
+      "extraLinks": [
+        {
+          "label": "实测基准与更多介绍",
+          "url": "https://jamlo.app/benchmarks/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "开发工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-jyjyxt-panetool",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "jyjyxt",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jyjyxt"
+        }
+      ],
+      "name": "PaneTool",
+      "url": "https://panetool.com",
+      "status": "online",
+      "description": "免费、MIT 开源的在线工具箱，收录 324 款图片、视频、音频、PDF、文本/数据和开发者工具，全部在浏览器本地处理，文件不会上传，无需注册，无水印。支持任意页面 `⌘V` 粘贴或拖放文件/文件夹即用，提供 5 套视觉主题和 AirPane 跨设备 P2P 互传，界面支持简体中文、英文和日文",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/jyjyxt/pane-tool"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "音视频",
+        "文档办公",
+        "开发工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-human-friendly-ai-astra-聊天截图去马赛克",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Human Friendly AI",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "网站",
+          "url": "https://humanfriendlyai.com"
+        }
+      ],
+      "name": "Astra 聊天截图去马赛克",
+      "url": "https://astra.fyi.md/",
+      "status": "online",
+      "description": "聊天截图去马赛克工具，上传打了码的聊天截图，AI 根据字形长度和上下文推测被遮住的字，每处标出模型自己估的把握；是推测不是还原，猜不出也不代表打码安全。提交后可以关掉网页，好了发邮件；预览免费，看全文单次 $1.99",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "社交社区",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-indielucas-minimax3",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Guang Ji",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/indielucas"
+        }
+      ],
+      "name": "MiniMax3",
+      "url": "https://minimax3.ai/",
+      "status": "online",
+      "description": "独立运营的 MiniMax H3 浏览器视频工作室，支持文生视频、首尾帧图生视频和 Omni-Reference 参考素材生视频，可选 768P 或 2K、4-15 秒时长与画幅比例，可开 32 kHz 立体声；只做单段渲染，不含多场景时间线剪辑；验证邮箱送 50 积分（5 秒 768P 需 50 积分），订阅 $15/月起或购买不过期积分包，渲染失败退还积分",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "效率工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-borrrrring-超慢跑节奏",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "borrrrring",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/borrrrring"
+        }
+      ],
+      "name": "超慢跑节奏",
+      "url": "https://appgallery.huawei.com/app/detail?id=com.j.slowjogging",
+      "status": "online",
+      "description": "0.53MB 的超慢跑节拍器，180 步频可调、锁屏不断声、跑完自动记录看日历，离线无广告不注册，数据只存手机本地",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://japps.loc.cc/#slowjogging"
+        }
+      ],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-borrrrring-格星仔舒尔特",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "borrrrring",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/borrrrring"
+        }
+      ],
+      "name": "格星仔舒尔特",
+      "url": "https://appgallery.huawei.com/app/detail?id=com.j.flashbrain",
+      "status": "online",
+      "description": "舒尔特方格专注力训练，多种规格计时挑战、记录进步曲线，离线无广告不注册",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://japps.loc.cc/#flashbrain"
+        }
+      ],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-borrrrring-温故闪卡",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "borrrrring",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/borrrrring"
+        }
+      ],
+      "name": "温故闪卡",
+      "url": "https://appgallery.huawei.com/app/detail?id=com.j.wencue",
+      "status": "online",
+      "description": "间隔重复闪卡背诵，自己建卡组按遗忘曲线复习，离线无广告不注册，数据只存手机本地",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://japps.loc.cc/#wencue"
+        }
+      ],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-yan555999-freeaigenerator-ai",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "FreeAIGenerator.ai",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/YAN555999"
+        }
+      ],
+      "name": "FreeAIGenerator.ai",
+      "url": "https://freeaigenerator.ai/zh-CN/ai-image-generator-no-signup/",
+      "status": "online",
+      "description": "免费 AI 图片生成器，打开浏览器即可在线生成图片，无需注册登录，支持中文界面与多种模型",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-superbigtomato-80-转-60-风道尺寸核对",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "智核工坊",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/superbigtomato"
+        }
+      ],
+      "name": "80 转 60 风道尺寸核对",
+      "url": "https://gist.github.com/superbigtomato/7e7edc2a951f07508967451ff4fd5019",
+      "status": "online",
+      "description": "把 80 mm 风扇换成 60 mm 时，输入两端孔距、中心偏移和机箱净高度，检查孔位能否对应 X6 转接件的四种安装方向，算出扣除转接件本体后剩余的高度；免费离线网页，附 A4 等比例孔位纸样，页面另列可选的付费模型",
+      "extraLinks": [
+        {
+          "label": "下载试配包",
+          "url": "https://gist.github.com/superbigtomato/7e7edc2a951f07508967451ff4fd5019/archive/HEAD.zip"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261221-acedatacloud-ace-data-cloud-studio",
+      "edition": "main",
+      "addedAt": "2026-12-21",
+      "maker": "Ace Data Cloud",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AceDataCloud"
+        }
+      ],
+      "name": "Ace Data Cloud Studio",
+      "url": "https://studio.acedata.cloud/",
+      "status": "online",
+      "description": "在浏览器用已有商品照片试做菜单海报，配置品牌子站后可让客户带着自己的照片试用，生成按用量计费",
+      "extraLinks": [
+        {
+          "label": "中文案例",
+          "url": "https://github.com/AceDataCloud/Docs/blob/main/zh-Hans/use-cases/branded-ai-studio-poster-workflow.mdx"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261221-bykite-civicstutor",
       "edition": "main",
@@ -211,6 +592,58 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261221-rockdesk-io-rockdesk-磐石远控",
+      "edition": "programmer",
+      "addedAt": "2026-12-21",
+      "maker": "RockDesk 磐石远控",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/rockdesk-io"
+        }
+      ],
+      "name": "RockDesk 磐石远控",
+      "url": "https://rockdesk.cn/",
+      "status": "online",
+      "description": "给 AI agent 用的远程控制，每台电脑一个 9 位 ID，Claude Code、Codex 这类 agent 装上 skill，就能去你别的电脑上跑命令、传文件、挂目录、看屏幕点鼠标；给人用的远程桌面也有，支持 Windows / macOS / Linux / 安卓 / iOS",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261221-atomheart-father-boxz-office",
+      "edition": "programmer",
+      "addedAt": "2026-12-21",
+      "maker": "Atomheart-Father",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Atomheart-Father"
+        }
+      ],
+      "name": "BoxZ Office",
+      "url": "https://boxzstudio.xyz/projects/boxz-office/",
+      "status": "online",
+      "description": "AI 编程工具协作 Mac App，让 Claude Code、Codex、OpenCode、Pi、Antigravity、DeepSeek Harness 互相写信派活，一张图看谁在做什么、用了多少 token，额度用完时把岗位交给另一个工具接着干，窗口和账号都用原来的，免费开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/Atomheart-Father/BOXZ-Office"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261221-bykite-datatoll",
       "edition": "programmer",
       "addedAt": "2026-12-21",
@@ -235,6 +668,57 @@
       "categories": [
         "音视频",
         "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261221-borrrrring-迷你数独",
+      "edition": "game",
+      "addedAt": "2026-12-21",
+      "maker": "borrrrring",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/borrrrring"
+        }
+      ],
+      "name": "迷你数独",
+      "url": "https://appgallery.huawei.com/app/detail?id=com.j.minisudoku",
+      "status": "online",
+      "description": "极简数独，打开就能玩、自动存档续玩，离线无广告不注册",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://japps.loc.cc/#minisudoku"
+        }
+      ],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261221-icodewoodsgames-命运军团-fate-legion",
+      "edition": "game",
+      "addedAt": "2026-12-21",
+      "maker": "iCodeWoods",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/iCodeWoodsGames"
+        }
+      ],
+      "name": "命运军团 Fate Legion",
+      "url": "https://playgama.ai/play/bekt2bnfo3rbgc?ref=1c7",
+      "status": "online",
+      "description": "浏览器里玩的单人肉鸽自走棋，在 Playgama 上玩，国内可以打开；不用匹配和注册，一局十几分钟；酒馆招募英雄、阵营羁绊、站位光环、Boss 战和无尽模式，像素奇幻画风，手机电脑都能玩；免费、含广告，游戏内中英等 5 种语言（Playgama 页面为英文）；像素画由 AI 辅助编写的代码绘制，代码和文字也由 AI 辅助编写",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "开发工具",
+        "浏览器扩展",
+        "游戏娱乐"
       ],
       "source": "upstream"
     },
@@ -4870,7 +5354,7 @@
       "name": "碳基生存指南",
       "url": "https://pkuhanchao-lgtm.github.io/Carbon-Survival-Guide/",
       "status": "online",
-      "description": "免费双语交互指南，47 条分级策略教你牵稳绳子驾驭 AI、留住肉身爽感，含免登录页内自查与不插电抽卡",
+      "description": "AI 时代的中英双语生活手册，320 个问题可离线查，能填路线卡、算小摊保本单量、用五个黑键写旋律，免费免登录",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -4879,6 +5363,7 @@
       ],
       "categories": [
         "AI 工具",
+        "生活服务",
         "免费工具"
       ],
       "source": "upstream"
@@ -49337,6 +49822,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260724-ky3-studio-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-07-24",
+      "maker": "ky3",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ky3-studio"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260724-ky3-studio-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-07-24",
+      "maker": "ky3",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ky3-studio"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260724-ky3-studio-独立星球",
+      "edition": "main",
+      "addedAt": "2026-07-24",
+      "maker": "ky3",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ky3-studio"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260724-ky3-studio-独立观察",
+      "edition": "main",
+      "addedAt": "2026-07-24",
+      "maker": "ky3",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ky3-studio"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260724-jackeyhate9-adeve",
       "edition": "programmer",
       "addedAt": "2026-07-24",
@@ -49816,117 +50412,6 @@
       ],
       "categories": [
         "教育学习"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260722-wisemonkey1990-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-07-22",
-      "maker": "wisemonkey1990",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/wisemonkey1990"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260722-wisemonkey1990-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-07-22",
-      "maker": "wisemonkey1990",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/wisemonkey1990"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260722-wisemonkey1990-独立星球",
-      "edition": "main",
-      "addedAt": "2026-07-22",
-      "maker": "wisemonkey1990",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/wisemonkey1990"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260722-wisemonkey1990-独立观察",
-      "edition": "main",
-      "addedAt": "2026-07-22",
-      "maker": "wisemonkey1990",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/wisemonkey1990"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },

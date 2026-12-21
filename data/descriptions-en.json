@@ -20294,5 +20294,97 @@
  "programmer-20261220-一人工作室-workloop": {
   "descEn": "AI task handover skill, you can use `/goal` in Codex CLI to split the production and acceptance steps. When revising the manuscript, you can cancel a single task and reject the old late results. Requires Python 3.10+ and a compatible host. Model, scheduling, and Feishu are optional. The current version is available for 9.90 yuan.",
   "at": "2026-12-20"
+ },
+ "programmer-20261221-rockdesk-io-rockdesk-磐石远控": {
+  "descEn": "Remote control for AI agents. Each computer has a 9-digit ID. After installing skills on agents such as Claude Code and Codex, you can run commands, transfer files, mount directories, and click the mouse on other computers. There are also remote desktops for human use, supporting Windows / macOS / Linux / Android / iOS",
+  "at": "2026-12-21"
+ },
+ "programmer-20261221-atomheart-father-boxz-office": {
+  "descEn": "AI programming tools collaborate with Mac App, allowing Claude Code, Codex, OpenCode, Pi, Antigravity, and DeepSeek Harness to write to each other and assign tasks. A picture shows who is doing what and how many tokens are used. When the quota is used up, the job is handed over to another tool to continue. The windows and accounts are all the same, free and open source",
+  "at": "2026-12-21"
+ },
+ "game-20261221-borrrrring-迷你数独": {
+  "descEn": "Minimalist Sudoku, you can play it when you open it, automatically save and continue playing, no ads and no registration when offline.",
+  "at": "2026-12-21"
+ },
+ "game-20261221-icodewoodsgames-命运军团-fate-legion": {
+  "descEn": "The single-player pigeon auto-chess played in the browser can be played on Playgama and can be opened in China; no matching or registration is required, and a game lasts for more than ten minutes; the tavern recruits heroes, camp bonds, positioning auras, boss battles and endless modes, and the pixel fantasy style can be played on mobile phones and computers; it is free and contains ads, and the game is available in 5 languages ​​including Chinese and English (the Playgama page is in English); the pixel art is drawn by AI-assisted code, and the code and text are also AI-assisted.",
+  "at": "2026-12-21"
+ },
+ "main-20260724-ky3-studio-ai-独立制造所": {
+  "descEn": "indiemaker.cn is a free, no-bid ranking directory of independent developers' works. This list is searchable, filterable, and automatically synchronized daily in a visual version that supports retrieval by category and task.",
+  "at": "2026-12-21"
+ },
+ "main-20260724-ky3-studio-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2026-12-21"
+ },
+ "main-20260724-ky3-studio-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2026-12-21"
+ },
+ "main-20260724-ky3-studio-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2026-12-21"
+ },
+ "main-20261221-ikunjun-bakeprice": {
+  "descEn": "Cake pricing calculator for home bakers and small bakeries. Enter ingredients, labor hours, packaging and target profit margin to see recommended selling price, price per serving and estimated profit. The calculator is free to use.",
+  "at": "2026-12-21"
+ },
+ "main-20261221-ikunjun-radicstep": {
+  "descEn": "Online simplifying numerical square root expressions, showing the steps of extracting perfect square factors, merging similar radicals, etc., suitable for algebra exercises, and can be used directly in the browser",
+  "at": "2026-12-21"
+ },
+ "main-20261221-2514026577-byte-先算交期": {
+  "descEn": "3D printing stand-alone order calculator. Fill in the printing time of two disks, the time to change disks and the commuting time. Compare the time when urgent orders can be picked up in the two orders and whether the old orders will be late. It is free and does not require registration. Working hours are calculated locally in the browser.",
+  "at": "2026-12-21"
+ },
+ "main-20261221-edica02-0717法律帮": {
+  "descEn": "Free legal calculator and regulatory inquiry, providing online calculation of litigation fees, workers' compensation, and economic compensation, with intelligent assistant and contract review",
+  "at": "2026-12-21"
+ },
+ "main-20261221-caleb-lyu-运单尺": {
+  "descEn": "Help the delivery warehouse to check the outgoing warehouse, express delivery cost and cargo owner's bill locally based on the waybill number, with 13 simulated invoice data attached for recalculation (AI-assisted development)",
+  "at": "2026-12-21"
+ },
+ "main-20261221-jackiejlzw-jamlo": {
+  "descEn": "Local offline music practice and tabulation tool, open the browser without logging in, 0.25x-2.0x variable speed without changing the key, ±12 semitones and ±50 cents fine-tuning, end-side offline AI four-track separation and A-B loop acceleration, the audio is not uploaded in the whole process, supports Web / macOS / Windows / Android",
+  "at": "2026-12-21"
+ },
+ "main-20261221-jyjyxt-panetool": {
+  "descEn": "Free, MIT open source online toolbox, including 324 images, videos, audios, PDFs, text/data and developer tools, all processed locally in the browser, files will not be uploaded, no registration is required, and there are no watermarks. Support any page `⌘V` Paste or drag and drop files/folders to use, provide 5 sets of visual themes and AirPane cross-device P2P mutual transmission, the interface supports Simplified Chinese, English and Japanese",
+  "at": "2026-12-21"
+ },
+ "main-20261221-human-friendly-ai-astra-聊天截图去马赛克": {
+  "descEn": "Chat screenshot demosaicing tool, upload coded chat screenshots, AI guesses the obscured words based on the glyph length and context, and marks each place with the model's own confidence; guessing is not restoration, and failure to guess does not mean that coding is safe. After submission, you can close the webpage and send an email; preview is free, and viewing the full text is $1.99 per time",
+  "at": "2026-12-21"
+ },
+ "main-20261221-indielucas-minimax3": {
+  "descEn": "The independently operated MiniMax H3 browser video studio supports Vincent video, first and last frame image video and Omni-Reference reference material video. You can choose 768P or 2K, 4-15 seconds duration and frame ratio, and can turn on 32 kHz stereo sound; it only does single-segment rendering, and does not include multi-scene timeline editing; verify your email to get 50 points (5 seconds for 768P requires 50 points), subscribe Starting at $15/month or purchase a non-expired points package, points will be refunded if rendering fails",
+  "at": "2026-12-21"
+ },
+ "main-20261221-borrrrring-超慢跑节奏": {
+  "descEn": "0.53MB ultra-jogging metronome, 180 step frequency adjustable, continuous sound when locking the screen, automatic recording and calendar viewing after running, no ads and no registration when offline, the data is only saved locally on the phone",
+  "at": "2026-12-21"
+ },
+ "main-20261221-borrrrring-格星仔舒尔特": {
+  "descEn": "Schulte grid concentration training, timed challenges of various specifications, recording progress curves, no ads and no registration when offline",
+  "at": "2026-12-21"
+ },
+ "main-20261221-borrrrring-温故闪卡": {
+  "descEn": "Recite spaced repetition flashcards, build your own decks to review according to the forgetting curve, offline, no ads, no registration, data is only saved locally on your phone",
+  "at": "2026-12-21"
+ },
+ "main-20261221-yan555999-freeaigenerator-ai": {
+  "descEn": "Free AI picture generator, open the browser to generate pictures online, no need to register or log in, supports Chinese interface and multiple models",
+  "at": "2026-12-21"
+ },
+ "main-20261221-superbigtomato-80-转-60-风道尺寸核对": {
+  "descEn": "When replacing the 80 mm fan with a 60 mm fan, enter the hole distance between the two ends, the center offset and the net height of the chassis, check whether the hole positions can correspond to the four installation directions of the",
+  "at": "2026-12-21"
+ },
+ "main-20261221-acedatacloud-ace-data-cloud-studio": {
+  "descEn": "Use existing product photos to try out menu posters in the browser. After configuring the brand sub-site, customers can bring their own photos to try out and generate pay-as-you-go billing.",
+  "at": "2026-12-21"
  }
 }
