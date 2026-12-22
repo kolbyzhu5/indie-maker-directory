@@ -1,10 +1,37 @@
-# AI 独立制造所 · 全部产品清单（4733）
+# AI 独立制造所 · 全部产品清单（4745）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-22（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3895）
+## 大众产品（3905）
+
+- **[Tappy](https://tappy.terenzzzz.cn/)** — 开发者 Terenzzzz（广州） · 开发工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/tappy.html)
+  跨端输入统计：macOS / Windows 客户端本地计数按键与鼠标，可选同步到云端；Web 仪表盘查看趋势、汇总，并支持按日期与设备筛选
+
+- **[OniScholar](https://onischolar.com/zh/desktop)** — 开发者 OniScholar · AI 工具 / 文档办公 / 效率工具 / 开发工具 / 教育学习 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/onischolar.html)
+  为 AI 智能体打造的文献管理软件，读、写、引、排一处完成；文献库就是一个文件夹，对 Codex、Claude Code 说一句话就能找文献、读全文、整理笔记；Zotero 一键迁移，拖入 PDF 自动识别文献信息，双栏 PDF 重排后中英对照阅读；Word / WPS 直接插入引用，支持 GB/T 7714 等一万多种样式；1000 多套期刊和学位论文模板，覆盖国内 200 多所高校，写完直接排版成 PDF；macOS / Windows 免费下载 - 模板库
+
+- **[LayerApart](https://layerapart.com/)** — 开发者 ikunjun · 教育学习 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/layerapart.html)
+  适合手里只剩一张平面图、需要继续编辑素材的设计师；可通过官网案例查看拆分前后的区别，输出为 SVG，便于继续处理单独元素；成品处理为付费功能，当前界面为英语
+
+- **[Reel Memes](https://reelmemes.app)** — 开发者 ShawnPuth · AI 工具 / 图片工具 / 音视频 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/reel-memes.html)
+  面向 TikTok/Reels/Shorts 创作者的网页端 AI 梗视频生成工具，不用写提示词，上传 1–2 张照片即可生成带声 9:16 热门竖屏 MP4（一次性付费无订阅），另附 5 个免费免登录创作者小工具
+
+- **[PicBrisk](https://picbrisk.com)** — 开发者 Jacky（上海） · AI 工具 / 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/picbrisk.html)
+  浏览器里的免费 AI 图片编辑器，不用登录就能裁剪、标注、模糊和打码并导出；登录后用一句话描述修改，AI 直接改图（去物、换背景、修旧照），新账号送 4 个积分，一次性积分包不过期也不用订阅
+
+- **[开口闯关 - 零基础英语口语练习](https://spinodehong-web.github.io/daily-speaking-showcase/)** — 开发者 洪峰（杭州） · 教育学习 / 生活服务 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/project-2b7f8f.html)
+  给英语零基础和初学者的免费 iPhone 口语练习 App，走进生活实景地图，听英文、开口回答，可跟读并自查发音；720 关全部免费，无广告、无内购，可离线练习
+
+- **[Muse2Video](https://muse2video.ai/)** — 开发者 Jerry Zhang · AI 工具 / 图片工具 / 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/muse2video.html)
+  AI 视频生成网站，在浏览器里运行 Meta 的 Muse Video 2 模型，输入文字、照片、音频或自己的视频片段，一次渲染就能生成 4 到 30 秒、720p 24fps 的多镜头视频，画面、对口型对白、音效和配乐同步生成；支持文生视频、图生视频、改视频、延长视频四种模式，9:16 到 21:9 六种画幅。登录前可免费生成 1 条 5 秒视频
+
+- **[EtSnap](https://etsnap.com/)** — 开发者 Daniel Gross · AI 工具 / 音视频 / 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/etsnap.html)
+  Etsy 卖家浏览器扩展，一键保存原图、完整视频和评论到 Excel，并用 AI 分析评论情感、生成 13 个标签建议和 SEO 评分
+
+- **[BatteryHub](https://bigtiger12688.github.io/BatteryHub/zh/)** — 开发者 BigTiger · 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/batteryhub.html)
+  在 Windows 托盘查看蓝牙和 2.4 GHz 键鼠、耳机、无线麦克风的电量，支持分设备提醒，免费开源
 
 - **[PressPlot](https://tony-sha.github.io/pressplot/)** — 开发者 tony-sha · AI 工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/pressplot.html)
   在浏览器本地粘贴或编辑 CSV，生成 17 类出版级 SVG 图表与 9 套视觉主题，零运行时依赖，MIT 开源，另提供 CLI / MCP / Agent Skill
@@ -305,6 +332,9 @@
 
 - **[像素斑斑 Pixel Banban](https://github.com/yuzhang-zhong/banban-desktop-releases)** — 开发者 Yuzhang · 图片工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-19 · [详情页](https://indiemaker.cn/p/pixel-banban.html)
   Windows 10/11 像素风三花猫桌宠，会沿屏幕底边散步、爬窗口、玩逗猫棒和毛线球，偶尔触发可选分支的小故事，免费下载安装
+
+- **[高性价比关系指南](https://yuzhang-zhong.github.io/HowToGetAlong/)** — 开发者 Yuzhang · 效率工具 / 免费工具 · 已上线 · 收录 2026-12-19 · [详情页](https://indiemaker.cn/p/project-3ca49b.html)
+  吵架停不下来、不好意思拒绝亲戚借钱、被催婚时，输入眼下的处境就能翻到一条有研究出处的沟通做法，每条写明要多难受、花多少时间、证据有多扎实；全书 274 条免费在线检索，也能下载离线版
 
 - **[Nano Banana 3](https://nanobanana-3.me/)** — 开发者 Andy · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-19 · [详情页](https://indiemaker.cn/p/nano-banana-3-c40bb7.html)
   在线 AI 图像生成与照片编辑工具，输入文字描述即可生成图片，也可以上传照片并用文字说明想要的修改，生成前可选画幅比例、输出分辨率和图片数量
@@ -4312,7 +4342,7 @@
   Android 数字人应用，用自己的录音在手机上驱动逼真、流畅的数字人，响应快，老款手机也可运行，录音体验可离线使用，无需 API key
 
 - **[神算阁 / Shen Suan Ge](https://breezesamuel.github.io/ssg-sites/zh/)** — 开发者 breezesamuel · AI 工具 · 已上线 · 收录 2026-09-12 · [详情页](https://indiemaker.cn/p/shen-suan-ge.html)
-  AI 命理网页应用,塔罗/六爻/梅花/四柱/紫微 15+ 占卜方法,中英多语,纯 HTML 免构建开箱即用,支持 USDC 收款
+  AI 命理网页应用，塔罗/六爻/梅花/四柱/紫微 15+ 占卜方法，中英多语，纯 HTML 免构建开箱即用，支持 USDC 收款
 
 - **[UI Design Agent Kit 作品展厅](https://agent.kcos.club/)** — 开发者 muzimu217 · AI 工具 / 效率工具 · 已上线 · 收录 2026-09-12 · [详情页](https://indiemaker.cn/p/ui-design-agent-kit.html)
   AI 设计工作流产出的界面作品展厅，收录 11 个带验收记录的案例，「地铁疾行」3D 跑酷与「积木小工坊」3D 拼搭可以直接上手玩
@@ -11691,7 +11721,13 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（584）
+## 程序员版（586）
+
+- **[kdev](https://github.com/kongxiaoan/kdev)** — 开发者 kongxiaoan · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/kdev.html)
+  让人重新 review 得动 Agent 写的 App 代码，Android、iOS、Flutter、React Native 用同一套架构和类名，用你最熟悉的那套架构就能看懂所有平台；接上 Claude Code、Codex 后先审方案再写代码，一条命令定位一个类在四端的位置；MCP server + 命令行，本地运行无需注册，Apache-2.0 开源（早期预览版）
+
+- **[OpsDock 运维码头](https://github.com/z850672062/opsdock)** — 开发者 z850672062 · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/opsdock.html)
+  开源自托管的运维统一工作台，面向个人与小型团队，把平台入口导航、网络拓扑、17+ 常用小工具、设备命令生成、一键巡检和 AI 助手集中在一个界面；支持 URL/TCP/SSH/SNMP 巡检并导出 HTML/Excel 报告，Docker 一键部署，数据保存在自己的机器，MIT 开源
 
 - **[Termexo](https://github.com/gemron/Termexo)** — 开发者 gemron · AI 工具 / 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-21 · [详情页](https://indiemaker.cn/p/termexo.html)
   开源 AI 编程终端工作台，让 Claude Code 查错、Codex 接手复核。配置邮件提醒和 HTTPS 工作台后，出门也能从手机回到原终端，确认“跨月订单算哪天”这样的业务规则。支持 Windows、macOS 和 Linux

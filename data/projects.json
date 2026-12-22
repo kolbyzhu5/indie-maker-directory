@@ -4,30 +4,267 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-21T16:48:51.977Z",
-  "upstreamHash": "ecdda814587bf43951e4bba6aa798438bf8f35cdb71fbb6f24a4f8fd74be03b6",
+  "generatedAt": "2026-12-22T07:30:35.175Z",
+  "upstreamHash": "de9d2fbdf62b9a5ac51856c1f249b719daa2ad58df5e12eb09a1619f61ce9f40",
   "counts": {
-    "total": 4733,
-    "main": 3895,
-    "programmer": 584,
+    "total": 4745,
+    "main": 3905,
+    "programmer": 586,
     "game": 254,
     "custom": 209
   },
   "categoryCounts": {
-    "AI 工具": 1669,
-    "浏览器扩展": 634,
-    "免费工具": 1345,
-    "音视频": 873,
-    "文档办公": 529,
-    "开发工具": 981,
-    "教育学习": 266,
-    "生活服务": 167,
+    "开发工具": 986,
+    "AI 工具": 1676,
+    "文档办公": 532,
+    "效率工具": 666,
+    "教育学习": 269,
+    "图片工具": 913,
+    "音视频": 876,
+    "免费工具": 1353,
+    "浏览器扩展": 637,
+    "生活服务": 168,
     "游戏娱乐": 278,
-    "效率工具": 663,
-    "图片工具": 910,
     "社交社区": 163
   },
   "projects": [
+    {
+      "id": "main-20261222-terenzzzz-tappy",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "Terenzzzz",
+      "city": "广州",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/terenzzzz"
+        },
+        {
+          "label": "网站",
+          "url": "https://www.terenzzzz.cn/"
+        }
+      ],
+      "name": "Tappy",
+      "url": "https://tappy.terenzzzz.cn/",
+      "status": "online",
+      "description": "跨端输入统计：macOS / Windows 客户端本地计数按键与鼠标，可选同步到云端；Web 仪表盘查看趋势、汇总，并支持按日期与设备筛选",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/terenzzzz/Tappy"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-onischolar-onischolar",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "OniScholar",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/onischolar"
+        }
+      ],
+      "name": "OniScholar",
+      "url": "https://onischolar.com/zh/desktop",
+      "status": "online",
+      "description": "为 AI 智能体打造的文献管理软件，读、写、引、排一处完成；文献库就是一个文件夹，对 Codex、Claude Code 说一句话就能找文献、读全文、整理笔记；Zotero 一键迁移，拖入 PDF 自动识别文献信息，双栏 PDF 重排后中英对照阅读；Word / WPS 直接插入引用，支持 GB/T 7714 等一万多种样式；1000 多套期刊和学位论文模板，覆盖国内 200 多所高校，写完直接排版成 PDF；macOS / Windows 免费下载 - [模板库](https://github.com/onischolar/templates)",
+      "extraLinks": [
+        {
+          "label": "模板库",
+          "url": "https://github.com/onischolar/templates"
+        },
+        {
+          "label": "智能体 Skill",
+          "url": "https://github.com/onischolar/skills"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "效率工具",
+        "开发工具",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-ikunjun-layerapart",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "ikunjun",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ikunjun"
+        }
+      ],
+      "name": "LayerApart",
+      "url": "https://layerapart.com/",
+      "status": "online",
+      "description": "适合手里只剩一张平面图、需要继续编辑素材的设计师；可通过官网案例查看拆分前后的区别，输出为 SVG，便于继续处理单独元素；成品处理为付费功能，当前界面为英语",
+      "extraLinks": [],
+      "categories": [
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-shawnputh-reel-memes",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "ShawnPuth",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ShawnPuth"
+        }
+      ],
+      "name": "Reel Memes",
+      "url": "https://reelmemes.app",
+      "status": "online",
+      "description": "面向 TikTok/Reels/Shorts 创作者的网页端 AI 梗视频生成工具，不用写提示词，上传 1–2 张照片即可生成带声 9:16 热门竖屏 MP4（一次性付费无订阅），另附 5 个免费免登录创作者小工具",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-wujieli0207-picbrisk",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "Jacky",
+      "city": "上海",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wujieli0207"
+        }
+      ],
+      "name": "PicBrisk",
+      "url": "https://picbrisk.com",
+      "status": "online",
+      "description": "浏览器里的免费 AI 图片编辑器，不用登录就能裁剪、标注、模糊和打码并导出；登录后用一句话描述修改，AI 直接改图（去物、换背景、修旧照），新账号送 4 个积分，一次性积分包不过期也不用订阅",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-spinodehong-web-开口闯关-零基础英语口语练习",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "洪峰",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/spinodehong-web"
+        }
+      ],
+      "name": "开口闯关 - 零基础英语口语练习",
+      "url": "https://spinodehong-web.github.io/daily-speaking-showcase/",
+      "status": "online",
+      "description": "给英语零基础和初学者的免费 iPhone 口语练习 App，走进生活实景地图，听英文、开口回答，可跟读并自查发音；720 关全部免费，无广告、无内购，可离线练习",
+      "extraLinks": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/cn/app/id6831185032"
+        }
+      ],
+      "categories": [
+        "教育学习",
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-jerry-zhang-muse2video",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "Jerry Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "Muse2Video",
+      "url": "https://muse2video.ai/",
+      "status": "online",
+      "description": "AI 视频生成网站，在浏览器里运行 Meta 的 Muse Video 2 模型，输入文字、照片、音频或自己的视频片段，一次渲染就能生成 4 到 30 秒、720p 24fps 的多镜头视频，画面、对口型对白、音效和配乐同步生成；支持文生视频、图生视频、改视频、延长视频四种模式，9:16 到 21:9 六种画幅。登录前可免费生成 1 条 5 秒视频",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-daniel-gross-etsnap",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "Daniel Gross",
+      "city": "",
+      "makerLinks": [],
+      "name": "EtSnap",
+      "url": "https://etsnap.com/",
+      "status": "online",
+      "description": "Etsy 卖家浏览器扩展，一键保存原图、完整视频和评论到 Excel，并用 AI 分析评论情感、生成 13 个标签建议和 SEO 评分",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "文档办公",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261222-bigtiger12688-batteryhub",
+      "edition": "main",
+      "addedAt": "2026-12-22",
+      "maker": "BigTiger",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/BigTiger12688"
+        }
+      ],
+      "name": "BatteryHub",
+      "url": "https://bigtiger12688.github.io/BatteryHub/zh/",
+      "status": "online",
+      "description": "在 Windows 托盘查看蓝牙和 2.4 GHz 键鼠、耳机、无线麦克风的电量，支持分设备提醒，免费开源",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/BigTiger12688/BatteryHub"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261222-tony-sha-pressplot",
       "edition": "main",
@@ -271,6 +508,60 @@
       "categories": [
         "生活服务",
         "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261222-kongxiaoan-kdev",
+      "edition": "programmer",
+      "addedAt": "2026-12-22",
+      "maker": "kongxiaoan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kongxiaoan"
+        }
+      ],
+      "name": "kdev",
+      "url": "https://github.com/kongxiaoan/kdev",
+      "status": "online",
+      "description": "让人重新 review 得动 Agent 写的 App 代码，Android、iOS、Flutter、React Native 用同一套架构和类名，用你最熟悉的那套架构就能看懂所有平台；接上 Claude Code、Codex 后先审方案再写代码，一条命令定位一个类在四端的位置；MCP server + 命令行，本地运行无需注册，Apache-2.0 开源（早期预览版）",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://kongxiaoan.github.io/kdev/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261222-z850672062-opsdock-运维码头",
+      "edition": "programmer",
+      "addedAt": "2026-12-22",
+      "maker": "z850672062",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/z850672062"
+        }
+      ],
+      "name": "OpsDock 运维码头",
+      "url": "https://github.com/z850672062/opsdock",
+      "status": "online",
+      "description": "开源自托管的运维统一工作台，面向个人与小型团队，把平台入口导航、网络拓扑、17+ 常用小工具、设备命令生成、一键巡检和 AI 助手集中在一个界面；支持 URL/TCP/SSH/SNMP 巡检并导出 HTML/Excel 报告，Docker 一键部署，数据保存在自己的机器，MIT 开源",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -3152,6 +3443,34 @@
       "categories": [
         "图片工具",
         "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261219-yuzhang-zhong-高性价比关系指南",
+      "edition": "main",
+      "addedAt": "2026-12-19",
+      "maker": "Yuzhang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/yuzhang-zhong"
+        }
+      ],
+      "name": "高性价比关系指南",
+      "url": "https://yuzhang-zhong.github.io/HowToGetAlong/",
+      "status": "online",
+      "description": "吵架停不下来、不好意思拒绝亲戚借钱、被催婚时，输入眼下的处境就能翻到一条有研究出处的沟通做法，每条写明要多难受、花多少时间、证据有多扎实；全书 274 条免费在线检索，也能下载离线版",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/yuzhang-zhong/HowToGetAlong"
+        }
+      ],
+      "categories": [
+        "效率工具",
         "免费工具"
       ],
       "source": "upstream"
@@ -44067,7 +44386,7 @@
       "name": "神算阁 / Shen Suan Ge",
       "url": "https://breezesamuel.github.io/ssg-sites/zh/",
       "status": "online",
-      "description": "AI 命理网页应用,塔罗/六爻/梅花/四柱/紫微 15+ 占卜方法,中英多语,纯 HTML 免构建开箱即用,支持 USDC 收款",
+      "description": "AI 命理网页应用，塔罗/六爻/梅花/四柱/紫微 15+ 占卜方法，中英多语，纯 HTML 免构建开箱即用，支持 USDC 收款",
       "extraLinks": [
         {
           "label": "更多介绍",
