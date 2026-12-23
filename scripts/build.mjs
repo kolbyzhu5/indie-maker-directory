@@ -108,81 +108,10 @@ const UMAMI_SCRIPT = `<script>
 // 设计：静态 HTML 一律用中文（利于 SEO 抓取与无 JS 场景），JS 就绪后按 locale 替换为英文。
 // 海外默认英文：未手动选择过时用 IP 检测修正（country.is，CN→中文、其他→英文）。
 // 标记：data-i18n="key"｜data-i18n="key" data-i18n-arg="a|b"（多参）｜data-i18n-cat="中文分类名"。
-const INNER_I18N_SCRIPT = `<script type="module">
-  import { t, setLocale, getCurrentLocale, getSavedLocale, browserLocale, detectLocaleByIP, categoryName } from "/i18n.js";
-  const saved = getSavedLocale();
-  // 404 兜底页由 EdgeOne / GitHub Pages 全站共用一份，不能靠 localStorage 或 IP 猜语言。
-  // 英文路径下按请求路径强制英文，兼容境外镜像的项目子路径 /indie-maker-directory/en/...。
-  const en404 = /(?:^|\\/)en(?:\\/|$)/.test(location.pathname) && !!document.querySelector(".nf-hero");
-  setLocale(en404 ? "en" : (saved || browserLocale()));
-  // 页面级英文跳转：body[data-en-redirect="/en/..."] 存在且当前为英文时整页跳转
-  //（目前仅 about 页使用 → /en/about.html；英文版是英文原创内容，比 JS 逐段替换更完整）
-  const enRedirect = document.body ? document.body.dataset.enRedirect : null;
-  const redirectEnglish = () => {
-    if (getCurrentLocale() !== "en") return;
-    const altEn = document.querySelector('link[rel="alternate"][hreflang="en"]');
-    if (altEn) {
-      const target = new URL(altEn.getAttribute("href"), location.href);
-      // 英文页自身的 hreflang="en" 是自引用，必须排除，否则会无限重载。
-      if (target.pathname !== location.pathname) { location.replace(target.pathname + target.search + location.hash); return; }
-    }
-    if (enRedirect) location.replace(enRedirect);
-  };
-  redirectEnglish();
-  // 手动点语言胶囊 = 明确选择，写进 localStorage，压过下一页的自动英文跳转，
-  // 否则「英文页 → 点中文 → 中文页又自动弹回英文」会来回打转。
-  // 脚本在 <head> 里执行，body 还没解析，必须用 document 上的事件委托。
-  document.addEventListener("click", (ev) => {
-    const a = ev.target.closest?.("a.detail-lang");
-    if (!a) return;
-    try { localStorage.setItem("imd.locale", a.getAttribute("hreflang") === "zh-CN" ? "zh" : "en"); } catch {}
-  });
-  const applyInnerI18n = () => {
-    const zh = getCurrentLocale() === "zh";
-    document.documentElement.lang = zh ? "zh-CN" : "en";
-    if (zh) return;
-    const EN_HREFS = { "/c/": "/en/c/", "/best/": "/en/best/", "/topic/pdf.html": "/en/topic/pdf.html", "/weekly.html": "/en/weekly.html", "/submit.html": "/submit.html?lang=en" };
-    document.querySelectorAll(".site-header a[href]").forEach((a) => {
-      const u = a.getAttribute("href").split("?")[0];
-      if (EN_HREFS[u]) a.setAttribute("href", EN_HREFS[u]);
-    });
-    // 英文路径的 404：同一份 HTML 也要给出英文元信息、英文语言胶囊和英文站内入口，
-    // 否则 /en/p/no-such.html 会落到「页面走丢了」中文页（QA BUG-005）。
-    if (en404) {
-      document.title = "Page not found | Indie Maker";
-      document.querySelector('meta[name="description"]')?.setAttribute("content", "This URL doesn't exist — the product may have been removed. Here are a few ways to keep browsing.");
-      document.querySelector('meta[property="og:title"]')?.setAttribute("content", "Page not found");
-      document.querySelector('meta[property="og:locale"]')?.setAttribute("content", "en_US");
-      const pill = document.querySelector("a.detail-lang");
-      if (pill) { pill.setAttribute("href", "/?lang=zh"); pill.setAttribute("hreflang", "zh-CN"); pill.setAttribute("lang", "zh-CN"); pill.textContent = "中文"; }
-      const enLink = (href) => {
-        if (href.startsWith("/en/") || href.startsWith("/github/") || href.startsWith("/api/")) return href;
-        if (href === "/" || href.startsWith("/#")) return "/en/";
-        if (href.startsWith("/c/") || href.startsWith("/p/") || href.startsWith("/topic/") || href.startsWith("/best/")) return "/en" + href;
-        if (/^\\/best-[a-z0-9-]+\\.html/.test(href)) return "/en" + href;
-        if (["/weekly.html", "/local-first.html", "/indie-report.html", "/about.html"].includes(href)) return "/en" + href;
-        if (href === "/submit.html") return "/submit.html?lang=en";
-        return href;
-      };
-      document.querySelectorAll('a[href^="/"]').forEach((a) => a.setAttribute("href", enLink(a.getAttribute("href"))));
-    }
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      const argAttr = el.getAttribute("data-i18n-arg");
-      const val = argAttr ? t(key, ...argAttr.split("|")) : t(key);
-      if (val !== undefined && val !== null && val !== key) el.textContent = val;
-    });
-    document.querySelectorAll("[data-i18n-cat]").forEach((el) => {
-      el.textContent = categoryName(el.getAttribute("data-i18n-cat"));
-    });
-  };
-  applyInnerI18n();
-  if (!saved && !en404) {
-    detectLocaleByIP().then((loc) => {
-      if (loc && loc !== getCurrentLocale()) { setLocale(loc); applyInnerI18n(); redirectEnglish(); }
-    }).catch(() => {});
-  }
-</script>`;
+// i18n 运行时已外抽到 /inner-i18n.js（2026-12-23 部署包瘦身）。
+// 原先这段约 4.8KB 的脚本内联进 8900+ 个中英文详情页，重复占用 ~21 MiB 部署包体积；
+// 改为外链后浏览器只下载一次并长期缓存，页面功能完全等价（type=module 均为 defer 语义）。
+const INNER_I18N_SCRIPT = `<script type="module" src="/inner-i18n.js"></script>`;
 
 // 分类英文 slug 映射（分类页 URL：/c/{slug}.html）
 // 详情页/卡片「作品版面」徽章 → i18n key（英文界面下翻译）
@@ -3482,7 +3411,7 @@ ${sections}
     // 运行时静态资源（页面直接引用的 JS/CSS/图标，必须与根目录保持一致）
     // mps-beian.png = 公安备案官方徽标，全站页脚都引用，漏同步会让每个页脚都掉图
     // submit.* 是自助收录页的运行时资源，漏同步会让 dist/（真实部署源）里的表单掉样式且不发请求
-    for (const asset of ["app.js", "i18n.js", "semantic-search.js", "task-search.js", "intent.js", "discover-ui.js", "submit.js", "submit-fields.js", "styles.css", "discover.css", "submit.css", "favicon.svg", "mps-beian.png"]) {
+    for (const asset of ["app.js", "i18n.js", "inner-i18n.js", "semantic-search.js", "task-search.js", "intent.js", "discover-ui.js", "submit.js", "submit-fields.js", "styles.css", "discover.css", "submit.css", "favicon.svg", "mps-beian.png"]) {
       await copyFile(path.join(ROOT, asset), path.join(dist, asset));
     }
     // submit.html 是手写静态页（不在 targets 里），必须显式同步，否则线上 /submit.html 404

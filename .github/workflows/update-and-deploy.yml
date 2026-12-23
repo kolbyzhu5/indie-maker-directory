@@ -341,6 +341,8 @@ jobs:
           node -e 'const p=require("./package.json");require("fs").writeFileSync(process.argv[1],JSON.stringify({name:p.name,version:p.version,private:true,type:p.type},null,2))' "$EDGE_PACKAGE/package.json"
           test -f "$EDGE_PACKAGE/edge-functions/api/task-search.js"
           test -f "$EDGE_PACKAGE/task-search.js"
+          # 8900+ 详情页共用的 i18n 运行时，缺失会让全站中英文切换静默失效
+          test -f "$EDGE_PACKAGE/inner-i18n.js"
           # 封面同域交付，避免第三方 CDN 403；平台包仍只带精简 package.json。
           # 340 MiB 是【临时诊断值】，不是平台声明的单次限制。
           # 2026-12-16：包体到 302 MiB 撞 300 阈值 → 上调 320；
@@ -357,20 +359,34 @@ jobs:
           fi
           # 失败归因：日志先脱敏再落盘/输出（仓库 public，不能把 eo_token 写进任何产物）。
           # 取 PIPESTATUS[0] 而非管道整体退出码，避免 tee/sed 掩盖 CLI 的真实状态。
+          # 2026-12-23 实测：DescribePagesProjects 返回 `API request failed (522)`，
+          # CLI 把它笼统报成 "Deployment failed"，偶尔又报 "Invalid EDGEONE_PAGES_API_TOKEN"。
+          # 这属于境外 runner ↔ EdgeOne API 网关的抖动，重试即可恢复（此前一直被误判为体积/token 故障）。
           DEPLOY_LOG="$(mktemp "$RUNNER_TEMP/edgeone-deploy.XXXXXX.log")"
-          set +e
-          edgeone makers deploy "$EDGE_PACKAGE" -n indie-maker-directory --json 2>&1 \
-            | sed -E 's/eo_token=[A-Za-z0-9._-]+/eo_token=***REDACTED***/g; s/[a-z0-9-]+\.edgeone\.(cool|app)/***REDACTED***.edgeone.\1/g' \
-            | tee "$DEPLOY_LOG"
-          RC=${PIPESTATUS[0]}
-          set -e
+          RC=1
+          for attempt in 1 2 3; do
+            set +e
+            edgeone makers deploy "$EDGE_PACKAGE" -n indie-maker-directory --json 2>&1 \
+              | sed -E 's/eo_token=[A-Za-z0-9._-]+/eo_token=***REDACTED***/g; s/[a-z0-9-]+\.edgeone\.(cool|app)/***REDACTED***.edgeone.\1/g' \
+              | tee "$DEPLOY_LOG"
+            RC=${PIPESTATUS[0]}
+            set -e
+            [ "$RC" -eq 0 ] && break
+            if [ "$attempt" -lt 3 ] && grep -qiE "API request failed \((522|524|502|503|504)\)|ETIMEDOUT|ECONNRESET|timeout" "$DEPLOY_LOG"; then
+              echo "::warning::[NETWORK] EdgeOne API 网关抖动（第 $attempt 次），15 秒后重试"
+              sleep 15
+              continue
+            fi
+            break
+          done
           if [ "$RC" -ne 0 ]; then
-            if grep -q "Invalid EDGEONE_PAGES_API_TOKEN" "$DEPLOY_LOG"; then
+            # 归因顺序：网络/网关抖动优先于笼统的 "Deployment failed"，否则又被掩盖。
+            if grep -qiE "API request failed \((522|524|502|503|504)\)|ETIMEDOUT|ECONNRESET|timeout" "$DEPLOY_LOG"; then
+              echo "::error::[NETWORK] EdgeOne API 网关超时/拒绝（已重试），境外 runner 链路问题，与包体积/token 无关；下一轮 cron 自动补发"
+            elif grep -q "Invalid EDGEONE_PAGES_API_TOKEN" "$DEPLOY_LOG"; then
               echo "::error::[AUTH] EdgeOne API Token 无效/已过期：重新生成 EDGEONE_PAGES_API_TOKEN secret（与包体积无关）"
             elif grep -qiE "Deployment failed|Request parameters|CreatePagesDeployment" "$DEPLOY_LOG"; then
               echo "::error::[PLATFORM] EdgeOne 平台侧部署失败，详见上方日志；常见原因：套餐额度耗尽 / 包体超限 / edge-functions 构建失败"
-            elif grep -qiE "ETIMEDOUT|ECONNRESET|timeout|522|network" "$DEPLOY_LOG"; then
-              echo "::error::[NETWORK] 部署链路超时或被网关拒绝，详见上方日志"
             else
               echo "::error::[CLI] edgeone CLI 退出码 $RC，详见上方日志"
             fi
