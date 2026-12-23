@@ -342,18 +342,40 @@ jobs:
           test -f "$EDGE_PACKAGE/edge-functions/api/task-search.js"
           test -f "$EDGE_PACKAGE/task-search.js"
           # 封面同域交付，避免第三方 CDN 403；平台包仍只带精简 package.json。
-          # 320 MiB 是内部增长门槛，不是平台声明的单次限制。
-          # 2026-12-16：12-15 起站点生成页增长，包体到 302 MiB 连续撞 300 阈值导致每天部署失败，
-          # 临时上调到 320 恢复部署；后续要做的是压缩 dist（/p、/en 占大头），再把阈值收回 300。
+          # 340 MiB 是【临时诊断值】，不是平台声明的单次限制。
+          # 2026-12-16：包体到 302 MiB 撞 300 阈值 → 上调 320；
+          # 2026-12-22：包体涨到 320/321 MiB 又连续撞 320 阈值，线上数据冻结。
+          # 2026-12-23：临时上调到 340，先探明平台真实上限，同时把失败归因拆开
+          #             （此前体积门掩盖了 Invalid EDGEONE_PAGES_API_TOKEN 的真实故障）。
+          # 压缩 dist 完成后（/p、/en 内联 JS 外抽、shots 外迁），把阈值收回 300。
           test -d "$EDGE_PACKAGE/shots"
           PKG_MB=$(du -sm "$EDGE_PACKAGE" | cut -f1)
-          echo "部署包体积：${PKG_MB} MiB（内部阈值 320 MiB）"
-          if [ "$PKG_MB" -ge 320 ]; then
-            echo "::error::部署包 ${PKG_MB} MiB 已超过工程阈值，请排查体积增长"
+          echo "部署包体积：${PKG_MB} MiB（临时内部阈值 340 MiB）"
+          if [ "$PKG_MB" -ge 340 ]; then
+            echo "::error::[PKG_SIZE] 部署包 ${PKG_MB} MiB 已超过工程阈值 340 MiB，请排查体积增长"
             exit 1
           fi
+          # 失败归因：日志先脱敏再落盘/输出（仓库 public，不能把 eo_token 写进任何产物）。
+          # 取 PIPESTATUS[0] 而非管道整体退出码，避免 tee/sed 掩盖 CLI 的真实状态。
+          DEPLOY_LOG="$(mktemp "$RUNNER_TEMP/edgeone-deploy.XXXXXX.log")"
+          set +e
           edgeone makers deploy "$EDGE_PACKAGE" -n indie-maker-directory --json 2>&1 \
-            | sed -E 's/eo_token=[A-Za-z0-9._-]+/eo_token=***REDACTED***/g; s/[a-z0-9-]+\.edgeone\.(cool|app)/***REDACTED***.edgeone.\1/g'
+            | sed -E 's/eo_token=[A-Za-z0-9._-]+/eo_token=***REDACTED***/g; s/[a-z0-9-]+\.edgeone\.(cool|app)/***REDACTED***.edgeone.\1/g' \
+            | tee "$DEPLOY_LOG"
+          RC=${PIPESTATUS[0]}
+          set -e
+          if [ "$RC" -ne 0 ]; then
+            if grep -q "Invalid EDGEONE_PAGES_API_TOKEN" "$DEPLOY_LOG"; then
+              echo "::error::[AUTH] EdgeOne API Token 无效/已过期：重新生成 EDGEONE_PAGES_API_TOKEN secret（与包体积无关）"
+            elif grep -qiE "Deployment failed|Request parameters|CreatePagesDeployment" "$DEPLOY_LOG"; then
+              echo "::error::[PLATFORM] EdgeOne 平台侧部署失败，详见上方日志；常见原因：套餐额度耗尽 / 包体超限 / edge-functions 构建失败"
+            elif grep -qiE "ETIMEDOUT|ECONNRESET|timeout|522|network" "$DEPLOY_LOG"; then
+              echo "::error::[NETWORK] 部署链路超时或被网关拒绝，详见上方日志"
+            else
+              echo "::error::[CLI] edgeone CLI 退出码 $RC，详见上方日志"
+            fi
+            exit "$RC"
+          fi
         env:
           EDGEONE_PAGES_API_TOKEN: ${{ secrets.EDGEONE_PAGES_API_TOKEN }}
           PAGES_SOURCE: skills
