@@ -344,18 +344,28 @@ jobs:
           # 8900+ 详情页共用的 i18n 运行时，缺失会让全站中英文切换静默失效
           test -f "$EDGE_PACKAGE/inner-i18n.js"
           # 封面同域交付，避免第三方 CDN 403；平台包仍只带精简 package.json。
-          # 320 MiB 是内部增长门槛，不是平台声明的单次限制。
+          # 340 MiB 是内部增长门槛（缓冲值），不是平台声明的单次限制。
           # 2026-12-16：包体到 302 MiB 撞 300 阈值 → 上调 320。
           # 2026-12-22：包体涨到 320/321 MiB 又连续撞 320 阈值，线上数据冻结。
           # 2026-12-23：把 4.8KB 的内页 i18n 运行时外抽到共享 /inner-i18n.js，
-          #             包体从 320 MiB 降到 296 MiB（-24 MiB），当前余量 24 MiB（约 8 天增长）。
-          # 要进一步降到 250 MiB 以下，只能外迁 /shots（58 MiB，3052 张封面）——
-          # 但会重新引入跨域/防盗链风险（曾踩过第三方 CDN 403），需单独评估后再动。
+          #             包体从 320 MiB 降到 296 MiB（-24 MiB）；加上 PH 专区后实测 300 MiB。
+          # 2026-12-23 决策：暂不外迁 /shots，阈值上调到 340 争取缓冲 + 加体积增长告警，
+          #             靠下方 warning 与 Step Summary 盯趋势，接近上限再评估外迁。
+          # 要降到 250 MiB 以下只能外迁 /shots（58 MiB，3052 张封面），会重新引入
+          # 跨域/防盗链风险（曾踩过第三方 CDN 403），需单独评估后再动。
           test -d "$EDGE_PACKAGE/shots"
           PKG_MB=$(du -sm "$EDGE_PACKAGE" | cut -f1)
-          echo "部署包体积：${PKG_MB} MiB（内部阈值 320 MiB）"
-          if [ "$PKG_MB" -ge 320 ]; then
-            echo "::error::[PKG_SIZE] 部署包 ${PKG_MB} MiB 已超过工程阈值 320 MiB，请压缩 dist（优先看 /p、/en、/shots）"
+          PKG_LIMIT=340
+          PKG_HEADROOM=$((PKG_LIMIT - PKG_MB))
+          echo "部署包体积：${PKG_MB} MiB（内部阈值 ${PKG_LIMIT} MiB，余量 ${PKG_HEADROOM} MiB）"
+          echo "### 部署包体积" >> "$GITHUB_STEP_SUMMARY"
+          echo "${PKG_MB} MiB / ${PKG_LIMIT} MiB，余量 ${PKG_HEADROOM} MiB" >> "$GITHUB_STEP_SUMMARY"
+          # 按 2026-12-16→12-22 实测约 3 MiB/天估算撞线天数，提前约一周预警。
+          if [ "$PKG_MB" -ge 325 ]; then
+            echo "::warning::[PKG_SIZE] 部署包 ${PKG_MB} MiB，余量仅 ${PKG_HEADROOM} MiB，按约 3 MiB/天约 $((PKG_HEADROOM / 3)) 天后撞线；请评估外迁 /shots 或继续压缩 /p、/en"
+          fi
+          if [ "$PKG_MB" -ge "$PKG_LIMIT" ]; then
+            echo "::error::[PKG_SIZE] 部署包 ${PKG_MB} MiB 已超过工程阈值 ${PKG_LIMIT} MiB，请压缩 dist（优先看 /p、/en、/shots）"
             exit 1
           fi
           # 失败归因：日志先脱敏再落盘/输出（仓库 public，不能把 eo_token 写进任何产物）。
