@@ -4,30 +4,72 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-23T03:46:57.970Z",
-  "upstreamHash": "38564b54fbf643ba2159e12c485889a6b4949e543e6f957f6604fa92fa3e1632",
+  "generatedAt": "2026-12-23T07:12:21.365Z",
+  "upstreamHash": "eab0fedc9f45c8d93f3c36450ad14dea1d6e8ac20e1a9b38fb6e8f145c5d4e3c",
   "counts": {
-    "total": 4772,
-    "main": 3928,
-    "programmer": 588,
-    "game": 256,
-    "custom": 209
+    "total": 4790,
+    "main": 3944,
+    "programmer": 589,
+    "game": 257,
+    "custom": 222
   },
   "categoryCounts": {
-    "图片工具": 915,
-    "文档办公": 537,
-    "浏览器扩展": 644,
-    "免费工具": 1373,
-    "开发工具": 995,
-    "AI 工具": 1688,
-    "生活服务": 171,
-    "游戏娱乐": 280,
-    "音视频": 879,
-    "效率工具": 668,
-    "教育学习": 271,
-    "社交社区": 165
+    "AI 工具": 1695,
+    "免费工具": 1379,
+    "图片工具": 918,
+    "音视频": 887,
+    "文档办公": 538,
+    "浏览器扩展": 645,
+    "开发工具": 997,
+    "生活服务": 173,
+    "游戏娱乐": 282,
+    "效率工具": 674,
+    "社交社区": 166,
+    "教育学习": 271
   },
   "projects": [
+    {
+      "id": "main-20261223-kevindeng1989-一卖-erp-onesell-erp",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "一卖 ERP 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kevindeng1989"
+        }
+      ],
+      "name": "一卖 ERP（OneSell ERP）",
+      "url": "https://onesellerp.com/?utm_source=chinese-independent-developer&utm_medium=directory&utm_campaign=tk-multishop-1223",
+      "status": "online",
+      "description": "东南亚 TikTok Shop 卖家用一个后台管多家店，绑店免费且数量不限，手动上架、处理订单、管库存和打单发货也免费，可选 AI 另计",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-andy-wang-muse-video-2",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Andy Wang",
+      "city": "",
+      "makerLinks": [],
+      "name": "Muse Video 2",
+      "url": "https://musevideo-2.net/",
+      "status": "online",
+      "description": "支持从文本描述或图片生成 4–30 秒带对话、音效与镜头控制的 AI 短视频工具",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261223-bujidaoa-纸上鸭-paperduck",
       "edition": "main",
@@ -148,6 +190,32 @@
       "source": "upstream"
     },
     {
+      "id": "main-20261223-feivora-旅行地球",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Feivora",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/feivora"
+        }
+      ],
+      "name": "旅行地球",
+      "url": "https://esim.feivora.com/globe/?ref=1c7-indie",
+      "status": "online",
+      "description": "3D 旅行足迹地球（网页），选旅行照片、登机牌截图，或打一行行程，去过的城市就亮起来，可导出竖版视频；免费、无需注册，照片和票不上传，开发有 AI 协助",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "开发工具",
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20261223-yiw58-ai987-数独拍照解题器",
       "edition": "main",
       "addedAt": "2026-12-23",
@@ -219,6 +287,29 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261223-yuzhang-zhong-每日-ai-安全教练",
+      "edition": "programmer",
+      "addedAt": "2026-12-23",
+      "maker": "yuzhang-zhong",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yuzhang-zhong"
+        }
+      ],
+      "name": "每日 AI 安全教练",
+      "url": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
+      "status": "online",
+      "description": "装进个人 Agent 的 Skill，每天提一件几分钟能做完的安全小事，比如先给主邮箱开两步验证、把银行真正的客服电话存进通讯录、写一封藏着指令的邮件试试 Agent 会不会上当；一共 100 条，记得你做到哪一条，开源 MIT",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261223-junjunup-claude-限额体检",
       "edition": "programmer",
       "addedAt": "2026-12-23",
@@ -272,6 +363,31 @@
       "source": "upstream"
     },
     {
+      "id": "game-20261223-gpt63games-gpt-6-3-游戏合集",
+      "edition": "game",
+      "addedAt": "2026-12-23",
+      "maker": "gpt63games",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gpt63games"
+        }
+      ],
+      "name": "GPT-6.3 游戏合集",
+      "url": "https://gpt63games.pages.dev/",
+      "status": "online",
+      "description": "83 款 AI 浏览器游戏精选，全部站内直接玩、免费无需注册，手机电脑都能打开",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "game-20261223-feivora-刚落地",
       "edition": "game",
       "addedAt": "2026-12-23",
@@ -296,6 +412,237 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261223-209",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Arvin Zhong",
+      "city": "",
+      "makerLinks": [],
+      "name": "Random Song Generator",
+      "url": "https://randomsonggenerator.app/",
+      "status": "online",
+      "description": "A free, non-AI music discovery tool: get a real random song by genre, decade, or listening market, preview it for 30 seconds, open it on Spotify or YouTube. No",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-210",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "hui",
+      "city": "",
+      "makerLinks": [],
+      "name": "Transcrever Vídeo",
+      "url": "https://transcrevervideo.app/",
+      "status": "online",
+      "description": "Transcribe Portuguese speech and edit subtitles.",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-211",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "hui",
+      "city": "",
+      "makerLinks": [],
+      "name": "Low Quality Video Maker",
+      "url": "https://lowqualityvideomaker.com/",
+      "status": "online",
+      "description": "Make videos look like 144p, old YouTube, VHS, or CCTV.",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-212",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "SceneWipe",
+      "city": "",
+      "makerLinks": [],
+      "name": "SceneWipe",
+      "url": "https://scenewipe.com/zh",
+      "status": "online",
+      "description": "浏览器里的 AI 视频去物体与去字幕工具:上传自有短片(读取前 5–8 秒),点选、画笔或文字描述即可清掉路人、器材或硬字幕并导出 MP4,网站示例和教程可免费查看。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-213",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "hui",
+      "city": "",
+      "makerLinks": [],
+      "name": "Finding Sound – Find Song from Video",
+      "url": "https://findsongfromvideo.org/",
+      "status": "online",
+      "description": "Find a song from a short clip of a video.",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-214",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "YURIKA, K.K.",
+      "city": "",
+      "makerLinks": [],
+      "name": "Simple Memo - for Obsidian",
+      "url": "https://simplememofast.com/zh/obsidian/",
+      "status": "online",
+      "description": "iPhone 速记工具:说一句或打一行字,就能追加到 Obsidian 当天的每日笔记,不用装插件;笔记库在 iCloud Drive 或本机时,也不用先打开 Obsidian。下载免费,保存需订阅高级版。中国大陆区暂未上架",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-215",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "hilom",
+      "city": "",
+      "makerLinks": [],
+      "name": "SpeedX",
+      "url": "https://www.speedx.link/",
+      "status": "online",
+      "description": "帮助海外华人和留学生快速稳定地访问国内视频、音乐、社交、购物与游戏平台。1000+全球节点智能加速,支持 Windows、macOS、Android、iOS 客户端。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-216",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "James",
+      "city": "",
+      "makerLinks": [],
+      "name": "AirportGlance",
+      "url": "https://airportglance.com/",
+      "status": "online",
+      "description": "去纽约拉瓜迪亚机场接人前,按到达航班查看预计落地时间和延误情况,结合接机指南安排出发。",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-217",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "James",
+      "city": "",
+      "makerLinks": [],
+      "name": "Third Option Theory",
+      "url": "https://thirdoptiontheory.net/",
+      "status": "online",
+      "description": "想弄懂英文梗图里突然冒出的第三个选项?按角色翻看例子,再用生成器做一张自己的三选项梗图。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-218",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Rendastic",
+      "city": "",
+      "makerLinks": [],
+      "name": "Rendastic",
+      "url": "https://rendastic.com/",
+      "status": "online",
+      "description": "想在几分钟内做出一条短视频或改好一张图,但不会剪辑也不会用设计软件。Rendastic 让你在浏览器里输入一句话或上传一张照片,直接生成视频或图片。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-219",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "墨轨小铺",
+      "city": "",
+      "makerLinks": [],
+      "name": "一表出图 SheetPoster",
+      "url": "https://sheetposter-inkorbit.deed.page/",
+      "status": "online",
+      "description": "给小店做商品海报,选照片、填品名和价格,即可免费下载无水印 PNG。照片留在本机,另有 9.90 元买断的表格批量版。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-220",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Maksym Sultanov",
+      "city": "",
+      "makerLinks": [],
+      "name": "OLENRI",
+      "url": "https://olenri.com/zh/",
+      "status": "online",
+      "description": "OLENRI 帮你理清思路、做出决定:用语音或文字说说你的处境,比较不同选择,找出一个具体可行的下一步。支持简体中文,适用于 iOS 和 Android,基础功能免费。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261223-221",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "OffMedian 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "OffMedian",
+      "url": "https://offmedian.com/zh",
+      "status": "online",
+      "description": "用创作者平时的浏览量中位数作参照,找出在 X 上表现突出的帖子,追踪中英文话题并设置提醒。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "社交社区"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261222-makur6371-vectrail",
