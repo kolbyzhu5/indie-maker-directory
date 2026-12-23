@@ -5,11 +5,11 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { NAV_HREFS_ZH, NAV_HREFS_EN, NAV_ITEMS, navLocale, currentNavId, renderHeaderNav, renderNavStrip, langHrefFromHtml } from "./nav-items.mjs";
+import { NAV_HREFS_ZH, NAV_HREFS_EN, navItemsFor, navLocale, currentNavId, renderHeaderNav, renderNavStrip, langHrefFromHtml } from "./nav-items.mjs";
 import { BRAND_MARK, BRAND_SEAL_RE } from "./brand.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE_DIRS = new Set(["p", "c", "best", "en", "topic", "weekly", "github"]);
+const SOURCE_DIRS = new Set(["p", "c", "best", "en", "topic", "weekly", "github", "ph"]);
 const CONCURRENCY = 32;
 const MAIN_NAV = /<nav class="top-nav"[^>]*>[\s\S]*?<\/nav>/g;
 const HOME_NAV = /<nav class="mainnav discover-nav"[^>]*>[\s\S]*?<\/nav>/g;
@@ -25,7 +25,7 @@ const fileFor = (url) => url.endsWith("/") ? `${url.slice(1)}index.html` : url.s
 // Include archive/subsection paths that are linked one click past the top bar.
 export const REQUIRED_NAV_ROUTES = Object.freeze([...new Set([
   "/", "/en/", ...NAV_HREFS_ZH, ...NAV_HREFS_EN,
-  "/weekly/", "/github/weekly/", "/github/skills/"
+  "/weekly/", "/github/weekly/", "/github/skills/", "/ph/rank/", "/ph/community/", "/ph/insights/"
 ])]);
 const REQUIRED = new Map(REQUIRED_NAV_ROUTES.map((route) => [fileFor(route), route]));
 // [SEO P1] 站内导航入口仍用 /en/（一跳 301，edgeone.json 维护），但英文首页的
@@ -80,7 +80,7 @@ export function inspectNavHtml(html, relFile, { hasFile = () => true } = {}) {
   const main = [...html.matchAll(isHome ? HOME_NAV : MAIN_NAV)];
   const mobile = [...html.matchAll(MOBILE_NAV)];
   const expected = locale === "en" ? NAV_HREFS_EN : NAV_HREFS_ZH;
-  const current = NAV_ITEMS.findIndex((item) => item.id === currentNavId(rel));
+  const current = navItemsFor(locale).findIndex((item) => item.id === currentNavId(rel));
   if (main.length !== 1) issues.push(`桌面顶栏应有 1 个，实得 ${main.length}`);
   else checkBlock(main[0][0], expected, current, "桌面顶栏", issues);
   if (mobile.length !== 1) issues.push(`窄屏栏目条应有 1 个，实得 ${mobile.length}`);

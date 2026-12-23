@@ -21,7 +21,7 @@ const DIST = path.join(ROOT, "dist");
 
 // 需要递归镜像的目录（与 build.mjs --sync-dist 段的 copyDir / targets 一致）
 // 封面与索引一起进入部署包，不依赖第三方 CDN 的仓库限额。
-const DIRS = ["data", "assets", "shots", "p", "c", "best", "github", "en", "topic", "weekly"];
+const DIRS = ["data", "assets", "shots", "p", "c", "best", "github", "en", "topic", "weekly", "ph"];
 // 根目录下的开发态文件，不属于部署产物
 const SKIP_FILES = new Set([
   ".env", ".env.example", ".gitignore", ".git", "package.json", "README.md",

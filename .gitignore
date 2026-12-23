@@ -46,3 +46,6 @@ data/github-hub-push-urls.txt
 
 # 深度档案抓取缓存（11MB 原始 API 响应，本地重跑省 API 用；档案本身 github-dossiers.json 已入库）
 data/github-dossier-cache/
+
+# 由 scripts/ph-pages.mjs 渲染，构建时生成。
+/ph/

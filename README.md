@@ -14,7 +14,7 @@
 
 - 自动解析上游三个版面（主版 / 程序员版 / 游戏版）的全部项目
 - 每天定时同步一次，数据自动保持最新
-- 纯静态网站，部署在 GitHub Pages，**免费、快速、零维护成本**
+- 纯静态站，由 GitHub Actions 构建 `dist/`，自动发布到 **EdgeOne Makers（主域名）** 与 **GitHub Pages（github.io 镜像）**，零第三方依赖
 
 当前收录 **2,370+ 个独立开发者产品**，涵盖 AI 工具、音视频、文档办公、效率工具、开发工具、浏览器插件、独立游戏等类别。
 
@@ -37,7 +37,7 @@
 - ✅ **渐进加载**：数千条数据分批渲染，不卡顿
 - ✅ **响应式**：桌面端、手机端自适应
 - ✅ **URL 可分享**：搜索和筛选条件写入地址栏，复制链接即分享当前视图
-- ✅ **每日自动更新**：GitHub Actions 每天同步上游数据并重新部署
+- ✅ **每日自动更新**：GitHub Actions 每天（北京时间 01:13）同步上游数据并重新部署
 - ✅ **数据保护**：上游格式异常时不会用空数据覆盖现有内容
 
 ## 系统截图
@@ -55,10 +55,12 @@
 直接访问线上地址即可，无需安装：
 
 ```
-https://kolbyzhu5.github.io/indie-maker-directory/
+https://indiemaker.cn/
 ```
 
-📐 完整系统设计见 [系统架构设计文档](docs/ARCHITECTURE.md)（数据同步机制、COS 数据中枢、多源合并、人工收录、前端 i18n、SEO、部署运维）。
+GitHub Pages 镜像（未绑定自定义域名）：https://kolbyzhu5.github.io/indie-maker-directory/
+
+📐 完整系统设计见 [系统架构设计文档](docs/ARCHITECTURE.md)（数据同步机制、COS 快照兜底、多源合并、人工收录、前端 i18n、SEO、部署运维）。
 
 ### 本地运行
 
@@ -66,13 +68,18 @@ https://kolbyzhu5.github.io/indie-maker-directory/
 git clone https://github.com/kolbyzhu5/indie-maker-directory.git
 cd indie-maker-directory
 
-# 1. 重新抓取并解析上游数据（生成 data/projects.json）
+# 1. 重新抓取并解析上游数据（生成 data/projects.json；本地无 COS 凭据时自动跳过上传）
 npm run sync
 
 # 2. 本地预览
-python3 -m http.server 4173
+npm run serve
 # 浏览器打开 http://127.0.0.1:4173
+
+# 需要预览与线上一致的 dist/ 时（会写回 index.html / sitemap.xml 等生成物）：
+# node scripts/build.mjs --sync-dist
 ```
+
+> 仓库已自带 `data/projects.json`，只想预览现有页面时可直接从「本地预览」开始。
 
 ### 运行测试
 
@@ -87,27 +94,42 @@ npm test
 │  上游数据源                                 │
 │  1c7/chinese-independent-developer (3 版面) │
 └──────────────────┬──────────────────────────┘
-                   │ 每日 22:20 (UTC+8 06:20)
+                   │ 每日 01:13（北京时间，UTC 17:13）/ push / 手动
                    ▼
 ┌─────────────────────────────────────────────┐
 │  GitHub Actions (update-and-deploy.yml)     │
-│  ① npm test     ② npm run sync             │
-│  ③ 提交数据      ④ 部署到 GitHub Pages      │
+│  ① npm test  ② 同步+校验  ③ 翻译           │
+│  ④ build.mjs --sync-dist 生成 dist/         │
+│  ⑤ 提交生成物  ⑥ COS 快照  ⑦ 双平台部署   │
 └──────────────────┬──────────────────────────┘
                    ▼
 ┌─────────────────────────────────────────────┐
-│  静态站点 (原生 HTML/CSS/JS)                │
-│  index.html + styles.css + app.js           │
-│  data/projects.json (结构化项目数据)        │
+│  发布目标                                   │
+│  EdgeOne Makers → https://indiemaker.cn/    │
+│  GitHub Pages  → github.io 镜像             │
+│  静态站：index.html + styles.css + app.js   │
+│  data/projects.json（主源）→ COS（兜底）    │
 └─────────────────────────────────────────────┘
 ```
 
 | 模块 | 技术 |
 |---|---|
-| 前端 | 原生 HTML / CSS / JavaScript，零依赖 |
+| 前端 | 原生 HTML / CSS / JavaScript，零第三方依赖 |
 | 数据脚本 | Node.js（无第三方依赖），Markdown → JSON |
 | 测试 | Node.js 内置 test runner |
-| CI/CD | GitHub Actions + GitHub Pages |
+| 部署产物 | `dist/`（`scripts/build.mjs --sync-dist` 生成） |
+| 数据 | 站点同包 `data/projects.json`（主源）+ COS 快照（兜底） |
+| CI/CD | GitHub Actions → EdgeOne Makers（主域名）+ GitHub Pages（镜像） |
+
+### 部署与发布
+
+发布由 `.github/workflows/update-and-deploy.yml` 完成：`main` 分支 push、每天北京时间 01:13 的定时任务，或手动 `workflow_dispatch` 都会构建 `dist/`，再发布到 EdgeOne Makers（`indiemaker.cn`）与 GitHub Pages（`github.io` 镜像）；`www` 通过 `edgeone.json` 301 跳转到主域名。
+
+注意：workflow 的 `paths-ignore` 包含 `index.html`、`data/projects.json`、`sitemap.xml`、`robots.txt`、`llms*.txt`、`docs/**`、`README.md` 等生成物/文档。只改这些文件不会触发 CI，需要同时改一个非忽略文件，或手动触发：
+
+```bash
+gh workflow run update-and-deploy.yml --repo kolbyzhu5/indie-maker-directory
+```
 
 ## 数据来源
 

@@ -18,11 +18,13 @@ export const NAV_ITEMS = Object.freeze([
   { id: "topics",     zh: "专题", en: "Topics",    zhUrl: "/topic/pdf.html", enUrl: "/en/topic/pdf.html", i18n: "navTopics", prefix: ["/topic/"] },
   { id: "weekly",     zh: "周报", en: "Weekly",    zhUrl: "/weekly.html", enUrl: "/en/weekly.html", i18n: "navWeekly", prefix: ["/weekly"] },
   // 开源热门专区：英文站暂共用中文专区首页（内容以英文仓库名为主），后续可补 /en/github/
-  { id: "github",     zh: "开源", en: "Open source", zhUrl: "/github/", enUrl: "/github/", i18n: "navGithub", prefix: ["/github"] }
+  { id: "github",     zh: "开源", en: "Open source", zhUrl: "/github/", enUrl: "/github/", i18n: "navGithub", prefix: ["/github"] },
+  { id: "ph", zh: "AI 需求", zhUrl: "/ph/", zhOnly: true, prefix: ["/ph/"] }
 ]);
 
-export const NAV_HREFS_ZH = Object.freeze(NAV_ITEMS.map((i) => i.zhUrl));
-export const NAV_HREFS_EN = Object.freeze(NAV_ITEMS.map((i) => i.enUrl));
+export const navItemsFor = (locale) => NAV_ITEMS.filter((item) => locale !== "en" || !item.zhOnly);
+export const NAV_HREFS_ZH = Object.freeze(navItemsFor("zh").map((i) => i.zhUrl));
+export const NAV_HREFS_EN = Object.freeze(navItemsFor("en").map((i) => i.enUrl));
 
 /** 英文二级页用 /en/ 前缀，其余一律中文。 */
 export function navLocale(path) {
@@ -39,7 +41,7 @@ function localPath(path) {
 export function currentNavId(path) {
   const p = localPath(path);
   if (p === "/" || p === "/index.html") return null;
-  for (const item of NAV_ITEMS) {
+  for (const item of navItemsFor(navLocale(path))) {
     if (item.prefix.some((x) => p.startsWith(x))) return item.id;
   }
   return null;
@@ -80,10 +82,11 @@ export function langHrefFromHtml(html, locale) {
 /** 四个栏目链接（含 aria-current）；首页与二级页、桌面与横滑条共用。 */
 export function renderNavLinks(locale, path) {
   const cur = currentNavId(path);
-  return NAV_ITEMS.map((item) => {
+  return navItemsFor(locale).map((item) => {
     const label = locale === "en" ? item.en : item.zh;
     const active = cur === item.id ? ' aria-current="page"' : "";
-    return `<a href="${navHref(item, locale)}" data-i18n="${item.i18n}"${active}>${label}</a>`;
+    const attributes = item.zhOnly ? "data-zh-only" : `data-i18n="${item.i18n}"`;
+    return `<a href="${navHref(item, locale)}" ${attributes}${active}>${label}</a>`;
   }).join("");
 }
 

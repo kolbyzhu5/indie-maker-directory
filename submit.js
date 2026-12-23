@@ -110,6 +110,7 @@ if (locale === "en") {
     brand.querySelector("strong").textContent = "Indie Maker";
     brand.querySelector("small").textContent = "Independent maker · AI tool directory";
   }
+  document.querySelectorAll(".site-header [data-zh-only]").forEach((link) => link.remove());
   const nav = document.querySelector(".top-nav");
   if (nav) {
     nav.setAttribute("aria-label", "Main navigation");
