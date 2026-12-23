@@ -4,30 +4,403 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-23T07:12:21.365Z",
-  "upstreamHash": "eab0fedc9f45c8d93f3c36450ad14dea1d6e8ac20e1a9b38fb6e8f145c5d4e3c",
+  "generatedAt": "2026-12-23T14:49:11.732Z",
+  "upstreamHash": "41a348a6f42900c8acfc4b28f82e22c4314833166e9a24b375a8bd77be7a95de",
   "counts": {
-    "total": 4790,
-    "main": 3944,
-    "programmer": 589,
+    "total": 4808,
+    "main": 3959,
+    "programmer": 592,
     "game": 257,
     "custom": 222
   },
   "categoryCounts": {
-    "AI 工具": 1695,
-    "免费工具": 1379,
-    "图片工具": 918,
-    "音视频": 887,
-    "文档办公": 538,
+    "AI 工具": 1703,
+    "开发工具": 1003,
+    "免费工具": 1388,
+    "文档办公": 544,
+    "效率工具": 676,
+    "音视频": 888,
+    "图片工具": 922,
+    "教育学习": 273,
     "浏览器扩展": 645,
-    "开发工具": 997,
-    "生活服务": 173,
+    "生活服务": 172,
     "游戏娱乐": 282,
-    "效率工具": 674,
-    "社交社区": 166,
-    "教育学习": 271
+    "社交社区": 166
   },
   "projects": [
+    {
+      "id": "main-20261223-rogueai2077-ai多多网",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "RogueAI2077",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/RogueAI2077"
+        }
+      ],
+      "name": "AI多多网",
+      "url": "https://aiduoduo.cc",
+      "status": "online",
+      "description": "ChatGPT、Claude、Gemini、Grok 订阅比价与费用测算网站，支持多地区官方价对照、年付回本与加购临界点计算、AI 使用教程与 IP 连通性检测，免登录直接使用；核心测算逻辑与本机 API/SSE 延迟检测 CLI 已开源",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/RogueAI2077/aiduoduo"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-2092372408-pixel-orikite-知鸢",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "2092372408-pixel",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/2092372408-pixel"
+        }
+      ],
+      "name": "Orikite 知鸢",
+      "url": "https://edupilot.online/?lang=zh",
+      "status": "online",
+      "description": "自学工具，把 PDF 讲义拆成小节，读完一节就能做题看解析。内置 13 门中英双语课，免登录试学",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/2092372408-pixel/Orikite"
+        }
+      ],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-hantanyany-iyoo-心视界-lab",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "hantanyany",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hantanyany"
+        }
+      ],
+      "name": "iYoo 心视界 Lab",
+      "url": "https://www.iyoo.org/all",
+      "status": "online",
+      "description": "汇总 18 项中文在线测评，涵盖人格、亲密关系、认知能力和天赋潜能等主题。付费报告支持支付宝，结果仅供自我探索参考",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-hyperlist-releases-超级清单",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "超级清单团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MILESMAKMAK/hyperlist-releases"
+        }
+      ],
+      "name": "超级清单",
+      "url": "https://hyperlist.top/zh/",
+      "status": "online",
+      "description": "Mac 和 Windows 上的 AI 待办清单，从飞书、企业微信、钉钉、邮件和会议里自动收进别人交代的事，报价、周报、回复邮件由 AI 先写好，你看过再发；数据存在自己电脑上，免费版手动新建不限条数",
+      "extraLinks": [
+        {
+          "label": "使用指南",
+          "url": "https://hyperlist.top/zh/guides/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-shiyue1250-囤囤鼠",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "shiyue1250",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/shiyue1250"
+        }
+      ],
+      "name": "囤囤鼠",
+      "url": "https://tuntunshu.cn/",
+      "status": "online",
+      "description": "个人数据中心，边用边把看过的帖子和评论、群聊、视频转写稿、邮件收进自己电脑里的资料库，随时能搜；内置 Bot 或 Claude Code 据此写出周报和文章，每条结论都能点回原话。支持 macOS 和 Windows，桌面端功能不用登录，开源",
+      "extraLinks": [
+        {
+          "label": "海外版 Nuttle",
+          "url": "https://nuttle.dev/en/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-kitesky-帮个忙",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "kitesky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kitesky"
+        }
+      ],
+      "name": "帮个忙",
+      "url": "https://www.19981.com/",
+      "status": "online",
+      "description": "把扫描件识别成文字、合并或拆分 PDF、压缩图片，也能在线换算单位和格式化 JSON",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-kitesky-resumeb",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "kitesky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kitesky"
+        }
+      ],
+      "name": "ResumeB",
+      "url": "https://www.resumeb.com/",
+      "status": "online",
+      "description": "选好简历模板，填入教育和工作经历，在线预览分页后导出 PDF，保存的简历可以继续修改",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-kitesky-pixel-image",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "kitesky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kitesky"
+        }
+      ],
+      "name": "Pixel Image",
+      "url": "https://www.ppimage.com/",
+      "status": "online",
+      "description": "不用注册就能给照片去背景、放大和裁剪，再按发布需要压缩图片或转换格式",
+      "extraLinks": [],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-hhtower-知途-拾价",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "hhtower",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hhtower"
+        }
+      ],
+      "name": "知途 · 拾价",
+      "url": "https://price.yufu.pub/",
+      "status": "online",
+      "description": "AI 订阅怎么买更划算？聚合 ChatGPT、Claude、Gemini、Cursor 等热门 AI 服务报价，支持全站比价、历史价格查询，还能让你的 AI 助手帮你货比三家",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/hhtower/price-comparison"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-mereithhh-singbar",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Mereithhh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Mereithhh"
+        }
+      ],
+      "name": "SingBar",
+      "url": "https://mereithhh.github.io/SingBar/",
+      "status": "online",
+      "description": "开源 Mac 菜单栏代理客户端，按应用看实时网速，拖回下载峰值查连接，换线后核对新连接的实际出口",
+      "extraLinks": [
+        {
+          "label": "源码与安装说明",
+          "url": "https://github.com/Mereithhh/SingBar"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-clzttt-threadtopdf",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "clzttt",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/clzttt"
+        }
+      ],
+      "name": "ThreadToPDF",
+      "url": "https://threadtopdf.app/zh",
+      "status": "online",
+      "description": "粘贴公开的 X 长文、Thread 链接或一段 Markdown，自动排成好读的 PDF、图片或 Markdown，文字可选中、链接可点击；免登录，A4 基础主题免费导出，Pro 版另有更多主题、适合在微信里读的整页手机版和中英对照",
+      "extraLinks": [
+        {
+          "label": "Chrome 插件",
+          "url": "https://chromewebstore.google.com/detail/piamkmchcelneijpmpjmolpoggnemdeo"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-wanggeorge978-web-轻画-ai-lightcanvas-ai",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "轻画 AI 团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wanggeorge978-web"
+        }
+      ],
+      "name": "轻画 AI（LightCanvas AI）",
+      "url": "https://lightcanvasai.com/zh-hans/?utm_source=indiecn",
+      "status": "online",
+      "description": "免费 AI 生图网站，免注册，15 个样例可改中文提示词、画风和比例，支持透明背景和无水印 PNG 下载",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-wanguolin-aq-时间岛",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Guolin Wan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wanguolin"
+        }
+      ],
+      "name": "AQ 时间岛",
+      "url": "https://time.aqualiz.art/",
+      "status": "online",
+      "description": "iPhone 手绘专注计时器，在咖啡小屋累计专注 5 分钟就能收集寻星罗盘，每满 1 分钟得到 1 颗星，提前结束也保留记录。免注册、无广告，支持离线使用",
+      "extraLinks": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/cn/app/aq-%E6%97%B6%E9%97%B4%E5%B2%9B/id6785180336"
+        }
+      ],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-shunfski-喔喔漫画-wovum",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "YoLens",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/shunFSKi"
+        }
+      ],
+      "name": "喔喔漫画（Wovum）",
+      "url": "https://www.superwao.cn/apps/wowomanga",
+      "status": "online",
+      "description": "跨 iOS 与 Android 的本地与 NAS/网盘漫画阅读器，原生直解 CBZ/RAR5/7Z/PDF/EPUB/MOBI/AZW3，支持 3D 实景书脊墙、五大网盘直连、100% 本机离线三档 AI 全彩上色与去中心化跨端进度同步；本地阅读与 1 个云存储源永久免费免登录，一次开通 iOS 与 Android 双平台权益通用（最多 3 台） - [更多介绍](https://zhuanlan.zhihu.com/p/2119079349878002526) · [公开手册](https://github.com/shunFSKi/wovum-handbook)",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://zhuanlan.zhihu.com/p/2119079349878002526"
+        },
+        {
+          "label": "公开手册",
+          "url": "https://github.com/shunFSKi/wovum-handbook"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261223-kevindeng1989-一卖-erp-onesell-erp",
       "edition": "main",
@@ -134,6 +507,26 @@
       "url": "https://qikezhi.yummy-tapir-5137.chatgpt.site/",
       "status": "online",
       "description": "围棋复盘出题工具，选 SGF 手数，分开打印练习与讲解，棋谱留在本机",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-marcwhy-q4-纯弯曲实验台",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "MarcWHY",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MarcWHY"
+        }
+      ],
+      "name": "Q4 纯弯曲实验台",
+      "url": "https://q4-bending.yummy-tapir-5137.chatgpt.site/",
+      "status": "online",
+      "description": "四节点有限元纯弯曲演示，换一组网格，对比三种积分的应变能，直接看见寄生剪切",
       "extraLinks": [],
       "categories": [],
       "source": "upstream"
@@ -283,6 +676,90 @@
       "extraLinks": [],
       "categories": [
         "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261223-tszones-heroui-editor",
+      "edition": "programmer",
+      "addedAt": "2026-12-23",
+      "maker": "tszones",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tszones"
+        }
+      ],
+      "name": "heroui-editor",
+      "url": "https://heroui-editor.tszones.com",
+      "status": "online",
+      "description": "开源 React 富文本编辑器，工具栏和菜单由 HeroUI v3 组件构成，底层基于 Lexical，支持表格、评论、修改建议和 Markdown；MIT 协议，`npm install heroui-editor` 安装",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/tszones/heroui-editor"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261223-stillcuriouscat-orchplay",
+      "edition": "programmer",
+      "addedAt": "2026-12-23",
+      "maker": "stillcuriouscat",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stillcuriouscat"
+        },
+        {
+          "label": "博客",
+          "url": "https://stillcuriouscat.com"
+        }
+      ],
+      "name": "orchplay",
+      "url": "https://github.com/stillcuriouscat/orchplay",
+      "status": "online",
+      "description": "编程 agent 的总管，让一个 Claude Code 替你管其他 Claude Code、Codex 和 omp，派活、收结果，要你决定的事在 Slack 上用编号问你，手机上一行字就能回；开源免费，需要 Linux 和 Herdr TUI",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://stillcuriouscat.com/orchplay/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261223-cscxigua-水果-ai-中转站",
+      "edition": "programmer",
+      "addedAt": "2026-12-23",
+      "maker": "Fruit",
+      "city": "长沙",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/cscxigua"
+        }
+      ],
+      "name": "水果 AI 中转站",
+      "url": "https://www.cscxigua.com/pricing.html",
+      "status": "online",
+      "description": "大模型 API 中转站，OpenAI 兼容，一个 Key 调 Claude、GPT、Gemini、DeepSeek；预付按量计费、余额不过期，充值 ¥6.8 / ¥34 / ¥68 / ¥136 / ¥340 五档（¥6.8 = $1），新注册不赠送额度",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
       ],
       "source": "upstream"
     },
@@ -2769,22 +3246,20 @@
       "id": "main-20261220-youxingge-分类淘",
       "edition": "main",
       "addedAt": "2026-12-20",
-      "maker": "youxingge",
-      "city": "分类淘开发者",
+      "maker": "天明",
+      "city": "上海",
       "makerLinks": [
         {
-          "label": "GitHub",
+          "label": "Github",
           "url": "https://github.com/youxingge"
         }
       ],
       "name": "分类淘",
-      "url": "https://apps.apple.com/cn/app/id1441423349",
+      "url": "https://chabijia.com/app.html?from=1c7",
       "status": "online",
-      "description": "购物优惠券与返利信息 App，供用户浏览商品及优惠信息",
+      "description": "网购前查隐藏优惠券、返利和外卖红包的工具，支持淘宝/天猫、京东、拼多多；免注册，淘宝账号一键授权；新人免单限首单、有金额上限和指定品类，规则以活动页为准，返利比例与到账规则以 App 内页面明示为准",
       "extraLinks": [],
-      "categories": [
-        "生活服务"
-      ],
+      "categories": [],
       "source": "upstream"
     },
     {
@@ -48918,6 +49393,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260814-rssh-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-08-14",
+      "maker": "RSSH",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/shihuili1218/rssh"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260814-rssh-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-08-14",
+      "maker": "RSSH",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/shihuili1218/rssh"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260814-rssh-独立星球",
+      "edition": "main",
+      "addedAt": "2026-08-14",
+      "maker": "RSSH",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/shihuili1218/rssh"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260814-rssh-独立观察",
+      "edition": "main",
+      "addedAt": "2026-08-14",
+      "maker": "RSSH",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/shihuili1218/rssh"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260814-ctkqiang-nezhaguard",
       "edition": "programmer",
       "addedAt": "2026-08-14",
@@ -49716,117 +50302,6 @@
         "效率工具",
         "开发工具",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260809-gna1280072-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-08-09",
-      "maker": "gna1280072",
-      "city": "福建",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/gna1280072"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260809-gna1280072-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-08-09",
-      "maker": "gna1280072",
-      "city": "福建",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/gna1280072"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260809-gna1280072-独立星球",
-      "edition": "main",
-      "addedAt": "2026-08-09",
-      "maker": "gna1280072",
-      "city": "福建",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/gna1280072"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260809-gna1280072-独立观察",
-      "edition": "main",
-      "addedAt": "2026-08-09",
-      "maker": "gna1280072",
-      "city": "福建",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/gna1280072"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
