@@ -24,15 +24,17 @@ try {
   assert.ok(!(config.rewrites || []).some((r) => r.source === "/*"), "出现 SPA fallback 通配重写");
   pass(`${redirects.length} 条重定向规则，6 条尾斜杠规范化齐全`);
 
-  // 2. 双语 404：源与部署产物都要带英文路径适配，且内容一致（build 生成物不能落后）。
+  // 2. 双语 404：i18n 运行时已于 2026-12-23 外抽到 /inner-i18n.js（部署包瘦身 ~21 MiB），
+  // 因此要同时校验「404 页引用了该运行时」与「运行时仍含英文路径适配」，不能只看页面内联字符串。
   const source404 = read("404.html");
   const dist404 = read("dist/404.html");
-  assert.ok(source404.includes("const en404") && dist404.includes("const en404"), "404 缺少英文路径适配");
+  assert.ok(read("inner-i18n.js").includes("const en404"), "inner-i18n.js 缺少英文路径适配");
+  assert.ok(source404.includes('src="/inner-i18n.js"') && dist404.includes('src="/inner-i18n.js"'), "404 缺少 i18n 运行时引用");
   assert.equal(dist404, source404, "dist/404.html 与源 404.html 不一致，请跑 sync:dist");
-  pass("404 页英文路径适配在源码与产物中一致");
+  pass("404 页英文路径适配（外抽运行时）在源码与产物中一致");
 
   // 3. 关键入口与双语首页导航前缀。
-  for (const file of ["dist/index.html", "dist/en/index.html", "dist/404.html", "dist/i18n.js", "dist/app.js", "dist/styles.css"]) {
+  for (const file of ["dist/index.html", "dist/en/index.html", "dist/404.html", "dist/i18n.js", "dist/inner-i18n.js", "dist/app.js", "dist/styles.css"]) {
     assert.ok(existsSync(path.join(ROOT, file)), `部署包缺少 ${file}`);
   }
   const enHome = read("dist/en/index.html");
