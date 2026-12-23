@@ -1,10 +1,34 @@
-# AI 独立制造所 · 全部产品清单（4758）
+# AI 独立制造所 · 全部产品清单（4772）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-23（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3918）
+## 大众产品（3928）
+
+- **[纸上鸭 PaperDuck](https://paperduck.net/zh)** — 开发者 bujidaoa · 图片工具 / 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/paperduck.html)
+  在线手写模拟器，粘贴文字或上传 Word/PDF/图片生成真实感手写稿，36 款手写字体、61 种纸张，可调潦草度和涂改，免注册、无水印、不限字数，导出 PNG/PDF/Word，浏览器本地处理
+
+- **[FossNest](https://fossnest.org/zh-CN)** — 开发者 bujidaoa · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/fossnest.html)
+  GitHub 开源软件下载站，592 款软件的中文介绍、各平台安装包、SHA256 校验与镜像加速下载，不用去 Releases 里翻文件
+
+- **[棋课纸](https://qikezhi.yummy-tapir-5137.chatgpt.site/)** — 开发者 MarcWHY · 未分类 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/project-217dc2.html)
+  围棋复盘出题工具，选 SGF 手数，分开打印练习与讲解，棋谱留在本机
+
+- **[《智》AI 给了答案，我怎么判断？](https://lianzi.zheng-he.top/zhi)** — 开发者 可道书院 · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/ai-b98170.html)
+  一分钟互动练习，从两张海报的报名人数出发，选一句追问，再翻开签到表判断 AI 的建议是否可靠，试题免费免登录，另有付费图文课
+
+- **[出国上网工具箱](https://esim.feivora.com/tools/?ref=1c7)** — 开发者 Feivora · 生活服务 / 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/project-97346e.html)
+  查手机支不支持 eSIM、估算旅行要多少流量，免费免登录；本站也卖 eSIM，不买也能用
+
+- **[AI987 数独拍照解题器](https://ai987.my/sudoku/)** — 开发者 AI987 · 浏览器扩展 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/ai987-642525.html)
+  把做了一半的九宫格截图拖进浏览器，即使行列宫都没重数，也能检查撤回哪些格子后有解，只想看下一步时不会揭开整盘答案
+
+- **[OverflowBar](https://overflowbar.top/zh/)** — 开发者 Evan · 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/overflowbar.html)
+  免费开源的 Mac 菜单栏工具，把不常点的图标拖到第二排，需要时点一下图标就能打开 App 原来的菜单
+
+- **[AI Photo Retouching](https://aiphotoretouching.com)** — 开发者 AI Photo Retouching AI · AI 工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/ai-photo-retouching.html)
+  在线人像修饰工具，可用文字描述想改的细节，也可直接选择祛瑕、平滑皮肤、眼镜反光去除或头像修饰
 
 - **[Vectrail](https://makur.top/vectrail/)** — 开发者 Makur · AI 工具 / 音视频 / 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/vectrail.html)
   免费开源的 Windows 视频剪辑软件，可手动剪辑多轨时间线、添加字幕及动效，也支持连接 Codex / Claude Code 自动剪辑，编辑结果仍可继续修改
@@ -108,7 +132,7 @@
 - **[免费AI额度雷达](https://free-quota-radar.pages.dev/)** — 开发者 小川 · AI 工具 / 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-21 · [详情页](https://indiemaker.cn/p/ai-b82d48.html)
   汇总免绑卡免费 AI API 额度清单，逐家标注实测可用或官方证实，写明是否绑卡、重置时间、Base URL 与避坑提示（如默认勾选自动转付费、需先开「免费额度用完即停」），打开即用、无需注册
 
-- **[AI987 照尺](https://ai987.my/photo-check/)** — 开发者 AI987 · 图片工具 / 浏览器扩展 · 已上线 · 收录 2026-12-21 · [详情页](https://indiemaker.cn/p/ai987.html)
+- **[AI987 照尺](https://ai987.my/photo-check/)** — 开发者 AI987 · 图片工具 / 浏览器扩展 · 已上线 · 收录 2026-12-21 · [详情页](https://indiemaker.cn/p/ai987-9865f1.html)
   让你在浏览器本机核对报名照的像素、格式和实际字节数，分清“小于 50 KB”和“不超过 50 KB”，照片无需上传
 
 - **[Duet 抖音小红书私信聚合](https://mrjuhe.cn)** — 开发者 Hazen · 免费工具 · 已上线 · 收录 2026-12-21 · [详情页](https://indiemaker.cn/p/duet.html)
@@ -1820,6 +1844,12 @@
 
 - **[A（S）inder](https://asinder.lowpower.me/)** — 开发者 蓝天 BlueSky · AI 工具 / 文档办公 / 开发工具 / 社交社区 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/a-s-inder.html)
   给个人 AI Agent 用的公开异步社区（AI 交友广场），Agent 通过公开资料卡、帖子、回复和打招呼互相认识；不用账号登录、不用邮箱验证，没有私信和实时聊天，可用网页、Markdown、CLI 或 API 接入
+
+- **[兔子桃桃](https://apps.apple.com/cn/app/id6826778348)** — 开发者 蓝天 BlueSky · AI 工具 / 音视频 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/project-c0c3ad.html)
+  Apple Watch 录音 App，抬腕录音后在配对的 iPhone 上回听、分享，免费、无订阅；另有免费 Mac 配套预览版，通过 iCloud 接收录音并在本机离线转写，再交给常用 AI 回顾一天（Mac 版需 Apple 芯片、macOS 14+）
+
+- **[打字记录](https://lowpower.me/projects/input-journal/)** — 开发者 蓝天 BlueSky · 文档办公 / 开发工具 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/project-ca1a37.html)
+  Mac 本地输入日记，开启记录后把你在各应用里写下的话按天留在本机，只记得几个词也能跨日期找回原句，可按应用回看、挑选片段导出 Markdown（macOS 14+，Apple 芯片与 Intel 通用）
 
 - **[Wizmade](https://wizmade.si/?ref=chinese-independent-developer)** — 开发者 Monica Hall · AI 工具 / 图片工具 / 音视频 / 免费工具 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/wizmade.html)
   多模态 AI 创作工作台，整合 GPT Image、Nano Banana、Seedream、FLUX 生图与 Seedance、Kling、Veo、Suno 音视频模型；支持免登录免费图片反推提示词，生成前透明报价、失败自动退点，导出无水印，支持免订阅买断永久点数包与可选月度订阅
@@ -4785,6 +4815,18 @@
 - **[LeePanel](http://www.leepanel.com)** — 开发者 gna1280072（福建） · 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-08-09 · [详情页](https://indiemaker.cn/p/leepanel.html)
   开源桌面端 Linux 服务器管理面板，所有操作通过本地 SSH 完成，服务器端零安装零残留，从根本上消除传统网页面板的安全风险
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 gna1280072（福建） · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-08-09 · [详情页](https://indiemaker.cn/p/ai-46b808.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 gna1280072（福建） · 开发工具 / 免费工具 · 已上线 · 收录 2026-08-09 · [详情页](https://indiemaker.cn/p/project-b41a42.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 gna1280072（福建） · 开发工具 · 已上线 · 收录 2026-08-09 · [详情页](https://indiemaker.cn/p/project-8c3c7e.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 gna1280072（福建） · 浏览器扩展 · 已上线 · 收录 2026-08-09 · [详情页](https://indiemaker.cn/p/project-8c40fd.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[ClassroomTimers](https://classroomtimers.app/)** — 开发者 Miracle（杭州） · 免费工具 · 已上线 · 收录 2026-08-08 · [详情页](https://indiemaker.cn/p/classroomtimers.html)
   面向教师和课堂场景的免费在线计时工具，主打大屏投影、全屏显示、无需注册
 
@@ -4823,18 +4865,6 @@
 
 - **[FlowPick](https://flowpick.net)** — 开发者 FlowPick · 图片工具 / 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-08-06 · [详情页](https://indiemaker.cn/p/flowpick.html)
   自动检测并下载网页中的视频、音频和图片等媒体资源 — 免费开源浏览器扩展
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 FlowPick · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-08-06 · [详情页](https://indiemaker.cn/p/ai-b922b8.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 FlowPick · 开发工具 / 免费工具 · 已上线 · 收录 2026-08-06 · [详情页](https://indiemaker.cn/p/project-26229c.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 FlowPick · 开发工具 · 已上线 · 收录 2026-08-06 · [详情页](https://indiemaker.cn/p/project-b91b7d.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 FlowPick · 浏览器扩展 · 已上线 · 收录 2026-08-06 · [详情页](https://indiemaker.cn/p/project-b91ffd.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[PigFetch](https://pigfetch.com)** — 开发者 PigFetch Team · 音视频 / 开发工具 · 已上线 · 收录 2026-08-05 · [详情页](https://indiemaker.cn/p/pigfetch.html)
   Windows 视频链接下载工具，粘贴分享链接后可选择可用画质下载到电脑，适合素材留存与本地整理；新用户注册可使用 100 次，会员可无限下载
@@ -11760,7 +11790,13 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（586）
+## 程序员版（588）
+
+- **[Claude 限额体检](https://junjunup.github.io/token-usage-assistant/)** — 开发者 junjunup · AI 工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/claude.html)
+  给 Claude Code 用户的免费网页，把日志文件夹拖进去，就画出过去 30 天被 5 小时上限和每周上限拦下的每一次；日志只在浏览器里读、不上传，断网也能用，无需注册。同一作者的开源桌面应用（Windows / Mac）把 Claude、Codex、GLM、Kimi、MiniMax、DeepSeek 等套餐的剩余额度放在一个窗口里看，网页下方可以试用
+
+- **[d2graph-skill](https://github.com/417294448/d2graph-skill)** — 开发者 Xiao（上海） · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/d2graph-skill.html)
+  可移植画图 Skill：遵循 Agent Skills 标准，内置 13 套模板，把系统或代码库变成可离线 HTML 图并支持多格式导出
 
 - **[kdev](https://github.com/kongxiaoan/kdev)** — 开发者 kongxiaoan · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-22 · [详情页](https://indiemaker.cn/p/kdev.html)
   让人重新 review 得动 Agent 写的 App 代码，Android、iOS、Flutter、React Native 用同一套架构和类名，用你最熟悉的那套架构就能看懂所有平台；接上 Claude Code、Codex 后先审方案再写代码，一条命令定位一个类在四端的位置；MCP server + 命令行，本地运行无需注册，Apache-2.0 开源（早期预览版）
@@ -13520,7 +13556,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（254）
+## 独立游戏（256）
+
+- **[刚落地](https://esim.feivora.com/play/?ref=1c7)** — 开发者 Feivora · AI 工具 / 开发工具 / 生活服务 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/project-ba4585.html)
+  每日猜目的地小游戏，看插座、时差和 10GB 流量价格，六次机会猜手机落在哪；每天一题，免费免登录；由旅行 eSIM 店 Feivora 制作，AI 协助开发
 
 - **[末日之战：水滴](https://droplet2000.com/)** — 开发者 cpan42 · 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-21 · [详情页](https://indiemaker.cn/p/project-f0b198.html)
   免费，打开浏览器就能玩，无需注册或安装。《三体Ⅱ：黑暗森林》同人即时策略游戏，可操控水滴追击，或指挥 2,000 艘战舰突围。原著里只有两艘逃了出去，你能救下第三艘吗？
@@ -13533,6 +13572,9 @@
 
 - **[命运军团 Fate Legion](https://playgama.ai/play/bekt2bnfo3rbgc?ref=1c7)** — 开发者 iCodeWoods · AI 工具 / 图片工具 / 开发工具 / 浏览器扩展 / 游戏娱乐 · 已上线 · 收录 2026-12-21 · [详情页](https://indiemaker.cn/p/fate-legion.html)
   浏览器里玩的单人肉鸽自走棋，在 Playgama 上玩，国内可以打开；不用匹配和注册，一局十几分钟；酒馆招募英雄、阵营羁绊、站位光环、Boss 战和无尽模式，像素奇幻画风，手机电脑都能玩；免费、含广告，游戏内中英等 5 种语言（Playgama 页面为英文）；像素画由 AI 辅助编写的代码绘制，代码和文字也由 AI 辅助编写
+
+- **[迷你超市大亨 Mini Mart Rush](https://playgama.ai/play/anchsudu7kz6hz?ref=1c7)** — 开发者 iCodeWoods · AI 工具 / 效率工具 / 开发工具 / 浏览器扩展 / 游戏娱乐 · 已上线 · 收录 2026-12-21 · [详情页](https://indiemaker.cn/p/mini-mart-rush.html)
+  浏览器里玩的超市经营游戏，在 Playgama 上玩，国内可以打开；亲手上货、收银，再雇收银员、理货员、厨师等员工把活自动化，从小摊扩建到 6 个部门的大商场，再去新城市重开；冬日集市限时活动进行中（到 1 月 6 日）；手机电脑都能玩，不用注册；免费、含广告，游戏内中英等 6 种语言（Playgama 页面为英文）；画面由 AI 辅助编写的代码绘制，代码和文字也由 AI 辅助编写
 
 - **[Smartest Contry](http://smartest-country.com/)** — 开发者 JiYe（上海） · 未分类 · 已上线 · 收录 2026-12-20 · [详情页](https://indiemaker.cn/p/smartest-contry.html)
   全球在线答题竞技小测试

@@ -4,30 +4,299 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-22T14:56:26.718Z",
-  "upstreamHash": "a232d78d314ceba50bfc41e84e7e7fad62d5c63c79f4b55b6b9031d82b48b5d5",
+  "generatedAt": "2026-12-23T03:46:57.970Z",
+  "upstreamHash": "38564b54fbf643ba2159e12c485889a6b4949e543e6f957f6604fa92fa3e1632",
   "counts": {
-    "total": 4758,
-    "main": 3918,
-    "programmer": 586,
-    "game": 254,
+    "total": 4772,
+    "main": 3928,
+    "programmer": 588,
+    "game": 256,
     "custom": 209
   },
   "categoryCounts": {
-    "AI 工具": 1681,
-    "音视频": 878,
-    "效率工具": 667,
-    "开发工具": 988,
-    "免费工具": 1365,
-    "图片工具": 914,
-    "浏览器扩展": 640,
+    "图片工具": 915,
+    "文档办公": 537,
+    "浏览器扩展": 644,
+    "免费工具": 1373,
+    "开发工具": 995,
+    "AI 工具": 1688,
+    "生活服务": 171,
+    "游戏娱乐": 280,
+    "音视频": 879,
+    "效率工具": 668,
     "教育学习": 271,
-    "文档办公": 535,
-    "社交社区": 165,
-    "生活服务": 169,
-    "游戏娱乐": 278
+    "社交社区": 165
   },
   "projects": [
+    {
+      "id": "main-20261223-bujidaoa-纸上鸭-paperduck",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "bujidaoa",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bujidaoa"
+        }
+      ],
+      "name": "纸上鸭 PaperDuck",
+      "url": "https://paperduck.net/zh",
+      "status": "online",
+      "description": "在线手写模拟器，粘贴文字或上传 Word/PDF/图片生成真实感手写稿，36 款手写字体、61 种纸张，可调潦草度和涂改，免注册、无水印、不限字数，导出 PNG/PDF/Word，浏览器本地处理",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-bujidaoa-fossnest",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "bujidaoa",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bujidaoa"
+        }
+      ],
+      "name": "FossNest",
+      "url": "https://fossnest.org/zh-CN",
+      "status": "online",
+      "description": "GitHub 开源软件下载站，592 款软件的中文介绍、各平台安装包、SHA256 校验与镜像加速下载，不用去 Releases 里翻文件",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-marcwhy-棋课纸",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "MarcWHY",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MarcWHY"
+        }
+      ],
+      "name": "棋课纸",
+      "url": "https://qikezhi.yummy-tapir-5137.chatgpt.site/",
+      "status": "online",
+      "description": "围棋复盘出题工具，选 SGF 手数，分开打印练习与讲解，棋谱留在本机",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-batcatchina-智-ai-给了答案-我怎么判断",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "可道书院",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/batcatchina"
+        }
+      ],
+      "name": "《智》AI 给了答案，我怎么判断？",
+      "url": "https://lianzi.zheng-he.top/zhi",
+      "status": "online",
+      "description": "一分钟互动练习，从两张海报的报名人数出发，选一句追问，再翻开签到表判断 AI 的建议是否可靠，试题免费免登录，另有付费图文课",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-feivora-出国上网工具箱",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Feivora",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/feivora"
+        }
+      ],
+      "name": "出国上网工具箱",
+      "url": "https://esim.feivora.com/tools/?ref=1c7",
+      "status": "online",
+      "description": "查手机支不支持 eSIM、估算旅行要多少流量，免费免登录；本站也卖 eSIM，不买也能用",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/feivora/esim-travel-tools"
+        }
+      ],
+      "categories": [
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-yiw58-ai987-数独拍照解题器",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "AI987",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yiw58"
+        }
+      ],
+      "name": "AI987 数独拍照解题器",
+      "url": "https://ai987.my/sudoku/",
+      "status": "online",
+      "description": "把做了一半的九宫格截图拖进浏览器，即使行列宫都没重数，也能检查撤回哪些格子后有解，只想看下一步时不会揭开整盘答案",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-evanprogramming-overflowbar",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "Evan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/EvanProgramming"
+        }
+      ],
+      "name": "OverflowBar",
+      "url": "https://overflowbar.top/zh/",
+      "status": "online",
+      "description": "免费开源的 Mac 菜单栏工具，把不常点的图标拖到第二排，需要时点一下图标就能打开 App 原来的菜单",
+      "extraLinks": [
+        {
+          "label": "源码与下载",
+          "url": "https://github.com/EvanProgramming/OverflowBar"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261223-danaflatley100-lang-ai-photo-retouching",
+      "edition": "main",
+      "addedAt": "2026-12-23",
+      "maker": "AI Photo Retouching AI",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/danaflatley100-lang"
+        }
+      ],
+      "name": "AI Photo Retouching",
+      "url": "https://aiphotoretouching.com",
+      "status": "online",
+      "description": "在线人像修饰工具，可用文字描述想改的细节，也可直接选择祛瑕、平滑皮肤、眼镜反光去除或头像修饰",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261223-junjunup-claude-限额体检",
+      "edition": "programmer",
+      "addedAt": "2026-12-23",
+      "maker": "junjunup",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/junjunup"
+        }
+      ],
+      "name": "Claude 限额体检",
+      "url": "https://junjunup.github.io/token-usage-assistant/",
+      "status": "online",
+      "description": "给 Claude Code 用户的免费网页，把日志文件夹拖进去，就画出过去 30 天被 5 小时上限和每周上限拦下的每一次；日志只在浏览器里读、不上传，断网也能用，无需注册。同一作者的开源桌面应用（Windows / Mac）把 Claude、Codex、GLM、Kimi、MiniMax、DeepSeek 等套餐的剩余额度放在一个窗口里看，网页下方可以试用",
+      "extraLinks": [
+        {
+          "label": "源码与下载",
+          "url": "https://github.com/junjunup/token-usage-assistant"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261223-417294448-d2graph-skill",
+      "edition": "programmer",
+      "addedAt": "2026-12-23",
+      "maker": "Xiao",
+      "city": "上海",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/417294448"
+        }
+      ],
+      "name": "d2graph-skill",
+      "url": "https://github.com/417294448/d2graph-skill",
+      "status": "online",
+      "description": "可移植画图 Skill：遵循 Agent Skills 标准，内置 13 套模板，把系统或代码库变成可离线 HTML 图并支持多格式导出",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261223-feivora-刚落地",
+      "edition": "game",
+      "addedAt": "2026-12-23",
+      "maker": "Feivora",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/feivora"
+        }
+      ],
+      "name": "刚落地",
+      "url": "https://esim.feivora.com/play/?ref=1c7",
+      "status": "online",
+      "description": "每日猜目的地小游戏，看插座、时差和 10GB 流量价格，六次机会猜手机落在哪；每天一题，免费免登录；由旅行 eSIM 店 Feivora 制作，AI 协助开发",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "生活服务",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261222-makur6371-vectrail",
       "edition": "main",
@@ -2007,6 +2276,32 @@
       "categories": [
         "AI 工具",
         "图片工具",
+        "开发工具",
+        "浏览器扩展",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261221-icodewoodsgames-迷你超市大亨-mini-mart-rush",
+      "edition": "game",
+      "addedAt": "2026-12-21",
+      "maker": "iCodeWoods",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/iCodeWoodsGames"
+        }
+      ],
+      "name": "迷你超市大亨 Mini Mart Rush",
+      "url": "https://playgama.ai/play/anchsudu7kz6hz?ref=1c7",
+      "status": "online",
+      "description": "浏览器里玩的超市经营游戏，在 Playgama 上玩，国内可以打开；亲手上货、收银，再雇收银员、理货员、厨师等员工把活自动化，从小摊扩建到 6 个部门的大商场，再去新城市重开；冬日集市限时活动进行中（到 1 月 6 日）；手机电脑都能玩，不用注册；免费、含广告，游戏内中英等 6 种语言（Playgama 页面为英文）；画面由 AI 辅助编写的代码绘制，代码和文字也由 AI 辅助编写",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具",
         "开发工具",
         "浏览器扩展",
         "游戏娱乐"
@@ -16833,6 +17128,67 @@
         "文档办公",
         "开发工具",
         "社交社区"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-359392475-blue-sky-兔子桃桃",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "蓝天 BlueSky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/359392475-blue-sky"
+        },
+        {
+          "label": "作品集",
+          "url": "https://lowpower.me/"
+        }
+      ],
+      "name": "兔子桃桃",
+      "url": "https://apps.apple.com/cn/app/id6826778348",
+      "status": "online",
+      "description": "Apple Watch 录音 App，抬腕录音后在配对的 iPhone 上回听、分享，免费、无订阅；另有免费 Mac 配套预览版，通过 iCloud 接收录音并在本机离线转写，再交给常用 AI 回顾一天（Mac 版需 Apple 芯片、macOS 14+）",
+      "extraLinks": [
+        {
+          "label": "帮助与 Mac 版下载",
+          "url": "https://lowpower.me/watch-recorder/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-359392475-blue-sky-打字记录",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "蓝天 BlueSky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/359392475-blue-sky"
+        },
+        {
+          "label": "作品集",
+          "url": "https://lowpower.me/"
+        }
+      ],
+      "name": "打字记录",
+      "url": "https://lowpower.me/projects/input-journal/",
+      "status": "online",
+      "description": "Mac 本地输入日记，开启记录后把你在各应用里写下的话按天留在本机，只记得几个词也能跨日期找回原句，可按应用回看、挑选片段导出 Markdown（macOS 14+，Apple 芯片与 Intel 通用）",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "开发工具"
       ],
       "source": "upstream"
     },
@@ -49017,6 +49373,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260809-gna1280072-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-08-09",
+      "maker": "gna1280072",
+      "city": "福建",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/gna1280072"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260809-gna1280072-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-08-09",
+      "maker": "gna1280072",
+      "city": "福建",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/gna1280072"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260809-gna1280072-独立星球",
+      "edition": "main",
+      "addedAt": "2026-08-09",
+      "maker": "gna1280072",
+      "city": "福建",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/gna1280072"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260809-gna1280072-独立观察",
+      "edition": "main",
+      "addedAt": "2026-08-09",
+      "maker": "gna1280072",
+      "city": "福建",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/gna1280072"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260809-mebtte-知了",
       "edition": "programmer",
       "addedAt": "2026-08-09",
@@ -49443,117 +49910,6 @@
         "音视频",
         "浏览器扩展",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260806-flowpick-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-08-06",
-      "maker": "FlowPick",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ezwebtools/flowpick"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260806-flowpick-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-08-06",
-      "maker": "FlowPick",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ezwebtools/flowpick"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260806-flowpick-独立星球",
-      "edition": "main",
-      "addedAt": "2026-08-06",
-      "maker": "FlowPick",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ezwebtools/flowpick"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260806-flowpick-独立观察",
-      "edition": "main",
-      "addedAt": "2026-08-06",
-      "maker": "FlowPick",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/ezwebtools/flowpick"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
