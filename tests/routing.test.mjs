@@ -75,9 +75,13 @@ test("edgeone.json 的尾斜杠规范化规则齐全且未超平台上限", () =
 
 test("404 页在英文路径下强制英文界面与英文站内入口", () => {
   const html = read("404.html");
-  assert.ok(html.includes(String.raw`const en404 = /(?:^|\/)en(?:\/|$)/.test(location.pathname)`), "缺少英文路径判定");
-  assert.match(html, /document\.title = "Page not found \| Indie Maker"/);
-  assert.match(html, /pill\.textContent = "中文"/);
-  assert.match(html, /const enLink = /);
-  assert.match(html, /if \(!saved && !en404\)/, "英文 404 不应再被 IP 检测改回中文");
+  // 2026-12-23：i18n 运行时外抽到共享 /inner-i18n.js（部署包 -24 MiB），
+  // 断言改为「404 引用了运行时」+「运行时仍含完整英文路径适配逻辑」。
+  assert.ok(html.includes('src="/inner-i18n.js"'), "404 未引用 i18n 运行时");
+  const runtime = read("inner-i18n.js");
+  assert.ok(runtime.includes(String.raw`const en404 = /(?:^|\/)en(?:\/|$)/.test(location.pathname)`), "缺少英文路径判定");
+  assert.match(runtime, /document\.title = "Page not found \| Indie Maker"/);
+  assert.match(runtime, /pill\.textContent = "中文"/);
+  assert.match(runtime, /const enLink = /);
+  assert.match(runtime, /if \(!saved && !en404\)/, "英文 404 不应再被 IP 检测改回中文");
 });
