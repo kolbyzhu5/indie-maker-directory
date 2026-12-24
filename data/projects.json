@@ -4,30 +4,217 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-24T14:48:20.951Z",
-  "upstreamHash": "2e1b281bdad0588176db7dca7dcd41457e25edc0f811b31d011d74cc396c4e1a",
+  "generatedAt": "2026-12-24T19:30:15.019Z",
+  "upstreamHash": "ff6efd7d034dac2096d2d6d0f24637f1188fdcda55e8b5f85ef9b03cf3c4366e",
   "counts": {
-    "total": 4860,
-    "main": 3996,
-    "programmer": 603,
-    "game": 261,
+    "total": 4867,
+    "main": 3998,
+    "programmer": 605,
+    "game": 264,
     "custom": 222
   },
   "categoryCounts": {
-    "AI 工具": 1729,
+    "AI 工具": 1732,
+    "开发工具": 1029,
+    "效率工具": 682,
+    "免费工具": 1416,
+    "教育学习": 277,
+    "文档办公": 553,
+    "游戏娱乐": 287,
+    "图片工具": 935,
     "音视频": 894,
-    "开发工具": 1025,
     "浏览器扩展": 660,
-    "免费工具": 1413,
-    "文档办公": 552,
-    "图片工具": 934,
-    "效率工具": 681,
     "生活服务": 174,
-    "教育学习": 276,
-    "游戏娱乐": 286,
     "社交社区": 167
   },
   "projects": [
+    {
+      "id": "main-20261225-beterxie-ai-price-memory",
+      "edition": "main",
+      "addedAt": "2026-12-25",
+      "maker": "BeterXie",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/BeterXie"
+        }
+      ],
+      "name": "AI Price Memory",
+      "url": "https://ai.pricememo.cn/?utm_source=cn_indie",
+      "status": "online",
+      "description": "AI 订阅公开比价与 API 中转站实测雷达，聚合 1,055+ 店铺的 4.3 万+ 条 ChatGPT / Claude / Gemini / Cursor 实时报价并区分直充与成品号，每小时探活 35+ 中转站可用率、Prompt Cache 命中率与「鹈鹕测智」SVG，免登录可查",
+      "extraLinks": [
+        {
+          "label": "开源代码",
+          "url": "https://github.com/BeterXie/ai_price_radar"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261225-bingoyb-仙人指路",
+      "edition": "main",
+      "addedAt": "2026-12-25",
+      "maker": "bingoYB",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bingoYB"
+        }
+      ],
+      "name": "仙人指路",
+      "url": "https://nav.imbingo.top/?ref=1c7",
+      "status": "online",
+      "description": "山水画风格的网址导航，天色随当地时间变化；收录 700 多个实用网站，每天自动检查失效链接，免费、无需注册",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261225-zevin17-洞见-insight",
+      "edition": "programmer",
+      "addedAt": "2026-12-25",
+      "maker": "ZEVIN17",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ZEVIN17"
+        }
+      ],
+      "name": "洞见 · Insight",
+      "url": "https://github.com/ZEVIN17/Insight-skill",
+      "status": "online",
+      "description": "Codex / Claude Code 的开源只读项目复盘 Skill，结合设计记录、日志、数据和反馈，寻找被沿用的旧前提、被忽略的证据及值得深挖的新问题；提供 CI 排队和 SQL 学习两套可复算模拟示例，MIT 开源",
+      "extraLinks": [
+        {
+          "label": "使用说明",
+          "url": "https://github.com/ZEVIN17/Insight-skill/blob/main/README.md"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261225-ayoporridge-单号校对台",
+      "edition": "programmer",
+      "addedAt": "2026-12-25",
+      "maker": "ayoporridge",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ayoporridge"
+        }
+      ],
+      "name": "单号校对台",
+      "url": "https://skillpay.alipay.com/shelf/product?productId=P0806000219805404&merchantCode=sheet-check",
+      "status": "online",
+      "description": "本地核对两版发货表的 Skill，按明细 ID 找出运单号变化（如 000082 变成 82），导出带原行号的 Excel 复核单。需 Python 3.9+，AI 开发，9.90 元买断",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261225-avrinkong-进化卡包-card-evolution-game",
+      "edition": "game",
+      "addedAt": "2026-12-25",
+      "maker": "Avrinkong",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Avrinkong"
+        }
+      ],
+      "name": "进化卡包 Card Evolution Game",
+      "url": "https://cardevolutiongame.com/",
+      "status": "online",
+      "description": "免费在线宇宙进化题材挂机撕卡包卡牌游戏（支持[简体中文](https://cardevolutiongame.com/zh)），共 122 种原创物种、94 条合成配方、488 项变体图鉴与 6→18 格生态羁绊，含服务端校验每日挑战与纯文字无图模式；无氪金卡包、无需下载，攻略免登录公开查阅，实际游玩需联网并登录免费账号",
+      "extraLinks": [
+        {
+          "label": "简体中文",
+          "url": "https://cardevolutiongame.com/zh"
+        }
+      ],
+      "categories": [
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261225-famattalundeen-netizen-怪物商店-monster-mart",
+      "edition": "game",
+      "addedAt": "2026-12-25",
+      "maker": "FrameSprite",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/famattalundeen-netizen"
+        }
+      ],
+      "name": "怪物商店 Monster Mart",
+      "url": "https://www.taptap.io/tw/app/34358141",
+      "status": "developing",
+      "description": "怪物守店策略手游，开局用 20 枚金币招店员、买遗物，开战后点按指挥全队集火，双击让店员各自选敌。开发中，链接为 TapTap 国际站资料页",
+      "extraLinks": [
+        {
+          "label": "开发记与开局实机图",
+          "url": "https://www.bilibili.com/opus/1285438021841190937"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261225-famattalundeen-netizen-魔王城-dark-lord-s-castle",
+      "edition": "game",
+      "addedAt": "2026-12-25",
+      "maker": "FrameSprite",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/famattalundeen-netizen"
+        }
+      ],
+      "name": "魔王城 Dark Lord’s Castle",
+      "url": "https://www.bilibili.com/opus/1285438021841190937",
+      "status": "developing",
+      "description": "像素守城手游，开战前给六个哨岗挑守卫，开战后不能换人，但可以按住拖动魔焰，在半空拦下飞箭。开发中，链接为 B 站开发记",
+      "extraLinks": [
+        {
+          "label": "双游实机，下半屏为魔王城",
+          "url": "https://www.bilibili.com/video/BV1HdS4zWEqd/"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261224-lixunemail-svg-livefaceswapai",
       "edition": "main",

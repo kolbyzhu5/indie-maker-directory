@@ -1,10 +1,16 @@
-# AI 独立制造所 · 全部产品清单（4860）
+# AI 独立制造所 · 全部产品清单（4867）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2026-12-24（北京时间）
+> 更新时间：2026-12-25（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（3996）
+## 大众产品（3998）
+
+- **[AI Price Memory](https://ai.pricememo.cn/?utm_source=cn_indie)** — 开发者 BeterXie · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/ai-price-memory.html)
+  AI 订阅公开比价与 API 中转站实测雷达，聚合 1,055+ 店铺的 4.3 万+ 条 ChatGPT / Claude / Gemini / Cursor 实时报价并区分直充与成品号，每小时探活 35+ 中转站可用率、Prompt Cache 命中率与「鹈鹕测智」SVG，免登录可查
+
+- **[仙人指路](https://nav.imbingo.top/?ref=1c7)** — 开发者 bingoYB · 效率工具 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-0f95a4.html)
+  山水画风格的网址导航，天色随当地时间变化；收录 700 多个实用网站，每天自动检查失效链接，免费、无需注册
 
 - **[LiveFaceSwapAI](https://livefaceswapai.app)** — 开发者 lixunemail-svg · AI 工具 / 音视频 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-24 · [详情页](https://indiemaker.cn/p/livefaceswapai.html)
   无需本地 GPU 和 OBS 的云端实时 AI 摄像头工作台，支持实时换脸、风格化与虚拟试穿（X2.2 1080p、X2.2-Flash 720p 与 Vidu S3），可在浏览器内与 AI 角色实时语音视频通话；提供已上架 Chrome Web Store 与 Edge Add-ons 的虚拟摄像头插件及 macOS / Windows 桌面端，另有发布到官方 MCP Registry 的远程 MCP Server，注册送 60 秒免费体验额度，不录制不保存摄像头视频
@@ -11994,7 +12000,13 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（603）
+## 程序员版（605）
+
+- **[洞见 · Insight](https://github.com/ZEVIN17/Insight-skill)** — 开发者 ZEVIN17 · AI 工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/insight.html)
+  Codex / Claude Code 的开源只读项目复盘 Skill，结合设计记录、日志、数据和反馈，寻找被沿用的旧前提、被忽略的证据及值得深挖的新问题；提供 CI 排队和 SQL 学习两套可复算模拟示例，MIT 开源
+
+- **[单号校对台](https://skillpay.alipay.com/shelf/product?productId=P0806000219805404&merchantCode=sheet-check)** — 开发者 ayoporridge · AI 工具 / 文档办公 / 开发工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-465beb.html)
+  本地核对两版发货表的 Skill，按明细 ID 找出运单号变化（如 000082 变成 82），导出带原行号的 Excel 复核单。需 Python 3.9+，AI 开发，9.90 元买断
 
 - **[NativeIDEA](https://nativeidea-dev.github.io/zh/)** — 开发者 nativeidea-dev · 开发工具 / 浏览器扩展 · 已上线 · 收录 2026-12-24 · [详情页](https://indiemaker.cn/p/nativeidea.html)
   基于纯 Go 与 NSGo 构建的跨平台原生桌面 IDE（无 Electron、无 WebView、无 JVM，Apache-2.0），macOS ARM64 DMG 仅 51.6 MiB、Apple M3 Pro 实测冷启动 383.7 ms，支持 60+ 文件类型 Tree-sitter 高亮、多语言 LSP/DAP、Git 三方合并、SSH 远程开发及 Ed25519 签名原生插件，覆盖 macOS / Windows / Linux 六端
@@ -13805,7 +13817,16 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（261）
+## 独立游戏（264）
+
+- **[进化卡包 Card Evolution Game](https://cardevolutiongame.com/)** — 开发者 Avrinkong · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/card-evolution-game.html)
+  免费在线宇宙进化题材挂机撕卡包卡牌游戏（支持简体中文），共 122 种原创物种、94 条合成配方、488 项变体图鉴与 6→18 格生态羁绊，含服务端校验每日挑战与纯文字无图模式；无氪金卡包、无需下载，攻略免登录公开查阅，实际游玩需联网并登录免费账号
+
+- **[怪物商店 Monster Mart](https://www.taptap.io/tw/app/34358141)** — 开发者 FrameSprite · 开发工具 · 开发中 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/monster-mart.html)
+  怪物守店策略手游，开局用 20 枚金币招店员、买遗物，开战后点按指挥全队集火，双击让店员各自选敌。开发中，链接为 TapTap 国际站资料页
+
+- **[魔王城 Dark Lord’s Castle](https://www.bilibili.com/opus/1285438021841190937)** — 开发者 FrameSprite · 图片工具 / 开发工具 · 开发中 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/dark-lord-s-castle.html)
+  像素守城手游，开战前给六个哨岗挑守卫，开战后不能换人，但可以按住拖动魔焰，在半空拦下飞箭。开发中，链接为 B 站开发记
 
 - **[VibeHub](https://gamesvibe.app)** — 开发者 Marco · AI 工具 / 浏览器扩展 / 游戏娱乐 · 已上线 · 收录 2026-12-24 · [详情页](https://indiemaker.cn/p/vibehub.html)
   AI 网页游戏与 Web 应用分发平台，所有作品浏览器点开即玩、免下载安装，支持联机房间、云存档、创意工坊 Mod 与 CLI/Agent 一键发布
