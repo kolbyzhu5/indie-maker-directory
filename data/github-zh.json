@@ -350,5 +350,73 @@
   "hacksider/deep-live-cam": {
     "zh": "仅使用单个图像进行实时换脸和一键视频深度换脸",
     "by": "mt"
+  },
+  "mlflow/mlflow": {
+    "zh": "适用于代理、法学硕士和机器学习模型的开源人工智能工程平台",
+    "by": "mt"
+  },
+  "pydantic/pydantic": {
+    "zh": "使用 Python 类型提示进行数据验证",
+    "by": "mt"
+  },
+  "apache/kafka": {
+    "zh": "Apache Kafka - 分布式事件流平台",
+    "by": "mt"
+  },
+  "solidjs/solid": {
+    "zh": "用于构建用户界面的声明式、高效且灵活的 JavaScript 库",
+    "by": "mt"
+  },
+  "sveltejs/svelte": {
+    "zh": "适合我们其他人的网络开发",
+    "by": "mt"
+  },
+  "golang/go": {
+    "zh": "Go 编程语言",
+    "by": "mt"
+  },
+  "dmlc/xgboost": {
+    "zh": "可扩展、可移植和分布式梯度提升（GBDT、GBRT 或 GBM）库，适用于 Python、R、Java、Scala、C 等",
+    "by": "mt"
+  },
+  "n8n-io/n8n": {
+    "zh": "具有原生 AI 功能的公平代码工作流程自动化平台",
+    "by": "mt"
+  },
+  "electron/electron": {
+    "zh": ": Electron：使用 JavaScript、HTML 和 CSS 构建跨平台桌面应用程序",
+    "by": "mt"
+  },
+  "eslint/eslint": {
+    "zh": "查找并修复 JavaScript 代码中的问题",
+    "by": "mt"
+  },
+  "ruvnet/ruview": {
+    "zh": "π RuView 将商用 WiFi 信号转化为实时空间智能、生命体征监测和存在检测 - 所有这些都无需视频像素",
+    "by": "mt"
+  },
+  "gohugoio/hugo": {
+    "zh": "世界上最快的网站构建框架",
+    "by": "mt"
+  },
+  "mongodb/mongo": {
+    "zh": "MongoDB 数据库",
+    "by": "mt"
+  },
+  "keycloak/keycloak": {
+    "zh": "现代应用程序和服务的开源身份和访问管理",
+    "by": "mt"
+  },
+  "appwrite/appwrite": {
+    "zh": "面向代理和开发人员的开源云",
+    "by": "mt"
+  },
+  "mrdoob/three.js": {
+    "zh": "JavaScript 3D 库",
+    "by": "mt"
+  },
+  "evanw/esbuild": {
+    "zh": "速度极快的网络捆绑器",
+    "by": "mt"
   }
 }
