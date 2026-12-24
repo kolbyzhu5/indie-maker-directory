@@ -21042,5 +21042,81 @@
  "programmer-20261224-xfeedapi-xfeedapi": {
   "descEn": "Public X (Twitter) read-only data API and managed MCP service for developers and AI Agents, 1 line modification base_url compatible with 37 `/twitter/*` routes, never expires based on volume points (standard tweets `$0.12/thousands`, cache 50% off, failure and fair empty results `$0`), supports REST, Streamable HTTP MCP, n8n/Dify plug-in and registration-free x402 Base USDC Settlement",
   "at": "2026-12-24"
+ },
+ "main-20260827-mingdasen-ai-独立制造所": {
+  "descEn": "indiemaker.cn is a free, no-bid ranking directory of independent developers' works. This list is searchable, filterable, and automatically synchronized daily in a visual version that supports retrieval by category and task.",
+  "at": "2026-12-24"
+ },
+ "main-20260827-mingdasen-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2026-12-24"
+ },
+ "main-20260827-mingdasen-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2026-12-24"
+ },
+ "main-20260827-mingdasen-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2026-12-24"
+ },
+ "main-20261224-lixunemail-svg-livefaceswapai": {
+  "descEn": "A cloud-based real-time AI camera workbench that does not require local GPU and OBS, supports real-time face changing, stylization and virtual try-on (X2.2 1080p, X2.2-Flash 720p and Vidu S3), and allows real-time voice and video calls with AI characters in the browser; provides virtual camera plug-ins and macOS / Windows desktops that have been put on the Chrome Web Store and Edge Add-ons, and also provides remote MCP published to the official MCP Registry Server, register to get 60 seconds of free trial quota, no recording or saving of camera video",
+  "at": "2026-12-24"
+ },
+ "main-20261224-haoxiaolong1102-合流": {
+  "descEn": "Organizes software and open source Skills by device for AI creators, supports publishing projects, inviting partners, dividing work in shared studios, and accepting works",
+  "at": "2026-12-24"
+ },
+ "main-20261224-hiferai-hifer-霍兰德职业兴趣工作表": {
+  "descEn": "Enter the six interest scores to generate a three-letter code, compare the daily tasks of the two professions, and develop a trial plan. No registration required, export text locally or save as PDF",
+  "at": "2026-12-24"
+ },
+ "main-20261224-zll1159073975-beep-一图多版": {
+  "descEn": "An installation-free offline image batch processing tool that cuts and trims images to multiple specifications locally in the browser. It supports JPG, PNG, WebP and ZIP packaging and export without uploading images. V0.1 desktop offline version purchased for ¥29.90 once, AI-assisted development",
+  "at": "2026-12-24"
+ },
+ "main-20261224-zhangglnuo-art-allswap-address-validator": {
+  "descEn": "Pure browser-side multi-chain encrypted address and Memo/Tag format verification tool, supporting local verification and cross-chain address anti-collision detection of 12 mainnet chains such as EVM (EIP-55), BTC, TRON, Solana, TON, XRP, etc., no need to log in and zero network requests",
+  "at": "2026-12-24"
+ },
+ "main-20261224-qtxsnwwb-山河岁时": {
+  "descEn": "The Chinese history timeline is equipped with a historical map, which can deduce 143 battles step by step, and you can also go shopping in nine ancient capitals such as Chang'an and Bianjing; it is free and no registration is required",
+  "at": "2026-12-24"
+ },
+ "main-20261224-linky-aiinlink-surprise-gifty": {
+  "descEn": "An online surprise gift service platform where you can select virtual gifts such as flowers, teddy bears, chocolates, and Christmas trees, add personalized text and photos, package them beautifully, and generate a private link to send to the other party.",
+  "at": "2026-12-24"
+ },
+ "main-20261224-yitiaodayu8885-星幕礼台": {
+  "descEn": "Windows offline annual meeting lottery tool, supports 1-2000 people, double number coupons and verification by number to receive prizes. A fixed sample of 12 people can be tried for free. The standard version is 19.90 yuan (AI-assisted development)",
+  "at": "2026-12-24"
+ },
+ "main-20261224-yinvoke-airpords": {
+  "descEn": "Allow Android phones to manage AirPods like an iPhone, supporting connection pop-ups, power display, noise reduction switching, equalizer, gesture settings and desktop widgets. Free, open source, ad-free, no root required (full control requires Android 17+, subject to device compatibility).",
+  "at": "2026-12-24"
+ },
+ "programmer-20261224-nativeidea-dev-nativeidea": {
+  "descEn": "A cross-platform native desktop IDE built on pure Go and NSGo (no Electron, no WebView, no JVM, Apache-2.0), macOS ARM64 DMG is only 51.6 MiB, Apple M3 Pro measured cold boot time of 383.7 ms, supports 60+ file types Tree-sitter highlighting, multi-language LSP/DAP, Git three-party merge, SSH remote development and Ed25519 Signed native plug-in, covering macOS/Windows/Linux six terminals",
+  "at": "2026-12-24"
+ },
+ "programmer-20261224-bitcoinnewbee-川行-pickleport": {
+  "descEn": "A model API transfer station for adults to study and work. GPT, Claude, and Gemini can be accessed by series in programming assistants and self-built applications. Alipay starts from 5 yuan to recharge, and billing is based on volume. Usage and deductions can be checked on a case-by-case basis.",
+  "at": "2026-12-24"
+ },
+ "programmer-20261224-zhangglnuo-art-rdvcc-跨境支付虚拟卡": {
+  "descEn": "Visa/Mastercard virtual credit card platform for personal overseas consumption, AI tool subscription, independent website and advertising, supporting US BIN one-card one-use and 3DS verification",
+  "at": "2026-12-24"
+ },
+ "programmer-20261224-yinvoke-foxlet-translate": {
+  "descEn": "High-performance offline translation SDK for Android, supports 54 languages ​​and 106 translation directions, is optimized for ARM64, the SDK is only about 2.8 MB (models can be downloaded on demand), provides Kotlin API, and is free and open source.",
+  "at": "2026-12-24"
+ },
+ "game-20261224-accsci-vibehub": {
+  "descEn": "AI web game and web application distribution platform, all works can be played immediately with a click of a browser, no need to download and install, supports online rooms, cloud archives, creative workshop Mod and CLI/Agent one-click publishing",
+  "at": "2026-12-24"
+ },
+ "game-20261221-icodewoodsgames-回声档案-echo-files": {
+  "descEn": "The English detective web game that relies on hearing to solve crimes can be opened in China; listen to the dubbing testimony of the witness, catch the word that changes the case (time, negative words, change of words), and pin the recording to the evidence to close the case; each sentence can be replayed, slowed down, and then dictated, read, and recalled with the same voice the next day; English subtitles can be turned on in Chinese and English, and can be played on mobile phones and computers; the first five cases are free, no registration, no advertising, and the progress is only stored on the local machine; Chapters 2 to 6 can be bought out for 2.99 at a time US dollars, payment can be made with Alipay; pictures and dubbing are generated by AI, and codes and text are written with AI assistance",
+  "at": "2026-12-24"
  }
 }

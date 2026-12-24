@@ -418,5 +418,37 @@
   "evanw/esbuild": {
     "zh": "速度极快的网络捆绑器",
     "by": "mt"
+  },
+  "google-gemini/demolab": {
+    "zh": "用于构建和重现 Gemini 模型演示的技能、提示和脚本",
+    "by": "mt"
+  },
+  "f/prompts.chat": {
+    "zh": "F.K.A.很棒的 ChatGPT 提示",
+    "by": "mt"
+  },
+  "berriai/litellm": {
+    "zh": "最快、最精简的AI网关",
+    "by": "mt"
+  },
+  "anthropics/sandbox-runtime": {
+    "zh": "一种轻量级沙箱工具，用于在操作系统级别对任意进程实施文件系统和网络限制，而无需容器",
+    "by": "mt"
+  },
+  "pydantic/monty": {
+    "zh": "一个安全的 Python 沙箱，用 Rust 编写，用于 AI 编写的代码",
+    "by": "mt"
+  },
+  "thysrael/horizon": {
+    "zh": "您自己的人工智能新闻雷达",
+    "by": "mt"
+  },
+  "x119/openihu": {
+    "zh": "掌控您的沃尔沃",
+    "by": "mt"
+  },
+  "wondelai/skills": {
+    "zh": "Wondel.ai 代理技能 — 畅销书籍中的商业、营销、用户体验和编码框架",
+    "by": "mt"
   }
 }
