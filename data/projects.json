@@ -4,20 +4,20 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-25T14:42:05.201Z",
-  "upstreamHash": "ff3461fea7884ed18819b03c661380b4935adb29e57210c3884955d35b3f2985",
+  "generatedAt": "2026-12-25T19:17:39.920Z",
+  "upstreamHash": "4804d0ba381aeda5e0a9e6b3f674c38edb377a6345d34c518dd7cc807b3801ea",
   "counts": {
-    "total": 4905,
-    "main": 4033,
+    "total": 4906,
+    "main": 4034,
     "programmer": 605,
     "game": 267,
     "custom": 222
   },
   "categoryCounts": {
+    "音视频": 900,
     "开发工具": 1036,
     "免费工具": 1442,
     "图片工具": 941,
-    "音视频": 899,
     "游戏娱乐": 290,
     "浏览器扩展": 669,
     "AI 工具": 1742,
@@ -28,6 +28,28 @@
     "社交社区": 167
   },
   "projects": [
+    {
+      "id": "main-20261226-sunly93-tabry",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "sunly93",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sunly93"
+        }
+      ],
+      "name": "Tabry",
+      "url": "https://tabry.maxoneai.com",
+      "status": "online",
+      "description": "在 iPhone、iPad 与 Mac 的 Safari 里拦截广告、运行油猴脚本、保存网页视频并生成端侧离线双语字幕，全本机运行零追踪",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261225-otterpier-寻獭",
       "edition": "main",
