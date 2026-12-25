@@ -1,10 +1,40 @@
-# AI 独立制造所 · 全部产品清单（4897）
+# AI 独立制造所 · 全部产品清单（4905）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-25（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4025）
+## 大众产品（4033）
+
+- **[寻獭](https://www.otterpier.com/otterseek/)** — 开发者 OtterPier · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-6e2953.html)
+  文件搜索工具，移动硬盘拔下后也能搜到里面的文件，并告诉你该接哪块盘，支持 Mac 和 Windows，离线搜索免费
+
+- **[归港](https://www.otterpier.com/armoredvehicle/)** — 开发者 OtterPier · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-6e29bc.html)
+  照片和文件备份工具，把安卓手机和电脑里的内容备份到自己的 NAS，误删或改过的旧版本都能取回，备份和取回免费
+
+- **[splitclip](https://github.com/hgcsama-ctrl/splitclip)** — 开发者 hgcsama · 音视频 / 开发工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/splitclip.html)
+  长视频剪短片工具，选片段、改字幕、选画面、导出共四步，自动听写字幕，支持双语排版，一次导出抖音、小红书、B 站的尺寸；Windows 解压双击即用，免费开源，无需注册，视频不上传
+
+- **[有回响 Echo](https://chromewebstore.google.com/detail/%E6%9C%89%E5%9B%9E%E5%93%8D-echo/lkidlbamflbofgpdhblnmbbnkiagihjp)** — 开发者 CallMeMing（上海） · 音视频 / 浏览器扩展 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/echo-2dab54.html)
+  为小宇宙播客创作者提供数据归档、播放与订阅趋势分析的浏览器插件，支持单集数据导出、订阅统计归档和每日数据对比，另有单日/区间/总览与月度报告、运营记事和 JSON 备份恢复
+
+- **[AI汇客-公司制度文档问答助手（RAG）](https://www.aihkjz.com/products/raglib)** — 开发者 AIHuiKe · AI 工具 / 文档办公 / 开发工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/ai-rag.html)
+  支持离线部署的高精度本地 RAG 知识库与智能检索工具。支持 PDF、Word、Markdown 等多格式文档秒级切片与向量化，无需上传云端即可实现高准确率语义搜索与私有大模型问答，保障核心数据绝对安全
+
+- **[CrawlRoute](https://crawlroute.com/zh/)** — 开发者 Ethan Wood · AI 工具 / 效率工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/crawlroute.html)
+  爬虫与数据采集工具导航，按「写代码自建爬虫 / 不写代码采集 / 给 AI 接网页数据」三类场景整理开源框架、浏览器自动化、无代码采集、抓取 API 与代理等 98 个工具与资源，可搜索、分类筛选和本地收藏，中英双语，免费无需注册
+
+- **[Tingo 听过](https://tancheng33.github.io/tingo/)** — 开发者 tancheng33 · AI 工具 / 音视频 / 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/tingo.html)
+  AI 会议纪要桌面应用，纪要里的时间戳点一下就能回听原话；录音和转写都在本机完成，不上传录音，支持 Windows x64 和 Apple 芯片 Mac，免费开源
+
+- **[搜盘岛考勤表](https://soupandao.top/r/attendance-2027)** — 开发者 qiaoke203 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-48af54.html)
+  选好月份就能免费打印 15 人考勤空表，上午和下午分开记，无需登录。2027 年全年 Excel 通过夸克网盘领取，可能需要登录，站方可能获得推广收益
+
+- **[Keelquota 账单核对试用](https://keelquota-pilot.thanhthiet51.chatgpt.site/?lang=zh)** — 开发者 zdfgu113 · 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/keelquota.html)
+  免费对账练习，用两轮各 12 笔模拟账单对比手动核对和工具提示下的用时、漏查与误报，无需登录或上传公司资料
+
+- **[挺靠谱](https://tingkaopu.com)** — 开发者 Mirai · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-836fbf.html)
+  按任务挑 AI 工具的推荐站，收录 689 个工具（181 个国内可直连），28 个常见任务各给首选和备选，标明收费与国内能否直接打开，免登录免费浏览
 
 - **[黑客松日历](https://hackathon.51winwin.com/)** — 开发者 jordanxjason08-ironman · 效率工具 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-e49c03.html)
   中文黑客松赛事目录，可筛选国内和全球线上比赛，查看报名截止日、作品提交时间及官方入口，免费浏览无需注册
@@ -1343,12 +1373,6 @@
 
 - **[TikAce](https://tikace.com/zh-cn)** — 开发者 sheldonix · 图片工具 / 音视频 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/tikace.html)
   TikTok 作品备份工具，粘贴自己或获授权的公开作品链接，按需勾选图集照片并按原顺序打包成 ZIP，也可从视频导出 MP3，免注册
-
-- **[Kismets AI · 紫微](https://ziwei.fatehash.com/zh?utm_source=github&utm_medium=referral&utm_campaign=ziwei_entry&utm_content=indiecn)** — 开发者 setro1403 · AI 工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/kismets-ai.html)
-  紫微斗数排盘工具，选出生城市后可看真太阳时校准前后是否跨时辰；登录后可免费排盘和查看性格速览，深入解读需积分，仅供成年人娱乐参考
-
-- **[坐一会儿](https://kismets.ai/zuo/?room=rain&from=indiecn)** — 开发者 setro1403 · 社交社区 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-d86636.html)
-  免注册的在线打坐房间，听雨坐三分钟，也可以建一间小院发给朋友，各自决定何时开始、坐多久，不用开摄像头或聊天
 
 - **[造物主](https://wyanhub.com/godmode/)** — 开发者 微言 · 未分类 · 已上线 · 收录 2026-12-13 · [详情页](https://indiemaker.cn/p/project-72b515.html)
   互动星空创作工具，用鼠标或摄像头手势点亮星星，把一句话写进星空，再将这片星空保存为 PNG 星图
@@ -4797,6 +4821,18 @@
 - **[Real Job Work From Home](https://realjobworkfromhome.com/)** — 开发者 fengmao · 免费工具 · 已上线 · 收录 2026-09-08 · [详情页](https://indiemaker.cn/p/real-job-work-from-home.html)
   远程岗位检索网站，无需注册即可免费浏览，支持关键词、岗位类别、雇佣类型及已披露薪资筛选，并提供雇主申请入口
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 fengmao · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-09-08 · [详情页](https://indiemaker.cn/p/ai-79c776.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 fengmao · 开发工具 / 免费工具 · 已上线 · 收录 2026-09-08 · [详情页](https://indiemaker.cn/p/project-dd27c6.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 fengmao · 开发工具 · 已上线 · 收录 2026-09-08 · [详情页](https://indiemaker.cn/p/project-0e99c1.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 fengmao · 浏览器扩展 · 已上线 · 收录 2026-09-08 · [详情页](https://indiemaker.cn/p/project-0e9e41.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[ScribeFlash](https://scribeflash.com/?utm_source=github)** — 开发者 aiScribeFlash（北京） · AI 工具 · 已上线 · 收录 2026-09-07 · [详情页](https://indiemaker.cn/p/scribeflash.html)
   面向产品、市场与用户研究团队的 AI 研究工作台，帮助你把客户访谈快速转化为有证据支撑的洞察与专业研究报告。你可以上传访谈、查看和编辑转录内容、按研究问题整理答案、对比不同参与者、沉淀关键证据，并跨多场访谈发现主题、趋势和共识。每条 Finding 都可追溯到原始引用，让团队更快分析、更放心验证，也更容易输出可分享、可执行的研究结论
 
@@ -4829,18 +4865,6 @@
 
 - **[HTMLShare](https://hosthtmlfile.com/)** — 开发者 zeroXu1 · 开发工具 · 已上线 · 收录 2026-09-04 · [详情页](https://indiemaker.cn/p/htmlshare.html)
   将静态 HTML 发布为可分享的预览链接，方便快速分享和评审原型页面，无需 Git、生产部署和注册账号
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 zeroXu1 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-09-04 · [详情页](https://indiemaker.cn/p/ai-a8b31b.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 zeroXu1 · 开发工具 / 免费工具 · 已上线 · 收录 2026-09-04 · [详情页](https://indiemaker.cn/p/project-18bc91.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 zeroXu1 · 开发工具 · 已上线 · 收录 2026-09-04 · [详情页](https://indiemaker.cn/p/project-426b01.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 zeroXu1 · 浏览器扩展 · 已上线 · 收录 2026-09-04 · [详情页](https://indiemaker.cn/p/project-426f81.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[RGB TO CMYK](https://rgbtocmyk.net/)** — 开发者 Seagnson · 未分类 · 已上线 · 收录 2026-09-03 · [详情页](https://indiemaker.cn/p/rgb-to-cmyk.html)
   基于印刷行业专业色彩转换引擎设计的 RGB 转 CMYK 在线工具，支持内置及自定义 ICC 配置文件，实现无与伦比的色彩保真度
@@ -13784,7 +13808,7 @@
 - **[平面算法](https://github.com/huifer/planar_algorithm)** — 开发者 huifer（杭州） · 未分类 · 已上线 · 收录 2020-03-04 · [详情页](https://indiemaker.cn/p/project-a091e6.html)
   平面几何算法
 
-- **[Echo](https://github.com/timi-liuliang/echo)** — 开发者 Captain（深圳） · 游戏娱乐 · 已上线 · 收录 2020-02-29 · [详情页](https://indiemaker.cn/p/echo.html)
+- **[Echo](https://github.com/timi-liuliang/echo)** — 开发者 Captain（深圳） · 游戏娱乐 · 已上线 · 收录 2020-02-29 · [详情页](https://indiemaker.cn/p/echo-3f656e.html)
   新建中的跨平台游戏引擎
 
 - **[HFish](https://github.com/hacklcx/HFish)** — 开发者 SanJin（北京） · 免费工具 · 已上线 · 收录 2020-01-16 · [详情页](https://indiemaker.cn/p/hfish.html)
