@@ -4,30 +4,448 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-26T07:14:30.002Z",
-  "upstreamHash": "9609b4bc331e775faa5d19a02de3ea732a766cb4780f5993aefb4bde64b3df9c",
+  "generatedAt": "2026-12-26T14:06:03.180Z",
+  "upstreamHash": "b5ea6468adebb1f984e9130013350c74ce96032709a4d492fb70603fc9d6fc0b",
   "counts": {
-    "total": 4936,
-    "main": 4056,
-    "programmer": 607,
-    "game": 273,
+    "total": 4954,
+    "main": 4071,
+    "programmer": 608,
+    "game": 275,
     "custom": 222
   },
   "categoryCounts": {
-    "AI 工具": 1754,
-    "音视频": 909,
-    "图片工具": 948,
-    "效率工具": 691,
-    "免费工具": 1460,
-    "文档办公": 569,
-    "开发工具": 1042,
-    "浏览器扩展": 675,
-    "游戏娱乐": 291,
+    "开发工具": 1050,
+    "免费工具": 1468,
+    "AI 工具": 1761,
+    "音视频": 911,
+    "浏览器扩展": 680,
+    "文档办公": 572,
     "生活服务": 178,
-    "教育学习": 279,
-    "社交社区": 167
+    "社交社区": 168,
+    "图片工具": 949,
+    "效率工具": 691,
+    "游戏娱乐": 293,
+    "教育学习": 278
   },
   "projects": [
+    {
+      "id": "main-20261226-snaillu-水景集-aquafolio",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "snail",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/snaillu"
+        }
+      ],
+      "name": "水景集（AquaFolio）",
+      "url": "https://www.ibenkuo.com/pc",
+      "status": "online",
+      "description": "在线水族箱规划工具，提供 3D 布局、物种资料和水族指南",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-ifer47-markeron",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "ifer47",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ifer47"
+        }
+      ],
+      "name": "MarkerOn",
+      "url": "https://markeron.cn/",
+      "status": "online",
+      "description": "共享屏幕讲课时，直接在网页上圈出重点，按 X 保留圈画并继续操作网页。支持 Windows 和 macOS，免费开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/ifer47/markeron"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-zfz-star-箱算簿",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "zfz-star",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zfz-star"
+        }
+      ],
+      "name": "箱算簿",
+      "url": "https://xiangsuanbu.joviallobster1024.chatgpt.site/",
+      "status": "online",
+      "description": "装箱报价工具，输入商品尺寸、重量和件数，按纸箱内外尺寸与限重组合选箱，逐箱比较运费和包材费，生成不含成本的客户报价。单品免费免登录，本地计算，另有付费离线批量版（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-xiba778-cell-小炉账",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "xiba778-cell",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/xiba778-cell"
+        }
+      ],
+      "name": "小炉账",
+      "url": "https://zhuankuai.com/o/bread/u8V6Y9Pyp",
+      "status": "online",
+      "description": "私房烘焙团单离线工具，按配方与库存算出要买几包原料，区分采购支出和实际耗用，导出不含成本的客户报价图。电脑端买断 6.90 元，Codex 协助开发与投稿",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-huanghe0932-rgb-superstorm-字幕",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "huanghe0932-rgb",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/huanghe0932-rgb"
+        }
+      ],
+      "name": "Superstorm 字幕",
+      "url": "https://huanghe0932-rgb.github.io/superstorm-subtitle/",
+      "status": "online",
+      "description": "在浏览器本地将起点对齐的中英文 LRC 和 SRT 合成双语字幕，去重、修剪重叠并导出 SRT",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/huanghe0932-rgb/superstorm-subtitle"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-huanghe0932-rgb-superstorm-psd",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "huanghe0932-rgb",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/huanghe0932-rgb"
+        }
+      ],
+      "name": "Superstorm PSD",
+      "url": "https://huanghe0932-rgb.github.io/superstorm-psd/",
+      "status": "online",
+      "description": "下载分层海报模板直接改字，或用 Windows 免安装版替换文案并导出 PSD 和 PNG",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/huanghe0932-rgb/superstorm-psd"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-dmx12138-库存贴纸助手",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "dmx12138",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dmx12138"
+        }
+      ],
+      "name": "库存贴纸助手",
+      "url": "https://sku-label-print.grey-bud-2177.chatgpt.site/",
+      "status": "online",
+      "description": "库存标签排版工具，按表格里的件数生成条码和二维码，保留货号前导零。网页可免费试印 6 张样标，离线版支持导入自己的表格和检查重复货号，支付宝 SkillPay 一次买断 9.90 元（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-2011185725jk-ctrl-竞赛助手",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "2011185725jk-ctrl",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/2011185725jk-ctrl"
+        }
+      ],
+      "name": "竞赛助手",
+      "url": "https://2011185725jk-ctrl.github.io/write-competition-application/",
+      "status": "online",
+      "description": "按选题查挑战杯、国创赛和数学建模获奖作品，对照同一团队的答辩 PPT 和技术文档，核对奖项出处",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/2011185725jk-ctrl/write-competition-application"
+        }
+      ],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-aurthur-decorate-my-birthday-cake",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "aurthur",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aurthur"
+        }
+      ],
+      "name": "Decorate My Birthday Cake",
+      "url": "https://decoratemybirthdaycake.com/",
+      "status": "online",
+      "description": "异地好友可以用同一个链接接力装饰生日蛋糕，把祝福藏进礼物，等寿星生日当天吹灭蜡烛、逐个拆开",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-guoxiangzu-小猫地图",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "GuoxiangZu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/GuoxiangZu"
+        }
+      ],
+      "name": "小猫地图",
+      "url": "https://xiaomaoditu.tora2-9536.chatgpt.site/",
+      "status": "online",
+      "description": "微信小程序，在地图上记录街头遇见的小猫，给自家猫建档，在猫圈分享日常。微信搜「小猫地图」即可使用",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-guoxiangzu-拾光年会抽奖工具",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "GuoxiangZu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/GuoxiangZu"
+        }
+      ],
+      "name": "拾光年会抽奖工具",
+      "url": "https://shiguang-events.tora2-9536.chatgpt.site/",
+      "status": "online",
+      "description": "年会离线大屏抽奖工具，从 Excel 导入名单，缺席可补抽，换电脑可用备份接着抽，结束导出领奖表。网页可用虚构名单免费试抽，电脑基础版 39 元（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-jiuyue0820-aelunae",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "JiuYue0820",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/JiuYue0820"
+        }
+      ],
+      "name": "Aelunae",
+      "url": "https://aelunae.com/",
+      "status": "online",
+      "description": "能听你改主意的 AI 桌面助手，操作指定窗口时可以开口纠正，任务交到后台后还能接着聊。支持 Windows、Mac 和 Linux，桌面语音需另配本地模型",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/JiuYue0820/Aelunae/blob/main/README.zh-CN.md"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-junjunup-榫卯",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "junjunup",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/junjunup"
+        }
+      ],
+      "name": "榫卯",
+      "url": "https://junjunup.github.io/sunmao/",
+      "status": "online",
+      "description": "在浏览器里亲手拆开一把明式圈椅和 22 种中国榫卯，可以剖开看里面，也能下载 3D 打印文件，中英双语，不用注册",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/junjunup/sunmao"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-farrahli88-谈话吧",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "Farrahli88",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Farrahli88"
+        }
+      ],
+      "name": "谈话吧",
+      "url": "https://www.tanhuaba.com",
+      "status": "online",
+      "description": "AI 陪你聊天的倾听陪伴网站，也叫 AI 树洞。有 18 位 AI 陪聊员，可一对一聊天，也可进入聊天室；还能按聊天心情写原创歌曲，或把对话整理成小品。全站付费，聊天按分钟计费，也可选月卡、半年或包年",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "社交社区"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-farrahli88-映潮ai",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "Farrahli88",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Farrahli88"
+        }
+      ],
+      "name": "映潮AI",
+      "url": "https://aizaizheli.com",
+      "status": "online",
+      "description": "面向运营的推广文案工具，输入产品网址或产品介绍，或上传产品图片、视频，按抖音、小红书、微信视频号、快手、哔哩哔哩分别生成推广文案和短视频脚本草稿，并附合规自检",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-aisearchhq-nanobananagen",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "aiSearchHQ",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aiSearchHQ"
+        }
+      ],
+      "name": "NanoBananaGen",
+      "url": "https://nanobananagen.com",
+      "status": "online",
+      "description": "把 Nano Banana 3、Pro 和 2.1 放在同一个浏览器工作区的 AI 图片工作室，支持只替换或调整画面中的单个对象而保留其余部分、把图片拆成对齐的透明 PNG 图层导出到 Figma / Photoshop、生成原生 RGBA 透明抠图、编辑 SVG 模板并最高导出 8K；Google 登录送 6 个免费体验积分，$19/月起含商用授权，生成失败自动退积分",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-q1402345770-design-词境-lexverse",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "q1402345770-design",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/q1402345770-design"
+        }
+      ],
+      "name": "词境 LexVerse",
+      "url": "https://www.hsyserp.com/",
+      "status": "online",
+      "description": "听音看中文逐词敲英文，零基础到雅思G类的免费闯关练习",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261226-yygmind-aigc-ultra-prompt",
       "edition": "main",
@@ -47,30 +465,6 @@
       "extraLinks": [],
       "categories": [
         "AI 工具",
-        "音视频"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261226-songxing920-voloreel",
-      "edition": "main",
-      "addedAt": "2026-12-26",
-      "maker": "SongXing920",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/SongXing920"
-        }
-      ],
-      "name": "VoloReel",
-      "url": "https://voloreel.com/zh",
-      "status": "online",
-      "description": "在一个工作区内使用多款 AI 模型创作图片与首帧视频，提交前实时显示积分报价，结果私密保存并支持直接下载",
-      "extraLinks": [],
-      "categories": [
-        "AI 工具",
-        "图片工具",
         "音视频"
       ],
       "source": "upstream"
@@ -559,6 +953,36 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261226-vika2603-insights-洞察",
+      "edition": "programmer",
+      "addedAt": "2026-12-26",
+      "maker": "vika2603",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vika2603"
+        }
+      ],
+      "name": "Insights 洞察",
+      "url": "https://github.com/vika2603/magpie-insights",
+      "status": "online",
+      "description": "AI 编程用量分析插件，预测哪个订阅账号会先用完，按模型和项目拆开 Claude Code、Codex 花的钱，请求失败会说明原因和要不要处理，也可以直接问 AI。需先安装本地网关 magpie，MIT 开源免费",
+      "extraLinks": [
+        {
+          "label": "一键安装",
+          "url": "https://usemagpie.ai/p/magpie-insights"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261226-leonezz-token-island",
       "edition": "programmer",
       "addedAt": "2026-12-26",
@@ -607,6 +1031,53 @@
       "categories": [
         "AI 工具",
         "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261226-thedogb-playretrohub",
+      "edition": "game",
+      "addedAt": "2026-12-26",
+      "maker": "bartender",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/thedogb"
+        }
+      ],
+      "name": "PlayRetroHub",
+      "url": "https://playretrohub.com/",
+      "status": "online",
+      "description": "在浏览器里免费游玩 14,000+ 款经典复古游戏（NES、SNES、GBA、Mega Drive、Game Boy、N64 等），无需下载或注册，支持存档与双人游玩",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261226-diaozxin007-bookillion",
+      "edition": "game",
+      "addedAt": "2026-12-26",
+      "maker": "犀利豆",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/diaozxin007"
+        }
+      ],
+      "name": "Bookillion",
+      "url": "https://bookillion.app/",
+      "status": "online",
+      "description": "英文文学问答游戏，每天 7 道题，每题 25 秒，按提示填写书名或角色名，答案越少见，火箭飞得越远，支持无限练习（免费）",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
         "免费工具"
       ],
       "source": "upstream"
@@ -15945,25 +16416,6 @@
       "categories": [
         "图片工具",
         "免费工具"
-      ],
-      "source": "custom"
-    },
-    {
-      "id": "custom-20261212-112",
-      "edition": "main",
-      "addedAt": "2026-12-12",
-      "maker": "水景集团队",
-      "city": "",
-      "makerLinks": [],
-      "name": "水景集",
-      "url": "https://www.ibenkuo.com/pc",
-      "status": "online",
-      "description": "水族爱好者可以先在浏览器中规划3D鱼缸造景、构思石材沉木与水草布局,再查阅鱼类水草等物种百科和养护指南;PC端全部功能免费,支持中文和英文。",
-      "extraLinks": [],
-      "categories": [
-        "免费工具",
-        "教育学习",
-        "生活服务"
       ],
       "source": "custom"
     },
@@ -48597,6 +49049,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260917-selenium39-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-09-17",
+      "maker": "Selenium39",
+      "city": "广州",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Selenium39"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260917-selenium39-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-09-17",
+      "maker": "Selenium39",
+      "city": "广州",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Selenium39"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260917-selenium39-独立星球",
+      "edition": "main",
+      "addedAt": "2026-09-17",
+      "maker": "Selenium39",
+      "city": "广州",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Selenium39"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260917-selenium39-独立观察",
+      "edition": "main",
+      "addedAt": "2026-09-17",
+      "maker": "Selenium39",
+      "city": "广州",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Selenium39"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260917-qiuner-birdview",
       "edition": "programmer",
       "addedAt": "2026-09-17",
@@ -49304,117 +49867,6 @@
       "extraLinks": [],
       "categories": [
         "AI 工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260911-codaaiteam-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-09-11",
-      "maker": "C2Anime Team",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/codaaiteam"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260911-codaaiteam-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-09-11",
-      "maker": "C2Anime Team",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/codaaiteam"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260911-codaaiteam-独立星球",
-      "edition": "main",
-      "addedAt": "2026-09-11",
-      "maker": "C2Anime Team",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/codaaiteam"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260911-codaaiteam-独立观察",
-      "edition": "main",
-      "addedAt": "2026-09-11",
-      "maker": "C2Anime Team",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/codaaiteam"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
