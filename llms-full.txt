@@ -1,10 +1,25 @@
-# AI 独立制造所 · 全部产品清单（4954）
+# AI 独立制造所 · 全部产品清单（4970）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2026-12-26（北京时间）
+> 更新时间：2026-12-27（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4071）
+## 大众产品（4081）
+
+- **[运费核对台](https://waybill-audit.cappedwalrus128.chatgpt.site/)** — 开发者 2548203147-debug · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-388cdc.html)
+  电商快递运费核对工具，按协议价算首重、续重和账单差额，能看出 1.50 kg 和 1.51 kg 为什么可能差一档续重费，可复制明细与快递公司复核。单票网页免费免登录，数据在浏览器本地计算。电脑批量对账版 29.90 元买断。由 OpenAI Codex 辅助开发并投稿
+
+- **[回棚单](https://zhuankuai.com/o/bread/u25OR4wDQ)** — 开发者 知数 AI · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-defe08.html)
+  配音台本核对工具，按固定编号对比两版台词，标出改词、换角和标点变化。即使行数不变也能找出一删一增，逐句确认后分角色导出补录清单。电脑浏览器离线使用，内置示例免费体验，自带台本版 9.90 元买断。使用 OpenAI Codex 开发并投稿
+
+- **[MatchSheet](https://sen2450yang.github.io/matchsheet-local/)** — 开发者 LedgerLensLab · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/matchsheet.html)
+  在浏览器里按编号核对两份 CSV，点开差异就能查回原表行号。自带两边合计都是 388.50 元却有 4 个编号对不上的样例。免注册、免费，可下载单文件离线用，另有付费批量版。用 OpenAI Codex 开发并投稿
+
+- **[小聚AA账本](https://ringer520.github.io/xiaoju-aa-ledger/)** — 开发者 ringer520 · AI 工具 / 生活服务 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/aa-4a6402.html)
+  免登录聚餐出游 AA 记账微信小程序，支持按金额分摊、拼单满减按比例折算、AI 小票识图、多账本跨局互抵与锯齿票据对账长图，永久免费无需注册
+
+- **[Star Bot](https://github.com/xpanagix/harness-bot)** — 开发者 xpanagix · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/star-bot.html)
+  把几个 AI 拉进一个群开圆桌讨论，有人查资料、有人写代码、有人挑毛病，最后自动汇总成报告；支持宠物外观与人设长期记忆、定时任务自动把结果推到手机。Flutter + FastAPI 开发，安卓开源（MIT），填入自己的模型 API Key 即可用
 
 - **[水景集（AquaFolio）](https://www.ibenkuo.com/pc)** — 开发者 snail · 未分类 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/aquafolio.html)
   在线水族箱规划工具，提供 3D 布局、物种资料和水族指南
@@ -117,6 +132,15 @@
 - **[Tabry](https://tabry.maxoneai.com)** — 开发者 sunly93 · 音视频 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/tabry.html)
   在 iPhone、iPad 与 Mac 的 Safari 里拦截广告、运行油猴脚本、保存网页视频并生成端侧离线双语字幕，全本机运行零追踪
 
+- **[Poople Archive](https://poople.run/poople-archive/)** — 开发者 Dusangrm · 游戏娱乐 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/poople-archive.html)
+  按期号查找往日 Poople 单词阶梯,回看每一步换了哪个字母,比较从起始词走到目标词的不同路线。
+
+- **[Chuggy Game](https://chuggygame.com/)** — 开发者 Dusangrm · 游戏娱乐 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/chuggy-game.html)
+  每天七站的英文反向问答游戏。站牌先给出答案,玩家自己写出合适的问题,拿到车票后继续往上走。
+
+- **[LoopBatch](https://audiobpmcalculator.com/)** — 开发者 LoopBatch · 免费工具 / 音视频 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/loopbatch.html)
+  DJ 和制作人可以在浏览器里测出短采样的 BPM,一次给最多三段 WAV 或 MP3 的文件名加上速度标签,打包下载。音频留在本机。
+
 - **[寻獭](https://www.otterpier.com/otterseek/)** — 开发者 OtterPier · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-6e2953.html)
   文件搜索工具，移动硬盘拔下后也能搜到里面的文件，并告诉你该接哪块盘，支持 Mac 和 Windows，离线搜索免费
 
@@ -206,6 +230,12 @@
 
 - **[ExportFerry Bills](https://exportferry.com/odoo-vendor-bill-pdfs/#zh)** — 开发者 mic-david · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/exportferry-bills.html)
   Odoo 采购账单附件导出工具，用同一份备份里的 dump.sql 和 filestore 找到已过账账单直接关联的 PDF，按公司、供应商和账单分开保存同名文件，免费试查，批量导出买断 19 美元（适用税另计）
+
+- **[ExportFerry Conversations](https://exportferry.com/osticket-export-replies/#zh)** — 开发者 mic-david · 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/exportferry-conversations.html)
+  osTicket 工单对话导出工具，在本机从 SQL 备份提取来信和回复，按消息导出 CSV 或按工单导出 JSONL，不含附件。免费导出最早两张符合条件的工单，批量版一次性 12 美元（适用税另计）
+
+- **[ExportFerry Vendor](https://exportferry.com/vendor-bill-file-matching/#zh)** — 开发者 mic-david · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/exportferry-vendor.html)
+  采购发票原件核对工具，用账单 CSV 和 PDF 目录，或用 ERPNext 15 或 16 的同批备份，在本机按路径区分不同供应商的同名 PDF。免费预览清单前三条，批量版一次性 29 美元（适用税另计）
 
 - **[HiHD](https://hihd.io/)** — 开发者 weiyuan zhou · AI 工具 / 图片工具 / 音视频 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/hihd.html)
   在线 AI 视觉创作工具，可根据上传的商品参考图生成商品摄影图、服装模特图和短视频，并保持商品外形与标签一致；同时支持图生视频、PNG 背景移除和文生图；适合电商卖家、品牌方与营销人员快速制作风格统一的商品视觉素材；英文界面，订阅制，Starter 每月 8.90 美元起（含 400 积分）
@@ -4773,6 +4803,18 @@
 - **[NeatCompress](https://yasuo.app)** — 开发者 DDTer · 图片工具 / 音视频 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-09-20 · [详情页](https://indiemaker.cn/p/neatcompress.html)
   音视频、PDF 和图片的批量压缩工具，用 WebCodecs 硬件加速与 WASM 双引擎在本地处理，文件不上传服务器；支持指定目标大小（微信 25MB/100MB、Discord 10MB/50MB 等）、无损合并、裁剪与转 GIF
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 DDTer · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-09-20 · [详情页](https://indiemaker.cn/p/ai-91fb4b.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 DDTer · 开发工具 / 免费工具 · 已上线 · 收录 2026-09-20 · [详情页](https://indiemaker.cn/p/project-915c56.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 DDTer · 开发工具 · 已上线 · 收录 2026-09-20 · [详情页](https://indiemaker.cn/p/project-3e663f.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 DDTer · 浏览器扩展 · 已上线 · 收录 2026-09-20 · [详情页](https://indiemaker.cn/p/project-3e6abf.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[ImageToImageAI](https://image-to-image-ai.app)** — 开发者 littlePig-zzf · AI 工具 / 图片工具 / 免费工具 · 已上线 · 收录 2026-09-19 · [详情页](https://indiemaker.cn/p/imagetoimageai.html)
   AI 图生图工具，上传图片并用一句话描述修改需求，即可生成产品图、室内设计、人像、贴纸等新图片；支持 GPT Image 2、Nano Banana 2、Nano Banana Pro 模型，中英双语，可免费试用
 
@@ -4802,18 +4844,6 @@
 
 - **[iloveepub](https://iloveepub.com)** — 开发者 Selenium39（广州） · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-09-17 · [详情页](https://indiemaker.cn/p/iloveepub.html)
   浏览器 EPUB 工具（免费），支持压缩、合并、拆分与转换，文件全部在设备本地处理，绝不上传
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Selenium39（广州） · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-09-17 · [详情页](https://indiemaker.cn/p/ai-4698b0.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Selenium39（广州） · 开发工具 / 免费工具 · 已上线 · 收录 2026-09-17 · [详情页](https://indiemaker.cn/p/project-b05d54.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Selenium39（广州） · 开发工具 · 已上线 · 收录 2026-09-17 · [详情页](https://indiemaker.cn/p/project-877a5b.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Selenium39（广州） · 浏览器扩展 · 已上线 · 收录 2026-09-17 · [详情页](https://indiemaker.cn/p/project-877edb.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[云播切片](https://live.zyue.wiki/)** — 开发者 lizhongyue248 · 音视频 · 已上线 · 收录 2026-09-15 · [详情页](https://indiemaker.cn/p/project-16a925.html)
   全自动直播录制、归档与切片平台，开播自动录。市面上唯一一款支持录制弹幕、录制礼物特效和直播间界面完整画面的云平台，云端实时监控与分段保存，方便直播复盘、高清 1080p 直播切片与素材剪辑
@@ -8214,7 +8244,7 @@
 - **[狸语字幕助手](https://apps.microsoft.com/store/detail/9PFLDTV29JFV?cid=DevShareMCLPCS)** — 开发者 BHznJNs · 音视频 · 已上线 · 收录 2025-08-15 · [详情页](https://indiemaker.cn/p/project-9d20df.html)
   让你不开麦也能在直播时“开口”互动的小工具
 
-- **[AA小助手](https://apps.apple.com/app/6749556847)** — 开发者 fzero17 · 未分类 · 已上线 · 收录 2025-08-15 · [详情页](https://indiemaker.cn/p/aa.html)
+- **[AA小助手](https://apps.apple.com/app/6749556847)** — 开发者 fzero17 · 未分类 · 已上线 · 收录 2025-08-15 · [详情页](https://indiemaker.cn/p/aa-aa7cf3.html)
   AA 小助手，一键算清谁该付多少，轻松告别手动算错。
 
 - **[微信小程序-途搭](https://github.com/user-attachments/assets/2437a6c4-b21b-4f00-a7a3-cc8b245106ae)** — 开发者 出逃向量（杭州） · 未分类 · 已上线 · 收录 2025-08-14 · [详情页](https://indiemaker.cn/p/project-7600b7.html)
@@ -12219,7 +12249,19 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（608）
+## 程序员版（612）
+
+- **[Usage Receipt](https://wlgljh.github.io/usage-receipt/#zh)** — 开发者 wlgljh · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/usage-receipt.html)
+  API 用量核算工具，粘贴脱敏的 OpenAI 或 Claude 用量回执，在本地比较两份报价，试算缓存少命中多少会抵消价差
+
+- **[Route Canvas](https://github.com/wlgljh/route-canvas)** — 开发者 wlgljh · 开发工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/route-canvas.html)
+  Windows 上的 SQLite 查询工作台，把请求参数连到表里的列，预览返回的 JSON，还能导出只用 Python 标准库的单文件接口
+
+- **[Worktree Workbench](https://jetbrains-workbench.vercel.app/worktree-workbench/)** — 开发者 hakuitachi · 效率工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/worktree-workbench.html)
+  IntelliJ 平台的 git worktree 管理插件，在一个工具窗口列出每个 worktree 的分支、路径、未提交改动数和领先/落后提交数，可在新窗口打开；本地运行，无遥测，核心功能免费下载，Pro 一次性 $29
+
+- **[Sheet Bench](https://jetbrains-workbench.vercel.app/sheet-bench/)** — 开发者 hakuitachi · 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/sheet-bench.html)
+  在 IntelliJ 平台 IDE 里打开 Excel .xlsx/.xlsm 工作簿的插件，每个工作表一个标签页，支持分页表格、合并单元格、日期与数字格式和搜索；本地运行，无遥测，核心功能免费下载，Pro 一次性 $39
 
 - **[Insights 洞察](https://github.com/vika2603/magpie-insights)** — 开发者 vika2603 · AI 工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/insights.html)
   AI 编程用量分析插件，预测哪个订阅账号会先用完，按模型和项目拆开 Claude Code、Codex 花的钱，请求失败会说明原因和要不要处理，也可以直接问 AI。需先安装本地网关 magpie，MIT 开源免费
@@ -14045,7 +14087,13 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（275）
+## 独立游戏（277）
+
+- **[叙场 Inkstage](https://limengfanqq.github.io/inkstage-demo/)** — 开发者 limengfanqq · 未分类 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/inkstage.html)
+  三篇可以自己选路的中文短故事，共十二个结局，读到一半也能换配色、调字号或回到上一个选择
+
+- **[夜市换班](https://sen2450yang.github.io/night-market-memory/)** — 开发者 LedgerLensLab · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/project-4a9841.html)
+  在十二个摊位里找出熄灯后换掉的货品、猜卷帘后的物件、按顺序记住亮牌路线。三道单人挑战免费，手机浏览器可直接玩，无需注册。另有独立的付费团队活动版。用 OpenAI Codex 开发并投稿
 
 - **[PlayRetroHub](https://playretrohub.com/)** — 开发者 bartender · 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/playretrohub.html)
   在浏览器里免费游玩 14,000+ 款经典复古游戏（NES、SNES、GBA、Mega Drive、Game Boy、N64 等），无需下载或注册，支持存档与双人游玩

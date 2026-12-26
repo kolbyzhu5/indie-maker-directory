@@ -21594,5 +21594,85 @@
  "main-20261226-farrahli88-映潮ai": {
   "descEn": "An operation-oriented promotion copywriting tool. Enter the product URL or product introduction, or upload product pictures and videos. According to Douyin, Xiaohongshu, WeChat video account, Kuaishou, and Bilibili, you can generate promotion copywriting and short video script drafts respectively, with compliance self-inspection.",
   "at": "2026-12-26"
+ },
+ "main-20261225-mic-david-exportferry-vendor": {
+  "descEn": "Purchase invoice original verification tool, using invoice CSV and PDF directories, or using the same batch backup of ERPNext 15 or 16, to distinguish PDFs of the same name from different suppliers by path locally. Free preview of first three listings, bulk version for one-time $29 (excluding applicable taxes)",
+  "at": "2026-12-26"
+ },
+ "main-20260920-ddter-ai-独立制造所": {
+  "descEn": "indiemaker.cn is a free, no-bid ranking directory of independent developers' works. This list is searchable, filterable, and automatically synchronized daily in a visual version that supports retrieval by category and task.",
+  "at": "2026-12-26"
+ },
+ "main-20260920-ddter-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2026-12-26"
+ },
+ "main-20260920-ddter-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2026-12-26"
+ },
+ "main-20260920-ddter-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2026-12-26"
+ },
+ "main-20261227-2548203147-debug-运费核对台": {
+  "descEn": "The e-commerce express freight verification tool calculates the difference between the first weight, the additional weight and the bill based on the agreed price. You can see why there may be a difference in the additional weight fee between 1.50 kg and 1.51 kg. You can copy the details and review them with the express company. The single ticket webpage is free and requires no login, and the data is calculated locally in the browser. Buy out the computer batch reconciliation version for 29.90 yuan. Developed and contributed with assistance from OpenAI Codex",
+  "at": "2026-12-26"
+ },
+ "main-20261227-clj53214-sketch-回棚单": {
+  "descEn": "The dubbing script verification tool compares two versions of lines according to fixed numbers and marks word changes, corner changes, and punctuation changes. Even if the number of lines remains the same, you can still find the deletions and additions. After confirming each line, you can export the supplementary list by role. The computer browser can be used offline, with built-in examples for free experience, and the built-in desktop version can be purchased for 9.90 yuan. Develop and submit using OpenAI Codex",
+  "at": "2026-12-26"
+ },
+ "game-20261227-limengfanqq-叙场-inkstage": {
+  "descEn": "Three short Chinese stories where you can choose your own path, with a total of twelve endings. You can change the color, adjust the font size, or go back to the previous choice halfway through reading.",
+  "at": "2026-12-26"
+ },
+ "main-20261226-sen2450yang-matchsheet": {
+  "descEn": "Check the two CSVs by number in the browser and click on the difference to retrieve the row numbers of the original table. The total price on both sides is 388.50 yuan, but there are 4 examples with mismatched numbers. Registration-free and free, you can download a single file for offline use, and there is also a paid batch version. Developed and submitted using OpenAI Codex",
+  "at": "2026-12-26"
+ },
+ "main-20261226-ringer520-小聚aa账本": {
+  "descEn": "AA accounting WeChat Mini Program for dinner parties and outings without logging in, supports apportionment by amount, pro-rata conversion for full order discounts, AI small ticket image recognition, multi-ledger cross-office mutual offset and jagged bill reconciliation long chart, permanently free without registration",
+  "at": "2026-12-26"
+ },
+ "main-20261226-xpanagix-star-bot": {
+  "descEn": "Bring several AIs into a group for a roundtable discussion. Some people check information, some write code, and some find faults. Finally, they are automatically summarized into a report. It supports long-term memory of pet appearance and human settings, and automatically pushes the results of scheduled tasks to the mobile phone. Flutter + FastAPI development, Android open source (MIT), fill in your own model API Key and it will be available",
+  "at": "2026-12-26"
+ },
+ "programmer-20261226-wlgljh-usage-receipt": {
+  "descEn": "API usage accounting tool, paste desensitized OpenAI or Claude usage receipts, compare the two quotes locally, and try to calculate how many cache misses will offset the price difference.",
+  "at": "2026-12-26"
+ },
+ "programmer-20261226-wlgljh-route-canvas": {
+  "descEn": "SQLite query workbench on Windows, connect request parameters to columns in tables, preview the returned JSON, and export a single-file interface using only the Python standard library",
+  "at": "2026-12-26"
+ },
+ "programmer-20261226-hakuitachi-worktree-workbench": {
+  "descEn": "The git worktree management plug-in for the IntelliJ platform lists the branches, paths, number of uncommitted changes, and number of leading/lagging commits of each worktree in a tool window. It can be opened in a new window; runs locally, without telemetry, and core functions are free to download. Pro costs $29 one-time",
+  "at": "2026-12-26"
+ },
+ "programmer-20261226-hakuitachi-sheet-bench": {
+  "descEn": "Plug-in to open Excel .xlsx/.xlsm workbook in IntelliJ platform IDE, each worksheet has a tab, supports paginated tables, merged cells, date and number formats and search; runs locally, no telemetry, free download of core functions, Pro one-time $39",
+  "at": "2026-12-26"
+ },
+ "game-20261226-sen2450yang-夜市换班": {
+  "descEn": "Find the goods that will be replaced after lights out in the twelve stalls, guess the objects behind the roller blinds, and memorize the route of the illuminated cards in order. The three single-player challenges are free and can be played directly from the mobile browser without registration. There is also an independent paid team activity version. Developed and submitted using OpenAI Codex",
+  "at": "2026-12-26"
+ },
+ "custom-20261226-222": {
+  "descEn": "Search past Poople word ladders by issue number, look back at which letters were changed at each step, and compare the different routes from the starting word to the target word.",
+  "at": "2026-12-26"
+ },
+ "custom-20261226-223": {
+  "descEn": "Seven stops of English reverse quizzes every day. The stop sign gives the answer first, and the player writes the appropriate question himself, and continues walking up after getting the ticket.",
+  "at": "2026-12-26"
+ },
+ "custom-20261226-224": {
+  "descEn": "DJs and producers can measure the BPM of short samples in the browser, add tempo tags to the file names of up to three WAV or MP3 segments at a time, and package and download them. Audio stays on the unit.",
+  "at": "2026-12-26"
+ },
+ "main-20261225-mic-david-exportferry-conversations": {
+  "descEn": "osTicket ticket conversation export tool, extracts letters and replies from SQL backup locally, exports CSV by message or JSONL by ticket, without attachments. Export the first two qualifying work orders for free, with a one-time fee of $12 for the batch version (excluding applicable taxes)",
+  "at": "2026-12-26"
  }
 }

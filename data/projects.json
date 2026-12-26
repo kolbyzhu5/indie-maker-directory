@@ -4,30 +4,185 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-26T14:06:03.180Z",
-  "upstreamHash": "b5ea6468adebb1f984e9130013350c74ce96032709a4d492fb70603fc9d6fc0b",
+  "generatedAt": "2026-12-26T18:01:53.241Z",
+  "upstreamHash": "c1c818137bdf27a57b186ff09f7f56e8405261500f0fd936a97a80409cc029cb",
   "counts": {
-    "total": 4954,
-    "main": 4071,
-    "programmer": 608,
-    "game": 275,
-    "custom": 222
+    "total": 4970,
+    "main": 4081,
+    "programmer": 612,
+    "game": 277,
+    "custom": 225
   },
   "categoryCounts": {
-    "开发工具": 1050,
-    "免费工具": 1468,
-    "AI 工具": 1761,
-    "音视频": 911,
-    "浏览器扩展": 680,
-    "文档办公": 572,
-    "生活服务": 178,
+    "开发工具": 1057,
+    "浏览器扩展": 686,
+    "免费工具": 1479,
+    "AI 工具": 1764,
+    "生活服务": 179,
+    "音视频": 912,
+    "文档办公": 574,
     "社交社区": 168,
     "图片工具": 949,
-    "效率工具": 691,
-    "游戏娱乐": 293,
+    "效率工具": 692,
+    "游戏娱乐": 295,
     "教育学习": 278
   },
   "projects": [
+    {
+      "id": "main-20261227-2548203147-debug-运费核对台",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "2548203147-debug",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/2548203147-debug"
+        }
+      ],
+      "name": "运费核对台",
+      "url": "https://waybill-audit.cappedwalrus128.chatgpt.site/",
+      "status": "online",
+      "description": "电商快递运费核对工具，按协议价算首重、续重和账单差额，能看出 1.50 kg 和 1.51 kg 为什么可能差一档续重费，可复制明细与快递公司复核。单票网页免费免登录，数据在浏览器本地计算。电脑批量对账版 29.90 元买断。由 OpenAI Codex 辅助开发并投稿",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-clj53214-sketch-回棚单",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "知数 AI",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/clj53214-sketch"
+        }
+      ],
+      "name": "回棚单",
+      "url": "https://zhuankuai.com/o/bread/u25OR4wDQ",
+      "status": "online",
+      "description": "配音台本核对工具，按固定编号对比两版台词，标出改词、换角和标点变化。即使行数不变也能找出一删一增，逐句确认后分角色导出补录清单。电脑浏览器离线使用，内置示例免费体验，自带台本版 9.90 元买断。使用 OpenAI Codex 开发并投稿",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261227-limengfanqq-叙场-inkstage",
+      "edition": "game",
+      "addedAt": "2026-12-27",
+      "maker": "limengfanqq",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/limengfanqq"
+        }
+      ],
+      "name": "叙场 Inkstage",
+      "url": "https://limengfanqq.github.io/inkstage-demo/",
+      "status": "online",
+      "description": "三篇可以自己选路的中文短故事，共十二个结局，读到一半也能换配色、调字号或回到上一个选择",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/limengfanqq/inkstage-demo#readme"
+        }
+      ],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-sen2450yang-matchsheet",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "LedgerLensLab",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sen2450yang"
+        }
+      ],
+      "name": "MatchSheet",
+      "url": "https://sen2450yang.github.io/matchsheet-local/",
+      "status": "online",
+      "description": "在浏览器里按编号核对两份 CSV，点开差异就能查回原表行号。自带两边合计都是 388.50 元却有 4 个编号对不上的样例。免注册、免费，可下载单文件离线用，另有付费批量版。用 OpenAI Codex 开发并投稿",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/sen2450yang/matchsheet-local"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-ringer520-小聚aa账本",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "ringer520",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ringer520"
+        }
+      ],
+      "name": "小聚AA账本",
+      "url": "https://ringer520.github.io/xiaoju-aa-ledger/",
+      "status": "online",
+      "description": "免登录聚餐出游 AA 记账微信小程序，支持按金额分摊、拼单满减按比例折算、AI 小票识图、多账本跨局互抵与锯齿票据对账长图，永久免费无需注册",
+      "extraLinks": [
+        {
+          "label": "产品主页与截图",
+          "url": "https://github.com/ringer520/xiaoju-aa-ledger"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261226-xpanagix-star-bot",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "xpanagix",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/xpanagix"
+        }
+      ],
+      "name": "Star Bot",
+      "url": "https://github.com/xpanagix/harness-bot",
+      "status": "online",
+      "description": "把几个 AI 拉进一个群开圆桌讨论，有人查资料、有人写代码、有人挑毛病，最后自动汇总成报告；支持宠物外观与人设长期记忆、定时任务自动把结果推到手机。Flutter + FastAPI 开发，安卓开源（MIT），填入自己的模型 API Key 即可用",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261226-snaillu-水景集-aquafolio",
       "edition": "main",
@@ -953,6 +1108,119 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261226-wlgljh-usage-receipt",
+      "edition": "programmer",
+      "addedAt": "2026-12-26",
+      "maker": "wlgljh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wlgljh"
+        }
+      ],
+      "name": "Usage Receipt",
+      "url": "https://wlgljh.github.io/usage-receipt/#zh",
+      "status": "online",
+      "description": "API 用量核算工具，粘贴脱敏的 OpenAI 或 Claude 用量回执，在本地比较两份报价，试算缓存少命中多少会抵消价差",
+      "extraLinks": [
+        {
+          "label": "中文说明",
+          "url": "https://github.com/wlgljh/usage-receipt/blob/main/README.zh.md"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261226-wlgljh-route-canvas",
+      "edition": "programmer",
+      "addedAt": "2026-12-26",
+      "maker": "wlgljh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wlgljh"
+        }
+      ],
+      "name": "Route Canvas",
+      "url": "https://github.com/wlgljh/route-canvas",
+      "status": "online",
+      "description": "Windows 上的 SQLite 查询工作台，把请求参数连到表里的列，预览返回的 JSON，还能导出只用 Python 标准库的单文件接口",
+      "extraLinks": [
+        {
+          "label": "双仓库存示例",
+          "url": "https://github.com/wlgljh/route-canvas/blob/main/GUIDE.md"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261226-hakuitachi-worktree-workbench",
+      "edition": "programmer",
+      "addedAt": "2026-12-26",
+      "maker": "hakuitachi",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hakuitachi"
+        }
+      ],
+      "name": "Worktree Workbench",
+      "url": "https://jetbrains-workbench.vercel.app/worktree-workbench/",
+      "status": "online",
+      "description": "IntelliJ 平台的 git worktree 管理插件，在一个工具窗口列出每个 worktree 的分支、路径、未提交改动数和领先/落后提交数，可在新窗口打开；本地运行，无遥测，核心功能免费下载，Pro 一次性 $29",
+      "extraLinks": [
+        {
+          "label": "下载 v0.2.0",
+          "url": "https://github.com/hakuitachi/worktree-workbench/releases/tag/v0.2.0"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261226-hakuitachi-sheet-bench",
+      "edition": "programmer",
+      "addedAt": "2026-12-26",
+      "maker": "hakuitachi",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hakuitachi"
+        }
+      ],
+      "name": "Sheet Bench",
+      "url": "https://jetbrains-workbench.vercel.app/sheet-bench/",
+      "status": "online",
+      "description": "在 IntelliJ 平台 IDE 里打开 Excel .xlsx/.xlsm 工作簿的插件，每个工作表一个标签页，支持分页表格、合并单元格、日期与数字格式和搜索；本地运行，无遥测，核心功能免费下载，Pro 一次性 $39",
+      "extraLinks": [
+        {
+          "label": "下载 v0.2.0",
+          "url": "https://github.com/hakuitachi/sheet-bench/releases/tag/v0.2.0"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261226-vika2603-insights-洞察",
       "edition": "programmer",
       "addedAt": "2026-12-26",
@@ -1031,6 +1299,35 @@
       "categories": [
         "AI 工具",
         "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261226-sen2450yang-夜市换班",
+      "edition": "game",
+      "addedAt": "2026-12-26",
+      "maker": "LedgerLensLab",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sen2450yang"
+        }
+      ],
+      "name": "夜市换班",
+      "url": "https://sen2450yang.github.io/night-market-memory/",
+      "status": "online",
+      "description": "在十二个摊位里找出熄灯后换掉的货品、猜卷帘后的物件、按顺序记住亮牌路线。三道单人挑战免费，手机浏览器可直接玩，无需注册。另有独立的付费团队活动版。用 OpenAI Codex 开发并投稿",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/sen2450yang/night-market-memory"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "浏览器扩展",
         "免费工具"
       ],
       "source": "upstream"
@@ -1223,6 +1520,58 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261226-222",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "Dusangrm",
+      "city": "",
+      "makerLinks": [],
+      "name": "Poople Archive",
+      "url": "https://poople.run/poople-archive/",
+      "status": "online",
+      "description": "按期号查找往日 Poople 单词阶梯,回看每一步换了哪个字母,比较从起始词走到目标词的不同路线。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261226-223",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "Dusangrm",
+      "city": "",
+      "makerLinks": [],
+      "name": "Chuggy Game",
+      "url": "https://chuggygame.com/",
+      "status": "online",
+      "description": "每天七站的英文反向问答游戏。站牌先给出答案,玩家自己写出合适的问题,拿到车票后继续往上走。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261226-224",
+      "edition": "main",
+      "addedAt": "2026-12-26",
+      "maker": "LoopBatch",
+      "city": "",
+      "makerLinks": [],
+      "name": "LoopBatch",
+      "url": "https://audiobpmcalculator.com/",
+      "status": "online",
+      "description": "DJ 和制作人可以在浏览器里测出短采样的 BPM,一次给最多三段 WAV 或 MP3 的文件名加上速度标签,打包下载。音频留在本机。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261225-otterpier-寻獭",
@@ -1947,6 +2296,51 @@
       "url": "https://exportferry.com/odoo-vendor-bill-pdfs/#zh",
       "status": "online",
       "description": "Odoo 采购账单附件导出工具，用同一份备份里的 dump.sql 和 filestore 找到已过账账单直接关联的 PDF，按公司、供应商和账单分开保存同名文件，免费试查，批量导出买断 19 美元（适用税另计）",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261225-mic-david-exportferry-conversations",
+      "edition": "main",
+      "addedAt": "2026-12-25",
+      "maker": "mic-david",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/mic-david"
+        }
+      ],
+      "name": "ExportFerry Conversations",
+      "url": "https://exportferry.com/osticket-export-replies/#zh",
+      "status": "online",
+      "description": "osTicket 工单对话导出工具，在本机从 SQL 备份提取来信和回复，按消息导出 CSV 或按工单导出 JSONL，不含附件。免费导出最早两张符合条件的工单，批量版一次性 12 美元（适用税另计）",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261225-mic-david-exportferry-vendor",
+      "edition": "main",
+      "addedAt": "2026-12-25",
+      "maker": "mic-david",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/mic-david"
+        }
+      ],
+      "name": "ExportFerry Vendor",
+      "url": "https://exportferry.com/vendor-bill-file-matching/#zh",
+      "status": "online",
+      "description": "采购发票原件核对工具，用账单 CSV 和 PDF 目录，或用 ERPNext 15 或 16 的同批备份，在本机按路径区分不同供应商的同名 PDF。免费预览清单前三条，批量版一次性 29 美元（适用税另计）",
       "extraLinks": [],
       "categories": [
         "文档办公",
@@ -48554,6 +48948,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20260920-ddter-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-09-20",
+      "maker": "DDTer",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/DDTer"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260920-ddter-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-09-20",
+      "maker": "DDTer",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/DDTer"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260920-ddter-独立星球",
+      "edition": "main",
+      "addedAt": "2026-09-20",
+      "maker": "DDTer",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/DDTer"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20260920-ddter-独立观察",
+      "edition": "main",
+      "addedAt": "2026-09-20",
+      "maker": "DDTer",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/DDTer"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20260920-socai-io-jev-social",
       "edition": "programmer",
       "addedAt": "2026-09-20",
@@ -49045,117 +49550,6 @@
       "categories": [
         "浏览器扩展",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260917-selenium39-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-09-17",
-      "maker": "Selenium39",
-      "city": "广州",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Selenium39"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260917-selenium39-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-09-17",
-      "maker": "Selenium39",
-      "city": "广州",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Selenium39"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260917-selenium39-独立星球",
-      "edition": "main",
-      "addedAt": "2026-09-17",
-      "maker": "Selenium39",
-      "city": "广州",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Selenium39"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260917-selenium39-独立观察",
-      "edition": "main",
-      "addedAt": "2026-09-17",
-      "maker": "Selenium39",
-      "city": "广州",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/Selenium39"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
