@@ -21674,5 +21674,193 @@
  "main-20261225-mic-david-exportferry-conversations": {
   "descEn": "osTicket ticket conversation export tool, extracts letters and replies from SQL backup locally, exports CSV by message or JSONL by ticket, without attachments. Export the first two qualifying work orders for free, with a one-time fee of $12 for the batch version (excluding applicable taxes)",
   "at": "2026-12-26"
+ },
+ "main-20261227-lexianlix-bilikino-哔哩映社": {
+  "descEn": "A third-party desktop client for watching Bilibili videos and live broadcasts on Windows (Rust + Tauri v2, MIT open source). It supports simultaneous viewing of multi-screen live broadcasts, favorite music rooms, anti-PCDN optimization and AI stream saving summary. The latest v1.1.0 provides a Windows installation package; for personal study and use, viewing rights depend on your own account.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-ai-autonomous-business-分片台": {
+  "descEn": "Group photography photo selection tool, free to check missing photos and cross-camera duplicates from the table, the buyout version can copy the co-selected photos to each person's folder.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-ai-autonomous-business-画幅单": {
+  "descEn": "Decorative painting printing pre-check tool, free preview of five cropping ratios for a single image, the buyout version can adjust the focus of each image, export the image and print the entire batch of size sheets",
+  "at": "2026-12-27"
+ },
+ "main-20261227-ai-autonomous-business-套装拣货单": {
+  "descEn": "Fixed gift box stocking tool, which collects components according to cargo location and then checks and packs according to order. Free printing is available within five orders per batch. The buyout version supports larger batches and CSV export.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-边线工坊-足球赛事工作台": {
+  "descEn": "Football match organization tool, 2 to 32 teams can be arranged in a single cycle, or can be divided into groups to play cup matches. The score file on the sidelines can directly update the standings and result posters. It includes interoperable versions of the two tools below. It can be used offline on the computer. One-time purchase is 89.90 yuan.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-边线工坊-赛报制图台": {
+  "descEn": "Make posters for the school team and golf club. Just fill in the team name and logo once and you will be able to switch out three pictures of pre-game, game results and best player. It supports four types of balls and four formats. It can be used offline with the computer browser. One-time purchase is 29.90 yuan.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-边线工坊-足球计分屏": {
+  "descEn": "Use the keyboard on the sidelines to record goals, record regular scores and penalty kicks separately, switch between large screen or green screen scoring bar for OBS, export the timeline after the game, and use it offline with a computer browser. One-time purchase is 39.90 yuan",
+  "at": "2026-12-27"
+ },
+ "main-20261227-对版-对版-双面小卡试印台": {
+  "descEn": "A4 double-sided card alignment tool. Click on the front to find the position of the corresponding back image. Leave spaces even if the last page is not full. Print black and white numbered test pages for free without logging in.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-leo77-xpilot": {
+  "descEn": "Compare X's rising list and exposure list, generate search sentences based on author, date, and number of likes to retrieve old posts. There is also a Chrome sidebar plug-in",
+  "at": "2026-12-27"
+ },
+ "main-20261227-噜噜-reconcile-desk-离线-csv-双表核对": {
+  "descEn": "Check two UTF-8 CSVs, find missing orders and differences based on text order numbers, duplicate/empty keys in a single column and trace source rows; local processing, free case, full version ¥19.9, Excel needs to export CSV first",
+  "at": "2026-12-27"
+ },
+ "main-20261227-alexmorganbw280-black-white-converter": {
+  "descEn": "Free online black and white image conversion tool, convert color photos to grayscale, pure black and white 1-bit or dithered black and white locally in the browser. Photos do not need to be uploaded, registration is free, and there is no watermark. It supports JPG, PNG, WebP, HEIC and other formats. It can batch process up to 50 photos at a time and package them for download.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-mokeleke-framecrumb": {
+  "descEn": "Turn the screen recording into a clickable step-by-step tutorial, automatically pick out key scenes, add descriptions, block privacy and export offline HTML, process it locally in the browser, and require no registration for free",
+  "at": "2026-12-27"
+ },
+ "main-20261227-ffinly-emby-观影助手-emby-companion": {
+  "descEn": "Free, multi-language native macOS movie-watching assistant. Discover great movies from selected film and television lists such as IMDb, Douban, Letterboxd, and Oscars, and explore your favorite actors, directors, and movie series. After connecting to Emby, you can visually check the storage and viewing progress of the movie list, detect missing movies and episodes, support built-in playback, Seerr requests, MoviePilot subscriptions, and create exclusive sharing posters for collections and movie viewing records.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-格点整理助手-格点对账": {
+  "descEn": "Order and payment workflow reconciliation tool. Even if the totals are equal, you can still find the difference between one order being undercharged and the other order being overcharged. Combine installment payments and refunds by order number, mark the row number of the original table, and export to CSV. The web page is free and requires no login. Each table can have up to 2,000 rows, and the data is processed locally. There is also paid offline header adaptation. Produced and contributed with permission from Codex",
+  "at": "2026-12-27"
+ },
+ "main-20261227-lhjyxy-gitapps": {
+  "descEn": "Open GitHub's Android open source app store without a VPN, search for English apps in Chinese, automatically translate the entire interface, download, install and update one-stop, supports Shizuku silent installation (GPL-3.0, Android 9+, the latest official version v1.6.3.0; personalized recommendations are under development)",
+  "at": "2026-12-27"
+ },
+ "main-20261227-ymh3077158041-bot-合单": {
+  "descEn": "Store shift CSV offline reconciliation tool. For example, if two tables record the same order as 18.90 yuan and 19.90 yuan, the tool will mark the file name and line number of the two records at the same time, and these two records will not be included in the total. Supports 20 files to distinguish cross-store same numbers, duplicates and refunds. You can use it for free by downloading a single piece of HTML, and can be entrusted to adapt the export format of the cashier system. Developed and contributed with assistance from OpenAI Codex",
+  "at": "2026-12-27"
+ },
+ "main-20261227-ymh3077158041-bot-山海会场": {
+  "descEn": "Free event screen that can be used offline. When the single screen is full screen, use the numeric keys to switch between welcome, countdown, random roll call and curtain call. The projection only displays the stage, and the console can mark absences, supplementary selections and export records. Bring your own 12 people for rehearsal, and the official list is managed separately",
+  "at": "2026-12-27"
+ },
+ "main-20261227-coderwenzi-genjutsu-ai": {
+  "descEn": "AI video character and object replacement tool. Upload the original video and reference pictures to replace characters, clothing or products, while retaining the original actions and shots. Purchase point packages on a pay-per-view basis, no subscription required, points will not expire, and points will be automatically returned if the generation fails.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-clj53214-sketch-核价台": {
+  "descEn": "Offline quotation verification tool, paste two versions of details from Excel or WPS, check for additions, deletions, price changes and specification changes based on fixed numbers, recalculate subtotals line by line and mark errors, and export a three-page Excel report. Each edition has a maximum of 3,000 lines, and the purchase price is RMB 6.90.",
+  "at": "2026-12-27"
+ },
+ "programmer-20261227-ppppww-绿光-relay-check": {
+  "descEn": "Zero-dependence Node.js command line tool, find HTTP 200 requests without body from desensitized records, calculate effective response rate, median delay and P95 offline, with 8 recalculation examples attached",
+  "at": "2026-12-27"
+ },
+ "programmer-20261227-maffiay-agenttracelab": {
+  "descEn": "Zero-dependency Node.js 24 AI Agent observability benchmark and fault reproduction tool, which can reproduce 5 types of silent production faults such as infinite loop repeated deductions and prompt injection, built-in Sentry `gen_ai.*` / OpenTelemetry OTLP trace export and 5 sets of deterministic runtime guardrails, MIT open source and free",
+  "at": "2026-12-27"
+ },
+ "programmer-20261227-maffiay-metricguard": {
+  "descEn": "Zero-dependency offline observability FinOps static inspection CLI (v1.1.0), scans 16 types of high-cardinality tag explosion hazards of OpenTelemetry, Prometheus, Datadog, CloudWatch and Sentry before PR integration and estimates monthly bill impact, supports SARIF output, MIT open source",
+  "at": "2026-12-27"
+ },
+ "programmer-20261227-maffiay-backupgrid": {
+  "descEn": "Zero external dependencies, single-container self-hosted multi-vendor backup audit dashboard (Node 24 + native SQLite), built-in SMTP port resolution Veeam, Proxmox, Synology, TrueNAS, Restic, Borg and `pg_dump` backup emails, specially designed to capture silent bad backups with an exit code of 0 but a sudden drop in volume, MIT open source",
+  "at": "2026-12-27"
+ },
+ "programmer-20261227-maffiay-chronoledger": {
+  "descEn": "100% local offline, zero background daemon VS Code / Cursor / Windsurf coding time and Git branch billable timesheet plug-in, `.vsix` installation package is provided for free according to MIT open source",
+  "at": "2026-12-27"
+ },
+ "programmer-20261227-evilpeach1-blind-fate": {
+  "descEn": "A Python kernel for people who use AI to write software and cannot read the code themselves. If another AI takes over, you can write the new function as a separate plug-in, and then use the examples you have run before to see if the old function is still correct.",
+  "at": "2026-12-27"
+ },
+ "game-20261227-billpwchan-西游vs三国": {
+  "descEn": "When Sun Wukong fights Lu Bu, two people can sit on one keyboard and click on the browser to fight. Ink fighting is for those who snatched a keyboard from someone when they were young. The laptop can be squeezed without a small keyboard: Wukong uses WASD to add F G H, and Lu Bu uses the arrow keys to add comma, period, and slash. Go to the daily arena when no one is around, three opponents, lose for a while and start all over again",
+  "at": "2026-12-27"
+ },
+ "game-20261227-sddzlsc-nyelipguide": {
+  "descEn": "Unofficial NYELIP! game guide site, covering 4 routes (TB Simatupang, Kopo, Tunjungan, Medan–Binjai), operation, scoring and English guide; does not host games, does not provide APK, only links to INSYNTIVE official entrance",
+  "at": "2026-12-27"
+ },
+ "game-20261227-yzxzyz-蓝色大肥鱼": {
+  "descEn": "It is a web pet that everyone raises together. Everyone takes care of the same whale girl. You can touch her head, feed her, leave messages, and play small games such as catching rice and fishing. It is free and requires no login. It supports Chinese and English. It is a fan-made non-commercial fanfic, not DeepSeek official, and contains AI-generated content. Please see the material signature at the bottom of the website.",
+  "at": "2026-12-27"
+ },
+ "main-20260930-muke1838-cloud-ai-独立制造所": {
+  "descEn": "indiemaker.cn is a free, no-bid ranking directory of independent developers' works. This list is searchable, filterable, and automatically synchronized daily in a visual version that supports retrieval by category and task.",
+  "at": "2026-12-27"
+ },
+ "main-20260930-muke1838-cloud-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2026-12-27"
+ },
+ "main-20261227-gusye1234-alook": {
+  "descEn": "Open source (Apache-2.0) local-first multi-person collaboration and community IM. Members can directly join team chats without needing an agent. Developers can connect local Claude Code, Codex, OpenCode, etc. to the same channel to share collaboration and remotely control using mobile phones/webpages. There is zero seat tax and zero model pumping for humans.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-zzr211-hanstella-hsk-vocabulary-星汉词图": {
+  "descEn": "Free registration-free HSK 3.0 (11,000 words for levels 1–9) Chinese vocabulary learning and text difficulty analysis tool, including 22,000 graded example sentences in 9 languages, 33,000 Mandarin pronunciations and FSRS multi-dimensional spaced repetition memory, supporting offline learning and anonymous synchronization codes",
+  "at": "2026-12-27"
+ },
+ "main-20261227-yenchieh-漫译-manyi": {
+  "descEn": "Japanese comics translation tool allows you to upload images and translate them into Simplified or Traditional Chinese. It will automatically remove and embed words. If the translation is not smooth, you can directly correct it on the web page. Try one page without registration. After registration, you can get 20 pages per week for free. The professional version is US$8 per month.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-youyinian288-easy-seal-电子印章与-pdf-盖章工坊": {
+  "descEn": "Browser-local offline electronic seal production and PDF sewing seal tool, supports 7 language templates, real-shot red seal cutout, 1:1 mm DXF vector export and MCP access, no login required, files will never be uploaded to the server, the core code is MIT open source",
+  "at": "2026-12-27"
+ },
+ "main-20261227-youyinian288-easyseal-电子公章大师-ios-ipad-mac": {
+  "descEn": "A native electronic seal and PDF signature app that runs purely locally and offline. It supports taking photos to pick out physical seals, multi-page seam seals and Apple Pencil handwritten signatures. The core code is GPL-3.0 open source and auditable.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-zuythu3-sudo-slidepeel": {
+  "descEn": "Click on a line in the courseware screenshot, PDF or picture-based PPT to change the word, and you can continue editing in PowerPoint after exporting. Free and open source, processed natively in the browser",
+  "at": "2026-12-27"
+ },
+ "main-20261227-vanilla99-313-周后": {
+  "descEn": "Compare the 2021 and 2027 calendars to find out the 18 days for weekend breaks, off-duty breaks, and off-duty breaks. You can save single-day cards, print monthly calendars, and download 3D deck models.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-tomkluas-迷宫生成器": {
+  "descEn": "Printable maze practice sheet creation tool, select the difficulty and layout, and export PDF with answers, suitable for classrooms and parent-child activities",
+  "at": "2026-12-27"
+ },
+ "main-20261227-yzqzy-格子研究-gezilabs": {
+  "descEn": "A-share industry chain research tool, check the ownership of individual stocks, ETFs and leading companies by upstream, midstream and downstream links, enter the code or company name to check the industry chain to which they belong. The prosperity log organizes industry facts according to policies, prices, orders, production capacity and performance, with sources attached, and the industry prosperity daily report is updated daily after the market opens. There are also 10 read-only MCP tools. Connect to Claude Desktop and Cursor to check the chain and search logs in the conversation, and anonymously view the chain directory and daily report. Log in to get a 7-day trial.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-maffiay-2027-年终奖盲区-电商roas-春招offer-精算台": {
+  "descEn": "A login-free, purely local browser actuarial tool that covers the optimal split of the 6-level tax calculation dead zone in 2027, the true capital-guaranteed ROAS curves of the 7 major e-commerce platforms including the return rate cliff, and the comparison of the after-tax total package of offers in 9 cities including Beijing, Shanghai, Guangzhou, Shenzhen, and Hangzhou; the core web version and Node.js CLI are open sourced by MIT and are permanently free, and the data does not leave the browser. There is also an optional offline Excel enhancement suite.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-map-of-dishes-团队-map-of-dishes-世界美食地图": {
+  "descEn": "Before departure, search for specialties by city, click on them to see the local notation, main ingredients and origins. When you arrive at the restaurant, you can look at the menu to identify the dishes. 3,218 dishes from 183 countries and regions have been sorted. The web version requires no login and free browsing. Authorized by the project party, use Codex to assist in organizing and submitting manuscripts",
+  "at": "2026-12-27"
+ },
+ "main-20261227-livegen-团队-livegen-vtuber-maker": {
+  "descEn": "The anchor selects the built-in Live2D character in the browser, opens the camera, and can use expressions to drive the character, and then uses the OBS window to capture and start the broadcast. The built-in characters are free, the pictures are watermarked, and customized characters are charged based on points.",
+  "at": "2026-12-27"
+ },
+ "main-20261227-aprogrammingenthusiast-x破茧-xdecocoon": {
+  "descEn": "X Long article reading navigation, no need to log in to find articles by industry, view Chinese and English abstracts, and compare cumulative collections and daily net additions. Developed and submitted by developers using Codex to assist",
+  "at": "2026-12-27"
+ },
+ "main-20261227-点齐工具-点齐": {
+  "descEn": "File number missing check tool, input the expected range and the number received, even if the total number of files is not missing, it can still list the missing and repeated numbers. The webpage is free and requires no login. Up to 30 numbers can be tried each time, and the results can be copied. The Windows offline version can be counted in batches by file name. Version 1.0 is planned to be priced at 9.90 yuan and is not yet available for sale. Developed and contributed with the assistance of OpenAI Codex",
+  "at": "2026-12-27"
+ },
+ "main-20261227-nuff5a1d-大千羊毛": {
+  "descEn": "The WeChat app for lunch meal selection allows you to fill in the menu with a few dishes that you are willing to eat nearby, throw a dart or turn the wheel to select one without placing an order, and there is also an entrance to promotions for dining, travel and other discounts. Developers authorize OpenAI Codex to assist in submission",
+  "at": "2026-12-27"
+ },
+ "main-20260930-muke1838-cloud-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2026-12-27"
+ },
+ "main-20260930-muke1838-cloud-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2026-12-27"
  }
 }
