@@ -121,12 +121,12 @@ export function parseIssueMeta(body) {
 
 // 同一主域名视为同一产品方。三类例外：
 //   · 多段公共后缀（com.cn 等）取三段；
-//   · 托管平台（每个子域是不同作者）取完整主机名；
+//   · 托管平台按平台根域前的一级租户子域区分（忽略更深层子域）；
 //   · 路径型平台（GitHub、应用商店等）取主机名 + 前 N 段路径。
 const MULTI_SUFFIX = new Set(["com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn", "ac.cn", "co.uk", "org.uk",
   "co.jp", "com.au", "com.hk", "com.tw", "com.sg", "co.kr", "co.in", "com.br"]);
 const SHARED_HOSTS = ["github.io", "gitee.io", "vercel.app", "netlify.app", "pages.dev", "workers.dev",
-  "edgeone.app", "edgeone.site", "edgeone.run", "deed.page", "chatgpt.site", "web.app", "firebaseapp.com",
+  "edgeone.app", "edgeone.site", "edgeone.run", "deed.page", "here.now", "chatgpt.site", "web.app", "firebaseapp.com",
   "herokuapp.com", "onrender.com", "fly.dev", "replit.app", "repl.co", "glitch.me", "surge.sh", "notion.site",
   "framer.website", "framer.app", "webflow.io", "wixsite.com", "carrd.co", "streamlit.app", "hf.space",
   "itch.io", "blogspot.com", "substack.com", "lovable.app", "bolt.host", "my.canva.site"];

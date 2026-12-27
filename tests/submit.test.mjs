@@ -209,6 +209,35 @@ test("edge route enforces throttles against recent GitHub state", async () => {
   assert.equal((await r.json()).error, "duplicate-site");
 });
 
+test("here.now dedup isolates tenants in submission and review, even with legacy issue metadata", async () => {
+  const existingUrl = "https://glacial-tower-cxq8.here.now/";
+  const newUrl = "https://distant-salmon-7w78.here.now/";
+  const sameTenantUrl = existingUrl + "demo";
+  const value = validateSubmission(good).value;
+  const recent = [{ created_at: new Date().toISOString(), labels: [{ name: "submission" }],
+    body: makeIssueBody({ ...value, url: existingUrl, maker: "previous-maker" }, { site: "here.now" }) }];
+
+  assert.equal(siteKey(newUrl), "distant-salmon-7w78.here.now");
+  assert.equal(siteKey(sameTenantUrl), "glacial-tower-cxq8.here.now");
+
+  const submit = async (url, upstream) => onRequestPost({
+    request: request(await withPow({ ...good, url, maker: "new-maker" })), env
+  }, upstream);
+  const fresh = await submit(newUrl, ghMock(recent, (_url, options) => {
+    assert.equal(parseIssueMeta(JSON.parse(options.body).body).site, "distant-salmon-7w78.here.now");
+    return Response.json({ number: 301 });
+  }));
+  assert.equal(fresh.status, 200);
+  assert.equal((await fresh.json()).number, 301);
+  const duplicate = await submit(sameTenantUrl, ghMock(recent, () => assert.fail("must not create a duplicate")));
+  assert.equal(duplicate.status, 409);
+  assert.equal((await duplicate.json()).error, "duplicate-site");
+
+  const reviewOptions = { custom: [{ url: existingUrl }] };
+  assert.equal(reviewSubmission(makeIssueBody({ ...value, url: newUrl }), reviewOptions).ok, true);
+  assert.equal(reviewSubmission(makeIssueBody({ ...value, url: sameTenantUrl }), reviewOptions).reason, "duplicate-site");
+});
+
 test("flagged submissions stay in the queue for manual review (not auto-rejected)", async () => {
   const calls = [];
   const flagged = { ...good, name: "Nano Banana 2", url: "https://nanobanana2.love/", maker: "Nano Banana 2 Team" };
