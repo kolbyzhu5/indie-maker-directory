@@ -4,30 +4,752 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-27T07:08:11.265Z",
-  "upstreamHash": "76973f058066933a6d8ae4fb4bb85799aecdbc578a1f6ae7b180981f228705b8",
+  "generatedAt": "2026-12-27T14:07:46.694Z",
+  "upstreamHash": "cd4b3055cd72a804f6f4b7d8b3ebb328b04c1d78fda73a3a2c54b541aff970ed",
   "counts": {
-    "total": 5013,
-    "main": 4115,
-    "programmer": 618,
-    "game": 280,
-    "custom": 225
+    "total": 5061,
+    "main": 4152,
+    "programmer": 627,
+    "game": 282,
+    "custom": 230
   },
   "categoryCounts": {
-    "AI 工具": 1771,
-    "音视频": 914,
-    "开发工具": 1070,
-    "教育学习": 281,
-    "免费工具": 1507,
-    "图片工具": 954,
-    "文档办公": 583,
-    "浏览器扩展": 698,
-    "效率工具": 695,
-    "社交社区": 169,
-    "生活服务": 180,
-    "游戏娱乐": 297
+    "开发工具": 1077,
+    "免费工具": 1526,
+    "音视频": 920,
+    "文档办公": 594,
+    "图片工具": 962,
+    "浏览器扩展": 705,
+    "效率工具": 701,
+    "AI 工具": 1780,
+    "游戏娱乐": 301,
+    "生活服务": 181,
+    "教育学习": 282,
+    "社交社区": 169
   },
   "projects": [
+    {
+      "id": "main-20261227-小栈效率工具箱-拾光批量桌牌",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "小栈效率工具箱",
+      "city": "",
+      "makerLinks": [],
+      "name": "拾光批量桌牌",
+      "url": "https://zhuankuai.com/o/bread/us34QAv4o",
+      "status": "online",
+      "description": "Windows 离线桌牌排版，填 3,7 只补印第 3 和第 7 位，标准款排一页 A4，虚构名单可免费预览，换自己的名单用 ¥19.90 买断版",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-小栈效率工具箱-拾光年会抽奖大屏",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "小栈效率工具箱",
+      "city": "",
+      "makerLinks": [],
+      "name": "拾光年会抽奖大屏",
+      "url": "https://zhuankuai.com/o/bread/upwrb1B",
+      "status": "online",
+      "description": "离线双屏抽奖，3 个名额抽满后若有 1 人缺席，可只补 1 人并保留原记录，支持导出 CSV，¥29.90 买断",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-小栈效率工具箱-帧尺字幕校对台",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "小栈效率工具箱",
+      "city": "",
+      "makerLinks": [],
+      "name": "帧尺字幕校对台",
+      "url": "https://zhuankuai.com/o/bread/u51dDSX7v",
+      "status": "online",
+      "description": "Windows 离线校对 SRT，预览并批量修正相邻字幕重叠，能分段调时、导出 CSV 问题清单，¥24.90 买断",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-charles-sys185-锦上抽奖",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "Charles-sys185",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Charles-sys185"
+        }
+      ],
+      "name": "锦上抽奖",
+      "url": "https://zhuankuai.com/o/bread/uALeI3T0f",
+      "status": "online",
+      "description": "年会大屏离线抽奖，确认入册后跨轮防重。可免费试抽 36 个虚构姓名，个人自用完整版 9.90 元买断，支持粘贴名单和导出中奖记录",
+      "extraLinks": [
+        {
+          "label": "在线试抽",
+          "url": "https://jinshang-try-tools.zestytetra5.chatgpt.site/"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-charles-sys185-简报台",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "Charles-sys185",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Charles-sys185"
+        }
+      ],
+      "name": "简报台",
+      "url": "https://zhuankuai.com/o/bread/utK3V23zU",
+      "status": "online",
+      "description": "电脑离线 CSV 分组汇总、趋势和异常复核，252 条模拟交易免费试用，个人自用完整版 12.90 元买断",
+      "extraLinks": [
+        {
+          "label": "在线试算",
+          "url": "https://jinshang-try-tools.zestytetra5.chatgpt.site/report/"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-parselong-收件核对台",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "parseLong",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/parseLong"
+        }
+      ],
+      "name": "收件核对台",
+      "url": "https://zhuankuai.com/o/bread/ueGfTcIpd",
+      "status": "online",
+      "description": "离线收件核对工具，从 Excel 粘贴名单，按编号查漏交和重复提交，手选修订稿后导出核对表和分组 ZIP。每批 10 项内免费，2000 项版单人买断 10.90 元",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-运费核对台-电脑工具集-两表查漏台",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "运费核对台 · 电脑工具集",
+      "city": "",
+      "makerLinks": [],
+      "name": "两表查漏台",
+      "url": "https://sheet-check.cappedwalrus128.chatgpt.site/",
+      "status": "online",
+      "description": "粘贴两份清单，按编号找漏单、重复和金额差异。两边顺序不同也能定位，差一分钱可看出在哪一行。免费试核每表 30 行，可复制复核单。电脑批量版 8.90 元买断",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-运费核对台-电脑工具集-述职放映室",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "运费核对台 · 电脑工具集",
+      "city": "",
+      "makerLinks": [],
+      "name": "述职放映室",
+      "url": "https://briefing-metric.cappedwalrus128.chatgpt.site/",
+      "status": "online",
+      "description": "输入一组前后指标，分清百分点和相对增幅，免费生成 16∶9 单页图片和讲稿。电脑多页 PPT 版 9.90 元买断",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-运费核对台-电脑工具集-年会排桌簿",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "运费核对台 · 电脑工具集",
+      "city": "",
+      "makerLinks": [],
+      "name": "年会排桌簿",
+      "url": "https://banquet-tables.cappedwalrus128.chatgpt.site/",
+      "status": "online",
+      "description": "输入已确认人数、待定人数和每桌席位，免费算出先订几桌、何时加桌，生成可发给酒店的询桌文字和图片。电脑分桌排座版 7.90 元买断",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-lz020316-order-check",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "Lz020316",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Lz020316"
+        }
+      ],
+      "name": "Order Check",
+      "url": "https://lz020316.github.io/order-check/",
+      "status": "online",
+      "description": "跨境网店发货核对工具，从 Excel 粘贴订单和仓库发货明细，按单号和 SKU 合并分批发货，导出带原表行号的差异清单。中英双语，数据在浏览器本地处理",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-kkm6744-shuttersplit",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "kkm6744",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kkm6744"
+        }
+      ],
+      "name": "ShutterSplit",
+      "url": "https://kkm6744.github.io/shutter-split/?lang=zh",
+      "status": "online",
+      "description": "图片对比工具，把两张图做成能拖动的离线网页。放大到想让人看的地方再导出，对方打开就能看到那处细节",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/kkm6744/shutter-split"
+        }
+      ],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-plotsmith",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Plotsmith",
+      "url": "https://will21133.github.io/zh/plotsmith/",
+      "status": "online",
+      "description": "论文配图软件，粘贴 Excel 数据画误差棒和拟合曲线，按期刊尺寸导出矢量 PDF，中文不乱码",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-qualsmith",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Qualsmith",
+      "url": "https://will21133.github.io/zh/qualsmith/",
+      "status": "online",
+      "description": "访谈编码软件，给转录稿贴码、归主题、导出引文到 Word，可以算两位编码者的一致性，资料只存在本机",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-semsmith",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Semsmith",
+      "url": "https://will21133.github.io/zh/semsmith/",
+      "status": "online",
+      "description": "结构方程模型软件，画路径图就能看到估计值和拟合指标，支持中介和多组比较，能读 SPSS 文件",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-doesmith",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "DOEsmith",
+      "url": "https://will21133.github.io/zh/doesmith/",
+      "status": "online",
+      "description": "试验设计软件，用尽量少的试验找最佳条件，支持 Box-Behnken 和正交试验，带三维响应面",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-effismith",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Effismith",
+      "url": "https://will21133.github.io/zh/effismith/",
+      "status": "online",
+      "description": "DEA 效率分析软件，比较企业、银行、地区谁更有效率，支持超效率 SBM、Malmquist 指数和三阶段 DEA",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-powersmith",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Powersmith",
+      "url": "https://will21133.github.io/zh/powersmith/",
+      "status": "online",
+      "description": "样本量计算器，算出研究需要多少人，画功效曲线，写好方法部分的文字",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-tidysmith",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Tidysmith",
+      "url": "https://will21133.github.io/zh/tidysmith/",
+      "status": "online",
+      "description": "表格清洗工具，统一写法、日期和数字，每一步都能预览和撤销，步骤可以重复用在新数据上",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-tracesmith",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Tracesmith",
+      "url": "https://will21133.github.io/zh/tracesmith/",
+      "status": "online",
+      "description": "图表取数工具，把论文图片里的曲线和散点还原成数字，离线使用",
+      "extraLinks": [],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-phylo-studio",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Phylo Studio",
+      "url": "https://will21133.github.io/zh/phylo-studio/",
+      "status": "online",
+      "description": "系统发育树软件，从序列到论文树图在一个窗口完成，已内置 MAFFT、IQ-TREE 和 trimAl",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-will21133-maestro",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "will21133",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/will21133"
+        },
+        {
+          "label": "网站",
+          "url": "https://will21133.github.io/zh/"
+        }
+      ],
+      "name": "Maestro",
+      "url": "https://will21133.github.io/zh/maestro/",
+      "status": "online",
+      "description": "游戏配乐工具，AI 写乐谱，软件用乐器采样演奏，导出混音、分轨、MIDI 和五线谱",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-terryhank-小店核对台",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "Terry Hank",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TerryHank"
+        },
+        {
+          "label": "作品集",
+          "url": "https://terryhank-studio.tender-mole-7796.chatgpt.site/"
+        }
+      ],
+      "name": "小店核对台",
+      "url": "https://terryhank-check.tender-mole-7796.chatgpt.site/",
+      "status": "online",
+      "description": "订单与收款核对工具，从 Excel 或 WPS 粘贴两列，按单号找出漏单、重号和金额差异，可导出带原行号的 CSV，浏览器本地计算",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-terryhank-重试实验室",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "Terry Hank",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TerryHank"
+        },
+        {
+          "label": "作品集",
+          "url": "https://terryhank-studio.tender-mole-7796.chatgpt.site/"
+        }
+      ],
+      "name": "重试实验室",
+      "url": "https://terryhank-lab.tender-mole-7796.chatgpt.site/",
+      "status": "online",
+      "description": "互动科普网页，模拟一台丢了回执的贴纸打印机。切换两种编号方式再点重试，看看同一张贴纸为什么会排两次队",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-dixiatielu-秋月-os",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "dixiatielu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dixiatielu"
+        }
+      ],
+      "name": "秋月 OS",
+      "url": "https://qiuyue-os.github.io/",
+      "status": "online",
+      "description": "开源数字生命操作系统。在不同应用里陪你的始终是同一个 AI 伙伴，TA 也会自己读文章、画画、写日记。",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/Qiuyue-OS/Qiuyue"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-bsou911-懒得记账-landeji",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "bsou911",
+      "city": "",
+      "makerLinks": [],
+      "name": "懒得记账 Landeji",
+      "url": "https://www.landeji.com.cn/",
+      "status": "online",
+      "description": "免费 AI 记账工具，语音或文字说一句话可生成多笔待确认账目，支持账单截图、家庭账本、项目开支、垫付报销及周期记账，确认后才入账，网页可免登录体验文字记账，支持安卓 APK 和微信小程序",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-sherrytang-ai-mochi-hoppe-maker",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "Sherrytang-AI",
+      "city": "",
+      "makerLinks": [],
+      "name": "Mochi Hoppe Maker",
+      "url": "https://mochihoppemaker.xyz/",
+      "status": "online",
+      "description": "照片动图制作工具，涂选局部后拖动、松手即可录制回弹 GIF，浏览器本地处理，免费免注册",
+      "extraLinks": [
+        {
+          "label": "画笔与循环录制指南",
+          "url": "https://mochihoppemaker.xyz/guide"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-963239327-华州驾考-washington-permit-prep",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "CraftLeaf & Stardust Studio",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/963239327"
+        }
+      ],
+      "name": "华州驾考 · Washington Permit Prep",
+      "url": "https://963239327.github.io/wa-permit-prep/?ref=1c7",
+      "status": "online",
+      "description": "在美国华盛顿州考驾照笔试的人，用手机就能做中英双语练习题，简体、繁體、English 和中英对照随时切换；每道题答完显示答案、每个错项为什么错和华州驾驶手册页码，另有「和国内开车习惯不同」专项和 40 题模拟考；免注册，200 道题免费，完整 831 道 $3.99 一次买断",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-图序工坊-图序-图纸交付核对台",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "图序工坊",
+      "city": "",
+      "makerLinks": [],
+      "name": "图序 · 图纸交付核对台",
+      "url": "https://cosmic-memoir-zh65.here.now/?via=indie",
+      "status": "online",
+      "description": "发图前从 Excel 粘贴清单，按文件名核对漏图、重号和修订版次，导出改名副本 ZIP 与交付清册，免登录，图纸留在本机，每批 10 份免费",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-shengtenghou4-star-复核排班台-paymentintegrity",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "Shengteng Hou",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/shengtenghou4-star"
+        }
+      ],
+      "name": "复核排班台 PaymentIntegrity",
+      "url": "https://shengtenghou4-star.github.io/payment-integrity/",
+      "status": "online",
+      "description": "给定工时和复核名额，对比按风险排序与按预估净值选单的两份清单，可用内置合成样例或导入 ClaimForge 评分表，在浏览器本地计算并导出 CSV",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/shengtenghou4-star/payment-integrity/blob/main/CLAIMFORGE.md"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-fuxiaoai-dirdeck",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "fuxiaoai",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fuxiaoai"
+        }
+      ],
+      "name": "DirDeck",
+      "url": "https://dirdeck.com/",
+      "status": "online",
+      "description": "新一代 Mac 文件管理器，四栏挑文件、搜外接盘、改压缩包、合并 PDF 等 24 项能力开箱即用，无需另装插件，官网版 2.5 预览还支持自定义插件",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/fuxiaoai/dirdeck-community"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "效率工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-walkeyu-aisle-hours",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "WalkeYu",
+      "city": "",
+      "makerLinks": [],
+      "name": "Aisle Hours",
+      "url": "https://aislehours.jimyu925.com/",
+      "status": "online",
+      "description": "澳洲超市假期营业时间查询，输入邮编或城区可查五个州共 20 家 Woolworths 的跨年安排，来源有冲突时标出待确认的门店",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261227-lexianlix-bilikino-哔哩映社",
       "edition": "main",
@@ -789,7 +1511,7 @@
       "name": "运费核对台",
       "url": "https://waybill-audit.cappedwalrus128.chatgpt.site/",
       "status": "online",
-      "description": "电商快递运费核对工具，按协议价算首重、续重和账单差额，能看出 1.50 kg 和 1.51 kg 为什么可能差一档续重费，可复制明细与快递公司复核。单票网页免费免登录，数据在浏览器本地计算。电脑批量对账版 29.90 元买断。由 OpenAI Codex 辅助开发并投稿",
+      "description": "电商快递运费核对工具，按协议价算首重、续重和账单差额，能看出 1.50 kg 和 1.51 kg 为什么可能差一档续重费，可复制明细与快递公司复核。单票网页免费免登录，数据在浏览器本地计算。电脑批量对账版 14.90 元买断。由 OpenAI Codex 辅助开发并投稿",
       "extraLinks": [],
       "categories": [
         "开发工具",
@@ -841,6 +1563,226 @@
         "开发工具",
         "浏览器扩展",
         "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261227-kkm6744-git-by-rail",
+      "edition": "programmer",
+      "addedAt": "2026-12-27",
+      "maker": "kkm6744",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kkm6744"
+        }
+      ],
+      "name": "Git by Rail",
+      "url": "https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&strip=1",
+      "status": "online",
+      "description": "把 GitHub 贡献图画成像素火车，每节车厢代表一周，七扇窗按每天的贡献亮灯，能导出 README 动画和单周截图",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/kkm6744/git-by-rail"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261227-kkm6744-rowvista",
+      "edition": "programmer",
+      "addedAt": "2026-12-27",
+      "maker": "kkm6744",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kkm6744"
+        }
+      ],
+      "name": "RowVista",
+      "url": "https://github.com/kkm6744/rowvista",
+      "status": "online",
+      "description": "给每天导出的 CSV 留本地版本，按主键追查某条记录哪天消失、哪次改动第一次超限",
+      "extraLinks": [
+        {
+          "label": "交互样表",
+          "url": "https://kkm6744.github.io/rowvista/?lang=zh"
+        }
+      ],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261227-demoatlas-demoatlas",
+      "edition": "programmer",
+      "addedAt": "2026-12-27",
+      "maker": "DemoAtlas",
+      "city": "",
+      "makerLinks": [],
+      "name": "DemoAtlas",
+      "url": "https://show.mashangjia.com/zh/",
+      "status": "online",
+      "description": "开源项目演示图鉴，安装前先看 30 个实用项目的官方演示、GitHub 核实数据与真实 Release 下载形态，提供任务指南、组合专题与公开口径榜单，中英日韩西五语、免注册无广告",
+      "extraLinks": [
+        {
+          "label": "榜单",
+          "url": "https://show.mashangjia.com/zh/charts/"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261227-miraphase-resumelens",
+      "edition": "programmer",
+      "addedAt": "2026-12-27",
+      "maker": "MiraPhase",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MiraPhase"
+        }
+      ],
+      "name": "ResumeLens",
+      "url": "https://resumelens.xstephenmoody1982x.chatgpt.site/",
+      "status": "online",
+      "description": "Codex 长会话用量自查工具，在浏览器本地读取一条 JSONL，按未缓存输入量找出续聊后命中率骤降的请求，免费版无需登录、可断网运行",
+      "extraLinks": [
+        {
+          "label": "单文件下载与统计口径",
+          "url": "https://github.com/MiraPhase/ResumeLens"
+        }
+      ],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261227-athrunchen-ainestra-cloud",
+      "edition": "programmer",
+      "addedAt": "2026-12-27",
+      "maker": "AthrunChen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AthrunChen"
+        }
+      ],
+      "name": "Ainestra Cloud",
+      "url": "https://ainestracloud.com/zh-hans/",
+      "status": "online",
+      "description": "AI 多协议与多模态统一网关，一个 API Key 原生透传 OpenAI Chat/Responses、Anthropic Messages 与 Gemini 协议及生图、异步视频、音乐和 3D 接口，兼容 Claude Code、Codex CLI、DeepChat、ComfyUI 与 Dify，免登录可查实时公开价目表",
+      "extraLinks": [
+        {
+          "label": "价格与模型",
+          "url": "https://ainestracloud.com/zh-hans/pricing/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261227-athrunchen-prompt-cache-radar",
+      "edition": "programmer",
+      "addedAt": "2026-12-27",
+      "maker": "AthrunChen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AthrunChen"
+        }
+      ],
+      "name": "Prompt Cache Radar",
+      "url": "https://github.com/AthrunChen/prompt-cache-radar",
+      "status": "online",
+      "description": "零依赖本地代理与 MCP 诊断工具，实时统计 Claude Code、Codex 与 Cursor 的 Prompt Cache 命中率并定位破坏前缀缓存的动态字段，已上架全球官方 MCP 注册表，MIT 开源免费",
+      "extraLinks": [
+        {
+          "label": "实测基准站",
+          "url": "https://athrunchen.github.io/ai-api-pricing-and-coding-agent-handbook/zh/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261227-athrunchen-mcp-tool-token-budget",
+      "edition": "programmer",
+      "addedAt": "2026-12-27",
+      "maker": "AthrunChen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AthrunChen"
+        }
+      ],
+      "name": "MCP Tool Token Budget",
+      "url": "https://github.com/AthrunChen/mcp-tool-token-budget",
+      "status": "online",
+      "description": "离线 MCP 工具定义 Token 预算审计 CLI 与 MCP 服务，统计多组 MCP Server 每轮静默注入的 JSON Schema Token 开销并支持 CI 阈值门禁，已上架全球官方 MCP 注册表，MIT 开源免费",
+      "extraLinks": [
+        {
+          "label": "MCP 基准页",
+          "url": "https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/zh/"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261227-athrunchen-ainestra-multimodal-mcp",
+      "edition": "programmer",
+      "addedAt": "2026-12-27",
+      "maker": "AthrunChen",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AthrunChen"
+        }
+      ],
+      "name": "Ainestra Multimodal MCP",
+      "url": "https://github.com/AthrunChen/ainestra-multimodal-mcp",
+      "status": "online",
+      "description": "面向 Claude Code、Cursor 与 Codex 的多模态 MCP 服务（v1.4.0，MIT 开源），内置生图、异步视频先估价再提交、音乐与 3D 资产等 10 个工具，提供多架构 Docker 镜像与 `.mcpb` 桌面扩展，已上架全球官方 MCP 注册表",
+      "extraLinks": [
+        {
+          "label": "多模态实战手册",
+          "url": "https://athrunchen.github.io/multimodal-ai-workflow-playbook/zh/"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "开发工具",
+        "浏览器扩展"
       ],
       "source": "upstream"
     },
@@ -996,6 +1938,40 @@
       "source": "upstream"
     },
     {
+      "id": "game-20261227-walkeyu-channel-90",
+      "edition": "game",
+      "addedAt": "2026-12-27",
+      "maker": "WalkeYu",
+      "city": "",
+      "makerLinks": [],
+      "name": "Channel 90",
+      "url": "https://sitcomjobs.jimyu925.com/",
+      "status": "online",
+      "description": "英文美剧问答游戏，根据职业线索猜 90 年代情景喜剧，两轮共 20 题，可只重做错题，另有三道看剧名猜职业的独立小测",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261227-walkeyu-tes-reaksi",
+      "edition": "game",
+      "addedAt": "2026-12-27",
+      "maker": "WalkeYu",
+      "city": "",
+      "makerLinks": [],
+      "name": "Tes Reaksi",
+      "url": "https://lajurkota.jimyu925.com/tes-reaksi",
+      "status": "online",
+      "description": "印尼语反应小游戏，看到箭头才按，遇到叉号别按，计满五次后看中位用时，抢按和按错分开统计",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "game-20261227-billpwchan-西游vs三国",
       "edition": "game",
       "addedAt": "2026-12-27",
@@ -1093,6 +2069,97 @@
       ],
       "categories": [],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261227-225",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "五页汇报",
+      "city": "",
+      "makerLinks": [],
+      "name": "五页汇报",
+      "url": "https://sparkly-frangipane-61ad8e.netlify.app/",
+      "status": "online",
+      "description": "做月报时,先核对按时率、同比环比和目标完成率,再复制五页汇报提纲。工具和 Excel 模板免费免登录,首页有一处已标注的联盟推广。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261227-226",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "VeilAssist",
+      "city": "",
+      "makerLinks": [],
+      "name": "VeilAssist",
+      "url": "https://veilassist.com/",
+      "status": "online",
+      "description": "线上面试时听漏问题、用外语答不上来怎么办?VeilAssist 实时转写双方对话,并根据你的简历和职位描述给出回答草稿;面试前还能开口做模拟面试。每月免费 1 小时,无需绑卡。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "效率工具",
+        "教育学习"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261227-227",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "ニセモノAI",
+      "city": "",
+      "makerLinks": [],
+      "name": "ニセモノAI",
+      "url": "https://nisemonoai.app/",
+      "status": "online",
+      "description": "日语多人问答和绘画游戏。玩家轮流扮演人工智能来回答问题或画图,朋友可以匿名投票并回看绘画过程。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261227-228",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "CODA WEB3 CREATIVE LTD",
+      "city": "",
+      "makerLinks": [],
+      "name": "Coda One",
+      "url": "https://www.codaone.ai/?utm_source=indiemaker&utm_medium=directory&utm_campaign=backlinks",
+      "status": "online",
+      "description": "Free AI detector plus an AI humanizer, rewriter and grammar checker. No signup to start.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261227-229",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "SunMac",
+      "city": "",
+      "makerLinks": [],
+      "name": "LoveWithMusic",
+      "url": "https://www.lovewithmusic.com/en/",
+      "status": "online",
+      "description": "把回忆写成一首专属歌曲:写下一个人和一段共同记忆,免费生成并修改歌词,再付费生成成品歌,可复制链接分享或下载。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261226-sen2450yang-matchsheet",
@@ -5921,6 +6988,34 @@
       ],
       "categories": [
         "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261223-stillcuriouscat-votype",
+      "edition": "programmer",
+      "addedAt": "2026-12-23",
+      "maker": "stillcuriouscat",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/stillcuriouscat"
+        },
+        {
+          "label": "博客",
+          "url": "https://stillcuriouscat.com"
+        }
+      ],
+      "name": "VoType",
+      "url": "https://github.com/stillcuriouscat/votype",
+      "status": "online",
+      "description": "Linux 离线语音输入工具，按一下快捷键说话，再按一下文字就出现在光标处，中英文可以混着说；开源免费，用命令行安装，支持 Ubuntu 22.04/24.04 的 Xorg 登录（不支持 Wayland）",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
         "开发工具",
         "免费工具"
       ],
@@ -23146,6 +24241,32 @@
       "categories": [
         "文档办公",
         "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261205-359392475-blue-sky-蓝天工具箱",
+      "edition": "main",
+      "addedAt": "2026-12-05",
+      "maker": "蓝天 BlueSky",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/359392475-blue-sky"
+        },
+        {
+          "label": "作品集",
+          "url": "https://lowpower.me/"
+        }
+      ],
+      "name": "蓝天工具箱",
+      "url": "https://lowpower.me/tools/",
+      "status": "online",
+      "description": "Mac 工具与服务页，集中介绍小米许愿棒、浩宇和内测中的印记，并附上松鼠截图 F6、气球待办",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
       ],
       "source": "upstream"
     },
@@ -47992,6 +49113,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20261002-a941249849-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-10-02",
+      "maker": "LiuNengAI",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/a941249849"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261002-a941249849-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-10-02",
+      "maker": "LiuNengAI",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/a941249849"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261002-a941249849-独立星球",
+      "edition": "main",
+      "addedAt": "2026-10-02",
+      "maker": "LiuNengAI",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/a941249849"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261002-a941249849-独立观察",
+      "edition": "main",
+      "addedAt": "2026-10-02",
+      "maker": "LiuNengAI",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/a941249849"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "main-20261001-holobunganan-sketch-msl-desktop",
       "edition": "main",
       "addedAt": "2026-10-01",
@@ -48386,117 +49618,6 @@
       "description": "Convert MP3, WAV or video to MIDI in your browser",
       "extraLinks": [],
       "categories": [],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260930-muke1838-cloud-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-09-30",
-      "maker": "muke1838-cloud",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/muke1838-cloud"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260930-muke1838-cloud-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-09-30",
-      "maker": "muke1838-cloud",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/muke1838-cloud"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260930-muke1838-cloud-独立星球",
-      "edition": "main",
-      "addedAt": "2026-09-30",
-      "maker": "muke1838-cloud",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/muke1838-cloud"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20260930-muke1838-cloud-独立观察",
-      "edition": "main",
-      "addedAt": "2026-09-30",
-      "maker": "muke1838-cloud",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/muke1838-cloud"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
-      ],
       "source": "upstream"
     },
     {
