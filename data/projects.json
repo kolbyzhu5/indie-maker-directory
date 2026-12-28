@@ -4,30 +4,232 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-28T17:40:17.609Z",
-  "upstreamHash": "e32c60da7cbf262dad41e09432a5ba3540b12869572cf2b0b179478e884a090d",
+  "generatedAt": "2026-12-28T23:20:46.870Z",
+  "upstreamHash": "c90c4c448eec61d8740493a9f06888232a2b068b3f40be042669fed30437f2d0",
   "counts": {
-    "total": 5172,
-    "main": 4237,
-    "programmer": 646,
+    "total": 5180,
+    "main": 4242,
+    "programmer": 649,
     "game": 289,
     "custom": 238
   },
   "categoryCounts": {
-    "AI 工具": 1801,
-    "开发工具": 1104,
-    "文档办公": 623,
-    "免费工具": 1579,
-    "图片工具": 984,
-    "音视频": 938,
-    "教育学习": 290,
-    "浏览器扩展": 717,
-    "效率工具": 714,
-    "游戏娱乐": 313,
+    "图片工具": 986,
+    "浏览器扩展": 719,
+    "免费工具": 1585,
+    "AI 工具": 1804,
+    "音视频": 942,
+    "开发工具": 1107,
+    "游戏娱乐": 314,
+    "文档办公": 624,
+    "效率工具": 715,
+    "教育学习": 291,
     "生活服务": 183,
     "社交社区": 172
   },
   "projects": [
+    {
+      "id": "main-20261229-titanicccc-face-harmony-lab",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Titanicccc",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Titanicccc"
+        }
+      ],
+      "name": "Face Harmony Lab",
+      "url": "https://faceharmonylab.com/",
+      "status": "online",
+      "description": "纯浏览器本地运行的 478 特征点面部比例与对称度分析工具（WebAssembly 驱动，偏航/俯仰/滚转 3D 姿态与镜头畸变校准），输出黄金比例、三庭五眼、对称性与可选 PSL 1-8 几何参考分，全站零真人照片上传（基础检测永久免费不限量、免登录）",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261229-muse-ai-video-labs-muse-ai-video",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Muse AI Video Labs",
+      "city": "",
+      "makerLinks": [],
+      "name": "Muse AI Video",
+      "url": "https://museaivideo.com/",
+      "status": "online",
+      "description": "Meta Muse Video 发布指南，追踪模型更新、讲解原生音频提示词，并提供带已上线模型清单的 AI 视频草稿工具，免费公开上线",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261229-cerealaxis-nola-translator",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "CerealAxis",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/CerealAxis"
+        }
+      ],
+      "name": "Nola Translator",
+      "url": "https://github.com/CerealAxis/Nola-Translator",
+      "status": "online",
+      "description": "开源实时翻译软件，将电脑音频转为双语字幕，支持会议口译、游戏和屏幕翻译，可配置本地或云端模型，Windows x64 核心功能免费",
+      "extraLinks": [
+        {
+          "label": "功能演示",
+          "url": "https://github.com/CerealAxis/Nola-Translator/blob/v1.3.2/README.zh-CN.md"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "开发工具",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261229-kabe-团队-kabe",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Kabe 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "Kabe",
+      "url": "https://apps.apple.com/cn/app/id6763714399",
+      "status": "online",
+      "description": "骚扰电话总换尾号？输入开头几位，一条规则最多拦下 10 万个号码，还能过滤诈骗短信，这两项永久免费、无广告（iPhone）",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://kabe-app.com/index-zh.html"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261229-a3152557994-ship-it-剪字-cutword",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "贺洋",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/a3152557994-ship-it"
+        }
+      ],
+      "name": "剪字 CutWord",
+      "url": "https://wang-builds.github.io/cutword/sync.html#zh",
+      "status": "online",
+      "description": "双语字幕校时工具，视频剪好后导入保留片段 CSV 和两轨原字幕，自动重排时间，跨剪口的半句话留给你核对，免费免登录",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/wang-builds/cutword"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "文档办公",
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261229-kyle641320-tmf-true-memory-fragments",
+      "edition": "programmer",
+      "addedAt": "2026-12-29",
+      "maker": "kyle641320",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kyle641320"
+        }
+      ],
+      "name": "TMF（True Memory Fragments）",
+      "url": "https://github.com/kyle641320/true-memory-fragments",
+      "status": "online",
+      "description": "开源的 AI 编程辅助工具，OpenClaw 插件能在写入前指出读过的依赖源码哪里变了，让助手先重读，再决定是否改稿。另提供本地 MCP 检索",
+      "extraLinks": [
+        {
+          "label": "中文演示",
+          "url": "https://github.com/kyle641320/true-memory-fragments/blob/master/README.zh-CN.md"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261229-quei-quotemem",
+      "edition": "programmer",
+      "addedAt": "2026-12-29",
+      "maker": "Quei",
+      "city": "",
+      "makerLinks": [],
+      "name": "QuoteMem",
+      "url": "https://quotemem.github.io/QuoteMem/zh/",
+      "status": "online",
+      "description": "本地记忆工具，让 Claude Code 和 Codex 共用记忆，每条都能查到原话，修改后保留旧版；需配置对话模型 API 密钥",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261229-junejuneli-newrouters",
+      "edition": "programmer",
+      "addedAt": "2026-12-29",
+      "maker": "junejuneli",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/junejuneli"
+        }
+      ],
+      "name": "NewRouters",
+      "url": "https://newrouters.com/zh",
+      "status": "online",
+      "description": "面向开发者的图片、视频生成与 Gemini 协议语言模型 API，图片和视频通过 POST /v1/tasks 异步提交再按任务 ID 查询结果，免登录可查实时模型目录 /v1/models 与公开价目 /v1/public-model-pricing，按量计费",
+      "extraLinks": [
+        {
+          "label": "接入文档",
+          "url": "https://newrouters.com/zh/docs"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "音视频",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261228-will21133-orbitdeck",
       "edition": "main",
@@ -9622,11 +9824,16 @@
       "name": "VoType",
       "url": "https://github.com/stillcuriouscat/votype",
       "status": "online",
-      "description": "Linux 离线语音输入工具，按一下快捷键说话，再按一下文字就出现在光标处，中英文可以混着说；开源免费，用命令行安装，支持 Ubuntu 22.04/24.04 的 Xorg 登录（不支持 Wayland）",
-      "extraLinks": [],
+      "description": "Ubuntu 上的语音输入工具，按一下快捷键说话，再按一下文字就出现在光标处，一句话里能夹着说两种语言（比如西班牙语夹英语）；在自己电脑上识别、不需要显卡，开源免费，用一条命令安装，支持 Ubuntu 24.04/26.04",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://stillcuriouscat.com/votype/"
+        }
+      ],
       "categories": [
         "音视频",
-        "开发工具",
+        "教育学习",
         "免费工具"
       ],
       "source": "upstream"
@@ -49245,6 +49452,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20261012-zeroxu1-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-10-12",
+      "maker": "zeroXu1",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/zeroXu1"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261012-zeroxu1-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-10-12",
+      "maker": "zeroXu1",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/zeroXu1"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261012-zeroxu1-独立星球",
+      "edition": "main",
+      "addedAt": "2026-10-12",
+      "maker": "zeroXu1",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/zeroXu1"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261012-zeroxu1-独立观察",
+      "edition": "main",
+      "addedAt": "2026-10-12",
+      "maker": "zeroXu1",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/zeroXu1"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261012-dustarcode-makerend",
       "edition": "programmer",
       "addedAt": "2026-10-12",
@@ -49404,117 +49722,6 @@
       "categories": [
         "AI 工具",
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261011-pbhhdf-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-10-11",
-      "maker": "pbhhdf",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/pbhhdf"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261011-pbhhdf-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-10-11",
-      "maker": "pbhhdf",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/pbhhdf"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261011-pbhhdf-独立星球",
-      "edition": "main",
-      "addedAt": "2026-10-11",
-      "maker": "pbhhdf",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/pbhhdf"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261011-pbhhdf-独立观察",
-      "edition": "main",
-      "addedAt": "2026-10-11",
-      "maker": "pbhhdf",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/pbhhdf"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },
