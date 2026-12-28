@@ -1,10 +1,91 @@
-# AI 独立制造所 · 全部产品清单（5082）
+# AI 独立制造所 · 全部产品清单（5121）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-28（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4169）
+## 大众产品（4197）
+
+- **[KixPDF](https://pdf.kixtools.com)** — 开发者 AI星码 · 图片工具 / 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/kixpdf.html)
+  在线 PDF 工具集，包含 132 个 PDF 工具、支持 18 种语言，覆盖 PDF 合并、拆分、压缩、旋转、加水印、提取页面、图片转 PDF、格式转换等常用操作，浏览器打开即可使用，无需安装软件
+
+- **[核两列](https://he-liang-lie.zlpzlppzlpppzlppppzlpppp.chatgpt.site/)** — 开发者 核两列 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-01469e.html)
+  团服核货与分袋工具，粘贴登记表和到货表，逐款查错码，整袋缺件就暂缓，可导出 Excel 和打印 A4 袋签，免费免登录，表格在本机处理，可另行付费定制
+
+- **[Torto 小龟阅读](https://tortotech.github.io/)** — 开发者 Jiahui Liang · 效率工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/torto.html)
+  免费开源的跨平台电子书阅读器。专注模式让下一段移到同一位置，长段落可临时按句换行，读本地书无需注册
+
+- **[CueDocket](https://payhip.com/b/1d7DJ)** — 开发者 FrameQuill Studio · 音视频 / 开发工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/cuedocket.html)
+  离线双语字幕审校工具，按时码对照 SRT / WebVTT 原稿与返稿，提示疑似漏句、拆并句和数字变化，可导出带时码的客户报告；单人买断 5 美元，Codex 辅助开发
+
+- **[齐片商品拍摄核对](https://qipian-studio.janson124.chatgpt.site/check)** — 开发者 jansonliut · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-88c30b.html)
+  商品图核对工具，按货号和拍摄角度检查文件名，即使总张数对得上，也能找出正面重复、背面漏拍的款，免费导出补拍清单，照片不用上传
+
+- **[TinyGIF](https://tinygif.app)** — 开发者 DannysLiu · 音视频 / 开发工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/tinygif.html)
+  免费免登录的浏览器本地 GIF 压缩与表情缩放工具，基于 WebAssembly 运行、文件不上传服务器，一键适配 Discord（256 KB）、Slack（128 KB）、Twitch、Kick 和 Steam 动态表情体积限制，并支持视频/WebP/APNG 转 GIF 与 GIF 转 MP4
+
+- **[小妙打字通网页版](https://typing.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 教育学习 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-aeb16c.html)
+  小学生与零基础成人的免费拼音盲打练习站，292 关中文拼音与 26 键指法、ü/平翘舌易错专项、小学与中考英语单词打字默写及 60 秒测速，免注册无广告，数据存本地
+
+- **[听写神器官网](https://tingxie.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 教育学习 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-c314dd.html)
+  同步 12 册小学语文与 8 册人教 PEP 英语词表的在线报听写工具，支持单字带组词防听混播报、自定义词表、本机错字本与无水印 A4 看拼音写词语田字格打印，网页端免费免登录
+
+- **[儿童英语单词卡官网](https://wordcard.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 音视频 / 教育学习 / 生活服务 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-7ce817.html)
+  3–8 岁英语启蒙在线闪卡，10 大生活主题 100 张 3D 毛绒词卡真人原声点读、30 词动态视频试播、听音选图与无水印 A4 3×3 裁剪闪卡打印，免注册无广告
+
+- **[天天听英语官网](https://listen.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 音视频 / 教育学习 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-3e16bd.html)
+  多端逐句英语精听与影子跟读指南及工具入口，支持模糊字幕盲听、单句循环、播客/外刊/本地音视频离线转字幕，采用透明买断制不自动续费
+
+- **[小妙学习工具总站](https://xiaomiao.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 教育学习 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-7ff913.html)
+  免登录无水印的家庭学习小工具合集，含带拼音田字格/米字格字帖生成、小学 85 首必背古诗词挖空默写、舒尔特方格计时、86/98 五笔反查与汉字转声调拼音
+
+- **[StarWord 星词](https://star.mateby.com/)** — 开发者 passmetheplay（深圳） · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/starword.html)
+  北斋风浮世绘插画雅思高频背词站，永久免费免登录开放 100 词（10 大星座）英美双音+例句朗读、词根助记、100 组易混词辨析表、无水印 A4 默写打印与本地 FSRS 间隔重复排程
+
+- **[手写猫](https://shouxiemao.com/)** — 开发者 SPACELUX · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-841225.html)
+  文字转手写网站，传几页自己写的字，就能用本人笔迹写贺卡、错题本、教案和笔记，公式按手写的样子排，现在免费
+
+- **[回款找单](https://which-invoices.enzoz0911.chatgpt.site/zh)** — 开发者 yuqianz750-oss · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-d3cbb0.html)
+  回款匹配工具，客户合并付款没写单号时，粘贴 Excel 里的待收金额，查找合计相符的单据组合，退款和已知手续费也能一起算，网页免费
+
+- **[找差单](https://www.xiaostarfire.cn/creators/linecheck-lab/products/order-diff/)** — 开发者 行间校验室 · 文档办公 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-324e75.html)
+  对照订单与收款流水，同一编号下 5＋15 元和 10＋10 元的笔数、合计都相同，也能标出拆分差；支持粘贴 Excel 单元格、导入 CSV 和导出明细，中文离线网页应用，一次购买 19.90 元
+
+- **[小店手记](https://xiaodian-shouji-stock.spectacularpage4096.chatgpt.site/)** — 开发者 小店手记 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-8c1edc.html)
+  给小店主的网页工具，收摊按可用余货估算次日备货，对比两档满减的保本单量，从 Excel 粘贴商品和价格就能排出每页 18 张的 A4 价签，免费免登录
+
+- **[见微 Tracewise](https://tracewise.sanzhigou.cn/)** — 开发者 Open Books · AI 工具 / 效率工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/tracewise.html)
+  网页变化监测与库存补货提醒，跟踪公开网页和商品库存，发现变化后通过邮件通知，并保留变化记录；还支持 AI 摘要和邮件通知
+
+- **[毛选研读](https://mx.sanzhigou.cn/#/)** — 开发者 Open Books · 文档办公 / 教育学习 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-e77d73.html)
+  在线阅读《毛泽东选集》，提供原文阅读、每日语录、主题导读和个人笔记，帮助读者循序研读经典
+
+- **[Luvslip](https://luvslip.com)** — 开发者 Titanicccc · 社交社区 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/luvslip.html)
+  免费免登录的 2027 情人节互动热敏小票生成器，10 秒从 5 种恋爱状态与 32 条自嘲吐槽里随机打印小票，分享一条链接即可让好友匿名盖章补刀（24 条预设或自写短句），一键导出无水印 9:16 竖图 PNG 发社交动态
+
+- **[小店每日收支与月结](https://zhuankuai.com/o/bread/uiPVjCHA)** — 开发者 方格与刻度 · 文档办公 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-b3cf2f.html)
+  在无宏 Excel 中区分顾客退款和进货退款，按日期、项目和渠道汇总，空白版和模拟版共 4.90 元
+
+- **[离线对账台](https://zhuankuai.com/o/bread/ulqTpDfls)** — 开发者 方格与刻度 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-80b5db.html)
+  按单号定位漏单、重单和互相抵消的差额，网页免费核对，可导出 Excel 的离线版 9.90 元
+
+- **[PactLock](https://sloan-yang.com/application/PactLock)** — 开发者 Sloan Yang · 开发工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/pactlock.html)
+  免费开源的应用锁。你在电脑上锁住游戏，朋友用手机就能同意或拒绝解锁。支持 Windows、macOS 和 Android，可以先试配对，不用真锁程序
+
+- **[拼够](https://vanilla99.github.io/four-trays/)** — 开发者 Vanilla99 · 未分类 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-770a97.html)
+  拼豆和积木图纸生成器，按手头每种颜色的余量排出 48 × 48 图案，可打印四张分板，导出逐色用量和格子坐标
+
+- **[住进图纸](https://vanilla99.github.io/cut/bed/)** — 开发者 Vanilla99 · 未分类 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-5a3969.html)
+  小卧室家具试摆工具，填入床和书桌的尺寸，拖动椅子，对比桌子靠墙和靠窗时还能往后拉多远
+
+- **[小事存根](https://vanilla99.github.io/little-receipt/)** — 开发者 Vanilla99 · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-6021e1.html)
+  插画小票生成器，给朋友、家人、搭档或自己写一句话，按下打印机的红按钮就能免费保存成图片
+
+- **[上场](https://vanilla99.github.io/cut/awards/)** — 开发者 Vanilla99 · 图片工具 / 音视频 / 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-7707e2.html)
+  年会颁奖视频制作工具，导入 Excel 名单和照片，在电脑浏览器里生成横屏视频，姓名相同也能按照片文件名配对
+
+- **[青图](https://zhuankuai.com/o/bread/u1OJYVqpL)** — 开发者 clj53214-sketch · 文档办公 / 开发工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-b3e988.html)
+  Mac 本地 CAD 看图工具，隐藏不需要的图层，捕捉端点量尺寸，把选区和测量标记一起导出 PDF，图纸不用上传。仅支持 Apple 芯片、macOS 15 及以上，单机激活 19.90 元。应用暂未公证，请先确认能启动至激活窗口再购买
 
 - **[MortisBox](https://emperorduck88.github.io/MortisBox/)** — 开发者 emperorduck88 · 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/mortisbox.html)
   Windows 和 macOS 上的开源桌面工具箱，可以把截图贴在窗口旁离线提取文字，把录屏剪成 GIF，或把剪贴板里的内容存成备忘录和提醒
@@ -2509,7 +2590,7 @@
   在 Windows 打字时播放机械键盘风格的音效，可通过耳机听；支持 Windows 10/11 x64、ARM64，首启试用三天，之后 US$6.99 买断（另加适用税）；另有官网 Mac 版（DMG），支持 macOS 14 或更新版本（Apple 芯片和 Intel），与 Windows 版分别购买
 
 - **[Parle Français](https://getparle.app/app/)** — 开发者 Levin · 音视频 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/parle-fran-ais.html)
-  iPhone 和 iPad 法语口语练习应用，看带字幕的短对话，逐句回放并录下自己的回答；前 4 个入门任务和 35 个发音示范免费，完整课程需订阅
+  法语口语练习 App，支持 iPhone、iPad 和 Android 手机。看带字幕的短对话，逐句回放并录音作答。前 4 个任务和 35 个发音示范免费，完整课程需订阅
 
 - **[番薯翻译](https://apps.apple.com/cn/app/id6775927019)** — 开发者 许新里 · 音视频 / 教育学习 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/project-70ef57.html)
   在 iPhone 上看没有中文字幕的日语视频，切回 B 站后仍能听原声、看逐句更新的中文浮窗字幕，语音识别和翻译都在本机完成
@@ -2579,6 +2660,9 @@
 
 - **[蓝天工具箱](https://lowpower.me/tools/)** — 开发者 蓝天 BlueSky · 效率工具 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/project-7c6d6e.html)
   Mac 工具与服务页，集中介绍小米许愿棒、浩宇和内测中的印记，并附上松鼠截图 F6、气球待办
+
+- **[LLM Wiki](https://llm.lowpower.me/)** — 开发者 蓝天 BlueSky · AI 工具 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/llm-wiki.html)
+  LLM 知识库公开只读演示，支持知识搜索、每条事实的来源追溯和三维关系图，演示数据均为虚构
 
 - **[Wizmade](https://wizmade.si/?ref=chinese-independent-developer)** — 开发者 Monica Hall · AI 工具 / 图片工具 / 音视频 / 免费工具 · 已上线 · 收录 2026-12-05 · [详情页](https://indiemaker.cn/p/wizmade.html)
   多模态 AI 创作工作台，整合 GPT Image、Nano Banana、Seedream、FLUX 生图与 Seedance、Kling、Veo、Suno 音视频模型；支持免登录免费图片反推提示词，生成前透明报价、失败自动退点，导出无水印，支持免订阅买断永久点数包与可选月度订阅
@@ -4722,6 +4806,18 @@
 - **[FlowCay](https://flowcay.com)** — 开发者 Cayden（上海） · AI 工具 / 效率工具 · 已上线 · 收录 2026-10-09 · [详情页](https://indiemaker.cn/p/flowcay.html)
   电商 AI 工具导航，精选电商场景的 AI 工具、工作流、Skills 与 MCP，帮卖家和 Agent 找对工具
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Cayden（上海） · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-09 · [详情页](https://indiemaker.cn/p/ai-d3e806.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Cayden（上海） · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-09 · [详情页](https://indiemaker.cn/p/project-42db02.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Cayden（上海） · 开发工具 · 已上线 · 收录 2026-10-09 · [详情页](https://indiemaker.cn/p/project-feab05.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Cayden（上海） · 浏览器扩展 · 已上线 · 收录 2026-10-09 · [详情页](https://indiemaker.cn/p/project-feaf85.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[公众号发现](https://wechat.aim888888.xyz/wechat)** — 开发者 stia-mora · AI 工具 / 教育学习 / 生活服务 / 免费工具 · 已上线 · 收录 2026-10-08 · [详情页](https://indiemaker.cn/p/project-006f85.html)
   微信公众号目录网站，可按领域、账号类型、近 30 天更新频率筛号，每个号附带 AI 内容画像与带原文引用的评分，文章页可跳回微信阅读原文；精选分好类的公众号约 180 个，覆盖科技、财经、生活、教育、媒体与时政 5 个领域，另有约 9900 个仅收录基础资料的信息源，中文界面、免费、浏览无需注册
 
@@ -4787,18 +4883,6 @@
 
 - **[ioe](https://ioea.xianist.com/)** — 开发者 zhtyyx（上海） · 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-06 · [详情页](https://indiemaker.cn/p/ioe.html)
   面向零售门店的网页进销存，统一管理商品、库存、收银和会员；托管版提供 14 天试用，之后付费，MIT 开源版可自行部署
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 zhtyyx（上海） · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-06 · [详情页](https://indiemaker.cn/p/ai-741704.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 zhtyyx（上海） · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-06 · [详情页](https://indiemaker.cn/p/project-56dec2.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 zhtyyx（上海） · 开发工具 · 已上线 · 收录 2026-10-06 · [详情页](https://indiemaker.cn/p/project-64473b.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 zhtyyx（上海） · 浏览器扩展 · 已上线 · 收录 2026-10-06 · [详情页](https://indiemaker.cn/p/project-644bbb.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[问迹 wenjiAI](https://wenjiai.cn)** — 开发者 Ethan Lian（上海） · AI 工具 · 已上线 · 收录 2026-10-05 · [详情页](https://indiemaker.cn/p/wenjiai.html)
   AI 原生创投情报站，按问题找赛道，给出赛道分析、赛道榜单和商业速览，并追踪热点事件与论文，帮创业者和投资人找准方向
@@ -12513,7 +12597,34 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（629）
+## 程序员版（638）
+
+- **[数卡星球 Shuka Planet](https://shukaplanet.com)** — 开发者 xwdeshenghuo · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/shuka-planet.html)
+  AI 订阅第三方报价比价站，ChatGPT Plus/Claude/Gemini 等同规格报价按价格排序，免费价格 API 与 MCP 查询免登录可用；本站自营 Plus ¥128/月（2026-12-28 核价），自营条目有标识、不置顶
+
+- **[微信桥（Weixin Bridge）](https://github.com/joinwell52-AI/weixin-bridge)** — 开发者 joinwell52 · 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/weixin-bridge.html)
+  开源 MCP 工具，电脑保持在线时，用个人微信继续已有的 Codex 桌面对话、查看任务进度、下载文件原件
+
+- **[Glean](https://github.com/bearea/Glean)** — 开发者 bearea · 音视频 / 文档办公 / 效率工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/glean.html)
+  自托管语音笔记，搜一句话就能回听原声，「每日回响」把后来的进展放回当天的待办旁
+
+- **[太长不看](https://lowpower.me/projects/too-long-to-read/)** — 开发者 蓝天 BlueSky · AI 工具 / 文档办公 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-ee462a.html)
+  Agent Skill（智能体技能），把长文章和文档整理成结论优先的一屏短消息，保留影响判断的条件、关键数字和风险，可用于 Codex、Claude
+
+- **[Holm](https://tony-sha.github.io/holm/zh/)** — 开发者 tony-sha · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/holm.html)
+  给 Claude Code / Codex 用的 macOS & iOS 原生 SwiftUI 交互外壳（Rust 核心 + 本地 SQLite），Agent 干活时调一条 MCP 就能弹出可缩放原生面板，支持截图点击打点视觉验收、分层架构拓扑图、耗时瀑布流、带自定义想法的多方案拍板卡与代码 Diff，确认后结构化 JSON 直接回传终端，MIT 开源免登录零遥测
+
+- **[Bingo 个人版](https://dodocode.top/go/m-f2fb3766a6f8c79a)** — 开发者 DODO Code 团队 · 开发工具 · 开发中 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/bingo.html)
+  基于 OpenMinis 自研的安卓和 iPhone 编程助手，接入 GPT-6.3 Astra 后，可用 @ 选文件改代码、补测试；配置 SSH 后可连回自己的开发电脑
+
+- **[QuotaSlate](https://quotaslate.neonhyssop256.chatgpt.site/?lang=zh&ref=directory)** — 开发者 ll12136 · 效率工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/quotaslate.html)
+  Codex 用量核对工具，在浏览器本地对多份日志去重，找出用量最高的连续 5 分钟，免费导出不含对话、代码和路径的中英文核对单，可隐藏时间；另有多报告对比版，目前只接受询价（由 Codex 辅助开发）
+
+- **[Chilun UI（齿轮组件库）](https://ui.chilunlab.com)** — 开发者 CHILUN LAB · AI 工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/chilun-ui.html)
+  11,997 项浏览器实时交互的 React/Tailwind 前端资产与 AI 复刻提示词工作台（170 款 React+Motion 动效、842 款 Shadow DOM 纯 CSS 微动效、134 套品牌 DESIGN.md 规范、配色/图标/字体/底纹），配套零依赖 npx chilun-ui CLI 与 chilun-ui-mcp MCP 服务接入 Cursor/Claude/WorkBuddy；核心 120 款动效与全站基础资产永久 MIT 免费，50 款 Pro 扩展微件支持月付 ¥18/$5 或永久 ¥99/$29
+
+- **[TranscriptFeed](https://transcriptfeed.com)** — 开发者 TranscriptFeed · 音视频 / 文档办公 / 开发工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/transcriptfeed.html)
+  YouTube 字幕与视频数据 API，支持 REST 与 9 个只读工具的 Streamable HTTP MCP，返回 JSON、Markdown、SRT、纯文本与章节感知 RAG 分块；提供 90 天 100 积分免卡试用，正式包为永不过期按量积分（$10/5K 至 $450/500K，实时 $0.90–$2.00/1K、缓存 0.5 积分、确认错误与直连 RSS 为 0 积分）
 
 - **[HaryAI](https://haryai.com/zh)** — 开发者 sunsiyuan · AI 工具 / 图片工具 / 音视频 / 开发工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/haryai.html)
   视频、图片和对话模型的 API，有 Seedance、可灵、Wan、DeepSeek、Claude 等，预充值、按用量扣费，能在 Claude Code、Codex、ComfyUI、n8n 里用
@@ -14402,7 +14513,13 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（284）
+## 独立游戏（286）
+
+- **[Rue Express](https://levindong2026.github.io/parle-french-pronunciation-data/rue-express/)** — 开发者 Levin · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/rue-express.html)
+  法语问路网页游戏，按法语提示送快递，先在路口选方向，再判断门在街道哪一侧。共 24 条路线，可查看英文提示，免费免注册
+
+- **[Wickhollow](https://wickhollow.pingchengtech.com/)** — 开发者 pingcheng · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/wickhollow.html)
+  免费 3D 网页肉鸽割草游戏，点开就能玩；同时点亮四座火盆灼烧全场敌人，带上会打拳的兔子，看你能撑几夜，支持中英文
 
 - **[移植游戏](https://xianliflc.github.io/java_port_games/)** — 开发者 xianliflc · 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-18987f.html)
   老 Java 手机游戏的非官方移植版，浏览器里直接玩，免费免注册，含原版素材

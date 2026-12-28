@@ -22170,5 +22170,177 @@
  "main-20261228-拼板酥-拼板酥-单规格快算": {
   "descEn": "Rectangular display board material calculator, enter the size, margin and spacing, check the arrangement of the first and last sheets, and calculate the number of boards used and the cost of the boards (free and no login required, the size and unit price are calculated locally in the browser)",
   "at": "2026-12-27"
+ },
+ "programmer-20261228-359392475-blue-sky-太长不看": {
+  "descEn": "Agent Skill (agent skill) organizes long articles and documents into one-screen short messages with conclusion priority, retaining the conditions, key figures and risks that affect judgment, and can be used for Codex, Claude",
+  "at": "2026-12-28"
+ },
+ "programmer-20261228-tony-sha-holm": {
+  "descEn": "macOS & iOS native SwiftUI interactive shell (Rust core + local SQLite) for Claude Code / Codex. When the Agent is working, adjust an MCP to pop up a scalable native panel. It supports screenshot click and click visual acceptance, hierarchical architecture topology diagram, time-consuming waterfall flow, multi-solution board and code Diff with custom ideas, structured JSON is directly returned to the terminal after confirmation, MIT open source without login and zero telemetry",
+  "at": "2026-12-28"
+ },
+ "programmer-20261228-dodo-code-团队-bingo-个人版": {
+  "descEn": "Based on the self-developed Android and iPhone programming assistant of OpenMinis, after accessing GPT-6.3 Astra, you can use @ to select files to change code and supplement tests; after configuring SSH, you can connect back to your own development computer",
+  "at": "2026-12-28"
+ },
+ "programmer-20261228-ll12136-quotaslate": {
+  "descEn": "Codex usage verification tool can deduplicate multiple logs locally in the browser and find the 5 consecutive minutes with the highest usage. It can export Chinese and English checklists without dialogues, codes and paths for free, and can hide the time. There is also a multi-report comparison version, currently only accepting inquiries (developed with the assistance of Codex)",
+  "at": "2026-12-28"
+ },
+ "programmer-20261228-chilunlab-chilun-ui-齿轮组件库": {
+  "descEn": "11,997 React/Tailwind front-end assets and AI replica prompt word workbench for real-time browser interaction (170 React+Motion animations, 842 Shadow DOM pure CSS micro-motion effects, 134 sets of brand DESIGN.md specifications, color matching/icons/fonts/shading), supporting zero dependency `npx chilun-ui` CLI and `chilun-ui-mcp` MCP service is connected to Cursor/Claude/WorkBuddy; the core 120 animation effects and basic assets of the whole site are permanently MIT free, and the 50 Pro extension widgets support monthly payment of ¥18/$5 or permanent ¥99/$29",
+  "at": "2026-12-28"
+ },
+ "programmer-20261228-transcriptfeed-transcriptfeed": {
+  "descEn": "YouTube subtitles and video data API, supports REST and Streamable HTTP MCP of 9 read-only tools, returns JSON, Markdown, SRT, plain text and chapter-aware RAG chunks; provides a 90-day 100-point card-free trial, and the official package is never-expired paid points (`$10/5K` to `$450/500K`, real-time `$0.90–$2.00/1K`, cache `0.5` points, confirmed errors and direct RSS are `0` points)",
+  "at": "2026-12-28"
+ },
+ "game-20261228-levindong2026-rue-express": {
+  "descEn": "French directions web game, follow French prompts to deliver express. First choose the direction at the intersection, and then determine which side of the street the door is on. There are 24 routes in total, English tips can be viewed, and registration is free.",
+  "at": "2026-12-28"
+ },
+ "game-20261228-pingcheng-wickhollow": {
+  "descEn": "Free 3D web pigeon mowing game, click on it to play; light up four braziers at the same time to burn all enemies, bring a rabbit that can punch, see how many nights you can last, support Chinese and English",
+  "at": "2026-12-28"
+ },
+ "main-20261205-359392475-blue-sky-llm-wiki": {
+  "descEn": "The LLM knowledge base is a public read-only demonstration that supports knowledge search, source tracing of each fact, and three-dimensional relationship diagrams. The demonstration data is all fictional.",
+  "at": "2026-12-28"
+ },
+ "main-20261009-caydock-ai-独立制造所": {
+  "descEn": "indiemaker.cn is a free, no-bid ranking directory of independent developers' works. This list is searchable, filterable, and automatically synchronized daily in a visual version that supports retrieval by category and task.",
+  "at": "2026-12-28"
+ },
+ "main-20261009-caydock-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2026-12-28"
+ },
+ "main-20261009-caydock-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2026-12-28"
+ },
+ "main-20261009-caydock-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2026-12-28"
+ },
+ "main-20261228-qq8099-kixpdf": {
+  "descEn": "Online PDF toolset, including 132 PDF tools, supporting 18 languages, covering common operations such as PDF merging, splitting, compressing, rotating, watermarking, extracting pages, converting images to PDF, format conversion, etc. It can be used immediately after opening the browser without installing software.",
+  "at": "2026-12-28"
+ },
+ "main-20261228-核两列-核两列": {
+  "descEn": "Tool for group service verification and bag sorting, pasting the registration form and arrival form, checking error codes one by one, and suspending the problem of missing parts for the whole bag. It can export Excel and print A4 bag labels. It is free and does not require login. The form is processed locally and can be customized for an additional fee.",
+  "at": "2026-12-28"
+ },
+ "main-20261228-l-chris-torto-小龟阅读": {
+  "descEn": "Free and open source cross-platform e-book reader. Focus mode allows the next paragraph to be moved to the same position. Long paragraphs can be temporarily wrapped by sentence. No registration is required to read local books.",
+  "at": "2026-12-28"
+ },
+ "main-20261228-framequill-studio-cuedocket": {
+  "descEn": "Offline bilingual subtitle review tool, compares SRT / WebVTT original manuscripts and returned manuscripts by time code, prompts suspected missing sentences, split sentences and numerical changes, and can export customer reports with time code; single user buyout is $5, Codex assists in development",
+  "at": "2026-12-28"
+ },
+ "main-20261228-jansonliut-齐片商品拍摄核对": {
+  "descEn": "Product image verification tool, checks the file name according to the item number and shooting angle. Even if the total number of photos matches, it can find duplicates on the front and missing photos on the back. Export the re-shooting list for free, and there is no need to upload the photos.",
+  "at": "2026-12-28"
+ },
+ "main-20261228-dannysliu-tinygif": {
+  "descEn": "Free login-free browser-based GIF compression and expression scaling tool, runs based on WebAssembly, does not upload files to the server, adapts to Discord (256 KB), Slack (128 KB), Twitch, Kick and Steam dynamic expression volume limits with one click, and supports video/WebP/APNG to GIF and GIF to MP4",
+  "at": "2026-12-28"
+ },
+ "main-20261228-passmetheplay-小妙打字通网页版": {
+  "descEn": "A free pinyin touch typing practice station for primary school students and adults with no basic knowledge, 292 levels of Chinese pinyin and 26-key fingering, ü/single tongue and easy mistakes, primary school and high school entrance exam English word typing and 60-second speed test, no registration, no ads, data is stored locally",
+  "at": "2026-12-28"
+ },
+ "main-20261228-passmetheplay-听写神器官网": {
+  "descEn": "An online dictation tool that synchronizes 12 volumes of primary school Chinese and 8 volumes of People's Education PEP English word lists. It supports single-word and group word-proof mixed broadcasting, custom word lists, local typobooks and no watermarks. A4 pinyin-written words can be printed in a grid. The web page is free and requires no login.",
+  "at": "2026-12-28"
+ },
+ "main-20261228-passmetheplay-儿童英语单词卡官网": {
+  "descEn": "Online flashcards for English enlightenment for 3-8 years old, 10 major life themes, 100 3D plush word cards, real-person original voice reading, 30-word dynamic video trial, listening to pictures and no watermark, A4 3×3 cropped flashcard printing, no registration and no ads",
+  "at": "2026-12-28"
+ },
+ "main-20261228-passmetheplay-天天听英语官网": {
+  "descEn": "Multi-terminal English sentence-by-sentence intensive listening and shadow reading guides and tool portals, supporting blind listening with fuzzy subtitles, single sentence looping, podcast/foreign journal/local audio and video offline subtitle conversion, and a transparent buyout system with no automatic renewal",
+  "at": "2026-12-28"
+ },
+ "main-20261228-passmetheplay-小妙学习工具总站": {
+  "descEn": "A collection of login-free and watermark-free home learning gadgets, including generation of Tianzi grid/Mi grid copybook with pinyin, 85 must-memorize ancient poems for primary school students, Schulte grid timer, 86/98 Wubi review and Chinese character tones pinyin",
+  "at": "2026-12-28"
+ },
+ "main-20261228-passmetheplay-starword-星词": {
+  "descEn": "Hokusai Style Ukiyoe Illustrations IELTS high-frequency word memorization station, permanently free and open without login, 100 words (10 major constellations) British and American dual-tone + example sentence reading, root mnemonics, 100 groups of easily mixed word analysis tables, no watermark A4 dictation printing and local FSRS spaced repetition scheduling",
+  "at": "2026-12-28"
+ },
+ "main-20261228-spacelux-手写猫": {
+  "descEn": "Text to handwriting website, upload a few pages of your own handwriting, and you can use your own handwriting to write greeting cards, error booklets, lesson plans and notes. The formulas are arranged according to the handwriting. It is now free",
+  "at": "2026-12-28"
+ },
+ "main-20261228-yuqianz750-oss-回款找单": {
+  "descEn": "Receipt matching tool. When customers consolidate payments without writing order numbers, they can paste the amount to be received in Excel and find document combinations with matching totals. Refunds and known handling fees can also be calculated together. The website is free.",
+  "at": "2026-12-28"
+ },
+ "main-20261228-qcllskz-找差单": {
+  "descEn": "Comparing the order and collection flow, the number and total of 5+15 yuan and 10+10 yuan under the same number are the same, and the split difference can also be marked; supports pasting Excel cells, importing CSV and exporting details, Chinese offline web application, one purchase is 19.90 yuan",
+  "at": "2026-12-28"
+ },
+ "main-20261228-woshigodness-小店手记": {
+  "descEn": "A web tool for small shop owners. You can estimate the inventory for the next day based on the available remaining stock after closing the stall. Compare the guaranteed quantity of the two levels of fully reduced orders. Paste the products and prices from Excel to generate 18 A4 price tags per page. It is free and requires no login.",
+  "at": "2026-12-28"
+ },
+ "main-20261228-kaixiangliuran-见微-tracewise": {
+  "descEn": "Web page change monitoring and inventory replenishment reminders, tracking public web pages and product inventory, notifying via email when changes are discovered, and retaining change records; also supports AI summaries and email notifications",
+  "at": "2026-12-28"
+ },
+ "main-20261228-kaixiangliuran-毛选研读": {
+  "descEn": "Read \"Selected Works of Mao Zedong\" online, providing original text reading, daily quotations, topic introductions and personal notes to help readers study the classics step by step",
+  "at": "2026-12-28"
+ },
+ "main-20261228-titanicccc-luvslip": {
+  "descEn": "Free and login-free 2027 Valentine's Day interactive thermal receipt generator. Randomly print receipts from 5 relationship statuses and 32 self-deprecating comments in 10 seconds. Share a link to allow friends to anonymously stamp damage (24 preset or self-written short sentences). One-click export without watermark 9:16 vertical image PNG for social updates",
+  "at": "2026-12-28"
+ },
+ "main-20261228-zoewang1024-小店每日收支与月结": {
+  "descEn": "Distinguish customer refunds and purchase refunds in Macro-free Excel, summarize by date, project and channel, the blank version and simulated version total 4.90 yuan",
+  "at": "2026-12-28"
+ },
+ "main-20261228-zoewang1024-离线对账台": {
+  "descEn": "Locate missing orders, repeated orders and offset differences based on order numbers. Free verification on the web page, and can export the offline version of Excel 9.90 yuan",
+  "at": "2026-12-28"
+ },
+ "main-20261228-sloan-yang-pactlock": {
+  "descEn": "Free and open source app lock. You lock the game on your computer, and your friends can agree or refuse to unlock it using their phones. Supports Windows, macOS and Android, you can try pairing first without the need for a real lock program",
+  "at": "2026-12-28"
+ },
+ "main-20261228-vanilla99-拼够": {
+  "descEn": "Bean and building block drawing generator, arrange 48 × 48 patterns according to the remaining amount of each color on hand, can print four separate boards, export color-by-color amounts and grid coordinates",
+  "at": "2026-12-28"
+ },
+ "main-20261228-vanilla99-住进图纸": {
+  "descEn": "Small bedroom furniture trial placement tool, fill in the dimensions of the bed and desk, drag the chair, and compare how far the table can be pulled back when it is against the wall or against the window",
+  "at": "2026-12-28"
+ },
+ "main-20261228-vanilla99-小事存根": {
+  "descEn": "Illustration receipt generator, write a sentence to friends, family, partners or yourself, press the red button of the printer to save it as a picture for free",
+  "at": "2026-12-28"
+ },
+ "main-20261228-vanilla99-上场": {
+  "descEn": "Annual conference awards video production tool, import Excel list and photos, generate horizontal screen video in computer browser, the same name can also be matched by photo file name",
+  "at": "2026-12-28"
+ },
+ "main-20261228-clj53214-sketch-青图": {
+  "descEn": "Mac's native CAD drawing viewing tool hides unnecessary layers, captures endpoint measurements, and exports selections and measurement marks to PDF without uploading drawings. Only supports Apple chips, macOS 15 and above, single-machine activation costs 19.90 yuan. The application has not been notarized yet, please confirm that it can be launched to the activation window before purchasing.",
+  "at": "2026-12-28"
+ },
+ "programmer-20261228-xwdeshenghuo-数卡星球-shuka-planet": {
+  "descEn": "AI subscribes to a third-party quotation comparison site, ChatGPT Plus/Claude/Gemini quotations with equivalent specifications are sorted by price, free price API and MCP queries are available without logging in; this site is self-operated Plus ¥128/month (price verified on 2026-12-28), self-operated entries are marked and not pinned to the top",
+  "at": "2026-12-28"
+ },
+ "programmer-20261228-joinwell52-ai-微信桥-weixin-bridge": {
+  "descEn": "Open source MCP tool, when the computer remains online, use personal WeChat to continue existing Codex desktop conversations, view task progress, and download original files",
+  "at": "2026-12-28"
+ },
+ "programmer-20261228-bearea-glean": {
+  "descEn": "With self-hosted voice notes, you can search for a sentence and listen back to the original voice. \"Daily Echo\" puts subsequent progress back to the day's to-do list.",
+  "at": "2026-12-28"
  }
 }
