@@ -4,30 +4,218 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-28T06:32:38.806Z",
-  "upstreamHash": "94270e029af1b671be83d4d4a9c620bed68651abb713c5c0dbe1a98a6ddc5454",
+  "generatedAt": "2026-12-28T08:02:28.402Z",
+  "upstreamHash": "5553d3ca85372fdf9f807a697d044368c8a5b84b5b2effff8b6c03d5083349ca",
   "counts": {
-    "total": 5121,
-    "main": 4197,
-    "programmer": 638,
-    "game": 286,
+    "total": 5130,
+    "main": 4202,
+    "programmer": 641,
+    "game": 287,
     "custom": 230
   },
   "categoryCounts": {
-    "图片工具": 973,
-    "文档办公": 613,
+    "效率工具": 709,
+    "免费工具": 1562,
+    "图片工具": 974,
+    "文档办公": 615,
     "浏览器扩展": 714,
-    "免费工具": 1560,
-    "效率工具": 707,
-    "教育学习": 290,
-    "音视频": 931,
-    "开发工具": 1092,
-    "游戏娱乐": 307,
+    "教育学习": 287,
+    "音视频": 930,
+    "开发工具": 1096,
+    "游戏娱乐": 308,
     "生活服务": 183,
-    "AI 工具": 1791,
+    "AI 工具": 1793,
     "社交社区": 172
   },
   "projects": [
+    {
+      "id": "main-20261228-zevin17-doodleshift",
+      "edition": "main",
+      "addedAt": "2026-12-28",
+      "maker": "Zevin",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ZEVIN17"
+        }
+      ],
+      "name": "DoodleShift",
+      "url": "https://zevin17.github.io/DoodleShift/zh.html",
+      "status": "online",
+      "description": "网页涂鸦创作工具，随手画一个角色就能让它陪你专注、从自写菜单钓午饭、录制五秒换角动画，也可导出 Codex 宠物包；免费免登录，支持离线，MIT 开源",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/ZEVIN17/DoodleShift"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261228-七格纸-齐图",
+      "edition": "main",
+      "addedAt": "2026-12-28",
+      "maker": "七格纸",
+      "city": "",
+      "makerLinks": [],
+      "name": "齐图",
+      "url": "https://github.com/arphyiii-hub/qitu-sku",
+      "status": "online",
+      "description": "电商商品图核对工具，按货号找缺图、重名和尺寸异常，预览改名并导出 CSV，离线网页应用，图片在本机处理",
+      "extraLinks": [
+        {
+          "label": "在线试用",
+          "url": "https://qitu-sku.arphyiii.workers.dev/"
+        }
+      ],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261228-a-harshwinter-名单体检",
+      "edition": "main",
+      "addedAt": "2026-12-28",
+      "maker": "A-harshwinter",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/A-harshwinter"
+        }
+      ],
+      "name": "名单体检",
+      "url": "https://mingdan-cleanlist.harshwinter.chatgpt.site/",
+      "status": "online",
+      "description": "免费网页，粘贴 Excel 或 WPS 的一列编号，定位空白和重复项的原行号，按原顺序复制去重结果，最多 2 万行",
+      "extraLinks": [
+        {
+          "label": "试用 10 行样例",
+          "url": "https://mingdan-cleanlist.harshwinter.chatgpt.site/#demo"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261228-a-harshwinter-两份名称清单核对",
+      "edition": "main",
+      "addedAt": "2026-12-28",
+      "maker": "A-harshwinter",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/A-harshwinter"
+        }
+      ],
+      "name": "两份名称清单核对",
+      "url": "https://mbd.pub/o/bread/YZaZm5hrbA==",
+      "status": "online",
+      "description": "比较两份写法不同的客户名单，提示相近名称和编号，逐行复核后导出 CSV，离线版 4.90 元",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261228-a-harshwinter-按部门或客户拆表",
+      "edition": "main",
+      "addedAt": "2026-12-28",
+      "maker": "A-harshwinter",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/A-harshwinter"
+        }
+      ],
+      "name": "按部门或客户拆表",
+      "url": "https://mbd.pub/o/bread/YZaZm5hraw==",
+      "status": "online",
+      "description": "粘贴带表头的数据，按指定列或固定行数拆成多个 XLSX 文件，按文本保留编号前导零，离线版 4.90 元",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261228-a-harshwinter-批量生成-word-文档",
+      "edition": "main",
+      "addedAt": "2026-12-28",
+      "maker": "A-harshwinter",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/A-harshwinter"
+        }
+      ],
+      "name": "批量生成 Word 文档",
+      "url": "https://mbd.pub/o/bread/YZaZm5hsaQ==",
+      "status": "online",
+      "description": "把名单里的时间、地点和称呼填入文字模板，每行生成一份可编辑 DOCX，离线版 4.90 元",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "效率工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261228-a-harshwinter-按清单批量改名",
+      "edition": "main",
+      "addedAt": "2026-12-28",
+      "maker": "A-harshwinter",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/A-harshwinter"
+        }
+      ],
+      "name": "按清单批量改名",
+      "url": "https://mbd.pub/o/bread/YZaZm5hrag==",
+      "status": "online",
+      "description": "用新旧文件名对照表批量改名，打包下载副本和对照清单，原件保留，离线版 4.90 元",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261228-eidolve-tensor-geometry",
+      "edition": "main",
+      "addedAt": "2026-12-28",
+      "maker": "Shuxing Yang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Eidolve"
+        }
+      ],
+      "name": "Tensor Geometry",
+      "url": "https://eidolve.github.io/Tensor-Geometry/",
+      "status": "online",
+      "description": "交互式数学导读，在 63 篇论文之间追踪定理的使用，点开每一步可跳到原文对应行，英文，免费免注册",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/Eidolve/Tensor-Geometry"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261228-qq8099-kixpdf",
       "edition": "main",
@@ -177,52 +365,6 @@
       "source": "upstream"
     },
     {
-      "id": "main-20261228-passmetheplay-小妙打字通网页版",
-      "edition": "main",
-      "addedAt": "2026-12-28",
-      "maker": "passmetheplay",
-      "city": "深圳",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/passmetheplay"
-        }
-      ],
-      "name": "小妙打字通网页版",
-      "url": "https://typing.englishserver.cloud/",
-      "status": "online",
-      "description": "小学生与零基础成人的免费拼音盲打练习站，292 关中文拼音与 26 键指法、ü/平翘舌易错专项、小学与中考英语单词打字默写及 60 秒测速，免注册无广告，数据存本地",
-      "extraLinks": [],
-      "categories": [
-        "教育学习",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261228-passmetheplay-听写神器官网",
-      "edition": "main",
-      "addedAt": "2026-12-28",
-      "maker": "passmetheplay",
-      "city": "深圳",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/passmetheplay"
-        }
-      ],
-      "name": "听写神器官网",
-      "url": "https://tingxie.englishserver.cloud/",
-      "status": "online",
-      "description": "同步 12 册小学语文与 8 册人教 PEP 英语词表的在线报听写工具，支持单字带组词防听混播报、自定义词表、本机错字本与无水印 A4 看拼音写词语田字格打印，网页端免费免登录",
-      "extraLinks": [],
-      "categories": [
-        "教育学习",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
       "id": "main-20261228-passmetheplay-儿童英语单词卡官网",
       "edition": "main",
       "addedAt": "2026-12-28",
@@ -243,29 +385,6 @@
         "音视频",
         "教育学习",
         "生活服务"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261228-passmetheplay-天天听英语官网",
-      "edition": "main",
-      "addedAt": "2026-12-28",
-      "maker": "passmetheplay",
-      "city": "深圳",
-      "makerLinks": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/passmetheplay"
-        }
-      ],
-      "name": "天天听英语官网",
-      "url": "https://listen.englishserver.cloud/",
-      "status": "online",
-      "description": "多端逐句英语精听与影子跟读指南及工具入口，支持模糊字幕盲听、单句循环、播客/外刊/本地音视频离线转字幕，采用透明买断制不自动续费",
-      "extraLinks": [],
-      "categories": [
-        "音视频",
-        "教育学习"
       ],
       "source": "upstream"
     },
@@ -1072,6 +1191,89 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261228-kevinflynn0503-align",
+      "edition": "programmer",
+      "addedAt": "2026-12-28",
+      "maker": "kevinflynn0503",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/kevinflynn0503"
+        }
+      ],
+      "name": "Align",
+      "url": "https://align-site.pages.dev/",
+      "status": "online",
+      "description": "Apple 芯片 Mac 上的编程助手工作台，用独立的 Git 工作树并行运行本机 Claude Code 和 Codex，合并前逐项查看改动",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kevinflynn0503/align"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261228-jason-namehard-taskbaton",
+      "edition": "programmer",
+      "addedAt": "2026-12-28",
+      "maker": "jason-namehard",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jason-namehard"
+        }
+      ],
+      "name": "TaskBaton",
+      "url": "https://github.com/jason-namehard/TaskBaton",
+      "status": "online",
+      "description": "让一个编程助手写代码，另一个在独立会话里审查，重试时分清每条回复属于哪一轮",
+      "extraLinks": [
+        {
+          "label": "五组回执实验",
+          "url": "https://juejin.cn/post/7723987073485766656"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261228-51909058-cpu-栖光工作室",
+      "edition": "programmer",
+      "addedAt": "2026-12-28",
+      "maker": "51909058-cpu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/51909058-cpu"
+        }
+      ],
+      "name": "栖光工作室",
+      "url": "https://github.com/51909058-cpu/ai-state-dock",
+      "status": "online",
+      "description": "Windows 桌宠，把 Codex、Claude Code 等最多四个编程助手放进同一间小屋，谁在写代码、谁在等你确认一眼就能看到，也能投到 ESP32-P4 触屏",
+      "extraLinks": [
+        {
+          "label": "免安装试玩",
+          "url": "https://51909058-cpu.github.io/ai-state-dock/?lang=zh#waiting"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261228-xwdeshenghuo-数卡星球-shuka-planet",
       "edition": "programmer",
       "addedAt": "2026-12-28",
@@ -1370,6 +1572,30 @@
         "音视频",
         "效率工具",
         "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261228-charbo23-火花",
+      "edition": "game",
+      "addedAt": "2026-12-28",
+      "maker": "Charbo",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Charbo23"
+        }
+      ],
+      "name": "火花",
+      "url": "https://spark.charbos.com/?utm_source=1c7",
+      "status": "online",
+      "description": "装在火柴盒里的网页小游戏，一盒一世界，划一根火柴打开一盒；现有弹珠台、玩具滑雪、圣诞木头人三盒，手机电脑都能玩，免费免登录，更多游戏持续开发中",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "游戏娱乐",
+        "免费工具"
       ],
       "source": "upstream"
     },

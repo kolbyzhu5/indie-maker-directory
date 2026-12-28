@@ -1,10 +1,34 @@
-# AI 独立制造所 · 全部产品清单（5121）
+# AI 独立制造所 · 全部产品清单（5130）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-28（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4197）
+## 大众产品（4202）
+
+- **[DoodleShift](https://zevin17.github.io/DoodleShift/zh.html)** — 开发者 Zevin · 效率工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/doodleshift.html)
+  网页涂鸦创作工具，随手画一个角色就能让它陪你专注、从自写菜单钓午饭、录制五秒换角动画，也可导出 Codex 宠物包；免费免登录，支持离线，MIT 开源
+
+- **[齐图](https://github.com/arphyiii-hub/qitu-sku)** — 开发者 七格纸 · 图片工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-33d0d4.html)
+  电商商品图核对工具，按货号找缺图、重名和尺寸异常，预览改名并导出 CSV，离线网页应用，图片在本机处理
+
+- **[名单体检](https://mingdan-cleanlist.harshwinter.chatgpt.site/)** — 开发者 A-harshwinter · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-f48e92.html)
+  免费网页，粘贴 Excel 或 WPS 的一列编号，定位空白和重复项的原行号，按原顺序复制去重结果，最多 2 万行
+
+- **[两份名称清单核对](https://mbd.pub/o/bread/YZaZm5hrbA==)** — 开发者 A-harshwinter · 未分类 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-aa9ee8.html)
+  比较两份写法不同的客户名单，提示相近名称和编号，逐行复核后导出 CSV，离线版 4.90 元
+
+- **[按部门或客户拆表](https://mbd.pub/o/bread/YZaZm5hraw==)** — 开发者 A-harshwinter · 未分类 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-3dfe8a.html)
+  粘贴带表头的数据，按指定列或固定行数拆成多个 XLSX 文件，按文本保留编号前导零，离线版 4.90 元
+
+- **[批量生成 Word 文档](https://mbd.pub/o/bread/YZaZm5hsaQ==)** — 开发者 A-harshwinter · 文档办公 / 效率工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/word-81d5d7.html)
+  把名单里的时间、地点和称呼填入文字模板，每行生成一份可编辑 DOCX，离线版 4.90 元
+
+- **[按清单批量改名](https://mbd.pub/o/bread/YZaZm5hrag==)** — 开发者 A-harshwinter · 未分类 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-9fccda.html)
+  用新旧文件名对照表批量改名，打包下载副本和对照清单，原件保留，离线版 4.90 元
+
+- **[Tensor Geometry](https://eidolve.github.io/Tensor-Geometry/)** — 开发者 Shuxing Yang · 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/tensor-geometry.html)
+  交互式数学导读，在 63 篇论文之间追踪定理的使用，点开每一步可跳到原文对应行，英文，免费免注册
 
 - **[KixPDF](https://pdf.kixtools.com)** — 开发者 AI星码 · 图片工具 / 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/kixpdf.html)
   在线 PDF 工具集，包含 132 个 PDF 工具、支持 18 种语言，覆盖 PDF 合并、拆分、压缩、旋转、加水印、提取页面、图片转 PDF、格式转换等常用操作，浏览器打开即可使用，无需安装软件
@@ -24,17 +48,8 @@
 - **[TinyGIF](https://tinygif.app)** — 开发者 DannysLiu · 音视频 / 开发工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/tinygif.html)
   免费免登录的浏览器本地 GIF 压缩与表情缩放工具，基于 WebAssembly 运行、文件不上传服务器，一键适配 Discord（256 KB）、Slack（128 KB）、Twitch、Kick 和 Steam 动态表情体积限制，并支持视频/WebP/APNG 转 GIF 与 GIF 转 MP4
 
-- **[小妙打字通网页版](https://typing.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 教育学习 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-aeb16c.html)
-  小学生与零基础成人的免费拼音盲打练习站，292 关中文拼音与 26 键指法、ü/平翘舌易错专项、小学与中考英语单词打字默写及 60 秒测速，免注册无广告，数据存本地
-
-- **[听写神器官网](https://tingxie.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 教育学习 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-c314dd.html)
-  同步 12 册小学语文与 8 册人教 PEP 英语词表的在线报听写工具，支持单字带组词防听混播报、自定义词表、本机错字本与无水印 A4 看拼音写词语田字格打印，网页端免费免登录
-
 - **[儿童英语单词卡官网](https://wordcard.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 音视频 / 教育学习 / 生活服务 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-7ce817.html)
   3–8 岁英语启蒙在线闪卡，10 大生活主题 100 张 3D 毛绒词卡真人原声点读、30 词动态视频试播、听音选图与无水印 A4 3×3 裁剪闪卡打印，免注册无广告
-
-- **[天天听英语官网](https://listen.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 音视频 / 教育学习 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-3e16bd.html)
-  多端逐句英语精听与影子跟读指南及工具入口，支持模糊字幕盲听、单句循环、播客/外刊/本地音视频离线转字幕，采用透明买断制不自动续费
 
 - **[小妙学习工具总站](https://xiaomiao.englishserver.cloud/)** — 开发者 passmetheplay（深圳） · 教育学习 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-7ff913.html)
   免登录无水印的家庭学习小工具合集，含带拼音田字格/米字格字帖生成、小学 85 首必背古诗词挖空默写、舒尔特方格计时、86/98 五笔反查与汉字转声调拼音
@@ -2832,7 +2847,7 @@
 - **[年迹 YearBento](https://yearbento.pages.dev/)** — 开发者 hzy2009999 · 免费工具 · 已上线 · 收录 2026-12-02 · [详情页](https://indiemaker.cn/p/yearbento.html)
   无需注册与上传云端，10 秒把零散工作日志生成 Apple Bento 风 16:9 三页述职幻灯片与 3:4 年度战报长图，支持高清 PNG 与离线 HTML5 演示包导出
 
-- **[批量 Word 通知单](https://xmbu.net/shop/resource/2127521255148544001)** — 开发者 小码 · 文档办公 · 已上线 · 收录 2026-12-02 · [详情页](https://indiemaker.cn/p/word.html)
+- **[批量 Word 通知单](https://xmbu.net/shop/resource/2127521255148544001)** — 开发者 小码 · 文档办公 · 已上线 · 收录 2026-12-02 · [详情页](https://indiemaker.cn/p/word-20eecd.html)
   给需要反复发通知或确认单的行政和运营用。把名单导成 UTF-8 CSV，选一份 DOCX 模板，每行生成一份可编辑 Word，并用生成清单把文件名对应回原始记录
 
 - **[造物 ZaoWu](https://github.com/wqe1212/zaowu)** — 开发者 wqe1212（杭州） · AI 工具 / 音视频 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-02 · [详情页](https://indiemaker.cn/p/zaowu.html)
@@ -12597,7 +12612,16 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（638）
+## 程序员版（641）
+
+- **[Align](https://align-site.pages.dev/)** — 开发者 kevinflynn0503 · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/align.html)
+  Apple 芯片 Mac 上的编程助手工作台，用独立的 Git 工作树并行运行本机 Claude Code 和 Codex，合并前逐项查看改动
+
+- **[TaskBaton](https://github.com/jason-namehard/TaskBaton)** — 开发者 jason-namehard · 开发工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/taskbaton.html)
+  让一个编程助手写代码，另一个在独立会话里审查，重试时分清每条回复属于哪一轮
+
+- **[栖光工作室](https://github.com/51909058-cpu/ai-state-dock)** — 开发者 51909058-cpu · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-347f6b.html)
+  Windows 桌宠，把 Codex、Claude Code 等最多四个编程助手放进同一间小屋，谁在写代码、谁在等你确认一眼就能看到，也能投到 ESP32-P4 触屏
 
 - **[数卡星球 Shuka Planet](https://shukaplanet.com)** — 开发者 xwdeshenghuo · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/shuka-planet.html)
   AI 订阅第三方报价比价站，ChatGPT Plus/Claude/Gemini 等同规格报价按价格排序，免费价格 API 与 MCP 查询免登录可用；本站自营 Plus ¥128/月（2026-12-28 核价），自营条目有标识、不置顶
@@ -14513,7 +14537,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（286）
+## 独立游戏（287）
+
+- **[火花](https://spark.charbos.com/?utm_source=1c7)** — 开发者 Charbo · 开发工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-79dcc4.html)
+  装在火柴盒里的网页小游戏，一盒一世界，划一根火柴打开一盒；现有弹珠台、玩具滑雪、圣诞木头人三盒，手机电脑都能玩，免费免登录，更多游戏持续开发中
 
 - **[Rue Express](https://levindong2026.github.io/parle-french-pronunciation-data/rue-express/)** — 开发者 Levin · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/rue-express.html)
   法语问路网页游戏，按法语提示送快递，先在路口选方向，再判断门在街道哪一侧。共 24 条路线，可查看英文提示，免费免注册
