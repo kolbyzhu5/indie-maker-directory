@@ -4,28 +4,28 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-29T14:56:23.135Z",
+  "generatedAt": "2026-12-29T15:05:49.601Z",
   "upstreamHash": "e5e953f4f65cb3ff744474bcbddf7e9950fde2cf7d908c97da4aee641d2fc980",
   "counts": {
-    "total": 5258,
-    "main": 4301,
+    "total": 5267,
+    "main": 4310,
     "programmer": 663,
     "game": 294,
-    "custom": 256
+    "custom": 265
   },
   "categoryCounts": {
-    "文档办公": 640,
-    "免费工具": 1628,
-    "AI 工具": 1837,
-    "图片工具": 1004,
+    "文档办公": 643,
+    "免费工具": 1630,
+    "AI 工具": 1839,
+    "图片工具": 1006,
     "浏览器扩展": 731,
     "开发工具": 1123,
-    "音视频": 950,
-    "效率工具": 730,
+    "音视频": 951,
+    "效率工具": 733,
     "社交社区": 175,
-    "生活服务": 191,
+    "生活服务": 192,
     "教育学习": 293,
-    "游戏娱乐": 326
+    "游戏娱乐": 327
   },
   "projects": [
     {
@@ -1553,6 +1553,165 @@
       "extraLinks": [],
       "categories": [
         "开发工具",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-256",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "对账工具房",
+      "city": "",
+      "makerLinks": [],
+      "name": "订单到账对账工具",
+      "url": "https://xiaostarfire.com/creators/t2c-reconcile/products/order-payout-reconciliation/",
+      "status": "online",
+      "description": "小店运营可在电脑上离线核对订单和回款 CSV,找出少到账、单边缺失和重复单号,导出复核清单。一次性 ¥129,附虚构样例。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-257",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "小码工坊",
+      "city": "",
+      "makerLinks": [],
+      "name": "三份 CSV 周报表头检查",
+      "url": "https://xiaoma-office-preview-dfb08fb.deed.page/csv.html",
+      "status": "online",
+      "description": "做电商、门店或批发周报前,把导出的 CSV 列名粘贴进来,免费在当前浏览器查缺列和重名,再下载虚构数据的 Excel 样表对照。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-258",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Block Puzzle Torture",
+      "city": "",
+      "makerLinks": [],
+      "name": "Gummy Snap",
+      "url": "https://blockpuzzletorture.space/gummy-snap",
+      "status": "online",
+      "description": "英文网页拼图。把软糖装满糖盒,碰到放不下的形状就沿虚线掰开,点爱心又能合回去。每日一题和前 9 关免费,后续关卡与自由模式可选付费。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-259",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "AI Movie Maker Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI Movie Maker",
+      "url": "https://freeaimoviemaker.com/",
+      "status": "online",
+      "description": "一款AI视频生成工具,能将单行文本或图片转化为短片,支持混合使用多种AI模型、保持角色一致性及局部重绘,降低视频制作门槛。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-260",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "陈陈的工具与游戏",
+      "city": "",
+      "makerLinks": [],
+      "name": "五帧画廊",
+      "url": "https://xiaostarfire.com/creators/chenchen-tools/products/five-frames/",
+      "status": "online",
+      "description": "把 1 到 5 张旅行照或画作放进三维展厅,沿走廊看一遍,保存成可离线打开的 HTML 相册。Windows 电脑 Edge 里制作,照片留在本机,不导出视频。买断 ¥1.90,AI 辅助开发。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-261",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "逐票核运费",
+      "city": "",
+      "makerLinks": [],
+      "name": "逐票核运费",
+      "url": "https://zhupiao-freight.deed.page/",
+      "status": "online",
+      "description": "电商仓库可以在本机用发货表和合同费率复算快递账单,找出哪些运单的收费、重量或记录需要复核。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-262",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Zebra Nine Studio Inc.",
+      "city": "",
+      "makerLinks": [],
+      "name": "Book2Pub",
+      "url": "https://book2pub.com/",
+      "status": "online",
+      "description": "为 Amazon KDP 制书和排版的 AI 工具:用一句话描述想法,生成书稿与插画,检查打印规则,导出内页和整包封面 PDF。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-263",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "CleanYourTV",
+      "city": "",
+      "makerLinks": [],
+      "name": "CleanYourTV",
+      "url": "https://cleanyourtv.org/",
+      "status": "online",
+      "description": "帮助 Android TV 和 Google TV 用户把常用应用和输入源放回首页。可在电脑上免费检查设备连接,完整配置套件需一次性付费。",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-264",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "yxwandroid",
+      "city": "",
+      "makerLinks": [],
+      "name": "Lume - 柔光胶片相机",
+      "url": "https://yxwandroid.github.io/lume-support/",
+      "status": "online",
+      "description": "在 iPhone 上预览胶片色彩和夜灯光晕,给旧照片调色,把常用设置存成配方分享给朋友。所有功能免费,无广告,无需登录。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
         "免费工具"
       ],
       "source": "custom"
