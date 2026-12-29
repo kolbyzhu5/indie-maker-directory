@@ -168,8 +168,30 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # 与目录同步解耦：授权后按美西结榜窗口拉取，未启用时不请求 API。
+      - name: Sync Product Hunt closed daily ranks
+        if: vars.PRODUCT_HUNT_PUBLISH_ENABLED == 'true'
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          PRODUCT_HUNT_PUBLISH_ENABLED: ${{ vars.PRODUCT_HUNT_PUBLISH_ENABLED }}
+          PRODUCT_HUNT_API_TOKEN: ${{ secrets.PRODUCT_HUNT_API_TOKEN }}
+        run: node scripts/ph-rank.mjs
+
+      - name: Detect Product Hunt snapshot awaiting production deploy
+        id: phrank
+        run: |
+          if [ -f .github/ph-rank.json ]; then
+            PH_HASH=$(git hash-object .github/ph-rank.json)
+            PH_DEPLOYED=$(cat .github/ph-rank-deployed.txt 2>/dev/null || true)
+            echo "hash=$PH_HASH" >> "$GITHUB_OUTPUT"
+            if [ "$PH_HASH" != "$PH_DEPLOYED" ]; then
+              echo "pending=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
       - name: Build static site (SSG)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.phrank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
         run: |
           # 先完善源页面，再镜像一次，避免对未对齐的临时 dist 做检查。
           node scripts/build.mjs
@@ -217,7 +239,7 @@ jobs:
       # 计数来自 data/edgeone-deploy-log.txt（只记成功部署），forceDeploy 可绕过。
       - name: Compute deployment fingerprint
         id: deploygate
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.phrank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
         env:
           DEPLOY_BUDGET_PER_MONTH: 100
           DEPLOY_BUDGET_PER_DAY: 3
@@ -258,7 +280,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "dist/ 已变化：${PREV:-<无记录>} → $FINGERPRINT，需要部署（当月已用 $USED/$DEPLOY_BUDGET_PER_MONTH 次，今日已用 $USED_TODAY 次）"
       - name: Commit updated data and site
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.phrank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -411,6 +433,8 @@ jobs:
       # 于是下一轮 cron 仍判定 changed=true 自动重试部署，额度一恢复就补发。
       - name: Record successful deployment fingerprint
         if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
+        env:
+          PH_RANK_HASH: ${{ steps.phrank.outputs.hash }}
         run: |
           set -euo pipefail
           FINGERPRINT="${{ steps.deploygate.outputs.fingerprint }}"
@@ -425,6 +449,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/edgeone-deploy-fingerprint.txt data/edgeone-deploy-log.txt
+          # 记录实际构建的快照，而非 git pull 后可能变化的工作区文件。
+          if [ -n "$PH_RANK_HASH" ]; then
+            printf '%s\n' "$PH_RANK_HASH" > .github/ph-rank-deployed.txt
+            git add .github/ph-rank-deployed.txt
+          fi
           if git diff --cached --quiet; then
             echo "指纹未变化，无需提交"
             exit 0

@@ -10,12 +10,12 @@ function updateRank() {
     board.hidden = board.dataset.board !== day;
     if (board.hidden) continue;
     for (const entry of board.querySelectorAll("[data-product]")) {
-      entry.hidden = (aiOnly && entry.dataset.ai !== "true") || (category !== "" && !entry.dataset.tags.split("|").includes(category));
+      entry.hidden = (aiOnly && entry.dataset.ai !== "true") || (category !== "" && !JSON.parse(entry.dataset.tags).includes(category));
       if (!entry.hidden) count++;
     }
     board.querySelector(".ph-ranking").hidden = count === 0;
   }
-  document.querySelector("[data-rank-result]").textContent = `显示 ${count} 款样例产品`;
+  document.querySelector("[data-rank-result]").textContent = `显示 ${count} 款上榜产品`;
   document.querySelector("[data-rank-empty]").hidden = count > 0;
 }
 

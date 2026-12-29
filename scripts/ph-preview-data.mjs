@@ -1,4 +1,4 @@
-// Preview fixtures only. Numbers and names in the ranking are fictional; evidence links are editorial selections.
+// Editorial preview; evidence links are hand-selected. The daily ranking has a separate data source.
 export const ISSUE = {
   label: "样刊 · 2026 年第 51 周",
   coverage: "案例采样：2026.12.16",
@@ -30,22 +30,6 @@ export const DISCUSSIONS = [
   { id: "approval", type: "forum", topic: "Agent 协作", date: "2026-12-16", summary: "讨论关注哪些动作可以放给 Agent，哪些应该由人确认。判断依据涉及动作影响范围和能否撤回。", takeaway: "让高影响动作先停下来，而不是在执行后才提醒。" },
   { id: "trust", type: "forum", topic: "数据治理", date: "2026-12-16", summary: "原帖询问开发者信任 AI 工具处理客户数据的条件。把数据去向、可见角色和保留规则作为待验证问题。", takeaway: "这是需要补访谈的早期线索，不是已验证需求。" },
   { id: "zots", type: "launch", topic: "Agent 协作", date: "2026-12-16", summary: "产品评论围绕多个 Agent 意见冲突时谁拍板展开。产品侧的设计是让 Agent 提出方案，由人决定是否执行。", takeaway: "可把建议权和批准权做成两个不同的产品动作。" },
-];
-
-// Synthetic names and numbers demonstrate date filtering, overlapping categories and undisclosed votes.
-export const RANK_DAYS = [
-  { date: "2026-12-15", state: "结榜样例", asOf: "2026-12-16 17:00", products: [
-    { name: "Proof Inbox", summary: "验证表单提交后测试邮件是否真实送达。", tags: ["开发工具", "效率"], ai: true, votes: 124 },
-    { name: "Branch Desk", summary: "给并行开发任务分配独立分支和工作区。", tags: ["开发工具", "协作"], ai: true, votes: 96 },
-    { name: "Plain Relay", summary: "记录自动化任务从触发到交付的每一个步骤。", tags: ["效率"], ai: false, votes: 74 },
-    { name: "Review Gate", summary: "将高影响操作整理成审批清单。", tags: ["协作"], ai: true, votes: 53 },
-    { name: "Source Notes", summary: "把访谈摘记和来源链接保存在同一处。", tags: ["效率"], ai: false, votes: null },
-  ] },
-  { date: "2026-12-14", state: "结榜样例", asOf: "2026-12-15 17:00", products: [
-    { name: "Trace Leaf", summary: "把部署后验收做成团队共享清单。", tags: ["开发工具", "协作"], ai: false, votes: 118 },
-    { name: "Field Ledger", summary: "在调用模型之前预览要传输的数据字段。", tags: ["效率"], ai: true, votes: 82 },
-    { name: "Task Merge", summary: "对照多个 Agent 提交的任务计划。", tags: ["协作"], ai: true, votes: 61 },
-  ] },
 ];
 
 export const TRENDS = [

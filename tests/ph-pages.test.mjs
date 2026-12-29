@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { buildPhPages } from "../scripts/ph-pages.mjs";
 import { inspectNavHtml } from "../scripts/check-nav.mjs";
 import { renderNavLinks } from "../scripts/nav-items.mjs";
-import { CLUSTERS, DISCUSSIONS, MATCHES, RANK_DAYS, SOURCES } from "../scripts/ph-preview-data.mjs";
+import { CLUSTERS, DISCUSSIONS, MATCHES, SOURCES } from "../scripts/ph-preview-data.mjs";
 
 const origin = "https://indiemaker.cn";
 const pages = new Map(buildPhPages({ siteUrl: origin }));
@@ -25,14 +25,25 @@ test("four independent Chinese routes share a single active section link and opt
   assert.ok(!renderNavLinks("en", "/en/").includes("/ph/"));
 });
 
-test("preview ranking distinguishes undisclosed votes and ships a switchable second date", () => {
+test("ranking without a real snapshot links to the official source and never shows demo products", () => {
   const html = pages.get("ph/rank/index.html");
-  assert.match(html, /产品名、排名和票数均为虚构/);
-  assert.match(html, />347<\/dd>/);
-  assert.match(html, />60%<\/dd>/);
-  assert.match(html, />未公开<\/span>/);
-  assert.match(html, /data-board="2026-12-14" hidden/);
-  assert.equal(new Set(RANK_DAYS.map((d) => d.date)).size, RANK_DAYS.length);
+  assert.match(html, /暂无已同步的榜单/);
+  assert.match(html, /https:\/\/www\.producthunt\.com\/leaderboard\/daily/);
+  assert.doesNotMatch(html, /Proof Inbox|data-board|模板预览/);
+  assert.match(pages.get("ph/index.html"), /模板预览/);
+});
+
+test("ranking renders a dated official snapshot and preserves ranks in a second date", () => {
+  const product = { rank: 1, name: "Product <1>", url: "https://www.producthunt.com/products/product-1", tags: ["人工智能"], ai: true, votes: 32 };
+  const day = { date: "2026-12-28", asOf: "2026-12-29T13:13:00.000Z", products: [product] };
+  const rankDays = [day, { ...day, date: "2026-12-27", asOf: "2026-12-28T13:13:00.000Z", products: [{ ...product, votes: null }] }];
+  const html = new Map(buildPhPages({ siteUrl: origin, rankDays })).get("ph/rank/index.html");
+  assert.match(html, /Product &lt;1&gt;/);
+  assert.match(html, /2026\.12\.29 21:13/);
+  assert.match(html, /leaderboard\/daily\/2026\/12\/28/);
+  assert.match(html, /data-board="2026-12-27" hidden/);
+  assert.match(html, /未提供<\/span>/);
+  assert.doesNotMatch(html, /Proof Inbox|样例/);
 });
 
 test("evidence references and supply-demand links resolve", () => {
