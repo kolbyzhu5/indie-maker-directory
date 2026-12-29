@@ -1021,7 +1021,8 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
   // 出血主图：与中文详情页同一位置（卡片最后一个子元素）、同一 CSS 类，
   // 无图时整块不渲染（不留空框）。
   const shot = shotOf(slug);
-  const descEn = descEnMap[p.id]?.descEn || "";
+  const englishCopy = descEnMap[p.id];
+  const descEn = englishCopy?.descEn || "";
   const hasEn = Boolean(descEn);
   const shownDesc = hasEn ? descEn : p.description;
   const shownDescE = esc(shownDesc);
@@ -1083,9 +1084,10 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
     ? `<details class="faq-item"><summary>Original description (Chinese, by the developer)</summary><p>${esc(p.description)}</p></details>`
     : "";
 
-  const mtNote = hasEn
-    ? `<p class="u-note">${MT_NOTE} <a href="${siteUrl}/p/${slug}.html" hreflang="zh-CN" lang="zh-CN">中文原页 ↗</a></p>`
-    : `<p class="u-note">This entry's English translation is not ready yet — the original Chinese description is shown. <a href="${siteUrl}/p/${slug}.html" hreflang="zh-CN" lang="zh-CN">中文原页 ↗</a></p>`;
+  const descriptionNote = hasEn
+    ? (englishCopy?.source === "developer" ? "English description provided by the developer." : MT_NOTE)
+    : "This entry's English translation is not ready yet — the original Chinese description is shown.";
+  const mtNote = `<p class="u-note">${descriptionNote} <a href="${siteUrl}/p/${slug}.html" hreflang="zh-CN" lang="zh-CN">中文原页 ↗</a></p>`;
 
   // [SEO P0] title 已是 `${name} — ${catEn} by indie developers | Indie Maker`
   // （英文 50-70 字符，已达 SERP 口径），保持不动以免影响既有英文排名。
@@ -1105,7 +1107,10 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
     const stop = cut.lastIndexOf(" ");
     enDescBody = `${(stop > 30 ? cut.slice(0, stop) : cut).replace(/[\s,.;:]+$/, "")}...`;
   }
-  const metaDesc = `${enDescBody}${enCatPart}${enDescTail}`;
+  const customMetaDesc = englishCopy?.metaDescEn?.trim();
+  const metaDesc = customMetaDesc && customMetaDesc.length <= 160
+    ? customMetaDesc
+    : `${enDescBody}${enCatPart}${enDescTail}`;
 
   return shell({
     siteUrl,

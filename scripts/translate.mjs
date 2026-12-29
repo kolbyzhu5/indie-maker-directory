@@ -116,6 +116,7 @@ async function main() {
   // 名称含英文词 ≥3 字母且原文描述不含中文的（极少数），也照翻（幂等无害）
   const todo = projects.filter((p) => {
     if (!p.description) return false;
+    if (cache[p.id]?.source === "developer" && cache[p.id].descEn) return false;
     if (!FORCE && cache[p.id]?.descEn && !looksUntranslated(p.description, cache[p.id].descEn)) return false;
     return true;
   }).slice(0, SAMPLE || LIMIT);
