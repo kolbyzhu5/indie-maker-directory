@@ -1,6 +1,6 @@
 import { BRAND_MARK } from "./brand.mjs";
 import { renderHeaderNav } from "./nav-items.mjs";
-import { ISSUE, SOURCES, CLUSTERS, DISCUSSIONS, RANK_DAYS, TRENDS, SENTIMENTS, MATCHES } from "./ph-preview-data.mjs";
+import { ISSUE, SOURCES, CLUSTERS, DISCUSSIONS, TRENDS, SENTIMENTS, MATCHES } from "./ph-preview-data.mjs";
 
 const TITLE = "AI 产品需求报告 · Product Hunt 四合一报告";
 const OFFICIAL = "https://www.producthunt.com/leaderboard/daily";
@@ -36,30 +36,34 @@ function mapPage() {
   <section>${sectionHead("需求集群", "顺着证据看下去", "每条都区分实际痛点、已有方案和目前还不知道的事。")}<div class="ph-stack">${clusters}</div></section>`;
 }
 
+const beijingTime = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Shanghai", dateStyle: "short", timeStyle: "short",
+});
+
 function rankDay(day, i) {
   const known = day.products.filter((p) => p.votes !== null);
   const categories = [...new Set(day.products.flatMap((p) => p.tags))];
-  const top = known.reduce((best, p) => best === null || p.votes > best.votes ? p : best, null);
-  const stats = [[day.products.length, "产品数"], [`${Math.round(day.products.filter((p) => p.ai).length / day.products.length * 100)}%`, "AI 产品占比"], [known.length ? known.reduce((sum, p) => sum + p.votes, 0) : "未公开", "已披露总票"], [top?.name ?? "未公开", "样例最高票"]];
-  return `<section class="ph-board" data-board="${day.date}"${i ? " hidden" : ""}>
-    <p class="ph-board-meta"><span class="ph-tag">${esc(day.state)}</span> 美西榜期 <time datetime="${day.date}">${dateText(day.date)}</time><span>北京时间快照 <time datetime="${day.asOf.replace(" ", "T")}:00+08:00">${esc(day.asOf)}</time></span></p>
+  const stats = [[day.products.length, "上榜产品数"], [`${Math.round(day.products.filter((p) => p.ai).length / day.products.length * 100)}%`, "AI 产品占比"], [known.length ? known.reduce((sum, p) => sum + p.votes, 0) : "未提供", "快照票数合计"], [day.products[0].name, "官方榜首"]];
+  return `<section class="ph-board" data-board="${esc(day.date)}"${i ? " hidden" : ""}>
+    <p class="ph-board-meta"><span class="ph-tag">Top 10</span> 美西榜期 <time datetime="${esc(day.date)}">${dateText(day.date)}</time><span>北京时间快照 <time datetime="${esc(day.asOf)}">${dateText(beijingTime.format(new Date(day.asOf)))}</time></span>${external(`${OFFICIAL}/${day.date.replaceAll("-", "/")}`, "核对本期官方榜")}</p>
     <dl class="ph-stat-grid">${stats.map(([value, label]) => `<div class="ph-panel"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-    <div class="ph-filter ph-categories"><strong>分类分布</strong>${categories.map((tag) => `<span class="ph-tag">${esc(tag)} ${day.products.filter((p) => p.tags.includes(tag)).length}</span>`).join("")}<span class="ph-muted">同一产品可有多个标签；指标按全榜样例计算。</span></div>
-    <ol class="ph-panel ph-ranking" aria-label="产品榜单样例">${day.products.map((p, idx) => `<li data-product data-ai="${p.ai}" data-tags="${esc(p.tags.join("|"))}"><span class="ph-place" aria-label="第 ${idx + 1} 名">${String(idx + 1).padStart(2, "0")}</span><div><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p><div class="ph-tags">${p.ai ? '<span class="ph-tag ph-ai-tag">AI</span>' : ""}${p.tags.map((tag) => `<span class="ph-tag">${esc(tag)}</span>`).join("")}</div></div><span class="ph-votes">${p.votes === null ? "未公开" : `${p.votes} <small>票</small>`}</span></li>`).join("")}</ol>
+    <div class="ph-filter ph-categories"><strong>分类分布</strong>${categories.map((tag) => `<span class="ph-tag">${esc(tag)} ${day.products.filter((p) => p.tags.includes(tag)).length}</span>`).join("")}<span class="ph-muted">指标基于所展示的榜单；同一产品可有多个标签。</span></div>
+    <ol class="ph-panel ph-ranking" aria-label="Product Hunt 日榜">${day.products.map((p) => `<li data-product data-ai="${p.ai}" data-tags="${esc(JSON.stringify(p.tags))}"><span class="ph-place" aria-label="第 ${p.rank} 名">${String(p.rank).padStart(2, "0")}</span><div><h3>${external(p.url, p.name)}</h3><div class="ph-tags">${p.ai ? '<span class="ph-tag ph-ai-tag">AI</span>' : ""}${p.tags.map((tag) => `<span class="ph-tag">${esc(tag)}</span>`).join("")}</div></div><span class="ph-votes">${p.votes === null ? "未提供" : `${p.votes} <small>票</small>`}</span></li>`).join("")}</ol>
   </section>`;
 }
 
-function rankPage() {
-  return `<section aria-labelledby="ph-rank-heading"><div class="ph-section-head ph-section-row"><div><p class="ph-kicker">榜期与快照</p><h2 id="ph-rank-heading">最近结榜</h2></div>${external(OFFICIAL, "看 Product Hunt 官方榜")}</div>
-    ${note("以下产品名、排名和票数均为虚构的界面样例，不是 Product Hunt 排行。正式数据接入后，以平台榜期和快照时间为准。")}
+function rankPage(rankDays) {
+  const head = `<section aria-labelledby="ph-rank-heading"><div class="ph-section-head ph-section-row"><div><p class="ph-kicker">榜期与快照</p><h2 id="ph-rank-heading">最近结榜</h2></div>${external(OFFICIAL, "看 Product Hunt 官方榜")}</div>`;
+  if (!rankDays.length) return `${head}${note("本站暂无已同步的榜单。点击上方链接查看 Product Hunt 官方排名。")} </section>`;
+  return `${head}${note("数据来源：Product Hunt。排名以官方日榜为准；票数是抓取时的快照，不用于计算名次。若当天同步失败，页面保留上次成功的榜单。")}
     <div class="ph-filter ph-controls" data-controls hidden>
-      <label>榜期 <select id="ph-day">${RANK_DAYS.map((d) => option(d.date, dateText(d.date))).join("")}</select></label>
-      <label>分类 <select id="ph-category">${option("", "全部分类")}${[...new Set(RANK_DAYS.flatMap((d) => d.products.flatMap((p) => p.tags)))].map((tag) => option(tag)).join("")}</select></label>
+      <label>榜期 <select id="ph-day">${rankDays.map((d) => option(d.date, dateText(d.date))).join("")}</select></label>
+      <label>分类 <select id="ph-category">${option("", "全部分类")}${[...new Set(rankDays.flatMap((d) => d.products.flatMap((p) => p.tags)))].map((tag) => option(tag)).join("")}</select></label>
       <label class="ph-check"><input type="checkbox" id="ph-ai"> 只看 AI 产品</label>
     </div><p class="ph-result" data-rank-result role="status" hidden></p>
-    ${RANK_DAYS.map(rankDay).join("")}
+    ${rankDays.map(rankDay).join("")}
     <p class="ph-panel ph-empty" data-rank-empty hidden>没有符合当前条件的产品。试试切换分类，或取消「只看 AI 产品」。</p>
-    <noscript><p class="ph-note">启用 JavaScript 后可切换样例榜期和筛选产品。</p></noscript>
+    <noscript><p class="ph-note">启用 JavaScript 后可切换榜期和筛选产品。</p></noscript>
   </section>`;
 }
 
@@ -85,7 +89,9 @@ function insightPage() {
 }
 
 const layout = { map: mapPage, rank: rankPage, community: communityPage, insights: insightPage };
-function shell(route, siteUrl) {
+function shell(route, siteUrl, rankDays) {
+  const isRank = route.id === "rank";
+  const edition = isRank ? (rankDays.length ? "官方日榜快照" : "待同步") : `模板预览 <span aria-hidden="true">/</span> ${route.cadence}`;
   const tabNav = routes.map((tab) => `<a href="${tab.path}"${tab.id === route.id ? ' aria-current="page"' : ""}>${icon(tab.icon)}<span>${tab.label}</span></a>`).join("");
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -96,12 +102,12 @@ function shell(route, siteUrl) {
 <body class="ph-page ph-${route.id}"><a class="ph-skip" href="#main">跳到正文</a>
 <header class="site-header"><a class="brand" href="/" aria-label="AI 独立制造所首页">${BRAND_MARK}<span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span></a>${renderHeaderNav("zh", route.path)}</header>
 <div class="ph-mast"><div class="ph-shell"><nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span class="sep" aria-hidden="true">›</span>${route.id === "map" ? '<span aria-current="page">AI 需求</span>' : '<a href="/ph/">AI 需求</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">' + route.label + '</span>'}</nav>
-<div class="ph-mast-line"><div><h1>AI 产品需求报告</h1><p>Product Hunt 四合一报告</p></div><span class="ph-edition">模板预览 <span aria-hidden="true">/</span> ${route.cadence}</span></div>
+<div class="ph-mast-line"><div><h1>AI 产品需求报告</h1><p>Product Hunt 四合一报告</p></div><span class="ph-edition">${edition}</span></div>
 <nav class="ph-tabs" aria-label="AI 需求专题页面">${tabNav}</nav></div></div>
-<main class="ph-shell ph-main" id="main" tabindex="-1">${layout[route.id]()}</main>
-<footer class="ph-shell ph-footer"><p><strong>AI 独立制造所</strong> · 编辑观察样刊，数据与后台尚未接入。</p><p>来源：${external("https://www.producthunt.com/", "Product Hunt")}。本站与 Product Hunt 无官方隶属关系。</p></footer></body></html>`;
+<main class="ph-shell ph-main" id="main" tabindex="-1">${layout[route.id](rankDays)}</main>
+<footer class="ph-shell ph-footer"><p><strong>AI 独立制造所</strong> · ${isRank ? "产品日榜" : "编辑观察样刊，数据与后台尚未接入。"}</p><p>来源：${external("https://www.producthunt.com/", "Product Hunt")}。本站与 Product Hunt 无官方隶属关系。</p></footer></body></html>`;
 }
 
-export function buildPhPages({ siteUrl }) {
-  return routes.map((route) => [`${route.path.slice(1)}index.html`, shell(route, siteUrl)]);
+export function buildPhPages({ siteUrl, rankDays = [] }) {
+  return routes.map((route) => [`${route.path.slice(1)}index.html`, shell(route, siteUrl, rankDays)]);
 }
