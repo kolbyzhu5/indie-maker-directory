@@ -4,23 +4,23 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-29T15:39:05.478Z",
-  "upstreamHash": "e5e953f4f65cb3ff744474bcbddf7e9950fde2cf7d908c97da4aee641d2fc980",
+  "generatedAt": "2026-12-29T16:09:21.776Z",
+  "upstreamHash": "9a55a389c9028164369e2abf2d2a292a317df5bbc9f8537b127c5cc7e3608d7a",
   "counts": {
-    "total": 5301,
-    "main": 4344,
-    "programmer": 663,
+    "total": 5308,
+    "main": 4350,
+    "programmer": 664,
     "game": 294,
     "custom": 299
   },
   "categoryCounts": {
-    "文档办公": 649,
-    "免费工具": 1639,
-    "AI 工具": 1854,
-    "图片工具": 1012,
-    "浏览器扩展": 731,
-    "开发工具": 1128,
-    "音视频": 957,
+    "图片工具": 1013,
+    "文档办公": 653,
+    "开发工具": 1130,
+    "浏览器扩展": 733,
+    "免费工具": 1645,
+    "音视频": 958,
+    "AI 工具": 1855,
     "效率工具": 746,
     "社交社区": 176,
     "生活服务": 193,
@@ -28,6 +28,165 @@
     "游戏娱乐": 331
   },
   "projects": [
+    {
+      "id": "main-20261230-richardor-freekithub",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "kithub",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/richardor"
+        }
+      ],
+      "name": "FreeKitHub",
+      "url": "https://freekithub.com/zh/",
+      "status": "online",
+      "description": "浏览器本地文件工具，支持把图片压到目标 KB 以内、无损或按目标大小压缩/合并/拆分 PDF、HEIC 转 JPG，免费无需注册，文件不上传服务器",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-chenchiwei-transpilot",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "chenchiwei",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/chenchiwei"
+        }
+      ],
+      "name": "Transpilot",
+      "url": "https://transpilot.io/zh-cn",
+      "status": "online",
+      "description": "会议双向语音翻译软件，你听到对方说你的语言，对方听到你说他的语言，只需你一方安装，不用机器人入会，适用 Zoom、Teams、腾讯会议、飞书等，支持 Mac 和 Windows，可免费试用，付费版按月订阅",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-kiya0908-seatingchartly",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "kiya0908",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/kiya0908"
+        }
+      ],
+      "name": "Seatingchartly",
+      "url": "https://seatingchartly.com",
+      "status": "online",
+      "description": "免费在线座位表工具，粘贴名单后可排婚礼桌位或教室座位，支持自动排座和分开坐、坐一起规则，可导出无水印 PNG、PDF 或 CSV",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-陈陈-送货单工作台",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "陈陈",
+      "city": "",
+      "makerLinks": [],
+      "name": "送货单工作台",
+      "url": "https://chenchen-tools.cuddlydecor1025.chatgpt.site/",
+      "status": "online",
+      "description": "把 Excel 或 CSV 商品明细按单号分成可编辑的 Word 送货单，免登录，一次可免费打包导出最多 100 份，另可选订单对账脚本定制（¥299/项目）",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-hangmine-layerlab-洞洞板生成器",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "HangMine",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/HangMine"
+        }
+      ],
+      "name": "LayerLab 洞洞板生成器",
+      "url": "https://layerlab.ki-ki.app/zh-cn/edit/",
+      "status": "online",
+      "description": "3D 打印洞洞板时，输入宽高就能重新排孔，缩窄板子也能保留 40 mm 同排孔距，免费、免登录，直接在浏览器导出 STL",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-zeykmz-发前查",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "zeykmz",
+      "city": "",
+      "makerLinks": [],
+      "name": "发前查",
+      "url": "https://faqiancha.acutecargo256.chatgpt.site/",
+      "status": "online",
+      "description": "发方案前，可按免费清单逐项排查 Word 页眉、Excel 隐藏工作表和 PPT 演讲者备注里的旧客户名，付费离线版支持批量检查自己的文件",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261230-847850277-postman-gpui",
+      "edition": "programmer",
+      "addedAt": "2026-12-30",
+      "maker": "zhengpeng",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/847850277"
+        }
+      ],
+      "name": "Postman GPUI",
+      "url": "https://github.com/847850277/postman-gpui",
+      "status": "online",
+      "description": "Rust + GPUI 跨平台原生接口客户端与单二进制 CLI/MCP，无 Electron 免登录，用纯文本 YAML 串联 HTTP 请求与 SQLite/MySQL/PostgreSQL 落库断言，支持本地调试、AI 辅助写 E2E 与 CI 回归",
+      "extraLinks": [
+        {
+          "label": "中文说明",
+          "url": "https://github.com/847850277/postman-gpui/blob/main/README-zh.md"
+        }
+      ],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261229-alysia311-纸桥试印台",
       "edition": "main",

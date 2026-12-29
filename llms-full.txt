@@ -1,10 +1,28 @@
-# AI 独立制造所 · 全部产品清单（5301）
+# AI 独立制造所 · 全部产品清单（5308）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2026-12-29（北京时间）
+> 更新时间：2026-12-30（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4344）
+## 大众产品（4350）
+
+- **[FreeKitHub](https://freekithub.com/zh/)** — 开发者 kithub · 图片工具 / 文档办公 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/freekithub.html)
+  浏览器本地文件工具，支持把图片压到目标 KB 以内、无损或按目标大小压缩/合并/拆分 PDF、HEIC 转 JPG，免费无需注册，文件不上传服务器
+
+- **[Transpilot](https://transpilot.io/zh-cn)** — 开发者 chenchiwei · 音视频 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/transpilot.html)
+  会议双向语音翻译软件，你听到对方说你的语言，对方听到你说他的语言，只需你一方安装，不用机器人入会，适用 Zoom、Teams、腾讯会议、飞书等，支持 Mac 和 Windows，可免费试用，付费版按月订阅
+
+- **[Seatingchartly](https://seatingchartly.com)** — 开发者 kiya0908 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/seatingchartly.html)
+  免费在线座位表工具，粘贴名单后可排婚礼桌位或教室座位，支持自动排座和分开坐、坐一起规则，可导出无水印 PNG、PDF 或 CSV
+
+- **[送货单工作台](https://chenchen-tools.cuddlydecor1025.chatgpt.site/)** — 开发者 陈陈 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-6a5c2c.html)
+  把 Excel 或 CSV 商品明细按单号分成可编辑的 Word 送货单，免登录，一次可免费打包导出最多 100 份，另可选订单对账脚本定制（¥299/项目）
+
+- **[LayerLab 洞洞板生成器](https://layerlab.ki-ki.app/zh-cn/edit/)** — 开发者 HangMine · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/layerlab.html)
+  3D 打印洞洞板时，输入宽高就能重新排孔，缩窄板子也能保留 40 mm 同排孔距，免费、免登录，直接在浏览器导出 STL
+
+- **[发前查](https://faqiancha.acutecargo256.chatgpt.site/)** — 开发者 zeykmz · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-8509df.html)
+  发方案前，可按免费清单逐项排查 Word 页眉、Excel 隐藏工作表和 PPT 演讲者备注里的旧客户名，付费离线版支持批量检查自己的文件
 
 - **[纸桥试印台](https://zhuankuai.com/s/wei-xin-yong-hu-blpw/site-e26478d3)** — 开发者 Alysia311 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/project-7e1a89.html)
   长截图分页打印工具，免费把一张图分成最多 12 页 A4，打印前对照上一页末尾和下一页开头，可切换三种留白，另有付费电脑离线版可将多张长图各存成一份 PDF
@@ -13038,7 +13056,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（663）
+## 程序员版（664）
+
+- **[Postman GPUI](https://github.com/847850277/postman-gpui)** — 开发者 zhengpeng · AI 工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/postman-gpui.html)
+  Rust + GPUI 跨平台原生接口客户端与单二进制 CLI/MCP，无 Electron 免登录，用纯文本 YAML 串联 HTTP 请求与 SQLite/MySQL/PostgreSQL 落库断言，支持本地调试、AI 辅助写 E2E 与 CI 回归
 
 - **[桔子桥接 Juzi MCP Bridge](https://github.com/shenbushou/juzi_bridge)** — 开发者 shenbushou · AI 工具 / 开发工具 / 浏览器扩展 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/juzi-mcp-bridge.html)
   付费 VS Code 插件，让支持 MCP 的网页 AI 在本机项目中查找函数引用、修改文件、运行测试，开发者在编辑器里查看改动和终端输出
