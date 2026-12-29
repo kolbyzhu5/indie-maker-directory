@@ -25,7 +25,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderHeaderNav, navLocale, currentNavId, navHref, langHrefFromHtml, normalizeLangHref, NAV_ITEMS } from "./nav-items.mjs";
-import { BRAND_MARK, BRAND_SEAL_RE } from "./brand.mjs";
+import { BRAND_MARK, BRAND_SEAL_RE, INLINE_BRAND_MARK } from "./brand.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SKIP = new Set(["node_modules", ".git", ".edgeone", ".github", "docs", "data", "scripts", "tests", "assets", "edge-functions"]);
@@ -162,10 +162,12 @@ async function align(file, counters) {
     }
   }
 
-  // LOGO：二级页的 brand-seal 换成首页同款图形（含小圆点与中心环）。
+  // Secondary pages reuse the homepage drawing without embedding it on every page.
   let brand = 0;
   if (BRAND_SEAL_RE.test(s)) {
     s = s.replace(BRAND_SEAL_RE, () => { brand++; return BRAND_MARK; });
+  } else if (m && s.includes(INLINE_BRAND_MARK)) {
+    s = s.replace(INLINE_BRAND_MARK, () => { brand++; return BRAND_MARK; });
   }
 
   // 内联 i18n：定点替换，全部幂等（新串里不再含旧串）。

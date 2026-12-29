@@ -6,7 +6,7 @@ import { localeText, setLocale, t } from "../i18n.js";
 import { validateAffiliates, renderAffiliates } from "../scripts/affiliates.mjs";
 import { inspectNavHtml, REQUIRED_NAV_ROUTES } from "../scripts/check-nav.mjs";
 import { renderHeaderNav, renderDetailUtility, langHrefFromHtml, normalizeLangHref } from "../scripts/nav-items.mjs";
-import { BRAND_MARK } from "../scripts/brand.mjs";
+import { BRAND_MARK, INLINE_BRAND_MARK } from "../scripts/brand.mjs";
 
 const item = { id: "sample", enabled: true, locale: "zh", name: "A <strong>", category: "工具", description: "效率 & 办公", officialUrl: "https://example.test/", affiliateUrl: null };
 
@@ -105,13 +105,13 @@ test("language switch keeps the current page in both directions", () => {
   assert.match(renderDetailUtility("en", "/en/p/kubedesk.html", "/p/kubedesk.html"), /class="detail-lang" href="\/p\/kubedesk\.html"/);
 });
 
-test("brand mark is shared by homepage and secondary pages", () => {
+test("secondary pages reuse the exact inline homepage logo as a same-origin asset", () => {
   for (const file of ["index.html", "en/index.html"]) {
-    assert.ok(readFileSync(new URL(`../${file}`, import.meta.url), "utf8").includes(BRAND_MARK));
+    assert.ok(readFileSync(new URL(`../${file}`, import.meta.url), "utf8").includes(INLINE_BRAND_MARK));
   }
-  assert.match(BRAND_MARK, /class="brand-mark"/);
-  assert.match(BRAND_MARK, /#103832/);
-  assert.match(BRAND_MARK, /#dbf0ab/);
+  assert.match(BRAND_MARK, /class="brand-mark" src="\/assets\/brand-mark\.svg"/);
+  assert.match(INLINE_BRAND_MARK, /#103832/);
+  assert.match(INLINE_BRAND_MARK, /#dbf0ab/);
 });
 
 test("product covers resolve against the site's own origin and mirror path", () => {

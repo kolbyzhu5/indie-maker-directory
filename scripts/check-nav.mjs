@@ -6,7 +6,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { NAV_HREFS_ZH, NAV_HREFS_EN, navItemsFor, navLocale, currentNavId, renderHeaderNav, renderNavStrip, langHrefFromHtml } from "./nav-items.mjs";
-import { BRAND_MARK, BRAND_SEAL_RE } from "./brand.mjs";
+import { BRAND_MARK, BRAND_SEAL_RE, INLINE_BRAND_MARK } from "./brand.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_DIRS = new Set(["p", "c", "best", "en", "topic", "weekly", "github", "ph"]);
@@ -73,7 +73,7 @@ export function inspectNavHtml(html, relFile, { hasFile = () => true } = {}) {
   // 百度验证页是纯文本，不参与品牌检查。
   if (!NO_BRAND.test(rel)) {
     if (BRAND_SEAL_RE.test(html)) issues.push("仍残留旧 brand-seal LOGO");
-    if (!html.includes(BRAND_MARK)) issues.push("缺少统一 brand-mark LOGO");
+    if (!html.includes(BRAND_MARK) && !html.includes(INLINE_BRAND_MARK)) issues.push("缺少统一 brand-mark LOGO");
   }
 
   if (NO_NAV.test(rel)) return issues;

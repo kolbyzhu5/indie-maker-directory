@@ -361,6 +361,9 @@ jobs:
           test -f "$EDGE_PACKAGE/task-search.js"
           # 8900+ 详情页共用的 i18n 运行时，缺失会让全站中英文切换静默失效
           test -f "$EDGE_PACKAGE/inner-i18n.js"
+          for asset in language-choice.js site-analytics.js brand-mark.svg; do
+            test -s "$EDGE_PACKAGE/assets/$asset"
+          done
           # 封面同域交付，避免第三方 CDN 403；平台包仍只带精简 package.json。
           # 340 MiB 是内部增长门槛（缓冲值），不是平台声明的单次限制。
           # 2026-12-16：包体到 302 MiB 撞 300 阈值 → 上调 320。
