@@ -107,7 +107,7 @@ function submitCta(locale, short = false) {
 
 // 语言切换是「明确选择」：写进 localStorage，压过目标页的自动英文跳转。
 // 放在共享顶栏里，中文页与英文页（英文详情页没有内联 i18n 脚本）都能拿到。
-const LANG_CHOICE_SCRIPT = `<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.detail-lang");if(!a)return;try{localStorage.setItem("imd.locale",a.getAttribute("hreflang")==="zh-CN"?"zh":"en")}catch(_){}});</script>`;
+const LANG_CHOICE_SCRIPT = `<script src="/assets/language-choice.js"></script>`;
 
 /** 桌面右侧动作区：唯一薄荷实底按钮 + 语言切换胶囊。
  *  langHref 是「另一语言的对应页」，两个方向都生效（不再只照顾英文页）。 */

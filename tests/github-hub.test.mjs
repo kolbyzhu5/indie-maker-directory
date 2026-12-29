@@ -115,6 +115,7 @@ test("自动补档在榜单指纹不变时重试，渲染新档案且不覆盖�
   save("data/github-raw/2026-12-29.json", { fingerprint: "same" });
   save("data/github-hub-state.json", { fingerprint: "same" });
   save("github/index.html", "旧页面");
+  save("assets/brand-mark.svg", readFileSync(new URL("../assets/brand-mark.svg", import.meta.url), "utf8"));
   mkdirSync(path.join(site, "scripts/github-hub"), { recursive: true });
   for (const script of ["github-hub/pipeline.mjs", "github-hub/build-dossiers.mjs", "github-hub/render.mjs", "github-hub/view.mjs", "nav-items.mjs", "brand.mjs"]) {
     copyFileSync(new URL(`../scripts/${script}`, import.meta.url), path.join(site, "scripts", script));
