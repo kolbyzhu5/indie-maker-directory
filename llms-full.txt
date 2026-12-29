@@ -1,10 +1,58 @@
-# AI 独立制造所 · 全部产品清单（5180）
+# AI 独立制造所 · 全部产品清单（5208）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-29（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4242）
+## 大众产品（4262）
+
+- **[市序 Tidebell](https://marketcalendarhub.com/)** — 开发者 molimao · 效率工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/tidebell.html)
+  一周内有哪些美股财报和美联储会议？按公司核对已确认和预计日期，把关注的日程订阅到手机日历
+
+- **[ChatBranchKit](https://feiguang50-hub.github.io/chatbranchkit/)** — 开发者 feiguang50-hub · AI 工具 / 教育学习 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/chatbranchkit.html)
+  从 ChatGPT 或 Claude 的导出包里挑出一版对话，删掉闲聊、遮住邮箱，存成一个能离线阅读的网页
+
+- **[Remove Bg](https://remove-bg.cc/?utm_source=github&utm_medium=referral&utm_campaign=cutout_examples&utm_content=1c7-chinese-independent-developer)** — 开发者 yixiao · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/remove-bg-93f808.html)
+  在线抠图工具，把商品照导出为透明 PNG 或换成纯白底，免费导出最长边 500 像素，原图尺寸导出按张扣积分
+
+- **[十三月 PDF](https://pdf.afeiii.com/zh/)** — 开发者 AFeiii · 文档办公 / 浏览器扩展 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/pdf-4d128d.html)
+  基于 BentoPDF 做的中文工具，可以在浏览器里从几份附件中挑出需要的页，按顺序合成一份 PDF
+
+- **[OpenKit](https://inspirationlab.pengyifan-kiko.chatgpt.site/zh/openkit)** — 开发者 YIFAN · 文档办公 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/openkit.html)
+  iPhone 和 iPad 解压工具，可从 ZIP、RAR、7z 中筛出并单独提取一份 PDF，保留原有文件夹。网页可免费在本机查看 ZIP 目录，App 付费下载
+
+- **[数安视频水印（SpectrumMark）](https://inspirationlab.pengyifan-kiko.chatgpt.site/zh/spectrummark)** — 开发者 YIFAN · 音视频 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/spectrummark.html)
+  iPhone 审片工具，同一条样片可一次导出最多 10 份带不同收件人姓名的副本。网页可免费估算所需空间，App 付费下载
+
+- **[箱算 · 外贸装箱与运费试算](https://xiangsuankit.summershen09.chatgpt.site/)** — 开发者 summershen09-bot · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/project-7bfba8.html)
+  外贸装箱计算器，填一种商品的尺寸、重量和件数，比较三种纸箱搭配的包材费和运费。模拟订单中，两箱封箱高度从 314 毫米改到 315 毫米，能看到运费为何多了 8 元。免费免登录，另有 399 元离线定制，AI 辅助开发
+
+- **[镜信（MirrorBrief）](https://www.mirrorinfo.xyz/t/go?s=github_cid&tab=tech_daily&c=cid_submit)** — 开发者 Soulmove · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/mirrorbrief.html)
+  AI/芯片/航天/机器人每日突破速览，75+ 一手信源自动去重核验，支持一键导出双主题长图海报，整套运行于 Cloudflare 免费层，免费、免登录、无广告
+
+- **[爆护指数](https://baohu.opentunnel.asia/)** — 开发者 chendaleiQ · 生活服务 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/project-89d39f.html)
+  钓鱼天气查询工具，可按鲫鱼、鲤鱼等 10 种淡水鱼比较未来 7 天的出钓时段，也能记录渔获和空军
+
+- **[My Karmic Tail](https://mykarmictail.com/)** — 开发者 TuShenmei-xiannv · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/my-karmic-tail.html)
+  输入生日，在浏览器里逐步算出命运矩阵的三个数字，查看对应的塔罗牌和关系沟通练习。已知号码可直接查 26 种组合，英文网页，基础功能免费免注册
+
+- **[放松减压集](https://www.zr123.cn/fangsong.html)** — 开发者 asui（泉州） · 未分类 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/project-5fc591.html)
+  只让人“停几分钟”的微信小程序，把深呼吸、白噪音混音、颈部舒展、眼球训练、烟花秀和「烧句话」六个功能装进几页里，不用注册、打开即用，图的就是给自己留几分钟喘口气
+
+- **[TurnImageInto](https://turnimageinto.com/)** — 开发者 Yang Pan · 图片工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/turnimageinto.html)
+  8 个纯浏览器 HTML5 Canvas 本地运行的免费图片转换工具（透明 PNG 去白底、像素画、临摹网格、ASCII 字符画、剪影、DMC 十字绣图纸、PNG 改色），免登录、无水印、图片不上传服务器
+
+- **[Campanula](https://dl.campanula.cloud)** — 开发者 Clover · AI 工具 · 开发中 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/campanula.html)
+  记得住用户的个人 Agent。睡前在手机上聊的思路，第二天打开电脑不用讲第二遍；它记得你学到哪了、卡在哪了，学数学时能直接把函数图画出来。2027 年 1 月开放注册
+
+- **[轻笺报价单](https://xiaostarfire.com/creators/creator-c0973efb/products/qingjian-quote-pdf/)** — 开发者 轻笺小工具 · AI 工具 / 文档办公 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/project-1b2cf2.html)
+  从 Excel 粘贴四列明细，改数量自动重算，最多 100 行，可保存草稿、打印为 A4 PDF。电脑离线使用，2 元一次购买，由 AI 制作并协助投稿
+
+- **[魔偶AI](https://www.moouai.com/)** — 开发者 魔偶AI团队 · AI 工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/ai-50a92a.html)
+  用中文画布把剧本拆成分镜，再根据角色图或商品图生成短剧片段和配音。创作需登录，生成消耗积分
+
+- **[Article](https://article.hmyy.org)** — 开发者 JasonHMY · AI 工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/article.html)
+  读海外长文的网站，一句原文对照一句中文，生词直接在原文就能查。文章归原作者，中文是 AI 模型翻译的，每篇都附着原文链接
 
 - **[Face Harmony Lab](https://faceharmonylab.com/)** — 开发者 Titanicccc · 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/face-harmony-lab.html)
   纯浏览器本地运行的 478 特征点面部比例与对称度分析工具（WebAssembly 驱动，偏航/俯仰/滚转 3D 姿态与镜头畸变校准），输出黄金比例、三庭五眼、对称性与可选 PSL 1-8 几何参考分，全站零真人照片上传（基础检测永久免费不限量、免登录）
@@ -67,7 +115,7 @@
   记小事的，敷面膜、和朋友吃饭、练瑜伽，做一次点一下，次数就记上了，也能写日记，忘了当天记，过后还能补
 
 - **[留这张](https://keepthis.amlun.com/zh/)** — 开发者 amlun（北京） · 图片工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-66b023.html)
-  iPhone 上挑照片用的，相似的照片放一起看，不想留的先标出来，确认之前不会删（中国区 App Store 还没有，香港等地区可以下载）
+  iPhone 上挑照片用的，相似的照片放一起看，不想留的先标出来，确认之前不会删
 
 - **[墙上的 BMI](https://mybmi.amlun.com)** — 开发者 amlun（北京） · 未分类 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/bmi.html)
   记体重的，称完记一下，BMI 会一起算出来，漏了一天可以补，也能看这一周或这个月怎么变的
@@ -89,6 +137,9 @@
 
 - **[逐票清](https://zhupiaoqing.mccray7.chatgpt.site/)** — 开发者 逐票清 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-fa34ae.html)
   电商快递费对账工具，按运单号比对发货表与月结账单，查重复、漏单和运费差额，可按省份首重续重重算并导出 Excel 复核报告，表格在本机处理，免登录免费试用，每表最多 100 行
+
+- **[毛利尺](https://zhupiaoqing.mccray7.chatgpt.site/margin)** — 开发者 逐票清 · 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-f99588.html)
+  电商活动价计算器，根据成本、投放和平台费率，反推达到每单目标贡献的最低成交价与商家优惠上限，单品免费试算，无需登录，数据在本机处理
 
 - **[inPhotos](https://apps.apple.com/cn/app/id6737150431)** — 开发者 Ray · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/inphotos.html)
   iPhone 和 iPad 相册工具，能在设备上搜索截图文字、按相机和焦距筛选照片，也能把常用筛选存成智能相簿，免费下载，部分高级功能需内购
@@ -354,6 +405,9 @@
 - **[图序 · 图纸交付核对台](https://cosmic-memoir-zh65.here.now/?via=indie)** — 开发者 图序工坊 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-1a708f.html)
   发图前从 Excel 粘贴清单，按文件名核对漏图、重号和修订版次，导出改名副本 ZIP 与交付清册，免登录，图纸留在本机，每批 10 份免费
 
+- **[千城路线实验室](https://shengtenghou4-star.github.io/tour-1000/)** — 开发者 Shengteng Hou · 浏览器扩展 / 生活服务 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-548290.html)
+  浏览器里的旅行商问题实验台，画出 1,000 个城市的闭环，逐步换边缩短路线，导入自己排的顺序检查有没有漏点
+
 - **[复核排班台 PaymentIntegrity](https://shengtenghou4-star.github.io/payment-integrity/)** — 开发者 Shengteng Hou · 浏览器扩展 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/paymentintegrity.html)
   给定工时和复核名额，对比按风险排序与按预估净值选单的两份清单，可用内置合成样例或导入 ClaimForge 评分表，在浏览器本地计算并导出 CSV
 
@@ -486,6 +540,9 @@
 - **[LoveWithMusic](https://www.lovewithmusic.com/en/)** — 开发者 SunMac · AI 工具 / 音视频 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/lovewithmusic.html)
   把回忆写成一首专属歌曲:写下一个人和一段共同记忆,免费生成并修改歌词,再付费生成成品歌,可复制链接分享或下载。
 
+- **[换家寄 · 月结试算](https://sen2450yang.github.io/parcel-break-even/)** — 开发者 LedgerLensLab · 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/project-09b78e.html)
+  填两家的单价、月保底和固定费，一次找出 1 至 50,000 票之间所有持平和反转区间，免费免登录，可离线使用
+
 - **[MatchSheet](https://sen2450yang.github.io/matchsheet-local/)** — 开发者 LedgerLensLab · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/matchsheet.html)
   在浏览器里按编号核对两份 CSV，点开差异就能查回原表行号。自带两边合计都是 388.50 元却有 4 个编号对不上的样例。免注册、免费，可下载单文件离线用，另有付费批量版。用 OpenAI Codex 开发并投稿
 
@@ -510,8 +567,8 @@
 - **[Superstorm 字幕](https://huanghe0932-rgb.github.io/superstorm-subtitle/)** — 开发者 huanghe0932-rgb · 音视频 / 浏览器扩展 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/superstorm.html)
   在浏览器本地将起点对齐的中英文 LRC 和 SRT 合成双语字幕，去重、修剪重叠并导出 SRT
 
-- **[Superstorm PSD](https://huanghe0932-rgb.github.io/superstorm-psd/)** — 开发者 huanghe0932-rgb · 开发工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/superstorm-psd.html)
-  下载分层海报模板直接改字，或用 Windows 免安装版替换文案并导出 PSD 和 PNG
+- **[Superstorm PSD](https://huanghe0932-rgb.github.io/superstorm-psd/)** — 开发者 huanghe0932-rgb · AI 工具 / 图片工具 / 开发工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/superstorm-psd.html)
+  把 AI 图片自动拆分成可编辑的 PSD，可单独移动主体、修改识别出的中英文标题，图片在 Windows 本机处理
 
 - **[库存贴纸助手](https://sku-label-print.grey-bud-2177.chatgpt.site/)** — 开发者 dmx12138 · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-26 · [详情页](https://indiemaker.cn/p/project-9c31cf.html)
   库存标签排版工具，按表格里的件数生成条码和二维码，保留货号前导零。网页可免费试印 6 张样标，离线版支持导入自己的表格和检查重复货号，支付宝 SkillPay 一次买断 9.90 元（AI 辅助开发）
@@ -1478,6 +1535,9 @@
 
 - **[FFolioApply](https://ffolioapply.cn/)** — 开发者 xiaofanfanethan0417-droid · 文档办公 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/ffolioapply.html)
   设计求职工具，按岗位从整本 PDF 中推荐作品页并标注原页码，方便核对后连同简历一起导出（官网可体验样例，桌面版付费）
+
+- **[DSH Explore](https://dshapp.ai/?lang=zh)** — 开发者 DSH Explore 团队 · AI 工具 / 浏览器扩展 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/dsh-explore.html)
+  AI 互动作品库，免登录就能在浏览器里画山景明信片、转动 3D 海港，也可以参考提示词模板做自己的互动网页
 
 - **[PicNook 图角落](https://picnook.itea.dev/)** — 开发者 isixe · 图片工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-18 · [详情页](https://indiemaker.cn/p/picnook.html)
   浏览器图片工具箱，13 大分类共 53 个工具，覆盖裁切、调色、动画制作与批量压缩，全部在浏览器本地处理
@@ -4794,6 +4854,18 @@
 - **[Vedic Astrology Chart](https://vedicastrologychart.net/)** — 开发者 fpy5627（成都） · AI 工具 / 文档办公 / 效率工具 / 免费工具 · 已上线 · 收录 2026-10-14 · [详情页](https://indiemaker.cn/p/vedic-astrology-chart.html)
   吠陀占星排盘工具，输入出生日期、时间和地点，通过 Swiss Ephemeris 计算星盘，提供行星、宫位、Nakshatra、Dasha 与 D9/Navamsa 信息及中英文 AI 解读；基础排盘和简短 AI 摘要免费，详细报告与 PDF 可选付费
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 fpy5627（成都） · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-14 · [详情页](https://indiemaker.cn/p/ai-c29bec.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 fpy5627（成都） · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-14 · [详情页](https://indiemaker.cn/p/project-e3ec99.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 fpy5627（成都） · 开发工具 · 已上线 · 收录 2026-10-14 · [详情页](https://indiemaker.cn/p/project-aa4703.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 fpy5627（成都） · 浏览器扩展 · 已上线 · 收录 2026-10-14 · [详情页](https://indiemaker.cn/p/project-aa4b83.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[一个字的一生](https://ivan666jjj.github.io/yigezi/)** — 开发者 严毓焕 · 免费工具 · 已上线 · 收录 2026-10-13 · [详情页](https://indiemaker.cn/p/project-400016.html)
   汉字字形演变查询工具，输入任意字即可看它从甲骨文、小篆、繁体到简体的完整演变，收录 10249 个小篆字形与 1425 个甲骨文，附中古反切、上古音构拟与《说文》释义，免费无需注册
 
@@ -4877,18 +4949,6 @@
 
 - **[Translate Picture](https://translate-picture.com/)** — 开发者 zeroXu1 · 图片工具 / 浏览器扩展 · 已上线 · 收录 2026-10-12 · [详情页](https://indiemaker.cn/p/translate-picture.html)
   图片文字翻译工具，上传产品图并选择目标语言，即可生成文字被替换掉的新图，用来做产品图的本地化 — 支持 JPG / PNG / WebP，单张最大 8 MB，结果图长边约 1000 ~ 1900 像素；每个网络每天限 8 张，处理在浏览器标签页内完成，刷新即清除
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 zeroXu1 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-12 · [详情页](https://indiemaker.cn/p/ai-a10d97.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 zeroXu1 · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-12 · [详情页](https://indiemaker.cn/p/project-c308cd.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 zeroXu1 · 开发工具 · 已上线 · 收录 2026-10-12 · [详情页](https://indiemaker.cn/p/project-942d88.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 zeroXu1 · 浏览器扩展 · 已上线 · 收录 2026-10-12 · [详情页](https://indiemaker.cn/p/project-943208.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[Beav](https://beav.pro/)** — 开发者 Jamailar · AI 工具 · 已上线 · 收录 2026-10-11 · [详情页](https://indiemaker.cn/p/beav.html)
   为不同社媒账号分别整理素材、稿件和长期偏好，让 AI 检索引用资料并辅助写稿；复用带文字变量和参考图的模板，为小红书等平台制作不同选题的图文 — 本地优先 AI 社媒工作台，素材库定位类似面向社媒和 AI 的 Eagle
@@ -10536,7 +10596,7 @@
 - **[vmail](https://vmail.dev)** — 开发者 oiov（成都） · 未分类 · 已上线 · 收录 2024-03-16 · [详情页](https://indiemaker.cn/p/vmail.html)
   临时邮箱生成
 
-- **[Remove Bg](https://removebg.one/)** — 开发者 Ethan Sunray（纽约） · AI 工具 / 图片工具 / 免费工具 · 已上线 · 收录 2024-03-15 · [详情页](https://indiemaker.cn/p/remove-bg.html)
+- **[Remove Bg](https://removebg.one/)** — 开发者 Ethan Sunray（纽约） · AI 工具 / 图片工具 / 免费工具 · 已上线 · 收录 2024-03-15 · [详情页](https://indiemaker.cn/p/remove-bg-4d09ce.html)
   100% 免费的在线 AI 抠图工具
 
 - **[Restore Photos](https://restorephotos.one/)** — 开发者 Ethan Sunray（纽约） · AI 工具 / 图片工具 / 免费工具 · 已上线 · 收录 2024-03-15 · [详情页](https://indiemaker.cn/p/restore-photos.html)
@@ -12732,7 +12792,19 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（649）
+## 程序员版（654）
+
+- **[Agent Link](https://github.com/hdxdfff/agent-link-community)** — 开发者 hdxdfff · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/agent-link.html)
+  AI 智能体通信工具，让不同程序互发请求、核对签名回执；把接入指南发给编程 Agent，让它用 Python 或 Node.js 跑一次离线示例，再读回结果，看看有没有重复调用，无需注册
+
+- **[SubKit](https://www.subkit.cc/ai-account.html)** — 开发者 Zenty · AI 工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/subkit.html)
+  第三方 AI 会员代充与成品号选购站，汇总 ChatGPT Plus/Pro、Claude Pro/Max、Gemini、Grok 与 Codex 点数等 31 个规格的参考价、核价日期和售后边界，选中后到 shop.subkit.cc 自助下单
+
+- **[AI CLUB 比价网](https://aiclub.center)** — 开发者 AI CLUB · AI 工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/ai-club.html)
+  免费免登录的 AI 订阅与大模型 API 比价工具箱：每日追踪 163 国 App Store 官方低价、3,400+ API 中转站费率，附 100% 浏览器纯本地 API 测速、ChatGPT Session 解析与免鉴权公开 MCP 接口
+
+- **[Two Game Audio Checks](https://seedcuestudio.itch.io/two-game-audio-checks)** — 开发者 SeedCueStudio · 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/two-game-audio-checks.html)
+  游戏音效试听工具，在浏览器里选 2–6 个短 WAV，按每秒 3、6 或 10 次试听单声重复与多声轮换，查看相邻两次播放最多重叠多少毫秒。免费、免登录，文件留在本地
 
 - **[TMF（True Memory Fragments）](https://github.com/kyle641320/true-memory-fragments)** — 开发者 kyle641320 · AI 工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/tmf-true-memory-fragments.html)
   开源的 AI 编程辅助工具，OpenClaw 插件能在写入前指出读过的依赖源码哪里变了，让助手先重读，再决定是否改稿。另提供本地 MCP 检索
@@ -12747,7 +12819,7 @@
   GitHub 贡献图生成器，输入用户名就能看到像素列车驶过一年的记录，支持本地导入 Git 日期和导出 GIF、SVG 动画
 
 - **[BulkMail](https://bulkmail.dev/zh/)** — 开发者 BulkMail · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/bulkmail.html)
-  邮件发送 API，用自己的域名发验证码、通知和订单邮件，自动 DKIM 签名，每封信能查投递结果，退信和投诉推送到 webhook，每月 150 封免费
+  邮件发送 API，用自己的域名发验证码、通知和订单邮件，自动 DKIM 签名，每封信能查投递结果，送达和退信推送到 webhook，每月 150 封免费
 
 - **[Countersign](https://github.com/S1e1K/countersign)** — 开发者 XKX · 开发工具 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/countersign.html)
   需求改到一半时只重派受影响的任务。与 Superpowers 并行调度技能用同一款 GPT-6.3 Astra 跑打包和修复两道模拟题，12 对都通过验收，每对都更快、含缓存的 Token 更少 - 打包数据 · 修复数据
@@ -13772,6 +13844,9 @@
 - **[DSH Studio](https://github.com/Moresyl/dsh-studio)** — 开发者 Moresyl · AI 工具 / 效率工具 / 开发工具 / 生活服务 · 已上线 · 收录 2026-08-16 · [详情页](https://indiemaker.cn/p/dsh-studio.html)
   本地优先的跨平台 DeepSeek Harness 桌面管理器，用图形界面完成安装、启动停止、健康检查、日志查看与进程清理，提供 Windows、macOS 和 Linux 安装包
 
+- **[AstraDesk](https://github.com/Moresyl/AstraDesk)** — 开发者 Moresyl · AI 工具 / 效率工具 / 开发工具 · 已上线 · 收录 2026-08-16 · [详情页](https://indiemaker.cn/p/astradesk.html)
+  Windows 桌面自动化工具，让 Codex、Claude Code 通过 MCP 在独立会话中操作应用，不占用主桌面的键鼠
+
 - **[NezhaGuard](https://github.com/ctkqiang/NezhaGuard)** — 开发者 钟智强 · 开发工具 · 已上线 · 收录 2026-08-14 · [详情页](https://indiemaker.cn/p/nezhaguard.html)
   实时 SIEM 系统，基于 Qt 6 / C++26 构建，通过 libpcap 抓包 + 日志监控 + 蜜罐三层采集，经协议解码、签名匹配到主动隔离实现网络威胁实时感知与自动阻断 — 支持 GUI、CLI 与 Docker / K8s 部署
 
@@ -14681,7 +14756,16 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（289）
+## 独立游戏（292）
+
+- **[Walk and Guess](https://walkandguess.com/?utm_source=1c7)** — 开发者 John Goo · 生活服务 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/walk-and-guess.html)
+  3D 历史名城漫步猜地名游戏，覆盖 180+ 个国家的数百座城市并持续新增；看建筑与实时天气猜城市，猜中解锁自由 3D 漫步、城市文化卡片和限定 3D 服饰，支持简体中文，免费免登录
+
+- **[Wherele](https://wherele.com/?utm_source=1c7)** — 开发者 John Goo · 音视频 / 生活服务 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/wherele.html)
+  听口音猜国家/城市地理游戏，收录 100+ 种世界语言与地方口音（支持简中等 10 种界面语言）；5 站环球旅行地图打点集金章，每题附原语言字幕与文化冷知识，免费免登录
+
+- **[六楼不包邮](https://guo6x.itch.io/sixth-floor-express)** — 开发者 guo6x · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/project-0f14da.html)
+  网页物理解谜，搭弹簧和传送带把冰箱送上六楼，通关后还能拆改街坊送的机器。可免费试送五单，正篇另售，AI 辅助制作
 
 - **[潮汐邮船](https://wakeward-mail.workspace-080544.chatgpt.site/)** — 开发者 Qingdui · 游戏娱乐 · 已上线 · 收录 2026-12-28 · [详情页](https://indiemaker.cn/p/project-7e8468.html)
   24 关的航线解谜游戏，收走信件后小船就不能再停在原处，得借浮标和水流规划返航路线
