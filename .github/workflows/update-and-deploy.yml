@@ -167,30 +167,21 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # 与目录同步解耦：授权后按美西结榜窗口拉取，未启用时不请求 API。
-      - name: Sync Product Hunt closed daily ranks
-        if: vars.PRODUCT_HUNT_PUBLISH_ENABLED == 'true'
-        timeout-minutes: 8
-        continue-on-error: true
-        env:
-          PRODUCT_HUNT_PUBLISH_ENABLED: ${{ vars.PRODUCT_HUNT_PUBLISH_ENABLED }}
-          PRODUCT_HUNT_API_TOKEN: ${{ secrets.PRODUCT_HUNT_API_TOKEN }}
-        run: node scripts/ph-rank.mjs
-
-      - name: Detect Product Hunt snapshot awaiting production deploy
-        id: phrank
+      # 北京日期变化时，即使目录无新增也要发布当天榜期；沿用现有 cron 和额度门控。
+      - name: Check whether today's directory edition is live
+        id: site_rank
         run: |
-          if [ -f .github/ph-rank.json ]; then
-            PH_HASH=$(git hash-object .github/ph-rank.json)
-            PH_DEPLOYED=$(cat .github/ph-rank-deployed.txt 2>/dev/null || true)
-            echo "hash=$PH_HASH" >> "$GITHUB_OUTPUT"
-            if [ "$PH_HASH" != "$PH_DEPLOYED" ]; then
-              echo "pending=true" >> "$GITHUB_OUTPUT"
-            fi
+          DAY=$(TZ=Asia/Shanghai date +%F)
+          LIVE_DAY=$(cat .github/site-rank-deployed-day.txt 2>/dev/null || true)
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          if [ "$DAY" != "$LIVE_DAY" ]; then
+            echo "pending=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build static site (SSG)
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.phrank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.site_rank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
+        env:
+          SITE_RANK_DAY: ${{ steps.site_rank.outputs.day }}
         run: |
           # 先完善源页面，再镜像一次，避免对未对齐的临时 dist 做检查。
           node scripts/build.mjs
@@ -203,6 +194,12 @@ jobs:
           done
           # 同时验证实际部署目录的中英文导航、真实入口及其 canonical，不能用源文件兜底。
           npm run check:nav -- --dist
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          const html = readFileSync("dist/ph/rank/index.html", "utf8");
+          assert.ok(html.includes(`data-directory-day="${process.env.SITE_RANK_DAY}"`), "本站新品榜未生成当天榜期");
+          NODE
           node --input-type=module <<'NODE'
           import assert from "node:assert/strict";
           import { readFileSync, statSync } from "node:fs";
@@ -238,7 +235,7 @@ jobs:
       # 计数来自 data/edgeone-deploy-log.txt（只记成功部署），forceDeploy 可绕过。
       - name: Compute deployment fingerprint
         id: deploygate
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.phrank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.site_rank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
         env:
           DEPLOY_BUDGET_PER_MONTH: 100
           DEPLOY_BUDGET_PER_DAY: 3
@@ -279,7 +276,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "dist/ 已变化：${PREV:-<无记录>} → $FINGERPRINT，需要部署（当月已用 $USED/$DEPLOY_BUDGET_PER_MONTH 次，今日已用 $USED_TODAY 次）"
       - name: Commit updated data and site
-        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.phrank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
+        if: steps.gate.outputs.needs_sync == 'true' || github.event_name == 'push' || steps.ghhub.outputs.changed == 'true' || steps.covers.outputs.changed == 'true' || steps.affiliates.outputs.changed == 'true' || steps.site_rank.outputs.pending == 'true' || github.event.inputs.forceDeploy == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -433,7 +430,7 @@ jobs:
       - name: Record successful deployment fingerprint
         if: steps.deploygate.outputs.changed == 'true' || github.event.inputs.forceDeploy == 'true'
         env:
-          PH_RANK_HASH: ${{ steps.phrank.outputs.hash }}
+          SITE_RANK_DAY: ${{ steps.site_rank.outputs.day }}
         run: |
           set -euo pipefail
           FINGERPRINT="${{ steps.deploygate.outputs.fingerprint }}"
@@ -448,11 +445,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/edgeone-deploy-fingerprint.txt data/edgeone-deploy-log.txt
-          # 记录实际构建的快照，而非 git pull 后可能变化的工作区文件。
-          if [ -n "$PH_RANK_HASH" ]; then
-            printf '%s\n' "$PH_RANK_HASH" > .github/ph-rank-deployed.txt
-            git add .github/ph-rank-deployed.txt
-          fi
+          # 只有生产部署成功才记录榜期。失败或跳过部署，下轮 cron 仍会检查并补发。
+          printf '%s\n' "$SITE_RANK_DAY" > .github/site-rank-deployed-day.txt
+          git add .github/site-rank-deployed-day.txt
           if git diff --cached --quiet; then
             echo "指纹未变化，无需提交"
             exit 0

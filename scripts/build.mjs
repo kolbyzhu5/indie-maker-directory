@@ -25,7 +25,7 @@ import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, cardMediaMarkup } fro
 import { renderAffiliates, validateAffiliates } from "./affiliates.mjs";
 import { renderHeaderNav } from "./nav-items.mjs";
 import { buildPhPages } from "./ph-pages.mjs";
-import { loadRankDays } from "./ph-rank.mjs";
+import { directoryRankDays } from "./site-new-products.mjs";
 import { buildRankingIndex, rankingLinksFor } from "./rankings-index.mjs";
 import { BRAND_MARK } from "./brand.mjs";
 // slug 算法已抽到 scripts/slug-map.mjs 单一实现（抓图脚本也要用同一套）
@@ -3362,7 +3362,7 @@ ${sections}
     ["local-first.html", localFirstPage],
     ["indie-report.html", dataReportPage],
     ...scenarioTargets,
-    ...buildPhPages({ siteUrl: SITE_URL, rankDays: await loadRankDays() }),
+    ...buildPhPages({ siteUrl: SITE_URL, rankDays: directoryRankDays(projects, slugMap, process.env.SITE_RANK_DAY) }),
     ...rankingTargets,
     ...enTargets,
     ["sitemap.xml", sitemap],

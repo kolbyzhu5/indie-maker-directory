@@ -13,10 +13,11 @@ function updateRank() {
       entry.hidden = (aiOnly && entry.dataset.ai !== "true") || (category !== "" && !JSON.parse(entry.dataset.tags).includes(category));
       if (!entry.hidden) count++;
     }
-    board.querySelector(".ph-ranking").hidden = count === 0;
+    const ranking = board.querySelector(".ph-ranking");
+    if (ranking) ranking.hidden = count === 0;
+    document.querySelector("[data-rank-empty]").hidden = !ranking || count > 0;
   }
-  document.querySelector("[data-rank-result]").textContent = `显示 ${count} 款上榜产品`;
-  document.querySelector("[data-rank-empty]").hidden = count > 0;
+  document.querySelector("[data-rank-result]").textContent = `显示 ${count} 款收录产品`;
 }
 
 function updateCommunity() {
