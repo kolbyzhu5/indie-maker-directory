@@ -25,25 +25,24 @@ test("four independent Chinese routes share a single active section link and opt
   assert.ok(!renderNavLinks("en", "/en/").includes("/ph/"));
 });
 
-test("ranking without a real snapshot links to the official source and never shows demo products", () => {
+test("the site-owned ranking keeps Product Hunt as an external reference, not a data source", () => {
   const html = pages.get("ph/rank/index.html");
-  assert.match(html, /暂无已同步的榜单/);
+  assert.match(html, /本站新品榜/);
   assert.match(html, /https:\/\/www\.producthunt\.com\/leaderboard\/daily/);
-  assert.doesNotMatch(html, /Proof Inbox|data-board|模板预览/);
+  assert.doesNotMatch(html, /Proof Inbox|模板预览|官方榜首|来源：[^<]*Product Hunt/);
   assert.match(pages.get("ph/index.html"), /模板预览/);
 });
 
-test("ranking renders a dated official snapshot and preserves ranks in a second date", () => {
-  const product = { rank: 1, name: "Product <1>", url: "https://www.producthunt.com/products/product-1", tags: ["人工智能"], ai: true, votes: 32 };
-  const day = { date: "2026-12-28", asOf: "2026-12-29T13:13:00.000Z", products: [product] };
-  const rankDays = [day, { ...day, date: "2026-12-27", asOf: "2026-12-28T13:13:00.000Z", products: [{ ...product, votes: null }] }];
+test("a day with no additions stays empty and lets visitors browse previous days", () => {
+  const product = { name: "Product <1>", summary: "Notes <2>", url: "/p/product-1.html", tags: ["AI 工具"], ai: true };
+  const rankDays = [{ date: "2026-12-29", products: [] }, { date: "2026-12-28", products: [product] }];
   const html = new Map(buildPhPages({ siteUrl: origin, rankDays })).get("ph/rank/index.html");
-  assert.match(html, /Product &lt;1&gt;/);
-  assert.match(html, /2026\.12\.29 21:13/);
-  assert.match(html, /leaderboard\/daily\/2026\/12\/28/);
-  assert.match(html, /data-board="2026-12-27" hidden/);
-  assert.match(html, /未提供<\/span>/);
-  assert.doesNotMatch(html, /Proof Inbox|样例/);
+  assert.match(html, /data-directory-day="2026-12-29"/);
+  assert.match(html, /该日暂无新收录的可用产品/);
+  assert.match(html, /data-board="2026-12-28" hidden/);
+  assert.match(html, /href="\/p\/product-1\.html">Product &lt;1&gt;/);
+  assert.match(html, /Notes &lt;2&gt;/);
+  assert.doesNotMatch(html, /Proof Inbox|美西榜期|票数合计|官方榜首/);
 });
 
 test("evidence references and supply-demand links resolve", () => {
