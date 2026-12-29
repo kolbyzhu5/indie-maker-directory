@@ -4,28 +4,28 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-29T14:52:12.931Z",
+  "generatedAt": "2026-12-29T14:56:23.135Z",
   "upstreamHash": "e5e953f4f65cb3ff744474bcbddf7e9950fde2cf7d908c97da4aee641d2fc980",
   "counts": {
-    "total": 5250,
-    "main": 4293,
+    "total": 5258,
+    "main": 4301,
     "programmer": 663,
     "game": 294,
-    "custom": 248
+    "custom": 256
   },
   "categoryCounts": {
-    "文档办公": 638,
-    "免费工具": 1623,
-    "AI 工具": 1834,
-    "图片工具": 1001,
+    "文档办公": 640,
+    "免费工具": 1628,
+    "AI 工具": 1837,
+    "图片工具": 1004,
     "浏览器扩展": 731,
-    "开发工具": 1122,
-    "音视频": 948,
-    "效率工具": 728,
+    "开发工具": 1123,
+    "音视频": 950,
+    "效率工具": 730,
     "社交社区": 175,
     "生活服务": 191,
     "教育学习": 293,
-    "游戏娱乐": 325
+    "游戏娱乐": 326
   },
   "projects": [
     {
@@ -1407,6 +1407,153 @@
       "categories": [
         "免费工具",
         "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-248",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Mercvio",
+      "city": "",
+      "makerLinks": [],
+      "name": "Mercvio",
+      "url": "https://mercvio.com/",
+      "status": "online",
+      "description": "Free Amazon PPC search term audit: grades every search term against target ACOS and flags wasted spend.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-249",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "选价笺",
+      "city": "",
+      "makerLinks": [],
+      "name": "选价笺",
+      "url": "https://xuanjia.acousticowl256.chatgpt.site/demo?utm_source=indiemaker&utm_medium=referral&utm_campaign=quote_demo_1229",
+      "status": "online",
+      "description": "客户说预算不够时,接单人发一张可勾选的报价单,让客户自己选要保留的服务、看总价,再把选好的清单发回来。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-250",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "SKUFrame",
+      "city": "",
+      "makerLinks": [],
+      "name": "SKUFrame",
+      "url": "https://skuframe.docileradish512.chatgpt.site/zh?src=im",
+      "status": "online",
+      "description": "想用同一批商品图做店铺方图和竖版帖子时,可在本机逐张检查裁切效果,一次打包下载,还能把尺寸预设分享给同事。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-251",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "陈星河",
+      "city": "",
+      "makerLinks": [],
+      "name": "Blackhead Removal Game 3D免费网页小游戏",
+      "url": "https://blackheadremovalgame.fun/",
+      "status": "online",
+      "description": "一款免费 3D 网页休闲模拟小游戏,打开浏览器即可在手机或电脑端直接游玩,无需下载和注册。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-252",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Advelum Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Advelum",
+      "url": "https://advelum.com/",
+      "status": "online",
+      "description": "Advelum 可根据商品照片、文字提示或视觉参考,生成商品图片广告和短视频广告。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-253",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "ISRC Finder",
+      "city": "",
+      "makerLinks": [],
+      "name": "ISRC Finder",
+      "url": "https://isrcfinder.org/",
+      "status": "online",
+      "description": "按歌曲名和艺人查询现有 ISRC,比较不同录音版本并复制带来源的编号。免费单曲查询,无需注册。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-254",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Shotfold",
+      "city": "",
+      "makerLinks": [],
+      "name": "Shotfold",
+      "url": "https://shotfold.vibe-research.net/?ref=dir45",
+      "status": "online",
+      "description": "我们用 AI 辅助做了 Shotfold(英文界面)。试试 6 张示例截图,选 4:3 统一尺寸,再打包下载 6 张独立的 PNG。写教程时可一次处理 20 张,免费,图片不上传。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-255",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "TracePair",
+      "city": "",
+      "makerLinks": [],
+      "name": "TracePair",
+      "url": "https://tracepair.deed.page/",
+      "status": "online",
+      "description": "同样的测试,Claude Code 是多跑了几次,还是每次返回更长?免费离线对照两批会话,日志留在本机。字符数无法还原账单。另有含一次复测的 49 美元诊断,目前开放免费初筛,收款待开通。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
       ],
       "source": "custom"
     },
