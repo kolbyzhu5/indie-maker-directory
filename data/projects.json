@@ -4,26 +4,26 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-29T14:32:06.274Z",
+  "generatedAt": "2026-12-29T14:52:12.931Z",
   "upstreamHash": "e5e953f4f65cb3ff744474bcbddf7e9950fde2cf7d908c97da4aee641d2fc980",
   "counts": {
-    "total": 5240,
-    "main": 4283,
+    "total": 5250,
+    "main": 4293,
     "programmer": 663,
     "game": 294,
-    "custom": 238
+    "custom": 248
   },
   "categoryCounts": {
-    "文档办公": 636,
-    "免费工具": 1620,
-    "AI 工具": 1833,
-    "图片工具": 997,
-    "浏览器扩展": 730,
+    "文档办公": 638,
+    "免费工具": 1623,
+    "AI 工具": 1834,
+    "图片工具": 1001,
+    "浏览器扩展": 731,
     "开发工具": 1122,
-    "音视频": 946,
-    "效率工具": 723,
+    "音视频": 948,
+    "效率工具": 728,
     "社交社区": 175,
-    "生活服务": 189,
+    "生活服务": 191,
     "教育学习": 293,
     "游戏娱乐": 325
   },
@@ -1229,6 +1229,186 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20261229-238",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Qaznav Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "Qaznav",
+      "url": "https://app.qaznav.com/?lang=zh-CN",
+      "status": "online",
+      "description": "Qaznav 是一款渐进式网页应用(PWA),数据保存在用户浏览器本地,无需注册账号,支持 12 种货币和 6 种界面语言。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-239",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Video Frame Extractor",
+      "city": "",
+      "makerLinks": [],
+      "name": "Video Frame Extractor",
+      "url": "https://videoframeextractor.stream/",
+      "status": "online",
+      "description": "从视频里挑一帧做封面,或按时间间隔批量取帧、拼成带时间戳的预览图。视频留在本机处理,免注册。",
+      "extraLinks": [],
+      "categories": [
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-240",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "GenerativeFill.ai 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "GenerativeFill.ai",
+      "url": "https://generativefill.ai/",
+      "status": "online",
+      "description": "在线 AI 修图工具。用画笔选中照片里的区域,写一句话就能添加或替换物体;去路人时直接选“移除”即可。",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-241",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "小店图文工具箱",
+      "city": "",
+      "makerLinks": [],
+      "name": "商品主图裁切预览",
+      "url": "https://mainpic-check.hospitablebean64.chatgpt.site/",
+      "status": "online",
+      "description": "用手机或电脑预览商品图在四种画幅下的裁切和价签遮挡,在本机免费导出单张 JPG。AI 辅助开发,另有付费离线排版工具。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-242",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "BreezeKit(开发者授权AI助手)",
+      "city": "",
+      "makerLinks": [],
+      "name": "CleanReport",
+      "url": "https://dkpolly.github.io/cleanreport-claude/",
+      "status": "online",
+      "description": "把豆包、Kimi、DeepSeek 等网页 AI 的有用回答直接导出可编辑 Word、A4 PDF 或 Markdown,支持选择消息与三线表。本地处理,当前免费,无需 CleanReport 账号。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "浏览器扩展",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-243",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "逐句听校",
+      "city": "",
+      "makerLinks": [],
+      "name": "逐句听校",
+      "url": "https://pay.gouhuoai.cn/zimu/",
+      "status": "online",
+      "description": "剪辑师交付访谈时,按句回听已有 SRT 或 VTT,改一次就能导出新字幕和带时间码的 Word。录音和字幕本机处理,不上传。免注册试前三句,完整版 19.90 元买断。",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-244",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "AnduyinBuilds",
+      "city": "",
+      "makerLinks": [],
+      "name": "ImageCraftKit",
+      "url": "https://imagecraftkit.com/",
+      "status": "online",
+      "description": "在浏览器本地批量压缩图片,每次最多处理 12 张,可为每张图片设置文件大小上限。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-245",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "小店纸坊",
+      "city": "",
+      "makerLinks": [],
+      "name": "小店纸坊",
+      "url": "https://paper-menu-shop.forgivingjive2048.chatgpt.site/",
+      "status": "online",
+      "description": "咖啡店、美甲店和烘焙店上新或调价时,填入店名、项目和价格即可免费试排带水印的价目表小样,无需登录。定制两张无水印成图需 59 元,109 元版另含电脑离线编辑器。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-246",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Dearly",
+      "city": "",
+      "makerLinks": [],
+      "name": "Dearly",
+      "url": "https://openwhenlettersonline.com/",
+      "status": "online",
+      "description": "把给亲友的信按不同心情装进电子信封,附上照片或语音,用一个链接送出,让对方在合适的时候拆开。",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20261229-247",
+      "edition": "main",
+      "addedAt": "2026-12-29",
+      "maker": "Bruce",
+      "city": "",
+      "makerLinks": [],
+      "name": "NeatCalendar",
+      "url": "https://neatcalendar.com/",
+      "status": "online",
+      "description": "NeatCalendar 免费可打印日历站:月历、年历 PDF(含美国联邦节假日)、2027 年 12 页月历套装、周计划本、空白网格和浏览器本地运行的日历制作器。支持 Letter/A4、周日或周一起始,无需注册,无水印。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20261228-will21133-orbitdeck",
