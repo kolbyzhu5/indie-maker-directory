@@ -1,7 +1,7 @@
 // pipeline.mjs — 开源专区定时流水线编排（CI 与本地自动化共用）
 //
-// fetch → 指纹门 → normalize（日更合并 / 周报合成）→ render → publish
-// 指纹没变且 /github/ 产物齐全时直接跳过，避免每 3 小时无谓重写 165 个页面。
+// fetch → normalize（日更合并 / 周报合成）→ 补缺档案 → render → publish
+// 榜单不变也尝试补档；榜单和档案均无更新且已有页面时才跳过渲染。
 //
 // 用法：
 //   node scripts/github-hub/pipeline.mjs --mode=auto      CI 用：本周周报没出就补，否则日更
@@ -57,7 +57,7 @@ async function main() {
   const mode = argMode === "auto" ? await autoMode() : argMode;
   if (argMode === "auto") console.log(`[pipeline] auto → ${mode}`);
   console.log(`[pipeline] mode=${mode} force=${force} fullCheck=${fullCheck} site=${SITE}`);
-  console.log("— 1/4 采集");
+  console.log("— 1/5 采集");
   run("fetch.mjs");
 
   let files = [];
@@ -67,26 +67,32 @@ async function main() {
   let state = {};
   try { state = JSON.parse(await readFile(STATE, "utf8")); } catch {}
   const outputReady = await exists(HOME);
-  const changed = state.fingerprint !== fingerprint;
+  const normalize = mode === "weekly" || force || state.fingerprint !== fingerprint || !outputReady;
 
-  if (mode === "daily" && !force && !changed && outputReady) {
-    console.log(`[pipeline] 指纹 ${fingerprint} 未变且产物齐全，跳过归一化/渲染/发布`);
+  if (normalize) {
+    console.log(`— 2/5 归一化（${mode === "weekly" ? "合成周报" : "合并当日快照"}）`);
+    run("normalize.mjs", mode === "weekly" ? ["--week"] : []);
+    // 翻译接口限流不挡榜单；详情页可使用 GitHub 原文。
+    try { run("localize.mjs"); } catch (e) { console.log(`  ⚠ 中文定位未补全：${e.message}`); }
+  }
+
+  console.log("— 3/5 增量补齐缺失的项目档案");
+  try { run("build-dossiers.mjs", ["--auto"]); }
+  catch (e) { console.log(`  ⚠ 档案未补齐，下一轮重试：${e.message}`); }
+  const dossierData = await readFile(path.join(SITE, "data/github-dossiers.json")).catch(() => null);
+  const dossierFingerprint = dossierData ? createHash("sha256").update(dossierData).digest("hex") : null;
+  if (!normalize && dossierFingerprint === (state.dossierFingerprint ?? null)) {
+    console.log(`[pipeline] 榜单和档案均未变化，跳过渲染/发布`);
     return;
   }
 
-  console.log(`— 2/4 归一化（${mode === "weekly" ? "合成周报" : "合并当日快照"}）`);
-  run("normalize.mjs", mode === "weekly" ? ["--week"] : []);
-  // 补中文定位是增强项：翻译接口限流时页面显示 GitHub 原文，不能拖垮当轮更新
-  try { run("localize.mjs"); } catch (e) { console.log(`  ⚠ 中文定位未补全：${e.message}`); }
-  // 补中文定位是增强项：翻译接口限流时页面显示 GitHub 原文，不能拖垮当轮更新
-  try { run("localize.mjs"); } catch (e) { console.log(`  ⚠ 中文定位未补全：${e.message}`); }
-  console.log("— 3/4 渲染专区页面");
+  console.log("— 4/5 渲染专区页面");
   run("render.mjs");
-  console.log("— 4/4 本地发布检查");
+  console.log("— 5/5 本地发布检查");
   run("publish.mjs", fullCheck ? ["--full-check"] : []);
 
   await writeFile(STATE, JSON.stringify({
-    fingerprint, lastRun: new Date().toISOString(), mode,
+    fingerprint, dossierFingerprint, lastRun: new Date().toISOString(), mode,
     renders: (state.renders || 0) + 1, snapshot: files.at(-1) || null
   }, null, 2) + "\n", "utf8");
   console.log(`[pipeline] 完成（指纹 ${fingerprint} · 第 ${(state.renders || 0) + 1} 次渲染）`);

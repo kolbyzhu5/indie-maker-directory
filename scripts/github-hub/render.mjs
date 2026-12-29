@@ -25,11 +25,13 @@ async function main() {
   let zh = {};
   try { zh = JSON.parse(await readFile(path.join(SITE, "data/github-zh.json"), "utf8")); }
   catch (e) { console.log(`  ⚠ 读不到 data/github-zh.json，缺中文定位的项目显示原文：${e.message}`); }
-  // 深度档案：人工整理的「它是什么 / 谁在做 / 怎么用 / 代码结构 / README 解剖」。
-  // 只给写有档案的仓库渲染深度板块，其余 170+ 页保持原样；缺文件也不影响主流程。
-  let dossiers = {};
-  try { dossiers = JSON.parse(await readFile(path.join(SITE, "data/github-dossiers.json"), "utf8")); }
-  catch (e) { console.log(`  ⚠ 读不到 data/github-dossiers.json，详情页跳过深度档案：${e.message}`); }
+  // 深度档案：自动生成基础档案，人工精写覆盖同一仓库；没档案时保持简版。
+  const dossiers = new Map();
+  const mergeDossiers = (entries) => {
+    for (const [repo, entry] of Object.entries(entries)) if (entry) dossiers.set(repo.toLowerCase(), entry);
+  };
+  try { mergeDossiers(JSON.parse(await readFile(path.join(SITE, "data/github-dossiers.json"), "utf8"))); }
+  catch (e) { console.log(`  ⚠ 读不到 data/github-dossiers.json，详情页跳过自动档案：${e.message}`); }
   // 精写档案覆盖层：人工逐个撰写的深度档案，优先级高于自动生成的版本。
   // 目录里每个 .json 是一个仓库的档案（文件名 = repoSlug.json），逐个覆盖进去。
   try {
@@ -37,8 +39,7 @@ async function main() {
     const dir = path.join(SITE, "data/github-dossiers-written");
     for (const f of (await readdir(dir)).filter((x) => x.endsWith(".json"))) {
       try {
-        const d = JSON.parse(await readFile(path.join(dir, f), "utf8"));
-        for (const [repo, entry] of Object.entries(d)) dossiers[repo] = entry;
+        mergeDossiers(JSON.parse(await readFile(path.join(dir, f), "utf8")));
       } catch (e) { console.log(`  ⚠ 精写档案 ${f} 解析失败：${e.message}`); }
     }
   } catch {}
@@ -103,7 +104,7 @@ async function main() {
           break;
       }
     }
-    return `<section class="gd-dossier" id="deep-dive"><div class="gd-chapter"><b>深度解剖</b><p>基于仓库 README、贡献者数据与公开资料整理，与上方的榜单快照分开看。</p></div><div class="gd-body">${blocks.join("")}</div></section>`;
+    return `<section class="gd-dossier" id="deep-dive"><div class="gd-chapter"><b>深度解剖</b><p>${d._generated ? "自动整理：仓库 README 与 GitHub 公开数据。功能和安装方式以官方文档为准。" : "基于仓库 README、贡献者数据与公开资料整理，与上方的榜单快照分开看。"}</p></div><div class="gd-body">${blocks.join("")}</div></section>`;
   };
 
   // ── 公共外壳 ────────────────────────────────────────────────
@@ -332,6 +333,7 @@ ${body}
     byRepo.get(it.repo).push(it);
   }
   for (const [repo, hits] of byRepo) {
+    const dossier = dossiers.get(repo.toLowerCase());
     // 人工周报内容优先做主描述；日榜独有仓库用中文定位 + GitHub 原始简介
     const best = hits.find((h) => h.oneLiner && h.demoPrompt) || hits.find((h) => !h._daily) || hits[0];
     const p = pitchOf(best) || hits.map(pitchOf).find(Boolean);
@@ -355,9 +357,9 @@ ${body}
       canonical: `${SITE_URL}/github/repo/${repoSlug(repo)}.html`, date: hits.map((h) => h.date).sort().at(-1),
       crumbs: [{ href: "/github/", label: "开源" }, { label: repo }],
       h1: repo, lead: space(p?.text),
-      actions: `<nav class="gh-actions"><a class="gh-btn" href="${esc(best.url)}" target="_blank" rel="noopener">在 GitHub 打开</a>${dossiers[repo] ? `<a class="gh-btn is-ghost" href="#deep-dive">看深度解剖 ↓</a>` : ""}<a class="gh-btn is-ghost" href="/github/">返回开源热门</a></nav>`,
+      actions: `<nav class="gh-actions"><a class="gh-btn" href="${esc(best.url)}" target="_blank" rel="noopener">在 GitHub 打开</a>${dossier ? `<a class="gh-btn is-ghost" href="#deep-dive">看深度解剖 ↓</a>` : ""}<a class="gh-btn is-ghost" href="/github/">返回开源热门</a></nav>`,
       stats: [stars && ["GitHub 星数", fmt(stars), "上榜期间的最高记录"], ["上榜次数", `${hits.length} 次`], gainMax && ["单次最高新增", `+${fmt(gainMax)}`]].filter(Boolean),
-      body: `    ${main ? split(main, log) : log}${dossierHtml(dossiers[repo])}`,
+      body: `    ${main ? split(main, log) : log}${dossierHtml(dossier)}`,
       ld: { "@context": "https://schema.org", "@type": "SoftwareApplication", name: repo, url: best.url, applicationCategory: "DeveloperApplication" }
     }));
   }

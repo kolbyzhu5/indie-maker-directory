@@ -107,9 +107,8 @@ jobs:
         continue-on-error: true
         run: |
           node scripts/github-hub/pipeline.mjs --mode=auto
-          # 专区有新数据（新周报 / 新日榜 / sitemap / llms）时，放行 Build 与后续 Commit / Deploy，
-          # 否则本周周报只会生成在临时 runner 里、随 job 结束一起消失。
-          if ! git diff --quiet -- data/github-trending.json sitemap.xml llms.txt; then
+          # 榜单或档案任一有更新都要构建、提交和部署，包含首次生成的未跟踪文件。
+          if [ -n "$(git status --porcelain -- data/github-trending.json data/github-dossiers.json sitemap.xml llms.txt)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
         env:

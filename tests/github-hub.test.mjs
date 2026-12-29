@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { editorialIndex, pitch, themeOf, rangeOf, groupByPeriod, splitInsight, space, item, compositionRows, evergreenStats } from "../scripts/github-hub/view.mjs";
 
 const weeks = [
@@ -84,4 +88,83 @@ test("持续上榜：同一期重复只算一次，新面孔只比较本期之�
   assert.equal(e.weeks, 3);
   assert.deepEqual(e.streak, [{ repo: "a/keep", n: 3 }, { repo: "c/old", n: 2 }]);
   assert.equal(evergreenStats(ws[1], ws).fresh, 0, "历史期不能把后来期次的项目算进已上榜");
+});
+
+test("自动补档在榜单指纹不变时重试，渲染新档案且不覆盖已有或精写档案", (t) => {
+  const site = mkdtempSync(path.join(tmpdir(), "github-hub-test-"));
+  t.after(() => rmSync(site, { recursive: true, force: true }));
+  const save = (file, content) => {
+    const dest = path.join(site, file);
+    mkdirSync(path.dirname(dest), { recursive: true });
+    writeFileSync(dest, typeof content === "string" ? content : JSON.stringify(content));
+  };
+  const load = (file) => readFileSync(path.join(site, file), "utf8");
+  const itemFor = (repo) => ({ repo, url: `https://github.com/${repo}`, oneLiner: "Short description", period: "weekly", stars: 2000, gain: 10 });
+  const argus = "Ray-lea/Argus";
+  const late = "other/retry";
+  const preserved = { "case/base": { verdict: "旧档案原样保留", sections: [], _generated: true } };
+  const index = "data/github-dossiers.json";
+  save(index, preserved);
+  save("data/github-dossiers-written/manual.json", { "case/MANUAL": { verdict: "精写版保留", sections: [] } });
+  save("data/github-zh.json", { "ray-lea/argus": { zh: "Windows 性能监控", by: "mt" } });
+  save("data/github-trending.json", {
+    dailyDate: "2026-12-29",
+    daily: [argus, late, "CASE/base"].map(itemFor),
+    weeks: [{ week: "2026-W53", date: "2026-12-28", generatedFrom: ["2026-12-28"], items: ["ray-lea/argus", "case/manual"].map(itemFor) }],
+  });
+  save("data/github-raw/2026-12-29.json", { fingerprint: "same" });
+  save("data/github-hub-state.json", { fingerprint: "same" });
+  save("github/index.html", "旧页面");
+  mkdirSync(path.join(site, "scripts/github-hub"), { recursive: true });
+  for (const script of ["github-hub/pipeline.mjs", "github-hub/build-dossiers.mjs", "github-hub/render.mjs", "github-hub/view.mjs", "nav-items.mjs", "brand.mjs"]) {
+    copyFileSync(new URL(`../scripts/${script}`, import.meta.url), path.join(site, "scripts", script));
+  }
+  for (const script of ["fetch", "publish"]) save(`scripts/github-hub/${script}.mjs`, "");
+  for (const script of ["normalize", "localize"]) save(`scripts/github-hub/${script}.mjs`, "throw new Error('unchanged charts should skip this step')");
+  save("mock.mjs", `
+    import { appendFileSync } from "node:fs";
+    globalThis.fetch = async (url, options) => {
+      const { pathname } = new URL(url);
+      if (options.headers.Authorization !== "Bearer ci-test") throw new Error("CI token was not used");
+      appendFileSync(process.env.CALLS, pathname + "\\n");
+      if (pathname.endsWith("/readme")) {
+        if (pathname.includes("other/retry") && process.env.FAIL_README === "1") return new Response("temporary failure", { status: 503 });
+        return new Response("# 项目\\n\\n监控系统资源。\\n\\n## 功能\\n\\n回看历史性能数据。");
+      }
+      if (/\\/(contributors|contents)\\/?$/.test(pathname)) return Response.json([]);
+      return Response.json({ description: "Windows task manager", language: "Rust" });
+    };
+  `);
+  const run = (fail) => {
+    const r = spawnSync(process.execPath, ["scripts/github-hub/pipeline.mjs", "--mode=daily"], {
+      cwd: site, timeout: 15000, encoding: "utf8",
+      env: { ...process.env, INDIEMAKER_SITE: site, GITHUB_TOKEN: "ci-test", NODE_OPTIONS: `--import=${path.join(site, "mock.mjs")}`, FAIL_README: fail, CALLS: path.join(site, "calls.txt") },
+    });
+    assert.equal(r.status, 0, `${r.error || ""}\n${r.stdout}\n${r.stderr}`);
+    return r.stdout;
+  };
+
+  assert.match(run("1"), /other\/retry.*503/);
+  const first = JSON.parse(load(index));
+  assert.equal(first[argus]._generated, true);
+  assert.match(first[argus].verdict, /Windows 性能监控/);
+  assert.equal(first[late], undefined, "临时失败不能写成空档案");
+  assert.deepEqual(first["case/base"], preserved["case/base"]);
+  assert.equal(Object.keys(first).length, 2, "大小写不同不能重复补档，精写档案不写入自动档案表");
+  const argusPage = load("github/repo/ray-lea-argus.html");
+  assert.match(argusPage, /id="deep-dive"/);
+  assert.match(argusPage, /回看历史性能数据/);
+  assert.match(load("github/repo/case-manual.html"), /精写版保留/);
+  assert.doesNotMatch(load("github/repo/other-retry.html"), /id="deep-dive"/);
+  assert.doesNotMatch(load("calls.txt"), /\/case\//i);
+
+  run("0");
+  assert.match(load("github/repo/other-retry.html"), /id="deep-dive"/);
+  assert.equal(load("calls.txt").split("\n").filter((line) => /\/ray-lea\/argus\/readme$/i.test(line)).length, 1);
+  assert.equal(load("calls.txt").split("\n").filter((line) => line === "/repos/other/retry/readme").length, 2);
+  const completed = load(index);
+  const calls = load("calls.txt");
+  assert.match(run("0"), /跳过渲染/);
+  assert.equal(load(index), completed, "没有新档案时不改写已入库文件");
+  assert.equal(load("calls.txt"), calls, "已补档时不消耗 GitHub API");
 });

@@ -1,20 +1,10 @@
-// build-dossiers.mjs — 为 /github/ 全部仓库批量生成深度解剖档案
-//
-// 数据源：GitHub REST API（repo / contributors / contents / README）
-// 产物：data/github-dossiers.json
-// 原则：
-//   1. 所有内容来自真实 GitHub 数据，不虚构；抓不到的字段明确写「未在仓库公开信息中找到」。
-//   2. 已有手工档案（如 stablyai/orca）绝不覆盖——用 --keep-existing（默认开启）。
-//   3. 单仓库失败不中断整批，记录到 stderr，其余照常产出。
-//   4. 带本地缓存 data/github-dossier-cache/<slug>.json，重跑只补缺、不重复烧 API。
-//   5. 用 gh auth token（调用方环境的 keyring），无硬编码密钥。
-//
-// 用法：
-//   gh auth login 后：node scripts/github-hub/build-dossiers.mjs
-//   强制刷新某仓库：node scripts/github-hub/build-dossiers.mjs --refresh=owner-repo
-//   仅重建档案不重新抓取：node scripts/github-hub/build-dossiers.mjs --from-cache
+// build-dossiers.mjs — 根据 GitHub 公开元数据、README 和贡献者列表补齐深度档案。
+// --auto：日/周榜缺档优先，每轮最多补 40 个；已有档案和精写覆盖层一概保留。
+// --only=owner-repo：仅处理一个仓库；--refresh=owner-repo：重新抓取指定仓库。
+// --from-cache --rebuild：仅用缓存重建自动档案；--dry-run：预览，不写入文件。
+// GitHub Actions 使用 GITHUB_TOKEN，本地兼容 gh auth token。
 
-import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, rename } from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -29,43 +19,67 @@ const rebuild = argv.includes("--rebuild"); // 用缓存重造所有「生成档
 const refresh = argv.find((a) => a.startsWith("--refresh="))?.split("=")[1] || "";
 const only = argv.find((a) => a.startsWith("--only="))?.split("=")[1] || "";
 const dryRun = argv.includes("--dry-run");
+const automatic = argv.includes("--auto");
+const AUTO_LIMIT = 40;
+const CONCURRENCY = 4;
+const slugOf = (repo) => repo.replace("/", "-").replace(/[^A-Za-z0-9._-]/g, "-").toLowerCase();
 
-// ── 仓库清单：与 render.mjs 完全一致的口径 ─────────────────────
+async function readIndex(file) {
+  try {
+    const index = JSON.parse(await readFile(file, "utf8"));
+    if (!index || typeof index !== "object" || Array.isArray(index)) throw new Error(`档案格式错误：${file}`);
+    return index;
+  } catch (e) {
+    if (e.code === "ENOENT") return {};
+    throw e; // 解析失败不能当空库写回，避免抹掉已有档案。
+  }
+}
+
 const trending = JSON.parse(await readFile(path.join(DATA, "github-trending.json"), "utf8"));
-const repoSet = new Set();
-for (const w of trending.weeks || []) for (const i of w.items || []) if (i.repo) repoSet.add(i.repo);
-for (const i of trending.daily || []) if (i.repo) repoSet.add(i.repo);
-let repos = [...repoSet].sort();
+const current = [...(trending.daily || []), ...(trending.weeks || []).flatMap((w) => w.items || [])];
+const repos = new Map();
+for (const { repo } of current) {
+  if (typeof repo !== "string" || !/^[a-z0-9-]+\/(?!\.{1,2}$)[a-z0-9_.-]+$/i.test(repo)) continue;
+  const key = repo.toLowerCase();
+  if (!repos.has(key)) repos.set(key, repo);
+}
+const existing = await readIndex(OUT);
+const existingKeys = new Map(Object.keys(existing).map((repo) => [repo.toLowerCase(), repo]));
+const writtenDir = path.join(DATA, "github-dossiers-written");
+const writtenFiles = await readdir(writtenDir).catch((e) => { if (e.code === "ENOENT") return []; throw e; });
+const written = new Set();
+for (const file of writtenFiles.filter((f) => f.endsWith(".json"))) {
+  for (const repo of Object.keys(await readIndex(path.join(writtenDir, file)))) written.add(repo.toLowerCase());
+}
+const candidates = [...repos].filter(([key, repo]) => {
+  if (only && key !== only.toLowerCase() && slugOf(repo) !== only.toLowerCase()) return false;
+  if (written.has(key)) return false;
+  const prior = existing[existingKeys.get(key)];
+  return !prior || (!automatic && prior._generated && (rebuild || refresh === slugOf(repo)));
+});
+const pending = automatic ? candidates.slice(0, AUTO_LIMIT) : candidates;
 
-// 手工档案：只读保留，绝不覆盖
-let existing = {};
-try { existing = JSON.parse(await readFile(OUT, "utf8")); } catch {}
-
-// 已有的「周报中文定位」可补进 verdict
 let zh = {};
-try { zh = JSON.parse(await readFile(path.join(DATA, "github-zh.json"), "utf8")); } catch {}
+try { zh = await readIndex(path.join(DATA, "github-zh.json")); } catch {}
 
-// ── GitHub REST 客户端（走 gh 的 token）────────────────────────
-const token = (spawnSync("gh", ["auth", "token"], { encoding: "utf8" }).stdout || "").trim();
-if (!token && !fromCache) { console.error("需要 gh auth token，先跑 gh auth login"); process.exit(1); }
 const API = "https://api.github.com";
-async function api(url) {
+let token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || undefined;
+async function api(url, { text = false } = {}) {
+  token ??= (spawnSync("gh", ["auth", "token"], { encoding: "utf8", timeout: 3000 }).stdout || "").trim();
+  if (!token) throw new Error("需要 GITHUB_TOKEN 或本机 GitHub CLI 登录凭据");
   const r = await fetch(`${API}${url}`, {
     headers: {
       Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
+      Accept: text ? "application/vnd.github.raw+json" : "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "indiemaker-dossier-builder",
     },
+    signal: AbortSignal.timeout(8000),
   });
   if (r.status === 404) return null;
-  if (!r.ok) throw new Error(`API ${r.status} ${url}: ${(await r.text()).slice(0, 120)}`);
-  return r.json();
+  if (!r.ok) throw new Error(`API ${r.status} ${url}`);
+  return text ? r.text() : r.json();
 }
-
-const slugOf = (repo) => repo.replace("/", "-").replace(/[^A-Za-z0-9._-]/g, "-").toLowerCase();
-const esc = (s) => String(s ?? "");
-if (only) repos = repos.filter((r) => r === only || slugOf(r) === only);
 
 // ── README 智能分段：抽标题、安装、用法、特性 ──────────────────
 // 目标是把一份 README 变成「做什么 / 怎么用 / 目录结构」三个可信板块。
@@ -136,19 +150,15 @@ function describeTree(items) {
 
 // ── 抓取单仓库全部原始数据 ─────────────────────────────────────
 async function fetchRaw(repo) {
-  const [meta, contributors, root] = await Promise.all([
+  const [meta, contributors, root, readme] = await Promise.all([
     api(`/repos/${repo}`),
     api(`/repos/${repo}/contributors?per_page=20`),
     api(`/repos/${repo}/contents/`),
+    api(`/repos/${repo}/readme`, { text: true }),
   ]);
-  if (!meta) return null;
-  // README：用 contents API 拿到的 download_url，直接 fetch raw（避免 base64 截断）
-  let readme = "";
-  const readmeEntry = (root || []).find((f) => /^readme/i.test(f.name));
-  if (readmeEntry?.download_url) {
-    try { readme = (await (await fetch(readmeEntry.download_url)).text()).slice(0, 40000); } catch {}
-  }
-  return { meta, contributors: Array.isArray(contributors) ? contributors : [], root: Array.isArray(root) ? root : [], readme };
+  if (!meta || meta.private) return null;
+  // 无 README（404）可用公开元数据建档；临时失败应留待下次重试。
+  return { meta, contributors: Array.isArray(contributors) ? contributors : [], root: Array.isArray(root) ? root : [], readme: (readme || "").slice(0, 40000) };
 }
 
 // ── 把原始数据渲染成档案（与 render.mjs 的 section.type 对齐）───
@@ -162,7 +172,7 @@ function buildDossier(repo, raw, zhEntry) {
   const slug = slugOf(repo);
   const name = repo.split("/")[1];
   const owner = meta.owner?.login || repo.split("/")[0];
-  const zhPitch = zhEntry?.pitch || zhEntry?.oneLiner || "";
+  const zhPitch = zhEntry?.zh || zhEntry?.pitch || zhEntry?.oneLiner || "";
 
   const verdict = `${name} 是 ${owner} 开源的项目：${desc}${zhPitch ? `（中文定位：${zhPitch}）` : ""}。GitHub ${meta.stargazers_count?.toLocaleString() || 0} 星 / ${meta.forks_count?.toLocaleString() || 0} fork，${meta.language || "多语言"}，${meta.license?.spdx_id || "未标注协议"}。以下解剖基于仓库 README 与 GitHub 公开数据，截至 ${asOf}。`;
 
@@ -238,10 +248,10 @@ function buildDossier(repo, raw, zhEntry) {
   }
 
   // 7. README 解剖
-  const readmeParas = [
+  const readmeParas = readme.trim() ? [
     `README 共 ${readme.split("\n").length} 行，包含 ${rm.headings.length} 个标题章节。`,
     rm.headings.length ? `章节结构：${rm.headings.slice(0, 12).join(" → ")}${rm.headings.length > 12 ? " → …" : ""}。` : "README 未使用标准 Markdown 标题分段。",
-  ];
+  ] : ["未找到公开 README。"];
   if (rm.intro) readmeParas.push(`开篇定位：${rm.intro.slice(0, 300)}`);
   sections.push({ type: "prose", title: "README 解剖", paras: readmeParas });
 
@@ -279,38 +289,41 @@ function buildDossier(repo, raw, zhEntry) {
 }
 
 // ── 主流程 ─────────────────────────────────────────────────────
-await mkdir(CACHE, { recursive: true });
-const result = { ...existing }; // 保留全部手工档案
-let fetched = 0, cached = 0, skipped = 0, failed = 0;
-
-for (const repo of repos) {
+async function generate([key, repo]) {
   const slug = slugOf(repo);
-  // 手工档案（无 _generated 标记）永远保留；rebuild 模式下生成档案可被缓存重造
-  if (existing[repo] && !(rebuild && existing[repo]._generated)) { skipped++; continue; }
   const cachePath = path.join(CACHE, `${slug}.json`);
-  let raw = null;
   try {
-    if (refresh === slug || !fromCache) {
-      if (refresh !== slug) {
-        try { raw = JSON.parse(await readFile(cachePath, "utf8")); cached++; } catch {}
-      }
-      if (!raw) { raw = await fetchRaw(repo); fetched++; if (raw) await writeFile(cachePath, JSON.stringify(raw)); }
-    } else {
-      raw = JSON.parse(await readFile(cachePath, "utf8")); cached++;
+    let raw = null;
+    if (refresh !== slug || fromCache) {
+      try { raw = JSON.parse(await readFile(cachePath, "utf8")); }
+      catch (e) { if (fromCache) throw e; }
     }
-    if (!raw) { console.error(`  ⚠ ${repo}: 仓库不存在或无权访问`); failed++; continue; }
-    result[repo] = buildDossier(repo, raw, zh[slug] || zh[repo]);
+    // 旧缓存可能把 README 请求失败或 slug 冲突记成成功。自动补档用可核验的新资料。
+    if (!fromCache && (!raw || (automatic && (!raw.readme || raw.meta?.full_name?.toLowerCase() !== key)))) {
+      raw = await fetchRaw(repo);
+      if (raw && !dryRun) await writeFile(cachePath, JSON.stringify(raw)).catch((e) => console.error(`  ⚠ ${repo}：缓存写入失败：${e.message}`));
+    }
+    if (!raw?.meta || raw.meta.private) throw new Error("未找到可访问的公开仓库");
+    return [existingKeys.get(key) || repo, buildDossier(repo, raw, zh[key] || zh[slug] || zh[repo])];
   } catch (e) {
-    console.error(`  ⚠ ${repo}: ${e.message}`); failed++;
+    console.error(`  ⚠ ${repo}: ${e.message}`);
+    return null;
   }
 }
 
-if (dryRun) {
-  const preview = repos.map((r) => result[r]).filter(Boolean)[0];
-  console.log("=== DRY RUN 预览 ===");
-  console.log(JSON.stringify(preview, null, 2).slice(0, 6000));
-} else {
-  await writeFile(OUT, JSON.stringify(result, null, 2) + "\n", "utf8");
-  console.log(`档案生成完成：共 ${Object.keys(result).length} 个（手工保留 ${skipped} · 新抓 ${fetched} · 用缓存 ${cached} · 失败 ${failed}）`);
-  console.log(`产物：${OUT}`);
+if (pending.length && !dryRun && !fromCache) await mkdir(CACHE, { recursive: true });
+const entries = [];
+for (let i = 0; i < pending.length; i += CONCURRENCY) {
+  const batch = await Promise.all(pending.slice(i, i + CONCURRENCY).map(generate));
+  entries.push(...batch.filter(Boolean));
 }
+if (dryRun) {
+  console.log("=== DRY RUN 预览 ===");
+  console.log(entries.length ? JSON.stringify(entries[0][1], null, 2).slice(0, 6000) : "没有待生成的档案");
+} else if (entries.length) {
+  const result = { ...existing, ...Object.fromEntries(entries) };
+  const tmp = `${OUT}.${process.pid}.tmp`;
+  await writeFile(tmp, JSON.stringify(result, null, 2) + "\n", "utf8");
+  await rename(tmp, OUT);
+}
+console.log(`档案补齐：本轮生成 ${entries.length} 个，失败 ${pending.length - entries.length} 个，待后续处理 ${candidates.length - pending.length} 个`);
