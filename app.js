@@ -335,11 +335,11 @@ function getSearchIndex() {
 }
 function effectiveSort() { return state.sortTouched ? state.sort : (state.query ? "relevance" : "newest"); }
 function currentAi() { return state.ai && state.ai.query === state.query ? state.ai : null; }
-// 用户要求：AI 识别的 + 本地正则识别的，减去用户在结果区点掉的
+// 用户要求：只认用户原话里确实出现的（本地规则判定），减去用户在结果区点掉的。
+// 2026-12-29 线上实测：模型会从候选里「脑补」要求（没提扩展却给出「浏览器扩展」），所以不直接采信模型的 constraints。
 function activeConstraints() {
-  const ai = currentAi();
-  const keys = new Set([...(ai?.constraints || []), ...(state.task || ai ? detectConstraints(state.query) : [])]);
-  return [...keys].filter((key) => CONSTRAINTS[key] && !state.removedConstraints.has(key));
+  const keys = state.task || currentAi() ? detectConstraints(state.query) : [];
+  return keys.filter((key) => CONSTRAINTS[key] && !state.removedConstraints.has(key));
 }
 function passesFilters(project) {
   if (state.edition !== "all" && project.edition !== state.edition) return false;
@@ -662,7 +662,7 @@ function renderAiPicks() {
     return;
   }
   const constraints = activeConstraints();
-  const allConstraints = [...new Set([...(ai.constraints || []), ...detectConstraints(state.query)])].filter((k) => CONSTRAINTS[k]);
+  const allConstraints = detectConstraints(state.query).filter((k) => CONSTRAINTS[k]);
   const chips = allConstraints.map((key) => {
     const on = constraints.includes(key);
     return `<button type="button" class="ai-chip${on ? "" : " is-off"}" data-ai-constraint="${key}" aria-pressed="${on}" title="${escapeHTML(t("aiConstraintOff"))}">${escapeHTML(constraintLabel(key, locale))}<span aria-hidden="true">${on ? "×" : "+"}</span></button>`;
@@ -858,7 +858,7 @@ function renderSmartPanel() {
     `<div class="smart-panel-head"><span>${escapeHTML(t("smartSceneTitle"))}</span><span>${escapeHTML(t("smartPlainHint"))}</span></div>`;
   let understandRow = "";
   if (aiState === "ready" && (ai.task || ai.picks.length)) {
-    const cons = (ai.constraints || []).map((key) => constraintLabel(key, getCurrentLocale())).filter(Boolean);
+    const cons = detectConstraints(elements.search.value).map((key) => constraintLabel(key, getCurrentLocale())).filter(Boolean);
     understandRow = `<div class="smart-understand is-ai"><span class="smart-understand-label">${escapeHTML(t("smartAiUnderstand"))} ${escapeHTML([ai.task || understand?.label || "", ...cons].filter(Boolean).join(" · "))}</span><button type="button" data-smart-edit>${escapeHTML(t("smartUnderstandEdit"))}</button></div>`;
   } else if (aiState === "pending") {
     understandRow = `<div class="smart-understand is-thinking"><span class="smart-understand-label">${escapeHTML(t("smartAiThinking"))}</span></div>`;

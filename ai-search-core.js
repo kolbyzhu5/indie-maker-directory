@@ -4,9 +4,11 @@
 import { CONSTRAINT_KEYS } from "./search-rank.js";
 
 export const AI_MAX_QUERY = 160;
-export const AI_MAX_CANDIDATES = 30;
-export const AI_MAX_PICKS = 6;
-export const AI_MAX_REFINE = 3;
+// 2026-12-29 线上实测（glm-4-flash，30 条评测）：30 候选 + 6 个理由 → P50 8.6s / P90 10.4s，
+// 耗时主要花在生成上。压到 20 候选 / 5 个理由 / 理由 ≤18 字，输出 token 约减半。
+export const AI_MAX_CANDIDATES = 20;
+export const AI_MAX_PICKS = 5;
+export const AI_MAX_REFINE = 2;
 
 const clip = (value, max) => {
   const text = String(value ?? "").normalize("NFKC").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim();
@@ -18,8 +20,8 @@ export function toCandidate(project) {
   return {
     id: clip(project.id, 120),
     name: clip(project.name, 60),
-    desc: clip(project.description, 120),
-    cats: (project.categories || []).slice(0, 4).map((c) => clip(c, 12))
+    desc: clip(project.description, 90),
+    cats: (project.categories || []).slice(0, 3).map((c) => clip(c, 12))
   };
 }
 
@@ -63,15 +65,16 @@ export function systemPrompt(locale) {
     en
       ? "task: the visitor's goal in at most 6 English words."
       : "task: 用不超过 12 个汉字的中文概括用户想做的事。",
-    "constraints: requirements the visitor explicitly stated, chosen only from " + JSON.stringify(CONSTRAINT_KEYS) + " (free = free of charge, noLogin = no sign-up, local = runs locally / no upload, extension = browser extension, mobile = phone app, openSource = open source). Empty if none.",
-    "picks: up to " + AI_MAX_PICKS + " candidates that can genuinely do the task, best first. Use the candidate index number as i. Skip anything that does not fit; returning fewer picks, or none, is better than a weak pick. Prefer candidates that satisfy the stated constraints.",
+    "constraints: only requirements the visitor explicitly wrote in the query (never infer them from candidates), chosen only from " + JSON.stringify(CONSTRAINT_KEYS) + " (free = free of charge, noLogin = no sign-up, local = runs locally / no upload, extension = browser extension, mobile = phone app, openSource = open source). Empty if none.",
+    "picks: up to " + AI_MAX_PICKS + " candidates that can genuinely do the task, best first. Use the candidate index number as i. A pick must perform the core action on the same kind of input and output (e.g. photo of handwriting → text means OCR, not audio transcription or text → handwriting). Skip anything that does not fit; returning fewer picks, or none, is better than a weak pick. Prefer candidates that satisfy the stated constraints.",
     en
-      ? "why: one English sentence (max 16 words) grounded ONLY in that candidate's description, saying how it does the task or meets a constraint. Never invent features, prices or platforms."
-      : "why: 一句不超过 28 个汉字的中文推荐理由，只能依据该候选的简介，说明它怎么完成任务或满足哪条要求；不得编造简介里没有的功能、价格或平台。",
+      ? "why: one short English phrase (max 10 words) grounded ONLY in that candidate's description, saying how it does the task or meets a constraint. Never invent features, prices or platforms."
+      : "why: 一句不超过 18 个汉字的中文推荐理由，只能依据该候选的简介，说明它怎么完成任务或满足哪条要求；不得编造简介里没有的功能、价格或平台。",
     en
-      ? "refine: 2-3 short English follow-ups (max 4 words each) the visitor might add to narrow results, e.g. \"batch processing\"."
-      : "refine: 2-3 个用户可能想追加的筛选说法，每个不超过 8 个汉字，如「要能批量处理」。",
-    "terms: up to 4 specific task keywords (2-20 chars, Chinese or English) for keyword search. No product names, no generic words like AI, tool, app, image.",
+      ? "refine: 2 short English follow-ups (max 3 words each) the visitor might add to narrow results, e.g. \"batch processing\"."
+      : "refine: 2 个用户可能想追加的筛选说法，每个不超过 6 个汉字，如「要能批量」。",
+    "terms: up to 3 specific task keywords (2-20 chars, Chinese or English) for keyword search. No product names, no generic words like AI, tool, app, image.",
+    "Keep the JSON compact: no extra keys, no whitespace padding.",
     "If the query is not a request to find software, return {\"task\":\"\",\"constraints\":[],\"picks\":[],\"refine\":[],\"terms\":[]}."
   ].join("\n");
 }

@@ -179,7 +179,7 @@ export async function onRequestPost({ request, env }, upstreamFetch = fetch) {
       body: JSON.stringify({
         model,
         messages: [{ role: "system", content: systemPrompt(locale) }, { role: "user", content: userPrompt(query, candidates, locale) }],
-        ...tuning, response_format: { type: "json_object" }, max_tokens: 700, temperature: 0.2, stream: false
+        ...tuning, response_format: { type: "json_object" }, max_tokens: 450, temperature: 0.2, stream: false
       })
     });
     if (!response.ok) return reply(response.status === 429 ? 429 : 502, { error: "upstream" });

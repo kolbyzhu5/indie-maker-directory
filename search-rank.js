@@ -13,7 +13,7 @@ const norm = (value = "") => String(value).toLowerCase().normalize("NFKC").repla
 export const CONSTRAINTS = Object.freeze({
   free: {
     zh: "免费", en: "Free",
-    ask: /免费|不要钱|不花钱|白嫖|零成本|\bfree\b/iu,
+    ask: /免费|不要钱|不花钱|不想花钱|不用花钱|白嫖|零成本|\bfree\b/iu,
     has: /免费|\bfree\b/iu, cat: "免费工具"
   },
   noLogin: {
