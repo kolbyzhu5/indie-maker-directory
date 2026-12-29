@@ -4,30 +4,404 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-29T16:13:17.935Z",
-  "upstreamHash": "9a55a389c9028164369e2abf2d2a292a317df5bbc9f8537b127c5cc7e3608d7a",
+  "generatedAt": "2026-12-29T20:45:34.651Z",
+  "upstreamHash": "f34cc129e9785a88c5985f218b14387773e750272a3e4f6710559e8fc2fa386e",
   "counts": {
-    "total": 5308,
-    "main": 4350,
-    "programmer": 664,
-    "game": 294,
+    "total": 5325,
+    "main": 4365,
+    "programmer": 665,
+    "game": 295,
     "custom": 299
   },
   "categoryCounts": {
-    "图片工具": 1013,
-    "文档办公": 653,
-    "开发工具": 1130,
-    "浏览器扩展": 733,
-    "免费工具": 1645,
-    "音视频": 958,
-    "AI 工具": 1855,
-    "效率工具": 746,
-    "社交社区": 176,
-    "生活服务": 193,
-    "教育学习": 296,
-    "游戏娱乐": 331
+    "开发工具": 1136,
+    "生活服务": 194,
+    "免费工具": 1655,
+    "AI 工具": 1857,
+    "图片工具": 1016,
+    "音视频": 959,
+    "浏览器扩展": 736,
+    "社交社区": 178,
+    "文档办公": 657,
+    "效率工具": 747,
+    "游戏娱乐": 333,
+    "教育学习": 296
   },
   "projects": [
+    {
+      "id": "main-20261230-web-casa-openpcmanager-开放电脑管家",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "WebCasa",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/web-casa"
+        }
+      ],
+      "name": "OpenPCManager（开放电脑管家）",
+      "url": "https://openpcmanager.com",
+      "status": "online",
+      "description": "开源、默认离线的 Windows 10/11 电脑管家，内置 102 条公开清理规则、只读空间地图、Defender 安全中心、统一恢复中心与 16 个只读本地 MCP 工具，免费无广告且不装第三方内核驱动",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/web-casa/openPCManager"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "生活服务",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-w6393496-spec-nuance-labs-ai",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "w6393496-spec",
+      "city": "",
+      "makerLinks": [],
+      "name": "Nuance Labs AI",
+      "url": "https://nuancelabs.video/",
+      "status": "online",
+      "description": "浏览器在线 AI 短视频与图像工作室，可从文字和照片生成产品镜头、动画肖像或社交媒体开场，支持 Veo、Kling、Seedance 等视频模型与 Nano Banana 图像生成编辑，保留每次生成的原始提示词，便于修改细节和比较不同版本",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "浏览器扩展",
+        "社交社区"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-scalarcore-轻框截图",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "轻框截图",
+      "url": "https://github.com/ScalarCore/QingKuang",
+      "status": "online",
+      "description": "免费开源的 Windows 截图工具，框选报错按 T 贴到编辑器上，按 O 本地识字或按 V 只录这块区域，Rust 编写，便携包不到 650 KB",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://qingkuang.nerionx.com/"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-scalarcore-轻传舟",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "轻传舟",
+      "url": "https://qingchuanzhou.nerionx.com/",
+      "status": "online",
+      "description": "Windows 局域网传输工具，两台电脑核对设备码后直接发文件或文件夹，接收方逐批确认（免费）",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-scalarcore-轻屏护眼",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "轻屏护眼",
+      "url": "https://qingping.nerionx.com/",
+      "status": "online",
+      "description": "按日出日落调屏幕色温和亮度，能给修图程序设例外，在前台打开时暂停调色",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-scalarcore-轻启键",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "轻启键",
+      "url": "https://qingqijian.nerionx.com/",
+      "status": "online",
+      "description": "按 Alt + Q 搜索程序和文件，记不清全名时可以输拼音首字母，搜索范围自己选",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-scalarcore-轻写笺",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "轻写笺",
+      "url": "https://qingxiejian.nerionx.com/",
+      "status": "online",
+      "description": "Markdown 编辑器，左边改原文右边看排版，草稿单独暂存，专业版可导出 Word 和 PDF",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-scalarcore-轻卸",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "轻卸",
+      "url": "https://qingxie.nerionx.com/",
+      "status": "online",
+      "description": "批量卸载时依次调用软件原厂向导，核对残留缓存后可先隔离，在恢复区查看",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-scalarcore-纸简-pdf",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "纸简 PDF",
+      "url": "https://zhijian.nerionx.com/",
+      "status": "online",
+      "description": "Windows 本地 PDF 编辑器，合并、压缩等共 38 个工具，有免费基础版，专业版可试用 7 天",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-scalarcore-轻始开始菜单",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "轻始开始菜单",
+      "url": "https://qingshi.nerionx.com/",
+      "status": "online",
+      "description": "Windows 开始菜单替换工具，三种免费布局，按 Win 再输 kzmb 就能找控制面板，支持恢复系统菜单",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-nuff5a1d-小满档期",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "Nuff5a1d",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Nuff5a1d"
+        }
+      ],
+      "name": "小满档期",
+      "url": "https://kamisama.si/#projects",
+      "status": "developing",
+      "description": "给模特、主播和自由接单者做的排期对账微信小程序，用月历排档期、记工时，月底逐单核对约定报酬和待结尾款，目前可预约上线通知",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-zollero-tabpico",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "zollero",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/zollero"
+        }
+      ],
+      "name": "TabPico",
+      "url": "https://tabpico.pages.dev/zh/",
+      "status": "online",
+      "description": "免费 Chrome 标签页管理扩展，可按访问顺序切回刚看的标签，从桌面聊天或邮件打开的链接能先在小窗预览，再移回主窗口",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://tabpico.pages.dev/zh/how-to/switch-to-last-tab"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "浏览器扩展",
+        "社交社区",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-单单有据-单单有据-快递账单差额核对工具",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "单单有据",
+      "city": "",
+      "makerLinks": [],
+      "name": "单单有据 · 快递账单差额核对工具",
+      "url": "https://dandan-trial.timelybracelet64.chatgpt.site/offline",
+      "status": "online",
+      "description": "按目的省份和固定首续重协议价，逐票复算国内仓的国内快递费，网页可免费试算三票，一票偏高 1.50 元，另一票偏低 0.50 元，合计只差 1 元，却有两票要复查，电脑离线版支持导入账单并导出 Excel，首发价 ¥1.99",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-yiketob-imgwell",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "YikeToB",
+      "city": "江门",
+      "makerLinks": [],
+      "name": "ImgWell",
+      "url": "https://imgwell.cn/",
+      "status": "online",
+      "description": "免费图片与 PDF 批量工具站，支持压缩、加水印、改尺寸、PDF 转图片、PDF 去水印和九宫格切图，纯浏览器本地运行不上传，免注册无水印",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-lyknjharod-oss-forgegfx",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "lyknjharod-oss",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/lyknjharod-oss"
+        }
+      ],
+      "name": "ForgeGFX",
+      "url": "https://forgegfx.org/",
+      "status": "online",
+      "description": "面向 Roblox 游戏创作者的 AI 缩略图与游戏图标生成工具，输入游戏链接、截图或文字描述即可生成 1920×1080 缩略图与 512×512 图标，标题图层可独立编辑并带底部玩家数安全区检查，免注册可免费试做 1 张，另提供免费尺寸裁切与 1000 万+ Roblox Image ID 搜索工具",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261230-richardor-freekithub",
       "edition": "main",
@@ -161,6 +535,34 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261230-anthony-pan-peelcss",
+      "edition": "programmer",
+      "addedAt": "2026-12-30",
+      "maker": "Anthony-Pan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Anthony-Pan"
+        }
+      ],
+      "name": "PeelCSS",
+      "url": "https://anthony-pan.github.io/peelcss/?lang=zh",
+      "status": "online",
+      "description": "CSS 布局调试工具，自动删减 HTML 和 CSS，逐像素复测溢出、重叠或换行，导出单个复现文件，可离线使用，也提供 Playwright 命令行版",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/Anthony-Pan/peelcss"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261230-847850277-postman-gpui",
       "edition": "programmer",
       "addedAt": "2026-12-30",
@@ -184,6 +586,33 @@
       ],
       "categories": [
         "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261230-scalarcore-海鹦扫雷和-nerionx-小游戏",
+      "edition": "game",
+      "addedAt": "2026-12-30",
+      "maker": "小简的软件铺",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ScalarCore"
+        },
+        {
+          "label": "软件工具墙",
+          "url": "https://nerionx.com/#products"
+        }
+      ],
+      "name": "海鹦扫雷和 NerionX 小游戏",
+      "url": "https://nerionx.com/games/",
+      "status": "online",
+      "description": "从海图中央找出 22 枚水雷，声呐只能用一次。同页还有纸鹤湾、橘子小蛇、梅枝数独和狐岭五子棋，电脑和手机均可在 itch.io 免费游玩，无需注册",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -8954,7 +9383,7 @@
       "name": "搜盘岛考勤表",
       "url": "https://soupandao.top/r/attendance-2027",
       "status": "online",
-      "description": "选好月份就能免费打印 15 人考勤空表，上午和下午分开记，无需登录。2027 年全年 Excel 通过夸克网盘领取，可能需要登录，站方可能获得推广收益",
+      "description": "搜盘岛考勤表提供 2027 年全年 Excel 模板，按月打印、上下午分开记录。文件从夸克网盘免费领取，保存可能需登录，分享者可能获得推广收益",
       "extraLinks": [],
       "categories": [
         "文档办公",

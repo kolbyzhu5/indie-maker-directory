@@ -1,10 +1,55 @@
-# AI 独立制造所 · 全部产品清单（5308）
+# AI 独立制造所 · 全部产品清单（5325）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-30（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4350）
+## 大众产品（4365）
+
+- **[OpenPCManager（开放电脑管家）](https://openpcmanager.com)** — 开发者 WebCasa · 开发工具 / 生活服务 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/openpcmanager.html)
+  开源、默认离线的 Windows 10/11 电脑管家，内置 102 条公开清理规则、只读空间地图、Defender 安全中心、统一恢复中心与 16 个只读本地 MCP 工具，免费无广告且不装第三方内核驱动
+
+- **[Nuance Labs AI](https://nuancelabs.video/)** — 开发者 w6393496-spec · AI 工具 / 图片工具 / 音视频 / 浏览器扩展 / 社交社区 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/nuance-labs-ai.html)
+  浏览器在线 AI 短视频与图像工作室，可从文字和照片生成产品镜头、动画肖像或社交媒体开场，支持 Veo、Kling、Seedance 等视频模型与 Nano Banana 图像生成编辑，保留每次生成的原始提示词，便于修改细节和比较不同版本
+
+- **[轻框截图](https://github.com/ScalarCore/QingKuang)** — 开发者 小简的软件铺 · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-3af0b2.html)
+  免费开源的 Windows 截图工具，框选报错按 T 贴到编辑器上，按 O 本地识字或按 V 只录这块区域，Rust 编写，便携包不到 650 KB
+
+- **[轻传舟](https://qingchuanzhou.nerionx.com/)** — 开发者 小简的软件铺 · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-8d6903.html)
+  Windows 局域网传输工具，两台电脑核对设备码后直接发文件或文件夹，接收方逐批确认（免费）
+
+- **[轻屏护眼](https://qingping.nerionx.com/)** — 开发者 小简的软件铺 · 未分类 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-3abdfc.html)
+  按日出日落调屏幕色温和亮度，能给修图程序设例外，在前台打开时暂停调色
+
+- **[轻启键](https://qingqijian.nerionx.com/)** — 开发者 小简的软件铺 · 未分类 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-8d69bd.html)
+  按 Alt + Q 搜索程序和文件，记不清全名时可以输拼音首字母，搜索范围自己选
+
+- **[轻写笺](https://qingxiejian.nerionx.com/)** — 开发者 小简的软件铺 · 文档办公 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-8d694e.html)
+  Markdown 编辑器，左边改原文右边看排版，草稿单独暂存，专业版可导出 Word 和 PDF
+
+- **[轻卸](https://qingxie.nerionx.com/)** — 开发者 小简的软件铺 · 未分类 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-a731ba.html)
+  批量卸载时依次调用软件原厂向导，核对残留缓存后可先隔离，在恢复区查看
+
+- **[纸简 PDF](https://zhijian.nerionx.com/)** — 开发者 小简的软件铺 · 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/pdf-c53d5c.html)
+  Windows 本地 PDF 编辑器，合并、压缩等共 38 个工具，有免费基础版，专业版可试用 7 天
+
+- **[轻始开始菜单](https://qingshi.nerionx.com/)** — 开发者 小简的软件铺 · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-b23e1e.html)
+  Windows 开始菜单替换工具，三种免费布局，按 Win 再输 kzmb 就能找控制面板，支持恢复系统菜单
+
+- **[小满档期](https://kamisama.si/#projects)** — 开发者 Nuff5a1d · 未分类 · 开发中 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-64ed21.html)
+  给模特、主播和自由接单者做的排期对账微信小程序，用月历排档期、记工时，月底逐单核对约定报酬和待结尾款，目前可预约上线通知
+
+- **[TabPico](https://tabpico.pages.dev/zh/)** — 开发者 zollero · 效率工具 / 浏览器扩展 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/tabpico.html)
+  免费 Chrome 标签页管理扩展，可按访问顺序切回刚看的标签，从桌面聊天或邮件打开的链接能先在小窗预览，再移回主窗口
+
+- **[单单有据 · 快递账单差额核对工具](https://dandan-trial.timelybracelet64.chatgpt.site/offline)** — 开发者 单单有据 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-2bd557.html)
+  按目的省份和固定首续重协议价，逐票复算国内仓的国内快递费，网页可免费试算三票，一票偏高 1.50 元，另一票偏低 0.50 元，合计只差 1 元，却有两票要复查，电脑离线版支持导入账单并导出 Excel，首发价 ¥1.99
+
+- **[ImgWell](https://imgwell.cn/)** — 开发者 YikeToB（江门） · 图片工具 / 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/imgwell.html)
+  免费图片与 PDF 批量工具站，支持压缩、加水印、改尺寸、PDF 转图片、PDF 去水印和九宫格切图，纯浏览器本地运行不上传，免注册无水印
+
+- **[ForgeGFX](https://forgegfx.org/)** — 开发者 lyknjharod-oss · AI 工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/forgegfx.html)
+  面向 Roblox 游戏创作者的 AI 缩略图与游戏图标生成工具，输入游戏链接、截图或文字描述即可生成 1920×1080 缩略图与 512×512 图标，标题图层可独立编辑并带底部玩家数安全区检查，免注册可免费试做 1 张，另提供免费尺寸裁切与 1000 万+ Roblox Image ID 搜索工具
 
 - **[FreeKitHub](https://freekithub.com/zh/)** — 开发者 kithub · 图片工具 / 文档办公 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/freekithub.html)
   浏览器本地文件工具，支持把图片压到目标 KB 以内、无损或按目标大小压缩/合并/拆分 PDF、HEIC 转 JPG，免费无需注册，文件不上传服务器
@@ -946,7 +991,7 @@
   AI 会议纪要桌面应用，纪要里的时间戳点一下就能回听原话；录音和转写都在本机完成，不上传录音，支持 Windows x64 和 Apple 芯片 Mac，免费开源
 
 - **[搜盘岛考勤表](https://soupandao.top/r/attendance-2027)** — 开发者 qiaoke203 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/project-48af54.html)
-  选好月份就能免费打印 15 人考勤空表，上午和下午分开记，无需登录。2027 年全年 Excel 通过夸克网盘领取，可能需要登录，站方可能获得推广收益
+  搜盘岛考勤表提供 2027 年全年 Excel 模板，按月打印、上下午分开记录。文件从夸克网盘免费领取，保存可能需登录，分享者可能获得推广收益
 
 - **[Keelquota 账单核对试用](https://keelquota-pilot.thanhthiet51.chatgpt.site/?lang=zh)** — 开发者 zdfgu113 · 免费工具 · 已上线 · 收录 2026-12-25 · [详情页](https://indiemaker.cn/p/keelquota.html)
   免费对账练习，用两轮各 12 笔模拟账单对比手动核对和工具提示下的用时、漏查与误报，无需登录或上传公司资料
@@ -13056,7 +13101,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（664）
+## 程序员版（665）
+
+- **[PeelCSS](https://anthony-pan.github.io/peelcss/?lang=zh)** — 开发者 Anthony-Pan · 图片工具 / 开发工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/peelcss.html)
+  CSS 布局调试工具，自动删减 HTML 和 CSS，逐像素复测溢出、重叠或换行，导出单个复现文件，可离线使用，也提供 Playwright 命令行版
 
 - **[Postman GPUI](https://github.com/847850277/postman-gpui)** — 开发者 zhengpeng · AI 工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/postman-gpui.html)
   Rust + GPUI 跨平台原生接口客户端与单二进制 CLI/MCP，无 Electron 免登录，用纯文本 YAML 串联 HTTP 请求与 SQLite/MySQL/PostgreSQL 落库断言，支持本地调试、AI 辅助写 E2E 与 CI 回归
@@ -15050,7 +15098,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（294）
+## 独立游戏（295）
+
+- **[海鹦扫雷和 NerionX 小游戏](https://nerionx.com/games/)** — 开发者 小简的软件铺 · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/nerionx.html)
+  从海图中央找出 22 枚水雷，声呐只能用一次。同页还有纸鹤湾、橘子小蛇、梅枝数独和狐岭五子棋，电脑和手机均可在 itch.io 免费游玩，无需注册
 
 - **[水滴·五国舰阵](https://github.com/zzkws/droplet-fleet)** — 开发者 zzkws · AI 工具 / 开发工具 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/project-2932a9.html)
   免费电脑网页游戏，驾驶一枚水滴穿过 300 艘战舰组成的舰阵，再切到战机视角重看同一局，开发中有 AI 辅助
