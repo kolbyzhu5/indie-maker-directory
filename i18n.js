@@ -91,14 +91,14 @@ export const LOCALES = {
     // search
     searchPlaceholder: "试试：抠图、视频转文字、去 AI 味…也能搜产品名和开发者",
     searchClear: "清空",
-    smartSceneTitle: "最近大家在做",
+    smartSceneTitle: "可以这样找",
     smartSuggestTitle: "按回车搜索，或点下面直接看",
     smartSceneBadge: "任务",
     smartSuggestBadge: "产品",
     smartPlainHint: "可以直接说你要做什么",
     smartUnderstand: "我理解成：", smartUnderstandEdit: "改一下",
     smartGroupUnderstand: "理解", smartGroupOpen: "直接打开", smartGroupTasks: "相关任务", smartGroupCategories: "分类入口",
-    smartHot: "热门", smartEnter: "↵", smartCount: "{0} 件",
+    smartHot: "常用", smartEnter: "↵", smartCount: "{0} 件",
     smartLiveUnderstood: "我理解成：{0}", smartLiveFallback: "AI 暂不可用，已用站内结果",
     smartEmptyHint: "换个说法试试，或", smartSubmitLink: "提交收录",
     // filter
@@ -117,6 +117,16 @@ export const LOCALES = {
     // results
     sortLabel: "排序",
     sortNewest: "最近收录",
+    sortRelevance: "最相关",
+    aiPicksNote: "理由由 AI 依据产品简介生成，请以官网为准；不收费、不影响排序。",
+    aiPicksRefine: "还想要", aiPicksVisit: "访问", aiPicksDetail: "详情",
+    aiConstraintsLabel: "你的要求", aiConstraintOff: "去掉这个要求",
+    aiPicksError: "AI 暂时没响应，下面是按相关度排好的站内结果。",
+    aiPicksEmpty: "AI 没找到特别对口的产品，下面是按相关度排好的站内结果。",
+    aiFuzzy: "没有完全命中的作品，下面按相关度列出最接近的。",
+    smartAiThinking: "AI 正在理解你的需求…", smartAiUnderstand: "AI 理解：", smartAiGroup: "AI 推荐",
+    smartAiEnter: "按回车，让 AI 帮你挑", smartExamples: "也可以直接说", smartExampleBadge: "说法",
+    smartAiBadge: "AI",
     sortName: "名称 A–Z",
     sortMaker: "开发者",
     resultsLoading: "正在装订目录…",
@@ -192,7 +202,7 @@ export const LOCALES = {
     siteDefTitle: "AI 独立制造所是什么？",
     siteDefLead: "收录全网独立开发者及OPC创造的 AI 工具、网站、应用与游戏的目录站，不是工具站：本站不开发、不托管、不代理任何产品，只做索引与导航。",
     siteDefFree: "全站免费，无会员无付费",
-    siteDefNoRank: "无竞价排名，排序只看收录时间",
+    siteDefNoRank: "无竞价排名，浏览按收录时间、搜索按相关度",
     siteDefBoundary: "描述中的价格与会员属产品自身，与本站无关"
   },
   en: {
@@ -215,14 +225,14 @@ export const LOCALES = {
     heroLoading: "Loading...",
     searchPlaceholder: "Try: remove background, video to text, humanize AI… or a product name",
     searchClear: "Clear",
-    smartSceneTitle: "What people are doing",
+    smartSceneTitle: "Try searching for",
     smartSuggestTitle: "Press Enter, or tap a suggestion",
     smartSceneBadge: "Task",
     smartSuggestBadge: "Product",
     smartPlainHint: "Or just say what you need to get done",
     smartUnderstand: "I read this as:", smartUnderstandEdit: "Edit",
     smartGroupUnderstand: "Understood", smartGroupOpen: "Open directly", smartGroupTasks: "Related tasks", smartGroupCategories: "Categories",
-    smartHot: "Popular", smartEnter: "↵", smartCount: "{0} works",
+    smartHot: "Common", smartEnter: "↵", smartCount: "{0} works",
     smartLiveUnderstood: "I read this as: {0}", smartLiveFallback: "AI unavailable, showing directory results",
     smartEmptyHint: "Try another phrasing, or", smartSubmitLink: "submit a product",
     filterTitle: "Browse directory",
@@ -239,6 +249,16 @@ export const LOCALES = {
     sourceNote: "Data from the open-source community. Status and descriptions per upstream repository.",
     sortLabel: "Sort",
     sortNewest: "Recently added",
+    sortRelevance: "Most relevant",
+    aiPicksNote: "Reasons are written by AI from each product's description. Check the official site. No paid placement.",
+    aiPicksRefine: "Narrow it down", aiPicksVisit: "Visit", aiPicksDetail: "Details",
+    aiConstraintsLabel: "Your requirements", aiConstraintOff: "Remove this requirement",
+    aiPicksError: "AI didn't respond in time. Showing directory results ranked by relevance.",
+    aiPicksEmpty: "AI found no close match. Showing directory results ranked by relevance.",
+    aiFuzzy: "No exact match. Showing the closest results by relevance.",
+    smartAiThinking: "AI is reading your request…", smartAiUnderstand: "AI understood:", smartAiGroup: "AI picks",
+    smartAiEnter: "Press Enter to let AI pick", smartExamples: "Or just say", smartExampleBadge: "Try",
+    smartAiBadge: "AI",
     sortName: "Name A–Z",
     sortMaker: "Maker",
     resultsLoading: "Loading directory…",
@@ -312,13 +332,19 @@ export const LOCALES = {
     siteDefTitle: "What is Indie Maker?",
     siteDefLead: "A directory of AI tools, websites, apps and games created by indie developers and OPCs worldwide — not a tool site. We don't build, host or resell any product; we only index and navigate.",
     siteDefFree: "Entirely free — no membership, no paid features",
-    siteDefNoRank: "No paid ranking — sorted by date added only",
+    siteDefNoRank: "No paid ranking — browse by date added, search by relevance",
     siteDefBoundary: "Pricing & membership in a description belong to that product, not to us"
   }
 };
 
 // 动态函数：依赖当前 locale
 const DYNAMIC = {
+  aiPicksTitle: (n, task) => (currentLocale === "zh"
+    ? `AI 为你挑了 ${n} 个${task ? `：${task}` : ""}`
+    : `AI picked ${n} for you${task ? `: ${task}` : ""}`),
+  aiPending: (n) => (currentLocale === "zh"
+    ? `AI 正在从 ${n.toLocaleString("zh-CN")} 个相关作品里挑选，先看站内结果…`
+    : `AI is picking from ${n.toLocaleString("en")} related works. Directory results first…`),
   explainReordered: (n) => (currentLocale === "zh" ? `已按任务重排 ${n.toLocaleString("zh-CN")} 件作品` : `Reordered ${n.toLocaleString("en")} works for this task`),
   syncTime: (date) => {
     // 界面只到天；统一北京时间避免海外用户差一天。后台 generatedAt 仍保留完整时分秒。

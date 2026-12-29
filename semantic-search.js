@@ -77,6 +77,7 @@ export const SYNONYMS = {
 
   // 英文触发词（英文界面用）
   "remove background": ["抠图", "去背景", "去背", "remove bg", "remove background", "背景移除", "cutout"],
+  "pomodoro": ["番茄钟", "pomodoro", "专注", "focus", "计时"],
   "transcribe": ["视频转文字", "字幕", "转录", "transcript", "speech to text", "语音转文字"],
   "rewrite": ["改写", "rewriter", "润色", "paraphrase", "humanize", "去 ai 味"],
   "pdf editor": ["pdf", "pdf 编辑", "pdf editor", "pdf 转换"],

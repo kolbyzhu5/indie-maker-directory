@@ -125,7 +125,7 @@ kbd { border: 1px solid var(--line); background: var(--paper); padding: 3px 8px;
 .smart-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink); padding: 9px 10px; font-size: 14px; transition: background .12s; }
 .smart-item:hover, .smart-item.is-active { background: var(--paper-deep); }
 .smart-item-kind { flex: 0 0 auto; font-size: 11px; letter-spacing: .05em; padding: 2px 7px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
-.smart-item-kind.scene { color: var(--red-dark); border-color: var(--red); }
+.smart-item-kind.kind-scene, .smart-item-kind.kind-ai { color: var(--red-dark); border-color: var(--red); }
 .smart-item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .smart-item-go { flex: 0 0 auto; color: var(--line); font-size: 15px; }
 .smart-item:hover .smart-item-go, .smart-item.is-active .smart-item-go { color: var(--red); }

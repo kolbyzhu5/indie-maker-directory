@@ -167,6 +167,15 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # AI 搜索向量：增量（只给新增/改过描述的产品算），必须在 Build 之前，
+      # 产物 data/search-vectors.{json,bin} 由 build/sync:dist 带进 dist，再由 /api/ai-search 运行时拉取。
+      # 未配 secrets.ZHIPU_API_KEY 时脚本直接跳过；失败也不阻断部署（AI 搜索退化为无向量召回）。
+      - name: Build AI search vectors (incremental)
+        continue-on-error: true
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: node scripts/embed-index.mjs || echo "::warning::AI 搜索向量构建失败，本次沿用旧向量，下次 CI 再补"
+
       # 北京日期变化时，即使目录无新增也要发布当天榜期；沿用现有 cron 和额度门控。
       - name: Check whether today's directory edition is live
         id: site_rank
@@ -359,6 +368,10 @@ jobs:
           node -e 'const p=require("./package.json");require("fs").writeFileSync(process.argv[1],JSON.stringify({name:p.name,version:p.version,private:true,type:p.type},null,2))' "$EDGE_PACKAGE/package.json"
           test -f "$EDGE_PACKAGE/edge-functions/api/task-search.js"
           test -f "$EDGE_PACKAGE/task-search.js"
+          # /api/ai-search 依赖这些根模块，漏打包会让边缘函数构建失败
+          test -f "$EDGE_PACKAGE/edge-functions/api/ai-search.js"
+          test -f "$EDGE_PACKAGE/ai-search-core.js"
+          test -f "$EDGE_PACKAGE/search-rank.js"
           # 8900+ 详情页共用的 i18n 运行时，缺失会让全站中英文切换静默失效
           test -f "$EDGE_PACKAGE/inner-i18n.js"
           for asset in language-choice.js site-analytics.js brand-mark.svg; do

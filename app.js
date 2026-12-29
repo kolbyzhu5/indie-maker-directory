@@ -1,6 +1,8 @@
 import { t, setLocale, getCurrentLocale, getSavedLocale, browserLocale, detectLocaleByIP, categoryName } from "./i18n.js";
 import { expandQuery, matchesGroups } from "./semantic-search.js";
-import { buildPanel, detectIntent, relatedScenes } from "./intent.js";
+import { buildPanel, detectIntent } from "./intent.js";
+import { createSearchIndex, rankProjects, relevantSlice, detectConstraints, constraintLabel, CONSTRAINTS } from "./search-rank.js";
+import { toCandidate, validAiResponse, AI_MAX_CANDIDATES } from "./ai-search-core.js";
 
 import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup, shotUrl } from "./discover-ui.js";
 import { localTask, taskLabel, taskTerms, validTaskResult, mayTrackKeyword } from "./task-search.js";
@@ -112,6 +114,10 @@ const state = {
   statuses: new Set(["online", "developing"]),
   category: "",
   sort: "newest",
+  sortTouched: false, // 用户手动选过排序；没选过时，有搜索词就自动按「最相关」
+  ai: null,           // 最近一次 AI 精排结果 { query, task, constraints, picks, refine, terms, vector }
+  removedConstraints: new Set(), // 用户在结果区点掉的要求（只影响本地排序加权）
+  fuzzy: false,       // 精确匹配为 0、改用相关度兜底
   limit: FIRST_PAGE,
   smartOpen: false,  // 智能下拉是否展开
   smartIndex: -1,    // 键盘选中的下拉项（跨组连续）
@@ -310,28 +316,96 @@ function reportFilterUse(kind) {
   }, 800);
 }
 
-function filteredProjects() {
-  // 智能语义匹配：把「抠图」「去背景」「把视频转文字」这类大白话/场景词
-  // 扩展成同义词组，组内 OR、组间 AND。纯前端词典，不依赖后端与 LLM。
-  // 兼容英文界面：expandQuery 对中英触发词都做了映射。
+// ── 相关度排序（search-rank.js）────────────────────────────────────────
+// 旧逻辑：命中即入列，一律按收录时间倒序 → 顺带提了一句「抠图」的产品排在专做抠图的前面。
+// 现在：有搜索词时默认「最相关」（用户手动选过排序则尊重用户），AI 精排的产品钉在最前。
+let searchIndex = null;
+let searchIndexKey = "";
+function getSearchIndex() {
   const locale = getCurrentLocale();
+  const enReady = locale === "en" ? `${state.descEnMap ? 1 : 0}${state.nameEnMap ? 1 : 0}` : "";
+  const key = `${locale}|${state.data?.projects.length || 0}|${enReady}`;
+  if (!searchIndex || key !== searchIndexKey) {
+    searchIndex = createSearchIndex(state.data?.projects || [], locale === "en"
+      ? { text: (p) => [state.nameEnMap?.[p.id]?.nameEn, state.descEnMap?.[p.id]?.descEn].filter(Boolean).join(" ") }
+      : {});
+    searchIndexKey = key;
+  }
+  return searchIndex;
+}
+function effectiveSort() { return state.sortTouched ? state.sort : (state.query ? "relevance" : "newest"); }
+function currentAi() { return state.ai && state.ai.query === state.query ? state.ai : null; }
+// 用户要求：AI 识别的 + 本地正则识别的，减去用户在结果区点掉的
+function activeConstraints() {
+  const ai = currentAi();
+  const keys = new Set([...(ai?.constraints || []), ...(state.task || ai ? detectConstraints(state.query) : [])]);
+  return [...keys].filter((key) => CONSTRAINTS[key] && !state.removedConstraints.has(key));
+}
+function passesFilters(project) {
+  if (state.edition !== "all" && project.edition !== state.edition) return false;
+  if (!state.statuses.has(project.status)) return false;
+  if (state.category && !project.categories.includes(state.category)) return false;
+  return true;
+}
+
+function filteredProjects() {
+  // 两层：① 精确匹配（同义词组 组内 OR / 组间 AND，沿用旧口径，保证关键词搜索结果稳定）
+  //       ② 相关度排序（BM25 + 同义词 + 约束加权）。自然语言任务额外并入「足够相关」的结果，
+  //          精确匹配为 0 时用相关度兜底，不再直接给用户一个空页面。
+  const locale = getCurrentLocale();
+  state.fuzzy = false;
+  const base = state.data.projects.filter(passesFilters);
+  if (!state.query) return sortProjects(base, new Map(), []);
+  const ai = currentAi();
   const terms = state.task ? [...new Set([...state.task.terms, ...taskTerms(state.task.intent)])].filter((term) => !/^(ai|tool[s]?|image[s]?|picture[s]?|ppt|slides?|工具|图片|简历制作工具)$/i.test(term)) : [];
   const groups = expandQuery(state.query, locale);
   const alternatives = terms.map((term) => [expandQuery(term, locale), normalize(term)]).filter(([group]) => group.length);
-  const list = state.data.projects.filter((project) => {
-    if (state.edition !== "all" && project.edition !== state.edition) return false;
-    if (!state.statuses.has(project.status)) return false;
-    if (state.category && !project.categories.includes(state.category)) return false;
-    if (!groups.length) return true;
+  const strict = base.filter((project) => {
     const translated = locale === "en" ? state.descEnMap?.[project.id]?.descEn : "";
     const productText = normalize([project.name, displayName(project), project.description, translated].join(" "));
     const haystack = [productText, normalize([project.maker, project.city, ...project.categories, ...project.categories.map(categoryName)].join(" "))].join(" ");
     return matchesGroups(groups, haystack, normalize(state.query)) || alternatives.some(([group, term]) =>
       state.task?.intent === "slides" ? productText.replace(/(?<=[\p{Script=Han}])\s+(?=[a-z])/gu, "").includes(term) : matchesGroups(group, productText, term));
   });
+  const ranked = rankProjects(getSearchIndex(), state.query, {
+    extraTerms: [...terms, ...(ai?.terms || [])],
+    constraints: activeConstraints(),
+    filter: passesFilters
+  });
+  const scores = new Map(ranked.map((r) => [r.p.id, r.score]));
+  let list = strict;
+  if (state.task || ai) {
+    const seen = new Set(list.map((p) => p.id));
+    list = list.concat(relevantSlice(ranked, { ratio: 0.22, max: 120 }).map((r) => r.p).filter((p) => !seen.has(p.id)));
+  }
+  if (!list.length) {
+    list = relevantSlice(ranked, { ratio: 0.25, max: 60 }).map((r) => r.p);
+    state.fuzzy = list.length > 0;
+  }
+  // AI 精排的产品即使不在上面两层里，只要通过当前筛选也要出现
+  if (ai?.picks.length) {
+    const seen = new Set(list.map((p) => p.id));
+    const byId = new Map(base.map((p) => [p.id, p]));
+    for (const pick of ai.picks) if (!seen.has(pick.id) && byId.has(pick.id)) list.push(byId.get(pick.id));
+  }
+  return sortProjects(list, scores, ai ? ai.picks.map((p) => p.id) : []);
+}
+
+function sortProjects(list, scores, pickIds) {
+  const sort = effectiveSort();
+  const lang = getCurrentLocale() === "zh" ? "zh-CN" : "en";
+  const pickRank = new Map(pickIds.map((id, i) => [id, i]));
+  const big = Number.MAX_SAFE_INTEGER;
   return list.sort((a, b) => {
-    if (state.sort === "name") return displayName(a).localeCompare(displayName(b), getCurrentLocale() === "zh" ? "zh-CN" : "en");
-    if (state.sort === "maker") return a.maker.localeCompare(b.maker, getCurrentLocale() === "zh" ? "zh-CN" : "en");
+    if (sort === "name") return displayName(a).localeCompare(displayName(b), lang);
+    if (sort === "maker") return a.maker.localeCompare(b.maker, lang);
+    if (sort === "relevance") {
+      const pa = pickRank.has(a.id) ? pickRank.get(a.id) : big;
+      const pb = pickRank.has(b.id) ? pickRank.get(b.id) : big;
+      if (pa !== pb) return pa - pb;
+      const diff = (scores.get(b.id) || 0) - (scores.get(a.id) || 0);
+      if (diff) return diff;
+    }
     return b.addedAt.localeCompare(a.addedAt);
   });
 }
@@ -403,6 +477,59 @@ function stopTask() {
   taskRequest = null;
   state.task = null;
   state.taskStatus = "";
+  state.ai = null;
+  state.removedConstraints = new Set();
+}
+
+// ── AI 精排请求（/api/ai-search）──────────────────────────────────────
+// 下拉停顿预取与回车提交共用：同一句话只请求一次（内存缓存 + 在途去重）。
+// 候选由本地相关度排序给出，边缘端可再用向量补召回，模型只能从候选里挑。
+const aiCache = new Map();
+let aiInflight = null;
+const aiKey = (query) => `${getCurrentLocale()}|${String(query).trim().toLowerCase()}`;
+function aiCandidates(query) {
+  // 不再拼「相关场景词」：场景表没有交集时会退回固定的头几条（抠图 / 字幕），把无关产品塞进候选
+  const local = localTask(query);
+  const ranked = rankProjects(getSearchIndex(), query, {
+    extraTerms: local.terms,
+    filter: (p) => p.status !== "inactive"
+  });
+  // 英文界面送机翻名称/简介，模型写英文理由时有据可依
+  const en = getCurrentLocale() === "en";
+  const asCandidate = (p) => toCandidate(en ? { ...p, name: displayName(p), description: state.descEnMap?.[p.id]?.descEn || p.description } : p);
+  return { count: relevantSlice(ranked).length, list: ranked.slice(0, AI_MAX_CANDIDATES).map((r) => asCandidate(r.p)) };
+}
+function latencyBucket(ms) { return ms < 2000 ? "lt2s" : ms < 4000 ? "2-4s" : ms < 8000 ? "4-8s" : "gt8s"; }
+function requestAi(query) {
+  const key = aiKey(query);
+  if (aiCache.has(key)) return { promise: Promise.resolve(aiCache.get(key)), controller: null };
+  if (aiInflight?.key === key) return aiInflight;
+  aiInflight?.controller.abort();
+  const controller = new AbortController();
+  const started = performance.now();
+  // 边缘端总预算 11s，前端多留 1s 余量，免得先于后端放弃
+  const timer = setTimeout(() => controller.abort(), 12000);
+  const { list, count } = aiCandidates(query);
+  const promise = fetch("/api/ai-search", {
+    method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, cache: "no-store",
+    body: JSON.stringify({ query, locale: getCurrentLocale(), candidates: list })
+  })
+    .then((response) => { if (!response.ok) throw new Error(`AI search ${response.status}`); return response.json(); })
+    .then((payload) => {
+      const result = validAiResponse(payload);
+      if (!result) throw new Error("Invalid AI result");
+      const known = new Set(state.data.projects.map((p) => p.id));
+      result.picks = result.picks.filter((p) => known.has(p.id));
+      result.query = query.trim();
+      result.pool = count;
+      aiCache.set(key, result);
+      while (aiCache.size > 40) aiCache.delete(aiCache.keys().next().value);
+      if (!payload.cached) trackEvent(`ai-latency|${latencyBucket(performance.now() - started)}`);
+      return result;
+    })
+    .finally(() => { clearTimeout(timer); if (aiInflight?.key === key) aiInflight = null; });
+  aiInflight = { key, promise, controller, pool: count };
+  return aiInflight;
 }
 
 function renderTask() {
@@ -411,8 +538,8 @@ function renderTask() {
   const cards = document.querySelector("#taskCards");
   if (!status || !section || !cards) return;
   const label = taskLabel(state.task?.intent, getCurrentLocale());
-  // 匹配成功改由 hero 里的解释条承担（可解释 + 可纠正），避免结果区重复播报。
-  status.hidden = !state.taskStatus || state.taskStatus === "discoverAiMatched";
+  // AI 各阶段（理解中 / 已挑选 / 没挑到 / 不可用）统一由结果区的 AI 推荐卡承担，这里不再重复播报。
+  status.hidden = true;
   if (state.taskStatus === "discoverAiLocal") announce(t("smartLiveFallback"));
   const message = state.taskStatus ? t(state.taskStatus) : "";
   const text = state.taskStatus === "discoverAiMatched" && label ? `${message} ${label}` : message;
@@ -446,46 +573,45 @@ function renderTask() {
 async function submitTask(query) {
   stopTask();
   clearExplain();
-  state.query = query;
+  state.query = query.trim();
   state.shareKeyword = false;
   state.limit = FIRST_PAGE;
   const fallback = localTask(query);
-  // 本地判别抓不到明确任务时，用同义/共现场景词给结果区兜底，
-  // 这样「AI 理解中」阶段先有相关站内结果，而不是空列表等 9 秒。
-  const seeds = fallback.intent === "other" ? relatedScenes(query, getCurrentLocale(), 2).map((s) => s.value) : [];
-  state.task = seeds.length ? { intent: "other", terms: seeds } : fallback;
-  state.taskStatus = "discoverAiPending";
+  // AI 返回前先用本地相关度排序给结果区兜底（filteredProjects 在任务模式下并入相关结果），用户不用盯着空列表等
+  state.task = fallback;
+  const apply = (result) => {
+    state.ai = result;
+    state.task = { intent: fallback.intent, terms: result.terms.length ? result.terms : state.task.terms };
+    state.taskStatus = result.picks.length ? "discoverAiMatched" : (result.terms.length ? "discoverAiKeywords" : "discoverAiNoMatch");
+    trackEvent(`ai-search|${result.picks.length ? "matched" : "empty"}`);
+    if (!result.picks.length) announce(t("smartLiveFallback"));
+  };
+  const cached = aiCache.get(aiKey(query));
+  if (cached) {
+    apply(cached);
+    trackEvent("ai-prefetch|hit");
+  } else {
+    state.taskStatus = "discoverAiPending";
+  }
   closeSmartPanel();
   syncSearchUI();
   render();
   directory.focus();
-  const controller = new AbortController();
-  taskRequest = controller;
-  // 后端上游超时 9s；前端留 1s 余量，避免先于后端放弃导致永远走不到 AI 结果。
-  const timer = setTimeout(() => controller.abort(), 8000);
-  const locale = getCurrentLocale();
+  if (cached) return;
+  const request = requestAi(query);
+  taskRequest = request.controller;
+  state.aiPool = request.pool || 0;
+  renderAiPicks();
   try {
-    const response = await fetch("/api/task-search", { method: "POST", headers: { "Content-Type": "application/json" },
-      signal: controller.signal, cache: "no-store", body: JSON.stringify({ query, locale }) });
-    if (!response.ok) throw new Error("Task search unavailable");
-    const result = validTaskResult(await response.json());
-    if (!result) throw new Error("Invalid task result");
-    if (taskRequest !== controller) return;
-    const conflict = fallback.intent !== "other" && result.intent !== fallback.intent
-      && !(fallback.intent === "image-edit" && ["image-background", "image-compress"].includes(result.intent));
-    const matched = !conflict && (result.intent !== "other" || result.terms.length);
-    state.task = matched ? result : fallback;
-    state.taskStatus = matched ? "discoverAiMatched" : "discoverAiNoMatch";
-    if (matched && !taskLabel(result.intent, locale)) state.taskStatus = "discoverAiKeywords";
-    trackEvent(`ai-search|${matched ? "matched" : "unclassified"}`);
-    if (!matched) announce(t("smartLiveFallback"));
+    const result = await request.promise;
+    if (state.query !== query.trim() || !state.task) return;
+    apply(result);
   } catch {
-    if (taskRequest !== controller) return;
+    if (state.query !== query.trim() || !state.task) return;
     state.taskStatus = "discoverAiLocal";
     trackEvent("ai-search|fallback");
   } finally {
-    clearTimeout(timer);
-    if (taskRequest === controller) {
+    if (state.query === query.trim()) {
       taskRequest = null;
       syncSearchUI();
       render();
@@ -493,11 +619,113 @@ async function submitTask(query) {
   }
 }
 
+// ── 结果区：AI 推荐卡（带理由）+ 你的要求（可去掉）+ 追问 ─────────────────
+function aiPicksSection() {
+  let section = document.querySelector("#aiPicks");
+  if (section) return section;
+  const anchor = document.querySelector("#taskPromotion") || elements.grid;
+  if (!anchor) return null;
+  section = document.createElement("section");
+  section.id = "aiPicks";
+  section.className = "ai-picks";
+  section.hidden = true;
+  section.setAttribute("aria-labelledby", "aiPicksTitle");
+  section.setAttribute("aria-live", "polite");
+  anchor.parentNode.insertBefore(section, anchor);
+  section.addEventListener("click", onAiPicksClick);
+  return section;
+}
+function aiPickedProjects() {
+  const ai = currentAi();
+  if (!ai) return [];
+  const byId = new Map(state.data.projects.map((p) => [p.id, p]));
+  return ai.picks.map((pick) => ({ pick, project: byId.get(pick.id) })).filter((x) => x.project && passesFilters(x.project));
+}
+function renderAiPicks() {
+  const section = aiPicksSection();
+  if (!section) return;
+  const ai = currentAi();
+  const pending = state.taskStatus === "discoverAiPending" && !!state.query;
+  const picks = aiPickedProjects();
+  const failed = state.task && !pending && (state.taskStatus === "discoverAiLocal" || (ai && !picks.length));
+  if (!pending && !picks.length && !failed) { section.hidden = true; section.innerHTML = ""; return; }
+  const locale = getCurrentLocale();
+  section.hidden = false;
+  section.classList.toggle("is-pending", pending);
+  if (pending) {
+    section.innerHTML = `<div class="ai-picks-head"><span class="ai-badge" aria-hidden="true">AI</span><h3 id="aiPicksTitle">${escapeHTML(t("aiPending", state.aiPool || 0))}</h3></div>` +
+      `<ol class="ai-pick-list is-skeleton" aria-hidden="true">${"<li class=\"ai-pick\"><span></span><span></span></li>".repeat(3)}</ol>`;
+    return;
+  }
+  if (failed) {
+    section.innerHTML = `<p class="ai-picks-fallback"><span class="ai-badge" aria-hidden="true">AI</span>${escapeHTML(t(state.taskStatus === "discoverAiLocal" ? "aiPicksError" : "aiPicksEmpty"))}</p>`;
+    return;
+  }
+  const constraints = activeConstraints();
+  const allConstraints = [...new Set([...(ai.constraints || []), ...detectConstraints(state.query)])].filter((k) => CONSTRAINTS[k]);
+  const chips = allConstraints.map((key) => {
+    const on = constraints.includes(key);
+    return `<button type="button" class="ai-chip${on ? "" : " is-off"}" data-ai-constraint="${key}" aria-pressed="${on}" title="${escapeHTML(t("aiConstraintOff"))}">${escapeHTML(constraintLabel(key, locale))}<span aria-hidden="true">${on ? "×" : "+"}</span></button>`;
+  }).join("");
+  const items = picks.map(({ pick, project }, i) => {
+    const slug = state.slugMap.get(project.id);
+    const href = slug ? detailHref(slug) : project.url;
+    const text = normalize([project.name, project.description, ...(project.categories || [])].join(" "));
+    const met = constraints.filter((key) => CONSTRAINTS[key].has.test(text) || (CONSTRAINTS[key].cat && project.categories.includes(CONSTRAINTS[key].cat)));
+    return `<li class="ai-pick">` +
+      `<a class="ai-pick-main" href="${escapeHTML(href)}" data-ai-rank="${i + 1}"${slug ? "" : " target=\"_blank\" rel=\"noopener\""}>` +
+        `<span class="ai-pick-rank" aria-hidden="true">${i + 1}</span>` +
+        `<span class="ai-pick-body"><span class="ai-pick-title"><strong>${escapeHTML(displayName(project))}</strong>` +
+        met.map((key) => `<em>${escapeHTML(constraintLabel(key, locale))}</em>`).join("") +
+        `<small>${escapeHTML(categoryName(project.categories[0] || ""))}</small></span>` +
+        `<span class="ai-pick-why">${escapeHTML(pick.why || cleanText(project.description).slice(0, 48))}</span></span></a>` +
+      `<a class="ai-pick-visit" href="${escapeHTML(project.url)}" target="_blank" rel="noopener" data-ai-visit="${i + 1}"${outboundAttrs("ai-pick", slug)}>${escapeHTML(t("aiPicksVisit"))}</a>` +
+    `</li>`;
+  }).join("");
+  const refine = (ai.refine || []).map((text, i) => `<button type="button" class="ai-refine-chip" data-ai-refine="${i + 1}">${escapeHTML(text)}</button>`).join("");
+  section.innerHTML =
+    `<div class="ai-picks-head"><span class="ai-badge" aria-hidden="true">AI</span><h3 id="aiPicksTitle">${escapeHTML(t("aiPicksTitle", picks.length, ai.task))}</h3></div>` +
+    (chips ? `<div class="ai-constraints"><span>${escapeHTML(t("aiConstraintsLabel"))}</span>${chips}</div>` : "") +
+    `<ol class="ai-pick-list">${items}</ol>` +
+    (refine ? `<div class="ai-refine"><span>${escapeHTML(t("aiPicksRefine"))}</span>${refine}</div>` : "") +
+    `<p class="ai-picks-note">${escapeHTML(t("aiPicksNote"))}</p>`;
+}
+function onAiPicksClick(event) {
+  const chip = event.target.closest("[data-ai-constraint]");
+  if (chip) {
+    const key = chip.dataset.aiConstraint;
+    const off = !state.removedConstraints.has(key);
+    if (off) state.removedConstraints.add(key); else state.removedConstraints.delete(key);
+    trackEvent(`ai-constraint|${off ? "off" : "on"}|${key}`);
+    render();
+    return;
+  }
+  const refine = event.target.closest("[data-ai-refine]");
+  if (refine) {
+    const next = `${state.query}${getCurrentLocale() === "zh" ? "，" : ", "}${refine.textContent.trim()}`.slice(0, 160);
+    trackEvent(`ai-refine|${refine.dataset.aiRefine}`);
+    elements.search.value = next;
+    state.keywordOnly = false;
+    void submitTask(next);
+    return;
+  }
+  const visit = event.target.closest("[data-ai-visit]");
+  if (visit) { trackEvent(`ai-pick|outbound|${visit.dataset.aiVisit}`); return; }
+  const main = event.target.closest("[data-ai-rank]");
+  if (main) trackEvent(`ai-pick|results|${main.dataset.aiRank}`);
+}
+
 function render() {
   if (!state.data) return;
   renderTask();
   const projects = filteredProjects();
   state.lastResultCount = projects.length;
+  renderAiPicks();
+  // AI 已挑出的产品在推荐卡里展示，网格里不再重复；计数仍包含它们
+  const shownPicks = new Set(aiPickedProjects().map((x) => x.project.id));
+  const gridProjects = shownPicks.size ? projects.filter((p) => !shownPicks.has(p.id)) : projects;
+  ensureRelevanceOption();
+  elements.sort.value = effectiveSort();
   // 每次有 query 的渲染都尝试上报；logSearch 内部去重（同词只记一次）。
   // 搜索词编码进事件名，结果数决定 search0 事件——零结果是最有价值的信号。
   logSearch(state.query, projects.length, state.lastSearchSource);
@@ -512,11 +740,12 @@ function render() {
   directoryTitle.textContent = t(isFiltered ? "discoverResults" : "discoverLatest");
   elements.clear.hidden = !elements.search.value;
   elements.activeFilter.textContent = filters.join(" · ");
-  elements.grid.innerHTML = projects.slice(0, state.limit).map(cardTemplate).join("");
-  elements.grid.hidden = projects.length === 0;
+  elements.grid.innerHTML = gridProjects.slice(0, state.limit).map(cardTemplate).join("");
+  elements.grid.hidden = gridProjects.length === 0;
   elements.empty.hidden = projects.length !== 0;
-  elements.loadMore.hidden = projects.length <= state.limit;
-  const remaining = Math.min(NEXT_PAGE, projects.length - state.limit);
+  elements.loadMore.hidden = gridProjects.length <= state.limit;
+  const remaining = Math.min(NEXT_PAGE, gridProjects.length - state.limit);
+  renderFuzzyNote();
   if (!elements.loadMore.hidden) elements.loadMore.textContent = t("resultsLoadMoreCount", remaining);
   elements.quickTags.querySelectorAll("[data-category]").forEach((link) => {
     link.setAttribute("aria-current", String(link.dataset.category === state.category));
@@ -531,6 +760,31 @@ function render() {
   syncURL();
 }
 
+// 「最相关」只在有搜索词时可选；静态页面里没有这个选项，运行时补上（中英首页共用）
+function ensureRelevanceOption() {
+  let option = elements.sort.querySelector('option[value="relevance"]');
+  if (!option) {
+    option = new Option(t("sortRelevance"), "relevance");
+    option.dataset.i18n = "sortRelevance";
+    elements.sort.prepend(option);
+  }
+  option.textContent = t("sortRelevance");
+  option.hidden = option.disabled = !state.query;
+}
+function renderFuzzyNote() {
+  let note = document.querySelector("#fuzzyNote");
+  if (!note) {
+    note = document.createElement("p");
+    note.id = "fuzzyNote";
+    note.className = "fuzzy-note";
+    note.setAttribute("role", "status");
+    elements.grid.parentNode.insertBefore(note, elements.grid);
+  }
+  const show = state.fuzzy && !currentAi()?.picks.length && !state.task;
+  note.hidden = !show;
+  note.textContent = show ? t("aiFuzzy") : "";
+}
+
 function reset() {
   stopTask();
   clearExplain();
@@ -541,6 +795,7 @@ function reset() {
   state.category = "";
   state.statuses = new Set(["online", "developing"]);
   state.sort = "newest";
+  state.sortTouched = false;
   elements.sort.value = "newest";
   state.limit = FIRST_PAGE;
   elements.search.value = "";
@@ -560,43 +815,70 @@ function panelData() {
   const ctx = panelContext();
   return buildPanel(elements.search.value, { ...ctx, detection: detectIntent(elements.search.value, ctx) });
 }
+// 下拉模型：AI 推荐（有缓存结果时）排最前，其余沿用本地混合流。
 // 「理解」行不可选，不进键盘索引；其余条目跨组扁平连续。
-function panelItems() { return panelData().items.filter((item) => item.group !== "understand"); }
+function panelModel() {
+  const data = panelData();
+  const value = elements.search.value.trim();
+  const intent = state.keywordOnly ? "keyword" : data.intent;
+  let ai = null;
+  let aiState = "";
+  if (intent === "task" && value.length >= 4) {
+    ai = aiCache.get(aiKey(value)) || null;
+    aiState = ai ? "ready" : aiInflight?.key === aiKey(value) ? "pending" : "idle";
+  }
+  const byId = new Map((state.data?.projects || []).map((p) => [p.id, p]));
+  const aiItems = (ai?.picks || []).filter((pick) => byId.has(pick.id)).slice(0, 3).map((pick, i) => ({
+    kind: "ai", group: "ai", label: displayName(byId.get(pick.id)), value: pick.id, hint: pick.why, rank: i + 1
+  }));
+  // 有 AI 推荐时，「相关任务」多半是固定兜底词，反而干扰，收起
+  const rest = data.items.filter((item) => item.group !== "understand"
+    && !(aiItems.length && (item.group === "tasks" || (item.kind === "name" && aiItems.some((a) => a.label === item.label)))));
+  return { data, intent, ai, aiState, understand: data.items.find((item) => item.group === "understand"), items: [...aiItems, ...rest] };
+}
+function panelItems() { return panelModel().items; }
 function effectiveIntent(value) {
   const d = detectIntent(value, panelContext());
   return state.keywordOnly ? "keyword" : d.intent;
 }
 
-const GROUP_TITLE = { open: "smartGroupOpen", tasks: "smartGroupTasks", categories: "smartGroupCategories" };
+const GROUP_TITLE = { ai: "smartAiGroup", open: "smartGroupOpen", tasks: "smartGroupTasks", examples: "smartExamples", categories: "smartGroupCategories" };
+const KIND_BADGE = { scene: "smartSceneBadge", category: "smartGroupCategories", ai: "smartAiBadge", example: "smartExampleBadge" };
 function renderSmartPanel() {
   const panel = elements.smartPanel;
   if (!panel) return;
   elements.search.setAttribute("aria-expanded", state.smartOpen && state.data ? "true" : "false");
   elements.search.removeAttribute("aria-activedescendant");
   if (!state.smartOpen || !state.data) { panel.hidden = true; return; }
-  const data = panelData();
-  const items = data.items.filter((item) => item.group !== "understand");
+  const model = panelModel();
+  const { items, ai, aiState, understand } = model;
   const q = normalize(elements.search.value);
-  panel.dataset.intent = state.keywordOnly ? "keyword" : data.intent;
+  panel.dataset.intent = model.intent;
   const head = q ? "" :
     `<div class="smart-panel-head"><span>${escapeHTML(t("smartSceneTitle"))}</span><span>${escapeHTML(t("smartPlainHint"))}</span></div>`;
-  const understand = data.items.find((item) => item.group === "understand");
-  const understandRow = understand
-    ? `<div class="smart-understand"><span class="smart-understand-label">${escapeHTML(t("smartUnderstand"))} ${escapeHTML(understand.label)}</span><button type="button" data-smart-edit>${escapeHTML(t("smartUnderstandEdit"))}</button></div>`
-    : "";
+  let understandRow = "";
+  if (aiState === "ready" && (ai.task || ai.picks.length)) {
+    const cons = (ai.constraints || []).map((key) => constraintLabel(key, getCurrentLocale())).filter(Boolean);
+    understandRow = `<div class="smart-understand is-ai"><span class="smart-understand-label">${escapeHTML(t("smartAiUnderstand"))} ${escapeHTML([ai.task || understand?.label || "", ...cons].filter(Boolean).join(" · "))}</span><button type="button" data-smart-edit>${escapeHTML(t("smartUnderstandEdit"))}</button></div>`;
+  } else if (aiState === "pending") {
+    understandRow = `<div class="smart-understand is-thinking"><span class="smart-understand-label">${escapeHTML(t("smartAiThinking"))}</span></div>`;
+  } else if (understand) {
+    understandRow = `<div class="smart-understand"><span class="smart-understand-label">${escapeHTML(t("smartUnderstand"))} ${escapeHTML(understand.label)}</span><span class="smart-understand-hint">${escapeHTML(t("smartAiEnter"))}</span><button type="button" data-smart-edit>${escapeHTML(t("smartUnderstandEdit"))}</button></div>`;
+  }
   let group = "";
   const rows = items.map((item, i) => {
     const title = item.group !== group ? `<div class="smart-group-head" role="presentation">${escapeHTML(t(GROUP_TITLE[item.group] || "smartGroupOpen"))}</div>` : "";
     group = item.group;
-    const badge = item.kind === "scene" ? t("smartSceneBadge") : item.kind === "category" ? t("smartGroupCategories") : t("smartSuggestBadge");
+    const badge = t(KIND_BADGE[item.kind] || "smartSuggestBadge");
     const hint = item.hint === "hot" ? t("smartHot")
+      : item.kind === "ai" ? item.hint
       : item.kind === "name" ? (item.hint ? categoryName(item.hint) : t("smartEnter"))
       : t("smartEnter");
     return title +
       `<button type="button" id="smart-option-${i}" role="option" tabindex="-1" aria-selected="${i === state.smartIndex}" class="smart-item${i === state.smartIndex ? " is-active" : ""}" data-smart-index="${i}" data-smart-kind="${item.kind}" data-smart-value="${escapeHTML(item.value)}" data-smart-label="${escapeHTML(item.label)}">` +
-        `<span class="smart-item-kind ${item.kind}">${escapeHTML(badge)}</span>` +
+        `<span class="smart-item-kind kind-${item.kind}">${escapeHTML(badge)}</span>` +
         `<span class="smart-item-label">${escapeHTML(item.label)}</span>` +
-        `<span class="smart-item-hint" aria-hidden="true">${escapeHTML(hint)}</span>` +
+        `<span class="smart-item-hint${item.kind === "ai" ? " is-why" : ""}" aria-hidden="true">${escapeHTML(hint)}</span>` +
       `</button>`;
   }).join("");
   const foot = q && !items.length ? `<div class="smart-panel-foot">${escapeHTML(t("smartPlainHint"))}</div>` : "";
@@ -633,8 +915,9 @@ function renderExplain() {
   const ok = !!state.task && (state.taskStatus === "discoverAiMatched" || state.taskStatus === "discoverAiKeywords");
   elements.explainBar.hidden = !ok;
   if (!ok) return;
-  const label = taskLabel(state.task.intent, getCurrentLocale()) || state.task.terms?.[0] || t("smartPlainHint");
-  elements.explainText.textContent = `${t("discoverExplainPrefix")} ${label} · ${t("explainReordered", state.lastResultCount)}`;
+  const label = currentAi()?.task || taskLabel(state.task.intent, getCurrentLocale()) || state.task.terms?.[0] || t("smartPlainHint");
+  const cons = activeConstraints().map((key) => constraintLabel(key, getCurrentLocale()));
+  elements.explainText.textContent = `${t("discoverExplainPrefix")} ${[label, ...cons].join(" · ")} · ${t("explainReordered", state.lastResultCount)}`;
   announce(t("smartLiveUnderstood").replace("{0}", label));
 }
 function renderZeroHint() {
@@ -667,6 +950,24 @@ function closeSmartPanel() {
   if (elements.smartPanel) elements.smartPanel.hidden = true;
 }
 function applySmartValue(value, kind, label) {
+  if (kind === "ai") {
+    // AI 推荐：直接打开详情页（没有详情页的去官网）
+    const project = state.data.projects.find((p) => p.id === value);
+    const rank = panelItems().find((item) => item.kind === "ai" && item.value === value)?.rank || 0;
+    trackEvent(`ai-pick|panel|${rank}`);
+    if (!project) return;
+    const slug = state.slugMap.get(project.id);
+    closeSmartPanel();
+    location.assign(slug ? detailHref(slug) : project.url);
+    return;
+  }
+  if (kind === "example") {
+    trackEvent(`panel|example|${encTerm(value)}`);
+    elements.search.value = value;
+    state.keywordOnly = false;
+    void submitTask(value);
+    return;
+  }
   stopTask();
   clearExplain();
   state.keywordOnly = false;
@@ -861,6 +1162,21 @@ function ensureEnDescriptions() {
     .catch(() => {}); // 加载失败就保持中文原文，静默降级
 }
 
+// 停顿 650ms 且判定为需求句时，后台预取 AI 推荐：下拉里先给 3 个，回车直接复用、不再等待。
+let aiTimer;
+function scheduleAiPrefetch() {
+  clearTimeout(aiTimer);
+  const value = elements.search.value.trim();
+  if (!state.data || state.keywordOnly || value.length < 4 || effectiveIntent(value) !== "task") return;
+  aiTimer = setTimeout(() => {
+    if (elements.search.value.trim() !== value) return;
+    const request = requestAi(value);
+    if (state.smartOpen) renderSmartPanel();
+    const refresh = () => { if (state.smartOpen && elements.search.value.trim() === value) renderSmartPanel(); };
+    request.promise.then(refresh, refresh);
+  }, 650);
+}
+
 function bindEvents() {
   let timer;
   const focusDirectory = () => directory.focus();
@@ -914,6 +1230,7 @@ function bindEvents() {
     renderTask();
     elements.clear.hidden = !elements.search.value;
     openSmartPanel();
+    scheduleAiPrefetch();
     timer = setTimeout(() => {
       state.query = elements.search.value.trim();
       // Do not save in-progress typing to analytics or the address bar.
@@ -1015,7 +1332,7 @@ function bindEvents() {
       toggleCats.querySelector(".icon")?.classList.toggle("is-up", open);
     });
   }
-  elements.sort.addEventListener("change", () => { state.sort = elements.sort.value; state.limit = FIRST_PAGE; render(); reportFilterUse("sort"); });
+  elements.sort.addEventListener("change", () => { state.sort = elements.sort.value; state.sortTouched = true; state.limit = FIRST_PAGE; render(); reportFilterUse("sort"); });
   elements.quickTags.addEventListener("click", (event) => {
     const link = event.target.closest("[data-category]");
     if (!link || !state.data || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -11,7 +11,13 @@ import { SYNONYMS, HOT_SCENES, expandQuery, suggest } from "./semantic-search.js
 import { localTask, taskLabel } from "./task-search.js";
 
 export const INTENTS = Object.freeze(["name", "category", "scene", "task", "keyword"]);
-export const PANEL_GROUPS = Object.freeze(["understand", "open", "tasks", "categories"]);
+export const PANEL_GROUPS = Object.freeze(["understand", "ai", "open", "tasks", "examples", "categories"]);
+
+// 空态「也可以直接说」：示范自然语言说法，点了直接走 AI。编辑维护，不冒充热度数据。
+export const EXAMPLE_QUERIES = Object.freeze({
+  zh: ["找个免费、不用注册的抠图工具", "把会议录音转成文字稿", "有没有本地离线的 PDF 编辑器"],
+  en: ["Free background remover, no sign-up", "Turn a meeting recording into text", "Offline PDF editor that runs locally"]
+});
 export const MAX_PANEL_ITEMS = 7;
 
 const norm = (value = "") => String(value).toLowerCase().normalize("NFKC").trim().replace(/\s+/g, " ");
@@ -98,16 +104,14 @@ export function buildPanel(query, { projects = [], categories = [], categoryLabe
     items.push(item);
   };
 
-  // 空态：3 条热门任务 + 3 条产品/分类，不再是一份写死的静态菜单
+  // 空态：常用任务 + 自然语言示例 + 分类入口。
+  // 旧版在这里放「最新收录的 3 个产品」并标成热门，名不副实，已去掉。
   if (!value) {
     scenes.slice(0, 3).forEach((s) => push({ kind: "scene", group: "tasks", label: s.label, value: s.q, hint: "hot" }));
-    const featured = projects.slice(0, 3).map((p) => ({ kind: "name", group: "open", label: p.name, value: p.name, hint: (p.categories || [])[0] || "" }));
-    const cats = categories.slice(0, 2).map((c) => ({ kind: "category", group: "categories", label: catLabel(c), value: c, hint: "" }));
-    featured.slice(0, 2).forEach(push);
-    cats.slice(0, 1).forEach(push);
-    featured.slice(2, 3).forEach(push);
-    // 空态先教用户「可以这样说」，再给产品/分类；同组相邻避免重复组标题。
-    const emptyOrder = ["tasks", "open", "categories"];
+    (EXAMPLE_QUERIES[locale] || EXAMPLE_QUERIES.zh).slice(0, 2)
+      .forEach((q) => push({ kind: "example", group: "examples", label: q, value: q, hint: "" }));
+    categories.slice(0, 2).forEach((c) => push({ kind: "category", group: "categories", label: catLabel(c), value: c, hint: "" }));
+    const emptyOrder = ["tasks", "examples", "categories"];
     items.sort((a, b) => emptyOrder.indexOf(a.group) - emptyOrder.indexOf(b.group));
     return { items, intent: d.intent, confidence: d.confidence, explain: d.explain };
   }

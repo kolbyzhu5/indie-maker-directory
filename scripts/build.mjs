@@ -892,7 +892,7 @@ function renderAboutPage() {
       <p class="site-def-lead" data-i18n="siteDefLead">收录全网独立开发者及OPC作品的<b>目录站</b>，不是工具站：本站不开发、不托管、不代理任何产品，只做索引与导航。</p>
       <p class="site-def-meta">
         <span data-i18n="siteDefFree"><b>全站免费</b>，无会员无付费</span>
-        <span data-i18n="siteDefNoRank"><b>无竞价排名</b>，排序只看收录时间</span>
+        <span data-i18n="siteDefNoRank"><b>无竞价排名</b>，浏览按收录时间、搜索按相关度</span>
         <span data-i18n="siteDefBoundary">描述中的价格与会员属<b>产品自身</b>，与本站无关</span>
       </p>
     </section>
@@ -3493,6 +3493,10 @@ ${sections}
     await copyFile(path.join(ROOT, "data", "cities-en.json"), path.join(dist, "data", "cities-en.json")).catch(() => console.log("[build][warn] cities-en.json 缺失 → 未同步到 dist"));
     // 旧 slug → 现 slug 对照表（生成 edgeone.json 的 301；每天新增的改名/冲突都可补进来）
     await copyFile(path.join(ROOT, "data", "slug-history.json"), path.join(dist, "data", "slug-history.json")).catch(() => console.log("[build][warn] slug-history.json 缺失 → 跳过"));
+    // AI 搜索向量（scripts/embed-index.mjs 生成；缺失时 /api/ai-search 自动跳过向量召回）
+    for (const file of ["search-vectors.json", "search-vectors.bin"]) {
+      await copyFile(path.join(ROOT, "data", file), path.join(dist, "data", file)).catch(() => console.log("[build][warn] " + file + " 缺失 → AI 搜索不带向量召回"));
+    }
     // og.png = 中文分享图；og-en.png = 英文分享图（en-pages.mjs 里 1000+ 英文页的 og:image 硬引用它，缺失会让分享卡片整片 404）
     for (const og of ["og.png", "og-en.png"]) {
       await copyFile(path.join(ROOT, og), path.join(dist, og)).catch(() => console.log(`[build][warn] ${og} 缺失 → 未同步到 dist，引用它的页面分享卡片会 404`));
@@ -3505,7 +3509,7 @@ ${sections}
     // 运行时静态资源（页面直接引用的 JS/CSS/图标，必须与根目录保持一致）
     // mps-beian.png = 公安备案官方徽标，全站页脚都引用，漏同步会让每个页脚都掉图
     // submit.* 是自助收录页的运行时资源，漏同步会让 dist/（真实部署源）里的表单掉样式且不发请求
-    for (const asset of ["app.js", "i18n.js", "inner-i18n.js", "semantic-search.js", "task-search.js", "intent.js", "discover-ui.js", "submit.js", "submit-fields.js", "styles.css", "discover.css", "submit.css", "favicon.svg", "mps-beian.png"]) {
+    for (const asset of ["app.js", "i18n.js", "inner-i18n.js", "semantic-search.js", "task-search.js", "intent.js", "search-rank.js", "ai-search-core.js", "discover-ui.js", "submit.js", "submit-fields.js", "styles.css", "discover.css", "submit.css", "favicon.svg", "mps-beian.png"]) {
       await copyFile(path.join(ROOT, asset), path.join(dist, asset));
     }
     // submit.html 是手写静态页（不在 targets 里），必须显式同步，否则线上 /submit.html 404

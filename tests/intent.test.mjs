@@ -51,7 +51,9 @@ test("empty panel is a mixed flow, not a static scene list", () => {
   const { items } = buildPanel("", ctx);
   assert.ok(items.length > 0 && items.length <= MAX_PANEL_ITEMS);
   assert.ok(items.some((i) => i.kind === "scene"));
-  assert.ok(items.some((i) => i.kind === "name"));
+  // 自然语言示例取代「最新收录的 3 个产品冒充热门」
+  assert.ok(items.some((i) => i.kind === "example"));
+  assert.ok(!items.some((i) => i.kind === "name"));
   assert.ok(items.some((i) => i.kind === "category"));
   assert.equal(items[0].group, "tasks");
   assert.equal(new Set(items.map((i) => i.label.toLowerCase())).size, items.length);

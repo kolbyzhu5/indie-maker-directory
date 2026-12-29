@@ -261,13 +261,18 @@ html[lang="en"] .discover-home h1 .h1-main {
 }
 .discover-home .smart-item:hover,
 .discover-home .smart-item.is-active { background: #eef5ef; }
+/* 徽标修饰类统一用 kind-* 前缀：旧写法 .category 会撞上分类卡片的 .discover-home .category
+   （卡片的内边距/最小高度被套到徽标上，「分类入口」被撑成一个折行的大方块） */
 .discover-home .smart-item-kind {
-  flex: none; min-width: 34px; text-align: center; font-size: 10.5px; font-weight: 700;
-  padding: 2px 6px; border-radius: 5px;
+  flex: none; min-width: 34px; text-align: center; font-size: 10.5px; font-weight: 700; line-height: 1.5;
+  padding: 2px 6px; border-radius: 5px; white-space: nowrap;
   background: var(--pale); color: var(--action); border: 1px solid #d5e6da;
 }
-.discover-home .smart-item-kind.scene { background: #f5f0dd; color: #7a5f28; border-color: #eaddbd; }
-.discover-home .smart-item-kind.category { background: #eef0f7; color: #4a5483; border-color: #dde1f0; }
+.discover-home .smart-item-kind.kind-scene { background: #f5f0dd; color: #7a5f28; border-color: #eaddbd; }
+.discover-home .smart-item-kind.kind-category { background: #eef0f7; color: #4a5483; border-color: #dde1f0; }
+.discover-home .smart-item-kind.kind-example { background: #f3f1fa; color: #5b4f8a; border-color: #e2ddf2; }
+.discover-home .smart-item-kind.kind-ai { background: var(--fir); color: #fff; border-color: var(--fir); }
+.discover-home .smart-item-hint.is-why { max-width: 52%; color: var(--muted); }
 .discover-home .smart-item-label {
   min-width: 0; flex: 1; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
@@ -280,6 +285,83 @@ html[lang="en"] .discover-home h1 .h1-main {
 }
 .discover-home .smart-understand .smart-understand-label { flex: 1; min-width: 0; color: var(--fir); font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .discover-home .smart-understand button { flex: none; border: 0; background: transparent; color: var(--action); font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+.discover-home .smart-understand-hint { flex: none; color: var(--imd-text-3); font-size: 11.5px; }
+.discover-home .smart-understand.is-ai { background: #eef6f0; border-bottom-color: #d7e8dc; }
+.discover-home .smart-understand.is-thinking .smart-understand-label { color: var(--muted); font-weight: 600; }
+.discover-home .smart-understand.is-thinking::before,
+.discover-home .ai-picks.is-pending .ai-badge { animation: ai-pulse 1.1s ease-in-out infinite; }
+.discover-home .smart-understand.is-thinking::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fir);
+}
+@keyframes ai-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  .discover-home .smart-understand.is-thinking::before,
+  .discover-home .ai-picks.is-pending .ai-badge { animation: none; }
+}
+
+/* 结果区 AI 推荐卡：理由 + 你的要求 + 追问 */
+.discover-home .ai-picks {
+  margin: 4px 0 18px; padding: 16px 18px 14px; border: 1px solid #cfe0d4; border-radius: 13px;
+  background: linear-gradient(180deg, #f5faf6 0, #fff 72px);
+}
+.discover-home .ai-picks[hidden] { display: none; }
+.discover-home .ai-picks-head { display: flex; align-items: center; gap: 9px; }
+.discover-home .ai-picks-head h3 { margin: 0; font-size: 15.5px; font-weight: 760; color: var(--ink); line-height: 1.4; }
+.discover-home .ai-badge {
+  flex: none; display: inline-grid; place-items: center; min-width: 26px; height: 20px; padding: 0 6px;
+  border-radius: 6px; background: var(--fir); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .04em;
+}
+.discover-home .ai-constraints, .discover-home .ai-refine {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 11px; font-size: 12.5px; color: var(--muted);
+}
+.discover-home .ai-constraints > span, .discover-home .ai-refine > span { margin-right: 2px; font-weight: 650; }
+.discover-home .ai-chip, .discover-home .ai-refine-chip {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 3px 10px;
+  border-radius: 999px; font-size: 12.5px; line-height: 1.3; cursor: pointer;
+}
+.discover-home .ai-chip { border: 1px solid #a9c6b4; background: var(--pale); color: var(--fir); font-weight: 650; }
+.discover-home .ai-chip span { color: var(--action); font-weight: 700; }
+.discover-home .ai-chip.is-off { border-style: dashed; background: #fff; color: var(--imd-text-3); text-decoration: line-through; }
+.discover-home .ai-refine-chip { border: 1px solid #dae5dd; background: #fff; color: #415c51; }
+.discover-home .ai-refine-chip:hover, .discover-home .ai-chip:hover { border-color: var(--action); color: var(--action); }
+.discover-home .ai-pick-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.discover-home .ai-pick {
+  display: flex; align-items: stretch; min-width: 0; border: 1px solid #e3ebe5; border-radius: 10px; background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+}
+.discover-home .ai-pick:hover { border-color: #a9c6b4; box-shadow: 0 6px 18px #0f322c14; }
+.discover-home .ai-pick-main { flex: 1; min-width: 0; display: flex; gap: 10px; padding: 11px 12px; color: inherit; text-decoration: none; }
+.discover-home .ai-pick-rank {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--mint); color: var(--fir); font-size: 12px; font-weight: 800;
+}
+.discover-home .ai-pick-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.discover-home .ai-pick-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.discover-home .ai-pick-title strong { font-size: 14px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.discover-home .ai-pick-title em {
+  font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #e8f4ec; color: var(--action);
+}
+.discover-home .ai-pick-title small { font-size: 11.5px; color: var(--imd-text-3); }
+.discover-home .ai-pick-why { font-size: 12.5px; line-height: 1.55; color: #44564e; }
+.discover-home .ai-pick-visit {
+  flex: none; align-self: center; margin-right: 10px; padding: 5px 10px; border: 1px solid #dae5dd; border-radius: 7px;
+  font-size: 12px; font-weight: 650; color: var(--action); text-decoration: none; background: #fff;
+}
+.discover-home .ai-pick-visit:hover { background: var(--pale); }
+.discover-home .ai-picks-note { margin: 10px 0 0; font-size: 11.5px; color: var(--imd-text-3); }
+.discover-home .ai-picks-fallback { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 13px; color: var(--muted); }
+.discover-home .ai-picks:has(.ai-picks-fallback) { padding: 11px 16px; background: #fafcfa; }
+.discover-home .ai-pick-list.is-skeleton .ai-pick { flex-direction: column; gap: 8px; padding: 14px; min-height: 66px; }
+.discover-home .ai-pick-list.is-skeleton span { display: block; height: 10px; border-radius: 5px; background: #edf3ef; }
+.discover-home .ai-pick-list.is-skeleton span:first-child { width: 40%; height: 13px; }
+.discover-home .fuzzy-note { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.discover-home .fuzzy-note[hidden] { display: none; }
+@media (max-width: 720px) {
+  .discover-home .ai-pick-list { grid-template-columns: minmax(0, 1fr); }
+  .discover-home .ai-picks { padding: 14px 12px 12px; }
+  .discover-home .smart-understand-hint { display: none; }
+}
+
 .discover-home .smart-panel-foot { padding: 8px 14px 10px; color: var(--imd-text-3); font-size: 11.5px; border-top: 1px solid #eef2ee; }
 
 /* 解释条（AI 成功后） */

@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { onRequestPost } from "../edge-functions/api/submit.js";
 import { onRequestPost as taskSearchPost } from "../edge-functions/api/task-search.js";
+import { onRequestPost as aiSearchPost } from "../edge-functions/api/ai-search.js";
 import { onRequest as adminHandler } from "../edge-functions/api/admin.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -44,6 +45,18 @@ const ROUTES = {
       AI_SEARCH_ORIGIN: ORIGIN
     }
   },
+  // 自然语言找产品。.env 有智谱 key 时真实调用；AI_SEARCH_MOCK=1 时用假模型走通整条前端链路（无需 key）。
+  "/api/ai-search": {
+    handler: process.env.AI_SEARCH_MOCK === "1" ? mockAiSearch : aiSearchPost,
+    env: {
+      AI_SEARCH_ENABLED: process.env.AI_SEARCH_ENABLED === "true" || process.env.AI_SEARCH_MOCK === "1" ? "true" : "false",
+      ZHIPU_API_KEY: process.env.ZHIPU_API_KEY || (process.env.AI_SEARCH_MOCK === "1" ? "mock" : ""),
+      ZHIPU_MODEL: process.env.ZHIPU_MODEL || "glm-4-flash",
+      AI_SEARCH_ORIGIN: ORIGIN,
+      // 本地默认从线上拉向量；设 AI_SEARCH_VECTORS=off 可关闭
+      AI_SEARCH_VECTORS: process.env.AI_SEARCH_VECTORS || "on"
+    }
+  },
   // 审核后台本地走 dry-run：不发外联、不动真实 Issue，口令只用于本地端到端验收。
   "/api/admin": {
     handler: adminHandler,
@@ -56,6 +69,20 @@ const ROUTES = {
     }
   }
 };
+
+// 假模型：挑前 4 个候选，理由取简介开头。只用于本地验收 UI，不进生产。
+function mockAiSearch(context) {
+  const fake = async (url, init) => {
+    if (String(url).includes("/embeddings") || String(url).includes("search-vectors")) return new Response("{}", { status: 404 });
+    const body = JSON.parse(init.body);
+    const lines = body.messages[1].content.split("\n").filter((line) => /^\d+\. /.test(line));
+    const picks = lines.slice(0, 4).map((line, i) => ({ i: i + 1, why: line.split(" | ")[2]?.slice(0, 26) || "" }));
+    const content = JSON.stringify({ task: "（模拟）" + body.messages[1].content.match(/<query>\n([^\n]{0,10})/)?.[1], constraints: ["free"], picks, refine: ["要能批量处理", "手机也能用"], terms: [] });
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    return new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200 });
+  };
+  return aiSearchPost(context, fake);
+}
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url || "/", ORIGIN);

@@ -1,0 +1,125 @@
+{
+  "note": "AI 搜索离线评测集：relevant 是判定「相关」的正则（作用于 名称+简介+分类，忽略大小写）。改排序逻辑前后跑 node scripts/eval-search.mjs 对比。",
+  "queries": [
+    {
+      "q": "抠图",
+      "relevant": "抠图|去背景|背景移除|remove.?b(ack)?g"
+    },
+    {
+      "q": "视频转文字",
+      "relevant": "转文字|转录|字幕|transcri"
+    },
+    {
+      "q": "pdf",
+      "relevant": "pdf"
+    },
+    {
+      "q": "去AI味",
+      "relevant": "去\\s*ai\\s*味|降\\s*ai|humaniz|改写|ai\\s*检测"
+    },
+    {
+      "q": "简历",
+      "relevant": "简历|resume|\\bcv\\b"
+    },
+    {
+      "q": "番茄钟",
+      "relevant": "番茄|pomodoro|专注"
+    },
+    {
+      "q": "记账",
+      "relevant": "记账|账本|budget|expense"
+    },
+    {
+      "q": "思维导图",
+      "relevant": "思维导图|脑图|mind\\s*map"
+    },
+    {
+      "q": "翻译",
+      "relevant": "翻译|translat"
+    },
+    {
+      "q": "图片压缩",
+      "relevant": "压缩"
+    },
+    {
+      "q": "二维码",
+      "relevant": "二维码|qr"
+    },
+    {
+      "q": "去水印",
+      "relevant": "水印|watermark"
+    },
+    {
+      "q": "帮我做个PPT",
+      "relevant": "ppt|幻灯片|演示文稿|slide|presentation"
+    },
+    {
+      "q": "我想把商品图的白底去掉",
+      "relevant": "抠图|去背景|白底|背景移除|透明"
+    },
+    {
+      "q": "把会议录音转成文字稿",
+      "relevant": "转文字|转录|转写|纪要|transcri|语音识别"
+    },
+    {
+      "q": "有没有本地离线的笔记软件",
+      "relevant": "笔记|note"
+    },
+    {
+      "q": "找个免费不用注册的抠图工具",
+      "relevant": "抠图|去背景|背景移除"
+    },
+    {
+      "q": "写论文",
+      "relevant": "论文|paper|学术|essay"
+    },
+    {
+      "q": "AI 画图",
+      "relevant": "文生图|绘画|画图|生成图片|图片生成|image generat|ai\\s*绘|生图"
+    },
+    {
+      "q": "管理浏览器标签页",
+      "relevant": "标签页|tab"
+    },
+    {
+      "q": "学英语",
+      "relevant": "英语|english|单词"
+    },
+    {
+      "q": "Markdown 编辑器",
+      "relevant": "markdown"
+    },
+    {
+      "q": "remove background",
+      "relevant": "抠图|去背景|背景移除|remove.?b(ack)?g"
+    },
+    {
+      "q": "video to text",
+      "relevant": "转文字|转录|字幕|transcri"
+    },
+    {
+      "q": "pomodoro timer",
+      "relevant": "番茄|pomodoro|专注|focus"
+    },
+    {
+      "q": "resume builder",
+      "relevant": "简历|resume|\\bcv\\b"
+    },
+    {
+      "q": "png 转 svg",
+      "relevant": "svg|矢量"
+    },
+    {
+      "q": "给孩子用的数学练习",
+      "relevant": "数学|口算|算术|math"
+    },
+    {
+      "q": "头像生成",
+      "relevant": "头像|avatar"
+    },
+    {
+      "q": "json 格式化",
+      "relevant": "json"
+    }
+  ]
+}

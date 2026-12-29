@@ -936,7 +936,25 @@ function analyze(p) {
     // 搜索词频次：优先结构化事件；为空时回退 URL ?q= 口径（旧埋点兼容）
     topTerms: searchEv.length ? tallyTerms(searchEv, /^search\|/).slice(0, 12) : tallyQUrl.slice(0, 12),
     topTermsSource: searchEv.length ? "结构化事件 search|词" : "URL ?q=（旧埋点兼容）",
-    urlQCount: qUrlEv.length
+    urlQCount: qUrlEv.length,
+    // AI 自然语言搜索（2026-12-29，/api/ai-search）：不记录用户原话，只记结果形态、名次与耗时分档
+    ai: (() => {
+      const count = (re) => pickEv(re).length;
+      const byTail = (re) => tallyTerms(pickEv(re), re).map((x) => `${x.term}×${x.n}`).join("、");
+      return {
+        matched: count(/^ai-search\|matched/),
+        empty: count(/^ai-search\|empty/),
+        fallback: count(/^ai-search\|fallback/),
+        prefetchHit: count(/^ai-prefetch\|hit/),
+        pickResults: count(/^ai-pick\|results\|/),
+        pickPanel: count(/^ai-pick\|panel\|/),
+        pickOutbound: count(/^ai-pick\|outbound\|/),
+        refine: count(/^ai-refine\|/),
+        constraintOff: count(/^ai-constraint\|off\|/),
+        latency: byTail(/^ai-latency\|/),
+        pickRanks: byTail(/^ai-pick\|(?:results|panel)\|/)
+      };
+    })()
   };
 
   const events = {
@@ -1384,6 +1402,17 @@ function buildEventsSection(a) {
     }
     if (sl.suggestTerms.length) {
       lines.push(`- 联想词点击 TOP：${sl.suggestTerms.slice(0, 8).map((x) => `「${x.term}」×${x.n}`).join("、")}`);
+    }
+    const ai = sl.ai;
+    const aiTotal = ai ? ai.matched + ai.empty + ai.fallback : 0;
+    if (aiTotal > 0) {
+      const clicks = ai.pickResults + ai.pickPanel + ai.pickOutbound;
+      lines.push(
+        `- AI 搜索 **${aiTotal}** 次：挑到推荐 **${ai.matched}**、没挑到 **${ai.empty}**、失败回退 **${ai.fallback}**；` +
+          `下拉预取命中 **${ai.prefetchHit}**；推荐被点 **${clicks}** 次（结果区 ${ai.pickResults}、下拉 ${ai.pickPanel}、直达官网 ${ai.pickOutbound}）` +
+          (ai.matched ? `，采纳率 ≈ **${((clicks / ai.matched) * 100).toFixed(0)}%**` : "")
+      );
+      lines.push(`  - 追问点击 ${ai.refine}、去掉要求 ${ai.constraintOff}${ai.latency ? `；耗时分档 ${ai.latency}` : ""}${ai.pickRanks ? `；被点名次 ${ai.pickRanks}` : ""}`);
     }
   }
   if (e.dominated && e.dominated.share >= 30) {
