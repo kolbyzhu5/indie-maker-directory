@@ -26,31 +26,18 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI 独立制造所是什么？","acceptedAnswer":{"@type":"Answer","text":"一个收录全网独立开发者及OPC创造的 AI 工具、网站、应用与游戏的目录站（不是工具站）。我们把散落在 GitHub README 里的作品，整理成真正好逛、好搜、好发现的目录。本站只做索引与导航：不开发、不托管、不代理任何产品，全站免费、无会员、无竞价排名。"}},{"@type":"Question","name":"数据从哪里来？","acceptedAnswer":{"@type":"Answer","text":"每日自动从开源仓库 chinese-independent-developer 同步，产品名称、介绍、开发者与状态均以原仓库为准，不虚构、不篡改。"}},{"@type":"Question","name":"如何提交我的产品？","acceptedAnswer":{"@type":"Answer","text":"向数据源仓库 chinese-independent-developer 提交 Pull Request，下一次同步时就会收录。也可以点击首页底部的「反馈建议」联系我手工收录。"}},{"@type":"Question","name":"有竞价排名吗？","acceptedAnswer":{"@type":"Answer","text":"没有。这里是纯收录目录，自然目录可按收录时间、名称或开发者排序，不接受竞价排名；页面有单独标识的推广区域，不计入自然结果。——只有创造本身。"}},{"@type":"Question","name":"本站提供这些工具吗？收费吗？","acceptedAnswer":{"@type":"Answer","text":"不提供，也不收费。AI 独立制造所是一个目录站，只做索引与导航：不开发、不托管、不代理任何产品，点进去都会跳到产品自己的官网。全站免费，没有会员、没有订阅、没有付费功能，也没有任何需要在本站付款的环节。"}},{"@type":"Question","name":"为什么有些产品描述里提到「会员」「付费」「高级功能」？","acceptedAnswer":{"@type":"Answer","text":"那是该产品自己的商业模式，与本站无关。产品名称与描述由上游开源仓库提供，本站原样同步（仅清理 Markdown 语法），不做改写。所以会看到某个产品写「会员可无限下载」或「按量付费」——那是那个产品的收费方式，不是本站的。本站自身完全免费。"}},{"@type":"Question","name":"本站还有其他名字吗（比如「独立创客圈」）？","acceptedAnswer":{"@type":"Answer","text":"没有。本站只有一个名字：AI 独立制造所（英文名 Indie Maker），域名 indiemaker.cn。本站不是创客社区、不做 SaaS 模板、不提供建站服务、也没有自己的 AI 工具产品，只收录独立开发者已公开的作品。若在别处看到用其他名字或定位描述本站，均属不准确转述。"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AI 独立制造所","alternateName":"Indie Maker","url":"https://indiemaker.cn/","logo":"https://indiemaker.cn/og.png","dateModified":"2026-12-29","description":"收录全网独立开发者及OPC创造的 AI 工具、网站、应用与游戏的目录站。每日从开源仓库同步，按分类与场景整理成可检索的目录。本站不开发、不托管、不代理任何产品，全站免费、无会员、无竞价排名。","founder":{"@type":"Person","name":"kolbyzhu"},"sameAs":["https://github.com/kolbyzhu5/indie-maker-directory","https://github.com/1c7/chinese-independent-developer"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"kolbyzhu","jobTitle":["AI 独立制造所站长","AI 独立开发者","OPC 从业者","WorkBuddy 应用师","CodeBuddy 架构师"],"email":"kolbyzhu5@gmail.com","url":"https://github.com/kolbyzhu5","description":"AI 独立制造所（indiemaker.cn）的创建与维护者，一名 AI 独立开发者。"}</script>
-  <script>
-(function () {
-  var host = location.hostname;
-  // 只统计主域：排除 EdgeOne 默认域（*.edgeone.cool）等一切预览/staging 环境
-  if (host !== "indiemaker.cn" && host !== "www.indiemaker.cn") return;
-  // 排除 EdgeOne 每次部署生成的预览路径（与主站内容完全相同）
-  if (location.pathname.indexOf("/indie-maker-directory-") === 0) return;
-  var s = document.createElement("script");
-  s.defer = true;
-  s.src = "https://cloud.umami.is/script.js";
-  s.setAttribute("data-website-id", "6febe922-9c29-4dfc-a426-81d6d8bcdb69");
-  document.head.appendChild(s);
-})();
-</script>
+  <script defer src="/assets/site-analytics.js"></script>
   <script type="module" src="/inner-i18n.js"></script>
 </head>
 <body data-en-redirect="/en/about.html">
   <div class="paper-noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI 独立制造所首页">
-      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103832"/><path d="M18 4.2 C18.9 12 24 17.1 31.8 18 C24 18.9 18.9 24 18 31.8 C17.1 24 12 18.9 4.2 18 C12 17.1 17.1 12 18 4.2 Z" fill="#dbf0ab"/><circle cx="22.2" cy="13.8" r="1.08" fill="#103832"/><circle cx="22.2" cy="22.2" r="1.08" fill="#103832"/><circle cx="13.8" cy="22.2" r="1.08" fill="#103832"/><circle cx="13.8" cy="13.8" r="1.08" fill="#103832"/><circle cx="18" cy="18" r="3.6" fill="#103832"/><circle cx="18" cy="18" r="1.35" fill="#dbf0ab"/></svg>
+      <img class="brand-mark" src="/assets/brand-mark.svg" width="36" height="36" alt="" aria-hidden="true">
       <span><strong>AI 独立制造所</strong><small>独立开发者 · AI 工具导航</small></span>
     </a>
     <nav class="top-nav" aria-label="主要导航"><a href="/c/" data-i18n="navCategories">分类</a><a href="/best/" data-i18n="navRankings">榜单</a><a href="/topic/pdf.html" data-i18n="navTopics">专题</a><a href="/weekly.html" data-i18n="navWeekly">周报</a><a href="/github/" data-i18n="navGithub">开源</a><a href="/ph/" data-zh-only>AI 需求</a></nav>
-    <div class="utility"><a class="nav-cta" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a><a class="detail-lang" href="/en/about.html" hreflang="en" lang="en">EN</a><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.detail-lang");if(!a)return;try{localStorage.setItem("imd.locale",a.getAttribute("hreflang")==="zh-CN"?"zh":"en")}catch(_){}});</script></div>
+    <div class="utility"><a class="nav-cta" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a><a class="detail-lang" href="/en/about.html" hreflang="en" lang="en">EN</a><script src="/assets/language-choice.js"></script></div>
   <nav class="nav-strip" aria-label="栏目导航"><a href="/c/" data-i18n="navCategories">分类</a><a href="/best/" data-i18n="navRankings">榜单</a><a href="/topic/pdf.html" data-i18n="navTopics">专题</a><a href="/weekly.html" data-i18n="navWeekly">周报</a><a href="/github/" data-i18n="navGithub">开源</a><a href="/ph/" data-zh-only>AI 需求</a><a class="nav-cta nav-cta-strip" href="/submit.html" data-i18n-attr="aria-label" data-i18n="navSubmitAria" aria-label="免费提交产品收录申请"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="nav-cta-full" data-i18n="navSubmit">免费收录</span><span class="nav-cta-short" data-i18n="navSubmitShort">收录</span></a></nav>
   </header>
   <main class="detail-main">
