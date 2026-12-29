@@ -263,7 +263,7 @@ export function shapeIssue(issue) {
     rejected: labels.includes("rejected"),
     data: parsed.ok ? parsed.value : null,
     parseError: parsed.ok ? null : parsed.error,
-    // 收录风控 v1：规则命中项（XX Team / 蹭热词域名 / 攻略站）与站点键，供审核员一眼识别
+    // 按当前规则重算风险，不用旧投稿记录里的风险标签作审批依据。
     risk: parsed.ok ? assessRisk(parsed.value) : [],
     site: parsed.ok ? siteKey(parsed.value.url) : ""
   };

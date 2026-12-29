@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import {
   CATEGORIES, LIMITS, validateSubmission, makeIssueBody, parseIssueBody, normalizeUrl,
   parseIssueMeta, siteKey, assessRisk, makerKey
@@ -122,8 +124,9 @@ test("dry-run validates fully but never contacts GitHub (local end-to-end path)"
   assert.equal(body.url, "");
 });
 
-test("edge route opens a labelled GitHub issue and returns its number", async () => {
-  const response = await onRequestPost({ request: request(await withPow(good), { "x-forwarded-for": "1.2.3.4" }), env }, ghMock([], async (url, options) => {
+test("edge route opens an ordinary submission for a Team and returns its number", async () => {
+  const team = { ...good, maker: "Subtitle Team" };
+  const response = await onRequestPost({ request: request(await withPow(team), { "x-forwarded-for": "1.2.3.4" }), env }, ghMock([], async (url, options) => {
     assert.equal(url, "https://api.github.com/repos/kolbyzhu5/indie-maker-directory/issues");
     assert.equal(options.headers.Authorization, "Bearer test-token");
     const body = JSON.parse(options.body);
@@ -134,7 +137,8 @@ test("edge route opens a labelled GitHub issue and returns its number", async ()
     const meta = parseIssueMeta(body.body);
     assert.equal(meta.site, "example.test");
     assert.equal(meta.ip.length, 16);
-    assert.deepEqual(parseIssueBody(body.body).value, validateSubmission(good).value, "meta must not alter public fields");
+    assert.deepEqual(meta.risk, []);
+    assert.deepEqual(parseIssueBody(body.body).value, validateSubmission(team).value, "meta must not alter public fields");
     return Response.json({ number: 128 });
   }));
   assert.equal(response.status, 200);
@@ -162,6 +166,19 @@ test("review accepts a fresh submission and rejects duplicates or unparsable bod
   assert.equal(reviewSubmission(body, { custom: existing }).reason, "duplicate");
   assert.equal(reviewSubmission("plain text").ok, false);
   assert.equal(reviewSubmission("").ok, false);
+});
+
+test("review CLI distinguishes a validation failure without writing to the catalogue", () => {
+  const script = fileURLToPath(new URL("../scripts/submit-review.mjs", import.meta.url));
+  const run = (body) => spawnSync(process.execPath, [script], {
+    env: { ...process.env, ISSUE_BODY: body, ISSUE_LABELS: "[]", GITHUB_OUTPUT: "" }, encoding: "utf8"
+  });
+  const invalid = run("not a submission");
+  assert.equal(invalid.status, 2);
+  assert.deepEqual(JSON.parse(invalid.stdout), { ok: false, reason: "parse" });
+  const valid = run(makeIssueBody(validateSubmission(good).value));
+  assert.equal(valid.status, 0, valid.stdout + valid.stderr);
+  assert.match(valid.stdout, /预检通过，未写文件/u);
 });
 
 test("known urls span both upstream and custom sources", () => {
@@ -247,7 +264,7 @@ test("flagged submissions stay in the queue for manual review (not auto-rejected
   }));
   assert.equal(r.status, 200);
   assert.deepEqual(calls[0][2].labels, ["submission", "auto-flagged"]);
-  assert.deepEqual(parseIssueMeta(calls[0][2].body).risk, ["team-name", "hot-word-domain"]);
+  assert.deepEqual(parseIssueMeta(calls[0][2].body).risk, ["hot-word-domain"]);
   assert.equal(calls.length, 1, "no auto comment / close");
 });
 
@@ -261,10 +278,10 @@ test("siteKey groups by registrable domain with platform exceptions", () => {
   assert.equal(siteKey("nope"), "");
 });
 
-test("risk rules flag template team names, hot-word domains and guide sites only", () => {
+test("risk rules ignore team names but still flag hot-word domains and guide sites", () => {
   const v = (o) => ({ name: "Tool", url: "https://tool.com/", maker: "Alice", description: "一个工具", ...o });
   assert.deepEqual(assessRisk(v({})), []);
-  assert.deepEqual(assessRisk(v({ maker: "Tool Team" })), ["team-name"]);
+  assert.deepEqual(assessRisk(v({ maker: "Tool Team" })), []);
   assert.deepEqual(assessRisk(v({ maker: "Teamwork 工作室" })), []);
   assert.deepEqual(assessRisk(v({ url: "https://flux3maxai.com/" })), ["hot-word-domain"]);
   assert.deepEqual(assessRisk(v({ url: "https://seedance2.love/" })), ["hot-word-domain"]);
@@ -279,10 +296,12 @@ test("review refuses same-domain duplicates and flagged entries unless force-app
   const body = makeIssueBody(validateSubmission({ ...good, url: "https://example.test/new" }).value);
   assert.equal(reviewSubmission(body, { custom: [{ url: "https://example.test/old" }] }).reason, "duplicate-site");
   assert.equal(reviewSubmission(body, { custom: [{ url: "https://example.test/old" }], labels: ["force-approve"] }).ok, true);
-  const risky = makeIssueBody(validateSubmission({ ...good, maker: "Some Team" }).value);
+  const team = makeIssueBody(validateSubmission({ ...good, maker: "Some Team" }).value, { risk: ["team-name"] });
+  assert.equal(reviewSubmission(team, { labels: ["submission", "auto-flagged"] }).ok, true);
+  const risky = makeIssueBody(validateSubmission({ ...good, url: "https://seedance2.love/", maker: "Some Team" }).value);
   const r = reviewSubmission(risky, {});
   assert.equal(r.reason, "risk");
-  assert.deepEqual(r.risk, ["team-name"]);
+  assert.deepEqual(r.risk, ["hot-word-domain"]);
   assert.equal(reviewSubmission(risky, { labels: ["force-approve"] }).ok, true);
 });
 test("back-to-back submissions are throttled even before GitHub lists the new issue", async () => {

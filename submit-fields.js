@@ -176,11 +176,8 @@ function brandLabel(url) {
 const HOT_WORD_RE = /nano-?banana|seedance|seedream|kling|hailuo|minimax|midjourney|deepseek|qwen|claude|gemini|grok|chatgpt|openai|sora-?\d|sora(ai|video|gen)|veo-?\d|veo(ai|video|gen)|flux-?\d|flux(ai|max|pro|klein|dev|gen)|wan-?\d|wan(ai|video|gen)|gpt-?\d|gpt(image|gif|img|video|gen)|h\d+max|grow-?a-?garden|gta-?\d|gta(cheat|6)/u;
 // 攻略 / wiki / 非官方粉丝站：不是独立开发者产品
 const GUIDE_RE = /wiki|guide|walkthrough|cheats?\b|cheat|tier-?list|攻略|非官方|unofficial|fandom/iu;
-// 「XX Team」模板化开发者名：批量脚本最典型的指纹（12-10 一次 56 条）
-const TEAM_RE = /(^|\s)team$/iu;
 
 export const RISK_TEXT = {
-  "team-name": "开发者名为「XX Team」模板",
   "hot-word-domain": "域名蹭热门模型/产品名",
   "wiki-guide": "攻略 / wiki / 非官方站"
 };
@@ -188,8 +185,6 @@ export const RISK_TEXT = {
 export function assessRisk(value) {
   const flags = [];
   if (!value || typeof value !== "object") return flags;
-  const maker = String(value.maker || "").trim();
-  if (TEAM_RE.test(maker)) flags.push("team-name");
   const label = brandLabel(value.url);
   if (label && HOT_WORD_RE.test(label.replace(/[^a-z0-9-]/gu, ""))) flags.push("hot-word-domain");
   let path = "";

@@ -71,7 +71,8 @@ test("submissions requires a valid session and parses the IMD-SUBMISSION block",
   assert.equal((await call({ action: "submissions" }, { Cookie: "imd_admin=v1.9999999999.deadbeef" })).status, 401);
 
   const items = [
-    issue(),
+    issue({ body: makeIssueBody({ ...sample, maker: "HappyWanGen Team" }, { risk: ["team-name"] }),
+      labels: [{ name: "submission" }, { name: "auto-flagged" }] }),
     issue({ number: 13, labels: [{ name: "submission" }, { name: "approved" }] }),
     issue({ number: 14, body: "no structured payload here" })
   ];
@@ -84,6 +85,8 @@ test("submissions requires a valid session and parses the IMD-SUBMISSION block",
   assert.equal(body.items.length, 3);
   assert.equal(body.items[0].data.name, "HappyWanGen");
   assert.deepEqual(body.items[0].data.categories, ["开发工具"]);
+  assert.equal(body.items[0].data.maker, "HappyWanGen Team");
+  assert.deepEqual(body.items[0].risk, [], "legacy Team flag is not an active risk");
   assert.equal(body.items[1].approved, true);
   assert.equal(body.items[2].data, null);
   assert.equal(body.items[2].parseError, "parse");
@@ -98,7 +101,10 @@ test("review validates input, appends only the decision label, and keeps submiss
   const seen = [];
   const res = await call({ action: "review", number: 12, decision: "approved" }, headers, async (url, init) => {
     seen.push({ url, init });
-    if (/\/issues\/12$/.test(url)) return jsonResponse(issue()); // 归属校验先 GET
+    if (/\/issues\/12$/.test(url)) return jsonResponse(issue({
+      body: makeIssueBody({ ...sample, maker: "HappyWanGen Team" }, { risk: ["team-name"] }),
+      labels: [{ name: "submission" }, { name: "auto-flagged" }]
+    })); // 归属校验先 GET
     return jsonResponse([]);
   });
   assert.equal(res.status, 200);

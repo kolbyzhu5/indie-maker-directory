@@ -17,71 +17,75 @@ jobs:
       github.event.label.name == 'approved' &&
       contains(github.event.issue.labels.*.name, 'submission')
     runs-on: ubuntu-latest
+    concurrency:
+      group: submission-approve-${{ github.event.issue.number }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Validate and append to custom source
-        id: review
+      - name: Validate and persist to the custom source
+        id: persist
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_LABELS: ${{ toJson(github.event.issue.labels.*.name) }}
-        run: |
-          node scripts/submit-review.mjs --write || echo "ok=false" >> "$GITHUB_OUTPUT"
-      - name: Commit and push (triggers the main build + deploy workflow)
-        if: steps.review.outputs.ok == 'true'
-        env:
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_LABELS: ${{ toJson(github.event.issue.labels.*.name) }}
-        # 2026-12-13 修复：原先 `git pull --rebase -X ours || true` 在批量通过时会静默丢条目
-        # （12-09~12-12 有 15 条打了 published 却没写进 custom-projects.json）。
-        # 现在每次重试都基于最新 origin/main 重新追加，push 成功才算完成；6 次都失败则本步失败，
-        # 后续「回帖 + 打 published」步骤不会执行，不会再出现「标了已上架实际没上」。
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        # 每次重试都基于最新 main；只有写入并推送成功才能关单。
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5 6; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            if ! GITHUB_OUTPUT= node scripts/submit-review.mjs --write; then
-              echo "已存在于收录源（可能已由并发任务写入），视为完成"; exit 0
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            if GITHUB_OUTPUT= node scripts/submit-review.mjs --write; then
+              git add data/custom-projects.json
+              if git diff --cached --quiet; then
+                echo "::error::校验通过但收录源没有变化"
+                exit 1
+              fi
+              git commit -q -m "chore: approve submission #$ISSUE_NUMBER"
+              if git push origin HEAD:main; then
+                echo "outcome=persisted" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              if [ "$attempt" -lt 6 ]; then sleep $(( (RANDOM % 15) + 5 )); fi
+            else
+              code=$?
+              if [ "$code" -eq 2 ]; then
+                echo "::notice::校验未通过，保留待审"
+                echo "outcome=deferred" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              exit "$code"
             fi
-            git add data/custom-projects.json
-            git diff --cached --quiet && exit 0
-            git commit -q -m "chore: approve submission #${{ github.event.issue.number }}"
-            git push origin HEAD:main && exit 0
-            sleep $(( (RANDOM % 15) + 5 ))
           done
-          echo "push 连续失败" >&2; exit 1
-      - name: Reply to submitter
+          echo "::error::收录源连续推送失败"; exit 1
+      - name: Return non-persisted submission to the review queue
+        if: ${{ !cancelled() && (failure() || steps.persist.outputs.outcome == 'deferred') }}
         uses: actions/github-script@v8
         with:
           script: |
-            const ok = '${{ steps.review.outputs.ok }}' === 'true';
-            const reason = '${{ steps.review.outputs.reason }}';
-            const risk = '${{ steps.review.outputs.risk }}';
-            const body = ok
-              ? `已通过审核，会在下一次每日同步时自动上架。\n\nApproved — it will go live on the next daily sync.`
-              : reason === 'duplicate'
-                ? `这个网址已经在目录里了，无需重复提交。\n\nThis URL is already listed, no need to resubmit.`
-              : reason === 'duplicate-site'
-                ? `同一网站（主域名）已有产品在目录里，同站不重复收录。\n\nThis site (domain) is already listed.`
-              : reason === 'risk'
-                ? `命中收录风控规则（${risk}），默认不收录。如确属独立开发者作品，请用真实开发者名、说明产品解决的问题后重新提交。\n\nFlagged by listing rules (${risk}); not listed by default.`
-                : `提交内容无法通过自动校验（${reason}），请检查字段后重新提交。\n\nSubmission could not be validated (${reason}).`;
-            await github.rest.issues.createComment({
-              owner: context.repo.owner, repo: context.repo.repo,
-              issue_number: context.issue.number, body
+            const issue = { ...context.repo, issue_number: context.issue.number };
+            const { data } = await github.rest.issues.get(issue);
+            const labels = data.labels.map((label) => typeof label === 'string' ? label : label.name);
+            if (data.state !== 'open' || !labels.includes('approved') || labels.includes('published') || labels.includes('rejected')) return;
+            try {
+              await github.rest.issues.removeLabel({ ...issue, name: 'approved' });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+      - name: Confirm the saved submission and close the issue
+        if: steps.persist.outputs.outcome == 'persisted'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const issue = { ...context.repo, issue_number: context.issue.number };
+            await github.rest.issues.createComment({ ...issue,
+              body: `已通过审核并写入收录源，网站将在同步后更新。\n\nApproved and saved. The listing will appear after the site sync.`
             });
-            await github.rest.issues.addLabels({
-              owner: context.repo.owner, repo: context.repo.repo,
-              issue_number: context.issue.number,
-              labels: [ok ? 'published' : 'rejected']
-            });
-            await github.rest.issues.update({
-              owner: context.repo.owner, repo: context.repo.repo,
-              issue_number: context.issue.number, state: 'closed'
-            });
+            await github.rest.issues.addLabels({ ...issue, labels: ['published'] });
+            await github.rest.issues.update({ ...issue, state: 'closed' });
 
   reject:
     if: >

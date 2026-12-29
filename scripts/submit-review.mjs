@@ -80,7 +80,8 @@ async function main() {
     if (result.ok) lines.push(`name=${result.entry.name.replace(/[\r\n]/gu, " ")}`);
     await appendFile(process.env.GITHUB_OUTPUT, lines.join("\n") + "\n", "utf8");
   }
-  if (!result.ok) { process.exitCode = 1; return; }
+  // 审核校验未通过要与读写失败区分，工作流仅将前者视为待人工复核。
+  if (!result.ok) { process.exitCode = 2; return; }
   if (!process.argv.includes("--write")) { console.log("[review] 预检通过，未写文件（加 --write 生效）"); return; }
 
   const next = { ...customData, projects: [...customData.projects, result.entry] };
