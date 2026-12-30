@@ -9,21 +9,60 @@
 //   task-search.js     提供 localTask / taskLabel（AI 前的本地任务兜底与标签）
 import { SYNONYMS, HOT_SCENES, expandQuery, suggest } from "./semantic-search.js";
 import { localTask, taskLabel } from "./task-search.js";
+import { CONSTRAINTS, CONSTRAINT_KEYS, constraintLabel, detectConstraints } from "./search-rank.js";
+import { AI_MAX_QUERY } from "./ai-search-core.js";
 
 export const INTENTS = Object.freeze(["name", "category", "scene", "task", "keyword"]);
 export const PANEL_GROUPS = Object.freeze(["understand", "ai", "open", "tasks", "examples", "categories"]);
 
 // 空态「也可以直接说」：示范自然语言说法，点了直接走 AI。编辑维护，不冒充热度数据。
 export const EXAMPLE_QUERIES = Object.freeze({
-  zh: ["找个免费、不用注册的抠图工具", "把会议录音转成文字稿", "有没有本地离线的 PDF 编辑器"],
-  en: ["Free background remover, no sign-up", "Turn a meeting recording into text", "Offline PDF editor that runs locally"]
+  zh: ["找个免费、不用注册的抠图工具", "把会议录音转成文字稿", "有没有本地离线的 PDF 编辑器", "帮我做一份简历，要能导出 PDF"],
+  en: ["Free background remover, no sign-up", "Turn a meeting recording into text", "Offline PDF editor that runs locally", "Make a resume I can export as a PDF"]
 });
 export const MAX_PANEL_ITEMS = 7;
+
+// Keep the original wording visible, but remove disabled requirements from both search paths.
+export function composeTaskQuery(text, added = new Set(), removed = new Set(), locale = "zh") {
+  const detected = detectConstraints(text);
+  let query = String(text).trim();
+  if (removed.size) query = query.normalize("NFKC");
+  for (const key of CONSTRAINT_KEYS) {
+    if (!removed.has(key)) continue;
+    const { source, flags } = CONSTRAINTS[key].ask;
+    query = query.replace(new RegExp(`(?:(?:最好|尽量|\\b(?:ideally|preferably)\\b)\\s*)?(?:${source})(?:的)?(?:\\s*、)?`, flags + "g"), "");
+  }
+  query = query.replace(/([，、,])(?:\s*[，、,])+/g, "$1").replace(/^[\s，、,]+|[\s，、,]+$/g, "").replace(/\s+/g, " ");
+  if (!query) return "";
+  const separator = locale === "zh" ? "，" : ", ";
+  const addedKeys = CONSTRAINT_KEYS.filter((key) => added.has(key) && !removed.has(key));
+  const labels = (keys) => keys.map((key) => constraintLabel(key, locale));
+  const combined = [query, ...labels(addedKeys.filter((key) => !detected.includes(key)))].join(separator);
+  if (combined.length <= AI_MAX_QUERY) return combined;
+  // Budget for explicit requirements first: the API must see them even with a full-length task.
+  const tail = labels(addedKeys).join(separator);
+  const room = AI_MAX_QUERY - (tail ? separator.length + tail.length : 0);
+  const cropped = query.slice(0, room).replace(/[\uD800-\uDBFF]$/u, "").replace(/[\s，、,]+$/u, "");
+  return [cropped, tail].filter(Boolean).join(separator);
+}
+
+export function novelTaskRefinements(suggestions, text, active = []) {
+  const current = norm(text);
+  const constraints = new Set([...active, ...detectConstraints(text)]);
+  const distinct = new Map();
+  for (const suggestion of suggestions) {
+    const key = norm(suggestion);
+    if (!key || current.includes(key) || distinct.has(key)) continue;
+    if (detectConstraints(suggestion).some((constraint) => constraints.has(constraint))) continue;
+    distinct.set(key, suggestion.trim());
+  }
+  return [...distinct.values()].slice(0, 2);
+}
 
 const norm = (value = "") => String(value).toLowerCase().normalize("NFKC").trim().replace(/\s+/g, " ");
 
 // 需求/动作线索：出现这些词才更像「交代一件事」而不是「报一个名字」
-const TASK_CUES = /我想|我要|我要|帮我|需要|怎么|如何|怎样|能不能|可以吗|想做|做个|做一个|生成|制作|处理|转换|转成|去掉|去除|移除|把|将|给|找|推荐|有没有|想要|写一份|做一份|\bi want\b|\bi need\b|\bhelp me\b|\bhow (?:do|can|to)\b|\bmake (?:me|a|an)\b|\bcreate\b|\bgenerate\b|\bconvert\b|\bremove\b|\bfind (?:me|a|an)?\b|\blooking for\b/iu;
+const TASK_CUES = /我想|我要|帮我|需要|怎么|如何|怎样|能不能|可以吗|想做|做个|做一个|生成|制作|处理|转换|转成|去掉|去除|移除|把|将|给|找|推荐|有没有|想要|写一份|做一份|\bi want\b|\bi need\b|\bhelp me\b|\bhow (?:do|can|to)\b|\bmake (?:me|a|an)\b|\bturn\s+.+?\s+into\b|\bcreate\b|\bgenerate\b|\bconvert\b|\bremove\b|\bfind\b|\blooking for\b/iu;
 
 /**
  * 判别输入意图。按优先级短路：name → category → scene → task → keyword。
@@ -62,6 +101,7 @@ export function detectIntent(query, { projects = [], categories = [], categoryLa
   if (TASK_CUES.test(q)) score += 0.28;
   if (q.length >= 8) score += 0.14;
   if (tokens.length >= 3) score += 0.1;
+  if (detectConstraints(q).length && (tokens.length >= 4 || /[，,、]/.test(q))) score += 0.12;
   if (/[?？。、]/.test(q)) score += 0.06;
   if (tokens.length <= 1 && /^[a-z0-9._-]+$/.test(q)) score -= 0.3; // 单个英文词更像名字/关键词
   const confidence = Math.max(0, Math.min(1, Math.round(score * 100) / 100));

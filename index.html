@@ -126,32 +126,33 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
         <p class="eyebrow"><i class="signal" aria-hidden="true"></i><strong id="heroTotal">5,372</strong><span data-i18n="discoverCount">件独立作品</span><span class="eyebrow-sep" aria-hidden="true">/</span><time id="syncTime" data-i18n="heroLoading">更新于 2026/12/30</time></p>
-        <h1 id="heroTitle"><span class="h1-lead" data-i18n="discoverHeadline">从眼前任务出发</span><span class="h1-main" data-i18n="discoverHeadlineEnd">找到适合的产品或资源</span></h1>
-        <p class="deck" data-i18n="discoverDeck">5372 件独立作品，说名字或说任务都行。</p>
+        <p class="ask-kicker" data-i18n="askKicker">AI 找工具</p>
+        <h1 id="heroTitle" data-i18n="askHeadline">说说你要做什么</h1>
+        <p class="deck" data-i18n="askDeck">从独立开发者作品里挑出适合你的工具，并说明推荐理由。知道名字也可以直接搜。</p>
 
-        <form id="discoverSearch" class="searchbox search-wrap" role="search" action="/#directory">
-          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4 4"/></svg>
-          <label class="sr-only" for="searchInput" data-i18n="a11ySearch">搜索产品、开发者或介绍</label>
-          <input id="searchInput" name="q" type="search" maxlength="160" data-i18n-attr="placeholder" data-i18n="discoverPlaceholder" placeholder="说产品名，或直接说你想做什么" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="smartPanel" aria-expanded="false">
-          <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="清空搜索" data-i18n-text="searchClear" hidden>清空</button>
-          <button id="keywordOverride" class="keyword-override" type="button" data-i18n="discoverKeywordOnly" hidden>仅按关键词</button>
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          <button id="mainSearch" class="primary" type="submit" data-i18n="discoverSearch">搜索</button>
-          <div id="smartPanel" class="smart-panel" role="listbox" hidden></div>
+        <form id="discoverSearch" class="searchbox search-wrap ask-composer" role="search" action="/#directory">
+          <div class="ask-field">
+            <label class="sr-only" for="searchInput" data-i18n="askHeadline">说说你要做什么</label>
+            <div id="askMirror" class="ask-mirror" aria-hidden="true"></div>
+            <textarea id="searchInput" name="q" rows="1" maxlength="160" data-i18n-attr="placeholder" data-i18n="askPlaceholder" placeholder="比如：把会议录音转成文字稿，最好不用上传" autocomplete="off"></textarea>
+          </div>
+          <div class="ask-actions">
+            <div id="askConditions" class="ask-conditions" role="group" aria-label="搜索条件" data-i18n-attr="aria-label" data-i18n="askConditions"></div>
+            <div class="ask-controls">
+              <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="清空搜索" data-i18n-text="searchClear" hidden>清空</button>
+              <button id="keywordOverride" class="keyword-override" type="button" data-i18n="discoverKeywordOnly" hidden>仅按关键词</button>
+              <button id="mainSearch" class="primary" type="submit" data-i18n="askSubmit">AI 帮我挑</button>
+            </div>
+          </div>
         </form>
 
-        <div id="explainBar" class="explain-bar" hidden>
-          <span id="explainText" class="explain-text"></span>
-          <button id="explainEdit" type="button" data-i18n="discoverExplainEdit">改一下</button>
-        </div>
         <p id="intentLive" class="sr-only" role="status" aria-live="polite"></p>
 
-        <div class="quick discover-examples" hidden>
-          <span data-i18n="discoverTryTask">试着让 AI 找工具</span>
-          <button type="button" data-query data-i18n="discoverTaskPptExample">我想制作 PPT</button>
-          <button type="button" data-query data-i18n="discoverTaskImageExample">我要处理图片</button>
-          <button type="button" data-query data-i18n="discoverTaskResumeExample">帮我做一份简历</button>
-        </div>
+        <section class="ask-examples discover-examples" aria-labelledby="askExamplesTitle" hidden>
+          <div class="ask-stagehead"><h2 id="askExamplesTitle" data-i18n="askExamplesTitle">这样说就行</h2><p data-i18n="askExamplesHint">点一句，看看 AI 会挑出什么。</p></div>
+          <div id="askExampleCards" class="ask-examples-grid"></div>
+        </section>
+        <section id="aiPicks" class="ai-picks ask-stage" aria-labelledby="aiPicksTitle" hidden></section>
       </div>
 
       <aside class="route" aria-labelledby="routeTitle">
@@ -286,7 +287,6 @@
         <small class="result-filter-tag" id="activeFilter"></small>
         <button type="button" class="remove" id="resetFilters" data-i18n="filterReset" hidden>重置</button>
       </div>
-      <p id="taskStatus" class="task-state" role="status" hidden></p>
       <section class="task-promotion" id="taskPromotion" aria-labelledby="taskPromotionTitle" hidden>
         <div><span id="taskPromotionBadge" class="promotion-label"></span><h3 id="taskPromotionTitle" data-i18n="discoverAiPicks">任务相关推荐</h3><small class="task-disclosure" id="taskPromotionNote"></small></div>
         <div class="task-cards" id="taskCards"></div>

@@ -62,32 +62,33 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
         <p class="eyebrow"><i class="signal" aria-hidden="true"></i><strong id="heroTotal">5,372</strong><span data-i18n="discoverCount">indie products</span><span class="eyebrow-sep" aria-hidden="true">/</span><time id="syncTime" data-i18n="heroLoading">Updated 12/30/2026</time></p>
-        <h1 id="heroTitle"><span class="h1-lead" data-i18n="discoverHeadline">Start with the task at hand</span><span class="h1-main" data-i18n="discoverHeadlineEnd">find the right product.</span></h1>
-        <p class="deck" data-i18n="discoverDeck">5,372 indie products. Search by name or by what you need to get done.</p>
+        <p class="ask-kicker" data-i18n="askKicker">AI tool finder</p>
+        <h1 id="heroTitle" data-i18n="askHeadline">What do you want to do?</h1>
+        <p class="deck" data-i18n="askDeck">Get recommendations from the indie directory and see why each tool fits. You can also search by name.</p>
 
-        <form id="discoverSearch" class="searchbox search-wrap" role="search" action="/en/#directory">
-          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4 4"/></svg>
-          <label class="sr-only" for="searchInput" data-i18n="a11ySearch">Search products, makers or descriptions</label>
-          <input id="searchInput" name="q" type="search" maxlength="160" data-i18n-attr="placeholder" data-i18n="discoverPlaceholder" placeholder="Name a product, or say what you need" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="smartPanel" aria-expanded="false">
-          <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="Clear search" data-i18n-text="searchClear" hidden>清空</button>
-          <button id="keywordOverride" class="keyword-override" type="button" data-i18n="discoverKeywordOnly" hidden>Keyword only</button>
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          <button id="mainSearch" class="primary" type="submit" data-i18n="discoverSearch">Search</button>
-          <div id="smartPanel" class="smart-panel" role="listbox" hidden></div>
+        <form id="discoverSearch" class="searchbox search-wrap ask-composer" role="search" action="/en/#directory">
+          <div class="ask-field">
+            <label class="sr-only" for="searchInput" data-i18n="askHeadline">What do you want to do?</label>
+            <div id="askMirror" class="ask-mirror" aria-hidden="true"></div>
+            <textarea id="searchInput" name="q" rows="1" maxlength="160" data-i18n-attr="placeholder" data-i18n="askPlaceholder" placeholder="Example: Transcribe a meeting recording without uploading it" autocomplete="off"></textarea>
+          </div>
+          <div class="ask-actions">
+            <div id="askConditions" class="ask-conditions" role="group" aria-label="Search requirements" data-i18n-attr="aria-label" data-i18n="askConditions"></div>
+            <div class="ask-controls">
+              <button id="clearSearch" class="clear-search" type="button" data-i18n-attr="aria-label" data-i18n="a11yClearSearch" aria-label="Clear search" data-i18n-text="searchClear" hidden>清空</button>
+              <button id="keywordOverride" class="keyword-override" type="button" data-i18n="discoverKeywordOnly" hidden>Keyword only</button>
+              <button id="mainSearch" class="primary" type="submit" data-i18n="askSubmit">Find with AI</button>
+            </div>
+          </div>
         </form>
 
-        <div id="explainBar" class="explain-bar" hidden>
-          <span id="explainText" class="explain-text"></span>
-          <button id="explainEdit" type="button" data-i18n="discoverExplainEdit">Edit</button>
-        </div>
         <p id="intentLive" class="sr-only" role="status" aria-live="polite"></p>
 
-        <div class="quick discover-examples" hidden>
-          <span data-i18n="discoverTryTask">Try a task with AI</span>
-          <button type="button" data-query data-i18n="discoverTaskPptExample">I want to make a slide deck</button>
-          <button type="button" data-query data-i18n="discoverTaskImageExample">I need to edit a photo</button>
-          <button type="button" data-query data-i18n="discoverTaskResumeExample">Help me write a résumé</button>
-        </div>
+        <section class="ask-examples discover-examples" aria-labelledby="askExamplesTitle" hidden>
+          <div class="ask-stagehead"><h2 id="askExamplesTitle" data-i18n="askExamplesTitle">Try asking like this</h2><p data-i18n="askExamplesHint">Pick an example to see what AI finds.</p></div>
+          <div id="askExampleCards" class="ask-examples-grid"></div>
+        </section>
+        <section id="aiPicks" class="ai-picks ask-stage" aria-labelledby="aiPicksTitle" hidden></section>
       </div>
 
       <aside class="route" aria-labelledby="routeTitle">
@@ -147,7 +148,6 @@
         <small class="result-filter-tag" id="activeFilter"></small>
         <button type="button" class="remove" id="resetFilters" data-i18n="filterReset" hidden>Reset</button>
       </div>
-      <p id="taskStatus" class="task-state" role="status" hidden></p>
       <section class="task-promotion" id="taskPromotion" aria-labelledby="taskPromotionTitle" hidden>
         <div><span id="taskPromotionBadge" class="promotion-label"></span><h3 id="taskPromotionTitle" data-i18n="discoverAiPicks">Related picks</h3><small class="task-disclosure" id="taskPromotionNote"></small></div>
         <div class="task-cards" id="taskCards"></div>

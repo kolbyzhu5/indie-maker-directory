@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { detectIntent, buildPanel, relatedScenes, MAX_PANEL_ITEMS } from "../intent.js";
+import { detectIntent, buildPanel, relatedScenes, composeTaskQuery, novelTaskRefinements, EXAMPLE_QUERIES, MAX_PANEL_ITEMS } from "../intent.js";
+import { AI_MAX_QUERY } from "../ai-search-core.js";
+import { detectConstraints } from "../search-rank.js";
 import { HOT_SCENES } from "../semantic-search.js";
 
 const projects = [
@@ -38,6 +40,32 @@ test("only real task sentences reach AI", () => {
   assert.equal(detectIntent("foobar", ctx).intent, "keyword");
   assert.equal(detectIntent("a", ctx).intent, "keyword");
   assert.equal(detectIntent("", ctx).confidence, 0);
+});
+
+test("four starter examples per locale route to AI when typed", () => {
+  for (const [locale, examples] of Object.entries(EXAMPLE_QUERIES)) {
+    assert.equal(examples.length, 4);
+    for (const query of examples) assert.equal(detectIntent(query, { ...ctx, locale }).intent, "task", query);
+  }
+});
+
+test("composeTaskQuery removes disabled requirements without changing the task", () => {
+  assert.equal(composeTaskQuery("把会议录音转成文字稿，最好不用上传", new Set(), new Set(["local"])), "把会议录音转成文字稿");
+  assert.equal(composeTaskQuery("找个免费、不用注册的抠图工具", new Set(), new Set(["free", "noLogin"])), "找个抠图工具");
+  assert.equal(composeTaskQuery("Find a ＰＤＦ editor, preferably without uploading", new Set(["free"]), new Set(["local"]), "en"), "Find a PDF editor, Free");
+  assert.equal(composeTaskQuery("  ", new Set(["free"])), "");
+  assert.equal(composeTaskQuery("Free PDF editor", new Set(["free"]), new Set(), "en"), "Free PDF editor");
+});
+
+test("explicit requirements fit within the API budget even at the textarea limit", () => {
+  const result = composeTaskQuery("🟢".repeat(80), new Set(["mobile", "local"]), new Set(), "en");
+  assert.ok(result.length <= AI_MAX_QUERY);
+  assert.doesNotMatch(result, /[\uD800-\uDFFF]/u);
+  assert.deepEqual(detectConstraints(result), ["local", "mobile"]);
+});
+
+test("follow-up choices skip equivalent phrases, active requirements and repeats", () => {
+  assert.deepEqual(novelTaskRefinements([" FREE ", "No sign-up", "Offline", " Batch export ", "batch export", "PDF", "Custom templates", "Extra"], "Find a free PDF editor", ["noLogin", "local"]), ["Batch export", "Custom templates"]);
 });
 
 test("task explanation reuses the local task label when available", () => {

@@ -23,7 +23,7 @@ export const CONSTRAINTS = Object.freeze({
   },
   local: {
     zh: "本地处理", en: "Runs locally",
-    ask: /本地|离线|不上传|隐私|端侧|offline|locally|on.?device|privacy/iu,
+    ask: /本地处理|本地|离线|(?:不必|不用|无需|不要|不)(?:再)?上传|隐私|端侧|offline|(?:runs?\s+)?locally|on.?device|privacy|without uploading|no uploads?/iu,
     has: /本地|离线|不上传|浏览器内|浏览器本地|端侧|offline|locally|on.?device|in.?browser/iu
   },
   extension: {
@@ -33,7 +33,7 @@ export const CONSTRAINTS = Object.freeze({
   },
   mobile: {
     zh: "手机可用", en: "Mobile",
-    ask: /手机|移动端|安卓|苹果手机|iphone|ios|android|小程序|\bapp\b/iu,
+    ask: /手机|移动端|安卓|苹果手机|iphone|ios|android|小程序|\b(?:app|mobile)\b/iu,
     has: /手机|移动端|安卓|iphone|ios|android|小程序|app store/iu
   },
   openSource: {
