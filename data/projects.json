@@ -4,30 +4,286 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-30T15:00:11.876Z",
-  "upstreamHash": "1b6dc1cd797f9a9b1717a2b5bbb3680e5370722b4a28a133c9275e481b0f4d26",
+  "generatedAt": "2026-12-30T20:12:50.968Z",
+  "upstreamHash": "3737bb4ff7d0065ddfd9a53b488dea896177bbd2576efa5a8b9bafb5a048ceeb",
   "counts": {
-    "total": 5390,
-    "main": 4416,
-    "programmer": 673,
+    "total": 5399,
+    "main": 4424,
+    "programmer": 674,
     "game": 301,
     "custom": 306
   },
   "categoryCounts": {
-    "AI 工具": 1876,
-    "图片工具": 1025,
-    "效率工具": 756,
-    "免费工具": 1700,
-    "文档办公": 669,
-    "开发工具": 1150,
-    "浏览器扩展": 750,
-    "教育学习": 306,
+    "图片工具": 1027,
+    "免费工具": 1708,
+    "音视频": 968,
+    "效率工具": 759,
+    "生活服务": 197,
+    "教育学习": 309,
+    "文档办公": 672,
+    "开发工具": 1152,
+    "AI 工具": 1879,
+    "浏览器扩展": 752,
     "游戏娱乐": 342,
-    "音视频": 966,
-    "社交社区": 179,
-    "生活服务": 196
+    "社交社区": 179
   },
   "projects": [
+    {
+      "id": "main-20261231-kkchannel-kk-留影特快",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "KKCHANNEL-kk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/KKCHANNEL-kk"
+        }
+      ],
+      "name": "留影特快",
+      "url": "https://www.kkagentos.cn/rail/",
+      "status": "online",
+      "description": "让 1 到 9 张旧照片搭上一趟像素列车，到站生成纪念车票和竖屏短片。网页端与安卓试乘版免费，照片在本机处理",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/KKCHANNEL-kk/memoryrail"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-mmclouds-audio-to-midi",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "SenYu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mmclouds"
+        }
+      ],
+      "name": "Audio to MIDI",
+      "url": "https://audiotomidi.online/zh",
+      "status": "online",
+      "description": "在线扒谱工具，把哼唱、钢琴录音或歌曲转成 MIDI，可对照原声改音符，也能将人声和乐器分轨导出。单轨转换免费，免注册",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-pythonlei-见事-remindscreen",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "见事团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pythonlei"
+        }
+      ],
+      "name": "见事 RemindScreen",
+      "url": "https://remindscreen.com/",
+      "status": "online",
+      "description": "iPhone 和 Android 锁屏待办应用，把购物清单、日程或倒数日排到自己的照片上，亮屏就能看，网页可免登录试排",
+      "extraLinks": [
+        {
+          "label": "在线演示",
+          "url": "https://remindscreen.com/demo"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "效率工具",
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-xiao-la-luthier",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "Joyslog",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Xiao-La"
+        },
+        {
+          "label": "博客",
+          "url": "https://joyslog.top"
+        }
+      ],
+      "name": "Luthier",
+      "url": "https://joyslog.top/luthier/",
+      "status": "online",
+      "description": "外语原著阅读器，点一下生词就能在书页旁看到释义，标记的掌握程度在每本书里都通用，自带离线英语词典，免费开源，支持 Mac、iPad 和 iPhone（iPhone 和 iPad 版需自行签名安装）",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/Xiao-La/Luthier"
+        }
+      ],
+      "categories": [
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-mofan6-mopdf",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "mofan6",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mofan6"
+        }
+      ],
+      "name": "MoPDF",
+      "url": "https://github.com/mofan6/MoPDF",
+      "status": "online",
+      "description": "Windows 开源 PDF 阅读器，基于 SumatraPDF 二次开发，支持跨页截图、连续批注和多页合并打印，提供免安装便携版",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://mofan6.github.io/MoPDF/"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "开发工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-tancheng33-入轨专注-rugui-focus",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "tancheng33",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tancheng33"
+        }
+      ],
+      "name": "入轨专注 RuGui Focus",
+      "url": "https://tancheng33.github.io/gargantua-focus/",
+      "status": "online",
+      "description": "iPhone 学习计时器，把 25 分钟倒计时放进流动的黑洞里，横放手机就变成桌钟，网页可免费试用，无广告，App 仅在中国大陆以外地区上架",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-963239327-cleanprint",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "CraftLeaf & Stardust Studio",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/963239327"
+        }
+      ],
+      "name": "CleanPrint",
+      "url": "https://addons.mozilla.org/zh-CN/firefox/addon/cleanprint-ai-chat-to-pdf/?utm_source=1c7&utm_medium=referral&utm_campaign=cleanprint",
+      "status": "online",
+      "description": "把 DeepSeek、ChatGPT、Claude、Gemini 对话存成干净 PDF 的浏览器扩展，长代码自动换行不被截断，去掉侧栏和深色底、打印省墨，也能净化普通网页文章。内容在浏览器本地处理不上传，单个对话免费导出、不限次数；Firefox 版还可免费导出 Word，Pro（多篇合并成册、排版主题）$5.99 一次买断 - [Edge 版](https://microsoftedge.microsoft.com/addons/detail/niahhcohdbfbndndfabaffkojngfldag)",
+      "extraLinks": [
+        {
+          "label": "Edge 版",
+          "url": "https://microsoftedge.microsoft.com/addons/detail/niahhcohdbfbndndfabaffkojngfldag"
+        },
+        {
+          "label": "开源代码",
+          "url": "https://github.com/963239327/cleanprint-ai-chat-to-pdf"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-jimmy0256-liveswapai",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "jimmy0256",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/jimmy0256"
+        }
+      ],
+      "name": "LiveSwapAI",
+      "url": "https://liveswapai.com/",
+      "status": "online",
+      "description": "云端实时 AI 换脸工具，适合不露脸直播与视频通话。浏览器可免装预览换脸；桌面端提供虚拟摄像头（LiveSwapAI Camera），直连 OBS、Discord、Zoom、Teams、Google Meet等。注册送 60 秒免费试用",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20261231-ipwnxx-film2doc",
+      "edition": "programmer",
+      "addedAt": "2026-12-31",
+      "maker": "iPwnXX",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/iPwnXX"
+        }
+      ],
+      "name": "Film2Doc",
+      "url": "https://github.com/iPwnXX/Film2Doc",
+      "status": "online",
+      "description": "开源 AI 拉片工具，把电影和剧集转成带时间码的 Markdown 文档，可离线搜画面、台词和声音，载入原片就能跳到对应镜头回看、取帧",
+      "extraLinks": [
+        {
+          "label": "在线体验",
+          "url": "https://ipwnxx.github.io/Film2Doc/archive.html"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261230-my1977-发现有样",
       "edition": "main",
@@ -522,6 +778,36 @@
         "文档办公",
         "浏览器扩展",
         "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-zollero-tabpico",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "zollero",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zollero"
+        }
+      ],
+      "name": "TabPico",
+      "url": "https://tabpico.pages.dev/zh/",
+      "status": "online",
+      "description": "免费 Chrome 标签页管理扩展，可按访问顺序切回刚看的标签，从桌面聊天或邮件打开的链接能先在小窗预览，再移回主窗口",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://tabpico.pages.dev/zh/how-to/switch-to-last-tab"
+        }
+      ],
+      "categories": [
+        "效率工具",
+        "浏览器扩展",
+        "社交社区",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -1369,36 +1655,6 @@
       "description": "给模特、主播和自由接单者做的排期对账微信小程序，用月历排档期、记工时，月底逐单核对约定报酬和待结尾款，目前可预约上线通知",
       "extraLinks": [],
       "categories": [],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261230-zollero-tabpico",
-      "edition": "main",
-      "addedAt": "2026-12-30",
-      "maker": "zollero",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/zollero"
-        }
-      ],
-      "name": "TabPico",
-      "url": "https://tabpico.pages.dev/zh/",
-      "status": "online",
-      "description": "免费 Chrome 标签页管理扩展，可按访问顺序切回刚看的标签，从桌面聊天或邮件打开的链接能先在小窗预览，再移回主窗口",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://tabpico.pages.dev/zh/how-to/switch-to-last-tab"
-        }
-      ],
-      "categories": [
-        "效率工具",
-        "浏览器扩展",
-        "社交社区",
-        "免费工具"
-      ],
       "source": "upstream"
     },
     {

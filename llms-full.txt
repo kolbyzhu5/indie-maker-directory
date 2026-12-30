@@ -1,10 +1,34 @@
-# AI 独立制造所 · 全部产品清单（5390）
+# AI 独立制造所 · 全部产品清单（5399）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2026-12-30（北京时间）
+> 更新时间：2026-12-31（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4416）
+## 大众产品（4424）
+
+- **[留影特快](https://www.kkagentos.cn/rail/)** — 开发者 KKCHANNEL-kk · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-913149.html)
+  让 1 到 9 张旧照片搭上一趟像素列车，到站生成纪念车票和竖屏短片。网页端与安卓试乘版免费，照片在本机处理
+
+- **[Audio to MIDI](https://audiotomidi.online/zh)** — 开发者 SenYu · 音视频 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/audio-to-midi.html)
+  在线扒谱工具，把哼唱、钢琴录音或歌曲转成 MIDI，可对照原声改音符，也能将人声和乐器分轨导出。单轨转换免费，免注册
+
+- **[见事 RemindScreen](https://remindscreen.com/)** — 开发者 见事团队 · 图片工具 / 效率工具 / 生活服务 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/remindscreen.html)
+  iPhone 和 Android 锁屏待办应用，把购物清单、日程或倒数日排到自己的照片上，亮屏就能看，网页可免登录试排
+
+- **[Luthier](https://joyslog.top/luthier/)** — 开发者 Joyslog · 教育学习 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/luthier.html)
+  外语原著阅读器，点一下生词就能在书页旁看到释义，标记的掌握程度在每本书里都通用，自带离线英语词典，免费开源，支持 Mac、iPad 和 iPhone（iPhone 和 iPad 版需自行签名安装）
+
+- **[MoPDF](https://github.com/mofan6/MoPDF)** — 开发者 mofan6 · 文档办公 / 开发工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/mopdf.html)
+  Windows 开源 PDF 阅读器，基于 SumatraPDF 二次开发，支持跨页截图、连续批注和多页合并打印，提供免安装便携版
+
+- **[入轨专注 RuGui Focus](https://tancheng33.github.io/gargantua-focus/)** — 开发者 tancheng33 · 效率工具 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/rugui-focus.html)
+  iPhone 学习计时器，把 25 分钟倒计时放进流动的黑洞里，横放手机就变成桌钟，网页可免费试用，无广告，App 仅在中国大陆以外地区上架
+
+- **[CleanPrint](https://addons.mozilla.org/zh-CN/firefox/addon/cleanprint-ai-chat-to-pdf/?utm_source=1c7&utm_medium=referral&utm_campaign=cleanprint)** — 开发者 CraftLeaf & Stardust Studio · AI 工具 / 文档办公 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/cleanprint.html)
+  把 DeepSeek、ChatGPT、Claude、Gemini 对话存成干净 PDF 的浏览器扩展，长代码自动换行不被截断，去掉侧栏和深色底、打印省墨，也能净化普通网页文章。内容在浏览器本地处理不上传，单个对话免费导出、不限次数；Firefox 版还可免费导出 Word，Pro（多篇合并成册、排版主题）$5.99 一次买断 - Edge 版
+
+- **[LiveSwapAI](https://liveswapai.com/)** — 开发者 jimmy0256 · AI 工具 / 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/liveswapai.html)
+  云端实时 AI 换脸工具，适合不露脸直播与视频通话。浏览器可免装预览换脸；桌面端提供虚拟摄像头（LiveSwapAI Camera），直连 OBS、Discord、Zoom、Teams、Google Meet等。注册送 60 秒免费试用
 
 - **[发现有样](https://style.aidiscover.cn/)** — 开发者 my1977 · AI 工具 / 图片工具 / 效率工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-f1047e.html)
   AI 个人形象顾问，告诉小样想保留的发长和每天能花的打理时间，用自己的照片试发型、妆容和穿搭，选中喜欢的版本再微调。首次注册可免费体验
@@ -62,6 +86,9 @@
 
 - **[ReaderMarkdown](https://readermarkdown.pages.dev/)** — 开发者 zollero · 图片工具 / 文档办公 / 浏览器扩展 / 教育学习 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/readermarkdown.html)
   Chrome Markdown 阅读与编辑工具，支持将文档、图片、Mermaid 图表和公式导出成单个离线 HTML 文件，也可导出 PDF，收件人无需安装插件即可阅读 HTML
+
+- **[TabPico](https://tabpico.pages.dev/zh/)** — 开发者 zollero · 效率工具 / 浏览器扩展 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/tabpico.html)
+  免费 Chrome 标签页管理扩展，可按访问顺序切回刚看的标签，从桌面聊天或邮件打开的链接能先在小窗预览，再移回主窗口
 
 - **[双联送货单试印](https://excel-serial-rows.lihaopeng94.chatgpt.site/#slips)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-01fd74.html)
   双联送货单免费下固定3页A4试印PDF，0008至0010，顾客和店家各手写同号1联，离线版改店名和首号2.90元，未上架仅询价
@@ -161,9 +188,6 @@
 
 - **[小满档期](https://kamisama.si/#projects)** — 开发者 Nuff5a1d · 未分类 · 开发中 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-64ed21.html)
   给模特、主播和自由接单者做的排期对账微信小程序，用月历排档期、记工时，月底逐单核对约定报酬和待结尾款，目前可预约上线通知
-
-- **[TabPico](https://tabpico.pages.dev/zh/)** — 开发者 zollero · 效率工具 / 浏览器扩展 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/tabpico.html)
-  免费 Chrome 标签页管理扩展，可按访问顺序切回刚看的标签，从桌面聊天或邮件打开的链接能先在小窗预览，再移回主窗口
 
 - **[单单有据 · 快递账单差额核对工具](https://dandan-trial.timelybracelet64.chatgpt.site/offline)** — 开发者 单单有据 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-2bd557.html)
   按目的省份和固定首续重协议价，逐票复算国内仓的国内快递费，网页可免费试算三票，一票偏高 1.50 元，另一票偏低 0.50 元，合计只差 1 元，却有两票要复查，电脑离线版支持导入账单并导出 Excel，首发价 ¥1.99
@@ -13254,7 +13278,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（673）
+## 程序员版（674）
+
+- **[Film2Doc](https://github.com/iPwnXX/Film2Doc)** — 开发者 iPwnXX · AI 工具 / 文档办公 / 效率工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/film2doc.html)
+  开源 AI 拉片工具，把电影和剧集转成带时间码的 Markdown 文档，可离线搜画面、台词和声音，载入原片就能跳到对应镜头回看、取帧
 
 - **[PocketSSH](https://pocketssh.github.io/)** — 开发者 firzen · 文档办公 / 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/pocketssh.html)
   在 Mac 和安卓手机上按项目管理 SSH、数据库、操作笔记和动态验证码，用自己的 S3、R2 或 OneDrive 免费加密同步，存储费用另计
