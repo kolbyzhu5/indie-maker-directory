@@ -4,18 +4,19 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-30T06:43:18.930Z",
-  "upstreamHash": "b1fe88a283a5d9916dd13a246e2a808b7edc0190ed72390446a8725881ba3040",
+  "generatedAt": "2026-12-30T07:52:38.714Z",
+  "upstreamHash": "3a0039f2d17ad0081691864031cc6f41d42509ccdba22170fa9f56038731d6e0",
   "counts": {
-    "total": 5377,
-    "main": 4404,
+    "total": 5379,
+    "main": 4406,
     "programmer": 673,
     "game": 300,
     "custom": 306
   },
   "categoryCounts": {
-    "文档办公": 664,
-    "免费工具": 1691,
+    "开发工具": 1148,
+    "免费工具": 1692,
+    "文档办公": 665,
     "图片工具": 1023,
     "效率工具": 755,
     "音视频": 965,
@@ -23,11 +24,55 @@
     "社交社区": 179,
     "教育学习": 303,
     "AI 工具": 1872,
-    "开发工具": 1147,
     "生活服务": 196,
     "游戏娱乐": 340
   },
   "projects": [
+    {
+      "id": "main-20261230-zyonlab-appidge",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "zyonlab",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zyonlab"
+        }
+      ],
+      "name": "Appidge",
+      "url": "https://appidge.com/zh/",
+      "status": "online",
+      "description": "Mac 分应用代理工具，让单个应用走你自己的代理、直连或禁止联网，看得到每条连接是哪个程序发起的，不是 VPN，不含节点，需 macOS 26 和 Apple 芯片，免费试用 7 天，之后 9.99 美元买断",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zyonlab/appidge"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-表格打样间-图货报价单",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "表格打样间",
+      "city": "",
+      "makerLinks": [],
+      "name": "图货报价单",
+      "url": "https://tuhuo-quote.triplebead16.chatgpt.site/",
+      "status": "online",
+      "description": "带图报价单工具，按货号批量配图，缺哪张就补哪张，可导出带图 Excel 或打印成 PDF。网页免登录试用 5 款商品，电脑离线版每批最多 300 行，当前版本 39 元买断",
+      "extraLinks": [],
+      "categories": [
+        "文档办公"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261230-dandelion-promise520-证件防盗水印与身份证a4合成",
       "edition": "main",
