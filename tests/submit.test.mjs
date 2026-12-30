@@ -278,6 +278,31 @@ test("siteKey groups by registrable domain with platform exceptions", () => {
   assert.equal(siteKey("nope"), "");
 });
 
+test("siteKey tells products apart on stores and shared platforms", () => {
+  const different = [
+    ["https://store.steampowered.com/app/4643810", "https://store.steampowered.com/app/5450050/"],
+    ["https://skillpay.alipay.com/shelf/product?productId=P1&merchantId=9", "https://skillpay.alipay.com/shelf/product?productId=P2&merchantId=9"],
+    ["https://mbd.pub/o/bread/YZaakpZwZQ==", "https://mbd.pub/o/bread/YZaZm5hrbA=="],
+    ["https://zhuankuai.com/o/bread/um8b3QUyn", "https://zhuankuai.com/o/bread/ucuSEL23l"],
+    ["https://apps.microsoft.com/detail/9ncq91p0rmmw", "https://apps.microsoft.com/detail/9NWGDGRFKGG1?hl=zh-cn"],
+    ["https://marketplace.visualstudio.com/items?itemName=a.one", "https://marketplace.visualstudio.com/items?itemName=a.two"],
+    ["https://appgallery.huawei.com/app/detail?id=com.j.one", "https://appgallery.huawei.com/app/detail?id=com.j.two"],
+    ["https://itunes.apple.com/cn/app/id1416483550", "https://itunes.apple.com/cn/app/id1436035479"],
+    ["https://www.coolapk.com/apk/79950", "https://www.coolapk.com/apk/204800"],
+    ["https://a-x.static.hf.space/", "https://b-y.static.hf.space/"],
+    ["https://one.up.railway.app/", "https://two.up.railway.app/"]
+  ];
+  for (const [a, b] of different) assert.notEqual(siteKey(a), siteKey(b), a);
+  const same = [
+    ["https://apps.apple.com/cn/app/some-name/id1416483550?mt=8", "https://itunes.apple.com/us/app/id1416483550"],
+    ["https://play.google.com/store/apps/details?id=com.x&hl=zh", "https://play.google.com/store/apps/details?hl=en&id=com.x"],
+    ["https://store.steampowered.com/app/3475120/Name/", "https://store.steampowered.com/app/3475120"],
+    ["https://apps.microsoft.com/store/detail/9PFLDTV29JFV?cid=x", "https://apps.microsoft.com/detail/9pfldtv29jfv"],
+    ["https://skillpay.alipay.com/shelf/product?productId=P1&merchantId=9", "https://skillpay.alipay.com/shelf/product?productId=P1&merchantCode=z"]
+  ];
+  for (const [a, b] of same) assert.equal(siteKey(a), siteKey(b), a);
+});
+
 test("risk rules ignore team names but still flag hot-word domains and guide sites", () => {
   const v = (o) => ({ name: "Tool", url: "https://tool.com/", maker: "Alice", description: "一个工具", ...o });
   assert.deepEqual(assessRisk(v({})), []);

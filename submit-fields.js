@@ -119,29 +119,46 @@ export function parseIssueMeta(body) {
   try { const v = JSON.parse(match[1]); return v && typeof v === "object" ? v : null; } catch { return null; }
 }
 
-// 同一主域名视为同一产品方。三类例外：
+// 同一主域名视为同一产品方。四类例外：
 //   · 多段公共后缀（com.cn 等）取三段；
+//   · 应用商店按产品编号区分，忽略地区、语言、推广参数（同一 App 的国区与美区链接算同一个）；
 //   · 托管平台按平台根域前的一级租户子域区分（忽略更深层子域）；
 //   · 路径型平台（GitHub、应用商店等）取主机名 + 前 N 段路径。
 const MULTI_SUFFIX = new Set(["com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn", "ac.cn", "co.uk", "org.uk",
   "co.jp", "com.au", "com.hk", "com.tw", "com.sg", "co.kr", "co.in", "com.br"]);
-const SHARED_HOSTS = ["github.io", "gitee.io", "vercel.app", "netlify.app", "pages.dev", "workers.dev",
+// 更具体的后缀要排在前面：static.hf.space 必须先于 hf.space 匹配，否则租户名会被截成 "static"。
+const SHARED_HOSTS = ["static.hf.space", "up.railway.app", "traesite.cn", "dpdns.org", "js.org", "github.io", "gitee.io", "vercel.app", "netlify.app", "pages.dev", "workers.dev",
   "edgeone.app", "edgeone.site", "edgeone.run", "deed.page", "here.now", "chatgpt.site", "web.app", "firebaseapp.com",
   "herokuapp.com", "onrender.com", "fly.dev", "replit.app", "repl.co", "glitch.me", "surge.sh", "notion.site",
   "framer.website", "framer.app", "webflow.io", "wixsite.com", "carrd.co", "streamlit.app", "hf.space",
   "itch.io", "blogspot.com", "substack.com", "lovable.app", "bolt.host", "my.canva.site"];
-const PATH_HOSTS = { "github.com": 2, "gitee.com": 2, "gitlab.com": 2, "huggingface.co": 3, "mbd.pub": 2,
+const PATH_HOSTS = { "github.com": 2, "gitee.com": 2, "gitlab.com": 2, "huggingface.co": 3, "mbd.pub": 3, "zhuankuai.com": 3,
+  "store.steampowered.com": 2, "coolapk.com": 2, "npmjs.com": 3, "pgyer.com": 1, "minapp.com": 2,
   "chromewebstore.google.com": 3, "chrome.google.com": 4, "microsoftedge.microsoft.com": 4,
-  "addons.mozilla.org": 4, "apps.apple.com": 4, "marketplace.visualstudio.com": 2, "xiaostarfire.com": 4,
+  "addons.mozilla.org": 4, "xiaostarfire.com": 4, "xiaostarfire.cn": 4,
   "producthunt.com": 2, "www.producthunt.com": 2 };
-const FULL_URL_HOSTS = new Set(["play.google.com"]);
+// 应用商店：从网址里取产品编号；取不到就退回完整网址，宁可漏判重复也不误伤。
+const APPLE = { key: "apps.apple.com", id: (u) => u.pathname.match(/\/app\/(?:[^/]+\/)?id(\d+)/iu)?.[1] };
+const queryId = (key, name) => ({ key, id: (u) => u.searchParams.get(name) });
+const STORE_HOSTS = {
+  "apps.apple.com": APPLE, "itunes.apple.com": APPLE,
+  "play.google.com": queryId("play.google.com", "id"),
+  "appgallery.huawei.com": queryId("appgallery.huawei.com", "id"),
+  "marketplace.visualstudio.com": queryId("marketplace.visualstudio.com", "itemName"),
+  "skillpay.alipay.com": queryId("skillpay.alipay.com", "productId"),
+  "apps.microsoft.com": { key: "apps.microsoft.com", id: (u) => u.pathname.match(/\/detail\/(?:[^/]+\/)?([a-z0-9]{12})(?:\/|$)/iu)?.[1] }
+};
 
 export function siteKey(url) {
   let u;
   try { u = new URL(String(url)); } catch { return ""; }
   const host = u.hostname.toLowerCase().replace(/^www\./u, "").replace(/\.$/u, "");
   if (!host) return "";
-  if (FULL_URL_HOSTS.has(host)) return normalizeUrl(u.href);
+  const store = Object.hasOwn(STORE_HOSTS, host) ? STORE_HOSTS[host] : null;
+  if (store) {
+    const id = store.id(u);
+    return id ? store.key + "/" + id.toLowerCase() : normalizeUrl(u.href);
+  }
   const depth = PATH_HOSTS[host] ?? PATH_HOSTS[u.hostname.toLowerCase()];
   if (depth) {
     const segs = u.pathname.toLowerCase().split("/").filter(Boolean).slice(0, depth);
