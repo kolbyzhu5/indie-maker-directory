@@ -4,35 +4,91 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-30T05:34:09.145Z",
-  "upstreamHash": "85b272bb5afd7fc1cc49aac5e4b88750e19ffae471b978ee63212ec57d73807f",
+  "generatedAt": "2026-12-30T06:43:18.930Z",
+  "upstreamHash": "b1fe88a283a5d9916dd13a246e2a808b7edc0190ed72390446a8725881ba3040",
   "counts": {
-    "total": 5372,
-    "main": 4401,
+    "total": 5377,
+    "main": 4404,
     "programmer": 673,
-    "game": 298,
+    "game": 300,
     "custom": 306
   },
   "categoryCounts": {
-    "免费工具": 1688,
-    "图片工具": 1022,
+    "文档办公": 664,
+    "免费工具": 1691,
+    "图片工具": 1023,
     "效率工具": 755,
-    "文档办公": 663,
-    "音视频": 964,
-    "浏览器扩展": 746,
+    "音视频": 965,
+    "浏览器扩展": 747,
     "社交社区": 179,
-    "教育学习": 302,
-    "AI 工具": 1870,
-    "开发工具": 1145,
-    "生活服务": 195,
-    "游戏娱乐": 338
+    "教育学习": 303,
+    "AI 工具": 1872,
+    "开发工具": 1147,
+    "生活服务": 196,
+    "游戏娱乐": 340
   },
   "projects": [
+    {
+      "id": "main-20261230-dandelion-promise520-证件防盗水印与身份证a4合成",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "Liu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/dandelion-promise520"
+        }
+      ],
+      "name": "证件防盗水印与身份证A4合成",
+      "url": "https://dandelion-promise520.github.io/local-id-watermark/",
+      "status": "online",
+      "description": "纯本地离线隐私工具，支持证件平铺防盗水印、身份证正反面 1:1 自动排版 A4 复印件 + 黑白复印滤镜、交互式马赛克涂抹打码与一键打印 PDF，可断网运行零上传免费开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/dandelion-promise520/local-id-watermark"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-dandelion-promise520-2027-新年头像挂件与祝福贺卡",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "Liu",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/dandelion-promise520"
+        }
+      ],
+      "name": "2027 新年头像挂件与祝福贺卡",
+      "url": "https://dandelion-promise520.github.io/2027-avatar-frame/",
+      "status": "online",
+      "description": "跨年头像与拜年工具，内置 6 款矢量 2027 头像挂件（自定义印章）与 8 类对象 32 条高情商跨年祝福及宣纸贺卡 PNG 生成，照片本地处理零上传免费开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/dandelion-promise520/2027-avatar-frame"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261230-dandelion-promise520-2027-跨年专属名字烟花",
       "edition": "main",
       "addedAt": "2026-12-30",
-      "maker": "Zhou",
+      "maker": "Liu",
       "city": "",
       "makerLinks": [
         {
@@ -59,7 +115,7 @@
       "id": "main-20261230-dandelion-promise520-2026-年度关键词海报生成器",
       "edition": "main",
       "addedAt": "2026-12-30",
-      "maker": "Zhou",
+      "maker": "Liu",
       "city": "",
       "makerLinks": [
         {
@@ -88,7 +144,7 @@
       "id": "main-20261230-dandelion-promise520-2027-年会抽奖大屏网页版",
       "edition": "main",
       "addedAt": "2026-12-30",
-      "maker": "Zhou",
+      "maker": "Liu",
       "city": "",
       "makerLinks": [
         {
@@ -116,7 +172,7 @@
       "id": "main-20261230-dandelion-promise520-excel-wps-公式交互速查台",
       "edition": "main",
       "addedAt": "2026-12-30",
-      "maker": "Zhou",
+      "maker": "Liu",
       "city": "",
       "makerLinks": [
         {
@@ -1502,6 +1558,58 @@
       ],
       "categories": [
         "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261230-icodewoodsgames-三国-攻城略地-three-kingdoms-conquest-rush",
+      "edition": "game",
+      "addedAt": "2026-12-30",
+      "maker": "iCodeWoods",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/iCodeWoodsGames"
+        }
+      ],
+      "name": "三国：攻城略地 Three Kingdoms: Conquest Rush",
+      "url": "https://icodewoodsgames.github.io/go/sanguo-conquest-rush-playgama.html?ref=1c7",
+      "status": "online",
+      "description": "浏览器里玩的三国抢城小游戏，在 Playgama 上玩，国内可以打开；从自己的城拖到别人的城就出兵，一笔划过几座城还能合兵，一局两到四分钟；枪骑弓互相克制，可以生擒敌将收入麾下，15 场战役从黄巾军打到赤壁，另有自由征战和今日之战；免费、含广告、无需注册，请用电脑浏览器打开，游戏内有中文（Playgama 页面为英文）；武将头像由 AI 生成，代码和文字由 AI 辅助编写",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261230-icodewoodsgames-回声森林-echo-grove",
+      "edition": "game",
+      "addedAt": "2026-12-30",
+      "maker": "iCodeWoods",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/iCodeWoodsGames"
+        }
+      ],
+      "name": "回声森林 Echo Grove",
+      "url": "https://icodewoodsgames.github.io/echo-grove/?ref=1c7",
+      "status": "online",
+      "description": "给零基础中文用户的英语发音网页小游戏，听单词、选中间的音，学会分清 sheep 和 ship，再把走丢的小羊带回家；单音和例词是真人录音，听完可以录下自己的声音和示范对比，录音不上传；第一章六个单元音完整免费，无需注册、没有广告，手机电脑都能玩，后面的章节还没开放；插画、配乐和部分角色问候由 AI 生成，代码和文字由 AI 辅助编写",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "开发工具",
+        "教育学习",
+        "游戏娱乐"
       ],
       "source": "upstream"
     },
@@ -7323,6 +7431,33 @@
       "categories": [
         "文档办公",
         "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261227-shengtenghou4-star-天气预报复盘-forecast-check",
+      "edition": "main",
+      "addedAt": "2026-12-27",
+      "maker": "Shengteng Hou",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/shengtenghou4-star"
+        }
+      ],
+      "name": "天气预报复盘 Forecast Check",
+      "url": "https://shengtenghou4-star.github.io/forecast-check/",
+      "status": "online",
+      "description": "导入气温预报和实测记录，按城市和提前天数比较误差，看预报通常偏热还是偏冷",
+      "extraLinks": [
+        {
+          "label": "开源说明",
+          "url": "https://github.com/shengtenghou4-star/forecast-check"
+        }
+      ],
+      "categories": [
+        "生活服务"
       ],
       "source": "upstream"
     },
