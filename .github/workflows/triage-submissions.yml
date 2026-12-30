@@ -1,0 +1,48 @@
+name: Triage submissions (suggestions only)
+
+# 手动触发的 AI 初筛：读取待审申请、抓网页、让模型给建议。
+# 权限只读，不打标签、不留言、不关单。仓库公开，所以结果加密后才作为产物上传。
+
+on:
+  workflow_dispatch:
+    inputs:
+      numbers:
+        description: "申请编号，逗号分隔，最多 100 个"
+        required: true
+      models:
+        description: "免费模型，逗号分隔"
+        required: false
+        default: "glm-4.7-flash"
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: triage-submissions
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Run triage
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          TRIAGE_NUMBERS: ${{ inputs.numbers }}
+          TRIAGE_MODELS: ${{ inputs.models }}
+        run: node scripts/triage-submissions.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triage-result
+          path: triage-result.enc.json
+          if-no-files-found: error
+          retention-days: 3
