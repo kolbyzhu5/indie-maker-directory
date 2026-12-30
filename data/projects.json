@@ -4,30 +4,236 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-30T07:52:38.714Z",
-  "upstreamHash": "3a0039f2d17ad0081691864031cc6f41d42509ccdba22170fa9f56038731d6e0",
+  "generatedAt": "2026-12-30T15:00:11.876Z",
+  "upstreamHash": "1b6dc1cd797f9a9b1717a2b5bbb3680e5370722b4a28a133c9275e481b0f4d26",
   "counts": {
-    "total": 5379,
-    "main": 4406,
+    "total": 5390,
+    "main": 4416,
     "programmer": 673,
-    "game": 300,
+    "game": 301,
     "custom": 306
   },
   "categoryCounts": {
-    "开发工具": 1148,
-    "免费工具": 1692,
-    "文档办公": 665,
-    "图片工具": 1023,
-    "效率工具": 755,
-    "音视频": 965,
-    "浏览器扩展": 747,
+    "AI 工具": 1876,
+    "图片工具": 1025,
+    "效率工具": 756,
+    "免费工具": 1700,
+    "文档办公": 669,
+    "开发工具": 1150,
+    "浏览器扩展": 750,
+    "教育学习": 306,
+    "游戏娱乐": 342,
+    "音视频": 966,
     "社交社区": 179,
-    "教育学习": 303,
-    "AI 工具": 1872,
-    "生活服务": 196,
-    "游戏娱乐": 340
+    "生活服务": 196
   },
   "projects": [
+    {
+      "id": "main-20261230-my1977-发现有样",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "my1977",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/my1977"
+        }
+      ],
+      "name": "发现有样",
+      "url": "https://style.aidiscover.cn/",
+      "status": "online",
+      "description": "AI 个人形象顾问，告诉小样想保留的发长和每天能花的打理时间，用自己的照片试发型、妆容和穿搭，选中喜欢的版本再微调。首次注册可免费体验",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-963239327-craftleaf-免费浏览器小工具",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "CraftLeaf & Stardust Studio",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/963239327"
+        }
+      ],
+      "name": "CraftLeaf 免费浏览器小工具",
+      "url": "https://963239327.github.io/craftleaf-studio/?ref=1c7",
+      "status": "online",
+      "description": "证件照、双语发票和卡牌打印排版三个网页工具，打开就用、不用注册，照片和内容只在浏览器本地处理、不上传：证件照支持美国 2×2 寸、申根 35×45、中国护照 33×48 等规格，单人 4×6 寸冲印版免费无水印；发票 / 报价单 / 收据可导出中英双语 PDF；扑克牌、单词卡、名片按真实尺寸排进 A4 / Letter，带共线裁切线。基础功能免费，Pro 一次买断（证件照 $3.99，发票和卡牌各 $9） - [证件照](https://963239327.github.io/craftleaf-studio/tools/id-photo/?ref=1c7) - [发票](https://963239327.github.io/craftleaf-studio/tools/invoice/?lang=zh&ref=1c7)",
+      "extraLinks": [
+        {
+          "label": "证件照",
+          "url": "https://963239327.github.io/craftleaf-studio/tools/id-photo/?ref=1c7"
+        },
+        {
+          "label": "发票",
+          "url": "https://963239327.github.io/craftleaf-studio/tools/invoice/?lang=zh&ref=1c7"
+        },
+        {
+          "label": "卡牌排版",
+          "url": "https://963239327.github.io/craftleaf-studio/cardsheet/?ref=1c7"
+        }
+      ],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "开发工具",
+        "浏览器扩展",
+        "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-dodo-code-团队-电商订单自查台",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "DODO Code 团队",
+      "city": "",
+      "makerLinks": [],
+      "name": "电商订单自查台",
+      "url": "https://gist.github.com/Cedar15243/58b600680f357c84262612df0118ba97",
+      "status": "online",
+      "description": "免费离线网页工具，用采购单号区分通知重发和疑似重复采购，核对 SKU、数量和运单回传。下载 ZIP 解压后用浏览器打开 order-audit.html，内置 6 个虚构样例，适用一单、一个 SKU、一个包裹。工具和说明有 AI 辅助，说明页含可选的 399 元人工诊断广告",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-crx1314-skyvox",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "crx1314",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/crx1314"
+        }
+      ],
+      "name": "SkyVox",
+      "url": "https://github.com/crx1314/skyvox",
+      "status": "online",
+      "description": "开源 AI 桌面智能体，说一句话就能看屏幕、点按钮、打字操控电脑；不用 ChatGPT 账号，支持 19 家国产大模型（智谱/DeepSeek/Kimi/通义等）和本地模型",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-youzhi1701-zyzheartbeat",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "youzhi1701",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/youzhi1701"
+        }
+      ],
+      "name": "ZYZHeartbeat",
+      "url": "https://github.com/youzhi1701/ZYZHeartbeat",
+      "status": "online",
+      "description": "Windows任务栏网速、内存、显卡、功耗与帧率监控工具（非AI工具）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-h975434105-design-branchpaper",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "h975434105-design",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/h975434105-design"
+        }
+      ],
+      "name": "BranchPaper",
+      "url": "https://branchpaper.com/",
+      "status": "online",
+      "description": "把课程笔记、读书摘录和本地配图整理成带目录书签的 PDF，下载前可逐页预览 A4 或 Letter，单份免费、无需注册",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/h975434105-design/markdown-pdf-templates/tree/main/tile-cache"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-apexerai-apexer-免费电商图视本地预检工具箱",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "APEXER 团队",
+      "city": "杭州",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/ApexerAI"
+        }
+      ],
+      "name": "APEXER 免费电商图视本地预检工具箱",
+      "url": "https://apexerai.com/free-tools",
+      "status": "online",
+      "description": "电商商品图与短视频上架前质检工具箱，内置白底 RGB 255 占比检查、7 平台安全裁切预览、1–10 图批量纯白补边 ZIP、超长详情图避字切图、透明 PNG 黑白底查毛边、XMP/ICC/EXIF 只读诊断与 9:16 短视频安全区预览等 7 款功能，纯浏览器本地运行零上传免登录",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/ApexerAI/ecommerce-image-video-preflight-checklist"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-mythebs-采购比价试算台",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "MyThebs",
+      "city": "",
+      "makerLinks": [],
+      "name": "采购比价试算台",
+      "url": "https://caigou-bijia.sunxiaochuan777.chatgpt.site/",
+      "status": "online",
+      "description": "填两份报价看拆单运费上限，按出餐份数比较两家整箱到货总价，或调运费看三家供货的 7 种组合。网页免费免登录，报价在本地计算，另有 19.90 元 Excel 表和 29.90 元餐饮离线版可选",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261230-zyonlab-appidge",
       "edition": "main",
@@ -316,6 +522,41 @@
         "文档办公",
         "浏览器扩展",
         "教育学习"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-双联送货单试印",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "双联送货单试印",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/#slips",
+      "status": "online",
+      "description": "双联送货单免费下固定3页A4试印PDF，0008至0010，顾客和店家各手写同号1联，离线版改店名和首号2.90元，未上架仅询价",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-年会双联券试抽",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "年会双联券试抽",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/#tickets",
+      "status": "online",
+      "description": "年会抽奖网页可免费试抽8个示例号，不重复，可看同号双联签到券，完整离线版支持1至500人，报价12元，未上架仅询价",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -1603,6 +1844,24 @@
       ],
       "categories": [
         "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261230-1234-i-游戏英语-gameenglish",
+      "edition": "game",
+      "addedAt": "2026-12-30",
+      "maker": "1234-i",
+      "city": "",
+      "makerLinks": [],
+      "name": "游戏英语 GameEnglish",
+      "url": "https://gameenglish.cn/",
+      "status": "online",
+      "description": "英语场景练习网站。首页可免登录练四句，手机点词、电脑打字，逐句获得反馈。登录后可探索完整课程，部分课程与功能需会员",
+      "extraLinks": [],
+      "categories": [
+        "教育学习",
+        "游戏娱乐"
       ],
       "source": "upstream"
     },
@@ -50628,6 +50887,97 @@
       "source": "upstream"
     },
     {
+      "id": "main-20261018-owen-zhang-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-10-18",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261018-owen-zhang-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-10-18",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261018-owen-zhang-独立星球",
+      "edition": "main",
+      "addedAt": "2026-10-18",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261018-owen-zhang-独立观察",
+      "edition": "main",
+      "addedAt": "2026-10-18",
+      "maker": "Owen Zhang",
+      "city": "",
+      "makerLinks": [],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261018-stimqq-apimodels-app",
       "edition": "programmer",
       "addedAt": "2026-10-18",
@@ -50983,117 +51333,6 @@
       ],
       "categories": [
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261017-tumingke0-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-10-17",
-      "maker": "tumingke0",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/tumingke0"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261017-tumingke0-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-10-17",
-      "maker": "tumingke0",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/tumingke0"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261017-tumingke0-独立星球",
-      "edition": "main",
-      "addedAt": "2026-10-17",
-      "maker": "tumingke0",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/tumingke0"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261017-tumingke0-独立观察",
-      "edition": "main",
-      "addedAt": "2026-10-17",
-      "maker": "tumingke0",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/tumingke0"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },

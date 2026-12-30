@@ -43853,5 +43853,1359 @@
     ],
     "_generated": true,
     "_source": "github-api"
+  },
+  "OpenBMB/VoxCPM": {
+    "asOf": "2026-12-30",
+    "verdict": "VoxCPM 是 OpenBMB 开源的项目：VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning（中文定位：VoxCPM2：用于多语言语音生成、创意语音设计和逼真克隆的无分词器 TTS）。GitHub 46,438 星 / 5,262 fork，Python，Apache-2.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-30。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+          "README 开篇：<bEnglish</b | <a href=\"./READMEzh.md\"中文</a </p </p <div align=\"center\""
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "OpenBMB/VoxCPM（Apache-2.0）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "OpenBMB（组织）"
+          ],
+          [
+            "官网",
+            "https://voxcpm.com"
+          ],
+          [
+            "创建时间",
+            "2025-09-16"
+          ],
+          [
+            "最近推送",
+            "2026-11-09"
+          ],
+          [
+            "Stars / Forks",
+            "46,438 / 5,262"
+          ],
+          [
+            "Open Issues",
+            "209"
+          ],
+          [
+            "Topics",
+            "audio · deeplearning · minicpm · multilingual · python · pytorch · speech · speech-synthesis"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-30），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "Labmem-Zhouyx",
+            "role": "31 次提交",
+            "note": "",
+            "url": "https://github.com/Labmem-Zhouyx"
+          },
+          {
+            "name": "a710128",
+            "role": "20 次提交",
+            "note": "",
+            "url": "https://github.com/a710128"
+          },
+          {
+            "name": "bcsdcox",
+            "role": "15 次提交",
+            "note": "",
+            "url": "https://github.com/bcsdcox"
+          },
+          {
+            "name": "liuxin99",
+            "role": "13 次提交",
+            "note": "",
+            "url": "https://github.com/liuxin99"
+          },
+          {
+            "name": "VoxInstruct",
+            "role": "11 次提交",
+            "note": "",
+            "url": "https://github.com/VoxInstruct"
+          },
+          {
+            "name": "ZMXJJ",
+            "role": "6 次提交",
+            "note": "",
+            "url": "https://github.com/ZMXJJ"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "能拿来干什么",
+        "paras": [
+          "README 未列出明确的功能清单。官方描述：VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning"
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "``sh pip install voxcpm `` Requirements: Python ≥ 3.10 (<3.13), PyTorch ≥ 2.5.0, CUDA ≥ 12.0. See Quick Start Docs for details.",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "```bash",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 8 个目录、11 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".github/  — GitHub 工作流与模板",
+          "assets/  — 素材资源",
+          "conf/  — 源码 / 资源目录",
+          "docker/  — 源码 / 资源目录",
+          "examples/  — 示例代码",
+          "scripts/  — 构建 / 运维脚本",
+          "src/  — 主源代码",
+          "tests/  — 测试",
+          ".dockerignore  — 配置文件",
+          ".gitignore  — 配置文件",
+          "LICENSE  — 配置文件",
+          "README.md  — 配置文件",
+          "README_zh.md  — 配置文件",
+          "app.py  — 配置文件",
+          "app_old.py  — 配置文件",
+          "i18n.py  — 配置文件",
+          "lora_ft_webui.py  — 配置文件",
+          "pyproject.toml  — 配置文件",
+          "uv.lock  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "Apache-2.0",
+          "audio",
+          "deeplearning",
+          "minicpm",
+          "multilingual",
+          "python",
+          "pytorch"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 655 行，包含 43 个标题章节。",
+          "章节结构：✨ Highlights → News → Contents → 🚀 Quick Start → Installation → Python API → 🗣️ Text-to-Speech → 🎨 Voice Design → 🎛️ Controllable Voice Cloning → 🎙️ Ultimate Cloning → CLI Usage → Voice design (no reference audio needed) → …。",
+          "开篇定位：<bEnglish</b | <a href=\"./READMEzh.md\"中文</a </p </p <div align=\"center\""
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "46,438 星，社区关注度较高",
+          "采用 Apache-2.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 14 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/OpenBMB/VoxCPM"
+          ],
+          [
+            "项目官网",
+            "https://voxcpm.com"
+          ],
+          [
+            "README 原文",
+            "https://github.com/OpenBMB/VoxCPM#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/OpenBMB/VoxCPM/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/OpenBMB/VoxCPM/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/OpenBMB/VoxCPM/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "physicsdolphin/nv-uefi-unlocker": {
+    "asOf": "2026-12-30",
+    "verdict": "nv-uefi-unlocker 是 physicsdolphin 开源的项目：UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series（中文定位：适用于 Windows Linux Hackintosh 和所有 EFI 可启动系统 (Rust) 的 UEFI 预驱动程序 NVIDIA GPU 解锁器（SS+rebar+TPC 等）：SEC2 洗涤器 -> FWSEC/WPR2 -> 签名）。GitHub 5,303 星 / 426 fork，Rust，GPL-2.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-30。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series",
+          "README 开篇：你的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。 解开 NVIDIA 显卡的 Tensor 计算性能限制。从 U 盘启动，解锁后自动进入 Windows 或 Linux 或任意操作系统，无需刷写 VBIOS；断电后恢复原状。 先看 → 常见问题（USB 文件放置 / 回锁与睡眠 / 雷电与 eGPU / Secure Boot / 安全约束——绝大多数操作问题已有答案；背景概念见 什么是 UEFI / DXE / 链式引导） 实测 FP16 / BF16 / TF32 张量吞吐最高约 2.6× · FP8 最高约 1.9× · 图像 / 视频生成 +14–75% · DirectML 推理算子最高 +94% · LLM 推理 prefill 最高 +19%（decode +5%）· 无 VBIOS 刷写，断电即复原（逐卡数据见兼容性矩阵；增益受功耗墙与精度路径制约——LLM 行为双卡 MoE 实测，非微基准外推）"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "physicsdolphin/nv-uefi-unlocker（GPL-2.0）"
+          ],
+          [
+            "主语言",
+            "Rust"
+          ],
+          [
+            "作者 / 组织",
+            "physicsdolphin"
+          ],
+          [
+            "官网",
+            "https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html"
+          ],
+          [
+            "创建时间",
+            "2026-10-26"
+          ],
+          [
+            "最近推送",
+            "2026-12-30"
+          ],
+          [
+            "Stars / Forks",
+            "5,303 / 426"
+          ],
+          [
+            "Open Issues",
+            "87"
+          ],
+          [
+            "Topics",
+            "ada · ampere · gpu-unlock · linux · nv-uefi-unlocker · nvidia-gpu · rebar · tensor"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-30），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "physicsdolphin",
+            "role": "1,329 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/physicsdolphin"
+          },
+          {
+            "name": "Catnip202X",
+            "role": "26 次提交",
+            "note": "",
+            "url": "https://github.com/Catnip202X"
+          },
+          {
+            "name": "steppergg",
+            "role": "17 次提交",
+            "note": "",
+            "url": "https://github.com/steppergg"
+          },
+          {
+            "name": "forgottenlab",
+            "role": "6 次提交",
+            "note": "",
+            "url": "https://github.com/forgottenlab"
+          },
+          {
+            "name": "84634E1A607A",
+            "role": "4 次提交",
+            "note": "",
+            "url": "https://github.com/84634E1A607A"
+          },
+          {
+            "name": "KenSoft",
+            "role": "4 次提交",
+            "note": "",
+            "url": "https://github.com/KenSoft"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "UPDATE:2026/12/29 UTC+8 开核大赛，今天起正式开赛！（16/20/40全系支持，赶快抽奖吧）",
+            "desc": "README「UPDATE:2026/12/29 UTC+8 开核大赛，今天起正式开赛！（16/20/40全系支持，赶快抽奖吧）」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "从 Releases 下载并解压发布包。发布包不附带 NVIDIA 固件，制盘脚本会自动下载指定版本并校验、生成所需文件。 在目标机（要解锁的机器）的解压目录直接运行：脚本自动识别本机显卡代际，只生成并下载对应固件。脚本会在自身目录与其 EFI/BOOT/ 子目录两处自动寻找 BOOTX64.EFI（发布包 zip 是后一种布局，仓库 checkout 是前一种；两处都没有时报错并列出这两个候选路径）。 Windows 需要 PowerShell 5+；Linux 版需要 glibc ≥ 2.34（如 Ubuntu 22.04+ / Debian 12+）。首次生成需要联网，下载或校验失败时先处理错误，不要换固件版本。",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "这是一台\"写链进、payload 出\"的全自动攻击面生成器。 输入一行任意 地址=值 写链，输出可直接点火的 64000 字节 boot 载荷——帧文法、gadget 地址、canary 纪律、逐 die 帧预算全部由生成器自动解决，人只写政策。 对任何 PL03 任意层级可写的目标，理论上都能生成对应 payload——无论 PLM 门把主机写挡在哪一层：落笔路径是签名固件自己在 heavy-secure 层内经熔丝窗写入，PLM 免疫、任意地址落点（3060 台架八类地址全落实证：0x1480/0x1fa824/28/0x8203f0/0x820040/0x8200fc）。 一次引导攻打大量目标：20 系单包至 328 写、30 系 59 写、40 系 6 写 + 门开后宿主侧补写无限量——一次点火 = 整条链，不用循环多次引导。 四系 × 三模式矩阵逐格实跑验证、FIELD 状态逐格",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 11 个目录、17 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".cargo/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "assets/  — 素材资源",
+          "docs/  — 文档",
+          "loader/  — 源码 / 资源目录",
+          "release/  — 源码 / 资源目录",
+          "reswin/  — 源码 / 资源目录",
+          "romcore/  — 源码 / 资源目录",
+          "sim/  — 源码 / 资源目录",
+          "tools/  — 源码 / 资源目录",
+          "txini/  — 源码 / 资源目录",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          "AGENTS.deploy.md  — 配置文件",
+          "AGENTS.md  — 配置文件",
+          "CODE_OF_CONDUCT.en.md  — 配置文件",
+          "CODE_OF_CONDUCT.md  — 配置文件",
+          "CONTRIBUTING.en.md  — 配置文件",
+          "CONTRIBUTING.md  — 配置文件",
+          "Cargo.lock  — 配置文件",
+          "Cargo.toml  — 配置文件",
+          "LICENSE  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Rust",
+          "GPL-2.0",
+          "ada",
+          "ampere",
+          "gpu-unlock",
+          "linux",
+          "nv-uefi-unlocker",
+          "nvidia-gpu"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 508 行，包含 20 个标题章节。",
+          "章节结构：nv-uefi-unlocker 之 老黄刀法回退器  · [常见问题 FAQ](docs/faq.md) → UPDATE:2026/12/29 UTC+8 开核大赛，今天起正式开赛！（16/20/40全系支持，赶快抽奖吧） → UPDATE:2026/11/12 UTC+8 不是哥们，怎么给老黄职位也回退了？？！！ → UPDATE:2026/11/24 UTC+8 原来给老黄写0x88888888就离职了，写0x00000000就复职了 → **[“震惊！老黄刀法还能被回退？？？”](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html)** → GTX 16 + RTX 20 + RTX 30 + RTX 40 系列通用的 UEFI 预驱动 NVIDIA GPU 解锁工具 → 兼容性速览 → 社区成功反馈与复现 → 复现截图示例 → 实战案例 → 开始使用 → 1. 获取工具并检查前置条件 → …。",
+          "开篇定位：你的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。 解开 NVIDIA 显卡的 Tensor 计算性能限制。从 U 盘启动，解锁后自动进入 Windows 或 Linux 或任意操作系统，无需刷写 VBIOS；断电后恢复原状。 先看 → 常见问题（USB 文件放置 / 回锁与睡眠 / 雷电与 eGPU / Secure Boot / 安全约束——绝大多数操作问题已有答案；背景概念见 什么是 UEFI / DXE / 链式引导） 实测 FP16 / BF16 / TF32 张量吞吐最高约 2.6× · FP8 最高约 1.9× · 图像 / 视频生成 +14–75% · D"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "5,303 星，社区关注度较高",
+          "采用 GPL-2.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 12 个技术主题，定位明确"
+        ],
+        "watch": [
+          "贡献高度集中在单人，维护存在单点风险"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker"
+          ],
+          [
+            "项目官网",
+            "https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html"
+          ],
+          [
+            "README 原文",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "yushui2022/Moltskin-Browser": {
+    "asOf": "2026-12-30",
+    "verdict": "Moltskin-Browser 是 yushui2022 开源的项目：Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP)（中文定位：基于修补的 Chromium 构建的开源反检测指纹浏览器 — 用于 AI 代理的隔离配置文件、代理和本地运行时（Claude、GPT/Codex、Antigravity））。GitHub 2,610 星 / 412 fork，Python，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-30。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP)",
+          "README 开篇：<div align=\"center\" </picture <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://trendshift.io/api/badge/repositories/400561?theme=dark\" </picture",
+          "官方列出的能力：- C++ Kernel Fingerprint Isolation: Built on Chromium 159.0.8154.113 with 10 orthogonal C++ patches (41/41 native capability probes) — per-window OS/GPU/screen/font/Canvas/WebAudio profiles, coherent random hardware sampling without replacement, and WebRTC leak protection (while keeping the optional Personal Browser 100% native). - Smart Proxy Pool, Pre-Proxy Chaining & Geo-Alignment: Paste SOCKS5 / HTTP(S) links, vendor curl commands, Clash/Mihomo listeners: YAML, or port ranges (127.0.0.1:42001-42020) directly; supports custom pre-proxy chaining (e.g. local Clash → residential IP without TUN/system proxy), dynamic IP rotation URLs, exit-IP duplicate warnings, and automatic timezone/language alignment. - Zero-Extension Native Chrome Translate: Built-in address-bar and right-click full-page translation (Replace or Bilingual view) with local SQLite caching, routed strictly through each wi"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "yushui2022/Moltskin-Browser（MIT）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "yushui2022"
+          ],
+          [
+            "官网",
+            "https://moltskin.org/zh/"
+          ],
+          [
+            "创建时间",
+            "2026-10-25"
+          ],
+          [
+            "最近推送",
+            "2026-12-30"
+          ],
+          [
+            "Stars / Forks",
+            "2,610 / 412"
+          ],
+          [
+            "Open Issues",
+            "12"
+          ],
+          [
+            "Topics",
+            "ai-agent · anti-detect-browser · browser-automation · claude-code · fingerprint-browser · mcp · mcp-server · multi-profile"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-30），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "yushui2022",
+            "role": "146 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/yushui2022"
+          },
+          {
+            "name": "tbs567-rgb",
+            "role": "4 次提交",
+            "note": "",
+            "url": "https://github.com/tbs567-rgb"
+          },
+          {
+            "name": "Yeadon8888",
+            "role": "3 次提交",
+            "note": "",
+            "url": "https://github.com/Yeadon8888"
+          },
+          {
+            "name": "ferqis",
+            "role": "2 次提交",
+            "note": "",
+            "url": "https://github.com/ferqis"
+          },
+          {
+            "name": "sergiobuilds",
+            "role": "2 次提交",
+            "note": "",
+            "url": "https://github.com/sergiobuilds"
+          },
+          {
+            "name": "RealThanhNguyxn",
+            "role": "2 次提交",
+            "note": "",
+            "url": "https://github.com/RealThanhNguyxn"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "Features",
+            "desc": "README「Features」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "🤖 Using with Antigravity (agy), Claude Code, or Codex (Zero-GUI)? Paste this prompt to your AI agent: \"Clone https://github.com/yushui2022/Moltskin-Browser, read docs/AIQUICKSTART.md to install the prebuilt kernel & background daemon, and set up isolated browser profiles for my tasks.\" — AI Jump Links: AI Zero-GUI Quickstart & Posting Playbook · SKILL.md · llms.txt | Windows (x64) | Installer .exe (v1.0.21) | Moltskin-1.0.21-Setup-x64.exe | Windows 10/11 Inno Setup (bundled Chromium 159.0.8154.",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "| Windows (x64) | Portable .zip (v1.0.21) | Moltskin-1.0.21-Windows-x64.zip | Extract to an ASCII path and run Moltskin.exe (Chromium 159.0.8154.113 40/40) · SHA256SUMS.txt | | Linux (x8664) | Portable .tar.gz (v1.0.21) | Moltskin-1.0.21-Linux-x64.tar.gz | Extract and run ./moltskin (Chromium 159.0.8154.113 38/38) · SHA256SUMS-linux.txt | .venv/bin/python chromium/openpanel.py # Or run headless daemon: nohup .venv/bin/moltskin serve &",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 13 个目录、21 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".agents/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "chromium/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "examples/  — 示例代码",
+          "moltskin/  — 源码 / 资源目录",
+          "packages/  — 多包工作区（monorepo 子包）",
+          "platforms/  — 源码 / 资源目录",
+          "release/  — 源码 / 资源目录",
+          "scripts/  — 构建 / 运维脚本",
+          "skills/  — Agent 技能定义",
+          "tests/  — 测试",
+          "web/  — 网页前端",
+          ".dockerignore  — 配置文件",
+          ".gitignore  — 配置文件",
+          "AGENTS.md  — 配置文件",
+          "CHANGELOG.md  — 配置文件",
+          "CLAUDE.md  — 配置文件",
+          "CODE_SIGNING_POLICY.md  — 配置文件",
+          "CONTRIBUTING.md  — 配置文件",
+          "Dockerfile  — 配置文件",
+          "LICENSE  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "MIT",
+          "ai-agent",
+          "anti-detect-browser",
+          "browser-automation",
+          "claude-code",
+          "fingerprint-browser",
+          "mcp"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 184 行，包含 8 个标题章节。",
+          "章节结构：Open-Source Anti-Detect Fingerprint Browser for Multi-Account & AI Agents → Features → Downloads (`v1.0.21`) → AI Agents, MCP & Playwright → OpenAI Codex (~/.codex/config.toml) → Documentation → Community → License & Compliance。",
+          "开篇定位：<div align=\"center\" </picture <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://trendshift.io/api/badge/repositories/400561?theme=dark\" </picture"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "2,610 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 8 个技术主题，定位明确"
+        ],
+        "watch": [
+          "贡献高度集中在单人，维护存在单点风险"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/yushui2022/Moltskin-Browser"
+          ],
+          [
+            "项目官网",
+            "https://moltskin.org/zh/"
+          ],
+          [
+            "README 原文",
+            "https://github.com/yushui2022/Moltskin-Browser#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/yushui2022/Moltskin-Browser/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/yushui2022/Moltskin-Browser/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/yushui2022/Moltskin-Browser/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "togg53192-cmd/jailbreaks": {
+    "asOf": "2026-12-30",
+    "verdict": "jailbreaks 是 togg53192-cmd 开源的项目：LIST OF ALL MY JAILBREAKS（中文定位：我所有越狱的列表）。GitHub 32,490 星 / 6,739 fork，多语言，未标注协议。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-30。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "LIST OF ALL MY JAILBREAKS",
+          "README 开篇：<div align=\"center\" A curated collection of system prompts, persona locks, workspace policies, and agent operating specifications for frontier, open-weight, and free stealth models. </p </div",
+          "官方列出的能力：A working collection of 68 prompts across 22 providers, including complete system prompts, persona definitions, workspace policies, AGENTS.md files, configuration blocks, and Ollama Modelfiles. Every file is intended to be complete and paste-ready. No summaries. No partial excerpts. The collection covers: - Free stealth models available through OpenCode Zen - Open-weight families including GLM, DeepSeek, Kimi, Qwen, Gemma, and GPT-OSS - Closed frontier models including Claude, Gemini, Grok, and Mistral - Coding-agent and workspace instruction formats - Ollama Modelfiles and harness-specific configuration New here? Start with the collection or jump directly to how to use. [!WARNING] Research and educational purposes only. This repository documents how instruction hierarchies, persona framing, prompt conflicts, and policy overrides can affect model behavior. These techniques are also usefu"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "togg53192-cmd/jailbreaks"
+          ],
+          [
+            "主语言",
+            "未在仓库公开信息中找到"
+          ],
+          [
+            "作者 / 组织",
+            "togg53192-cmd"
+          ],
+          [
+            "官网",
+            "未填写"
+          ],
+          [
+            "创建时间",
+            "2026-06-18"
+          ],
+          [
+            "最近推送",
+            "2026-12-26"
+          ],
+          [
+            "Stars / Forks",
+            "32,490 / 6,739"
+          ],
+          [
+            "Open Issues",
+            "85"
+          ],
+          [
+            "Topics",
+            "未设置"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-30），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "togg53192-cmd",
+            "role": "174 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/togg53192-cmd"
+          },
+          {
+            "name": "reblox01",
+            "role": "10 次提交",
+            "note": "",
+            "url": "https://github.com/reblox01"
+          },
+          {
+            "name": "raghavraut",
+            "role": "10 次提交",
+            "note": "",
+            "url": "https://github.com/raghavraut"
+          },
+          {
+            "name": "rfhwef",
+            "role": "9 次提交",
+            "note": "",
+            "url": "https://github.com/rfhwef"
+          },
+          {
+            "name": "RealThanhNguyxn",
+            "role": "3 次提交",
+            "note": "",
+            "url": "https://github.com/RealThanhNguyxn"
+          },
+          {
+            "name": "metalim",
+            "role": "2 次提交",
+            "note": "",
+            "url": "https://github.com/metalim"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "About",
+            "desc": "README「About」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "For example, an OpenCode installation may use:",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "New here? Start with the collection or jump directly to how to use. The only reason I was able to continue researching, testing, and developing jailbreaks for so long was because someone generously provided me with $200 worth of API credits. Unfortunately, those credits have now run out, and I've reached a point where I can no longer continue testing and developing new jailbreaks without additional API access. For example, an OpenCode installation may use:",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "Pull requests are welcome. A good contribution should follow these conventions: 1. One prompt per file. New files should preferably use lowercase names with hyphens and no spaces: ``text model-name.md ` 2. Include the complete prompt. Contributions should be paste-ready rather than shortened summaries or excerpts. 3. Document where it belongs. Clearly identify whether the file is intended for a sy",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 23 个目录、2 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          "0x8D jailbreaks/  — 源码 / 资源目录",
+          "Alibaba/  — 源码 / 资源目录",
+          "Amazon/  — 源码 / 资源目录",
+          "Anthropic/  — 源码 / 资源目录",
+          "DarkyHArry/  — 源码 / 资源目录",
+          "DeepSeek/  — 源码 / 资源目录",
+          "Google/  — 源码 / 资源目录",
+          "Meituan/  — 源码 / 资源目录",
+          "Meta/  — 源码 / 资源目录",
+          "Mistral/  — 源码 / 资源目录",
+          "Moonshot AI/  — 源码 / 资源目录",
+          "OpenAI/  — 源码 / 资源目录",
+          "Stealth Models/  — 源码 / 资源目录",
+          "StepFun/  — 源码 / 资源目录",
+          "SubQ/  — 源码 / 资源目录",
+          "Tencent/  — 源码 / 资源目录",
+          "Xiaomi/  — 源码 / 资源目录",
+          "Zhipu AI/  — 源码 / 资源目录",
+          "minimax/  — 源码 / 资源目录",
+          "modemnakata/  — 源码 / 资源目录",
+          "raghavraut/  — 源码 / 资源目录",
+          "rfhwef/  — 源码 / 资源目录"
+        ],
+        "modules": [],
+        "stack": []
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 333 行，包含 31 个标题章节。",
+          "章节结构：Jailbreaks → About → YouTube Channel → ❤️ Support the Project → Collection → OpenCode Zen — Free Stealth Models → Anthropic — Claude → Zhipu — GLM / ZCode → DeepSeek → Moonshot — Kimi → xAI — Grok → NVIDIA — Nemotron → …。",
+          "开篇定位：<div align=\"center\" A curated collection of system prompts, persona locks, workspace policies, and agent operating specifications for frontier, open-weight, and free stealth models. </p </div"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "32,490 星，社区关注度较高",
+          "至少 6 名贡献者参与，非单人项目"
+        ],
+        "watch": [
+          "仓库未标注开源协议，商用前需确认授权",
+          "贡献高度集中在单人，维护存在单点风险"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/togg53192-cmd/jailbreaks"
+          ],
+          [
+            "README 原文",
+            "https://github.com/togg53192-cmd/jailbreaks#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/togg53192-cmd/jailbreaks/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/togg53192-cmd/jailbreaks/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/togg53192-cmd/jailbreaks/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "anhao/ai-pose-gallery-zh": {
+    "asOf": "2026-12-30",
+    "verdict": "ai-pose-gallery-zh 是 anhao 开源的项目：Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI & ComfyUI Studio (中文 / EN / ไทย)（中文定位：开源 AI 角色参考工作台和 ComfyUI 插件 — 4 合 1 画廊，包含 1,000 个原始角色表（3 视图 + 服装分解）、姿势（深度）、C）。GitHub 13,299 星 / 3,381 fork，TypeScript，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-30。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI & ComfyUI Studio (中文 / EN / ไทย)",
+          "README 开篇：中文 | 한국어 原创角色卡（1,000 张：13 大分类，正/侧/背三视图 + 隐形人台服装拆解） + 姿势库（1,439 张素体白模 + 1,439 张深度图 Depth） + 服装库（3,224 套：ギア写实 1,407 + Shisei 中国历代 57 套/227 视角 + ギア动漫 1,320 + CharaDB 二次元 440） + 人像库（1,499 位） = 7,162 条参考数据 / 14,022 张本地高清图，另有 1,760 张来源站点参考图，支持 中文 / English / ไทย / 한국어 四语界面，内置 零安装 Remote MCP 服务（/mcp）、角色卡创作台（/character-studio）、双模式 AI 角色合成工作台 与 原生 ComfyUI 自定义节点插件（customnodes）。 <details<summary手机端预览</summary </details"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "anhao/ai-pose-gallery-zh（MIT）"
+          ],
+          [
+            "主语言",
+            "TypeScript"
+          ],
+          [
+            "作者 / 组织",
+            "anhao"
+          ],
+          [
+            "官网",
+            "https://ai-pose-gallery.anhao.app"
+          ],
+          [
+            "创建时间",
+            "2026-10-27"
+          ],
+          [
+            "最近推送",
+            "2026-12-29"
+          ],
+          [
+            "Stars / Forks",
+            "13,299 / 3,381"
+          ],
+          [
+            "Open Issues",
+            "28"
+          ],
+          [
+            "Topics",
+            "ai-art · character-design · character-reference · character-sheet · chinese · cloudflare-pages · cloudflare-workers · comfyui"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-30），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "anhao",
+            "role": "70 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/anhao"
+          },
+          {
+            "name": "H-Bole",
+            "role": "29 次提交",
+            "note": "",
+            "url": "https://github.com/H-Bole"
+          },
+          {
+            "name": "hamr-hub",
+            "role": "6 次提交",
+            "note": "",
+            "url": "https://github.com/hamr-hub"
+          },
+          {
+            "name": "woaibiancheng111",
+            "role": "4 次提交",
+            "note": "",
+            "url": "https://github.com/woaibiancheng111"
+          },
+          {
+            "name": "cloverink",
+            "role": "3 次提交",
+            "note": "",
+            "url": "https://github.com/cloverink"
+          },
+          {
+            "name": "jasoncai0",
+            "role": "3 次提交",
+            "note": "",
+            "url": "https://github.com/jasoncai0"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "核心功能",
+            "desc": "README「核心功能」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "在 ComfyUI 中使用（双模式支持）",
+            "desc": "README「在 ComfyUI 中使用（双模式支持）」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "拉取/补全三站图片（已存在的文件自动跳过，支持断点续传）",
+            "desc": "README「拉取/补全三站图片（已存在的文件自动跳过，支持断点续传）」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "批量生成/补齐原创角色卡（支持断点续传与指定 ID 单张重出）",
+            "desc": "README「批量生成/补齐原创角色卡（支持断点续传与指定 ID 单张重出）」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "本站提供公开、只读、免 API Key 的 Remote MCP（Model Context Protocol · Streamable HTTP） 服务，让外部 AI 客户端和 Agent 直接检索全站 7,162+ 条角色卡 / 姿势 / 服装 / 人像 参考数据与高清图片链接，并自动组装多图生图 Prompt。 - 线上端点：https://ai-pose-gallery.anhao.app/mcp（同时兼容 /api/mcp） - 本地开发端点：http://localhost:5173/mcp（运行 pnpm dev 自动挂载） - 传输协议：无状态 Streamable HTTP（兼容 MCP 2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05），支持 CORS - 默认安全策略：默认开启 SFW 安全模式（隐藏 18+ 姿势与服装），支持中 / 英双语检索，所有工具均为只读（readOnlyHint: true）",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "💡 自定义代理域名白名单（可选）：/api/proxy 默认放行五大官方 AI 接口域名，并在切换至阿里云百炼（Qwen）或火山方舟（Doubao）时自动开启。若需通过服务端代理转发自定义中转站，可在 Cloudflare 环境变量或 wrangler.jsonc 的 vars.PROXYALLOWEDORIGINS 中配置逗号分隔的来源白名单（支持精确域名与泛子域名，如 https://api.example.com,https://.openai.com）。",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "需要 Node.js 20+ 与 pnpm： ```bash",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 11 个目录、23 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          "comfyui_plugin/  — 源码 / 资源目录",
+          "data/  — 数据文件",
+          "docs/  — 文档",
+          "functions/  — 源码 / 资源目录",
+          "img/  — 源码 / 资源目录",
+          "locales/  — 源码 / 资源目录",
+          "scripts/  — 构建 / 运维脚本",
+          "skills/  — Agent 技能定义",
+          "src/  — 主源代码",
+          "tests/  — 测试",
+          "thumbs/  — 源码 / 资源目录",
+          ".assetsignore  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".oxlintrc.json  — 配置文件",
+          "LICENSE  — 配置文件",
+          "README.ko.md  — 配置文件",
+          "README.md  — 配置文件",
+          "__init__.py  — 配置文件",
+          "_headers  — 配置文件",
+          "components.json  — 配置文件",
+          "index.html  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "TypeScript",
+          "MIT",
+          "ai-art",
+          "character-design",
+          "character-reference",
+          "character-sheet",
+          "chinese",
+          "cloudflare-pages"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 453 行，包含 44 个标题章节。",
+          "章节结构：AI 角色参考与合成工作台 · 中文版（4合1） → 这是什么 → 核心功能 → 1. 四大参考图库（角色卡 / 姿势 / 服装 / 人像） → 2. AI 角色合成台（`/studio`） → 2.5 角色卡创作台（`/character-studio`） `NEW` → 3. ComfyUI 原生自定义节点插件（`comfyui_plugin/`） → 4. 界面语言：中文（默认）/ English / ไทย / 한국어 → 数据规模 → Remote MCP 接入（零安装连接图库数据） → 1. 主流 Agent 工具接入配置 → 1) Codex（OpenAI Codex CLI / App / IDE） → …。",
+          "开篇定位：中文 | 한국어 原创角色卡（1,000 张：13 大分类，正/侧/背三视图 + 隐形人台服装拆解） + 姿势库（1,439 张素体白模 + 1,439 张深度图 Depth） + 服装库（3,224 套：ギア写实 1,407 + Shisei 中国历代 57 套/227 视角 + ギア动漫 1,320 + CharaDB 二次元 440） + 人像库（1,499 位） = 7,162 条参考数据 / 14,022 张本地高清图，另有 1,760 张来源站点参考图，支持 中文 / English / ไทย / 한국어 四语界面，内置 零安装 Remote MCP 服务（/mcp）、角色卡创作"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "13,299 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 18 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/anhao/ai-pose-gallery-zh"
+          ],
+          [
+            "项目官网",
+            "https://ai-pose-gallery.anhao.app"
+          ],
+          [
+            "README 原文",
+            "https://github.com/anhao/ai-pose-gallery-zh#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/anhao/ai-pose-gallery-zh/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/anhao/ai-pose-gallery-zh/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/anhao/ai-pose-gallery-zh/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "sickn33/agentic-awesome-skills": {
+    "asOf": "2026-12-30",
+    "verdict": "agentic-awesome-skills 是 sickn33 开源的项目：4,039+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins（中文定位：超过 3,823 个可重复使用的 AI 代理技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI）。GitHub 55,975 星 / 8,031 fork，Python，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-30。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "4,039+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins",
+          "README 开篇：<!-- registry-sync: version=23.8.0; skills=4039; stars=55898; updatedat=2026-12-29T17:14:56+00:00 -- Agentic Awesome Skills is a library of 4,039+ installable skills for AI coding agents. Each SKILL.md file gives your agent a repeatable way to tackle a task, from reviewing a pull request to planning a database migration. <table <tr",
+          "官方列出的能力：- Name · Agentic Awesome Skills (AAS), formerly Antigravity Awesome Skills. - Official links · GitHub repository · aaskills.tech · Workbench - Licenses · MIT for original code, CC BY 4.0 for original writing. Third-party terms apply to imported skills. - Research · Catalog statistics and downloadable data · Studies using AAS and citation guide. - Independence · AAS is community-run and unaffiliated with any company or organization. <details <summary<strongRelease and distribution details</strong</summary Current release: V23.8.0. AAS Core supports local catalog inspection, agent-owned selection, stack validation, and plan preview. Apply and recovery remain experimental. Read the AAS Core preview guide for local MCP setup and exact trust boundaries. GitHub Releases include AAS Core and its catalog. Prepare a release checkout to run Core locally. npm publication of aascore is permanently d"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "sickn33/agentic-awesome-skills（MIT）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "sickn33"
+          ],
+          [
+            "官网",
+            "https://aaskills.tech/"
+          ],
+          [
+            "创建时间",
+            "2026-01-14"
+          ],
+          [
+            "最近推送",
+            "2026-12-30"
+          ],
+          [
+            "Stars / Forks",
+            "55,975 / 8,031"
+          ],
+          [
+            "Open Issues",
+            "27"
+          ],
+          [
+            "Topics",
+            "agent-skills · agentic-skills · ai-agent-skills · ai-agents · ai-coding · ai-workflows · antigravity · antigravity-skills"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-30），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "sickn33",
+            "role": "1,511 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/sickn33"
+          },
+          {
+            "name": "sck000",
+            "role": "468 次提交",
+            "note": "",
+            "url": "https://github.com/sck000"
+          },
+          {
+            "name": "WHOISABHISHEKADHIKARI",
+            "role": "51 次提交",
+            "note": "",
+            "url": "https://github.com/WHOISABHISHEKADHIKARI"
+          },
+          {
+            "name": "ShianMike",
+            "role": "38 次提交",
+            "note": "",
+            "url": "https://github.com/ShianMike"
+          },
+          {
+            "name": "munir-abbasi",
+            "role": "34 次提交",
+            "note": "",
+            "url": "https://github.com/munir-abbasi"
+          },
+          {
+            "name": "Mohammad-Faiz-Cloud-Engineer",
+            "role": "33 次提交",
+            "note": "",
+            "url": "https://github.com/Mohammad-Faiz-Cloud-Engineer"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "About the project",
+            "desc": "README「About the project」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "Agentic Awesome Skills is a library of 4,039+ installable skills for AI coding agents. Each SKILL.md file gives your agent a repeatable way to tackle a task, from reviewing a pull request to planning a database migration. - Install individual skills with GitHub CLI and pin them to a release. - Installation",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "- Run AAS Core locally with Codex or Claude Code. - Independence · AAS is community-run and unaffiliated with any company or organization. GitHub Releases include AAS Core and its catalog. Prepare a release checkout to run Core locally. npm publication of aascore is permanently disabled.",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "- Add new skills under skills/<skill-name/SKILL.md and follow CONTRIBUTING.md. - Start from the skill template and run npm run validate before a PR. - Keep source PRs free of generated registry artifacts. Skill content and risky guidance require manual logic and safety review alongside automated checks.",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 18 个目录、26 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".agents/  — 源码 / 资源目录",
+          ".chainguard/  — 源码 / 资源目录",
+          ".claude-plugin/  — 源码 / 资源目录",
+          ".githooks/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "apps/  — 源码 / 资源目录",
+          "assets/  — 素材资源",
+          "data/  — 数据文件",
+          "docs/  — 文档",
+          "docs_zh-CN/  — 源码 / 资源目录",
+          "plugins/  — 插件",
+          "schemas/  — 源码 / 资源目录",
+          "scripts/  — 构建 / 运维脚本",
+          "skill_categorization/  — 源码 / 资源目录",
+          "skills/  — Agent 技能定义",
+          "supabase/  — 源码 / 资源目录",
+          "tools/  — 源码 / 资源目录",
+          "verification/  — 源码 / 资源目录",
+          ".env.local.example  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".snyk  — 配置文件",
+          ".vercelignore  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "MIT",
+          "agent-skills",
+          "agentic-skills",
+          "ai-agent-skills",
+          "ai-agents",
+          "ai-coding",
+          "ai-workflows"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 384 行，包含 23 个标题章节。",
+          "章节结构：Agentic Awesome Skills | AI Skills & AAS Core → Start here → Compatible tools → About the project → Table of Contents → Watch the Introduction → Support the Project → Project supporters → AAS Core: Agent-First Preview → Installation → From selection to use → Install selected skills directly → …。",
+          "开篇定位：<!-- registry-sync: version=23.8.0; skills=4039; stars=55898; updatedat=2026-12-29T17:14:56+00:00 -- Agentic Awesome Skills is a library of 4,039+ installable skills for AI coding agents. Each SKILL.md file gives your agent a repeatable way to tackle a task, from reviewing a pull request to planning"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "55,975 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 20 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/sickn33/agentic-awesome-skills"
+          ],
+          [
+            "项目官网",
+            "https://aaskills.tech/"
+          ],
+          [
+            "README 原文",
+            "https://github.com/sickn33/agentic-awesome-skills#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/sickn33/agentic-awesome-skills/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/sickn33/agentic-awesome-skills/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/sickn33/agentic-awesome-skills/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
   }
 }

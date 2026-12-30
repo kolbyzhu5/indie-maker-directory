@@ -1,10 +1,34 @@
-# AI 独立制造所 · 全部产品清单（5379）
+# AI 独立制造所 · 全部产品清单（5390）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-30（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4406）
+## 大众产品（4416）
+
+- **[发现有样](https://style.aidiscover.cn/)** — 开发者 my1977 · AI 工具 / 图片工具 / 效率工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-f1047e.html)
+  AI 个人形象顾问，告诉小样想保留的发长和每天能花的打理时间，用自己的照片试发型、妆容和穿搭，选中喜欢的版本再微调。首次注册可免费体验
+
+- **[CraftLeaf 免费浏览器小工具](https://963239327.github.io/craftleaf-studio/?ref=1c7)** — 开发者 CraftLeaf & Stardust Studio · 图片工具 / 文档办公 / 开发工具 / 浏览器扩展 / 教育学习 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/craftleaf.html)
+  证件照、双语发票和卡牌打印排版三个网页工具，打开就用、不用注册，照片和内容只在浏览器本地处理、不上传：证件照支持美国 2×2 寸、申根 35×45、中国护照 33×48 等规格，单人 4×6 寸冲印版免费无水印；发票 / 报价单 / 收据可导出中英双语 PDF；扑克牌、单词卡、名片按真实尺寸排进 A4 / Letter，带共线裁切线。基础功能免费，Pro 一次买断（证件照 $3.99，发票和卡牌各 $9） - 证件照 - 发票
+
+- **[电商订单自查台](https://gist.github.com/Cedar15243/58b600680f357c84262612df0118ba97)** — 开发者 DODO Code 团队 · AI 工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-b62158.html)
+  免费离线网页工具，用采购单号区分通知重发和疑似重复采购，核对 SKU、数量和运单回传。下载 ZIP 解压后用浏览器打开 order-audit.html，内置 6 个虚构样例，适用一单、一个 SKU、一个包裹。工具和说明有 AI 辅助，说明页含可选的 399 元人工诊断广告
+
+- **[SkyVox](https://github.com/crx1314/skyvox)** — 开发者 crx1314 · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/skyvox.html)
+  开源 AI 桌面智能体，说一句话就能看屏幕、点按钮、打字操控电脑；不用 ChatGPT 账号，支持 19 家国产大模型（智谱/DeepSeek/Kimi/通义等）和本地模型
+
+- **[ZYZHeartbeat](https://github.com/youzhi1701/ZYZHeartbeat)** — 开发者 youzhi1701 · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/zyzheartbeat.html)
+  Windows任务栏网速、内存、显卡、功耗与帧率监控工具（非AI工具）
+
+- **[BranchPaper](https://branchpaper.com/)** — 开发者 h975434105-design · 文档办公 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/branchpaper.html)
+  把课程笔记、读书摘录和本地配图整理成带目录书签的 PDF，下载前可逐页预览 A4 或 Letter，单份免费、无需注册
+
+- **[APEXER 免费电商图视本地预检工具箱](https://apexerai.com/free-tools)** — 开发者 APEXER 团队（杭州） · 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/apexer.html)
+  电商商品图与短视频上架前质检工具箱，内置白底 RGB 255 占比检查、7 平台安全裁切预览、1–10 图批量纯白补边 ZIP、超长详情图避字切图、透明 PNG 黑白底查毛边、XMP/ICC/EXIF 只读诊断与 9:16 短视频安全区预览等 7 款功能，纯浏览器本地运行零上传免登录
+
+- **[采购比价试算台](https://caigou-bijia.sunxiaochuan777.chatgpt.site/)** — 开发者 MyThebs · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-fc2656.html)
+  填两份报价看拆单运费上限，按出餐份数比较两家整箱到货总价，或调运费看三家供货的 7 种组合。网页免费免登录，报价在本地计算，另有 19.90 元 Excel 表和 29.90 元餐饮离线版可选
 
 - **[Appidge](https://appidge.com/zh/)** — 开发者 zyonlab · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/appidge.html)
   Mac 分应用代理工具，让单个应用走你自己的代理、直连或禁止联网，看得到每条连接是哪个程序发起的，不是 VPN，不含节点，需 macOS 26 和 Apple 芯片，免费试用 7 天，之后 9.99 美元买断
@@ -38,6 +62,12 @@
 
 - **[ReaderMarkdown](https://readermarkdown.pages.dev/)** — 开发者 zollero · 图片工具 / 文档办公 / 浏览器扩展 / 教育学习 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/readermarkdown.html)
   Chrome Markdown 阅读与编辑工具，支持将文档、图片、Mermaid 图表和公式导出成单个离线 HTML 文件，也可导出 PDF，收件人无需安装插件即可阅读 HTML
+
+- **[双联送货单试印](https://excel-serial-rows.lihaopeng94.chatgpt.site/#slips)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-01fd74.html)
+  双联送货单免费下固定3页A4试印PDF，0008至0010，顾客和店家各手写同号1联，离线版改店名和首号2.90元，未上架仅询价
+
+- **[年会双联券试抽](https://excel-serial-rows.lihaopeng94.chatgpt.site/#tickets)** — 开发者 数码工具使用资料店 · 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-2ff89c.html)
+  年会抽奖网页可免费试抽8个示例号，不重复，可看同号双联签到券，完整离线版支持1至500人，报价12元，未上架仅询价
 
 - **[数字标签连续编号](https://excel-serial-rows.lihaopeng94.chatgpt.site/)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-583623.html)
   数字标签排号网页，从 0099 自动排到 0100 时保留开头的 0，免费排两批，每批最多 20 个号码，可免费下载 A4 标签 PDF
@@ -5070,6 +5100,18 @@
 - **[EOR 雇主服务成本计算器](https://chinaabroadguide.com/eor-cost-calculator/)** — 开发者 Owen Zhang · 免费工具 · 已上线 · 收录 2026-10-18 · [详情页](https://indiemaker.cn/p/eor.html)
   输入员工薪资和雇佣国家，实时对比 Deel、Remote、Playroll 三大 EOR 平台月度总成本（含雇主社保税估算），中文界面，免费无需注册
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 Owen Zhang · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-18 · [详情页](https://indiemaker.cn/p/ai-5de374.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 Owen Zhang · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-18 · [详情页](https://indiemaker.cn/p/project-36294c.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 Owen Zhang · 开发工具 · 已上线 · 收录 2026-10-18 · [详情页](https://indiemaker.cn/p/project-6ce463.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 Owen Zhang · 浏览器扩展 · 已上线 · 收录 2026-10-18 · [详情页](https://indiemaker.cn/p/project-6ce8e3.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[Textus](https://textus.catvinci.com)** — 开发者 ChengAoShen · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/textus.html)
   所见即所得的 Markdown 编辑器，支持公式、表格和 Mermaid，可选 AI 写作助手逐句给出修改建议，支持 DeepSeek 等 20 多家模型和 Ollama 本地模型；免费开源，无需账号，支持 macOS、Windows、Linux
 
@@ -5105,18 +5147,6 @@
 
 - **[LayoutKeeper](https://github.com/tumingke0/LayoutKeeper)** — 开发者 tumingke0 · 免费工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/layoutkeeper.html)
   Mac 外接屏窗口布局恢复工具，拔掉显示器再插回，窗口自动回到原来的位置和桌面（Space），家里公司换着接不同的显示器也行；还能用键盘亮度键直接调外接屏亮度，免费开源
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 tumingke0 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/ai-90de29.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 tumingke0 · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/project-e8579f.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 tumingke0 · 开发工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/project-a063f6.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 tumingke0 · 浏览器扩展 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/project-a06875.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[NanoBrowser](https://github.com/zhoujungis/NanoBrowser)** — 开发者 zhoujungis · AI 工具 / 效率工具 / 开发工具 / 浏览器扩展 · 已上线 · 收录 2026-10-16 · [详情页](https://indiemaker.cn/p/nanobrowser.html)
   轻量桌面浏览器，复用系统已装的 WebView2 引擎，图形界面与无头两个可执行文件都在 4.5 MB 左右，另附一个可通过 MCP 让 AI 工具驱动的无头自动化浏览器；目前提供 Windows 安装包
@@ -15245,7 +15275,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（300）
+## 独立游戏（301）
+
+- **[游戏英语 GameEnglish](https://gameenglish.cn/)** — 开发者 1234-i · 教育学习 / 游戏娱乐 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/gameenglish.html)
+  英语场景练习网站。首页可免登录练四句，手机点词、电脑打字，逐句获得反馈。登录后可探索完整课程，部分课程与功能需会员
 
 - **[三国：攻城略地 Three Kingdoms: Conquest Rush](https://icodewoodsgames.github.io/go/sanguo-conquest-rush-playgama.html?ref=1c7)** — 开发者 iCodeWoods · AI 工具 / 开发工具 / 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/three-kingdoms-conquest-rush.html)
   浏览器里玩的三国抢城小游戏，在 Playgama 上玩，国内可以打开；从自己的城拖到别人的城就出兵，一笔划过几座城还能合兵，一局两到四分钟；枪骑弓互相克制，可以生擒敌将收入麾下，15 场战役从黄巾军打到赤壁，另有自由征战和今日之战；免费、含广告、无需注册，请用电脑浏览器打开，游戏内有中文（Playgama 页面为英文）；武将头像由 AI 生成，代码和文字由 AI 辅助编写
