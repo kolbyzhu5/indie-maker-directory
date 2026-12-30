@@ -1,10 +1,43 @@
-# AI 独立制造所 · 全部产品清单（5325）
+# AI 独立制造所 · 全部产品清单（5348）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-30（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4365）
+## 大众产品（4384）
+
+- **[Lyrimuse](https://yudaotor.github.io/lyrimuse/zh/)** — 开发者 Khalil · 音视频 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/lyrimuse.html)
+  Mac桌面歌词软件，支持QQ音乐、网易云音乐、Apple Music、Spotify等30款播放器，有桌面歌词、菜单栏歌词、灵动岛歌词和触控栏歌词，支持翻译和读音，免费开源，macOS 14以上可用
+
+- **[地图查询 MapChaxun](https://www.mapchaxun.cn/)** — 开发者 落落 · 效率工具 / 生活服务 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/mapchaxun.html)
+  中文地理与时间查询工具，提供北京时间校准、经纬度查询、海拔查询、世界时间、时差计算等功能（免费）
+
+- **[AlbumPorter](https://maxhan7.github.io/albumporter/#zh)** — 开发者 MaxHan7 · 图片工具 / 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/albumporter.html)
+  在本机合并家人的 Google 相册 Takeout 备份，相同原件只存一份，同名相册按账号保留，每人可单独导出自己的照片和离线相册（Windows 版 Chrome 或 Edge，免费公测）
+
+- **[灵码英语朗读宝](https://ld.joyfulyears.cn/)** — 开发者 灵码行空 · 音视频 / 教育学习 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-693d7e.html)
+  成人英语跟读微信小程序，每天五句实用英语，支持原声示范、逐句录音、回听、发音评分与单词词色反馈；部分免费，完整练习可在微信搜索产品全名使用
+
+- **[灵码英语听写宝](https://btx.joyfulyears.cn/)** — 开发者 灵码行空 · 教育学习 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-68e57d.html)
+  英语听写微信小程序，按教材选词、自动报词，孩子纸笔听写后可拍照辅助批改，部分免费，进阶权益以小程序为准
+
+- **[AP中转站](https://sub.ap-sub.com)** — 开发者 AP中转站运营者 · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/ap.html)
+  统一接入 GPT/Claude/Gemini/DeepSeek/GLM/Kimi/Qwen/MiniMax，兼容 OpenAI/Anthropic，支持 Claude Code/Codex/Cursor，按量计费的 API 中转服务
+
+- **[四时在线塔罗抽牌](https://www.isishi.com/explore/tarot-reading)** — 开发者 四时 Sishi 团队 · 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-b991e0.html)
+  单张塔罗练习，无需登录即可从 78 张原创牌中随机抽一张正位牌，查看牌图、牌义和一条行动建议，适合写抽牌日记（免费）
+
+- **[AllAIPrice](https://allaiprice.com/zh)** — 开发者 AllAIPrice · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/allaiprice.html)
+  独立第三方全球 AI 订阅与 API 实时比价及鉴真网站，覆盖跨区官价、71 档编程套餐、32 项零股权初创云额度与 IQR 价格箱体去噪，零卖号零买榜，附开源本地零上传验真 CLI 与 20 工具免 Key MCP
+
+- **[Amazon EU/UK VAT Invoice Auditor](https://amazon-vat.metamirror.club/?utm_source=github&utm_medium=directory&utm_campaign=1c7_chinese_indie_20261229)** — 开发者 MetaMirror Tools · 浏览器扩展 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/amazon-eu-uk-vat-invoice-auditor.html)
+  Chrome 浏览器本地亚马逊欧英 VAT 税票审计与德国 E-Rechnung XML 核对插件，100% 本地运行不上传数据，一键导出审计底稿与发票 ZIP（v1.1.4）
+
+- **[Coupang 韩国财税对账插件](https://coupang.metamirror.club/?utm_source=github&utm_medium=directory&utm_campaign=1c7_chinese_indie_20261229)** — 开发者 MetaMirror Tools · 开发工具 / 浏览器扩展 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/coupang.html)
+  Chrome 浏览器本地 Coupang 采购凭证与分离配送 VAT 4 表对账插件，支持 2027-01-01 韩国一般课税/HomeTax 核对，零上传服务器（v1.3.2）
+
+- **[CloseTG Channels（中文 Telegram 频道搜索）](https://channels.closetg.cc)** — 开发者 ardour11121231 · AI 工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/closetg-channels-telegram.html)
+  免登录网页搜索 9.8 万中文 Telegram 频道与正文，收录 16 个主题页、/llms.txt、.md/.json 接口与零鉴权远程 MCP 端点（POST /mcp）
 
 - **[OpenPCManager（开放电脑管家）](https://openpcmanager.com)** — 开发者 WebCasa · 开发工具 / 生活服务 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/openpcmanager.html)
   开源、默认离线的 Windows 10/11 电脑管家，内置 102 条公开清理规则、只读空间地图、Defender 安全中心、统一恢复中心与 16 个只读本地 MCP 工具，免费无广告且不装第三方内核驱动
@@ -68,6 +101,27 @@
 
 - **[发前查](https://faqiancha.acutecargo256.chatgpt.site/)** — 开发者 zeykmz · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-8509df.html)
   发方案前，可按免费清单逐项排查 Word 页眉、Excel 隐藏工作表和 PPT 演讲者备注里的旧客户名，付费离线版支持批量检查自己的文件
+
+- **[Word Search Maker](https://zoomygames.com/games/word-search-game)** — 开发者 ZoomyGames · 游戏娱乐 / 教育学习 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/word-search-maker.html)
+  老师和家长输入自己的单词,就能得到一张可打印的英文找单词(word search)练习纸,也可以让孩子直接在浏览器里玩。另有 100 关和 37 个主题。免费,无需注册,网站为英文。
+
+- **[CueParcel](https://cueparcel.glisteningaspen64.chatgpt.site/zh-hans.html)** — 开发者 Corsico Studio · 免费工具 / 音视频 / 教育学习 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/cueparcel.html)
+  交付多语言课程时,按课次和语言核对 SRT 或 WebVTT 文件名,找出漏交或重复的字幕。网页清单工具免费,无需注册,桌面版另售。
+
+- **[Rollpair Check](https://rollpair.jason-yzy036.chatgpt.site/zh)** — 开发者 Rollpair · 图片工具 / 免费工具 / 效率工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/rollpair-check.html)
+  从 Google 相册搬到本地后,对比改过名的 JPEG 和 Takeout 原图,找出拍摄日期变了的照片。无需登录或上传,免费版每包可导出三张。
+
+- **[MyType FYI](https://mytypefyi.app/)** — 开发者 MyType FYI Team · 游戏娱乐 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/mytype-fyi.html)
+  从多组虚构头像中选择喜欢的面孔,体验视觉偏好趣味测验。
+
+- **[开工前|独立开发者出海需求挖掘](https://before-build-fieldnotes.mistygrove4096.chatgpt.site/)** — 开发者 开工前 · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-8b49be.html)
+  商家说拣三十多件货得打十六张纸,值得花周末写个插件吗?「开工前」让 AI 助手对照海外用户的原帖和软件更新记录,看看今天还有哪一步在手工做。两份样稿可直接看,完整 Skill 39.90 元买断。
+
+- **[OneTradeJournal](https://onetradejournal.com/)** — 开发者 Sanju Joseph (Softscotch) · AI 工具 / 免费工具 / 效率工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/onetradejournal.html)
+  Free trading journal for Indian traders: F&O, intraday, swing and positional; import any broker file. AI from ₹299/mo.
+
+- **[TT Banner](https://ttbanner.com/)** — 开发者 TT Banner · 图片工具 / 免费工具 / 音视频 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/tt-banner.html)
+  Free browser TikTok banner maker: design a 1920x1080 profile banner, split a photo into 3/6/9 posts, or cut a clip into a video banner.
 
 - **[纸桥试印台](https://zhuankuai.com/s/wei-xin-yong-hu-blpw/site-e26478d3)** — 开发者 Alysia311 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-29 · [详情页](https://indiemaker.cn/p/project-7e1a89.html)
   长截图分页打印工具，免费把一张图分成最多 12 页 A4，打印前对照上一页末尾和下一页开头，可切换三种留白，另有付费电脑离线版可将多张长图各存成一份 PDF
@@ -1220,6 +1274,9 @@
 
 - **[号通查](https://524900.xyz)** — 开发者 langgoo5249-a11y · 未分类 · 已上线 · 收录 2026-12-24 · [详情页](https://indiemaker.cn/p/project-0e7acb.html)
   号码二要素与法人号码核验的提交前预检工具，检查姓名、手机号及法人核验资料格式并提供核验指引（不做姓名与号码一致性核验结论）
+
+- **[RunWhere（润哪儿）](https://runwhere.org/)** — 开发者 RunWhere 团队 · 效率工具 / 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/runwhere.html)
+  32 国官方签证、居留与移民政策数据查询站，提供 22 国工签/欧盟蓝卡法定薪资门槛对比、32 国永居与入籍基线表、75 项 2026–2029 政策生效日历（支持 .ics 订阅）及 1,166 条一手政府来源指南，免费免登录
 
 - **[AI多多网](https://aiduoduo.cc)** — 开发者 RogueAI2077 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-23 · [详情页](https://indiemaker.cn/p/ai-c08238.html)
   ChatGPT、Claude、Gemini、Grok 订阅比价与费用测算网站，支持多地区官方价对照、年付回本与加购临界点计算、AI 使用教程与 IP 连通性检测，免登录直接使用；核心测算逻辑与本机 API/SSE 延迟检测 CLI 已开源
@@ -4983,6 +5040,18 @@
 - **[LayoutKeeper](https://github.com/tumingke0/LayoutKeeper)** — 开发者 tumingke0 · 免费工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/layoutkeeper.html)
   Mac 外接屏窗口布局恢复工具，拔掉显示器再插回，窗口自动回到原来的位置和桌面（Space），家里公司换着接不同的显示器也行；还能用键盘亮度键直接调外接屏亮度，免费开源
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 tumingke0 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/ai-90de29.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 tumingke0 · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/project-e8579f.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 tumingke0 · 开发工具 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/project-a063f6.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 tumingke0 · 浏览器扩展 · 已上线 · 收录 2026-10-17 · [详情页](https://indiemaker.cn/p/project-a06875.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[NanoBrowser](https://github.com/zhoujungis/NanoBrowser)** — 开发者 zhoujungis · AI 工具 / 效率工具 / 开发工具 / 浏览器扩展 · 已上线 · 收录 2026-10-16 · [详情页](https://indiemaker.cn/p/nanobrowser.html)
   轻量桌面浏览器，复用系统已装的 WebView2 引擎，图形界面与无头两个可执行文件都在 4.5 MB 左右，另附一个可通过 MCP 让 AI 工具驱动的无头自动化浏览器；目前提供 Windows 安装包
 
@@ -5108,18 +5177,6 @@
 
 - **[AI Hairstyle Fit](https://aihairstylefit.com/)** — 开发者 AnshengHu · AI 工具 / 图片工具 · 已上线 · 收录 2026-10-15 · [详情页](https://indiemaker.cn/p/ai-hairstyle-fit.html)
   男士 AI 发型预览工具，上传正面照并可选填写偏好，对比新发型与原图，查看日常打理建议并生成理发卡；生成需登录，符合条件且完成验证的新账号可获 10 积分体验一次预览，后续按需购买积分包，无订阅；照片和结果 24 小时后清理
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 AnshengHu · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-15 · [详情页](https://indiemaker.cn/p/ai-04c295.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 AnshengHu · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-15 · [详情页](https://indiemaker.cn/p/project-9df7b4.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 AnshengHu · 开发工具 · 已上线 · 收录 2026-10-15 · [详情页](https://indiemaker.cn/p/project-3d5fd5.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 AnshengHu · 浏览器扩展 · 已上线 · 收录 2026-10-15 · [详情页](https://indiemaker.cn/p/project-3d6455.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[Copyla](https://copyla.elazer.wang)** — 开发者 石头（杭州） · 图片工具 / 效率工具 / 免费工具 · 已上线 · 收录 2026-10-14 · [详情页](https://indiemaker.cn/p/copyla.html)
   Mac 剪贴板管理工具，数据完全存在本机、无需账号，支持全文搜索历史、多项按顺序一次贴回、Pinboard 常用片段和本机 OCR，14 天免费试用后 ¥79 买断
@@ -13101,7 +13158,10 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（665）
+## 程序员版（666）
+
+- **[AskPull](https://askpull.app/)** — 开发者 AskPull · AI 工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/askpull.html)
+  AI 回答数据接口和 MCP，把问题发到豆包、DeepSeek、元宝、千问、Kimi、文心、ChatGPT 等平台的网页和 App，返回用户看到的回答、引用来源和搜索词，还能统计品牌被提到的比例；报价免费，按有效回答付费，每条 $0.0016 起，采集失败不收费
 
 - **[PeelCSS](https://anthony-pan.github.io/peelcss/?lang=zh)** — 开发者 Anthony-Pan · 图片工具 / 开发工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/peelcss.html)
   CSS 布局调试工具，自动删减 HTML 和 CSS，逐像素复测溢出、重叠或换行，导出单个复现文件，可离线使用，也提供 Playwright 命令行版
@@ -15098,7 +15158,16 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（295）
+## 独立游戏（298）
+
+- **[混沌秘境](https://www.bilibili.com/toy/hundunmijing/index.html)** — 开发者 符渊工作室 · 图片工具 / 游戏娱乐 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-ce67aa.html)
+  发在B站的像素动作肉鸽《混沌秘境》，单人或最多4人配技能碎片刷地牢，游戏类Toy限成年用户
+
+- **[灵码奇境 JoyGameKit](https://www.joygamekit.com/games/)** — 开发者 灵码行空 · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/joygamekit.html)
+  网页游戏作品展厅，现有三款作品试玩入口，包括森林动作游戏《翠影回响》；试玩免费，源码授权另行询价
+
+- **[Sevoke Games](https://sevoke.com/)** — 开发者 lanxingye · 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/sevoke-games.html)
+  浏览器小游戏门户，按竞速、益智、动作等分类发现合作游戏，页面提供中英文玩法、操作说明及设备适配信息，部分游戏由第三方提供并包含广告（免费）
 
 - **[海鹦扫雷和 NerionX 小游戏](https://nerionx.com/games/)** — 开发者 小简的软件铺 · 游戏娱乐 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/nerionx.html)
   从海图中央找出 22 枚水雷，声呐只能用一次。同页还有纸鹤湾、橘子小蛇、梅枝数独和狐岭五子棋，电脑和手机均可在 itch.io 免费游玩，无需注册
