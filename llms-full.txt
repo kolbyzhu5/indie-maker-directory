@@ -1,13 +1,85 @@
-# AI 独立制造所 · 全部产品清单（5435）
+# AI 独立制造所 · 全部产品清单（5469）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
 > 更新时间：2026-12-31（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4454）
+## 大众产品（4482）
+
+- **[今夜有名](https://jinyeyouming.ovoidoats7.chatgpt.site/)** — 开发者 砚台实验室 · 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-aac0fe.html)
+  年会抽奖演练工具，用 36 个虚构名字练习三人中奖、单席递补，免费打印领奖样表和开场清单，免登录
+
+- **[InpaintX](https://inpaintx.itea.dev/)** — 开发者 isixe · AI 工具 / 图片工具 / 效率工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/inpaintx.html)
+  开源的 AI 图片修复工具，支持蒙版绘制、区域识别、文本选区三种模式，专注于擦除图片里的水印和杂物
+
+- **[SacShark 口袋鲨鱼](https://sacshark.com/zh)** — 开发者 Miles · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/sacshark.html)
+  能对话的电脑 AI 助手，可以整理文件、做表格、记会议，出门时也能用手机让家里的电脑干活。免费，需要自备 AI 账号或 Key，支持 Windows、Mac 和 Linux
+
+- **[Excel 跨表匹配批量生成 Word（档案签免费限定体验）](https://xubaiji-excel-word-demo.realisle256.chatgpt.site)** — 开发者 叙白集 · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/excel-word.html)
+  用固定虚构 A/B 样例免费体验跨表编号核对、异常拦截和生成可编辑中文 Word、审计 CSV；中英双语界面，无需注册或上传资料，AI 辅助开发并经独立实测，正式版尚未上架
+
+- **[CreaseRay](https://roamloop.github.io/creaseray/#zh)** — 开发者 RoamLoop · 图片工具 / 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/creaseray.html)
+  裸眼 3D 转角屏与折纸样张工具，拖入照片即可在浏览器生成 90° 转角破框与全景窗实时预览，支持导出可打印 A4 折纸 PDF 与离线单文件分享页，浏览器本地处理无需注册
+
+- **[开场十六秒](https://gala-title-studio.chicladle32.chatgpt.site/)** — 开发者 menucciperch871-cmd · 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-949455.html)
+  羊年年会片头工具，填入活动名和祝福语就能免费试播两种开场，兼容的浏览器可在本机导出带配乐的 16 秒横屏样片，也可单独保存片尾图。另有付费定制
+
+- **[限重压图](https://fit-pixels-desk.chicladle32.chatgpt.site/)** — 开发者 menucciperch871-cmd · 图片工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-80e5cf.html)
+  批量图片压缩工具，给报名照或商品图设每张的 KB 上限，在本机一次处理最多 30 张，只打包达标图片并附 CSV 清单，可免费下载离线版
+
+- **[门前客流](https://doorway-flow-lab.chicladle32.chatgpt.site/)** — 开发者 menucciperch871-cmd · 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-7f9fc9.html)
+  门店客流核对工具，导入匿名轨迹 CSV，拖动门宽、逐次回放，定位哪条轨迹漏算了一次进店，免费导出明细。附 4 段公开样片的核对结果，另有付费定制询价
+
+- **[Stream Week Atlas 直播周表](https://etorchard-csv.activecherry16.chatgpt.site/stream-week/?lang=zh-Hant)** — 开发者 ET Orchard Tools · 音视频 / 效率工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/stream-week-atlas.html)
+  主播按自己的时区填一周最多 14 场直播，按观众所在城市换算日期和时间，免费逐城导出无水印 PNG、复制 Discord 时间戳，批量出图另购（繁中及英文界面）
+
+- **[Stocktake Review 盘点核对](https://etorchard-csv.activecherry16.chatgpt.site/stocktake/?lang=zh-Hans&example=yes)** — 开发者 ET Orchard Tools · 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/stocktake-review.html)
+  比对盘点前后的两份 Shopify 库存 CSV 和实盘表，分开列出期间有变动的商品和数量差异，不回写库存，每表 1 万行及 10 MiB 内可免费核对，英文离线版另购
+
+- **[VerdadeGuard](https://github.com/verdade-notes/VerdadeGuard)** — 开发者 守真（山东潍坊安丘） · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/verdadeguard.html)
+  单个 exe、1281 个功能的免安装开源 Windows 电脑管家（Go 编写，零依赖）
+
+- **[订单表合并](https://workbench-lab-7n4x.starsx174.chatgpt.site/merge?demo=1)** — 开发者 试用工坊 · 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-245a93.html)
+  在浏览器本地合并最多 12 份 Excel 或 CSV，只去掉整行重复项。同一订单退款前后的不同金额都保留，可在导出的复核表中追溯到原文件和记录号。免费，无需注册
+
+- **[免费额度雷达](https://radar.batjyu.top/)** — 开发者 Kaw4d · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-23ef93.html)
+  打开即查40项官方免费额度，标注核验日期与是否绑卡，选免费层不用逐家翻文档
+
+- **[五百羅漢](https://500arhats.com/zh-tw)** — 开发者 酷約科技（香港）有限公司 · 未分类 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-d3ccaf.html)
+  免費瀏覽器 3D 線上殿堂，收有 500 尊原創羅漢（500 張不重複的臉）與 8 座燈塔，免下載、免註冊打開網頁即可沿著長廊漫步參觀並尋找最像自己的一尊；電腦與手機皆支援鍵盤、滑鼠或觸控操作（需 WebGL 2）。若要購買羅漢卡才需帳號；殿中的燈是虛擬的，不代辦實體點燈
+
+- **[面试龙](https://mianshilong.com/)** — 开发者 SPACELUX · AI 工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-898184.html)
+  面向求职者的 AI 实时面试助手，免登录可听题、练追问、逐题复盘，云端转录与 AI 回答目前仅限受邀内测
+
+- **[KiwiPix](https://www.kiwipix.app/zh)** — 开发者 侯小猴 · AI 工具 / 图片工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/kiwipix.html)
+  离线图片处理，全能 AI 修图工作台，支持 MCP 调用
+
+- **[KiwiDoc](https://www.kiwidoc.app/zh)** — 开发者 侯小猴 · 文档办公 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/kiwidoc.html)
+  PDF 编辑、压缩、格式转换与内容识别，100% 本地离线，支持 MCP 调用
+
+- **[字幕巡检](https://zimu-xunjian-xiaoz-20261229.blossomingmouse32.chatgpt.site/)** — 开发者 肖智雄 · 音视频 / 效率工具 / 浏览器扩展 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-e46b22.html)
+  在浏览器本地检查 SRT 字幕序号、时间码、空字幕和重叠，导出问题清单；无需上传字幕文件
+
+- **[TallyDiff 订单对账](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&via=indiedev)** — 开发者 whm8016 · 文档办公 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/tallydiff.html)
+  网店订单与收款核对工具，按单号合并分笔和退款，标出单边记录和金额差异。浏览器本地处理，CSV 每表 500 行免费，Excel 版 9 美元买断
+
+- **[Week记](https://github.com/gy4jjtzd58-dot/weekji)** — 开发者 gy4jjtzd58-dot · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/week.html)
+  不用记得打开的备忘录，按 Win + D 回到 Windows 桌面就能看到本周安排，输入“连续三周每周五下午开组会”就能一次排好三次组会，免费、离线可用
 
 - **[calcdream](https://calcdream.com/zh-hans)** — 开发者 SHIANGFORD LABS · 生活服务 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/calcdream.html)
   免费在线计算器合集，197 个，涵盖美加税后工资、房贷、数学和健康，能展开看每一步怎么算，免注册，填的数不上传
+
+- **[ParcelBench 跨境运费试算器](https://zhuankuai.com/o/bread/u00kh7JZu)** — 开发者 星光智 · 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/parcelbench.html)
+  给外贸团队核对计费重的离线工具，单箱版免费，多箱版可对比逐箱与整票计费并导出报价，19.90 元买断（英文界面，附中文操作指引）
+
+- **[Excel 分表防错助手](https://zhuankuai.com/o/bread/u2JyoqXXC)** — 开发者 星光智 · 文档办公 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/excel-0bf8ad.html)
+  给各部门发名单前，在电脑上对照总表核查串组、漏行和不该发出的列
+
+- **[翻面词卡与错词复练](https://zhuankuai.com/o/bread/uk1dFGP21)** — 开发者 星光智 · 未分类 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-064bf5.html)
+  粘贴自己的词表，翻面自测，下一轮只练刚才没记住的词
+
+- **[工程收支与回款表](https://zhuankuai.com/o/bread/u4YbM8kx)** — 开发者 星光智 · 未分类 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-ed4658.html)
+  给项目经办人用的离线工具，按工地分别算到期未收，再汇总，避免超收掩盖欠款
 
 - **[年会大屏计分与主持台](https://zhuankuai.com/o/bread/uJ7dN7mOi)** — 开发者 星光智 · 开发工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/project-a4c756.html)
   给年会主持人用的 Windows 离线计分台，误加分能撤销，两队单轮免费，9.90 元买断版可为 2 至 12 队分轮记分、向观众独立投屏并导出赛果
@@ -171,6 +243,9 @@
 - **[TabPico](https://tabpico.pages.dev/zh/)** — 开发者 zollero · 效率工具 / 浏览器扩展 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/tabpico.html)
   免费 Chrome 标签页管理扩展，可按访问顺序切回刚看的标签，从桌面聊天或邮件打开的链接能先在小窗预览，再移回主窗口
 
+- **[两张券谁出钱](https://excel-serial-rows.lihaopeng94.chatgpt.site/#coupons)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-d786a0.html)
+  Excel优惠分摊表，按账单明细核对商家和平台各承担多少，少填5元会提示，10行样表免费下载编辑，按列名代做每张9.90元，最多10行6列，未上架仅询价
+
 - **[Excel 业绩表试算](https://excel-serial-rows.lihaopeng94.chatgpt.site/#sales)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/excel-028362.html)
   Excel业绩表提供固定样表，可免费下载编辑，改销售额会重算实收和达成率，按你确认的算法代做每张9.90元，最多10行6列，未上架仅询价
 
@@ -181,7 +256,7 @@
   双联送货单免费下固定3页A4试印PDF，0008至0010，顾客和店家各手写同号1联，离线版改店名和首号2.90元，未上架仅询价
 
 - **[年会双联券试抽](https://excel-serial-rows.lihaopeng94.chatgpt.site/#tickets)** — 开发者 数码工具使用资料店 · 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-2ff89c.html)
-  年会抽奖网页可免费试抽8个示例号，不重复，可看同号双联签到券，完整离线版支持1至500人，报价12元，未上架仅询价
+  年会签到抽奖工具，免费试抽8个示例号，电脑离线套装9.90元，分桌签到最多450人，451至500人需自备号码抽奖，未上架仅询价
 
 - **[数字标签连续编号](https://excel-serial-rows.lihaopeng94.chatgpt.site/)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-583623.html)
   数字标签排号网页，从 0099 自动排到 0100 时保留开头的 0，免费排两批，每批最多 20 个号码，可免费下载 A4 标签 PDF
@@ -908,6 +983,9 @@
 
 - **[ShutterSplit](https://kkm6744.github.io/shutter-split/?lang=zh)** — 开发者 kkm6744 · 图片工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/shuttersplit.html)
   图片对比工具，把两张图做成能拖动的离线网页。放大到想让人看的地方再导出，对方打开就能看到那处细节
+
+- **[Setsmith](https://will21133.github.io/zh/setsmith/)** — 开发者 will21133 · 开发工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/setsmith.html)
+  定性比较分析（fsQCA）软件，从校准、真值表一直做到论文里的组态表，打开网页就能用，也有 Mac、Windows、Linux 安装包
 
 - **[Plotsmith](https://will21133.github.io/zh/plotsmith/)** — 开发者 will21133 · 文档办公 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/plotsmith.html)
   论文配图软件，粘贴 Excel 数据画误差棒和拟合曲线，按期刊尺寸导出矢量 PDF，中文不乱码
@@ -3294,6 +3372,9 @@
 - **[EditImageText](https://editimagetext.org)** — 开发者 Wujie Li · 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/editimagetext.html)
   在线改掉截图、海报、菜单、商品图里的文字，保留原字体、光影与宽高比；Google 登录送 2 个免费积分，之后按需购买一次性积分包，无订阅
 
+- **[AudioGrab](https://github.com/Yang-YTY123/audiograb-video-audio-extractor)** — 开发者 Yang-YTY123 · 音视频 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/audiograb.html)
+  Windows 视频转 MP3 工具，批量从视频提取 192 kbps 音频，支持可选的多段剪辑与拼接，离线、免费开源（MIT）
+
 - **[Lidless](https://yang-yty123.github.io/screen-off-keep-awake/)** — 开发者 Yang-YTY123 · AI 工具 / 文档办公 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-07 · [详情页](https://indiemaker.cn/p/lidless.html)
   Windows 笔记本熄屏挂机小工具，真正关掉内屏背光（不是把亮度调到 0），电脑仍全速运行，整夜跑 AI 推理、编译、渲染不中断；按任意键秒亮且不锁屏，MIT 开源免费
 
@@ -4085,6 +4166,9 @@
 
 - **[饭响](https://fanxiang.cc)** — 开发者 饭响 · 免费工具 · 已上线 · 收录 2026-11-21 · [详情页](https://indiemaker.cn/p/project-6ca77d.html)
   中文低粉创作者变现路线站，联盟项目库收录国内外 50 多个推广计划，每个按官方页写清佣金比例、分多久、提现门槛和收款方式，另有网盘拉新教程和变现问答，免费免注册
+
+- **[TikTokVDL](https://tiktokvdl.com/)** — 开发者 Ceelog · 图片工具 / 音视频 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-11-21 · [详情页](https://indiemaker.cn/p/tiktokvdl.html)
+  免费免注册的公开 TikTok 视频与 /photo/ 图文幻灯片浏览器保存工具，粘贴分享链接即可解析 MP4（支持无水印源流）与幻灯片图片，无需安装 App 或浏览器扩展；提供英/阿/西/法/葡/日 6 种界面语言，站内含展示广告，仅支持公开可访问内容
 
 - **[CleanBit](https://getcleanbit.app/zh/)** — 开发者 Ceelog · AI 工具 / 免费工具 · 已上线 · 收录 2026-11-21 · [详情页](https://indiemaker.cn/p/cleanbit.html)
   Mac App Store 沙盒磁盘清理工具，无需 root 也不装后台进程；每一项缓存、Xcode/node_modules 项目产物、AI 会话与应用残留都会先写明是什么和删了有什么影响，确认后才动手，待确认项一律移入废纸篓可放回。扫描和前 2 次清理免费，提供订阅与一次买断
@@ -5040,6 +5124,18 @@
 - **[漫匣 Manxia](https://github.com/LexianLix/manxia)** — 开发者 LexianLix · 浏览器扩展 / 教育学习 · 已上线 · 收录 2026-10-24 · [详情页](https://indiemaker.cn/p/manxia.html)
   注重书籍质感的 Flutter 漫画阅读器，3D 书架与插件阅读室，支持本地导入和离线阅读
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 LexianLix · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-24 · [详情页](https://indiemaker.cn/p/ai-f82461.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 LexianLix · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-24 · [详情页](https://indiemaker.cn/p/project-a96030.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 LexianLix · 开发工具 · 已上线 · 收录 2026-10-24 · [详情页](https://indiemaker.cn/p/project-1c1cf2.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 LexianLix · 浏览器扩展 · 已上线 · 收录 2026-10-24 · [详情页](https://indiemaker.cn/p/project-1c2171.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[Companest 伴境](https://github.com/Owen-Teng/companest)** — 开发者 Owen Teng · 滕新阳 — 与 Robinson AI Lab 共建 · AI 工具 / 开发工具 · 开发中 · 收录 2026-10-23 · [详情页](https://indiemaker.cn/p/companest.html)
   Windows AI 工作伙伴应用，通过房间、角色和事项板组织邮件上下文、回复草稿与后续变化；当前可查看虚构数据演示，安装包与源码尚未公开
 
@@ -5108,18 +5204,6 @@
 
 - **[这图能改](https://hugehard.app/apps/this-pic-can-change/)** — 开发者 HugeHard Studio · 图片工具 / 音视频 / 免费工具 · 开发中 · 收录 2026-10-22 · [详情页](https://indiemaker.cn/p/project-a69c7c.html)
   iPhone 图片视频工具箱，把任意视频转成可设为动态壁纸的实况照片（Live Photo），还能把图片压缩到指定文件大小、视频压缩、视频转 GIF、格式转换和改尺寸，普通处理全在手机本机完成不上传；iOS 17+，App Store 审核中，现可通过 TestFlight 公开测试免费体验
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 HugeHard Studio · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-22 · [详情页](https://indiemaker.cn/p/ai-bdc3e9.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 HugeHard Studio · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-22 · [详情页](https://indiemaker.cn/p/project-d5c1d0.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 HugeHard Studio · 开发工具 · 已上线 · 收录 2026-10-22 · [详情页](https://indiemaker.cn/p/project-9754cd.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 HugeHard Studio · 浏览器扩展 · 已上线 · 收录 2026-10-22 · [详情页](https://indiemaker.cn/p/project-97594d.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[Notebook Generator](https://www.notebookgenerator.com/zh-CN/)** — 开发者 tusunsun · 文档办公 / 效率工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-10-21 · [详情页](https://indiemaker.cn/p/notebook-generator.html)
   免费生成可打印的笔记本、手帐、日历 PDF，100 多种内页模板与多种纸张尺寸，可导出对折装订的小册子，无需注册，PDF 在浏览器本地生成
@@ -13368,7 +13452,25 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（675）
+## 程序员版（681）
+
+- **[Rowseam CSV Check](https://github.com/KanoKeine/rowseam-csv-check)** — 开发者 KanoKeine · 开发工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/rowseam-csv-check.html)
+  零依赖的 Node.js 命令行工具，本地核对 CSV，按原始行号报告重复编号和类型错误，附 8 组导入测试文件及预期结果
+
+- **[Agent Storefront](https://roamloop.github.io/storefront/#zh)** — 开发者 RoamLoop · AI 工具 / 生活服务 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/agent-storefront.html)
+  购物 Agent 的本地 UCP/MCP 结账调试沙箱，支持导入商品 CSV、按精确规格试算运费与模拟税费并导出可复验 JSON 小票，也支持通过 uvx agent-storefront mcp 免安装接入客户端（不发起真实下单或扣款）
+
+- **[Agent Context Diff](https://github.com/shengtenghou4-star/agent-context-diff)** — 开发者 Shengteng Hou · AI 工具 / 开发工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/agent-context-diff.html)
+  同一份代码换到另一个 Git 工作树，Codex 怎么少读了一条规则？用两份启动记录对照，找出漏掉的指令文件和被截断的内容
+
+- **[AibotOps Community](https://www.jyops.cn/products/aibotops.html)** — 开发者 晋元网络团队（郑州） · AI 工具 / 效率工具 / 开发工具 / 社交社区 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/aibotops-community.html)
+  开源 Linux 运维面板，收到飞书告警后可用 AI 解读 CPU、内存和根分区占用率，从对应主机卡片打开网页 SSH 终端排查。Docker Compose 自托管，社区版最多管理 3 台主机
+
+- **[RouteGuard](https://github.com/Anthony-Pan/routeguard-macos)** — 开发者 Anthony-Pan · 未分类 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/routeguard.html)
+  Mac 菜单栏分流工具，让指定域名的 HTTPS 请求走自备的 WireGuard 隧道，关掉一组就断开该组的代理连接，其他组可继续用，支持离线预演
+
+- **[Slimsmith](https://github.com/will21133/slimsmith)** — 开发者 will21133 · AI 工具 / 开发工具 / 社交社区 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/slimsmith.html)
+  清理 Claude Code 和 Codex 占用的硬盘，旧聊天瘦身后能一字不差地还原，还能找出多余的项目副本，支持 Mac 和 Windows
 
 - **[Cantori 和鸣](https://github.com/Victor-Xiaoyu-Ye/Cantori)** — 开发者 Xiaoyu Ye · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-12-31 · [详情页](https://indiemaker.cn/p/cantori.html)
   多 Agent 协同评审桌面工具，把手头的 Codex、Claude Code、OpenCode、Gemini CLI 等编程 Agent 带着各自已有的会话放进同一场会议，支持独立评审、轮流讨论与导出会议记录。提供 macOS 和 Windows 版本，免费供非商业使用

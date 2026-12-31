@@ -45207,5 +45207,1145 @@
     ],
     "_generated": true,
     "_source": "github-api"
+  },
+  "KeygraphHQ/shannon": {
+    "asOf": "2026-12-31",
+    "verdict": "shannon 是 KeygraphHQ 开源的项目：Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production（中文定位：Shannon 是一位针对 Web 应用程序和 API 的 AI 渗透测试人员）。GitHub 55,823 星 / 6,589 fork，TypeScript，AGPL-3.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-31。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production",
+          "README 开篇：[!NOTE] Git worktrees, run limits and OpenAI cyber access checks: scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts. <div align=\"center\" <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/github-banner-dark.png\"",
+          "官方列出的能力：Shannon is an autonomous AI pentester developed by Keygraph. It performs security testing of web applications and their underlying APIs by combining source-code analysis with live exploitation. Shannon analyzes your web application's source code to identify potential attack vectors, then uses browser automation and command-line tools to execute real exploits against the running application and its APIs. Only vulnerabilities with a working proof-of-concept are included in the final report. Shannon is the agent. This repository is Shannon, the open-source pentester you run yourself. The same Shannon also powers Keygraph's commercial editions, Pro and Enterprise. See Editions for how Shannon compares with Pro, Enterprise, and the Community Program. <a id=\"why-shannon-exists\"</a <details <summary<strongWhy Shannon Exists</strong</summary Thanks to tools like Claude Code and Cursor, your team"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "KeygraphHQ/shannon（AGPL-3.0）"
+          ],
+          [
+            "主语言",
+            "TypeScript"
+          ],
+          [
+            "作者 / 组织",
+            "KeygraphHQ（组织）"
+          ],
+          [
+            "官网",
+            "https://keygraph.io/"
+          ],
+          [
+            "创建时间",
+            "2025-09-27"
+          ],
+          [
+            "最近推送",
+            "2026-12-30"
+          ],
+          [
+            "Stars / Forks",
+            "55,823 / 6,589"
+          ],
+          [
+            "Open Issues",
+            "30"
+          ],
+          [
+            "Topics",
+            "ai-penetration-testing · ai-security · api-security · appsec · ci-cd · cybersecurity · devsecops · ethical-hacking"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-31），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "ajmallesh",
+            "role": "125 次提交",
+            "note": "",
+            "url": "https://github.com/ajmallesh"
+          },
+          {
+            "name": "ezl-keygraph",
+            "role": "122 次提交",
+            "note": "",
+            "url": "https://github.com/ezl-keygraph"
+          },
+          {
+            "name": "george-keygraph",
+            "role": "47 次提交",
+            "note": "",
+            "url": "https://github.com/george-keygraph"
+          },
+          {
+            "name": "keygraphVarun",
+            "role": "35 次提交",
+            "note": "",
+            "url": "https://github.com/keygraphVarun"
+          },
+          {
+            "name": "Khaushik-keygraph",
+            "role": "10 次提交",
+            "note": "",
+            "url": "https://github.com/Khaushik-keygraph"
+          },
+          {
+            "name": "nelliekeygraph",
+            "role": "3 次提交",
+            "note": "",
+            "url": "https://github.com/nelliekeygraph"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "What is Shannon?",
+            "desc": "README「What is Shannon?」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "Key Capabilities",
+            "desc": "README「Key Capabilities」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "About Keygraph",
+            "desc": "README「About Keygraph」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "基本用法",
+            "desc": "Git worktrees, run limits and OpenAI cyber access checks: scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts. This repository is Shannon: the full open-source agent, run locally from your command line. - Run Shannon",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 14 个目录、24 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".agents/  — 源码 / 资源目录",
+          ".claude-plugin/  — 源码 / 资源目录",
+          ".claude/  — 源码 / 资源目录",
+          ".cursor-plugin/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "LICENSES/  — 源码 / 资源目录",
+          "apps/  — 源码 / 资源目录",
+          "assets/  — 素材资源",
+          "benchmark/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "plugins/  — 插件",
+          "repos/  — 源码 / 资源目录",
+          "sample-reports/  — 源码 / 资源目录",
+          "workspaces/  — 源码 / 资源目录",
+          ".dockerignore  — 配置文件",
+          ".env.example  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".npmrc  — 配置文件",
+          ".releaserc.json  — 配置文件",
+          "CLAUDE.md  — 配置文件",
+          "COVERAGE.md  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "TypeScript",
+          "AGPL-3.0",
+          "ai-penetration-testing",
+          "ai-security",
+          "api-security",
+          "appsec",
+          "ci-cd",
+          "cybersecurity"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 404 行，包含 27 个标题章节。",
+          "章节结构：Shannon is an autonomous, AI pentester for web applications and APIs. → Table of Contents → What is Shannon? → Shannon in Action → Quick Start → Prerequisites → Run Shannon → Configure credentials with the interactive wizard. → Run a pentest against a source-available target. → Key Capabilities → CI/CD Integrations → GitHub Actions → …。",
+          "开篇定位：[!NOTE] Git worktrees, run limits and OpenAI cyber access checks: scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts. <div align=\"center\" <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/github-banner-dark.png\""
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "55,823 星，社区关注度较高",
+          "采用 AGPL-3.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 20 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/KeygraphHQ/shannon"
+          ],
+          [
+            "项目官网",
+            "https://keygraph.io/"
+          ],
+          [
+            "README 原文",
+            "https://github.com/KeygraphHQ/shannon#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/KeygraphHQ/shannon/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/KeygraphHQ/shannon/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/KeygraphHQ/shannon/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "soxoj/maigret": {
+    "asOf": "2026-12-31",
+    "verdict": "maigret 是 soxoj 开源的项目：🕵️‍♂️ Collect a dossier on a person by username from 30K websites（中文定位：🕵️‍♂️ 从 30K 网站按用户名收集某人的档案）。GitHub 42,701 星 / 3,563 fork，Python，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-31。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+          "README 开篇：<div align=\"center\" <div </a </a",
+          "官方列出的能力：- Supports 30,000+ sites (see full list). A default run checks the 500 highest-ranked sites by traffic; pass -a to scan everything, or --tags to narrow by category/country. - Embeddable in Python projects — import maigret and run searches programmatically (see library usage). - Extracts all available information about the account owner from profile pages and site APIs, including links to other accounts. - Performs recursive search using discovered usernames and other IDs. - Allows filtering by tags (site categories, countries). - Detects and partially bypasses blocks, censorship, and CAPTCHA. - Fetches an auto-updated site database from GitHub each run (once per 24 hours), and falls back to the built-in database if offline. - Works with Tor and I2P websites; able to check domains. - Ships with a web interface for browsing results as a graph and downloading reports in every format from a "
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "soxoj/maigret（MIT）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "soxoj"
+          ],
+          [
+            "官网",
+            "https://maigret.app/gh"
+          ],
+          [
+            "创建时间",
+            "2020-06-27"
+          ],
+          [
+            "最近推送",
+            "2026-12-31"
+          ],
+          [
+            "Stars / Forks",
+            "42,701 / 3,563"
+          ],
+          [
+            "Open Issues",
+            "71"
+          ],
+          [
+            "Topics",
+            "cli · cybersecurity · identification · information-gathering · infosec · investigation · open-source · osint"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-31），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "soxoj",
+            "role": "938 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/soxoj"
+          },
+          {
+            "name": "kustermariocoding",
+            "role": "190 次提交",
+            "note": "",
+            "url": "https://github.com/kustermariocoding"
+          },
+          {
+            "name": "juliosuas",
+            "role": "50 次提交",
+            "note": "",
+            "url": "https://github.com/juliosuas"
+          },
+          {
+            "name": "7677865466",
+            "role": "32 次提交",
+            "note": "",
+            "url": "https://github.com/7677865466"
+          },
+          {
+            "name": "Copilot",
+            "role": "24 次提交",
+            "note": "",
+            "url": "https://github.com/apps/copilot-swe-agent"
+          },
+          {
+            "name": "fen0s",
+            "role": "22 次提交",
+            "note": "",
+            "url": "https://github.com/fen0s"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "Main features",
+            "desc": "README「Main features」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "About",
+            "desc": "README「About」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "Already ran the In one minute steps? You're set. Below are alternative methods. Don't want to install anything? Use the community Telegram bot.",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "maigret username ```",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "Add or fix new sites surgically in data.json (no json.load/json.dump), then run ./utils/updatesitedata.py to regenerate sites.md and the database metadata, and open a pull request. For more details, see the CONTRIBUTING guide and development docs. Release history: CHANGELOG.md.",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 9 个目录、23 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".githooks/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "docs/  — 文档",
+          "maigret/  — 源码 / 资源目录",
+          "pyinstaller/  — 源码 / 资源目录",
+          "snap/  — 源码 / 资源目录",
+          "static/  — 源码 / 资源目录",
+          "tests/  — 测试",
+          "utils/  — 源码 / 资源目录",
+          ".dockerignore  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".readthedocs.yaml  — 配置文件",
+          "CHANGELOG.md  — 配置文件",
+          "CITATION.cff  — 配置文件",
+          "CODE_OF_CONDUCT.md  — 配置文件",
+          "CONTRIBUTING.md  — 配置文件",
+          "Dockerfile  — 配置文件",
+          "Installer.bat  — 配置文件",
+          "LICENSE  — 配置文件",
+          "Makefile  — 配置文件",
+          "README.fr.md  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "MIT",
+          "cli",
+          "cybersecurity",
+          "identification",
+          "information-gathering",
+          "infosec",
+          "investigation"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 443 行，包含 56 个标题章节。",
+          "章节结构：Maigret → Sponsors → Contents → In one minute → Main features → Trusted by → Demo → Video → Reports → Installation → Windows → Cloud Shells → …。",
+          "开篇定位：<div align=\"center\" <div </a </a"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "42,701 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 20 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/soxoj/maigret"
+          ],
+          [
+            "项目官网",
+            "https://maigret.app/gh"
+          ],
+          [
+            "README 原文",
+            "https://github.com/soxoj/maigret#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/soxoj/maigret/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/soxoj/maigret/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/soxoj/maigret/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "hatchet-dev/hatchet": {
+    "asOf": "2026-12-31",
+    "verdict": "hatchet 是 hatchet-dev 开源的项目：🪓 An orchestration engine for background tasks, AI agents, and durable workflows（中文定位：🪓 用于后台任务、AI 代理和持久工作流程的编排引擎）。GitHub 8,650 星 / 591 fork，Go，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-31。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+          "README 开篇：<div align=\"center\" <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/hatchetlogodark.svg\" </picture </a"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "hatchet-dev/hatchet（MIT）"
+          ],
+          [
+            "主语言",
+            "Go"
+          ],
+          [
+            "作者 / 组织",
+            "hatchet-dev（组织）"
+          ],
+          [
+            "官网",
+            "https://hatchet.run"
+          ],
+          [
+            "创建时间",
+            "2023-12-15"
+          ],
+          [
+            "最近推送",
+            "2026-12-31"
+          ],
+          [
+            "Stars / Forks",
+            "8,650 / 591"
+          ],
+          [
+            "Open Issues",
+            "65"
+          ],
+          [
+            "Topics",
+            "concurrency · dag · distributed · distributed-systems · durable-execution · event-driven · fastapi · golang"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-31），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "abelanger5",
+            "role": "781 次提交",
+            "note": "",
+            "url": "https://github.com/abelanger5"
+          },
+          {
+            "name": "mrkaye97",
+            "role": "762 次提交",
+            "note": "",
+            "url": "https://github.com/mrkaye97"
+          },
+          {
+            "name": "grutt",
+            "role": "605 次提交",
+            "note": "",
+            "url": "https://github.com/grutt"
+          },
+          {
+            "name": "mnafees",
+            "role": "310 次提交",
+            "note": "",
+            "url": "https://github.com/mnafees"
+          },
+          {
+            "name": "juliusgeo",
+            "role": "156 次提交",
+            "note": "",
+            "url": "https://github.com/juliusgeo"
+          },
+          {
+            "name": "igor-kupczynski",
+            "role": "137 次提交",
+            "note": "",
+            "url": "https://github.com/igor-kupczynski"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "What is Hatchet?",
+            "desc": "README「What is Hatchet?」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "Hatchet Features",
+            "desc": "README「Hatchet Features」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "[Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) features",
+            "desc": "README「[Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) features」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "To run Hatchet locally, the fastest path for setup is to install the Hatchet CLI (on MacOS, Linux or WSL) - note that this requires Docker installed locally to work: curl -fsSL https://install.hatchet.run/install.sh | bash",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "To run Hatchet locally, the fastest path for setup is to install the Hatchet CLI (on MacOS, Linux or WSL) - note that this requires Docker installed locally to work: For some end-to-end examples of workflows you can build with Hatchet, check out our cookbooks. - Priority so that critical tasks can run before tasks which aren't latency sensitive, like backfill jobs",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "Please let us know what you're interested in working on in the #contributing channel on Discord. This will help us shape the direction of the project and will make collaboration much easier!",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 17 个目录、26 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".claude/  — 源码 / 资源目录",
+          ".cursor/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          ".greptile/  — 源码 / 资源目录",
+          "api-contracts/  — 源码 / 资源目录",
+          "api/  — API 层",
+          "assets/  — 素材资源",
+          "build/  — 源码 / 资源目录",
+          "cmd/  — 源码 / 资源目录",
+          "contributing/  — 源码 / 资源目录",
+          "examples/  — 示例代码",
+          "frontend/  — 源码 / 资源目录",
+          "hack/  — 源码 / 资源目录",
+          "internal/  — 源码 / 资源目录",
+          "pkg/  — 源码 / 资源目录",
+          "sdks/  — 源码 / 资源目录",
+          "sql/  — 源码 / 资源目录",
+          ".editorconfig  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitguardian.yaml  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".golangci.yml  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Go",
+          "MIT",
+          "concurrency",
+          "dag",
+          "distributed",
+          "distributed-systems",
+          "durable-execution",
+          "event-driven"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 153 行，包含 15 个标题章节。",
+          "章节结构：An orchestration engine for background tasks, AI agents, and durable workflows → What is Hatchet? → Get started quickly → When should I use Hatchet? → Hatchet Features → Background Tasks → Task orchestration and workflows → Scale → Monitoring, observability, and management → [Hatchet Cloud](https://cloud.hatchet.run?utm_source=github&utm_medium=readme) features → Documentation → Community & Support → …。",
+          "开篇定位：<div align=\"center\" <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/hatchetlogodark.svg\" </picture </a"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "8,650 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 13 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/hatchet-dev/hatchet"
+          ],
+          [
+            "项目官网",
+            "https://hatchet.run"
+          ],
+          [
+            "README 原文",
+            "https://github.com/hatchet-dev/hatchet#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/hatchet-dev/hatchet/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/hatchet-dev/hatchet/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/hatchet-dev/hatchet/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "bytedance/deer-flow": {
+    "asOf": "2026-12-31",
+    "verdict": "deer-flow 是 bytedance 开源的项目：An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours（中文定位：一个开源的长期 SuperAgent 工具，用于研究、编码和创建）。GitHub 88,089 星 / 12,629 fork，Python，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-31。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours",
+          "README 开篇：English | 中文 | 日本語 | Français | Русский | Português | 한국어 On February 28th, 2026, DeerFlow claimed the 🏆 #1 spot on GitHub Trending following the launch of version 2. Thanks a million to our incredible community — you made this happen! 💪🔥 DeerFlow (Deep Exploration and Efficient Research Flow) is an open-source super agent harness that orchestrates sub-agents, memory, and sandboxes to do almost anything — powered by extensible skills. https://github.com/user-attachments/assets/a8bcadc4-e040-4cf2-8fda-dd768b999c18"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "bytedance/deer-flow（MIT）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "bytedance（组织）"
+          ],
+          [
+            "官网",
+            "https://deerflow.tech"
+          ],
+          [
+            "创建时间",
+            "2025-05-07"
+          ],
+          [
+            "最近推送",
+            "2026-12-31"
+          ],
+          [
+            "Stars / Forks",
+            "88,089 / 12,629"
+          ],
+          [
+            "Open Issues",
+            "963"
+          ],
+          [
+            "Topics",
+            "agent · agentic · agentic-framework · agentic-workflow · ai · ai-agents · deep-research · harness"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-31），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "MagicCube",
+            "role": "610 次提交",
+            "note": "",
+            "url": "https://github.com/MagicCube"
+          },
+          {
+            "name": "WillemJiang",
+            "role": "346 次提交",
+            "note": "",
+            "url": "https://github.com/WillemJiang"
+          },
+          {
+            "name": "hetaoBackend",
+            "role": "258 次提交",
+            "note": "",
+            "url": "https://github.com/hetaoBackend"
+          },
+          {
+            "name": "hyeonsang010716",
+            "role": "207 次提交",
+            "note": "",
+            "url": "https://github.com/hyeonsang010716"
+          },
+          {
+            "name": "henry-byted",
+            "role": "203 次提交",
+            "note": "",
+            "url": "https://github.com/henry-byted"
+          },
+          {
+            "name": "AnnaSuSu",
+            "role": "151 次提交",
+            "note": "",
+            "url": "https://github.com/AnnaSuSu"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "能拿来干什么",
+        "paras": [
+          "README 未列出明确的功能清单。官方描述：An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours"
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "``bash git clone https://github.com/bytedance/deer-flow.git cd deer-flow make setup # interactive wizard: writes config.yaml and .env (about 2 minutes) ` Then start DeerFlow with Docker (recommended) or run it locally: ``bash",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "Then start DeerFlow with Docker (recommended) or run it locally: Run make doctor after setting model credentials. It reports obvious placeholder | Published extensions and installation | Extension directory |",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "We welcome contributions! Please see CONTRIBUTING.md for development setup, workflow, and guidelines.",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 12 个目录、26 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".agent/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "backend/  — 源码 / 资源目录",
+          "contracts/  — 源码 / 资源目录",
+          "deploy/  — 源码 / 资源目录",
+          "docker/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "examples/  — 示例代码",
+          "frontend/  — 源码 / 资源目录",
+          "scripts/  — 构建 / 运维脚本",
+          "skills/  — Agent 技能定义",
+          "tests/  — 测试",
+          ".dockerignore  — 配置文件",
+          ".env.example  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".pre-commit-config.yaml  — 配置文件",
+          "AGENTS.md  — 配置文件",
+          "CHANGELOG.md  — 配置文件",
+          "CHANGELOG_zh.md  — 配置文件",
+          "CLAUDE.md  — 配置文件",
+          "CODE_OF_CONDUCT.md  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "MIT",
+          "agent",
+          "agentic",
+          "agentic-framework",
+          "agentic-workflow",
+          "ai",
+          "ai-agents"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 196 行，包含 18 个标题章节。",
+          "章节结构：Official Website → Sister Projects → BytePlus Agent Plan → InfoQuest → One-Line Agent Setup → Quick Start → Docker → Local development → From Deep Research to Super Agent Harness → Guides → Recommended Models → More Documentation → …。",
+          "开篇定位：English | 中文 | 日本語 | Français | Русский | Português | 한국어 On February 28th, 2026, DeerFlow claimed the 🏆 #1 spot on GitHub Trending following the launch of version 2. Thanks a million to our incredible community — you made this happen! 💪🔥 DeerFlow (Deep Exploration and Efficient Research Flow) is"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "88,089 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 18 个技术主题，定位明确"
+        ],
+        "watch": [
+          "963 个 open issues，问题积压较多"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/bytedance/deer-flow"
+          ],
+          [
+            "项目官网",
+            "https://deerflow.tech"
+          ],
+          [
+            "README 原文",
+            "https://github.com/bytedance/deer-flow#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/bytedance/deer-flow/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/bytedance/deer-flow/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/bytedance/deer-flow/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "OpenBMB/MiniCPM-o": {
+    "asOf": "2026-12-31",
+    "verdict": "MiniCPM-o 是 OpenBMB 开源的项目：See, listen, and speak while thinking and acting（中文定位：在思考和行动时看、听、说）。GitHub 27,921 星 / 2,192 fork，Python，Apache-2.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2026-12-31。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "See, listen, and speak while thinking and acting",
+          "README 开篇：<div align=\"center\" &emsp; </p </p",
+          "官方列出的能力：<p align=\"center\" <a href=\"./assets/minicpmo5dot5/duplexradar.png\"<img src=\"./assets/minicpmo5dot5/radar-spacer.svg\" alt=\"\" width=\"13%\" height=\"1\"<img src=\"./assets/minicpmo5dot5/duplexradar.png\" alt=\"MiniCPM-o 5.5 · Full-duplex benchmark radar chart\" width=\"70%\"</a </p <details <summary<strongFull-duplex audiovisual, speech, and agent benchmarks</strong</summary ![MiniCPM-o 5.5 · Full-duplex audiovisual, speech and agent benchmark results](./assets/minicpmo5dot5/duplextable.png) </details"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "OpenBMB/MiniCPM-o（Apache-2.0）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "OpenBMB（组织）"
+          ],
+          [
+            "官网",
+            "未填写"
+          ],
+          [
+            "创建时间",
+            "2024-01-29"
+          ],
+          [
+            "最近推送",
+            "2026-12-31"
+          ],
+          [
+            "Stars / Forks",
+            "27,921 / 2,192"
+          ],
+          [
+            "Open Issues",
+            "82"
+          ],
+          [
+            "Topics",
+            "minicpm · minicpm-o · minicpm-v · multi-modal"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2026-12-31），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "yiranyyu",
+            "role": "275 次提交",
+            "note": "",
+            "url": "https://github.com/yiranyyu"
+          },
+          {
+            "name": "iceflame89",
+            "role": "70 次提交",
+            "note": "",
+            "url": "https://github.com/iceflame89"
+          },
+          {
+            "name": "tc-mb",
+            "role": "60 次提交",
+            "note": "",
+            "url": "https://github.com/tc-mb"
+          },
+          {
+            "name": "YuzaChongyi",
+            "role": "47 次提交",
+            "note": "",
+            "url": "https://github.com/YuzaChongyi"
+          },
+          {
+            "name": "bokesyo",
+            "role": "43 次提交",
+            "note": "",
+            "url": "https://github.com/bokesyo"
+          },
+          {
+            "name": "LDLINGLINGLING",
+            "role": "42 次提交",
+            "note": "",
+            "url": "https://github.com/LDLINGLINGLING"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "Full-duplex omni-modal interaction and agent capabilities",
+            "desc": "README「Full-duplex omni-modal interaction and agent capabilities」章节，详见官方仓库文档。"
+          },
+          {
+            "title": "Foundational capabilities across different modalities",
+            "desc": "README「Foundational capabilities across different modalities」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "<table <thead <tr <th align=\"left\"Section</th <th align=\"left\"Resources</th </tr </thead <tbody <tr <td rowspan=\"2\"<strongPlatform and API</strong</td <td<a href=\"https://platform.modelbest.ai/playground/duplex\"Official Platform</a&nbsp;<sub(<a href=\"https://platform.modelbest.ai/playground/duplex\" title=\"Official Platform (Global)\"Global</a&nbsp;/&nbsp;<a href=\"https://platform.modelbest.cn/playground/duplex\" title=\"Official Platform (Mainland China)\"CN</a)</sub</td </tr <tr <td<a href=\"https:/",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "<p align=\"center\" <a href=\"https://youtu.be/VZRT1rIzvOo\"<img src=\"./assets/minicpmo5dot5/videocover.png\" alt=\"MiniCPM-o 5.5 demo video cover\" width=\"800\"</a </p",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 7 个目录、7 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".github/  — GitHub 工作流与模板",
+          "assets/  — 素材资源",
+          "docs/  — 文档",
+          "eval_mm/  — 源码 / 资源目录",
+          "finetune/  — 源码 / 资源目录",
+          "omnilmm/  — 源码 / 资源目录",
+          "web_demos/  — 源码 / 资源目录",
+          ".gitignore  — 配置文件",
+          "LICENSE  — 配置文件",
+          "README.md  — 配置文件",
+          "README_zh.md  — 配置文件",
+          "chat.py  — 配置文件",
+          "requirements.txt  — 配置文件",
+          "requirements_o2.6.txt  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "Apache-2.0",
+          "minicpm",
+          "minicpm-o",
+          "minicpm-v",
+          "multi-modal"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 281 行，包含 16 个标题章节。",
+          "章节结构：News → MiniCPM-o 5.5 → Highlights → Quick start → Examples → Evaluation → Full-duplex omni-modal interaction and agent capabilities → Foundational capabilities across different modalities → MiniCPM-V 4.7 → Significantly Advancing the Performance–Efficiency Pareto Frontier → Model overview → Earlier updates → …。",
+          "开篇定位：<div align=\"center\" &emsp; </p </p"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "27,921 星，社区关注度较高",
+          "采用 Apache-2.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 4 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/OpenBMB/MiniCPM-o"
+          ],
+          [
+            "README 原文",
+            "https://github.com/OpenBMB/MiniCPM-o#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/OpenBMB/MiniCPM-o/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/OpenBMB/MiniCPM-o/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/OpenBMB/MiniCPM-o/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
   }
 }
