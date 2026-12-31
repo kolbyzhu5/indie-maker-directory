@@ -4,30 +4,238 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2026-12-31T15:13:59.924Z",
-  "upstreamHash": "bd6e159eee531a744b6b2dc1155d9e6013c650a7a6b621c62e05db8ad72b1371",
+  "generatedAt": "2026-12-31T20:30:25.861Z",
+  "upstreamHash": "039e3b57e028c8584d435d9399c6cd109c1e68969c6b0e96d993b84f19745a34",
   "counts": {
-    "total": 5469,
-    "main": 4482,
-    "programmer": 681,
-    "game": 306,
+    "total": 5482,
+    "main": 4492,
+    "programmer": 682,
+    "game": 308,
     "custom": 306
   },
   "categoryCounts": {
-    "免费工具": 1752,
-    "AI 工具": 1894,
-    "图片工具": 1035,
+    "AI 工具": 1903,
+    "图片工具": 1039,
+    "音视频": 978,
+    "开发工具": 1178,
+    "浏览器扩展": 771,
+    "免费工具": 1759,
+    "文档办公": 691,
+    "生活服务": 201,
     "效率工具": 765,
-    "文档办公": 690,
-    "开发工具": 1169,
-    "浏览器扩展": 768,
-    "音视频": 977,
-    "生活服务": 200,
     "教育学习": 311,
-    "社交社区": 181,
-    "游戏娱乐": 347
+    "社交社区": 182,
+    "游戏娱乐": 348
   },
   "projects": [
+    {
+      "id": "main-20261231-小满研究所-年会照片快闪",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "小满研究所",
+      "city": "",
+      "makerLinks": [],
+      "name": "年会照片快闪",
+      "url": "https://nianhui.surge.sh",
+      "status": "online",
+      "description": "年会开场视频制作工具，填公司名、选 4 到 20 张照片，在电脑浏览器里自动出一条 23 秒或 29 秒的 1080P 快闪，照片不上传。可以免费试做，成片带水印；去水印版 9.90 元，还没开卖（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "开发工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-小满研究所-照片转拼豆图纸",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "小满研究所",
+      "city": "",
+      "makerLinks": [],
+      "name": "照片转拼豆图纸",
+      "url": "https://xiaoman-bead.surge.sh",
+      "status": "online",
+      "description": "拼豆图纸生成器，把宠物或人像照片转成带 MARD 色号的图纸，附镜像图和每种颜色要几颗豆，免费、免注册，照片只在浏览器里处理（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "开发工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-小满研究所-整机标题照妖镜",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "小满研究所",
+      "city": "",
+      "makerLinks": [],
+      "name": "整机标题照妖镜",
+      "url": "https://xiaoman-title.surge.sh",
+      "status": "online",
+      "description": "电脑整机商品标题核对工具，粘贴标题就标出处理器、显卡、内存、硬盘哪一样没说清，并写好可以直接发给客服的问句，免费、免注册，偶尔会认错，以卖家文字回复为准（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-小满研究所-朋友圈九宫格",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "小满研究所",
+      "city": "",
+      "makerLinks": [],
+      "name": "朋友圈九宫格",
+      "url": "https://xiaoman-nine.surge.sh",
+      "status": "online",
+      "description": "拼图工具，放 3 张照片，出 9 张能连成一幅的图，免费、免注册（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-hxy-0214-排排章",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "hxy-0214",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hxy-0214"
+        }
+      ],
+      "name": "排排章",
+      "url": "https://pin-parade.able-civet-1129.chatgpt.site/?lang=zh",
+      "status": "online",
+      "description": "输入痛包展示窗和徽章尺寸，比较三种排法，免费导出等大 A4 定位纸样",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-hxy-0214-麦回",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "hxy-0214",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hxy-0214"
+        }
+      ],
+      "name": "麦回",
+      "url": "https://crumb-desk.able-civet-1129.chatgpt.site/",
+      "status": "online",
+      "description": "在虚构烘焙店里问可颂几点出炉，切换到店员接手回复，还能修改 40 条常见问答并当场试问。两款均由 AI 辅助开发",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-kinglongxxx-feedlatch-多仓盘点",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "kinglongxxx",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kinglongxxx"
+        }
+      ],
+      "name": "FeedLatch 多仓盘点",
+      "url": "https://feedlatch.pages.dev/zh?src=indiezh",
+      "status": "online",
+      "description": "门店用两份 CSV 按货号和仓库对账，找出总数相抵的盘盈盘亏，区分漏盘和实盘为零，免费在浏览器导出中文复核清单，英文商用套件另购",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-selfboot-tonebook",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "selfboot",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/selfboot"
+        }
+      ],
+      "name": "Tonebook",
+      "url": "https://tonebookhair.com/",
+      "status": "online",
+      "description": "给染发师用的 iPhone 和 iPad 配方册，按客户保存每碗用量和成品照片，回访时能单独缩放一碗配方，官网提供免费计算器和可打印配方卡（英文）",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-kumopoint-kumopoint",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "KumoPoint",
+      "city": "",
+      "makerLinks": [],
+      "name": "KumoPoint",
+      "url": "https://kumopoint.com",
+      "status": "online",
+      "description": "打开网页，让 AI 在一台真的电脑上替你做网页、写文档、整理文件；可以用云电脑（约 0.14 元一小时起），也可以接自己的 Mac 或 Linux，手机上能接着看",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "文档办公",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261231-blynkai-安心退休",
+      "edition": "main",
+      "addedAt": "2026-12-31",
+      "maker": "BlynkAI",
+      "city": "",
+      "makerLinks": [],
+      "name": "安心退休",
+      "url": "https://retire.blynkai.app/zh/",
+      "status": "online",
+      "description": "填入已有积蓄、退休后的生活费和养老金，就能算出每月还要存多少钱，也能对比早几年或晚几年退休的差别",
+      "extraLinks": [],
+      "categories": [
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20261231-砚台实验室-今夜有名",
       "edition": "main",
@@ -1370,6 +1578,39 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20261231-seeyouwzy-sketch-jarvis",
+      "edition": "programmer",
+      "addedAt": "2026-12-31",
+      "maker": "seeyouwzy-sketch",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/seeyouwzy-sketch"
+        }
+      ],
+      "name": "Jarvis",
+      "url": "https://github.com/seeyouwzy-sketch/Jarvis/releases/tag/v0.1.0",
+      "status": "online",
+      "description": "跟随 Mac 版 Codex 会话的桌宠。鼠标移上去，可以请另一个 AI 检查最近的代码改动，或从多轮讨论中找出遗漏的前提，再把意见带回原会话。应用免费，需登录所选 CLI，首版支持 Apple 芯片、macOS 14 及以上 - [源码（MITNC-1.0）](https://github.com/seeyouwzy-sketch/Jarvis) · [67 秒演示](https://github.com/seeyouwzy-sketch/Jarvis/releases/download/v0.1.0/Jarvis-Demo-zh-CN.mp4)",
+      "extraLinks": [
+        {
+          "label": "源码（MITNC-1.0）",
+          "url": "https://github.com/seeyouwzy-sketch/Jarvis"
+        },
+        {
+          "label": "67 秒演示",
+          "url": "https://github.com/seeyouwzy-sketch/Jarvis/releases/download/v0.1.0/Jarvis-Demo-zh-CN.mp4"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261231-kanokeine-rowseam-csv-check",
       "edition": "programmer",
       "addedAt": "2026-12-31",
@@ -1587,6 +1828,44 @@
         "文档办公",
         "效率工具",
         "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261231-小满研究所-十年后的亲戚",
+      "edition": "game",
+      "addedAt": "2026-12-31",
+      "maker": "小满研究所",
+      "city": "",
+      "makerLinks": [],
+      "name": "十年后的亲戚",
+      "url": "https://xiaoman-relative.surge.sh",
+      "status": "online",
+      "description": "除夕饭桌答题小游戏，10 道题看你十年后会变成哪种长辈，8 种结果，约两分钟，能存成海报（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20261231-小满研究所-忙就别回来了",
+      "edition": "game",
+      "addedAt": "2026-12-31",
+      "maker": "小满研究所",
+      "city": "",
+      "makerLinks": [],
+      "name": "忙就别回来了",
+      "url": "https://xiaoman-chat.surge.sh",
+      "status": "online",
+      "description": "聊天式互动故事，妈妈发来三条消息，怎么回，后面就怎么走，12 种结局（AI 辅助开发）",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "社交社区"
       ],
       "source": "upstream"
     },
@@ -1810,7 +2089,7 @@
       ],
       "name": "ZYZHeartbeat",
       "url": "https://github.com/youzhi1701/ZYZHeartbeat",
-      "status": "online",
+      "status": "inactive",
       "description": "Windows任务栏网速、内存、显卡、功耗与帧率监控工具（非AI工具）",
       "extraLinks": [],
       "categories": [
@@ -1933,7 +2212,7 @@
       "name": "图货报价单",
       "url": "https://tuhuo-quote.triplebead16.chatgpt.site/",
       "status": "online",
-      "description": "带图报价单工具，按货号批量配图，缺哪张就补哪张，可导出带图 Excel 或打印成 PDF。网页免登录试用 5 款商品，电脑离线版每批最多 300 行，当前版本 39 元买断",
+      "description": "带图报价单工具，按货号批量配图，缺哪张就补哪张，可导出带图 Excel 或打印成 PDF。网页可看带水印的报价单效果图，电脑离线版每批最多 300 行，当前版本 39 元买断",
       "extraLinks": [],
       "categories": [
         "文档办公"
