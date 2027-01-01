@@ -4,7 +4,7 @@ import { buildPanel, detectIntent, EXAMPLE_QUERIES, composeTaskQuery, novelTaskR
 import { createSearchIndex, rankProjects, relevantSlice, detectConstraints, constraintLabel, CONSTRAINTS, CONSTRAINT_KEYS } from "./search-rank.js";
 import { toCandidate, validAiResponse, AI_MAX_CANDIDATES } from "./ai-search-core.js";
 
-import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup, shotUrl } from "./discover-ui.js";
+import { FIRST_PAGE, NEXT_PAGE, projectCardMarkup, projectVisitUrl, shotUrl } from "./discover-ui.js";
 import { localTask, taskTerms, mayTrackKeyword } from "./task-search.js";
 
 // 封面图挂了就移除 img，露出下面的首字母色块；否则浏览器会在左上角画破图图标。
@@ -448,13 +448,14 @@ function displayCity(raw) {
 }
 
 function cardTemplate(project, index = 0) {
+  const visitUrl = projectVisitUrl(project, getCurrentLocale(), state.descEnMap);
   const cityLabel = displayCity(project.city) ? ` · ${displayCity(project.city)}` : "";
   const slug = state.slugMap.get(project.id);
   // 英文界面 + 已有翻译时显示英文描述（data/descriptions-en.json，异步加载）
   const desc = (getCurrentLocale() === "en" && state.descEnMap?.[project.id]?.descEn) || project.description;
   // 卡片结构统一由 discover-ui.js 提供，与构建期 SSG 快照、英文首页保持同一份模板
   return projectCardMarkup({
-    href: slug ? detailHref(slug) : project.url,
+    href: slug ? detailHref(slug) : visitUrl,
     external: !slug,
     name: displayName(project),
     maker: `${project.maker}${cityLabel}`,
@@ -465,7 +466,7 @@ function cardTemplate(project, index = 0) {
     categories: project.categories.map((tag) => categoryName(tag)),
     detailLabel: t("cardDetail"),
     visitLabel: t("cardVisit"),
-    visitHref: project.url,
+    visitHref: visitUrl,
     outbound: outboundAttrs("card", slug),
     seed: index,
     shot: shotUrl(state.shotsMap?.[slug]?.f, import.meta.url)
@@ -693,9 +694,10 @@ function renderAiPicks(projects, picks) {
       const source = rule.has.test(desc) ? "askMentioned" : rule.cat && project.categories.includes(rule.cat) ? "askTagged" : "askUnconfirmed";
       return `<span class="${source === "askUnconfirmed" ? "is-unknown" : ""}">${escapeHTML(t(source) + constraintLabel(key, locale))}</span>`;
     }).join("");
+    const visitUrl = projectVisitUrl(project, locale, state.descEnMap);
     let host = "";
-    try { host = new URL(project.url).hostname.replace(/^www\./, ""); } catch {}
-    const visit = /^https?:\/\//i.test(project.url) ? `<a class="ai-pick-visit" href="${escapeHTML(project.url)}" target="_blank" rel="noopener" data-ai-visit="${i + 1}"${outboundAttrs("ai-pick", slug)} aria-label="${escapeHTML(`${t("aiPicksVisit")} ${displayName(project)}`)}">${escapeHTML(t("aiPicksVisit"))}</a>` : "";
+    try { host = new URL(visitUrl).hostname.replace(/^www\./, ""); } catch {}
+    const visit = /^https?:\/\//i.test(visitUrl) ? `<a class="ai-pick-visit" href="${escapeHTML(visitUrl)}" target="_blank" rel="noopener" data-ai-visit="${i + 1}"${outboundAttrs("ai-pick", slug)} aria-label="${escapeHTML(`${t("aiPicksVisit")} ${displayName(project)}`)}">${escapeHTML(t("aiPicksVisit"))}</a>` : "";
     const summary = `<div class="ask-pick-copy"><h3><a href="${escapeHTML(detailHref(slug))}" data-ai-rank="${i + 1}">${escapeHTML(displayName(project))}</a></h3><small>${escapeHTML(host)}</small><p class="ask-why"><span>${escapeHTML(pick.why || desc.slice(0, 72))}</span></p>${proof ? `<p class="ask-proof">${proof}</p>` : ""}</div>`;
     return `<li class="ask-pick${i === 0 ? " is-lead" : ""}">${i === 0 ? summary + visit + askCover(project, i, true) : askCover(project, i) + summary + visit}</li>`;
   }).join("");
