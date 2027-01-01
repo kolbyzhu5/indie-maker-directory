@@ -46546,5 +46546,1353 @@
     ],
     "_generated": true,
     "_source": "github-api"
+  },
+  "t8y2/motty": {
+    "asOf": "2027-01-01",
+    "verdict": "motty 是 t8y2 开源的项目：SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker（中文定位：SSH、SFTP、端口转发、VNC/RDP、AI 助手和 MCP 在一个本机窗口中 — Viva 上的桌面应用程序，无 Web 视图）。GitHub 6,710 星 / 611 fork，Go，Apache-2.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-01。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker",
+          "README 开篇：<div align=\"center\" </p </p </p"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "t8y2/motty（Apache-2.0）"
+          ],
+          [
+            "主语言",
+            "Go"
+          ],
+          [
+            "作者 / 组织",
+            "t8y2"
+          ],
+          [
+            "官网",
+            "https://motty.page"
+          ],
+          [
+            "创建时间",
+            "2026-10-22"
+          ],
+          [
+            "最近推送",
+            "2027-01-01"
+          ],
+          [
+            "Stars / Forks",
+            "6,710 / 611"
+          ],
+          [
+            "Open Issues",
+            "685"
+          ],
+          [
+            "Topics",
+            "ai-assistant · docker · golang · homelab · nas · native · port-forwarding · rdp"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-01），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "t8y2",
+            "role": "2,124 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/t8y2"
+          },
+          {
+            "name": "DeanCen",
+            "role": "295 次提交",
+            "note": "",
+            "url": "https://github.com/DeanCen"
+          },
+          {
+            "name": "Ezreal-byte",
+            "role": "112 次提交",
+            "note": "",
+            "url": "https://github.com/Ezreal-byte"
+          },
+          {
+            "name": "ken0912",
+            "role": "72 次提交",
+            "note": "",
+            "url": "https://github.com/ken0912"
+          },
+          {
+            "name": "docooler",
+            "role": "71 次提交",
+            "note": "",
+            "url": "https://github.com/docooler"
+          },
+          {
+            "name": "caichangqing1120",
+            "role": "66 次提交",
+            "note": "",
+            "url": "https://github.com/caichangqing1120"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "Features",
+            "desc": "README「Features」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "Download the package for your platform from the releases page: | Platform | Packages | | --- | --- | | macOS (arm64, amd64) | .dmg, .zip | | Windows (amd64, arm64) | .exe installer, portable .zip (data kept in motty-data beside motty.exe) | | Linux (amd64, arm64) | .deb, .rpm, .tar.gz, .AppImage | | Docker (amd64, arm64) | Browser build: t8y2/motty-web, ghcr.io/t8y2/motty (see Docker) | Windows packages require Windows 8 or Windows Server 2012 or later; the local terminal needs Windows 10 versio",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "docker run -d --name motty \\ Docker for a Docker Compose example, From a shell or file manager, run motty --dir \"my project\" to open a local",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "Issues and pull requests are welcome. Start with an issue for a large change so the approach can be discussed before the code is written. Comment /claim on an issue to take it: the bot assigns you and posts a confirmation. Comment /unclaim to release it, and /close once your linked pull request has merged. Why a command was refused, and how to run the bot as a GitHub App: docs/issue-commands.md. B",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 12 个目录、14 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".github/  — GitHub 工作流与模板",
+          ".ide/  — 源码 / 资源目录",
+          "artifacts/  — 源码 / 资源目录",
+          "assets/  — 素材资源",
+          "cmd/  — 源码 / 资源目录",
+          "docker/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "internal/  — 源码 / 资源目录",
+          "third_party/  — 源码 / 资源目录",
+          "tools/  — 源码 / 资源目录",
+          "web/  — 网页前端",
+          "website/  — 源码 / 资源目录",
+          ".cnb.yml  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          "LICENSE  — 配置文件",
+          "Makefile  — 配置文件",
+          "NOTICE  — 配置文件",
+          "README.ja.md  — 配置文件",
+          "README.md  — 配置文件",
+          "README.ru.md  — 配置文件",
+          "README.zh-CN.md  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Go",
+          "Apache-2.0",
+          "ai-assistant",
+          "docker",
+          "golang",
+          "homelab",
+          "nas",
+          "native"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 684 行，包含 25 个标题章节。",
+          "章节结构：Sponsors → Screenshots → Why Motty? → Install → Docker → Package managers → Quick start → Features → The terminal → Hosts and authentication → Files → Forwarding and jump chains → …。",
+          "开篇定位：<div align=\"center\" </p </p </p"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "6,710 星，社区关注度较高",
+          "采用 Apache-2.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 16 个技术主题，定位明确"
+        ],
+        "watch": [
+          "685 个 open issues，问题积压较多"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/t8y2/motty"
+          ],
+          [
+            "项目官网",
+            "https://motty.page"
+          ],
+          [
+            "README 原文",
+            "https://github.com/t8y2/motty#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/t8y2/motty/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/t8y2/motty/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/t8y2/motty/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "AlexsJones/llmfit": {
+    "asOf": "2027-01-01",
+    "verdict": "llmfit 是 AlexsJones 开源的项目：Hundreds of models & providers. One command to find what runs on your hardware（中文定位：数百个模型和提供商）。GitHub 42,324 星 / 2,805 fork，Rust，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-01。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Hundreds of models & providers. One command to find what runs on your hardware",
+          "README 开篇：</p <bEnglish</b · </p </p",
+          "官方列出的能力：- Hardware Auto-Detection: Detects CPU cores, system RAM, available discrete/integrated GPUs, VRAM, and unified memory architecture (NVIDIA CUDA, Apple Silicon, AMD ROCm, Intel OneAPI). - Model Compatibility Engine: Analyzes model parameter counts, context lengths, and quantization formats (GGUF, AWQ, GPTQ, EXL2) to project memory footprints and tokens-per-second performance. - Interactive TUI & Web Dashboard: Choose between a lightweight, zero-dependency terminal interface or a feature-rich web dashboard. - REST API Endpoint: Exposes standard HTTP JSON endpoints (/api/v1/system, /api/v1/models) for integration into orchestrators, dashboards, and automated deployment pipelines. - Multi-Platform Support: macOS (Apple Silicon & Intel), Linux (x8664 & ARM64), and Windows (x8664). - Hundreds of models & providers. One command to find what runs on your hardware. A terminal tool that right-siz"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "AlexsJones/llmfit（MIT）"
+          ],
+          [
+            "主语言",
+            "Rust"
+          ],
+          [
+            "作者 / 组织",
+            "AlexsJones"
+          ],
+          [
+            "官网",
+            "未填写"
+          ],
+          [
+            "创建时间",
+            "2026-02-15"
+          ],
+          [
+            "最近推送",
+            "2027-01-01"
+          ],
+          [
+            "Stars / Forks",
+            "42,324 / 2,805"
+          ],
+          [
+            "Open Issues",
+            "87"
+          ],
+          [
+            "Topics",
+            "gguf · llm · localai · mlx · skill · unsloth"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-01），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "AlexsJones",
+            "role": "734 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/AlexsJones"
+          },
+          {
+            "name": "three-foxes-in-a-trenchcoat",
+            "role": "44 次提交",
+            "note": "",
+            "url": "https://github.com/three-foxes-in-a-trenchcoat"
+          },
+          {
+            "name": "Akciali",
+            "role": "39 次提交",
+            "note": "",
+            "url": "https://github.com/Akciali"
+          },
+          {
+            "name": "michaeljabbour",
+            "role": "28 次提交",
+            "note": "",
+            "url": "https://github.com/michaeljabbour"
+          },
+          {
+            "name": "luojiyin1987",
+            "role": "28 次提交",
+            "note": "",
+            "url": "https://github.com/luojiyin1987"
+          },
+          {
+            "name": "jayhemnani9910",
+            "role": "25 次提交",
+            "note": "",
+            "url": "https://github.com/jayhemnani9910"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "Features",
+            "desc": "README「Features」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "| Get started | Install · Usage · How it works | winget install --exact --id AlexsJones.llmfit If Scoop is not installed, follow the Scoop installation guide.",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "🖧 New: cluster mode — plan what your GPU cluster serves, before you launch it. Point llmfit at a Kubernetes cluster (llmfit cluster init --kubernetes), a Ray dashboard, or a hand-written cluster.toml. It ranks a model family's vLLM-servable variants against the GPUs that are free right now, lays one model out as replicas, or packs several different models onto the same nodes, and shows which GPUs each one takes with an estimate of concurrent sessions. Press K in the TUI, or run llmfit cluster p",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "Contributions are welcome, especially new models.",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 12 个目录、27 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".githooks/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "assets/  — 素材资源",
+          "docs/  — 文档",
+          "llmfit-core/  — 源码 / 资源目录",
+          "llmfit-desktop/  — 源码 / 资源目录",
+          "llmfit-python/  — 源码 / 资源目录",
+          "llmfit-tui/  — 源码 / 资源目录",
+          "llmfit-web/  — 源码 / 资源目录",
+          "scripts/  — 构建 / 运维脚本",
+          "skills/  — Agent 技能定义",
+          "tests/  — 测试",
+          ".dockerignore  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".release-please-manifest.json  — 配置文件",
+          "AGENTS.md  — 配置文件",
+          "API.md  — 配置文件",
+          "AUDIO_SUPPORT.md  — 配置文件",
+          "CHANGELOG.md  — 配置文件",
+          "CNAME  — 配置文件",
+          "CODE_OF_CONDUCT.md  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Rust",
+          "MIT",
+          "gguf",
+          "llm",
+          "localai",
+          "mlx",
+          "skill",
+          "unsloth"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 328 行，包含 36 个标题章节。",
+          "章节结构：llmfit → Features → Sister projects → Documentation → Install → Windows → WinGet → Scoop → macOS / Linux → Homebrew → MacPorts → Quick install → …。",
+          "开篇定位：</p <bEnglish</b · </p </p"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "42,324 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 6 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/AlexsJones/llmfit"
+          ],
+          [
+            "README 原文",
+            "https://github.com/AlexsJones/llmfit#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/AlexsJones/llmfit/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/AlexsJones/llmfit/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/AlexsJones/llmfit/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "google/osv-scanner": {
+    "asOf": "2027-01-01",
+    "verdict": "osv-scanner 是 google 开源的项目：Vulnerability scanner written in Go which uses the data provided by https://osv.dev（中文定位：用 Go 编写的漏洞扫描器，使用 https://osv.dev 提供的数据）。GitHub 12,454 星 / 971 fork，Go，Apache-2.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-01。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+          "README 开篇：<source srcset=\"/docs/images/osv-scanner-full-logo-darkmode.svg\" media=\"(prefers-color-scheme: dark)\" <!-- markdown-link-check-disable-next-line -- </picture ---",
+          "官方列出的能力：For more information, please read our detailed documentation to learn how to use OSV-Scanner. For detailed information about each feature, click their titles in this README. Please note: These are the instructions for the latest OSV-Scanner V2 beta. If you are using V1, checkout the V1 README and documentation instead."
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "google/osv-scanner（Apache-2.0）"
+          ],
+          [
+            "主语言",
+            "Go"
+          ],
+          [
+            "作者 / 组织",
+            "google（组织）"
+          ],
+          [
+            "官网",
+            "https://google.github.io/osv-scanner/"
+          ],
+          [
+            "创建时间",
+            "2022-11-14"
+          ],
+          [
+            "最近推送",
+            "2026-12-31"
+          ],
+          [
+            "Stars / Forks",
+            "12,454 / 971"
+          ],
+          [
+            "Open Issues",
+            "123"
+          ],
+          [
+            "Topics",
+            "osv · osv-scanner · osv-schema · scanner · security-audit · security-tools · vulnerability-scanner"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-01），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "G-Rath",
+            "role": "529 次提交",
+            "note": "",
+            "url": "https://github.com/G-Rath"
+          },
+          {
+            "name": "renovate-bot",
+            "role": "428 次提交",
+            "note": "",
+            "url": "https://github.com/renovate-bot"
+          },
+          {
+            "name": "another-rex",
+            "role": "392 次提交",
+            "note": "",
+            "url": "https://github.com/another-rex"
+          },
+          {
+            "name": "osv-robot",
+            "role": "238 次提交",
+            "note": "",
+            "url": "https://github.com/osv-robot"
+          },
+          {
+            "name": "cuixq",
+            "role": "148 次提交",
+            "note": "",
+            "url": "https://github.com/cuixq"
+          },
+          {
+            "name": "michaelkedar",
+            "role": "91 次提交",
+            "note": "",
+            "url": "https://github.com/michaelkedar"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "Key Features",
+            "desc": "README「Key Features」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "We recommend downloading a prebuilt binary for your platform from the releases page. Alternatively, install from source with cgo disabled to match our release builds: ``bash CGOENABLED=0 go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest ``",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "``bash $ osv-scanner scan source -r /path/to/your/dir ` This command will recursively scan the specified directory for any supported package files, such as package.json, go.mod, pom.xml`, etc. and output any discovered vulnerabilities. OSV-Scanner has the option of using call analysis to determine if a vulnerable function is actually being used in the project, resulting in fewer false positives, and actionable alerts. OSV-Scanner can also detect vendored C/C++ code for vulnerability scanning. Se",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 8 个目录、24 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".gemini/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "actions/  — 源码 / 资源目录",
+          "cmd/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "internal/  — 源码 / 资源目录",
+          "pkg/  — 源码 / 资源目录",
+          "scripts/  — 构建 / 运维脚本",
+          ".dockerignore  — 配置文件",
+          ".editorconfig  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".golangci-lint-version  — 配置文件",
+          ".golangci.yaml  — 配置文件",
+          ".goreleaser-nightly.yml  — 配置文件",
+          ".goreleaser.yml  — 配置文件",
+          ".pre-commit-hooks.yaml  — 配置文件",
+          ".prettierignore  — 配置文件",
+          ".prettierrc.json  — 配置文件",
+          "AGENTS.md  — 配置文件",
+          "CHANGELOG.md  — 配置文件",
+          "CONTRIBUTING.md  — 配置文件",
+          "LICENSE  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Go",
+          "Apache-2.0",
+          "osv",
+          "osv-scanner",
+          "osv-schema",
+          "scanner",
+          "security-audit",
+          "security-tools"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 192 行，包含 19 个标题章节。",
+          "章节结构：Underlying database → Basic installation → Key Features → [Scanning a source directory](https://google.github.io/osv-scanner/usage) → Supported Lockfiles → [Container Scanning](https://google.github.io/osv-scanner/usage/scan-image) → [License Scanning](https://google.github.io/osv-scanner/usage/license-scanning/) → [Offline Scanning](https://google.github.io/osv-scanner/usage/offline-mode/) → [Guided Remediation](https://google.github.io/osv-scanner/experimental/guided-remediation/) (Experimental) → Example (for npm) → Interactive mode (for npm) → Data Sources and Privacy → …。",
+          "开篇定位：<source srcset=\"/docs/images/osv-scanner-full-logo-darkmode.svg\" media=\"(prefers-color-scheme: dark)\" <!-- markdown-link-check-disable-next-line -- </picture ---"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "12,454 星，社区关注度较高",
+          "采用 Apache-2.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 7 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/google/osv-scanner"
+          ],
+          [
+            "项目官网",
+            "https://google.github.io/osv-scanner/"
+          ],
+          [
+            "README 原文",
+            "https://github.com/google/osv-scanner#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/google/osv-scanner/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/google/osv-scanner/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/google/osv-scanner/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "huggingface/speech-to-speech": {
+    "asOf": "2027-01-01",
+    "verdict": "speech-to-speech 是 huggingface 开源的项目：Build voice agents with open-source models（中文定位：使用开源模型构建语音代理）。GitHub 14,536 星 / 1,798 fork，Python，Apache-2.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-01。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Build voice agents with open-source models",
+          "README 开篇：<div align=\"center\" <div&nbsp;</div </p </div"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "huggingface/speech-to-speech（Apache-2.0）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "huggingface（组织）"
+          ],
+          [
+            "官网",
+            "未填写"
+          ],
+          [
+            "创建时间",
+            "2024-08-07"
+          ],
+          [
+            "最近推送",
+            "2026-12-26"
+          ],
+          [
+            "Stars / Forks",
+            "14,536 / 1,798"
+          ],
+          [
+            "Open Issues",
+            "132"
+          ],
+          [
+            "Topics",
+            "ai · assistant · language-model · machine-learning · python · speech · speech-synthesis · speech-to-text"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-01），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "andimarafioti",
+            "role": "1,589 次提交",
+            "note": "",
+            "url": "https://github.com/andimarafioti"
+          },
+          {
+            "name": "jackboyla",
+            "role": "99 次提交",
+            "note": "",
+            "url": "https://github.com/jackboyla"
+          },
+          {
+            "name": "eustlb",
+            "role": "53 次提交",
+            "note": "",
+            "url": "https://github.com/eustlb"
+          },
+          {
+            "name": "salignatmoandal",
+            "role": "45 次提交",
+            "note": "",
+            "url": "https://github.com/salignatmoandal"
+          },
+          {
+            "name": "tavallaie",
+            "role": "35 次提交",
+            "note": "",
+            "url": "https://github.com/tavallaie"
+          },
+          {
+            "name": "A-Mahla",
+            "role": "33 次提交",
+            "note": "",
+            "url": "https://github.com/A-Mahla"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "能拿来干什么",
+        "paras": [
+          "README 未列出明确的功能清单。官方描述：Build voice agents with open-source models"
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "pip install speech-to-speech (see the Quickstart) includes everything the default pipeline needs: - Silero VAD and Parakeet TDT for listening - Qwen3.5-4B for replies: MLX LM on macOS, Transformers elsewhere - Qwen3-TTS for speech: mlx-audio on Apple Silicon, GGML elsewhere - the local audio client and the Realtime server Platform-specific dependencies are resolved automatically. See the configuration guide for reusable blocks, named pipelines, environment references, and explicit Python startup",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "Use CPython 3.11–3.14 (3.11 recommended): ``bash python3 -m venv .venv source .venv/bin/activate pip install speech-to-speech speech-to-speech local ` Then talk: speak, pause, and the assistant answers through your speakers. Stop with Ctrl+C. The first run downloads the models, so give it a few minutes. On speakers, add --echo-cancellation so the assistant does not hear itself and you can still interrupt it by voice; headphones don't need it. See echo cancellation for requirements and limits. By",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 10 个目录、13 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".github/  — GitHub 工作流与模板",
+          "archive/  — 源码 / 资源目录",
+          "assets/  — 素材资源",
+          "demo/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "example_configs/  — 源码 / 资源目录",
+          "examples/  — 示例代码",
+          "scripts/  — 构建 / 运维脚本",
+          "src/  — 主源代码",
+          "tests/  — 测试",
+          ".DS_Store  — 配置文件",
+          ".dockerignore  — 配置文件",
+          ".gitignore  — 配置文件",
+          "AGENTS.md  — 配置文件",
+          "Dockerfile  — 配置文件",
+          "Dockerfile.arm64  — 配置文件",
+          "LICENSE  — 配置文件",
+          "MANIFEST.in  — 配置文件",
+          "README.md  — 配置文件",
+          "docker-compose.yml  — 配置文件",
+          "logo.png  — 配置文件",
+          "mypy.ini  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "Apache-2.0",
+          "ai",
+          "assistant",
+          "language-model",
+          "machine-learning",
+          "python",
+          "speech"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 712 行，包含 34 个标题章节。",
+          "章节结构：Speech To Speech: Build voice agents with open-source models → Quickstart → Connect your own app → Index → How it works → Installation → CUDA Note for Qwen3-TTS → CUDA 13.x → CUDA 12.4 → CPU-only fallback → Optional Components → From Source → …。",
+          "开篇定位：<div align=\"center\" <div&nbsp;</div </p </div"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "14,536 星，社区关注度较高",
+          "采用 Apache-2.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 9 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/huggingface/speech-to-speech"
+          ],
+          [
+            "README 原文",
+            "https://github.com/huggingface/speech-to-speech#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/huggingface/speech-to-speech/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/huggingface/speech-to-speech/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/huggingface/speech-to-speech/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "DavidHDev/react-bits": {
+    "asOf": "2027-01-01",
+    "verdict": "react-bits 是 DavidHDev 开源的项目：The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents（中文定位：最大的动画、交互式和可定制 React & Next.js 组件开源库，用于构建出色的 Web 产品和体验）。GitHub 56,302 星 / 2,939 fork，JavaScript，NOASSERTION。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-01。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents",
+          "README 开篇：<div align=\"center\" <br / <source media=\"(prefers-color-scheme: dark)\" srcset=\"src/assets/logos/reactbits-gh-white.svg\" <source media=\"(prefers-color-scheme: light)\" srcset=\"src/assets/logos/reactbits-gh-black.svg\"",
+          "官方列出的能力：Every component has a live demo with controls, and comes in four flavors: JavaScript or TypeScript, styled with CSS or Tailwind. | Category | Count | What you'll find | | ---------------------------------------------------------- | ----: | ----------------------------------------------------------------- | | Text Animations | 33 | Split text, typewriters, rotating words and scroll reveals | | Animations | 39 | Cursor effects, hover interactions, borders and image effects | | Components | 48 | Cards, navigation, carousels and galleries | | Micro | 34 | Buttons, toggles, indicators and other small interface details | | Backgrounds | 67 | Gradients, particles, grids and shader effects for whole sections |"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "DavidHDev/react-bits（NOASSERTION）"
+          ],
+          [
+            "主语言",
+            "JavaScript"
+          ],
+          [
+            "作者 / 组织",
+            "DavidHDev"
+          ],
+          [
+            "官网",
+            "https://reactbits.dev"
+          ],
+          [
+            "创建时间",
+            "2024-08-06"
+          ],
+          [
+            "最近推送",
+            "2027-01-01"
+          ],
+          [
+            "Stars / Forks",
+            "56,302 / 2,939"
+          ],
+          [
+            "Open Issues",
+            "10"
+          ],
+          [
+            "Topics",
+            "3d · animations · component-library · components · components-library · components-react · css-animations · javascript"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-01），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "DavidHDev",
+            "role": "1,138 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/DavidHDev"
+          },
+          {
+            "name": "EnderRomantice",
+            "role": "58 次提交",
+            "note": "",
+            "url": "https://github.com/EnderRomantice"
+          },
+          {
+            "name": "PedroMarianoAlmeida",
+            "role": "28 次提交",
+            "note": "",
+            "url": "https://github.com/PedroMarianoAlmeida"
+          },
+          {
+            "name": "Copilot",
+            "role": "25 次提交",
+            "note": "",
+            "url": "https://github.com/apps/copilot-swe-agent"
+          },
+          {
+            "name": "ipuppyyt",
+            "role": "21 次提交",
+            "note": "",
+            "url": "https://github.com/ipuppyyt"
+          },
+          {
+            "name": "joyalgeorgekj",
+            "role": "17 次提交",
+            "note": "",
+            "url": "https://github.com/joyalgeorgekj"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "What's inside",
+            "desc": "README「What's inside」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "Add any component with the shadcn CLI. The suffix picks the flavor: JS or TS, then CSS or TW. ``bash npx shadcn@latest add @react-bits/SplitText-TS-TW ` Or with jsrepo: `bash npx jsrepo@latest add https://reactbits.dev/r/SplitText-TS-TW `` Prefer to copy by hand? Open a component's Code tab, pick your flavor and paste the files into your project. The installation guide covers both.",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "Then connect your client, for example npx shadcn@latest mcp init --client claude, and ask for what you need. See the MCP guide for every client. - Texture Lab: run photos, videos or your camera through 160 one-click styles and 75+ stackable effects, from ASCII and halftone to glass and glitch. Export images, videos or GIFs. React Bits occasionally draws inspiration from publicly available code examples. These are rewritten as full-fledged, customizable components for JS, TS, CSS and Tailwind. If",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 6 个目录、17 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".github/  — GitHub 工作流与模板",
+          "public/  — 静态资源",
+          "scripts/  — 构建 / 运维脚本",
+          "skills/  — Agent 技能定义",
+          "src/  — 主源代码",
+          "worker/  — 源码 / 资源目录",
+          ".assetsignore  — 配置文件",
+          ".eslintrc.cjs  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".prettierignore  — 配置文件",
+          ".prettierrc  — 配置文件",
+          "CONTRIBUTING.md  — 配置文件",
+          "LICENSE.md  — 配置文件",
+          "README.md  — 配置文件",
+          "index.html  — 配置文件",
+          "jsrepo.config.ts  — 配置文件",
+          "package-lock.json  — 配置文件",
+          "package.json  — 配置文件",
+          "shape-frame.html  — 配置文件",
+          "studio-frame.html  — 配置文件",
+          "tsconfig.json  — 配置文件",
+          "vite.config.js  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "JavaScript",
+          "NOASSERTION",
+          "3d",
+          "animations",
+          "component-library",
+          "components",
+          "components-library",
+          "components-react"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 200 行，包含 9 个标题章节。",
+          "章节结构：What's inside → React Bits Pro → Installation → Use it with your agent → Creative tools → Sponsors → Community → Credit → License。",
+          "开篇定位：<div align=\"center\" <br / <source media=\"(prefers-color-scheme: dark)\" srcset=\"src/assets/logos/reactbits-gh-white.svg\" <source media=\"(prefers-color-scheme: light)\" srcset=\"src/assets/logos/reactbits-gh-black.svg\""
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "56,302 星，社区关注度较高",
+          "采用 NOASSERTION 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 16 个技术主题，定位明确"
+        ],
+        "watch": [
+          "贡献高度集中在单人，维护存在单点风险"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/DavidHDev/react-bits"
+          ],
+          [
+            "项目官网",
+            "https://reactbits.dev"
+          ],
+          [
+            "README 原文",
+            "https://github.com/DavidHDev/react-bits#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/DavidHDev/react-bits/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/DavidHDev/react-bits/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/DavidHDev/react-bits/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "NVIDIA/warp": {
+    "asOf": "2027-01-01",
+    "verdict": "warp 是 NVIDIA 开源的项目：A Python framework for GPU-accelerated simulation, robotics, and machine learning（中文定位：用于 GPU 加速模拟、机器人和机器学习的 Python 框架）。GitHub 9,044 星 / 893 fork，Python，Apache-2.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-01。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "A Python framework for GPU-accelerated simulation, robotics, and machine learning",
+          "README 开篇：Documentation | Changelog Warp is a Python framework for GPU-accelerated simulation, robotics, and machine learning. Warp takes regular Python functions and JIT compiles them to efficient kernel code that can run on the CPU or GPU. Warp comes with a rich set of primitives for physics simulation, robotics, geometry processing,"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "NVIDIA/warp（Apache-2.0）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "NVIDIA（组织）"
+          ],
+          [
+            "官网",
+            "https://nvidia.github.io/warp/stable/"
+          ],
+          [
+            "创建时间",
+            "2022-03-18"
+          ],
+          [
+            "最近推送",
+            "2027-01-01"
+          ],
+          [
+            "Stars / Forks",
+            "9,044 / 893"
+          ],
+          [
+            "Open Issues",
+            "696"
+          ],
+          [
+            "Topics",
+            "cuda · differentiable-programming · gpu · gpu-acceleration · nvidia · nvidia-warp · python"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-01），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "shi-eric",
+            "role": "2,659 次提交",
+            "note": "",
+            "url": "https://github.com/shi-eric"
+          },
+          {
+            "name": "mmacklin",
+            "role": "1,738 次提交",
+            "note": "",
+            "url": "https://github.com/mmacklin"
+          },
+          {
+            "name": "christophercrouzet",
+            "role": "791 次提交",
+            "note": "",
+            "url": "https://github.com/christophercrouzet"
+          },
+          {
+            "name": "c0d1f1ed",
+            "role": "557 次提交",
+            "note": "",
+            "url": "https://github.com/c0d1f1ed"
+          },
+          {
+            "name": "daedalus5",
+            "role": "432 次提交",
+            "note": "",
+            "url": "https://github.com/daedalus5"
+          },
+          {
+            "name": "nvlukasz",
+            "role": "427 次提交",
+            "note": "",
+            "url": "https://github.com/nvlukasz"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "能拿来干什么",
+        "paras": [
+          "README 未列出明确的功能清单。官方描述：A Python framework for GPU-accelerated simulation, robotics, and machine learning"
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "Warp requires Python 3.11 or newer. We publish warp-lang wheels on PyPI for Windows (x86-64 and experimental Arm64), Linux (x86-64 and AArch64), and macOS (Apple Silicon). The Windows and Linux wheels support CPU execution and CUDA acceleration. The macOS wheels support CPU execution but not Metal acceleration. PyPI and nightly wheels for Linux and Windows use CUDA Toolkit 13.4. They require an NVIDIA R580-series or newer driver and a Turing (sm75) or newer GPU for CUDA acceleration. For CUDA 12",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "The warp/examples directory contains examples covering physics simulation, geometry processing, optimization, and tile-based GPU programming. Before running examples, install the optional example dependencies using: ``text pip install \"warp-lang[examples]\" ` Examples can be run from the command-line as follows: `text python -m warp.examples.<examplesubdir.<example ` Most examples can be run on either the CPU or a CUDA-capable device, but a handful require a CUDA-capable device. These are marked ",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "Contributions and pull requests from the community are welcome. Please see the Contribution Guide for more information on contributing to the development of Warp.",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 15 个目录、26 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".claude/  — 源码 / 资源目录",
+          ".codex/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          ".gitlab/  — 源码 / 资源目录",
+          ".greptile/  — 源码 / 资源目录",
+          "asv/  — 源码 / 资源目录",
+          "changelog/  — 源码 / 资源目录",
+          "deps/  — 源码 / 资源目录",
+          "design/  — 源码 / 资源目录",
+          "docker/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "licenses/  — 源码 / 资源目录",
+          "skills/  — Agent 技能定义",
+          "tools/  — 源码 / 资源目录",
+          "warp/  — 源码 / 资源目录",
+          ".clang-format  — 配置文件",
+          ".coderabbit.yml  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          ".gitlab-ci.yml  — 配置文件",
+          ".nspect-allowlist.toml  — 配置文件",
+          ".pre-commit-config.yaml  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "Apache-2.0",
+          "cuda",
+          "differentiable-programming",
+          "gpu",
+          "gpu-acceleration",
+          "nvidia",
+          "nvidia-warp"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 391 行，包含 21 个标题章节。",
+          "章节结构：NVIDIA Warp → Quick Start → Installing → Tutorial Notebooks → Running Examples → warp/examples/core → warp/examples/geometry → warp/examples/fem → warp/examples/optim → warp/examples/tile → warp/examples/interop → Learn More → …。",
+          "开篇定位：Documentation | Changelog Warp is a Python framework for GPU-accelerated simulation, robotics, and machine learning. Warp takes regular Python functions and JIT compiles them to efficient kernel code that can run on the CPU or GPU. Warp comes with a rich set of primitives for physics simulation, rob"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "9,044 星，社区关注度较高",
+          "采用 Apache-2.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 7 个技术主题，定位明确"
+        ],
+        "watch": [
+          "696 个 open issues，问题积压较多"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/NVIDIA/warp"
+          ],
+          [
+            "项目官网",
+            "https://nvidia.github.io/warp/stable/"
+          ],
+          [
+            "README 原文",
+            "https://github.com/NVIDIA/warp#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/NVIDIA/warp/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/NVIDIA/warp/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/NVIDIA/warp/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
   }
 }
