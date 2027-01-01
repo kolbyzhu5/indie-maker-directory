@@ -4,30 +4,302 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2027-01-01T15:46:13.633Z",
-  "upstreamHash": "16708b4a6628c4bd8b01f90339916a0935caddc9f6630dde5c2d28e49bff67f0",
+  "generatedAt": "2027-01-01T20:50:30.695Z",
+  "upstreamHash": "53c02c53bbfd2b5ffc640654fc8487db336e61644ccd3d4a7b73311431870fc5",
   "counts": {
-    "total": 5574,
-    "main": 4565,
-    "programmer": 697,
-    "game": 312,
+    "total": 5588,
+    "main": 4573,
+    "programmer": 702,
+    "game": 313,
     "custom": 322
   },
   "categoryCounts": {
-    "AI 工具": 1927,
-    "图片工具": 1053,
-    "音视频": 988,
+    "AI 工具": 1932,
+    "图片工具": 1054,
+    "音视频": 990,
+    "免费工具": 1814,
+    "浏览器扩展": 790,
+    "开发工具": 1197,
+    "游戏娱乐": 356,
+    "生活服务": 204,
     "社交社区": 185,
-    "免费工具": 1807,
-    "浏览器扩展": 788,
-    "开发工具": 1196,
-    "效率工具": 777,
-    "文档办公": 720,
-    "游戏娱乐": 354,
-    "教育学习": 317,
-    "生活服务": 203
+    "效率工具": 778,
+    "文档办公": 722,
+    "教育学习": 317
   },
   "projects": [
+    {
+      "id": "main-20270102-aurthur-photomemorial-ai",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "aurthur",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aurthur"
+        }
+      ],
+      "name": "PhotoMemorial AI",
+      "url": "https://photomemorial.ai/",
+      "status": "online",
+      "description": "两年前在国内给墓园做过一个纪念逝者的产品，后来因为政策原因没做下去。最近发现海外也有不少类似的需求，就又把这个项目捡了起来。最开始只是想帮人补一张没来得及拍的合影，比如女儿结婚时，爸爸已经不在了。后来陆陆续续做了[老照片修复](https://photomemorial.ai/zh/restore-old-photos)、[AI 拥抱视频](https://photomemorial.ai/zh/ai-hug-video)、[声音克隆](https://photomemorial.ai/zh/memorial-voice-cloning)、[让照片说话](https://photomemorial.ai/zh/talking-photo)，最近还做了一个免费的 [3D 在线纪念花园](https://photomemorial.ai/zh/online-memorial-website)，方便不在一个城市的家人一起纪念亲人",
+      "extraLinks": [
+        {
+          "label": "老照片修复",
+          "url": "https://photomemorial.ai/zh/restore-old-photos"
+        },
+        {
+          "label": "AI 拥抱视频",
+          "url": "https://photomemorial.ai/zh/ai-hug-video"
+        },
+        {
+          "label": "声音克隆",
+          "url": "https://photomemorial.ai/zh/memorial-voice-cloning"
+        },
+        {
+          "label": "让照片说话",
+          "url": "https://photomemorial.ai/zh/talking-photo"
+        },
+        {
+          "label": "3D 在线纪念花园",
+          "url": "https://photomemorial.ai/zh/online-memorial-website"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-the-extra-move-pair-board-国际象棋双人题卡",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "The Extra Move",
+      "city": "",
+      "makerLinks": [],
+      "name": "Pair Board 国际象棋双人题卡",
+      "url": "https://chess-pair-board.netlify.app/zh/",
+      "status": "online",
+      "description": "免费国际象棋制题工具，粘贴 FEN 或选用示例，一张 A4 纸印出两个视角，剪开后一人想进攻、一人找防守。免注册，局面在浏览器内处理，另售 9 美元中英双语教练包",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-yanw-rgb-nubotrip",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "YANW-RGB",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/YANW-RGB"
+        }
+      ],
+      "name": "NuboTrip",
+      "url": "https://nubotrip.com/?from=cn-indie-list",
+      "status": "online",
+      "description": "免费免注册、飞行模式离线可用的出境通关与漫游避坑工具，输入护照与目的地一屏生成 11 本护照 × 14 国官方免费入境码、8 种矢量电源插头示意图、国际漫游 vs 本地 5G eSIM 省钱测算、全屏双语打车/忌口卡，以及欧盟 EU261（€250–€600）与美航 DOT 航班延误赔付核对",
+      "extraLinks": [
+        {
+          "label": "独立手机版",
+          "url": "https://nubotrip.com/app-preview/app/"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-半格工房-上上上签",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "半格工房",
+      "city": "",
+      "makerLinks": [],
+      "name": "上上上签",
+      "url": "https://halfgrid.cc/year/",
+      "status": "online",
+      "description": "新年祝福图生成器，选个心愿就能为朋友点亮花灯，保存或转发签图。生日可以留空，填了也只在本机换算生肖，不会印在图上",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-半格工房-爆款雷达",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "半格工房",
+      "city": "",
+      "makerLinks": [],
+      "name": "爆款雷达",
+      "url": "https://halfgrid.cc/radar/",
+      "status": "online",
+      "description": "Temu 销量追踪工具，在 Chrome 侧栏按商品 ID 记录每天的销量，对比当天与此前六天的日均销量，挑出明天值得复查的商品。网页版支持手动录入和批量导入",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-sqa2022-agent-autotune",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "sqa2022",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sqa2022"
+        }
+      ],
+      "name": "Agent Autotune",
+      "url": "https://sqa2022.github.io/agent-autotune/",
+      "status": "online",
+      "description": "回放编程智能体的重试日志，调整次数上限，查看能省多少 token、会错过哪些本来能通过的用例",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/sqa2022/agent-autotune"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-sqa2022-self-evolving-frontend",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "sqa2022",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sqa2022"
+        }
+      ],
+      "name": "Self-Evolving Frontend",
+      "url": "https://sqa2022.github.io/self-evolving-frontend/",
+      "status": "online",
+      "description": "让 Codex 从你确认过的界面改动中记住样式偏好，下一页复用，指定页面保留例外",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/sqa2022/self-evolving-frontend"
+        }
+      ],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-sqa2022-repropair",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "sqa2022",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sqa2022"
+        }
+      ],
+      "name": "ReproPair",
+      "url": "https://github.com/sqa2022/repropair",
+      "status": "online",
+      "description": "把 Playwright 失败记录缩成回归测试，每删一步都检查旧版仍能重现故障、修复版能通过",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-sqa2022-kvadmit",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "sqa2022",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sqa2022"
+        }
+      ],
+      "name": "KVAdmit",
+      "url": "https://github.com/sqa2022/kvadmit",
+      "status": "online",
+      "description": "用 Python 回放大模型请求，比较不同 KV 缓存策略的命中率、写入次数和预填充开销，无需 GPU",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-emmet-ray-节奏训练",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "Emmet-Ray",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Emmet-Ray"
+        }
+      ],
+      "name": "节奏训练",
+      "url": "https://github.com/Emmet-Ray/a-rhythm-trainer",
+      "status": "online",
+      "description": "面向音乐自学者的节奏训练工具，自由定义练习内容，哪里不会练哪里：击拍练习、听写练习、AI对话练习、单键节奏游戏",
+      "extraLinks": [
+        {
+          "label": "功能演示",
+          "url": "https://github.com/Emmet-Ray/a-rhythm-trainer/blob/main/demo/README.md"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "音视频",
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20270102-ivanlohck-healthpets",
+      "edition": "game",
+      "addedAt": "2027-01-02",
+      "maker": "Ivan Loh",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/IvanLohCK"
+        }
+      ],
+      "name": "HealthPets",
+      "url": "https://apps.apple.com/hk/app/healthpets/id6833379830",
+      "status": "online",
+      "description": "iPhone 宠物养成游戏，授权读取「健康」中的步数后，走路就能让宠物长大，还能沿 10 条插画小径收集 40 件宝藏。英文界面，免费游玩，有可选内购和激励广告。仅在中国大陆以外的 App Store 上架，包括新加坡、马来西亚及港澳台地区。宠物插画和动画帧由 AI 生成",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "生活服务",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20270101-ava-ward-ai-skydive",
       "edition": "main",
@@ -4462,6 +4734,60 @@
       "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=porder",
       "status": "online",
       "description": "按文件名清单合并静态 PDF，提示漏选、多选和重复。电脑离线免费，2 至 30 份，最多 300 页、30 MiB。定制 1 条编号规则 9.90 元仅询价",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-按货号从-excel-取图",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "按货号从 Excel 取图",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=unsku",
+      "status": "online",
+      "description": "电脑离线把 Excel 首张表的 JPG、PNG 浮动图按文字货号命名，打包成 ZIP。免费取 60 张，表格限 20 MiB。加固定前后缀 9.90 元仅询价",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-扫运单找货架",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "扫运单找货架",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=binfind",
+      "status": "online",
+      "description": "在电脑粘贴运单号和货架号，扫码或输入单号就能查货架，重复扫有提醒。离线免费查 500 条，不查物流。加一列箱号 6.90 元仅询价",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-word-表格转-excel",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "Word 表格转 Excel",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=docgrid",
+      "status": "online",
+      "description": "电脑离线把一个 .docx 正文里的普通表格转到 Excel，每张表单独一个工作表。免费转 10 张表。相同表头合成一张 9.90 元仅询价",
       "extraLinks": [],
       "categories": [
         "文档办公",
@@ -50588,6 +50914,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20261030-wlmosv-png-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-10-30",
+      "maker": "wlmosv",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wlmosv-png"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261030-wlmosv-png-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-10-30",
+      "maker": "wlmosv",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wlmosv-png"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261030-wlmosv-png-独立星球",
+      "edition": "main",
+      "addedAt": "2026-10-30",
+      "maker": "wlmosv",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wlmosv-png"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261030-wlmosv-png-独立观察",
+      "edition": "main",
+      "addedAt": "2026-10-30",
+      "maker": "wlmosv",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/wlmosv-png"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261030-alonemonkey-hotrepo",
       "edition": "programmer",
       "addedAt": "2026-10-30",
@@ -50845,117 +51282,6 @@
       ],
       "categories": [
         "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261029-sirmem-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-10-29",
-      "maker": "SirMem",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/SirMem"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261029-sirmem-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-10-29",
-      "maker": "SirMem",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/SirMem"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261029-sirmem-独立星球",
-      "edition": "main",
-      "addedAt": "2026-10-29",
-      "maker": "SirMem",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/SirMem"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261029-sirmem-独立观察",
-      "edition": "main",
-      "addedAt": "2026-10-29",
-      "maker": "SirMem",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/SirMem"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
       ],
       "source": "upstream"
     },

@@ -24352,5 +24352,77 @@
  "programmer-20190411-wsdjeg-nova": {
   "descEn": "The Android client of chat.nvim, your mobile phone can also connect to your self-built conversation server",
   "at": "2027-01-01"
+ },
+ "main-20261030-wlmosv-png-中国独立开发者项目列表-网页版": {
+  "descEn": "A web version based on the data in this list, open source",
+  "at": "2027-01-01"
+ },
+ "main-20261030-wlmosv-png-独立星球": {
+  "descEn": "Portfolio of Chinese independent developers, browse and discover by project",
+  "at": "2027-01-01"
+ },
+ "main-20261030-wlmosv-png-独立观察": {
+  "descEn": "Organize this list into a searchable and trackable browser dashboard",
+  "at": "2027-01-01"
+ },
+ "main-20270102-aurthur-photomemorial-ai": {
+  "descEn": "Two years ago, I made a product for cemeteries in China to commemorate the deceased, but it was later discontinued due to policy reasons. Recently, I discovered that there are many similar needs overseas, so I picked up this project again. At first, I just wanted to help someone take a photo that I didn’t have time to take. For example, when my daughter got married, her father was no longer here. Later, I successively did [Old Photo Restoration](https://photomemorial.ai/zh/restore-old-photos), [AI Hug Video](https://photomemorial.ai/zh/ai-hug-video), [Voice Cloning](https://photomemorial.ai/zh/memorial-voice-cloning), [Let the Photos Talk](https://photomemorial.ai/zh/talking-photo), and recently I also made a free one [3D Online Memorial Garden](https://photomemorial.ai/zh/online-memorial-website), convenient for family members who are not in the same city to commemorate their loved ones together",
+  "at": "2027-01-01"
+ },
+ "main-20270102-the-extra-move-pair-board-国际象棋双人题卡": {
+  "descEn": "Free chess problem making tool, paste FEN or choose an example, print out two perspectives on an A4 paper, cut it open and one person wants to attack and the other wants to defend. No registration required, the situation is handled in the browser, and a bilingual coaching package in Chinese and English is available for $9.",
+  "at": "2027-01-01"
+ },
+ "main-20270102-yanw-rgb-nubotrip": {
+  "descEn": "Free registration-free, offline customs clearance and roaming avoidance tool in airplane mode. Input passport and destination in one screen to generate 11 passports × 14 official free entry codes, 8 vector power plug diagrams, international roaming vs local 5G eSIM money saving calculation, full-screen bilingual taxi/taboo card, and EU EU261 (€250–€600) and American Airlines DOT flight delay compensation verification",
+  "at": "2027-01-01"
+ },
+ "main-20270102-半格工房-上上上签": {
+  "descEn": "New Year's greetings generator, select a wish to light lanterns for friends, save or forward the greetings. The birthday can be left blank. If you fill it in, the zodiac sign will only be converted locally and will not be printed on the picture.",
+  "at": "2027-01-01"
+ },
+ "main-20270102-半格工房-爆款雷达": {
+  "descEn": "Temu sales tracking tool records daily sales by product ID in the Chrome sidebar, compares the average daily sales between that day and the previous six days, and selects products worth reviewing tomorrow. The web version supports manual entry and batch import",
+  "at": "2027-01-01"
+ },
+ "programmer-20270102-sqa2022-agent-autotune": {
+  "descEn": "Play back the retry log of the programming agent, adjust the upper limit of times, and see how many tokens can be saved and which use cases that could have passed will be missed.",
+  "at": "2027-01-01"
+ },
+ "programmer-20270102-sqa2022-self-evolving-frontend": {
+  "descEn": "Let Codex remember style preferences from interface changes you have confirmed, reuse them on the next page, and retain exceptions on specified pages.",
+  "at": "2027-01-01"
+ },
+ "programmer-20270102-sqa2022-repropair": {
+  "descEn": "Reduce the Playwright failure record into a regression test. Every time you delete a step, check that the old version can still reproduce the fault and that the repaired version can pass.",
+  "at": "2027-01-01"
+ },
+ "programmer-20270102-sqa2022-kvadmit": {
+  "descEn": "Replay large-scale model requests in Python to compare hit rate, number of writes, and prefill overhead of different KV cache strategies, no GPU required",
+  "at": "2027-01-01"
+ },
+ "programmer-20270102-emmet-ray-节奏训练": {
+  "descEn": "Rhythm training tool for self-taught music learners. Freely define the practice content and practice where you don’t know: tapping practice, dictation practice, AI dialogue practice, single-key rhythm games",
+  "at": "2027-01-01"
+ },
+ "game-20270102-ivanlohck-healthpets": {
+  "descEn": "A pet-growing game for iPhone. After authorized to read the steps in \"Health\", you can make your pet grow up by walking, and you can also collect 40 treasures along 10 illustrated trails. English interface, free to play, with optional in-app purchases and rewarded ads. It is only available on the App Store outside mainland China, including Singapore, Malaysia, Hong Kong, Macao and Taiwan. Pet illustrations and animation frames are generated by AI",
+  "at": "2027-01-01"
+ },
+ "main-20261230-数码工具使用资料店-按货号从-excel-取图": {
+  "descEn": "The computer offline names the JPG and PNG floating images of the Excel first table according to the text item number and packages them into ZIP. Free to pick up 60 sheets, form limit 20 MiB. Add fixed suffix and suffix 9.90 yuan. Inquiry only",
+  "at": "2027-01-01"
+ },
+ "main-20261230-数码工具使用资料店-扫运单找货架": {
+  "descEn": "Paste the waybill number and shelf number on the computer, scan the code or enter the order number to check the shelf, and you will be reminded if you scan repeatedly. Check 500 items for free offline, without checking logistics. Add a box number 6.90 yuan. Inquiry only",
+  "at": "2027-01-01"
+ },
+ "main-20261230-数码工具使用资料店-word-表格转-excel": {
+  "descEn": "The computer converts an ordinary table in a .docx body to Excel offline, with each table in a separate worksheet. Transfer 10 tables for free. The same header is combined into one sheet for 9.90 yuan. Inquiry only.",
+  "at": "2027-01-01"
+ },
+ "main-20261030-wlmosv-png-ai-独立制造所": {
+  "descEn": "indiemaker.cn is a free, no-bid ranking directory of independent developers' works. This list is searchable, filterable, and automatically synchronized daily in a visual version that supports retrieval by category and task.",
+  "at": "2027-01-01"
  }
 }

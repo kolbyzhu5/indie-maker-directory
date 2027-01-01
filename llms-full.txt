@@ -1,10 +1,25 @@
-# AI 独立制造所 · 全部产品清单（5574）
+# AI 独立制造所 · 全部产品清单（5588）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2027-01-01（北京时间）
+> 更新时间：2027-01-02（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4565）
+## 大众产品（4573）
+
+- **[PhotoMemorial AI](https://photomemorial.ai/)** — 开发者 aurthur · AI 工具 / 图片工具 / 音视频 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/photomemorial-ai.html)
+  两年前在国内给墓园做过一个纪念逝者的产品，后来因为政策原因没做下去。最近发现海外也有不少类似的需求，就又把这个项目捡了起来。最开始只是想帮人补一张没来得及拍的合影，比如女儿结婚时，爸爸已经不在了。后来陆陆续续做了老照片修复、AI 拥抱视频、声音克隆、让照片说话，最近还做了一个免费的 3D 在线纪念花园，方便不在一个城市的家人一起纪念亲人
+
+- **[Pair Board 国际象棋双人题卡](https://chess-pair-board.netlify.app/zh/)** — 开发者 The Extra Move · 浏览器扩展 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/pair-board.html)
+  免费国际象棋制题工具，粘贴 FEN 或选用示例，一张 A4 纸印出两个视角，剪开后一人想进攻、一人找防守。免注册，局面在浏览器内处理，另售 9 美元中英双语教练包
+
+- **[NuboTrip](https://nubotrip.com/?from=cn-indie-list)** — 开发者 YANW-RGB · 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/nubotrip.html)
+  免费免注册、飞行模式离线可用的出境通关与漫游避坑工具，输入护照与目的地一屏生成 11 本护照 × 14 国官方免费入境码、8 种矢量电源插头示意图、国际漫游 vs 本地 5G eSIM 省钱测算、全屏双语打车/忌口卡，以及欧盟 EU261（€250–€600）与美航 DOT 航班延误赔付核对
+
+- **[上上上签](https://halfgrid.cc/year/)** — 开发者 半格工房 · 未分类 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-eff69a.html)
+  新年祝福图生成器，选个心愿就能为朋友点亮花灯，保存或转发签图。生日可以留空，填了也只在本机换算生肖，不会印在图上
+
+- **[爆款雷达](https://halfgrid.cc/radar/)** — 开发者 半格工房 · 浏览器扩展 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-0437c1.html)
+  Temu 销量追踪工具，在 Chrome 侧栏按商品 ID 记录每天的销量，对比当天与此前六天的日均销量，挑出明天值得复查的商品。网页版支持手动录入和批量导入
 
 - **[AI Skydive](https://aiskydive.org/)** — 开发者 Ava Ward · AI 工具 / 图片工具 / 音视频 / 社交社区 · 已上线 · 收录 2027-01-01 · [详情页](https://indiemaker.cn/p/ai-skydive.html)
   AI 视频与图片生成器，支持从文字或照片生成短视频、编辑图片，并为社交内容选择模型、时长、分辨率和画幅
@@ -494,6 +509,15 @@
 
 - **[PDF 照清单排](https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=porder)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/pdf-d0ecaa.html)
   按文件名清单合并静态 PDF，提示漏选、多选和重复。电脑离线免费，2 至 30 份，最多 300 页、30 MiB。定制 1 条编号规则 9.90 元仅询价
+
+- **[按货号从 Excel 取图](https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=unsku)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/excel-7ca925.html)
+  电脑离线把 Excel 首张表的 JPG、PNG 浮动图按文字货号命名，打包成 ZIP。免费取 60 张，表格限 20 MiB。加固定前后缀 9.90 元仅询价
+
+- **[扫运单找货架](https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=binfind)** — 开发者 数码工具使用资料店 · 效率工具 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/project-954da7.html)
+  在电脑粘贴运单号和货架号，扫码或输入单号就能查货架，重复扫有提醒。离线免费查 500 条，不查物流。加一列箱号 6.90 元仅询价
+
+- **[Word 表格转 Excel](https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=docgrid)** — 开发者 数码工具使用资料店 · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/word-excel.html)
+  电脑离线把一个 .docx 正文里的普通表格转到 Excel，每张表单独一个工作表。免费转 10 张表。相同表头合成一张 9.90 元仅询价
 
 - **[映湾投屏 CastBay](https://castbay.app)** — 开发者 Weenas · 免费工具 · 已上线 · 收录 2026-12-30 · [详情页](https://indiemaker.cn/p/castbay.html)
   免费开源 AirPlay/DLNA/MiPlay 接收端，把安卓电视变投屏大屏
@@ -5145,6 +5169,18 @@
 - **[WPAForge](https://wlmosv.dpdns.org/wpaforge/)** — 开发者 wlmosv · 未分类 · 已上线 · 收录 2026-10-30 · [详情页](https://indiemaker.cn/p/wpaforge.html)
   Android 上的 Wi-Fi 网络审计工具，在手机本地逐条试出你自己路由器的 WPA/WPA2 口令，每条候选都真实发起一次关联、以 4-Way Handshake 是否完成为判据而非靠猜，附带 WPS 拆半攻击与离线 .cap/.hc22000 校验
 
+- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 wlmosv · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-30 · [详情页](https://indiemaker.cn/p/ai-f59a8a.html)
+  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
+
+- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 wlmosv · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-30 · [详情页](https://indiemaker.cn/p/project-87b951.html)
+  基于本列表数据制作的网页版，开源
+
+- **[独立星球](https://du.liuwa.xyz/)** — 开发者 wlmosv · 开发工具 · 已上线 · 收录 2026-10-30 · [详情页](https://indiemaker.cn/p/project-5302ee.html)
+  中国独立开发者作品集，按项目浏览与发现
+
+- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 wlmosv · 浏览器扩展 · 已上线 · 收录 2026-10-30 · [详情页](https://indiemaker.cn/p/project-53076e.html)
+  把本列表整理成可搜索、可追踪更新的浏览器看板
+
 - **[AIVIZENS](https://aivizens.com/?utm_source=chinese_independent_developer&utm_medium=submission)** — 开发者 Paul · AI 工具 / 免费工具 · 已上线 · 收录 2026-10-29 · [详情页](https://indiemaker.cn/p/aivizens.html)
   中文 AI 日报，每天 5 分钟读完，固定拆解两个一人公司（OPC）案例，附当天 AI 要闻与热门开源工具；免费，邮箱订阅，每期也有独立网页可直接读
 
@@ -5168,18 +5204,6 @@
 
 - **[周五追账排序器 Friday Invoice Chase Ranker](https://sirmem.github.io/friday-invoice-chase-tool/)** — 开发者 SirMem · 免费工具 · 已上线 · 收录 2026-10-29 · [详情页](https://indiemaker.cn/p/friday-invoice-chase-ranker.html)
   打开网页粘贴欠款清单，按 Current / 1–30 / 31–60 / 60+ 排出本周五该催的 Top3，本地运行无需注册，免费开源
-
-- **[AI 独立制造所](https://indiemaker.cn/)** — 开发者 SirMem · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2026-10-29 · [详情页](https://indiemaker.cn/p/ai-4b444e.html)
-  indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索
-
-- **[中国独立开发者项目列表（网页版）](https://developer.hubing.online/home)** — 开发者 SirMem · 开发工具 / 免费工具 · 已上线 · 收录 2026-10-29 · [详情页](https://indiemaker.cn/p/project-7e8034.html)
-  基于本列表数据制作的网页版，开源
-
-- **[独立星球](https://du.liuwa.xyz/)** — 开发者 SirMem · 开发工具 · 已上线 · 收录 2026-10-29 · [详情页](https://indiemaker.cn/p/project-0e220c.html)
-  中国独立开发者作品集，按项目浏览与发现
-
-- **[独立观察](https://lei1024.github.io/chinese-independent-developer-report/)** — 开发者 SirMem · 浏览器扩展 · 已上线 · 收录 2026-10-29 · [详情页](https://indiemaker.cn/p/project-0e268c.html)
-  把本列表整理成可搜索、可追踪更新的浏览器看板
 
 - **[JoJo Characters](https://jojocharacters.com/)** — 开发者 guetyitudabian · 未分类 · 已停止 · 收录 2026-10-28 · [详情页](https://indiemaker.cn/p/jojo-characters.html)
   独立的《JOJO的奇妙冒险》人物百科，按部数和作品浏览人物、已有配图与替身资料，支持姓名和别名搜索，附来源及剧情防剧透
@@ -13701,7 +13725,22 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（697）
+## 程序员版（702）
+
+- **[Agent Autotune](https://sqa2022.github.io/agent-autotune/)** — 开发者 sqa2022 · AI 工具 / 开发工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/agent-autotune.html)
+  回放编程智能体的重试日志，调整次数上限，查看能省多少 token、会错过哪些本来能通过的用例
+
+- **[Self-Evolving Frontend](https://sqa2022.github.io/self-evolving-frontend/)** — 开发者 sqa2022 · 未分类 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/self-evolving-frontend.html)
+  让 Codex 从你确认过的界面改动中记住样式偏好，下一页复用，指定页面保留例外
+
+- **[ReproPair](https://github.com/sqa2022/repropair)** — 开发者 sqa2022 · 未分类 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/repropair.html)
+  把 Playwright 失败记录缩成回归测试，每删一步都检查旧版仍能重现故障、修复版能通过
+
+- **[KVAdmit](https://github.com/sqa2022/kvadmit)** — 开发者 sqa2022 · AI 工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/kvadmit.html)
+  用 Python 回放大模型请求，比较不同 KV 缓存策略的命中率、写入次数和预填充开销，无需 GPU
+
+- **[节奏训练](https://github.com/Emmet-Ray/a-rhythm-trainer)** — 开发者 Emmet-Ray · AI 工具 / 音视频 / 游戏娱乐 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-db3b6a.html)
+  面向音乐自学者的节奏训练工具，自由定义练习内容，哪里不会练哪里：击拍练习、听写练习、AI对话练习、单键节奏游戏
 
 - **[PromptParcel](https://p1z2h3h.github.io/promptparcel/?lang=zh)** — 开发者 p1z2h3H · AI 工具 / 文档办公 / 开发工具 · 已上线 · 收录 2027-01-01 · [详情页](https://indiemaker.cn/p/promptparcel.html)
   代码分包工具，给大模型发代码前，按 token 预算把完整文件分成多份 Markdown，逐份预览哪些文件能放下
@@ -15794,7 +15833,10 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（312）
+## 独立游戏（313）
+
+- **[HealthPets](https://apps.apple.com/hk/app/healthpets/id6833379830)** — 开发者 Ivan Loh · AI 工具 / 生活服务 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/healthpets.html)
+  iPhone 宠物养成游戏，授权读取「健康」中的步数后，走路就能让宠物长大，还能沿 10 条插画小径收集 40 件宝藏。英文界面，免费游玩，有可选内购和激励广告。仅在中国大陆以外的 App Store 上架，包括新加坡、马来西亚及港澳台地区。宠物插画和动画帧由 AI 生成
 
 - **[爱豆请就位·练习生访谈](https://idoldebut.cc/zh-Hans/onair/)** — 开发者 J.K. Studio · 游戏娱乐 / 免费工具 · 已上线 · 收录 2027-01-01 · [详情页](https://indiemaker.cn/p/project-574b9e.html)
   扮演偶像练习生回答三道现场访谈题，体验四种结局，网页可免费试玩，微信小游戏《爱豆请就位》完整版还可排课训练、参加月评和争取出道
