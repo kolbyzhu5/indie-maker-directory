@@ -46347,5 +46347,204 @@
     ],
     "_generated": true,
     "_source": "github-api"
+  },
+  "artemnovitckii/claude-animation-skills": {
+    "asOf": "2027-01-01",
+    "verdict": "claude-animation-skills 是 artemnovitckii 开源的项目：Sixteen Claude Code skills that make animations for reels, no footage needed: PS2, Sims, Roblox, Anthropic, Vox, low-poly, Minecraft, Kurzgesagt and more. Type a skill name and your idea（中文定位：十六种克劳德代码技能可以为卷轴制作动画，无需素材：PS2、Sims、Roblox、Anthropic、Vox、低多边形、Minecraft、Kurzgesagt 等）。GitHub 4,835 星 / 762 fork，HTML，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-01。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Sixteen Claude Code skills that make animations for reels, no footage needed: PS2, Sims, Roblox, Anthropic, Vox, low-poly, Minecraft, Kurzgesagt and more. Type a skill name and your idea",
+          "README 开篇：Type /ps2 grandma outruns the cops in Claude Code and get a finished vertical animation. No footage, no editing app, and everything renders on your own computer. | Skill | What it makes | Try it with | |---|---|---| | /ps2 new | A PlayStation-2-era game scene with a radar, wanted stars and MISSION PASSED | grandma outruns the cops |",
+          "官方列出的能力：- Most skills are quick. You get an mp4 (1080x1920, 30 fps, no sound) and a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 to 2.5 minutes. - The new five come with a kit of parts: people, cars, rooms, worlds and paper, listed in each SKILL.md. Changing the words is quick. For your own story, Claude keeps the kit and writes a new scene, so plan on a few rounds. - /stick-figure and /zach-3d-films are full explainer reels with a script, a voiceover and timed captions. Plan on a working session, not one command. <details <summaryHow it's built, and how to add your own</summary `` skills/<name/SKILL.md what Claude follows: steps, the spec, taste rules skills/<name/build.py spec.json - template.html - HyperFrames - mp4 (all the quick skills) skills/<name/template.html the animation (GSAP, or three.js for the 3D ones) skills/sti"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "artemnovitckii/claude-animation-skills（MIT）"
+          ],
+          [
+            "主语言",
+            "HTML"
+          ],
+          [
+            "作者 / 组织",
+            "artemnovitckii"
+          ],
+          [
+            "官网",
+            "https://novitckii.com/resources/animation-skills/"
+          ],
+          [
+            "创建时间",
+            "2026-11-01"
+          ],
+          [
+            "最近推送",
+            "2026-12-14"
+          ],
+          [
+            "Stars / Forks",
+            "4,835 / 762"
+          ],
+          [
+            "Open Issues",
+            "17"
+          ],
+          [
+            "Topics",
+            "animation · claude-code · claude-skills · hyperframes · low-poly · motion-graphics · reels · threejs"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-01），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "artemnovitckii",
+            "role": "11 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/artemnovitckii"
+          },
+          {
+            "name": "lazaak7-arch",
+            "role": "1 次提交",
+            "note": "",
+            "url": "https://github.com/lazaak7-arch"
+          },
+          {
+            "name": "guilinleolee",
+            "role": "1 次提交",
+            "note": "",
+            "url": "https://github.com/guilinleolee"
+          },
+          {
+            "name": "lukedale7776-web",
+            "role": "1 次提交",
+            "note": "",
+            "url": "https://github.com/lukedale7776-web"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "What to expect",
+            "desc": "README「What to expect」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "You need macOS or Linux with ffmpeg, Node.js 18+ and Python 3.9+. ``bash brew install ffmpeg node # if you don't have them git clone https://github.com/artemnovitckii/claude-animation-skills.git /claude-animation-skills cd /claude-animation-skills && ./install.sh ` Then open Claude Code anywhere and type a skill's name with your idea. - Update: git pull && ./install.sh - Voice: /stick-figure and /zach-3d-films need a free voice and word timings. They run on your computer with no API key. Run ./i",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "- Voice: /stick-figure and /zach-3d-films need a free voice and word timings. They run on your computer with no API key. Run ./install.sh --voice once (about 1 GB). It needs Python 3.10 to 3.13; macOS's own python3 is 3.9, so run brew install python@3.12 if you have nothing newer, and the setup finds it. - Windows: /zach-d-films has its own PowerShell setup (kit\\setup.ps1, see the \"On Windows\" section of its SKILL.md), and the older quick skills have been run from Git Bash. The rest is only test",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 4 个目录、4 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".claude-plugin/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "kit/  — 源码 / 资源目录",
+          "skills/  — Agent 技能定义",
+          ".gitignore  — 配置文件",
+          "LICENSE  — 配置文件",
+          "README.md  — 配置文件",
+          "install.sh  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "HTML",
+          "MIT",
+          "animation",
+          "claude-code",
+          "claude-skills",
+          "hyperframes",
+          "low-poly",
+          "motion-graphics"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 82 行，包含 6 个标题章节。",
+          "章节结构：Claude animation skills → The styles → Install → What to expect → Community add-ons → Credits。",
+          "开篇定位：Type /ps2 grandma outruns the cops in Claude Code and get a finished vertical animation. No footage, no editing app, and everything renders on your own computer. | Skill | What it makes | Try it with | |---|---|---| | /ps2 new | A PlayStation-2-era game scene with a radar, wanted stars and MISSION P"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "4,835 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 4 名贡献者参与，非单人项目",
+          "覆盖 9 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/artemnovitckii/claude-animation-skills"
+          ],
+          [
+            "项目官网",
+            "https://novitckii.com/resources/animation-skills/"
+          ],
+          [
+            "README 原文",
+            "https://github.com/artemnovitckii/claude-animation-skills#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/artemnovitckii/claude-animation-skills/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/artemnovitckii/claude-animation-skills/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/artemnovitckii/claude-animation-skills/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
   }
 }
