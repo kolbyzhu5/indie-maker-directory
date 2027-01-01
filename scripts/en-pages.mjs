@@ -28,7 +28,7 @@
  * - 分组与产品清单由 build.mjs 解析后传入，保证中英两版内容完全一致
  */
 
-import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, cardMediaMarkup } from "../discover-ui.js";
+import { FIRST_PAGE, homeCategoryLinks, projectCardMarkup, projectVisitUrl, cardMediaMarkup } from "../discover-ui.js";
 // hash8 与中文 build.mjs / app.js 同源，保证「同一产品在中英文页的色块 seed 完全相同」。
 import { hash8 } from "./slug-map.mjs";
 // 与中文站同源：封面图地址走 jsDelivr（图片不进部署包），保证中英文引用同一张图
@@ -421,7 +421,7 @@ function renderDiscoverEnglish(ctx, footer) {
       categories: (p.categories || []).map((c) => EN_CATEGORY[c] || c),
       detailLabel: "Details",
       visitLabel: "Visit ↗",
-      visitHref: p.url,
+      visitHref: projectVisitUrl(p, "en", descEnMap),
       outbound: ` data-umami-event="outbound" data-umami-event-placement="card" data-umami-event-target="${esc(slug)}"`,
       seed: i,
       shot: shotUrl(shots?.[slug]?.f)
@@ -1006,7 +1006,7 @@ function enItem(p, slugMap, descEnMap, categorySlugs = {}) {
       <h2><a href="/en/p/${slug}.html">${esc(enNameOf(p))}</a></h2>
       <p>${esc(d)}</p>
       <div class="card-tags">${tags}</div>
-      <div class="card-footer"><span class="maker">${esc(enMakerOf(p))}${city}</span><span class="card-links"><a class="detail" href="/en/p/${slug}.html">Details</a><a class="visit" href="${esc(p.url)}" target="_blank" rel="noreferrer">Visit ↗</a></span></div>
+      <div class="card-footer"><span class="maker">${esc(enMakerOf(p))}${city}</span><span class="card-links"><a class="detail" href="/en/p/${slug}.html">Details</a><a class="visit" href="${esc(projectVisitUrl(p, "en", descEnMap))}" target="_blank" rel="noreferrer">Visit ↗</a></span></div>
       </div>
     </article>`;
 }
@@ -1022,6 +1022,7 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
   // 无图时整块不渲染（不留空框）。
   const shot = shotOf(slug);
   const englishCopy = descEnMap[p.id];
+  const visitUrl = projectVisitUrl(p, "en", descEnMap);
   const descEn = englishCopy?.descEn || "";
   const hasEn = Boolean(descEn);
   const shownDesc = hasEn ? descEn : p.description;
@@ -1061,7 +1062,7 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
     "@type": "SoftwareApplication",
     name: enNameOf(p),
     description: hasEn ? descEn : `${enNameOf(p)} — a tool by ${enMakerOf(p)}${enCityOf(p.city) ? `, based in ${enCityOf(p.city)}` : ""}. English translation pending.`,
-    url: p.url,
+    url: visitUrl,
     applicationCategory: catEn,
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
@@ -1133,7 +1134,7 @@ function renderEnProductPage(p, slug, slugMap, related, descEnMap, ctx) {
         <span><b>Added</b><time>${p.addedAt}</time></span>
         <span><b>Tags</b>${tagLinks}</span>
       </div>
-      <p class="detail-actions"><a class="btn-primary" href="${esc(p.url)}" target="_blank" rel="noreferrer"${outbound}>Visit official site ↗</a>${extraLinks}</p>
+      <p class="detail-actions"><a class="btn-primary" href="${esc(visitUrl)}" target="_blank" rel="noreferrer"${outbound}>Visit official site ↗</a>${extraLinks}</p>
       ${rankingLinksFor(p, RANKING_INDEX, { lang: "en" })}
       ${shot ? `<figure class="detail-shot"><img src="${shot}" alt="${name} — official site preview" loading="lazy" decoding="async"></figure>` : ""}
     </article>

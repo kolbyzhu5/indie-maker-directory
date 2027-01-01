@@ -1,4 +1,4 @@
-// Home-only conventions shared by the browser and the static build.
+// Shared by the browser and the static build.
 export const FIRST_PAGE = 9;
 export const NEXT_PAGE = 12;
 
@@ -7,6 +7,22 @@ export const NEXT_PAGE = 12;
 export function shotUrl(file, moduleUrl) {
   if (typeof file !== "string" || !/^shots\/[a-z0-9_-]+\.(?:webp|png|jpe?g|gif|avif)$/i.test(file)) return "";
   return moduleUrl ? new URL(file, moduleUrl).href : `/${file}`;
+}
+
+// Developer-supplied English links must stay on the original site.
+// Translation data loads asynchronously, so keep the original URL as a fallback.
+export function projectVisitUrl(project, locale, translations) {
+  const copy = translations?.[project.id];
+  if (locale !== "en" || copy?.source !== "developer" || typeof copy.urlEn !== "string") return project.url;
+  try {
+    const target = new URL(copy.urlEn);
+    const original = new URL(project.url);
+    if (original.protocol === "https:" && target.protocol === "https:" &&
+        target.origin === original.origin && !target.username && !target.password) return target.href;
+  } catch {
+    // A malformed override must not break the page.
+  }
+  return project.url;
 }
 
 export const HOME_CATEGORIES = {
