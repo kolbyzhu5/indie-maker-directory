@@ -4351,6 +4351,20 @@
         "生活服务"
       ],
       "addedAt": "2027-01-02"
+    },
+    {
+      "name": "Subtitle Check",
+      "url": "https://last-ferry-dock-47.songj.chatgpt.site/captions/zh/",
+      "description": "SRT 母稿把「12 天」改成「20 天」,哪份译稿还写着 12?在浏览器本地比对新旧母稿和两份译稿,标出疑似漏改的数字并导出 CSV,字幕不上传。由 AI 辅助开发。",
+      "maker": "Quay Works",
+      "city": "",
+      "status": "online",
+      "categories": [
+        "免费工具",
+        "音视频",
+        "效率工具"
+      ],
+      "addedAt": "2027-01-02"
     }
   ]
 }
