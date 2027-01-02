@@ -4259,6 +4259,20 @@
         "游戏娱乐"
       ],
       "addedAt": "2027-01-02"
+    },
+    {
+      "name": "资料入库助手 · CSV 按大小拆分",
+      "url": "https://csv-split-check.featheryazure512.chatgpt.site/",
+      "description": "大 CSV 超出知识库单文件上限时,在浏览器里按大小拆分。每份保留表头和引号内换行,解压后能与原表逐字节核对,文件不上传。",
+      "maker": "资料入库助手",
+      "city": "",
+      "status": "online",
+      "categories": [
+        "免费工具",
+        "效率工具",
+        "文档办公"
+      ],
+      "addedAt": "2027-01-02"
     }
   ]
 }
