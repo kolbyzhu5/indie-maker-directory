@@ -4,30 +4,241 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2027-01-02T14:24:23.001Z",
-  "upstreamHash": "02d8cad69f006f168ed975551dc7b9dc1197da832984101100fa3b39ec3d6322",
+  "generatedAt": "2027-01-02T18:55:49.388Z",
+  "upstreamHash": "8cbaeccab060927e0bbebde50ac54d751636d7cee9dc0849aab427b804a54718",
   "counts": {
-    "total": 5627,
-    "main": 4605,
-    "programmer": 707,
-    "game": 315,
+    "total": 5640,
+    "main": 4614,
+    "programmer": 709,
+    "game": 317,
     "custom": 338
   },
   "categoryCounts": {
-    "免费工具": 1843,
-    "浏览器扩展": 795,
-    "音视频": 996,
-    "效率工具": 786,
+    "文档办公": 728,
+    "社交社区": 187,
+    "图片工具": 1059,
+    "效率工具": 787,
+    "开发工具": 1209,
+    "免费工具": 1851,
+    "浏览器扩展": 796,
+    "教育学习": 319,
+    "音视频": 997,
     "生活服务": 206,
-    "图片工具": 1058,
-    "文档办公": 727,
-    "AI 工具": 1937,
-    "开发工具": 1206,
-    "社交社区": 186,
-    "游戏娱乐": 361,
-    "教育学习": 318
+    "AI 工具": 1939,
+    "游戏娱乐": 363
   },
   "projects": [
+    {
+      "id": "main-20270102-tudou123456-票册社区版",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "tudou123456",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/tudou123456"
+        }
+      ],
+      "name": "票册社区版",
+      "url": "https://tudou123456.github.io/invoice-ledger-community/",
+      "status": "online",
+      "description": "可自建的中文发票台账，导入 Excel 后按客户和供应商查看跨月收付款、核对原件并导出对账单，可在线查看虚构示例",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/tudou123456/invoice-ledger-community"
+        }
+      ],
+      "categories": [
+        "文档办公",
+        "社交社区"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-coderpan-finedot",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "coderpan",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/coderpan"
+        }
+      ],
+      "name": "FineDot",
+      "url": "https://finedot.app/zh/",
+      "status": "online",
+      "description": "Apple Silicon 原生 Mac-to-Mac 远程桌面（macOS 15+，直链 DMG 下载）。支持局域网或 Tailscale 端到端直连，无账号、无云中继；提供最高 120 Hz 顺滑滚动（视显示器、设置、负载与网络条件）、4:2:2 10-bit 清晰文字、可选本地或远程原生输入法、双向文字与图片剪贴板，1.0.18 新增重启/切 IP/切 VPN 自动重连与一键修改地址免重配。被控端无限免费，控制端 30 天内 14 天活跃试用免绑卡，中国区买断 ¥118（个人 2 控制端）/ ¥298（团队 5 控制端）",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "效率工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-panmianbao-对箱",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Coverage Desk",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/panmianbao"
+        }
+      ],
+      "name": "对箱",
+      "url": "https://panmianbao.github.io/coverage-desk/",
+      "status": "online",
+      "description": "装箱复核工具，粘贴应装和实扫两张表，找出同一货号在哪箱多、在哪箱少，列出原表行号并打印复核单。免费开源，可离线使用",
+      "extraLinks": [
+        {
+          "label": "源码与示例",
+          "url": "https://github.com/panmianbao/coverage-desk"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-运单小账-运单小账",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "运单小账",
+      "city": "",
+      "makerLinks": [],
+      "name": "运单小账",
+      "url": "https://waybill-check.greyfloat257.chatgpt.site",
+      "status": "online",
+      "description": "从发货底表和快递账单各复制「运单号、运费」两列，找出重复计费、两边对不上或金额有差的单号。可将差异和原表行号一起导出 CSV，方便向快递核对。免费核对在浏览器本地完成，无需注册，另有按店铺规则定制的付费服务",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-zevin17-paperviz",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Zevin",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ZEVIN17"
+        }
+      ],
+      "name": "PaperViz",
+      "url": "https://zevin17.github.io/PaperViz/",
+      "status": "online",
+      "description": "免费开源的桌面论文阅读器，在原文旁读译文、看图表、记带页码的便笺，可选同步 Zotero 和 Obsidian；基础阅读无需注册，支持 Apple 芯片 Mac 和 Windows x64",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/ZEVIN17/PaperViz"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "教育学习",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-gcwing-popsay",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "GCWing",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/GCWing"
+        }
+      ],
+      "name": "PopSay",
+      "url": "https://github.com/GCWing/PopSay",
+      "status": "online",
+      "description": "Mac 离线语音输入工具，按住 Option 就能中英混说，可参考当前窗口里的项目名校正拼写",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/GCWing/PopSay/blob/main/README.zh-CN.md"
+        }
+      ],
+      "categories": [
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-yuzhang-zhong-高性价比安全指南",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Yuzhang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/yuzhang-zhong"
+        }
+      ],
+      "name": "高性价比安全指南",
+      "url": "https://yuzhang-zhong.github.io/how-to-stay-safe/?lang=zh",
+      "status": "online",
+      "description": "担心账户被盗、转账被骗，又不知道先做哪件，就从这里挑：110 条建议，每条写明要花几分钟、能防住什么、证据有多扎实，21 条评为「极高」，能在线搜索和按证据筛选，不用注册，开源 MIT",
+      "extraLinks": [
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-leo-smallengineshops",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Leo",
+      "city": "上海",
+      "makerLinks": [],
+      "name": "SmallEngineShops",
+      "url": "https://smallengineshops.com/",
+      "status": "online",
+      "description": "按位置、评分、服务和支持的品牌查找并比较本地小型发动机与割草机维修店，包括上门维修技师",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-leo-localgeneratorpros",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Leo",
+      "city": "上海",
+      "makerLinks": [],
+      "name": "LocalGeneratorPros",
+      "url": "https://localgeneratorpros.com/",
+      "status": "online",
+      "description": "查找并比较本地发电机专业人员，提供家用发电机安装、维修和保养服务，包括授权经销商和持证电工",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
     {
       "id": "main-20270102-了然团团-了然团团-电视尺寸对比",
       "edition": "main",
@@ -418,6 +629,58 @@
       "source": "upstream"
     },
     {
+      "id": "programmer-20270102-rootflowai-运营方-rootflowai",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "RootFlowAI 运营方",
+      "city": "",
+      "makerLinks": [],
+      "name": "RootFlowAI",
+      "url": "https://rootflowai.com/",
+      "status": "online",
+      "description": "按量付费的多模型 API 网关，可为 Claude Code 和 Codex 配置接入，按请求核对输入、输出和缓存费用",
+      "extraLinks": [
+        {
+          "label": "费用算例",
+          "url": "https://rootflowai.com/docs/blog/api-token-cost-example"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-apex-origin-零序-mcp-工具包",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "零序团队",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/Apex-Origin"
+        }
+      ],
+      "name": "零序 MCP 工具包",
+      "url": "https://github.com/Apex-Origin/zerois-mcp-toolkit",
+      "status": "online",
+      "description": "给 Python 和 AI 编程助手用的企业数据核验开源工具包，纯标准库离线校验统一社会信用代码、集装箱箱号与国际 IBAN 账号（免费、无需注册），可选配置密钥接入 77+ 项工商财税与备案远程查询（按接口计费）",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://www.zerois.cn/mcp"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20270102-genesis-sheet-lab-sku-check",
       "edition": "programmer",
       "addedAt": "2027-01-02",
@@ -669,6 +932,47 @@
         "AI 工具",
         "音视频",
         "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20270102-aipetewang-猫猫有家店",
+      "edition": "game",
+      "addedAt": "2027-01-02",
+      "maker": "aipetewang",
+      "city": "",
+      "makerLinks": [],
+      "name": "猫猫有家店",
+      "url": "https://tieba.baidu.com/p/11360078031",
+      "status": "online",
+      "description": "微信合成经营小游戏。把两份咖啡豆合成手冲，派橘猫暖暖去送餐，攒金币修好甜点柜。两杯手冲还能合出猫爪特调。链接为图文介绍，在微信搜「猫猫有家店」，选择小游戏即可游玩",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20270102-jimmysenior-eat-the-earth-guide",
+      "edition": "game",
+      "addedAt": "2027-01-02",
+      "maker": "jimmysenior",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jimmysenior"
+        }
+      ],
+      "name": "Eat the Earth Guide",
+      "url": "https://www.eattheearthguide.fyi/",
+      "status": "online",
+      "description": "免费中英双语独立游戏指南，输入卡路里计算15种餐具解锁进度，20种蛋糕口味清单保存在浏览器；无需注册，非原游戏或官方发行",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -1211,8 +1515,13 @@
       "name": "MV Buddy 歌词视频工具",
       "url": "https://mvbuddy.com/zh-CN/",
       "status": "online",
-      "description": "给自己的 MP3 逐句标记歌词时间，或粘贴 LRC 整体校时，在浏览器本地免费导出 MP4 歌词视频和 SRT 字幕，无需注册（MP3 限 5 分钟、24 MB，另有按积分付费的 AI 创作台）",
-      "extraLinks": [],
+      "description": "给自己的 MP3 逐句打点，导出 MP4 歌词视频，也可粘贴 LRC 整体校时，标明末句结束时间后无需 MP3 就能[导出 SRT 字幕](https://mvbuddy.com/zh-CN/guides/lyric-video-maker)（浏览器本地免费处理，免注册，MP3 限 5 分钟、24 MB，另有按积分付费的 AI 创作台）",
+      "extraLinks": [
+        {
+          "label": "导出 SRT 字幕",
+          "url": "https://mvbuddy.com/zh-CN/guides/lyric-video-maker"
+        }
+      ],
       "categories": [
         "AI 工具",
         "音视频",
@@ -13741,12 +14050,18 @@
         }
       ],
       "name": "核价台",
-      "url": "https://zhuankuai.com/o/bread/u9u9GOEuE",
+      "url": "https://quote-review-d97db1c8.deed.page/",
       "status": "online",
-      "description": "离线报价单核对工具，从 Excel 或 WPS 粘贴两版明细，按固定编号查增删、改价和换规格，逐行复算小计并标出错额，导出三页 Excel 报表。每版最多 3000 行，6.90 元买断",
-      "extraLinks": [],
+      "description": "报价单核对工具，粘贴 Excel 或 WPS 的数量、单价和小计，免费查 1 至 5 行错额。离线版按编号对比两版报价、导出 Excel，每版最多 3000 行，6.90 元买断",
+      "extraLinks": [
+        {
+          "label": "离线版说明",
+          "url": "https://zhuankuai.com/o/bread/u9u9GOEuE"
+        }
+      ],
       "categories": [
-        "文档办公"
+        "文档办公",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -13763,13 +14078,16 @@
         }
       ],
       "name": "回棚单",
-      "url": "https://zhuankuai.com/o/bread/u25OR4wDQ",
+      "url": "https://cue-review-3c426675.deed.page/#try",
       "status": "online",
-      "description": "配音台本核对工具，按固定编号对比两版台词，标出改词、换角和标点变化。即使行数不变也能找出一删一增，逐句确认后分角色导出补录清单。电脑浏览器离线使用，内置示例免费体验，自带台本版 9.90 元买断。使用 OpenAI Codex 开发并投稿",
-      "extraLinks": [],
+      "description": "配音台本对比工具，两版各粘贴最多 5 句带编号的台词，免费查换角、改词和增删。离线版支持批量核对和按角色导出补录单，9.90 元买断",
+      "extraLinks": [
+        {
+          "label": "离线版说明",
+          "url": "https://zhuankuai.com/o/bread/u25OR4wDQ"
+        }
+      ],
       "categories": [
-        "开发工具",
-        "浏览器扩展",
         "免费工具"
       ],
       "source": "upstream"

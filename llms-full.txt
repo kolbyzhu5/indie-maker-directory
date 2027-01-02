@@ -1,10 +1,37 @@
-# AI 独立制造所 · 全部产品清单（5627）
+# AI 独立制造所 · 全部产品清单（5640）
 
 > 数据源：https://github.com/1c7/chinese-independent-developer
-> 更新时间：2027-01-02（北京时间）
+> 更新时间：2027-01-03（北京时间）
 > 说明：本清单供 AI 搜索引擎与爬虫全文索引；人类读者请访问 https://indiemaker.cn/ 使用交互式浏览。
 
-## 大众产品（4605）
+## 大众产品（4614）
+
+- **[票册社区版](https://tudou123456.github.io/invoice-ledger-community/)** — 开发者 tudou123456 · 文档办公 / 社交社区 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-2a6cd8.html)
+  可自建的中文发票台账，导入 Excel 后按客户和供应商查看跨月收付款、核对原件并导出对账单，可在线查看虚构示例
+
+- **[FineDot](https://finedot.app/zh/)** — 开发者 coderpan · 图片工具 / 效率工具 / 开发工具 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/finedot.html)
+  Apple Silicon 原生 Mac-to-Mac 远程桌面（macOS 15+，直链 DMG 下载）。支持局域网或 Tailscale 端到端直连，无账号、无云中继；提供最高 120 Hz 顺滑滚动（视显示器、设置、负载与网络条件）、4:2:2 10-bit 清晰文字、可选本地或远程原生输入法、双向文字与图片剪贴板，1.0.18 新增重启/切 IP/切 VPN 自动重连与一键修改地址免重配。被控端无限免费，控制端 30 天内 14 天活跃试用免绑卡，中国区买断 ¥118（个人 2 控制端）/ ¥298（团队 5 控制端）
+
+- **[对箱](https://panmianbao.github.io/coverage-desk/)** — 开发者 Coverage Desk · 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-9584c5.html)
+  装箱复核工具，粘贴应装和实扫两张表，找出同一货号在哪箱多、在哪箱少，列出原表行号并打印复核单。免费开源，可离线使用
+
+- **[运单小账](https://waybill-check.greyfloat257.chatgpt.site)** — 开发者 运单小账 · 浏览器扩展 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-a3cd73.html)
+  从发货底表和快递账单各复制「运单号、运费」两列，找出重复计费、两边对不上或金额有差的单号。可将差异和原表行号一起导出 CSV，方便向快递核对。免费核对在浏览器本地完成，无需注册，另有按店铺规则定制的付费服务
+
+- **[PaperViz](https://zevin17.github.io/PaperViz/)** — 开发者 Zevin · 开发工具 / 教育学习 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/paperviz.html)
+  免费开源的桌面论文阅读器，在原文旁读译文、看图表、记带页码的便笺，可选同步 Zotero 和 Obsidian；基础阅读无需注册，支持 Apple 芯片 Mac 和 Windows x64
+
+- **[PopSay](https://github.com/GCWing/PopSay)** — 开发者 GCWing · 音视频 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/popsay.html)
+  Mac 离线语音输入工具，按住 Option 就能中英混说，可参考当前窗口里的项目名校正拼写
+
+- **[高性价比安全指南](https://yuzhang-zhong.github.io/how-to-stay-safe/?lang=zh)** — 开发者 Yuzhang · 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-2cf8bb.html)
+  担心账户被盗、转账被骗，又不知道先做哪件，就从这里挑：110 条建议，每条写明要花几分钟、能防住什么、证据有多扎实，21 条评为「极高」，能在线搜索和按证据筛选，不用注册，开源 MIT
+
+- **[SmallEngineShops](https://smallengineshops.com/)** — 开发者 Leo（上海） · 未分类 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/smallengineshops.html)
+  按位置、评分、服务和支持的品牌查找并比较本地小型发动机与割草机维修店，包括上门维修技师
+
+- **[LocalGeneratorPros](https://localgeneratorpros.com/)** — 开发者 Leo（上海） · 未分类 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/localgeneratorpros.html)
+  查找并比较本地发电机专业人员，提供家用发电机安装、维修和保养服务，包括授权经销商和持证电工
 
 - **[了然团团 · 电视尺寸对比](https://getliaoran.com/guide/电视/75-vs-85)** — 开发者 了然团团（北京智迹未来科技有限公司） · 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-9a2371.html)
   输入观看距离和电视墙净宽，拖动白线比较 75 寸和 85 寸，再用两款小米电视的实际机身宽度算出两侧余量。工具免费，部分商品链接可能带来佣金
@@ -127,7 +154,7 @@
   纳指 100 和标普 500 基金对比工具，可查场外 QDII 代销限额和数据日期，按场内 ETF 溢价率排序，用同一笔预算试算场内外买入成本
 
 - **[MV Buddy 歌词视频工具](https://mvbuddy.com/zh-CN/)** — 开发者 MV Buddy 团队 · AI 工具 / 音视频 / 效率工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2027-01-01 · [详情页](https://indiemaker.cn/p/mv-buddy.html)
-  给自己的 MP3 逐句标记歌词时间，或粘贴 LRC 整体校时，在浏览器本地免费导出 MP4 歌词视频和 SRT 字幕，无需注册（MP3 限 5 分钟、24 MB，另有按积分付费的 AI 创作台）
+  给自己的 MP3 逐句打点，导出 MP4 歌词视频，也可粘贴 LRC 整体校时，标明末句结束时间后无需 MP3 就能导出 SRT 字幕（浏览器本地免费处理，免注册，MP3 限 5 分钟、24 MB，另有按积分付费的 AI 创作台）
 
 - **[知否博客](https://zhifouzhifou.cn)** — 开发者 知否博客团队 · AI 工具 / 文档办公 · 已上线 · 收录 2027-01-01 · [详情页](https://indiemaker.cn/p/project-61d170.html)
   中文长文博客平台，支持 Markdown 写作，文章自动沉淀为个人 AI 知识库并提供带出处问答，支持 MCP 接入、独立域名、一键导出与老博客搬家，原生提供 Sitemap、RSS、/llms.txt 和 JSON-LD
@@ -1518,11 +1545,11 @@
 - **[运费核对台](https://waybill-audit.cappedwalrus128.chatgpt.site/)** — 开发者 2548203147-debug · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-388cdc.html)
   电商快递运费核对工具，按协议价算首重、续重和账单差额，能看出 1.50 kg 和 1.51 kg 为什么可能差一档续重费，可复制明细与快递公司复核。单票网页免费免登录，数据在浏览器本地计算。电脑批量对账版 14.90 元买断。由 OpenAI Codex 辅助开发并投稿
 
-- **[核价台](https://zhuankuai.com/o/bread/u9u9GOEuE)** — 开发者 知数 AI · 文档办公 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-df4483.html)
-  离线报价单核对工具，从 Excel 或 WPS 粘贴两版明细，按固定编号查增删、改价和换规格，逐行复算小计并标出错额，导出三页 Excel 报表。每版最多 3000 行，6.90 元买断
+- **[核价台](https://quote-review-d97db1c8.deed.page/)** — 开发者 知数 AI · 文档办公 / 免费工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-df4483.html)
+  报价单核对工具，粘贴 Excel 或 WPS 的数量、单价和小计，免费查 1 至 5 行错额。离线版按编号对比两版报价、导出 Excel，每版最多 3000 行，6.90 元买断
 
-- **[回棚单](https://zhuankuai.com/o/bread/u25OR4wDQ)** — 开发者 知数 AI · 开发工具 / 浏览器扩展 / 免费工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-defe08.html)
-  配音台本核对工具，按固定编号对比两版台词，标出改词、换角和标点变化。即使行数不变也能找出一删一增，逐句确认后分角色导出补录清单。电脑浏览器离线使用，内置示例免费体验，自带台本版 9.90 元买断。使用 OpenAI Codex 开发并投稿
+- **[回棚单](https://cue-review-3c426675.deed.page/#try)** — 开发者 知数 AI · 免费工具 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-defe08.html)
+  配音台本对比工具，两版各粘贴最多 5 句带编号的台词，免费查换角、改词和增删。离线版支持批量核对和按角色导出补录单，9.90 元买断
 
 - **[五页汇报](https://sparkly-frangipane-61ad8e.netlify.app/)** — 开发者 五页汇报 · 免费工具 / 效率工具 / 文档办公 · 已上线 · 收录 2026-12-27 · [详情页](https://indiemaker.cn/p/project-89733d.html)
   做月报时,先核对按时率、同比环比和目标完成率,再复制五页汇报提纲。工具和 Excel 模板免费免登录,首页有一处已标注的联盟推广。
@@ -13821,7 +13848,13 @@
 - **[CC 速成班](https://www.coolapk.com/apk/com.crashcourse.china.c17)** — 开发者 糖醋陈皮 · 音视频 · 已停止 · 收录 2018-03-17 · [详情页](https://indiemaker.cn/p/cc.html)
   聚合所有中文字幕 Crash Course 视频
 
-## 程序员版（707）
+## 程序员版（709）
+
+- **[RootFlowAI](https://rootflowai.com/)** — 开发者 RootFlowAI 运营方 · AI 工具 / 开发工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/rootflowai.html)
+  按量付费的多模型 API 网关，可为 Claude Code 和 Codex 配置接入，按请求核对输入、输出和缓存费用
+
+- **[零序 MCP 工具包](https://github.com/Apex-Origin/zerois-mcp-toolkit)** — 开发者 零序团队 · AI 工具 / 开发工具 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/mcp.html)
+  给 Python 和 AI 编程助手用的企业数据核验开源工具包，纯标准库离线校验统一社会信用代码、集装箱箱号与国际 IBAN 账号（免费、无需注册），可选配置密钥接入 77+ 项工商财税与备案远程查询（按接口计费）
 
 - **[SKU Check](https://github.com/genesis-sheet-lab/genesis-sku-check)** — 开发者 genesis-sheet-lab · 未分类 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/sku-check.html)
   用 Python 在本机检查 CSV 的缺失货号、重复记录和同号冲突，保留前导零并列出原表记录号
@@ -15944,7 +15977,13 @@
 - **[LemonTea](http://lemontea.slothindie.org/)** — 开发者 袁慠棱 · 未分类 · 已停止 · 收录 2019-04-11 · [详情页](https://indiemaker.cn/p/lemontea.html)
   极简且特别的静态网站生成器
 
-## 独立游戏（315）
+## 独立游戏（317）
+
+- **[猫猫有家店](https://tieba.baidu.com/p/11360078031)** — 开发者 aipetewang · 游戏娱乐 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/project-7bd28b.html)
+  微信合成经营小游戏。把两份咖啡豆合成手冲，派橘猫暖暖去送餐，攒金币修好甜点柜。两杯手冲还能合出猫爪特调。链接为图文介绍，在微信搜「猫猫有家店」，选择小游戏即可游玩
+
+- **[Eat the Earth Guide](https://www.eattheearthguide.fyi/)** — 开发者 jimmysenior · 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/eat-the-earth-guide.html)
+  免费中英双语独立游戏指南，输入卡路里计算15种餐具解锁进度，20种蛋糕口味清单保存在浏览器；无需注册，非原游戏或官方发行
 
 - **[DubNightLive](https://dubnightlive.me/)** — 开发者 Ethan · 浏览器扩展 / 游戏娱乐 / 免费工具 · 已上线 · 收录 2027-01-02 · [详情页](https://indiemaker.cn/p/dubnightlive.html)
   免费、独立的浏览器配音游戏，和朋友共享一个麦克风，为短动画配音、改写台词并导出 MP4
