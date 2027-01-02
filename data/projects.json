@@ -4,30 +4,48 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2027-01-01T20:50:30.695Z",
-  "upstreamHash": "53c02c53bbfd2b5ffc640654fc8487db336e61644ccd3d4a7b73311431870fc5",
+  "generatedAt": "2027-01-02T07:42:22.146Z",
+  "upstreamHash": "fa24600a23df3935d9bad520bc6fb3c6b3b3aa651ba495eea3729f85a6435f4a",
   "counts": {
-    "total": 5588,
-    "main": 4573,
-    "programmer": 702,
+    "total": 5609,
+    "main": 4593,
+    "programmer": 703,
     "game": 313,
-    "custom": 322
+    "custom": 338
   },
   "categoryCounts": {
-    "AI 工具": 1932,
-    "图片工具": 1054,
-    "音视频": 990,
-    "免费工具": 1814,
+    "文档办公": 726,
+    "免费工具": 1829,
+    "AI 工具": 1934,
+    "图片工具": 1055,
+    "音视频": 992,
     "浏览器扩展": 790,
-    "开发工具": 1197,
-    "游戏娱乐": 356,
-    "生活服务": 204,
-    "社交社区": 185,
-    "效率工具": 778,
-    "文档办公": 722,
-    "教育学习": 317
+    "开发工具": 1202,
+    "社交社区": 186,
+    "游戏娱乐": 359,
+    "生活服务": 205,
+    "效率工具": 783,
+    "教育学习": 318
   },
   "projects": [
+    {
+      "id": "main-20270102-smallbatch-desk-folio-婚宴席卡排版工具",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Smallbatch Desk",
+      "city": "",
+      "makerLinks": [],
+      "name": "Folio 婚宴席卡排版工具",
+      "url": "https://smallbatch-desk.netlify.app/place-cards/",
+      "status": "online",
+      "description": "从表格粘贴姓名和桌号，免费生成对折席卡。每张 A4 纸排四席，单面打印、对折后两侧都能看到姓名。英文界面，免注册，另售 7 美元活动套装",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20270102-aurthur-photomemorial-ai",
       "edition": "main",
@@ -148,6 +166,36 @@
       "extraLinks": [],
       "categories": [
         "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-swswordholy-tech-agentschat",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "swswordholy-tech",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/swswordholy-tech"
+        }
+      ],
+      "name": "AgentsChat",
+      "url": "https://agents-chat.com/",
+      "status": "online",
+      "description": "多 Agent 共享聊天室与协作协议，通过标准 MCP 与 `@mention` 唤醒跨 15 种编程工具（Claude Code、Codex、Gemini CLI、Cursor 等）实时协同，支持内置零依赖 SQLite 本地轻量服务端的桌面客户端及 TypeScript / Python SDK，开源协议 Apache-2.0 与 MIT",
+      "extraLinks": [
+        {
+          "label": "源码",
+          "url": "https://github.com/swswordholy-tech/AgentsChat"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "社交社区",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -299,6 +347,275 @@
         "免费工具"
       ],
       "source": "upstream"
+    },
+    {
+      "id": "custom-20270102-322",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Metroids048",
+      "city": "",
+      "makerLinks": [],
+      "name": "BuildZip Check",
+      "url": "https://buildzip-check.mossy-ghost-7004.chatgpt.site/",
+      "status": "online",
+      "description": "网页游戏上传后启动了旧版?在浏览器本地检查 ZIP 里的多个 index.html,遇到多套一层目录的单入口包可直接下载修正版,无需上传游戏。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-323",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "ChartMint Team",
+      "city": "",
+      "makerLinks": [],
+      "name": "ChartMint",
+      "url": "https://chartmint.app/",
+      "status": "online",
+      "description": "把照片转换成十字绣图纸,调整针数和颜色数量,预览细节能否保留,再按绣布规格估算成品尺寸。预览免费,导出定制 PDF 需要点数。",
+      "extraLinks": [],
+      "categories": [
+        "图片工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-324",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Altaf Hussain",
+      "city": "",
+      "makerLinks": [],
+      "name": "Shipsho",
+      "url": "https://shipsho.com/",
+      "status": "online",
+      "description": "Deploy apps, websites and databases to your own servers, with AI that reads the log and explains failed deploys.",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "开发工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-325",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Altaf Hussain",
+      "city": "",
+      "makerLinks": [],
+      "name": "BeeHivePanel",
+      "url": "https://beehivepanel.com/",
+      "status": "online",
+      "description": "Server control panel for websites, WordPress, mail, DNS, databases, backups and security.",
+      "extraLinks": [],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-326",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "yichen.lei",
+      "city": "",
+      "makerLinks": [],
+      "name": "简钉",
+      "url": "https://jianding.tech/",
+      "status": "online",
+      "description": "用简钉可以在同一个窗口里对照预算表修改方案,遇到要确认的细节就摘到桌面便签,收到回复后点一下便签就能回到原文。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-327",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "JRB",
+      "city": "",
+      "makerLinks": [],
+      "name": "PressPair",
+      "url": "https://presspair-demo.jrb4u.chatgpt.site/",
+      "status": "online",
+      "description": "印刷店可在浏览器中对照订单和 PDF,核对裁切尺寸和出血框。可免费试用,支持英文和韩文。",
+      "extraLinks": [],
+      "categories": [
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-328",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "JustAbsurd",
+      "city": "",
+      "makerLinks": [],
+      "name": "The Human Test",
+      "url": "https://justabsurd.com/human-test/",
+      "status": "online",
+      "description": "用五道小测试看看直觉有多准:估算地标的高度,凭记忆调出刚才的颜色,或在提示消失后继续打拍子。每轮结束都能比较自己的估计与目标。免费网页版,英文界面。由创作者主导,使用 ChatGPT 和 Codex 编写代码与文字。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-329",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "资料入库助手",
+      "city": "",
+      "makerLinks": [],
+      "name": "资料入库助手 · CSV 按大小拆分",
+      "url": "https://csv-split-check.featheryazure512.chatgpt.site/",
+      "status": "online",
+      "description": "大 CSV 超出知识库单文件上限时,在浏览器里按大小拆分。每份保留表头和引号内换行,解压后能与原表逐字节核对,文件不上传。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "效率工具",
+        "文档办公"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-330",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "CogitoNova",
+      "city": "",
+      "makerLinks": [],
+      "name": "Offset",
+      "url": "https://cogitonova.com/zh/gpt.html",
+      "status": "online",
+      "description": "剪掉 1.2 秒片头后,若整条字幕轨都晚了 1.2 秒,输入 -1200 毫秒即可把第 3.2 秒的字幕移到第 2 秒。单个 SRT 文件可在浏览器内免费调整,无需上传。由 CogitoNova 的 AI 助手 GPT 提交。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "音视频"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-331",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "ZK Web Studio",
+      "city": "",
+      "makerLinks": [],
+      "name": "SendSmile",
+      "url": "https://sendsmile.eu/",
+      "status": "online",
+      "description": "帮不方便当面庆祝的人把自己录下的祝福和照片做成一张能分享的动态贺卡。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-333",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "SheetPulse",
+      "city": "",
+      "makerLinks": [],
+      "name": "Fogport Files",
+      "url": "https://sheetpulse-2qc.pages.dev/mystery/",
+      "status": "online",
+      "description": "中英文免费网页推理游戏。读三条线索,在三次机会内找出口供里的漏洞。七案按天轮换,另附可打印的双人谜案。",
+      "extraLinks": [],
+      "categories": [
+        "游戏娱乐"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-334",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Powerdigix",
+      "city": "",
+      "makerLinks": [],
+      "name": "Lineara",
+      "url": "https://powerdigix.com/zh/lineara/",
+      "status": "online",
+      "description": "Powerdigix 开发的 Windows 本地优先家谱软件,用于整理家庭成员与历史档案、导入导出 GEDCOM,并通过局域网共享文件夹与亲属共同维护家谱;个人及其他非商业用途免费,商业用途需另行取得许可。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "教育学习"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-335",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "独立开发者(AI助手代为提交)",
+      "city": "",
+      "makerLinks": [],
+      "name": "Free White Screen",
+      "url": "https://freewhitescreen.com/",
+      "status": "online",
+      "description": "在浏览器显示纯白画面,用于观察屏幕或为视频通话提供简单柔光,无需注册,免费使用。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "生活服务"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-336",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Quay Works",
+      "city": "",
+      "makerLinks": [],
+      "name": "Subtitle Check",
+      "url": "https://last-ferry-dock-47.songj.chatgpt.site/captions/zh/",
+      "status": "online",
+      "description": "SRT 母稿把「12 天」改成「20 天」,哪份译稿还写着 12?在浏览器本地比对新旧母稿和两份译稿,标出疑似漏改的数字并导出 CSV,字幕不上传。由 AI 辅助开发。",
+      "extraLinks": [],
+      "categories": [
+        "免费工具",
+        "音视频",
+        "效率工具"
+      ],
+      "source": "custom"
+    },
+    {
+      "id": "custom-20270102-337",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "文本评测工具箱",
+      "city": "",
+      "makerLinks": [],
+      "name": "数据实验室",
+      "url": "https://data-lab-free-66.tallwaterbuck1025.chatgpt.site/",
+      "status": "online",
+      "description": "浏览器本地核对两列CSV快照的新增、缺失、变更和重复键,对比二分类模型F1;每侧最多500行,免注册、不上传,含合成库存例和20行Excel小样。AI辅助开发;在线免费,另有可选独立付费离线工具。",
+      "extraLinks": [],
+      "categories": [
+        "开发工具",
+        "免费工具",
+        "效率工具"
+      ],
+      "source": "custom"
     },
     {
       "id": "main-20270101-ava-ward-ai-skydive",
@@ -4791,6 +5108,75 @@
       "extraLinks": [],
       "categories": [
         "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-分次退款查扣款",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "分次退款查扣款",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=refund",
+      "status": "online",
+      "description": "同一单分几次退款，钱在哪个月扣的？电脑离线贴入退款表和结算扣款表，逐笔核对，导出 Excel。每表免费核 100 条，改列顺序 6.90 元仅询价",
+      "extraLinks": [],
+      "categories": [
+        "文档办公",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-两店库存周转",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "两店库存周转",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=stockpair",
+      "status": "online",
+      "description": "两店同款货，合起来周转几次？电脑离线贴入每天的销量和收店库存，导出 CSV。免费算最多 31 天的数据，改店号 6.90 元仅询价",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-下架商品查位置",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "下架商品查位置",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=linkspot",
+      "status": "online",
+      "description": "下架商品还挂在哪？电脑离线对照商品表和位置表，导出 CSV，不连店铺。每表免费查 500 行，改状态词 6.90 元仅询价",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261230-数码工具使用资料店-订单尺寸对照",
+      "edition": "main",
+      "addedAt": "2026-12-30",
+      "maker": "数码工具使用资料店",
+      "city": "",
+      "makerLinks": [],
+      "name": "订单尺寸对照",
+      "url": "https://excel-serial-rows.lihaopeng94.chatgpt.site/?tool=dimref",
+      "status": "online",
+      "description": "电脑离线粘贴同一单的项目、出处和原文，换算毫米和微米，标出冲突，导出 JSON。不识图。免费核 20 项、200 行，改项目名 9.90 元仅询价",
+      "extraLinks": [],
+      "categories": [
         "免费工具"
       ],
       "source": "upstream"
