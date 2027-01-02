@@ -47894,5 +47894,872 @@
     ],
     "_generated": true,
     "_source": "github-api"
+  },
+  "anefzaoui/misterdownloadmanager": {
+    "asOf": "2027-01-02",
+    "verdict": "misterdownloadmanager 是 anefzaoui 开源的项目：misterdownloadmanager: The ultimate open-source, clean-room download manager written from scratch in pure Rust for Windows, Mac, and Linux（中文定位：isterdownloadmanager：终极开源、洁净室下载管理器，使用纯 Rust 从头编写，适用于 Windows、Mac 和 Linux）。GitHub 29,373 星 / 2,374 fork，Rust，GPL-3.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-02。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "misterdownloadmanager: The ultimate open-source, clean-room download manager written from scratch in pure Rust for Windows, Mac, and Linux",
+          "README 开篇：</p </p 🧩 <bBrowser extension:</b<br </p",
+          "官方列出的能力：Faster, and it doesn't give up - Speeds up every download by fetching parts of the file at the same time, until the last byte. - Resumes after a crash, a restart or a dropped connection. An expired link doesn't stop it: Refresh download address waits for the new one from your browser or the clipboard, checks it is the same file, and goes on (how). - Tries again by itself when the network or a busy server makes a download fail (Options → Connection). - Mirrors: give a download other addresses of the same file and parts come from all of them, each checked to be the same file (how). - Site rules: a User-Agent, headers, a number of connections, \"connect the way a browser does\", a proxy and a choice about unprotected (http) addresses for every download from a site (.example.com) (how). - Leaves you some speed: limit one download or all of them, and see what the limit does. Speeds can show in "
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "anefzaoui/misterdownloadmanager（GPL-3.0）"
+          ],
+          [
+            "主语言",
+            "Rust"
+          ],
+          [
+            "作者 / 组织",
+            "anefzaoui"
+          ],
+          [
+            "官网",
+            "https://misterdownloadmanager.com"
+          ],
+          [
+            "创建时间",
+            "2026-10-29"
+          ],
+          [
+            "最近推送",
+            "2027-01-02"
+          ],
+          [
+            "Stars / Forks",
+            "29,373 / 2,374"
+          ],
+          [
+            "Open Issues",
+            "152"
+          ],
+          [
+            "Topics",
+            "bittorrent-client · debrid · download-accelerator · download-manager · downloadmanager · egui · file-downloader · gallery-dl"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-02），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "anefzaoui",
+            "role": "904 次提交",
+            "note": "仓库所有者 / 组织账号",
+            "url": "https://github.com/anefzaoui"
+          },
+          {
+            "name": "La2o",
+            "role": "52 次提交",
+            "note": "",
+            "url": "https://github.com/La2o"
+          },
+          {
+            "name": "zahef",
+            "role": "31 次提交",
+            "note": "",
+            "url": "https://github.com/zahef"
+          },
+          {
+            "name": "abdul-karim-mia",
+            "role": "29 次提交",
+            "note": "",
+            "url": "https://github.com/abdul-karim-mia"
+          },
+          {
+            "name": "MoncefAfif",
+            "role": "25 次提交",
+            "note": "",
+            "url": "https://github.com/MoncefAfif"
+          },
+          {
+            "name": "Seyamalam",
+            "role": "21 次提交",
+            "note": "",
+            "url": "https://github.com/Seyamalam"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "What it does",
+            "desc": "README「What it does」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "| 🚀 Download | ⚡ Why switch | 🖼️ Screenshots | ✨ Getting started | 📜 Help and tutorials | | ...-setup.exe | Not sure? Take this one. It installs MDM, connects it to your browser and asks your language. | | ...-portable.zip | You want MDM on a USB stick or without installing: unzip and run. Everything stays in its folder. |",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "code-signed yet. Click More info, then Run anyway. | ...-linux-x8664.AppImage | Any Linux. Make it executable and run it. | - On a server: run it without a window on a NAS (Docker, Unraid) (how).",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 32 个目录、34 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".amazonq/  — 源码 / 资源目录",
+          ".cargo/  — 源码 / 资源目录",
+          ".claude/  — 源码 / 资源目录",
+          ".clusterfuzzlite/  — 源码 / 资源目录",
+          ".continue/  — 源码 / 资源目录",
+          ".cursor/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          ".grok/  — 源码 / 资源目录",
+          ".impeccable/  — 源码 / 资源目录",
+          ".junie/  — 源码 / 资源目录",
+          ".kiro/  — 源码 / 资源目录",
+          ".openhands/  — 源码 / 资源目录",
+          ".roo/  — 源码 / 资源目录",
+          ".signpath/  — 源码 / 资源目录",
+          ".trae/  — 源码 / 资源目录",
+          ".well-known/  — 源码 / 资源目录",
+          ".windsurf/  — 源码 / 资源目录",
+          "android/  — 源码 / 资源目录",
+          "art/  — 源码 / 资源目录",
+          "changes/  — 源码 / 资源目录",
+          "crates/  — 源码 / 资源目录",
+          "data/  — 数据文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Rust",
+          "GPL-3.0",
+          "bittorrent-client",
+          "debrid",
+          "download-accelerator",
+          "download-manager",
+          "downloadmanager",
+          "egui"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 463 行，包含 11 个标题章节。",
+          "章节结构：Mister Download Manager → Why switch from IDM? → Download → Code signing policy → On Linux → On a Mac → On Android → In your language → Screenshots → What it does → The benchmark in detail。",
+          "开篇定位：</p </p 🧩 <bBrowser extension:</b<br </p"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "29,373 星，社区关注度较高",
+          "采用 GPL-3.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 20 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/anefzaoui/misterdownloadmanager"
+          ],
+          [
+            "项目官网",
+            "https://misterdownloadmanager.com"
+          ],
+          [
+            "README 原文",
+            "https://github.com/anefzaoui/misterdownloadmanager#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/anefzaoui/misterdownloadmanager/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/anefzaoui/misterdownloadmanager/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/anefzaoui/misterdownloadmanager/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "storytold/craft-anything": {
+    "asOf": "2027-01-02",
+    "verdict": "craft-anything 是 storytold 开源的项目：Craft Anything: understand how any software works, and craft your own（中文定位：制作任何东西：了解任何软件的工作原理，并制作自己的软件）。GitHub 59,016 星 / 11,383 fork，Rust，Apache-2.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-02。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Craft Anything: understand how any software works, and craft your own",
+          "README 开篇：<source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/brand/artcraft-logo-white.svg\" </picture </a </p"
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "storytold/craft-anything（Apache-2.0）"
+          ],
+          [
+            "主语言",
+            "Rust"
+          ],
+          [
+            "作者 / 组织",
+            "storytold（组织）"
+          ],
+          [
+            "官网",
+            "未填写"
+          ],
+          [
+            "创建时间",
+            "2026-10-31"
+          ],
+          [
+            "最近推送",
+            "2027-01-02"
+          ],
+          [
+            "Stars / Forks",
+            "59,016 / 11,383"
+          ],
+          [
+            "Open Issues",
+            "774"
+          ],
+          [
+            "Topics",
+            "未设置"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-02），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "bflatastic",
+            "role": "562 次提交",
+            "note": "",
+            "url": "https://github.com/bflatastic"
+          },
+          {
+            "name": "Afloat16",
+            "role": "330 次提交",
+            "note": "",
+            "url": "https://github.com/Afloat16"
+          },
+          {
+            "name": "Plastic-time",
+            "role": "305 次提交",
+            "note": "",
+            "url": "https://github.com/Plastic-time"
+          },
+          {
+            "name": "FredApps",
+            "role": "259 次提交",
+            "note": "",
+            "url": "https://github.com/FredApps"
+          },
+          {
+            "name": "Chr0mium24",
+            "role": "160 次提交",
+            "note": "",
+            "url": "https://github.com/Chr0mium24"
+          },
+          {
+            "name": "justinjohn0306",
+            "role": "158 次提交",
+            "note": "",
+            "url": "https://github.com/justinjohn0306"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "能拿来干什么",
+        "paras": [
+          "README 未列出明确的功能清单。官方描述：Craft Anything: understand how any software works, and craft your own"
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "built-in engines (and Ghidra when it's installed), a website's JavaScript is read and its start exists but hasn't been verified on a real install yet. GitHub Copilot can use your installed installed grok program through ACP (grok agent stdio): sign in separately with grok login.",
+            "code": ""
+          },
+          {
+            "title": "基本用法",
+            "desc": "sandbox: it doesn't isolate your computer. A coding agent you run still acts as you, and what it can read, write or run depends on its own permissions. Which of an agent's own tools Craft Anything can Switch in the title bar or Settings, with settingsset deepmode true, or for one CLI run with",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "spctl --assess --type open --context context:primary-signature -v \"craft-anything-<ver-macos-<arch.dmg\"",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 11 个目录、33 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".cargo/  — 源码 / 资源目录",
+          ".githooks/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "apps/  — 源码 / 资源目录",
+          "assets/  — 素材资源",
+          "crates/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "examples/  — 示例代码",
+          "packaging/  — 源码 / 资源目录",
+          "vendor/  — 源码 / 资源目录",
+          "xtask/  — 源码 / 资源目录",
+          ".coderabbit.yaml  — 配置文件",
+          ".gitattributes  — 配置文件",
+          ".gitignore  — 配置文件",
+          "ACCESSIBILITY.md  — 配置文件",
+          "AGENTS.md  — 配置文件",
+          "ATTRIBUTION.md  — 配置文件",
+          "CLAUDE.md  — 配置文件",
+          "CONTRIBUTING.md  — 配置文件",
+          "CONTRIBUTORS.md  — 配置文件",
+          "Cargo.lock  — 配置文件",
+          "Cargo.toml  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Rust",
+          "Apache-2.0"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 460 行，包含 21 个标题章节。",
+          "章节结构：How it works → Two ways to use it → Clean room or Deep → AI → Built for agents → Under the hood → Get started → Status → Downloads → Windows → macOS → Checking that a Mac download is signed and notarized → …。",
+          "开篇定位：<source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/brand/artcraft-logo-white.svg\" </picture </a </p"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "59,016 星，社区关注度较高",
+          "采用 Apache-2.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目"
+        ],
+        "watch": [
+          "774 个 open issues，问题积压较多"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/storytold/craft-anything"
+          ],
+          [
+            "README 原文",
+            "https://github.com/storytold/craft-anything#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/storytold/craft-anything/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/storytold/craft-anything/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/storytold/craft-anything/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "stanfordnlp/dspy": {
+    "asOf": "2027-01-02",
+    "verdict": "dspy 是 stanfordnlp 开源的项目：DSPy: The framework for programming—not prompting—language models（中文定位：DSPy：编程（而非提示）语言模型的框架）。GitHub 40,279 星 / 3,732 fork，Python，MIT。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-02。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "DSPy: The framework for programming—not prompting—language models",
+          "README 开篇：</p Documentation: DSPy Docs ---- DSPy is the framework for programming—rather than prompting—language models. It allows you to iterate fast on building modular AI systems and offers algorithms for optimizing their prompts and weights, whether you're building simple classifiers, sophisticated RAG pipelines, or Agent loops."
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "stanfordnlp/dspy（MIT）"
+          ],
+          [
+            "主语言",
+            "Python"
+          ],
+          [
+            "作者 / 组织",
+            "stanfordnlp（组织）"
+          ],
+          [
+            "官网",
+            "https://dspy.ai"
+          ],
+          [
+            "创建时间",
+            "2023-01-09"
+          ],
+          [
+            "最近推送",
+            "2026-12-31"
+          ],
+          [
+            "Stars / Forks",
+            "40,279 / 3,732"
+          ],
+          [
+            "Open Issues",
+            "1,045"
+          ],
+          [
+            "Topics",
+            "未设置"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-02），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "okhat",
+            "role": "1,129 次提交",
+            "note": "",
+            "url": "https://github.com/okhat"
+          },
+          {
+            "name": "isaacbmiller",
+            "role": "502 次提交",
+            "note": "",
+            "url": "https://github.com/isaacbmiller"
+          },
+          {
+            "name": "arnavsinghvi11",
+            "role": "402 次提交",
+            "note": "",
+            "url": "https://github.com/arnavsinghvi11"
+          },
+          {
+            "name": "chenmoneygithub",
+            "role": "265 次提交",
+            "note": "",
+            "url": "https://github.com/chenmoneygithub"
+          },
+          {
+            "name": "krypticmouse",
+            "role": "201 次提交",
+            "note": "",
+            "url": "https://github.com/krypticmouse"
+          },
+          {
+            "name": "TomeHirata",
+            "role": "177 次提交",
+            "note": "",
+            "url": "https://github.com/TomeHirata"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "能拿来干什么",
+        "paras": [
+          "README 未列出明确的功能清单。官方描述：DSPy: The framework for programming—not prompting—language models"
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "安装 / 开始",
+            "desc": "``bash pip install dspy ` To install the very latest from main: `bash pip install git+https://github.com/stanfordnlp/dspy.git `` The current LM integration uses bundled native lm15 engines, without a LiteLLM runtime dependency or fallback. See the LM migration guide for breaking changes to provider options, custom LMs, text completions, and embeddings.",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 6 个目录、9 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".agents/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          "docs/  — 文档",
+          "dspy/  — 源码 / 资源目录",
+          "scripts/  — 构建 / 运维脚本",
+          "tests/  — 测试",
+          ".gitignore  — 配置文件",
+          ".pre-commit-config.yaml  — 配置文件",
+          "CHANGELOG.md  — 配置文件",
+          "CONTRIBUTING.md  — 配置文件",
+          "LICENSE  — 配置文件",
+          "README.md  — 配置文件",
+          "SECURITY.md  — 配置文件",
+          "pyproject.toml  — 配置文件",
+          "uv.lock  — 配置文件"
+        ],
+        "modules": [],
+        "stack": [
+          "Python",
+          "MIT"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 91 行，包含 4 个标题章节。",
+          "章节结构：DSPy: _Programming_—not prompting—Foundation Models → Documentation: [dspy.ai](https://dspy.ai) → Installation → 📜 Citation & Reading More。",
+          "开篇定位：</p Documentation: DSPy Docs ---- DSPy is the framework for programming—rather than prompting—language models. It allows you to iterate fast on building modular AI systems and offers algorithms for optimizing their prompts and weights, whether you're building simple classifiers, sophisticated RAG pi"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "40,279 星，社区关注度较高",
+          "采用 MIT 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目"
+        ],
+        "watch": [
+          "1,045 个 open issues，问题积压较多"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/stanfordnlp/dspy"
+          ],
+          [
+            "项目官网",
+            "https://dspy.ai"
+          ],
+          [
+            "README 原文",
+            "https://github.com/stanfordnlp/dspy#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/stanfordnlp/dspy/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/stanfordnlp/dspy/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/stanfordnlp/dspy/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
+  },
+  "monicahq/monica": {
+    "asOf": "2027-01-02",
+    "verdict": "monica 是 monicahq 开源的项目：Personal CRM and backend for your agents. Remember everything about your friends, family and business relationships（中文定位：为您的座席提供个人 CRM 和后端）。GitHub 26,717 星 / 2,735 fork，PHP，AGPL-3.0。以下解剖基于仓库 README 与 GitHub 公开数据，截至 2027-01-02。",
+    "sections": [
+      {
+        "type": "prose",
+        "title": "它到底是什么",
+        "paras": [
+          "Personal CRM and backend for your agents. Remember everything about your friends, family and business relationships",
+          "README 开篇：<source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/github/appdarkmode.webp\" </picture </p <emMonica is your open-source personal database for life.</em",
+          "官方列出的能力：- Vaults keep separate parts of your life apart, such as family, friends and work. - Contacts hold what you know about each person, laid out by templates you design. - Life events appear on the vault's timeline and on the timeline of each participant. - Relationships and groups describe how the people you know are connected. - Reminders bring back the dates that matter, by email or through another notification channel. - Possessions and locations track the things you own and the places in your life. - Knowledge keeps your notes and lists in folders. - A JSON API and an MCP server let your own scripts and AI assistants work with your data."
+        ]
+      },
+      {
+        "type": "facts",
+        "title": "产品档案",
+        "rows": [
+          [
+            "仓库",
+            "monicahq/monica（AGPL-3.0）"
+          ],
+          [
+            "主语言",
+            "PHP"
+          ],
+          [
+            "作者 / 组织",
+            "monicahq（组织）"
+          ],
+          [
+            "官网",
+            "https://www.monicahq.com"
+          ],
+          [
+            "创建时间",
+            "2017-02-17"
+          ],
+          [
+            "最近推送",
+            "2027-01-02"
+          ],
+          [
+            "Stars / Forks",
+            "26,717 / 2,735"
+          ],
+          [
+            "Open Issues",
+            "423"
+          ],
+          [
+            "Topics",
+            "crm · family · friends · laravel · php · prm · social"
+          ],
+          [
+            "默认分支",
+            "main"
+          ]
+        ]
+      },
+      {
+        "type": "people",
+        "title": "谁在维护",
+        "note": "按 GitHub contributors API 的累计提交数排序（截至 2027-01-02），机器人账号已排除。提交数反映历史贡献，不等于当前活跃度。",
+        "items": [
+          {
+            "name": "djaiss",
+            "role": "501 次提交",
+            "note": "",
+            "url": "https://github.com/djaiss"
+          },
+          {
+            "name": "asbiin",
+            "role": "239 次提交",
+            "note": "",
+            "url": "https://github.com/asbiin"
+          },
+          {
+            "name": "sylvainmetayer",
+            "role": "84 次提交",
+            "note": "",
+            "url": "https://github.com/sylvainmetayer"
+          },
+          {
+            "name": "vinnyvinnyvinny",
+            "role": "63 次提交",
+            "note": "",
+            "url": "https://github.com/vinnyvinnyvinny"
+          },
+          {
+            "name": "TomasVotruba",
+            "role": "14 次提交",
+            "note": "",
+            "url": "https://github.com/TomasVotruba"
+          },
+          {
+            "name": "RONNCC",
+            "role": "10 次提交",
+            "note": "",
+            "url": "https://github.com/RONNCC"
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "title": "能拿来干什么",
+        "items": [
+          {
+            "title": "Main features",
+            "desc": "README「Main features」章节，详见官方仓库文档。"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "怎么用起来",
+        "intro": "以下内容摘自仓库 README 的安装 / 用法 / 开发章节，原始命令请以 README 为准。",
+        "items": [
+          {
+            "title": "基本用法",
+            "desc": "Use the hosted service or run Monica on your own server for free. The user guide covers both options. - The developer setup guide gives every command to run to get Monica working on your machine, and to check a change before you send it. You should be able to check how Monica handles your information. You can inspect the code yourself or ask someone you trust to review it. You can also run your own copy, independently of our hosted service.",
+            "code": ""
+          },
+          {
+            "title": "本地开发与贡献",
+            "desc": "Do you want to lend a hand? That’s great! We accept contributions from everyone, regardless of form. Here are some of the things you can do to help.",
+            "code": ""
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "title": "代码结构解剖",
+        "intro": "仓库根目录共 22 个目录、27 个文件。下表按目录名给出职责提示（基于通用工程惯例，具体以源码为准）。",
+        "tree": [
+          ".agents/  — 源码 / 资源目录",
+          ".claude/  — 源码 / 资源目录",
+          ".devcontainer/  — 源码 / 资源目录",
+          ".github/  — GitHub 工作流与模板",
+          ".sonarlint/  — 源码 / 资源目录",
+          ".specify/  — 源码 / 资源目录",
+          ".vscode/  — 源码 / 资源目录",
+          "LICENSES/  — 源码 / 资源目录",
+          "app/  — 应用入口",
+          "bootstrap/  — 源码 / 资源目录",
+          "changelog/  — 源码 / 资源目录",
+          "config/  — 配置",
+          "database/  — 源码 / 资源目录",
+          "docs/  — 文档",
+          "lang/  — 源码 / 资源目录",
+          "public/  — 静态资源",
+          "resources/  — 打包资源",
+          "routes/  — 源码 / 资源目录",
+          "scripts/  — 构建 / 运维脚本",
+          "specs/  — 源码 / 资源目录",
+          "storage/  — 源码 / 资源目录",
+          "tests/  — 测试"
+        ],
+        "modules": [],
+        "stack": [
+          "PHP",
+          "AGPL-3.0",
+          "crm",
+          "family",
+          "friends",
+          "laravel",
+          "php",
+          "prm"
+        ]
+      },
+      {
+        "type": "prose",
+        "title": "README 解剖",
+        "paras": [
+          "README 共 116 行，包含 14 个标题章节。",
+          "章节结构：Introduction → Is Monica for you? → Where to start → Main features → Documentation → Contribute → Contribute as a community → Contribute as a developer → Product strategy → Why open source? → Patreon → Team → …。",
+          "开篇定位：<source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/github/appdarkmode.webp\" </picture </p <emMonica is your open-source personal database for life.</em"
+        ]
+      },
+      {
+        "type": "split",
+        "title": "值不值得用",
+        "good": [
+          "26,717 星，社区关注度较高",
+          "采用 AGPL-3.0 协议，授权清晰",
+          "至少 6 名贡献者参与，非单人项目",
+          "覆盖 7 个技术主题，定位明确"
+        ],
+        "watch": [
+          "公开数据未见明显风险信号，仍建议实跑后再决策"
+        ]
+      },
+      {
+        "type": "links",
+        "title": "关键链接",
+        "items": [
+          [
+            "GitHub 仓库",
+            "https://github.com/monicahq/monica"
+          ],
+          [
+            "项目官网",
+            "https://www.monicahq.com"
+          ],
+          [
+            "README 原文",
+            "https://github.com/monicahq/monica#readme"
+          ],
+          [
+            "贡献者",
+            "https://github.com/monicahq/monica/graphs/contributors"
+          ],
+          [
+            "Issues",
+            "https://github.com/monicahq/monica/issues"
+          ],
+          [
+            "Releases",
+            "https://github.com/monicahq/monica/releases"
+          ]
+        ]
+      }
+    ],
+    "_generated": true,
+    "_source": "github-api"
   }
 }

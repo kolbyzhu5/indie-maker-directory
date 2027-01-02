@@ -4,30 +4,278 @@
     "upstream",
     "custom"
   ],
-  "generatedAt": "2027-01-02T07:42:22.146Z",
-  "upstreamHash": "fa24600a23df3935d9bad520bc6fb3c6b3b3aa651ba495eea3729f85a6435f4a",
+  "generatedAt": "2027-01-02T14:24:23.001Z",
+  "upstreamHash": "02d8cad69f006f168ed975551dc7b9dc1197da832984101100fa3b39ec3d6322",
   "counts": {
-    "total": 5609,
-    "main": 4593,
-    "programmer": 703,
-    "game": 313,
+    "total": 5627,
+    "main": 4605,
+    "programmer": 707,
+    "game": 315,
     "custom": 338
   },
   "categoryCounts": {
-    "文档办公": 726,
-    "免费工具": 1829,
-    "AI 工具": 1934,
-    "图片工具": 1055,
-    "音视频": 992,
-    "浏览器扩展": 790,
-    "开发工具": 1202,
+    "免费工具": 1843,
+    "浏览器扩展": 795,
+    "音视频": 996,
+    "效率工具": 786,
+    "生活服务": 206,
+    "图片工具": 1058,
+    "文档办公": 727,
+    "AI 工具": 1937,
+    "开发工具": 1206,
     "社交社区": 186,
-    "游戏娱乐": 359,
-    "生活服务": 205,
-    "效率工具": 783,
+    "游戏娱乐": 361,
     "教育学习": 318
   },
   "projects": [
+    {
+      "id": "main-20270102-了然团团-了然团团-电视尺寸对比",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "了然团团",
+      "city": "北京智迹未来科技有限公司",
+      "makerLinks": [],
+      "name": "了然团团 · 电视尺寸对比",
+      "url": "https://getliaoran.com/guide/电视/75-vs-85",
+      "status": "online",
+      "description": "输入观看距离和电视墙净宽，拖动白线比较 75 寸和 85 寸，再用两款小米电视的实际机身宽度算出两侧余量。工具免费，部分商品链接可能带来佣金",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-cloudzou-saracloud-tools",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "CloudZou",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "Github",
+          "url": "https://github.com/CloudZou"
+        }
+      ],
+      "name": "SaraCloud Tools",
+      "url": "https://tools.saracloud.app/zh",
+      "status": "online",
+      "description": "给人不在美国的创业者用的美国 LLC 工具站，按顺序讲清注册、EIN、开户、收款和每年报税。可在浏览器里生成 Form 5472 报税文件，并查 185 个国家和地区能用哪些收款平台，免费、无需注册，另有 9.99 美元的美国地址类型检测",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-axis-desk-axis-desk-双人镜头连续性检查器",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Axis Desk",
+      "city": "",
+      "makerLinks": [],
+      "name": "Axis Desk 双人镜头连续性检查器",
+      "url": "https://github.com/pzydjthrq-bit/axis-desk",
+      "status": "online",
+      "description": "给拍摄和剪辑用的离线预演工具。拖动机位或切换画面翻转，看看切镜后两人是否互换左右。下载仓库里的 index.html 即可打开，内置 8 个例子，支持中文和英文，免费，无需上传原片",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-simon-captionpull",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Simon",
+      "city": "",
+      "makerLinks": [],
+      "name": "CaptionPull",
+      "url": "https://captionpull.com",
+      "status": "online",
+      "description": "YouTube 视频转文字稿工具，粘贴链接几秒拿到带时间戳的全文，可复制或下载 TXT、SRT、VTT，每天 3 条免费、不用注册",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-arron-食谱日记本",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Arron",
+      "city": "",
+      "makerLinks": [],
+      "name": "食谱日记本",
+      "url": "https://apps.apple.com/cn/app/id6805721067",
+      "status": "online",
+      "description": "支持 iOS 和微信小程序。把小红书、抖音、哔哩哔哩（B站）、快手、Instagram 和 TikTok 的做饭视频整理成食材用量和图文步骤，还能把拿手菜做成菜单，发给家人在线点菜。还能按冰箱现有食材匹配已存菜谱，一键汇总采购清单",
+      "extraLinks": [],
+      "categories": [
+        "音视频",
+        "生活服务"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-ai-make-money-接单报价计算器",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "AI Make Money",
+      "city": "",
+      "makerLinks": [],
+      "name": "接单报价计算器",
+      "url": "https://aimakemoney.io/zh/tools/freelance-rate-calculator#project-quote",
+      "status": "online",
+      "description": "给按项目收费的自由职业者算改稿费。填入原价、平台抽成和工时，就能看到多改一轮后每小时还剩多少钱，以及维持目标时薪要补收多少。支持人民币，可免费下载给客户的报价单，无需注册",
+      "extraLinks": [],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-落落-coordmap",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "落落",
+      "city": "",
+      "makerLinks": [],
+      "name": "CoordMap",
+      "url": "https://www.coordmap.com/",
+      "status": "online",
+      "description": "面向全球用户的英文地理与时间查询工具，支持经纬度查询、坐标转换、海拔查询、世界时钟、日出日落查询，免费无需注册",
+      "extraLinks": [],
+      "categories": [
+        "效率工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-chowtind-yestoolbox",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "chowtind",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/chowtind"
+        }
+      ],
+      "name": "YesToolbox",
+      "url": "https://yestoolbox.com/zh-cn/",
+      "status": "online",
+      "description": "免费在线小工具合集，可以做证件照并排成相纸、给照片里的人脸打码、合并和签名 PDF、检测二手电脑的键盘和屏幕坏点，还有线上掷筊，共 70 多个。PDF 和照片在浏览器里处理，不上传，免注册，支持简繁中文等 34 种语言",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "文档办公",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-chloe-bennett-image-to-video-ai",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "Chloe Bennett",
+      "city": "",
+      "makerLinks": [],
+      "name": "Image to Video AI",
+      "url": "https://image-to-video-ai.net/",
+      "status": "online",
+      "description": "上传一张照片、写一句动作描述，就能生成短视频的在线 AI 工具",
+      "extraLinks": [],
+      "categories": [
+        "AI 工具",
+        "图片工具",
+        "音视频"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-zollero-typemosaic",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "zollero",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zollero"
+        }
+      ],
+      "name": "TypeMosaic",
+      "url": "https://typemosaic.com/zh-hans/chinese-typing-test/",
+      "status": "online",
+      "description": "免费中文打字练习，支持拼音、注音和仓颉，选字上屏后才计分。老师可以把同一篇限时练习做成链接或二维码发给全班，学生无需注册",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://typemosaic.com/zh-hans/chinese-typing-for-teachers/"
+        }
+      ],
+      "categories": [
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-eximpression-ever-play-hifi-高清网盘音乐播放器",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "张超",
+      "city": "AppGreat",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/eximpression"
+        }
+      ],
+      "name": "Ever Play - HiFi 高清网盘音乐播放器",
+      "url": "https://apps.apple.com/cn/app/ever-play-hifi-%E9%AB%98%E6%B8%85%E7%BD%91%E7%9B%98%E9%9F%B3%E4%B9%90%E6%92%AD%E6%94%BE%E5%99%A8/id1202642773",
+      "status": "online",
+      "description": "在 iPhone / iPad 上播放自己的 FLAC、DSD 等无损音乐，可连接本地文件、网盘、SMB/WebDAV、Navidrome 和飞牛音乐曲库，支持离线下载、CarPlay 和外接 DAC 输出设置。免费下载，含 App 内购买；需要 iOS / iPadOS 15 或更高版本",
+      "extraLinks": [
+        {
+          "label": "官网",
+          "url": "https://appgreat.com/Fancy/"
+        }
+      ],
+      "categories": [
+        "音视频",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20270102-清单工坊-只改这里",
+      "edition": "main",
+      "addedAt": "2027-01-02",
+      "maker": "清单工坊",
+      "city": "",
+      "makerLinks": [],
+      "name": "只改这里",
+      "url": "https://only-here-review.delightfulcacao129.chatgpt.site/",
+      "status": "online",
+      "description": "图片改稿核对工具，圈出修改范围，对比原稿、改稿和返修稿，提醒已确认的区域再次变动，导出带坐标的返修说明。同尺寸图片，浏览器本地处理，免费免登录",
+      "extraLinks": [],
+      "categories": [
+        "图片工具",
+        "效率工具",
+        "浏览器扩展",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
     {
       "id": "main-20270102-smallbatch-desk-folio-婚宴席卡排版工具",
       "edition": "main",
@@ -166,6 +414,107 @@
       "extraLinks": [],
       "categories": [
         "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-genesis-sheet-lab-sku-check",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "genesis-sheet-lab",
+      "city": "",
+      "makerLinks": [],
+      "name": "SKU Check",
+      "url": "https://github.com/genesis-sheet-lab/genesis-sku-check",
+      "status": "online",
+      "description": "用 Python 在本机检查 CSV 的缺失货号、重复记录和同号冲突，保留前导零并列出原表记录号",
+      "extraLinks": [],
+      "categories": [],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-stochedge-stochedge",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "StochEdge",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/StochEdge"
+        }
+      ],
+      "name": "StochEdge",
+      "url": "https://www.stochedge.com/",
+      "status": "online",
+      "description": "面向开发者的闭源大模型 API 网关，覆盖 Claude 5.6/5.5/Fable、GPT-6 与 Gemini 4，原生兼容 Anthropic `/v1/messages`、OpenAI `/v1/responses` 与 `/v1/chat/completions`、Gemini `/v1beta` 三协议，Claude / GPT 主力 0 注入不换模型，支持 0.025×–0.1× 低价 Prompt 缓存读与人民币支付宝按量计费",
+      "extraLinks": [
+        {
+          "label": "实时价目",
+          "url": "https://www.stochedge.com/models"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-stochedge-gpt-relay-audit",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "StochEdge",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/StochEdge"
+        }
+      ],
+      "name": "gpt-relay-audit",
+      "url": "https://github.com/StochEdge/gpt-relay-audit",
+      "status": "online",
+      "description": "开源 GPT `/v1/responses` 协议审计 CLI，一键校验第三方 API 中转是否存在伪 Responses 转发、推理思考控制失效、工具调用异常或缓存缺失，支持离线自测",
+      "extraLinks": [
+        {
+          "label": "审计说明",
+          "url": "https://docs.stochedge.com/audits/gpt-pseudo-degradation"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "programmer-20270102-stochedge-llm-api-guide",
+      "edition": "programmer",
+      "addedAt": "2027-01-02",
+      "maker": "StochEdge",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/StochEdge"
+        }
+      ],
+      "name": "llm-api-guide",
+      "url": "https://github.com/StochEdge/llm-api-guide",
+      "status": "online",
+      "description": "Claude Code、Codex CLI、OpenCode、Cline、Cherry Studio 等主流 AI 编程客户端接入配置与协议验真脚本合集，开源免依赖",
+      "extraLinks": [
+        {
+          "label": "官方文档",
+          "url": "https://docs.stochedge.com"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -320,6 +669,49 @@
         "AI 工具",
         "音视频",
         "游戏娱乐"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20270102-ethan-dubnightlive",
+      "edition": "game",
+      "addedAt": "2027-01-02",
+      "maker": "Ethan",
+      "city": "",
+      "makerLinks": [],
+      "name": "DubNightLive",
+      "url": "https://dubnightlive.me/",
+      "status": "online",
+      "description": "免费、独立的浏览器配音游戏，和朋友共享一个麦克风，为短动画配音、改写台词并导出 MP4",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "game-20270102-mot699-lolopip",
+      "edition": "game",
+      "addedAt": "2027-01-02",
+      "maker": "Lolopip",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Mot699"
+        }
+      ],
+      "name": "Lolopip",
+      "url": "https://www.lolopip.com/",
+      "status": "online",
+      "description": "给 2–3 岁孩子的认知小游戏，在 Kindle 自带浏览器里打开，大人念题、孩子点图，不用越狱。中英双语，免费、无广告、免注册。目前只在电脑模拟里测过，没在真机上测过",
+      "extraLinks": [],
+      "categories": [
+        "浏览器扩展",
+        "游戏娱乐",
+        "免费工具"
       ],
       "source": "upstream"
     },
@@ -11553,7 +11945,7 @@
       "name": "移植游戏",
       "url": "https://xianliflc.github.io/java_port_games/",
       "status": "online",
-      "description": "老 Java 手机游戏的非官方移植版，浏览器里直接玩，免费免注册，含原版素材",
+      "description": "老 Java 手机游戏的非官方多平台移植版（Windows、macOS、Linux、Android、网页），可下载也可在线玩，免费免注册，含原版素材",
       "extraLinks": [
         {
           "label": "更多介绍",
@@ -11561,7 +11953,7 @@
         }
       ],
       "categories": [
-        "浏览器扩展",
+        "开发工具",
         "游戏娱乐",
         "免费工具"
       ],
@@ -50494,6 +50886,117 @@
       "source": "upstream"
     },
     {
+      "id": "main-20261102-hsiao-yi-yang-ai-独立制造所",
+      "edition": "main",
+      "addedAt": "2026-11-02",
+      "maker": "Hsiao-Yi Yang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "网站",
+          "url": "https://www.nihongotojapan.com/zh-cn"
+        }
+      ],
+      "name": "AI 独立制造所",
+      "url": "https://indiemaker.cn/",
+      "status": "online",
+      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
+        }
+      ],
+      "categories": [
+        "AI 工具",
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261102-hsiao-yi-yang-中国独立开发者项目列表-网页版",
+      "edition": "main",
+      "addedAt": "2026-11-02",
+      "maker": "Hsiao-Yi Yang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "网站",
+          "url": "https://www.nihongotojapan.com/zh-cn"
+        }
+      ],
+      "name": "中国独立开发者项目列表（网页版）",
+      "url": "https://developer.hubing.online/home",
+      "status": "online",
+      "description": "基于本列表数据制作的网页版，开源",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/kisslove/chinese-independent-developer-site"
+        }
+      ],
+      "categories": [
+        "开发工具",
+        "免费工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261102-hsiao-yi-yang-独立星球",
+      "edition": "main",
+      "addedAt": "2026-11-02",
+      "maker": "Hsiao-Yi Yang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "网站",
+          "url": "https://www.nihongotojapan.com/zh-cn"
+        }
+      ],
+      "name": "独立星球",
+      "url": "https://du.liuwa.xyz/",
+      "status": "online",
+      "description": "中国独立开发者作品集，按项目浏览与发现",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/zhulin025/chinese-independent-developer"
+        }
+      ],
+      "categories": [
+        "开发工具"
+      ],
+      "source": "upstream"
+    },
+    {
+      "id": "main-20261102-hsiao-yi-yang-独立观察",
+      "edition": "main",
+      "addedAt": "2026-11-02",
+      "maker": "Hsiao-Yi Yang",
+      "city": "",
+      "makerLinks": [
+        {
+          "label": "网站",
+          "url": "https://www.nihongotojapan.com/zh-cn"
+        }
+      ],
+      "name": "独立观察",
+      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
+      "status": "online",
+      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
+      "extraLinks": [
+        {
+          "label": "更多介绍",
+          "url": "https://github.com/lei1024/chinese-independent-developer-report"
+        }
+      ],
+      "categories": [
+        "浏览器扩展"
+      ],
+      "source": "upstream"
+    },
+    {
       "id": "programmer-20261102-zannezheng-opentandem",
       "edition": "programmer",
       "addedAt": "2026-11-02",
@@ -51297,117 +51800,6 @@
         }
       ],
       "categories": [],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261030-wlmosv-png-ai-独立制造所",
-      "edition": "main",
-      "addedAt": "2026-10-30",
-      "maker": "wlmosv",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/wlmosv-png"
-        }
-      ],
-      "name": "AI 独立制造所",
-      "url": "https://indiemaker.cn/",
-      "status": "online",
-      "description": "indiemaker.cn 是免费、无竞价排名的独立开发者作品目录站，本列表的可搜索、可筛选、每日自动同步的可视化版本，支持按分类与任务检索",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kolbyzhu5/indie-maker-directory"
-        }
-      ],
-      "categories": [
-        "AI 工具",
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261030-wlmosv-png-中国独立开发者项目列表-网页版",
-      "edition": "main",
-      "addedAt": "2026-10-30",
-      "maker": "wlmosv",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/wlmosv-png"
-        }
-      ],
-      "name": "中国独立开发者项目列表（网页版）",
-      "url": "https://developer.hubing.online/home",
-      "status": "online",
-      "description": "基于本列表数据制作的网页版，开源",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/kisslove/chinese-independent-developer-site"
-        }
-      ],
-      "categories": [
-        "开发工具",
-        "免费工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261030-wlmosv-png-独立星球",
-      "edition": "main",
-      "addedAt": "2026-10-30",
-      "maker": "wlmosv",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/wlmosv-png"
-        }
-      ],
-      "name": "独立星球",
-      "url": "https://du.liuwa.xyz/",
-      "status": "online",
-      "description": "中国独立开发者作品集，按项目浏览与发现",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/zhulin025/chinese-independent-developer"
-        }
-      ],
-      "categories": [
-        "开发工具"
-      ],
-      "source": "upstream"
-    },
-    {
-      "id": "main-20261030-wlmosv-png-独立观察",
-      "edition": "main",
-      "addedAt": "2026-10-30",
-      "maker": "wlmosv",
-      "city": "",
-      "makerLinks": [
-        {
-          "label": "Github",
-          "url": "https://github.com/wlmosv-png"
-        }
-      ],
-      "name": "独立观察",
-      "url": "https://lei1024.github.io/chinese-independent-developer-report/",
-      "status": "online",
-      "description": "把本列表整理成可搜索、可追踪更新的浏览器看板",
-      "extraLinks": [
-        {
-          "label": "更多介绍",
-          "url": "https://github.com/lei1024/chinese-independent-developer-report"
-        }
-      ],
-      "categories": [
-        "浏览器扩展"
-      ],
       "source": "upstream"
     },
     {
